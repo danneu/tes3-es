@@ -147,7 +147,9 @@ naturalness is judged against the target variety.
 - [x] `just ctx`: English, speaker, filters, journal, neighbours, twins and
       protected phrases in one call; alignment fallback by topic and
       filters recovers 2979 dialogue rows
-- [ ] Books (135 records, 106 chunks, Opus writes and verifies)
+- [x] Books (135 records, 106 chunks, Opus writes and verifies: 62
+      accepted, 67 corrected, 13 disputed; `scratch/20260904-book-disputes.md`)
+- [ ] Decide the 13 book disputes (forms of address inside books)
 - [ ] Done: `just variety` reports nothing outside `variety-keep.txt`;
       `just spell`, `just lint`, `just typecheck` unchanged
 

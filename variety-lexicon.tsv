@@ -17,19 +17,18 @@
 #   recoger/escoger/acoger (only bare "coger" is the problem).
 pattern	note	replacement
 (?<![^\W\d_])cog[eií]\w*	coger in the indicative/infinitive; obscene in most of LatAm. recoger, escoger, acoger are not matched (a letter precedes "cog")	tomar, agarrar, atrapar
-(?<![^\W\d_])coj[ao]\w*	coger in the subjunctive/present 1sg (coja, cojan, cojo). FP: "cojo" the adjective "lame"	tome, agarre
+(?<![^\W\d_])coj(?:a|as|an|amos|áis)(?![^\W\d_])	coger in the subjunctive/present 1sg (coja, cojan, cojo). cojo (lame) excluded; FP: "coja" the adjective "lame"	tome, agarre
 (?:^|[¡¿]|[.!?]\s{1,3})(?P<w>vale)(?![^\W\d_])(?!\s+la\s+pena)(?!\s+(?:más|menos|los|las|el|la|un|una|mucho|poco|tanto|\d))	"vale" as the interjection "OK", sentence-initial or after ¡ ¿ . ! ?	de acuerdo, está bien, bueno
 (?<!lo que )(?<!cuanto )(?<![^\W\d_])(?P<w>vale)(?=\s*[.,?!])(?<!no vale)	standalone "vale." / "vale," / "vale?"; "no vale" and "vale la pena" are excluded	de acuerdo, está bien
 (?:^|[¡¿]|[.!?]\s{1,3})(?P<w>venga)(?![^\W\d_])(?=\s*[,.!?]|\s+(?:ya|hombre|va|vamos))	"venga" as the interjection "come on" (not the subjunctive of venir)	vamos, dale, ándale
 (?<![^\W\d_])enfad\w*	enfadar/enfadado is peninsular	enojar, enojado, molestar
 (?<![^\W\d_])(?:apetec|apetez)\w*	apetecer is peninsular for "feel like"	antojarse, tener ganas de
 (?<![^\W\d_])chaval\w*	chaval/chavala/chavales	chico, muchacho, joven
-(?<!mi )(?<!tu )(?<!su )(?<!del )(?<!al )(?<!un )(?<!el )(?<!ningún )(?<![^\W\d_])(?P<w>t[ií][ao]s?)(?![^\W\d_])(?!-)(?!\s+(?-i:[A-ZÁÉÍÓÚÑ]))	tío/tía as a vocative ("oye, tío"). Excluded: the kinship sense after mi/tu/su and the "Tío Crassius" style of nickname (a capitalized word follows). Plain kinship uses still come through as false positives	amigo, hermano, viejo
 (?<![^\W\d_])ech\w+\s+de\s+menos	echar de menos	extrañar
 (?<![^\W\d_])gilipollas(?![^\W\d_])	strongly peninsular insult	imbécil, idiota
 (?<![^\W\d_])hostia\w*	peninsular expletive	demonios, carajo, maldición
 (?<![^\W\d_])joder(?![^\W\d_])	peninsular as an interjection	maldición, carajo
-(?<![^\W\d_])capullo(?![^\W\d_])	insult sense is peninsular. FP: the botanical "capullo" (bud, cocoon)	imbécil, idiota
+(?<![^\W\d_])capullo(?![^\W\d_])(?!\s+de\b)	insult sense is peninsular. FP: the botanical "capullo" (bud, cocoon)	imbécil, idiota
 (?<![^\W\d_])(?:mola|molas|molan|molaba|molaban|molar)(?![^\W\d_])	molar "to be cool". FP: "molar" the tooth/adjective	estar genial, gustar
 (?<![^\W\d_])guay(?![^\W\d_])	peninsular slang	genial, buenísimo
 (?<![^\W\d_])maj[ao]s?(?![^\W\d_])(?!\s+y\s+mortero)	majo/maja "nice". "Maja y mortero" (the alchemy apparatus, where maja is the pestle) is excluded	simpático, amable, buena gente
