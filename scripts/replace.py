@@ -2,13 +2,14 @@
 """Apply whole-word text replacements to the Spanish text in src/.
 
 Usage:
-    replace.py <fixes.tsv> <src_dir>... [--dry-run]
+    replace.py <fixes.tsv> <src_dir>... [--dry-run] [--exclude <ids.txt>]
 
-<fixes.tsv>: rows `from<TAB>to`, `#` comments allowed. Matching is
+<fixes.tsv>: rows `from<TAB>to[<TAB>...]`, `#` comments allowed. <ids.txt>
+lists `Type:id` records that are never edited (deliberate misspellings). Matching is
 whole-word and case-sensitive, so list each capitalization separately
 ("dió" and "Dió"). Applies to the same fields spell.py checks, except
 record ids: Dialogue topic ids and Cell names are identifiers and are never
-touched. Inside scripts only MessageBox string literals are changed.
+touched. Inside scripts only MessageBox and Choice string literals are changed.
 
 Files are rewritten in split.py's format (json indent=2, ensure_ascii off)
 so an untouched record produces no diff. Prints one line per replacement
@@ -27,23 +28,29 @@ import spell  # noqa: E402
 
 
 def read_fixes(path):
-    fixes = []
+    """Return (regex, mapping): one alternation over all source words."""
+    mapping = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.rstrip("\n")
             if not line or line.startswith("#"):
                 continue
             src, dst = line.split("\t")[:2]
-            fixes.append((re.compile(r"(?<![^\W\d_])" + re.escape(src) + r"(?![^\W\d_])"), src, dst))
-    return fixes
+            mapping[src] = dst
+    alt = "|".join(re.escape(w) for w in sorted(mapping, key=len, reverse=True))
+    rx = re.compile(r"(?<![^\W\d_])(?:" + alt + r")(?![^\W\d_])")
+    return rx, mapping
 
 
 def apply(text, fixes, counts):
-    for rx, src, dst in fixes:
-        text, n = rx.subn(dst, text)
-        if n:
-            counts[(src, dst)] += n
-    return text
+    rx, mapping = fixes
+
+    def sub(m):
+        src = m.group(0)
+        counts[(src, mapping[src])] += 1
+        return mapping[src]
+
+    return rx.sub(sub, text)
 
 
 def fix_record(rec, fixes, counts):
@@ -63,8 +70,9 @@ def fix_record(rec, fixes, counts):
                 rec[field] = apply(v, fixes, counts)
     field = "text" if t == "Script" else "script_text" if t == "DialogueInfo" else None
     if field and isinstance(rec.get(field), str):
-        rec[field] = spell.MSGBOX_RE.sub(
-            lambda m: m.group(0).replace(m.group(1), apply(m.group(1), fixes, counts)),
+        rec[field] = spell.SCRIPT_LINE_RE.sub(
+            lambda line: spell.STRING_RE.sub(
+                lambda m: '"' + apply(m.group(1), fixes, counts) + '"', line.group(0)),
             rec[field])
 
 
@@ -76,9 +84,19 @@ def json_files(dirs):
                     yield os.path.join(root, name)
 
 
+def read_exclude(path):
+    with open(path, encoding="utf-8") as f:
+        return {line.split("#", 1)[0].strip().lower() for line in f} - {""}
+
+
 def main(argv):
     dry = "--dry-run" in argv
     argv = [a for a in argv if a != "--dry-run"]
+    exclude = set()
+    if "--exclude" in argv:
+        i = argv.index("--exclude")
+        exclude = read_exclude(argv[i + 1])
+        del argv[i:i + 2]
     if len(argv) < 3:
         sys.exit(__doc__)
     fixes = read_fixes(argv[1])
@@ -89,7 +107,8 @@ def main(argv):
             data = json.load(f)
         before = json.dumps(data, ensure_ascii=False)
         for rec in data:
-            fix_record(rec, fixes, counts)
+            if spell.location(rec).lower() not in exclude:
+                fix_record(rec, fixes, counts)
         if json.dumps(data, ensure_ascii=False) != before:
             changed += 1
             if not dry:

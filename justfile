@@ -98,8 +98,8 @@ clean:
 # Spellcheck Spanish text with hunspell es_ES (run inside `nix develop`)
 spell:
     mkdir -p "{{tmp}}"
-    python3 scripts/spell.py "{{tmp}}/spell.tsv" spell-allow.txt src/*/
+    python3 scripts/spell.py "{{tmp}}/spell.tsv" spell-allow.txt src/*/ --skip spell-nofix.txt
 
 # Apply whole-word replacements from a TSV (from<TAB>to) to the Spanish text
 replace fixes *args:
-    python3 scripts/replace.py "{{fixes}}" src/*/ {{args}}
+    python3 scripts/replace.py "{{fixes}}" src/*/ --exclude spell-nofix.txt {{args}}

@@ -2,11 +2,11 @@
 """Spellcheck the Spanish text in src/ with hunspell (es_ES).
 
 Usage:
-    spell.py <report.tsv> <allow.txt> <src_dir>...
+    spell.py <report.tsv> <allow.txt> <src_dir>... [--skip <ids.txt>]
 
 Checks every translatable field align.py knows about, plus Cell names,
 Topic/Greeting/Persuasion dialogue ids (the topic name shown to the player),
-and MessageBox string literals in scripts and dialogue result scripts.
+and MessageBox/Choice string literals in scripts and dialogue result scripts.
 
 Output is one TSV row per unknown word, most frequent first:
     word, count, kind, suggestions, examples
@@ -14,8 +14,9 @@ Output is one TSV row per unknown word, most frequent first:
 a real error), "near" when a suggestion is one edit away, else "".
 `examples` lists up to three type:id locations.
 
-<allow.txt> lists accepted words one per line (`#` comments), matched
-case-insensitively but accent-sensitively. Skipped without checking: tokens
+<allow.txt> lists accepted words one per line (`# reason` after the word),
+matched case-insensitively but accent-sensitively. `--skip` names a file of
+`Type:id` records to leave unchecked (spell-nofix.txt). Skipped without checking: tokens
 with no lowercase letter (acronyms, roman numerals), `%Placeholders`, HTML
 tags, and anything with a digit.
 
@@ -37,7 +38,9 @@ import align  # noqa: E402
 
 TAG_RE = re.compile(r"<[^>]*>")
 PLACEHOLDER_RE = re.compile(r"%\w+")
-MSGBOX_RE = re.compile(r'MessageBox\s*,?\s*"([^"]*)"', re.I)
+# Player-visible string literals in scripts: MessageBox and Choice lines
+SCRIPT_LINE_RE = re.compile(r"^[ \t]*(?:MessageBox|Choice)\b[^\n]*", re.I | re.M)
+STRING_RE = re.compile(r'"([^"]*)"')
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 TOPIC_TYPES = {"Topic", "Greeting", "Persuasion"}
 SKIP_IDS = set()  # filled from allow.txt lines starting with "id:"
@@ -65,8 +68,9 @@ def record_texts(rec):
     for field in ("script_text", "text") if t in ("DialogueInfo", "Script") else ():
         v = rec.get(field)
         if isinstance(v, str) and (t == "Script" or field == "script_text"):
-            for m in MSGBOX_RE.findall(v):
-                yield f"{field}:MessageBox", m
+            for line in SCRIPT_LINE_RE.findall(v):
+                for m in STRING_RE.findall(line):
+                    yield f"{field}:script", m
 
 
 def location(rec):
@@ -132,8 +136,16 @@ def kind(word, suggestions):
 def main(argv):
     if len(argv) < 4:
         sys.exit(__doc__)
+    skip_files = []
+    while "--skip" in argv:
+        i = argv.index("--skip")
+        skip_files.append(argv[i + 1])
+        del argv[i:i + 2]
     report, allow_path, src_dirs = argv[1], argv[2], argv[3:]
     allow, skip_ids = read_allow(allow_path)
+    for path in skip_files:
+        with open(path, encoding="utf-8") as f:
+            skip_ids |= {line.split("#", 1)[0].strip().lower() for line in f} - {""}
 
     counts = collections.Counter()
     examples = collections.defaultdict(list)
