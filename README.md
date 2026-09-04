@@ -39,11 +39,16 @@ The `NN_` and `SSSS_` prefixes preserve record order. Do not rename files.
     just align                # tmp/aligned.tsv: English vs Spanish, one row per field
     just glossary-candidates  # English names with more than one Spanish rendering
     just lint                 # records that disagree with glossary.tsv
+    just spell                # hunspell es_ES report -> tmp/spell.tsv (needs nix develop)
+    just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
+    python3 scripts/rename_topic.py "old topic" "new topic" src/*/
 
 `align` needs the English masters; it reads them from `$MW_DATA`, which
 defaults to the GOG install path in the justfile. `glossary.tsv` holds the
 decided terms (format documented in `scripts/glossary.py`), and
-`GUIDELINES.md` the style conventions. `ROADMAP.md` lists the work passes
+`GUIDELINES.md` the style conventions. `spell-allow.txt` lists words the
+spellchecker accepts and `spell-nofix.txt` records with deliberate
+misspellings that no scripted pass may edit; both carry a reason per line. `ROADMAP.md` lists the work passes
 in order, with checkboxes.
 
 ## OpenMW setup
@@ -74,7 +79,8 @@ that if the config is reset, or edit the `fallback=` lines directly.
 - tes3cmd, expected at `../tes3cmd/tes3cmd` (sibling checkout). Used only by
   `just check` and for ad hoc inspection, e.g.
   `../tes3cmd/tes3cmd dump --match "phrase" out/Espanol\ -\ Morrowind.esp`.
-- python3 and just.
+- python3, just, jq, and hunspell with the es_ES dictionary. `nix develop`
+  provides all of them (flake.nix); hunspell is only needed by `just spell`.
 
 ## What tes3conv normalizes
 

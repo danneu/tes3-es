@@ -49,8 +49,13 @@ match the majority usage in `src/`; `just align` and `grep` on
 
 - Record ids, script names, mesh and icon paths, sound paths.
 - Dialogue topic ids are the topic names players see, and the Spanish
-  plugins already renamed them. Do not rename a topic without also updating
-  every "AddTopic" and dialogue filter that references it.
+  plugins already renamed them. The engine links a topic when its id appears
+  verbatim (accent-sensitive) in dialogue text, so a topic id and the text
+  that mentions it must be spelled identically. Rename topics only with
+  `scripts/rename_topic.py`, which also updates every AddTopic reference.
+- Records listed in `spell-nofix.txt` contain deliberate misspellings
+  (illiterate letters, drunk or hissing speech). Scripted passes skip them;
+  edit them by hand only.
 - Anything inside a dialogue result script (the `script_text` field), other
   than string literals shown to the player via MessageBox.
 

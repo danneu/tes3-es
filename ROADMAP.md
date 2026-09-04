@@ -12,13 +12,20 @@ Background and findings: `scratch/20260903-project-status.md`.
 
 Mechanical, no style judgment. Shrinks noise for every later pass.
 
-- [ ] `just spell`: hunspell es_ES over every text field in `src/`, with an
-      allowlist built from names and ids (Dwemer, Vivec, Balmora, ...)
-- [ ] Triage the report: real typos and missing accents vs allowlist gaps
-- [ ] Fix the known ones: "Caliz", "Heroina Muerta" (3 NPCs), "Saber Rojo
-      Majistral", "Cofre de cajone"
-- [ ] Fix the rest; commit in batches by plugin
-- [ ] Done: `just spell` reports zero unallowed words
+- [x] `just spell`: hunspell es_ES over every text field in `src/`, with an
+      allowlist seeded from the English masters (`spell-allow.txt`)
+- [x] Triage the report (3598 words): 1105 fixes, 1877 allowed, 389
+      untranslated English (left for pass 2), 220 noise
+- [x] Apply the fixes with `just replace` (3930 replacements), skipping the
+      records with deliberate misspellings (`spell-nofix.txt`)
+- [x] Rename the 11 topic ids that carried a misspelling so hyperlinks in
+      the corrected text still resolve (`scripts/rename_topic.py`)
+- [ ] Hand-check the nofix records for accidental typos among the
+      deliberate ones
+- [ ] Rename Cell "Vivec, Sala del Alfafero de San Delyn" (Alfarero);
+      cell names are ids, so references must be updated too
+- [ ] Decide "yurt" -> "yurta" (touches Cell names; a term decision)
+- [x] Done: `just spell` reports zero unallowed words
 
 ## 2. Correctness: translation errors
 
@@ -28,6 +35,9 @@ Every fix defensible by pointing at the English.
       (untranslated "Assassin" rank, "Anillo del Warlock", Robe of Burdens
       as a ring, Storm Helm as a shield, ...)
 - [ ] Translate the ~6 untranslated dialogue lines listed in the status doc
+- [ ] Translate the 389 English words in `spell-allow.txt`'s untranslated
+      section (rank names, GameSetting strings, MessageBox "Ok"/"Continue",
+      bilingual book passages); remove each from the allowlist when done
 - [ ] `just align` type check: English keyword implies an item kind
       ("Ring", "Helm", "Robe", "Shield") but the Spanish names another
 - [ ] Grammar and agreement pass on names: gender/number mismatches
