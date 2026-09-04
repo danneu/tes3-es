@@ -21,8 +21,10 @@ A meaning error is never out of scope. Whatever a pass is for, an agent
 that rewrites a clause fixes every error in that clause: a mistranslated
 word ("I'll remember you" is "me acordaré de ti", not "te lo recordaré"),
 a reversed sense ("spare" is "prescindir de", not "reponer"), a gender
-slip, a dropped "please" or "as well", a wrong tense. Errors elsewhere in
-the line are noted, not fixed, so the pass stays reviewable (DECISIONS 41).
+slip, a dropped "please" or "as well", a wrong tense. The unit is the sentence
+that carries the flag, whichever clause the flag sits in. Errors in other
+sentences of the record are noted, not fixed, so the pass stays reviewable
+(DECISIONS 41).
 
 ## Variety
 
@@ -105,6 +107,14 @@ the line are noted, not fixed, so the pass stays reviewable (DECISIONS 41).
 - Accents are written on capitals too: "Ébano", "Índice".
 - Inverted marks always open questions and exclamations.
 - Journal entries are first person, past tense, matching the English.
+- UI labels are not speech. A MessageBox with one dismiss button uses
+  "Aceptar", the word of the sOK setting; Choice buttons and GameSetting
+  labels are short, in the infinitive or a noun phrase, and a sibling
+  family (sTake, sTakeAll, sPickUp) shares one verb. The dialogue tables
+  for "vale" and "okay" never apply to a button.
+- A pass's target overrides a decided glossary term when they conflict
+  (melocotón was decided before the variety target; it became durazno).
+  The glossary line changes in the same commit, never later.
 - Book text is HTML-ish markup from the original. Edit only the words; keep
   every `<BR>`, `<DIV>`, `<FONT>` tag and the `\r\n` sequences exactly.
 - Dialogue "text" fields are shown verbatim in the dialogue window. Keep

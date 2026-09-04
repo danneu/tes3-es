@@ -40,8 +40,13 @@ voseo.
   restructure the clause it sits in: turn an English passive active
   ("fuimos tomados por sorpresa" -> "nos tomaron por sorpresa"), reorder,
   drop a possessive or article Spanish would not use. Keeping the English
-  shape is not "minimal", it is wrong. Lines with no flag are still out of
-  scope.
+  shape is not "minimal", it is wrong. The unit you own is the whole
+  sentence that carries the flag: fix every error in it (meaning, gender,
+  a dropped word, a calque in another clause). Other sentences of the
+  record are out of scope: note, do not fix.
+- Buttons are not speech. A MessageBox dismiss button is "Aceptar" (the
+  sOK setting); Choice buttons are short, infinitive or noun phrase; the
+  vale/okay table above is for spoken lines only.
 - Rewrite for the sentence, not word for word. Read the English and pick
   the verb or phrase a Latin American writer would use in that sentence.
   The tables below are defaults for when the context argues for nothing in
@@ -61,7 +66,9 @@ voseo.
   ground -> recoger; catching a person or animal -> atrapar; catching
   someone in the act -> sorprender; catching an illness (plain speech) ->
   agarrar, (expository) -> contraer; a road, a bridge, a silt strider, a
-  boat, payment -> tomar, or no verb at all ("ve a Gnisis en zancador").
+  boat, payment -> tomar, or no verb at all ("ve a Gnisis en zancador");
+  taking on an errand or a job ("you take the note", "take the contract")
+  -> aceptar.
   "cogido" as caught -> atrapado.
 - vale and other "okay/right" words, by what the line is doing: conceding
   or agreeing ("Okay, okay", "Fine") -> "está bien"; opening or recapping
