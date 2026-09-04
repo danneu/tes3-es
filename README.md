@@ -43,7 +43,8 @@ The `NN_` and `SSSS_` prefixes preserve record order. Do not rename files.
 `align` needs the English masters; it reads them from `$MW_DATA`, which
 defaults to the GOG install path in the justfile. `glossary.tsv` holds the
 decided terms (format documented in `scripts/glossary.py`), and
-`GUIDELINES.md` the style conventions.
+`GUIDELINES.md` the style conventions. `ROADMAP.md` lists the work passes
+in order, with checkboxes.
 
 ## OpenMW setup
 
