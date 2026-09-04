@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A Morrowind English->Spanish translation kept as tes3conv JSON under `src/`,
+rebuilt with `just build` for OpenMW. Read, in this order, before touching
+anything: `ROADMAP.md` (the current pass and its done test), `GUIDELINES.md`
+(standing rules; "No calques" and "Variety" first), `DECISIONS.md` (why;
+append-only, never edit an old entry), `README.md` (tools).
+
+## Commands
+
+    just build                      # src/ -> out/*.esp
+    nix develop -c just spell       # must report 0 unknown words
+    just lint                       # glossary divergences; name rows must be 0
+    just typecheck                  # 0 mismatches
+    just variety                    # peninsular usages left (pass 5)
+    just en <type> <id>             # the English of a record
+    just batch-extract / batch-apply    # reviewed-batch round trip
+
+Topic ids only through `scripts/rename_topic.py`, cell names through
+`scripts/rename_cell.py`. Records in `spell-nofix.txt` and `variety-keep.txt`
+are never edited by a script.
+
+## How work is organized
+
+- The session model is the orchestrator: it thinks, decides and asks. Bulk
+  work goes to subagents (Opus for anything needing judgment, Sonnet for
+  well-specified rewriting). Keep the orchestrator's own token use low.
+- Batch rewriting of prose runs through the saved workflow
+  `.claude/workflows/translate-batches.js`: Sonnet writes against a brief,
+  Opus verifies and reports disputes, nothing inside it writes `src/`. Use
+  it for any pass that edits many records against a written spec; write
+  the pass's brief in `scratch/` first (`scratch/20260904-variety-brief.md`
+  is the model). The loop is described in README.md.
+- Judgment calls go to the owner one at a time, with a recommendation and
+  the option rejected. When the English settles a question, fix it; do not
+  defer to the upstream majority or to a later pass.
+- Every decision that affects more than one record gets a DECISIONS.md
+  entry; terms go in `glossary.tsv`; the ROADMAP item is checked off with
+  the commit.
+- Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
+  only; prefer the project's own coinage over a plain dictionary word.
+- Before a commit: `just lint` name rows 0, `just typecheck` 0, `just
+  build`, `just spell` 0. Conventional Commits; no attribution lines.
