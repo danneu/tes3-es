@@ -45,18 +45,20 @@ Every fix defensible by pointing at the English.
 - [ ] Translate the 389 English words in `spell-allow.txt`'s untranslated
       section (rank names, GameSetting strings, MessageBox "Ok"/"Continue",
       bilingual book passages); remove each from the allowlist when done.
-      Batched by record family in `scratch/20260903-untranslated-inventory.md`
-      (263 words left in the section):
+      Batched by record family in `scratch/20260903-untranslated-inventory.md`.
+      3 words left: `frost`, `raiders`, `riders`, all in the Thirsk books
+      (`bk_ThirskHistory`, `sc_frosselnote`) -- the O3 terms batch 10 did not
+      decide.
   - [x] 1. Allowlist hygiene: move the deliberately-English words
   - [x] 2. GameSettings: class names (scripted) + Bloodmoon UI strings
-  - [ ] 3. Faction ranks + the untranslated dialogue topic ids
-  - [ ] 4. Item/NPC/Cell names with an English word left in
-  - [ ] 5. Fully untranslated dialogue + MessageBox/Choice script literals
+  - [x] 3. Faction ranks + the untranslated dialogue topic ids
+  - [x] 4. Item/NPC/Cell names with an English word left in
+  - [x] 5. Fully untranslated dialogue + MessageBox/Choice script literals
   - [x] 6. Interjections (Growl!, *burp*, *gasp!*, Ouch, Hey)
-  - [ ] 7. Duplicated English clauses in books
-  - [ ] 8. Duplicated English clauses and stray English in dialogue
-  - [ ] 9. Stray English in books
-  - [ ] 10. O3 term decisions (Warlock, drakes, Master/Mistress, ...)
+  - [x] 7. Duplicated English clauses in books
+  - [x] 8. Duplicated English clauses and stray English in dialogue
+  - [x] 9. Stray English in books
+  - [x] 10. O3 term decisions (Warlock, drakes, Master/Mistress, ...)
   - [x] 11. "Miner Arobar": kept as a proper name, allowlist move only
   - [x] 12. "lords" -> "señores", topic "Lords Daedra" -> "Señores Daedra"
 - [ ] `just align` type check: English keyword implies an item kind
