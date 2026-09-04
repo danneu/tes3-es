@@ -34,8 +34,12 @@ block and the whole filter list -- so a record has a structural signature that
 survives translation. The fallback pairs topics first, then entries inside a
 paired topic:
 
-  1. topics by shared entry id: the English topic that most of the Spanish
-     topic's entries already live in;
+  1. topics by shared entry id, one-to-one: the English topic that most of
+     the Spanish topic's entries already live in, and no English topic twice.
+     Sibling topics that hold the identical set of entry ids (the Sanguine
+     artifacts, the named slaves) would otherwise all collapse onto one
+     English topic, so ties are broken on the language-independent key of
+     each entry (id, signature, result script) and then on the topic id;
   2. topics by topic id, for the ones where every entry id was regenerated
      but the topic name was not (journals, whose id is internal);
   3. topics by signature overlap: the single free English topic of the same
@@ -183,8 +187,8 @@ def scan(files):
     """One pass over `files`: the (type, id) index, the dialogue topics, and
     the per-topic DialogueInfo index.
 
-    A topic is (topic id, dialogue_type, [(entry id, signature, speaker),
-    ...]) in
+    A topic is (topic id, dialogue_type, [(entry id, signature, speaker,
+    result script), ...]) in
     record order, which is the order tes3conv lays dialogue out: a Dialogue
     record followed by the DialogueInfo entries that belong to it. Topics do
     not run across a file boundary, so `files` yields one list of records
@@ -203,7 +207,8 @@ def scan(files):
                 topics.append(cur)
             elif rtype == "DialogueInfo" and cur is not None and not deleted(rec):
                 cur[2].append((str(rec.get("id") or "").lower(), info_sig(rec),
-                               str(rec.get("speaker_id") or "")))
+                               str(rec.get("speaker_id") or ""),
+                               str(rec.get("script_text") or "")))
             k = key(rec)
             if k is None or deleted(rec):
                 continue
@@ -224,7 +229,7 @@ def topic_names(topics):
     """entry id -> the topic id it first occurs under."""
     out = {}
     for tid, _dtype, infos in topics:
-        for iid, _s, _sp in infos:
+        for iid, _s, _sp, _st in infos:
             out.setdefault(iid, tid)
     return out
 
@@ -237,9 +242,34 @@ def reused_ids(topics):
     """
     where = {}
     for i, (tid, _dtype, infos) in enumerate(topics):
-        for iid, _s, _sp in infos:
+        for iid, _s, _sp, _st in infos:
             where.setdefault(iid, {}).setdefault(tid.lower(), []).append(i)
     return {iid: t for iid, t in where.items() if len(t) > 1}
+
+
+def entry_keys(infos):
+    """The language-independent key of every entry of a topic, as a multiset.
+
+    Entry id, structural signature (speaker, filters, data) and result
+    script: none of the three is what a translator edits, apart from the
+    MessageBox literals inside a script, which only ever cost a match.
+    """
+    return collections.Counter(
+        (iid, sig, script) for iid, sig, _sp, script in infos)
+
+
+def topic_score(es_topic, en_topic, shared):
+    """How well an English topic fits a Spanish one; bigger is better.
+
+    Sibling topics that hold the very same entry ids (the 27 Sanguine
+    artifacts, the six named slaves) all tie on `shared`, so the entries'
+    own keys break the tie -- each copy names its own item in its result
+    script -- and the topic id, identical in both languages when it is a
+    proper name, breaks what is left.
+    """
+    agree = entry_keys(es_topic[2]) & entry_keys(en_topic[2])
+    return (shared, sum(agree.values()),
+            es_topic[0].lower() == en_topic[0].lower())
 
 
 def pair_topics(en_topics, es_topics):
@@ -247,19 +277,35 @@ def pair_topics(en_topics, es_topics):
     by_entry, by_name = {}, {}
     for i, (tid, dtype, infos) in enumerate(en_topics):
         by_name.setdefault((tid.lower(), dtype), []).append(i)
-        for iid, _s, _sp in infos:
+        for iid, _s, _sp, _st in infos:
             by_entry.setdefault(iid, []).append(i)
 
+    # 1. shared entry ids, matched one-to-one: the best-scoring pair is
+    # taken first, and neither of its two topics can be claimed again.
     pairs, rest = [], []
-    for n, topic in enumerate(es_topics):  # 1. shared entry ids
+    cands, most_voted = [], {}
+    for n, topic in enumerate(es_topics):
         votes = collections.Counter()
-        for iid, _s, _sp in topic[2]:
+        for iid, _s, _sp, _st in topic[2]:
             for i in by_entry.get(iid, ()):
                 votes[i] += 1
-        if votes:
-            pairs.append((n, votes.most_common(1)[0][0]))
-        else:
+        if not votes:
             rest.append(n)
+            continue
+        most_voted[n] = votes.most_common(1)[0][0]
+        for i, shared in votes.items():
+            cands.append((topic_score(topic, en_topics[i], shared), n, i))
+    cands.sort(key=lambda c: (c[0], -c[1], -c[2]), reverse=True)
+    used_es, used_en = set(), set()
+    for _score, n, i in cands:
+        if n in used_es or i in used_en:
+            continue
+        used_es.add(n)
+        used_en.add(i)
+        pairs.append((n, i))
+    for n in sorted(most_voted):  # every candidate already claimed: keep
+        if n not in used_es:      # the old many-to-one answer
+            pairs.append((n, most_voted[n]))
 
     rest2 = []
     for n in rest:  # 2. same topic id and kind
@@ -275,11 +321,11 @@ def pair_topics(en_topics, es_topics):
     for i, (_, _, infos) in enumerate(en_topics):
         if i in taken:
             continue
-        for s in {s for _i, s, _sp in infos}:
+        for s in {s for _i, s, _sp, _st in infos}:
             by_sig.setdefault(s, []).append(i)
     for n in rest2:  # 3. signature overlap, when it names one topic
         topic = es_topics[n]
-        sigs = {s for _i, s, _sp in topic[2]}
+        sigs = {s for _i, s, _sp, _st in topic[2]}
         votes = collections.Counter()
         for s in sigs:
             for i in by_sig.get(s, ()):
@@ -311,14 +357,14 @@ def dialogue_fallback(en_topics, es_topics):
     for n, i in pairs:
         topic = es_topics[n]
         en_infos = en_topics[i][2]
-        en_ids = {iid for iid, _s, _sp in en_infos}
-        used = {iid for iid, _s, _sp in topic[2] if iid in en_ids}
+        en_ids = {iid for iid, _s, _sp, _st in en_infos}
+        used = {iid for iid, _s, _sp, _st in topic[2] if iid in en_ids}
         free = collections.defaultdict(list)
-        for iid, s, _sp in en_infos:
+        for iid, s, _sp, _st in en_infos:
             if iid not in used:
                 free[s].append(iid)
         want = collections.defaultdict(list)
-        for iid, s, _sp in topic[2]:
+        for iid, s, _sp, _st in topic[2]:
             if iid not in en_ids:
                 want[s].append(iid)
         taken = set()
@@ -331,7 +377,7 @@ def dialogue_fallback(en_topics, es_topics):
                 if out.setdefault(es_id, en_id) != en_id:
                     clash.add(es_id)
         if want:  # entries left over: what a reviewer can choose from
-            left = [(iid, sp) for iid, _s, sp in en_infos
+            left = [(iid, sp) for iid, _s, sp, _st in en_infos
                     if iid not in used and iid not in taken]
             if left:
                 spare.setdefault(topic[0].lower(), []).extend(left)
