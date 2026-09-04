@@ -7026,7 +7026,7 @@
     "type": "Container",
     "flags": "",
     "id": "com_chest_02_mg_supply",
-    "name": "Baúl de Abastos Gremio de Magos",
+    "name": "Cofre Abastos Gremio de Magos",
     "script": "",
     "mesh": "o\\Contain_Com_Chest_02.NIF",
     "encumbrance": 300.0,
@@ -7060,7 +7060,8 @@
         3,
         "Misc_SoulGem_Lesser"
       ]
-    ]
+    ],
+    "_note": "\"Cofre de Abastos Gremio de Magos\" is 32 characters, one over what the engine shows; clipped the same way as com_chest_02_fg_supply."
   },
   {
     "type": "Container",
@@ -7106,7 +7107,7 @@
     "type": "Container",
     "flags": "",
     "id": "com_chest_02_misc06",
-    "name": "Cofre Antiguo de Madera",
+    "name": "Cofre de Madera Antiguo",
     "script": "",
     "mesh": "o\\Contain_Com_Chest_02.NIF",
     "encumbrance": 200.0,
@@ -7126,7 +7127,7 @@
     "type": "Container",
     "flags": "",
     "id": "com_chest_02_misc07",
-    "name": "Cofre Antiguo de Madera",
+    "name": "Cofre de Madera Antiguo",
     "script": "",
     "mesh": "o\\Contain_Com_Chest_02.NIF",
     "encumbrance": 200.0,
@@ -20236,7 +20237,7 @@
     "type": "Container",
     "flags": "",
     "id": "dwrv_chest_small",
-    "name": "Pequeño Cofre Dwemer Decorado",
+    "name": "Cofre Pequeño Dwemer Decorado",
     "script": "",
     "mesh": "o\\contain_dwrv_chest10.nif",
     "encumbrance": 200.0,
@@ -20246,7 +20247,8 @@
         1,
         "random_dwemer_coins"
       ]
-    ]
+    ],
+    "_note": "Spanish puts the adjective after the noun: Cofre Pequeño, not Pequeño Cofre."
   },
   {
     "type": "Container",

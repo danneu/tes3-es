@@ -523,7 +523,7 @@
     "type": "Weapon",
     "flags": "",
     "id": "BM nordic silver claymore",
-    "name": "Claymore Nórdica de Plata",
+    "name": "Mandoble Nórdico de Plata",
     "script": "",
     "mesh": "w\\W_Nord_claymore.NIF",
     "icon": "w\\Nord_claymore.dds",
@@ -549,7 +549,7 @@
     "type": "Weapon",
     "flags": "",
     "id": "BM nordic silver claymore_ber",
-    "name": "Claym. Plata Luchador Salvaje",
+    "name": "Mandoble Plata Luchador Salvaje",
     "script": "",
     "mesh": "w\\W_Nord_claymore.NIF",
     "icon": "w\\Nord_claymore.dds",
@@ -569,7 +569,8 @@
       "thrust_min": 6,
       "thrust_max": 24,
       "flags": "IGNORES_NORMAL_WEAPON_RESISTANCE | SILVER"
-    }
+    },
+    "_note": "31 characters exactly, so the upstream \"Claym.\" abbreviation is not needed."
   },
   {
     "type": "Weapon",

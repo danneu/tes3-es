@@ -159,3 +159,9 @@ Context: "brand" here is the archaic word for a blade, so neither Marca (a cattl
 Decision: Marca Dorada and Marca de Elton for pass 3, so the pair is consistent and one word governs both. A truer rendering goes on the pass-5 artifact list.
 Consequences: two renames; glossary line for Eltonbrand added.
 Status: applied; revisit in pass 5.
+
+## 25. A name that passes 31 characters is abbreviated, never re-worded (2026-09-04)
+Context: the engine shows 31 characters of an item name, and entries 16-19 lengthened four head nouns (Cofre, Guantelete, Mandoble) while shortening two (Grebas, Brazal). Eight names came out over the limit, and eight abbreviated ones now fit unabbreviated.
+Decision: keep the decided word and shorten the rest of the name the way upstream already does -- the "Guant." abbreviation for Guantelete, dropping a preposition ("Cofre Abastos Gremio de Magos"), never by picking a different head noun. Where the decided word is shorter, the abbreviation is undone.
+Consequences: `glossary.py fix` skips and lists any name it would push over 31 instead of writing it. Seven gauntlets took "Guant."; the Mages' Guild supply chest dropped its "de"; four bracers and three Sanguine rings were un-abbreviated. Each carries a `_note` where the choice is not obvious.
+Status: applied.
