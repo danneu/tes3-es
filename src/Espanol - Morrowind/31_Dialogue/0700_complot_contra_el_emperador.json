@@ -1,0 +1,254 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "complot contra el emperador",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1743727191259888357",
+    "prev_id": "",
+    "next_id": "16994673217549149",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te doy las gracias y el mismísimo emperador puede personalmente darte las gracias cuando oiga esto. Has hecho un gran servicio a el Imperio. ¡Larga vida a Uriel Septim!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_TalosTreason",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16994673217549149",
+    "prev_id": "1743727191259888357",
+    "next_id": "98569073422121880",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora los traidores están muertos. Me entristece que esto pudiera pasarles a hombres bajo mi mando. Todos juramos servir al emperador, sin importar lo que ocurra. Te has ganado mi gratitud, %PCName. ¡Larga vida a Uriel Septim!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "arius rulician",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "oritius maro",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_TalosTreason",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal IL_TalosTreason 100\r\nModPCFacRep 10 \"Imperial Legion\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "98569073422121880",
+    "prev_id": "16994673217549149",
+    "next_id": "10059168633212818068",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una conspiración para matar al emperador? Gracias a los Divinos que encontraste la evidencia. Bien hecho, %PCName. Y, es bueno oír que ajusticiaste a aquellos que consideraron esa forma de actuar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "arius rulician",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "oritius maro",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_talostreason",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_TalosTreason",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal IL_TalosTreason 100\r\nModPCFacRep 10 \"Imperial Legion\"\r\nModDisposition 15\r\nadditem \"bk_talostreason\" 1\r\nplayer->removeitem \"bk_talostreason\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10059168633212818068",
+    "prev_id": "98569073422121880",
+    "next_id": "13425230692736826703",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta es una carta muy preocupante. Gracias a los Divinos que encontraste esta evidencia. Ahora tienes que ejecutar a Aurius Rulician y Oritius Maro por sus crímenes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_talostreason",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_TalosTreason",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal IL_TalosTreason 50\r\n;To avoid confusing high-alarm NPC reactions...\r\n\"arius rulician\"->SetFight 100\r\n\"oritius maro\"->SetFight 100\r\nadditem \"bk_talostreason\" 1\r\nplayer->removeitem \"bk_talostreason\" 1\r\n\"arius rulician\"->StartCombat Player\r\n\"oritius maro\"->StartCombat Player"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13425230692736826703",
+    "prev_id": "10059168633212818068",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé que algo está pasando. Tienes que averiguar qué es. Me temo que tenemos poco tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_TalosTreason",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

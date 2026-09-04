@@ -1,0 +1,68 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Botas del apóstol",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "931617458253864008",
+    "prev_id": "",
+    "next_id": "484428438144599013",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llaalam Dredil",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado las botas? Tienes que contármelo todo...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC26_AmaNin",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "484428438144599013",
+    "prev_id": "931617458253864008",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llaalam Dredil",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La referencia al nombre del lugar en la profecía del oráculo es obvia. Una antigua Fortaleza dunmer llamada Berandas yace al sur del poblado de Gnisis en la región de la Quebrada del Este. Tampoco me sorprendería descubrir que la referencia \"alas del crepúsculo\" se esté refiriendo a los guardianes del tesoro que andas buscando. Los crepúsculos alados son los sirvientes del Lord daédrico Azura, uno de los Anticipados adorados en el Templo del Tribunal.",
+    "filters": [],
+    "script_text": "Journal IC26_AmaNin 10\r\nShowMap Berandas"
+  }
+]

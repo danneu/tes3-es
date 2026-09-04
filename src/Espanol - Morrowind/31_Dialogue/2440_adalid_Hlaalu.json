@@ -1,0 +1,4307 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "adalid Hlaalu",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1687593951553331439",
+    "prev_id": "",
+    "next_id": "9517216622412316605",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres adalid de la Casa Hlaalu. Has completado esa parte de la profecía. Y eres adalid de las tres Grandes Casas, Redoran, Hlaalu y Telvanni. Has completado la Cuarta Prueba de las Siete Visiones.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa; Journal \"B5_RedoranHort\" >= 50; Journal \"B6_HlaaluHort\" >= 50; Journal \"B7_TelvanniHort\" >= 50; Journal \"B8_All_Hortator\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9517216622412316605",
+    "prev_id": "1687593951553331439",
+    "next_id": "2189252752124119030",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres adalid de la Casa Hlaalu. Has completado esa parte de la profecía. Pero debes ser adalid de las tres Grandes Casas, Redoran, Hlaalu y Telvanni, para poder completar la Cuarta Prueba.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa; Journal \"B5_HlaaluHort\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2189252752124119030",
+    "prev_id": "9517216622412316605",
+    "next_id": "2199615781077318590",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que asesinaste a un consejero Hlaalu. Nunca te llamarán adalid. Y nunca cumplirás las profecías del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "velanda omani",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Nibani Maesa; Journal \"A2-4_Incarnate\" >= 50; hlaalu_councilor_Dead  =1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2199615781077318590",
+    "prev_id": "2189252752124119030",
+    "next_id": "114982901689826054",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que asesinaste a un consejero Hlaalu. Nunca te llamarán adalid. Y nunca cumplirás las profecías del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "nevena ules",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Nibani Maesa; Journal \"A2-4_Incarnate\" >= 50; hlaalu_councilor_Dead  =1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "114982901689826054",
+    "prev_id": "2199615781077318590",
+    "next_id": "670631330182506010",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que asesinaste a un consejero Hlaalu. Nunca te llamarán adalid. Y nunca cumplirás las profecías del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dram bero",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Nibani Maesa; Journal \"A2-4_Incarnate\" >= 50; hlaalu_councilor_Dead  =1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "670631330182506010",
+    "prev_id": "114982901689826054",
+    "next_id": "1619918001607132244",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que asesinaste a un consejero Hlaalu. Nunca te llamarán adalid. Y nunca cumplirás las profecías del Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "crassius curio",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Nibani Maesa; Journal \"A2-4_Incarnate\" >= 50; hlaalu_councilor_Dead  =1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1619918001607132244",
+    "prev_id": "670631330182506010",
+    "next_id": "2831431763277244087",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que has matado a un consejero Hlaalu, ¿y todavía considerarán nombrarte adalid? No entiendo el proceder de los pueblos sedentarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "yngling half-troll",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Nibani Maesa; Journal \"A2-4_Incarnate\" >= 50; hlaalu_councilor_Dead  =1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2831431763277244087",
+    "prev_id": "1619918001607132244",
+    "next_id": "21400118082082725780",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Hlaalu son grandes mercaderes, astutos para el beneficio y sutiles con las palabras. Será difícil encontrar a alguien en quien puedas confiar, quizás imposible. Puede que tengas que bregar con las palabras para encontrar la verdad. Cuidado con las triquiñuelas y las mentiras. Busca detrás de las apariencias. Busca el poder escondido. Sé cauteloso. Sé desconfiado.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa; Journal \"A2-4_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21400118082082725780",
+    "prev_id": "2831431763277244087",
+    "next_id": "18783110521547018136",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el adalid de la Casa Hlaalu, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18783110521547018136",
+    "prev_id": "21400118082082725780",
+    "next_id": "882329827112216786",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ja, ja, ja. ¿Mataste a un consejero Hlaalu? ¿Y piensas que te harán su adalid? ¡Ja! ¿Adalid? ¿Tú? Nunca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "dram bero",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "; Yngling Half-Troll; Journal \"A2-6_Incarnate\" 30; hlaalu_councilor_Dead  =1;\r\nJournal B6_YnglingHort 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "882329827112216786",
+    "prev_id": "18783110521547018136",
+    "next_id": "2685425964766030993",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ja, ja, ja. ¿Mataste a un consejero Hlaalu? ¿Y piensas que te harán su adalid? ¡Ja! ¿Adalid? ¿Tú? Nunca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "nevena ules",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "; Yngling Half-Troll; Journal \"A2-6_Incarnate\" 30; hlaalu_councilor_Dead  =1;\r\nJournal B6_YnglingHort 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2685425964766030993",
+    "prev_id": "882329827112216786",
+    "next_id": "268822910603910860",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ja, ja, ja. ¿Mataste a un consejero Hlaalu? ¿Y piensas que te harán su adalid? ¡Ja! ¿Adalid? ¿Tú? Nunca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "velanda omani",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "; Yngling Half-Troll; Journal \"A2-6_Incarnate\" 30; hlaalu_councilor_Dead  =1;\r\nJournal B6_YnglingHort 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "268822910603910860",
+    "prev_id": "2685425964766030993",
+    "next_id": "2887014317214031032",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ja, ja, ja. ¿Mataste a un consejero Hlaalu? ¿Y piensas que te harán su adalid? ¡Ja! ¿Adalid? ¿Tú? Nunca.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "crassius curio",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "; Yngling Half-Troll; Journal \"A2-6_Incarnate\" 30; hlaalu_councilor_Dead  =1;\r\nJournal B6_YnglingHort 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2887014317214031032",
+    "prev_id": "268822910603910860",
+    "next_id": "124541445935030727",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que los demás consejeros accedieron a nombrarte adalid, ¿eh? Espero que haya valido la pena el dinero que gastaste. Entonces probablemente tienes un montón de trabajo que hacer. Y algún otro lugar para hacerlo. Ve a ver a Crassius Curio. Él tiene el Cinturón del adalid, que se supone que tienes que llevar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_CurioHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "124541445935030727",
+    "prev_id": "2887014317214031032",
+    "next_id": "298067796324716060",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dije que tenías mi voto, y soy un hombre de palabra, pero tienes que conseguir el sí de los demás consejeros Hlaalu.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "298067796324716060",
+    "prev_id": "124541445935030727",
+    "next_id": "5302263431359230587",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Es un placer hacer negocios contigo, %PCName. Y soy un hombre de palabra. Conseguiste mi voto para el cargo de adalid de la Casa Hlaalu. Una vez logres el voto de todo el mundo, habla con Crassius Curio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem Gold_001 1000\r\nJournal B6_YnglingHort 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5302263431359230587",
+    "prev_id": "298067796324716060",
+    "next_id": "6250291203204426951",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un placer hacer negocios contigo, %PCName. Y soy un hombre de palabra. Conseguiste mi voto para el cargo de adalid de la Casa Hlaalu. Una vez logres el voto de todo el mundo, habla con Crassius Curio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem Gold_001 2000\r\nJournal B6_YnglingHort 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6250291203204426951",
+    "prev_id": "5302263431359230587",
+    "next_id": "106497084157428195",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Adelante. Tómate tu tiempo. Estoy preparado cuando tú estés preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "106497084157428195",
+    "prev_id": "6250291203204426951",
+    "next_id": "770010187245969709",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Tendrás mi voto para adalid de la Casa Hlaalu cuando tenga mis 1000 draques.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das a Yngling 1000 draques.\" 1  \"Te haces el remolón.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "770010187245969709",
+    "prev_id": "106497084157428195",
+    "next_id": "10198267208007876",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendrás mi voto para adalid de la Casa Hlaalu cuando tenga mis 2000 draques.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 2000
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das a Yngling 2000 draques.\" 1  \"Te haces el remolón.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10198267208007876",
+    "prev_id": "770010187245969709",
+    "next_id": "1444194991281620437",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendrás mi voto para adalid de la Casa Hlaalu cuando tenga mi dinero.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1444194991281620437",
+    "prev_id": "10198267208007876",
+    "next_id": "2154967222546614335",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que los consejeros Hlaalu tienen que votarle. Y todos los consejeros deben votar al adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Yngling Half-Troll; Journal \"A2-6_Incarnate\" 30; 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2154967222546614335",
+    "prev_id": "1444194991281620437",
+    "next_id": "21819380119959036",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Es una historia conmovedora, pero si no tienes 1000 draques no conseguirás mi voto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "Journal B6_YnglingHort 10\r\nChoice \"Le das a Yngling 1000 draques.\" 1  \"Te haces el remolón.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21819380119959036",
+    "prev_id": "2154967222546614335",
+    "next_id": "15453111042561911734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Es una historia conmovedora, pero si no tienes 1000 draques no conseguirás mi voto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal B6_YnglingHort 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15453111042561911734",
+    "prev_id": "21819380119959036",
+    "next_id": "29636249862999017381",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una historia conmovedora, pero si no tienes 2000 draques no conseguirás mi voto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 2000
+        }
+      }
+    ],
+    "script_text": "Journal B6_YnglingHort 20\r\nChoice \"Le das a Yngling 2000 draques.\" 1  \"Te haces el remolón.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29636249862999017381",
+    "prev_id": "15453111042561911734",
+    "next_id": "1012715110102487156",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una historia conmovedora, pero si no tienes 2000 draques no conseguirás mi voto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal B6_YnglingHort 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1012715110102487156",
+    "prev_id": "29636249862999017381",
+    "next_id": "2052112602668425677",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yngling half-troll",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un adalid es un jefe de guerra para una Gran Casa. ¿Por qué?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un adalid.\" 3 \"Cuentas tu historia y pides ser confirmado como adalid.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2052112602668425677",
+    "prev_id": "1012715110102487156",
+    "next_id": "303042362111201798",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces, ¿quieres ser nombrado adalid de la Casa Hlaalu? Una pena. Me temo que hay ciertos resentimientos en el consejo respecto a las circunstancias que rodean la muerte de otro consejero Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "dram bero",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Crassius Curio; Journal \"A2-6_Incarnate\" 30; hlaalu_councilor_Dead  =1;\r\nJournal B6_CurioHort 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "303042362111201798",
+    "prev_id": "2052112602668425677",
+    "next_id": "26965119461810214296",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces, ¿quieres ser nombrado adalid de la Casa Hlaalu? Una pena. Me temo que hay ciertos resentimientos en el consejo respecto a las circunstancias que rodean la muerte de otro consejero Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "nevena ules",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Crassius Curio; Journal \"A2-6_Incarnate\" 30; hlaalu_councilor_Dead  =1;\r\nJournal B6_CurioHort 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26965119461810214296",
+    "prev_id": "303042362111201798",
+    "next_id": "347813577123929409",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces, ¿quieres ser nombrado adalid de la Casa Hlaalu? Una pena. Me temo que hay ciertos resentimientos en el consejo respecto a las circunstancias que rodean la muerte de otro consejero Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "velanda omani",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "; Crassius Curio; Journal \"A2-6_Incarnate\" 30; hlaalu_councilor_Dead  =1;\r\nJournal B6_CurioHort 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "347813577123929409",
+    "prev_id": "26965119461810214296",
+    "next_id": "2077181791945931808",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Todos los consejeros están de acuerdo? ¡Espléndido! ¡Me alegro tanto por ti! ¡Qué honor! Pero nadie más que tú se lo merece, calabaza. Y ahora, tengo un pequeño obsequio para ti. Es un cinturón otorgado al adalid de la Casa Hlaalu. Simplemente ajústalo alrededor de esa ágil cinturita. Ahora, sé que tienes cosas importantes que hacer, pero no seas un extraño. No abandones al pobre y solitario Tío Crassius, tu entregado admirador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_CurioHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal B6_HlaaluHort 50\r\nPlayer->ModReputation 4\r\nPlayer->AddItem hortatorbelt 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2077181791945931808",
+    "prev_id": "347813577123929409",
+    "next_id": "974621737323148380",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ciertamente te ganaste mi voto. Simplemente usa tus encantos con los demás consejeros Hlaalu. Estoy seguro de que puedes conseguir que te den cualquier cosa que tu precioso corazoncito desee.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_CurioHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "974621737323148380",
+    "prev_id": "2077181791945931808",
+    "next_id": "21095151903056913102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué regalo adecuado! ¿Cómo lo supiste? ¡Oro! Es justo lo que quería. Y ahora toca TU obsequio... Y tengo justo lo que quieres. En mi capacidad formal como consejero de la Casa Hlaalu, te doy mi voto para el título de adalid. Y ya que todos los consejeros están de acuerdo, aquí tienes el Cinturón del adalid. Sólo ajústalo alrededor de esa ágil cinturita, y no olvides al Tío Crassius, tu solitario admirador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "moddisposition 10\r\nJournal B6_CurioHort 65\r\nPlayer->RemoveItem Gold_001 1000\r\nJournal B6_HlaaluHort 50\r\nPlayer->AddItem hortatorbelt 1\r\nPlayer->ModReputation 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21095151903056913102",
+    "prev_id": "974621737323148380",
+    "next_id": "287972804584883912",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué regalo adecuado! ¿Cómo lo supiste? ¡Oro! Es justo lo que quería. Y ahora toca TU obsequio... Y tengo justo lo que quieres. En mi capacidad formal como consejero de la Casa Hlaalu, te doy mi voto para el título de adalid. ¿Quizás pueda también hacerte una pequeña sugerencia?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      }
+    ],
+    "script_text": "Journal B6_CurioHort 65\r\nmoddisposition 10\r\nPlayer->RemoveItem Gold_001 1000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "287972804584883912",
+    "prev_id": "21095151903056913102",
+    "next_id": "22831490429782793",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedes engañar al Tío Crassius. No tienes 1000 draques.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22831490429782793",
+    "prev_id": "287972804584883912",
+    "next_id": "12385325291385130431",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has roto el corazón. Pero con el tiempo se recuperará. Y mientras tanto, me consolaré con tu oro. Y ahora, calabaza, es la hora de TU obsequio... Y tengo justo lo que quieres. En mi capacidad formal como consejero de la Casa Hlaalu, te doy mi voto para el título de adalid. Y ya que todos los consejeros están de acuerdo, aquí tienes el Cinturón del adalid. Sólo ajústalo alrededor de esa ágil cinturita, y no olvides al Tío Crassius, tu solitario admirador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem Gold_001 500\r\nmoddisposition 10\r\nJournal B6_CurioHort 50\r\nJournal B6_HlaaluHort 50\r\nPlayer->AddItem hortatorbelt 1\r\nPlayer->ModReputation 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12385325291385130431",
+    "prev_id": "22831490429782793",
+    "next_id": "1684625245479617476",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has roto el corazón. Pero con el tiempo se recuperará. Y mientras tanto, me consolaré con tu oro. Y ahora, calabaza, es la hora de TU obsequio... Y tengo justo lo que quieres. En mi capacidad formal como consejero de la Casa Hlaalu, te doy mi voto para el título de adalid. ¿Quizás pueda también hacerte una pequeña sugerencia?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem Gold_001 500\r\nmoddisposition 10\r\nJournal B6_CurioHort 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1684625245479617476",
+    "prev_id": "12385325291385130431",
+    "next_id": "26006314477432167",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué tierno y adecuado! Me has hecho el tipo más feliz de Vivec. Y ahora, calabaza, es la hora de TU obsequio... Y tengo justo lo que quieres. En mi capacidad formal como consejero de la Casa Hlaalu, te doy mi voto para el título de adalid. Y ya que todos los consejeros están de acuerdo, aquí tienes el Cinturón del adalid. Sólo ajústalo alrededor de esa ágil cinturita, y no olvides al Tío Crassius, tu solitario admirador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal B6_CurioHort 60\r\nmoddisposition 30\r\nJournal B6_HlaaluHort 50\r\nPlayer->AddItem hortatorbelt 1\r\nPlayer->ModReputation 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26006314477432167",
+    "prev_id": "1684625245479617476",
+    "next_id": "180413902166029805",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué tierno y adecuado! Me has hecho el tipo más feliz de Vivec. Y ahora, calabaza, es la hora de TU obsequio... Y tengo justo lo que quieres. En mi capacidad formal como consejero de la Casa Hlaalu, te doy mi voto para el título de adalid. ¿Quizás pueda también hacerte una pequeña sugerencia?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "moddisposition 30\r\nJournal B6_CurioHort 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "180413902166029805",
+    "prev_id": "26006314477432167",
+    "next_id": "3261330026981616347",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Por favor! Tómate tu tiempo, florecita mía. ¿Qué es un poco de tiempo entre tan íntimos amigos?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3261330026981616347",
+    "prev_id": "180413902166029805",
+    "next_id": "19346254502612032400",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Según lo que recuerdo, cada uno de los consejeros de los Hlaalu debe votar para elegir un adalid, y el voto debe ser unánime. Debe darse alguna situación que requiera un jefe de guerra, por supuesto, y un digno candidato que pueda llevar a cabo el deber del adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19346254502612032400",
+    "prev_id": "3261330026981616347",
+    "next_id": "110612643729123399",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "¿Me darás... un beso?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      }
+    ],
+    "script_text": "Choice \"Oh, está bien...\" 4  \"¿Aceptarías 500 draques en su lugar?\" 3 \"Dame tiempo.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "110612643729123399",
+    "prev_id": "19346254502612032400",
+    "next_id": "15422150411862316812",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Me darás... un beso?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      }
+    ],
+    "script_text": "Choice \"Oh, está bien...\" 4  \"Dame tiempo.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15422150411862316812",
+    "prev_id": "110612643729123399",
+    "next_id": "22928265603157032515",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "¿Quieres ser adalid? Una pena. Orvas Dren NO quiere que seas adalid. Y muy pocos consejeros estarían dispuestos a arriesgarse a la desaprobación del señor Dren. Pero tu elocuente pasión, tu exquisita vulnerabilidad, me lleva a arriesgarlo todo, y desafiar a Orvas Dren. Sí, dulzura, te nombraré adalid. Pero tengo algo que pedirte...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22928265603157032515",
+    "prev_id": "15422150411862316812",
+    "next_id": "225594024133316094",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ser adalid? Una pena. Orvas Dren NO quiere que seas adalid. Y muy pocos consejeros estarían dispuestos a arriesgarse a la desaprobación del señor Dren. Pero tu elocuente pasión, tu exquisita vulnerabilidad, me lleva a arriesgarlo todo, y desafiar a Orvas Dren. Sí, dulzura, te nombraré adalid. Pero tengo algo que pedirte...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "225594024133316094",
+    "prev_id": "22928265603157032515",
+    "next_id": "2089622807173174404",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ser adalid? Una pena. Orvas Dren NO quiere que seas adalid. Y muy pocos consejeros estarían dispuestos a arriesgarse a la desaprobación del señor Dren. Pero si fueses a darme un pequeño obsequio de 1000 draques, lo podría reconsiderar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das a Curio 1000 draques.\" 1  \"Te haces el remolón.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2089622807173174404",
+    "prev_id": "225594024133316094",
+    "next_id": "531111061937410765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un adalid es un jefe de guerra de una Gran Casa. Es una tradición ancestral, rara vez utilizada en los tiempos modernos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un adalid.\" 6 \"Cuentas tu historia y pides ser confirmado adalid.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "531111061937410765",
+    "prev_id": "2089622807173174404",
+    "next_id": "191131769214728819",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Por qué te respaldaría como adalid para la Casa Hlaalu? Oí que estuviste involucrado en la muerte de un consejero Hlaalu. Eso te incapacita. Me temo que me hace imposible considerarte para el puesto de adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "crassius curio",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_BeroHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "191131769214728819",
+    "prev_id": "531111061937410765",
+    "next_id": "18731201151662915779",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Por qué te respaldaría como adalid para la Casa Hlaalu? Oí que estuviste involucrado en la muerte de un consejero Hlaalu. Eso te incapacita. Me temo que me hace imposible considerarte para el puesto de adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "nevena ules",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_BeroHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18731201151662915779",
+    "prev_id": "191131769214728819",
+    "next_id": "22238072265214663",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Por qué te respaldaría como adalid para la Casa Hlaalu? Oí que estuviste involucrado en la muerte de un consejero Hlaalu. Eso te incapacita. Me temo que me hace imposible considerarte para el puesto de adalid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "velanda omani",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_BeroHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22238072265214663",
+    "prev_id": "18731201151662915779",
+    "next_id": "12539152942686815264",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. Te has ganado el respaldo del consejo al completo. Tengo que felicitarte por tu hábil manejo de Orvas Dren. Para ser confirmado adalid, vuelve a ver a Crassius Curio. Él tiene ahora el Cinturón del adalid. Un símbolo de tu nuevo título.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_CurioHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12539152942686815264",
+    "prev_id": "22238072265214663",
+    "next_id": "31836310361729330407",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te he confirmado como adalid de la Casa Hlaalu. Ahora tienes que convencer a los demás consejeros Hlaalu. Una vez acepten todos, vuelve a hablar con Crassius Curio. Te dará tu título y el Cinturón del adalid, un símbolo de tu puesto.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31836310361729330407",
+    "prev_id": "12539152942686815264",
+    "next_id": "14934261861041514041",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un adalid es un campeón de la Casa elegido en tiempos de guerra. El deber del adalid es liderar e inspirar a las Grandes Casas contra sus enemigos. Sólo los consejeros de una Gran Casa pueden votar a un adalid, y el voto debe ser unánime. Por ejemplo, para que el consejo Hlaalu pueda elegir un adalid, todos los consejeros Hlaalu tendrían que estar de acuerdo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14934261861041514041",
+    "prev_id": "31836310361729330407",
+    "next_id": "1522865202890528796",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has encontrado, y eso significa que eres ingenioso. Sí, te votaré como adalid. Pero mi voto sólo no significa nada. Yngling es un tonto. Puedes sobornarle o matarle. Crassius Curio es un hombre de pasión, y puede ser manipulado. Pero Velanda y Nevena son criaturas de Orvas Dren, y no harán nada sin su aprobación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal B6_BeroHort 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1522865202890528796",
+    "prev_id": "14934261861041514041",
+    "next_id": "13346986274677319",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un adalid es el jefe de una Gran Casa en tiempos de guerra.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un adalid.\" 1 \"Cuentas tu historia y pides ser confirmado adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13346986274677319",
+    "prev_id": "1522865202890528796",
+    "next_id": "23531128391573628022",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has matado a uno de los consejeros, %PCName. Me aseguraré de que tu petición para ser adalid de la Casa Hlaalu sea pospuesta. Indefinidamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "dram bero",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23531128391573628022",
+    "prev_id": "13346986274677319",
+    "next_id": "1599294142758013350",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has matado a uno de los consejeros, %PCName. Me aseguraré de que tu petición para ser adalid de la Casa Hlaalu sea pospuesta. Indefinidamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "crassius curio",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1599294142758013350",
+    "prev_id": "23531128391573628022",
+    "next_id": "621010730306702903",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has matado a uno de los consejeros, %PCName. Me aseguraré de que tu petición para ser adalid de la Casa Hlaalu sea pospuesta. Indefinidamente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "velanda omani",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "621010730306702903",
+    "prev_id": "1599294142758013350",
+    "next_id": "25257133392311413131",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya que todo el mundo está de acuerdo, ahora eres el adalid, ¿correcto? ¿Adalid de la Casa Hlaalu? Creo que deberías hablar con Crassius Curio de nuevo. ¿Algo sobre un cinturón que confirme tu título?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_CurioHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25257133392311413131",
+    "prev_id": "621010730306702903",
+    "next_id": "17321285041454910260",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he dado mi voto, %PCName. No es necesario que sigas preguntándome sobre el tema. Ve a hablar con los demás consejeros y consigue sus votos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17321285041454910260",
+    "prev_id": "25257133392311413131",
+    "next_id": "16740301221458726694",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No lo sé. ¿No tenemos ya un adalid? Si no, quizás podamos encontrar uno en algún lugar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16740301221458726694",
+    "prev_id": "17321285041454910260",
+    "next_id": "2860321710148635724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Sí. Quieres ser adalid. Claro. Creo que es una buena idea. Serás un adalid muy especial. ¿Está bien así? ¿Tengo que decir algo oficial? Aquí. Qué tal... 'En nombre de la Casa Hlaalu, por la presente digo que eres un adalid. De esta casa... la Casa Hlaalu.' Espero que sirva. Una vez todos los consejeros accedan, asegúrate de ir a ver a Crassius Curio.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Orvas Dren Druglord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2860321710148635724",
+    "prev_id": "16740301221458726694",
+    "next_id": "13695191082559529787",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Oh. Sí. Sí, Sera %PCName. ¿Lo de adalid, correcto? Dijeron, si sabía lo que era bueno para mí, haría lo que tu pidieses. Así que. ¿Quieres ser un adalid? Te hago un adalid. Te voto. Eso es todo lo que tengo que hacer, ¿verdad? Una vez todos los consejeros accedan, asegúrate de ir a ver a Crassius Curio.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13695191082559529787",
+    "prev_id": "2860321710148635724",
+    "next_id": "1980088711874710087",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Oh. Sí. Sí, Sera %PCName. ¿Lo de adalid, correcto? Dijeron, si sabía lo que era bueno para mí, haría lo que tu pidieses. Así que. ¿Quieres ser un adalid? Te hago un adalid. Te voto. Eso es todo lo que tengo que hacer, ¿verdad? Una vez todos los consejeros accedan, asegúrate de ir a ver a Crassius Curio.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_DrenHortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1980088711874710087",
+    "prev_id": "13695191082559529787",
+    "next_id": "625821736798814632",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Oh. Sí. Sí, Ser %PCName. ¿Lo de adalid, correcto? Dijeron, si sabía lo que era bueno para mí, haría lo que tu pidieses. Así que. ¿Quieres ser un adalid? Te hago un adalid. Te voto. Eso es todo lo que tengo que hacer, ¿verdad? Una vez todos los consejeros accedan, asegúrate de ir a ver a Crassius Curio.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "625821736798814632",
+    "prev_id": "1980088711874710087",
+    "next_id": "5360117051633424833",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oh. Oh. Sí. Sí, Ser %PCName. ¿Lo de adalid, correcto? Dijeron, si sabía lo que era bueno para mí, haría lo que tu pidieses. Así que. ¿Quieres ser un adalid? Te hago un adalid. Te voto. Eso es todo lo que tengo que hacer, ¿verdad? Una vez todos los consejeros accedan, asegúrate de ir a ver a Crassius Curio.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_DrenHortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5360117051633424833",
+    "prev_id": "625821736798814632",
+    "next_id": "2975127806212145794",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esa es una historia muy extraña, con todas las estrellas y profecías. No estoy seguro de lo que me estás preguntando. Quizás debieras hablar con uno de mis asesores, Orvas Dren. Es el dueño de una plantación en las Islas Ascadian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2975127806212145794",
+    "prev_id": "5360117051633424833",
+    "next_id": "3201368502433024143",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Esa es una historia muy extraña, con todas las estrellas y profecías. No estoy seguro de lo que me estás preguntando. Quizás debieras hablar con uno de mis asesores, Orvas Dren. Es el dueño de una plantación en las Islas Ascadian.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_UlesHort\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3201368502433024143",
+    "prev_id": "2975127806212145794",
+    "next_id": "230349172133713927",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No entiendo nada en absoluto. ¿Qué es eso de estrellas y una profecía? No, no me lo cuentes otra vez. No sé por qué quieres ser un adalid. Es todo muy confuso. Quizás debería hablar con los demás consejeros. Y mis asesores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "230349172133713927",
+    "prev_id": "3201368502433024143",
+    "next_id": "3797322842762124949",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevena ules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que es algún tipo de jefe de guerra. ¿Por qué estás interesado?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un adalid.\" 1 \"Cuentas tu historia y pides ser confirmado adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3797322842762124949",
+    "prev_id": "230349172133713927",
+    "next_id": "238725988673325946",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy muy preocupada por lo que he oído sobre ti. Oí que estuviste involucrado en la muerte de un consejero Hlaalu. Quieres que te nombre adalid de nuestra casa, pero bajo estas desafortunadas circunstancias, no le veo posibilidad alguna.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "crassius curio",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "238725988673325946",
+    "prev_id": "3797322842762124949",
+    "next_id": "187442673414919291",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy muy preocupada por lo que he oído sobre ti. Oí que estuviste involucrado en la muerte de un consejero Hlaalu. Quieres que te nombre adalid de nuestra casa, pero bajo estas desafortunadas circunstancias, no le veo posibilidad alguna.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "dram bero",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "187442673414919291",
+    "prev_id": "238725988673325946",
+    "next_id": "21162107463182820603",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy muy preocupada por lo que he oído sobre ti. Oí que estuviste involucrado en la muerte de un consejero Hlaalu. Quieres que te nombre adalid de nuestra casa, pero bajo estas desafortunadas circunstancias, no le veo posibilidad alguna.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "nevena ules",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21162107463182820603",
+    "prev_id": "187442673414919291",
+    "next_id": "31803312893512994",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los miembros del Consejo Hlaalu están de acuerdo. Eres adalid de la Casa Hlaalu. Sólo necesitas hablar con Crassius Curio de nuevo para confirmar tu nuevo título.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_CurioHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_UlesHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_YnglingHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31803312893512994",
+    "prev_id": "21162107463182820603",
+    "next_id": "19157251581462723365",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he nombrado adalid. ¿No es suficiente?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_OmaniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19157251581462723365",
+    "prev_id": "31803312893512994",
+    "next_id": "6375278122427729082",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un adalid es un campeón elegido en tiempos de guerra. Un deber del adalid es liderar e inspirar a las Grandes Casas en contra de sus enemigos. Sólo los consejeros de una Gran Casa pueden votar a un adalid y el voto debe ser unánime.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6375278122427729082",
+    "prev_id": "19157251581462723365",
+    "next_id": "2650372042780418329",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, %PCName. Acabo de tener noticias de la desafortunada muerte de Orvas Dren. Respecto a tu petición de ser nombrado adalid de la Casa Hlaalu... Creo que no habrá más demoras. Tienes mi voto, y estoy segura de que serás capaz de persuadir a los demás consejeros también. Una vez todos los consejeros accedan, vuelve a hablar con Crassius Curio. Él te dará el Cinturón del adalid.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Orvas Dren Druglord",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2650372042780418329",
+    "prev_id": "6375278122427729082",
+    "next_id": "26174304701773029154",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Por supuesto. ¿Deseabas ser nombrado adalid de la Casa Hlaalu? Dicho y hecho. Claro que, necesitarás recibir la confirmación de todos los demás consejeros Hlaalu. Aunque tengo toda confianza en tu habilidad para persuadirles. Una vez estén de acuerdo todos los consejeros, vuelve a hablar con Crassius Curio. Te dará el Cinturón del adalid.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26174304701773029154",
+    "prev_id": "2650372042780418329",
+    "next_id": "25160112192855811431",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Por supuesto. ¿Deseabas ser nombrado adalid de la Casa Hlaalu? Dicho y hecho. Claro que, necesitarás recibir la confirmación de todos los demás consejeros Hlaalu. Aunque tengo toda confianza en tu habilidad para persuadirles. Una vez estén de acuerdo todos los consejeros, vuelve a hablar con Crassius Curio. Te dará el Cinturón del adalid.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_DrenHortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25160112192855811431",
+    "prev_id": "26174304701773029154",
+    "next_id": "1904724387323138368",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esa historia que cuentas es muy interesante. Y el Luna-y-Estrella es un anillo impresionante. Creo que tu historia y tus credenciales son auténticas. Pero te contaré francamente que nunca te confirmaría como adalid sin la aprobación de Orvas Dren. Dependo de su mecenazgo, y no me arriesgaría a disgustarle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1904724387323138368",
+    "prev_id": "25160112192855811431",
+    "next_id": "163569434988320104",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Esa historia que cuentas es muy interesante. Y el Luna-y-Estrella es un anillo impresionante. Creo que tu historia y tus credenciales son auténticas. Pero te contaré francamente que nunca te confirmaría como adalid sin la aprobación de Orvas Dren. Dependo de su mecenazgo, y no me arriesgaría a disgustarle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal \"B6_OmaniHort\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "163569434988320104",
+    "prev_id": "1904724387323138368",
+    "next_id": "88136886909229306",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esa historia que cuentas es muy interesante. Y tu Luna-y-Estrella es un anillo impresionante. Desafortunadamente estoy muy ocupada en este momento. Necesitaré consultar con mis colegas, pero tendré muy en cuenta este asunto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "88136886909229306",
+    "prev_id": "163569434988320104",
+    "next_id": "2370273771553517900",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "velanda omani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un título otorgado a un jefe de guerra entre las Grandes Casas. ¿Por qué te interesa?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Choice \"Preguntas cómo se elige un adalid.\" 1 \"Cuentas tu historia y pides ser confirmado como adalid.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2370273771553517900",
+    "prev_id": "88136886909229306",
+    "next_id": "1156729050217751851",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el adalid de la Casa Hlaalu. ¿Qué necesitas de mí?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1156729050217751851",
+    "prev_id": "2370273771553517900",
+    "next_id": "42633002246817969",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te daré todo mi apoyo, %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_DrenHortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42633002246817969",
+    "prev_id": "1156729050217751851",
+    "next_id": "304685932110689248",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pensé que estábamos de acuerdo en que te encargarías por mí. Puedes nombrarte adalid ahora. Sé estricto e inflexible. Nevena Ules y Velanda Omani se desmoronarán. La influencia que aún tenga, la usaré.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal B6_DrenHortator 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "304685932110689248",
+    "prev_id": "42633002246817969",
+    "next_id": "1418519662163017603",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esa es la peor historia que he oído nunca. ¿Qué te hace pensar que me importan estas profecías? Si eres el elegido, ¿por qué tienes que venir a mí? ¿Por qué no eres ya adalid, eh? Creo que ya me has hecho perder demasiado tiempo. Adiós.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1418519662163017603",
+    "prev_id": "304685932110689248",
+    "next_id": "2705720037888411711",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Durante mucho tiempo he creído que era un error dar la espalda a los viejos dioses. Quizás Azura está contigo después de todo. Y quizás no. Te diré que he hablado con Dagoth Ur. Me prometió lo mismo. Que expulsará a los forasteros de nuestras tierras. Pero no soy de los que ignoran tal oportunidad ni de los que se meten en líos frotando las dos caras de una moneda. Si eres un %PCRace de tu mundo soy tu aliado. Le diré a Velanda Omani y a Nevena Ules que te respalden como adalid de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal B6_DrenHortator 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2705720037888411711",
+    "prev_id": "1418519662163017603",
+    "next_id": "7169287872980015922",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres paz? ¿Como la paz del sepulcro que hemos tenido desde que el Tribunal nos traicionó y firmó el Armisticio? Dagoth Ur me ha hecho una oferta mejor. La Sexta Casa volverá a emerger y aplastará a el Imperio y a esos atildados hipócritas en el Tribunal. Pero basta de hablar. Sé que ahora eres mi enemigo, y tienes que morir con el resto de demonios foráneos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nModDisposition -50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7169287872980015922",
+    "prev_id": "2705720037888411711",
+    "next_id": "1591816992796315541",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Así que has estado metiendo las narices en lugares que no deberías, eh? Ya veo. Si el título de adalid es todo lo que quieres, tuyo es. No me costará nada. Me aseguraré que Nevena Ules y Velanda Omani entiendan exactamente de qué lado estamos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      }
+    ],
+    "script_text": "Journal B6_DrenHortator 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1591816992796315541",
+    "prev_id": "7169287872980015922",
+    "next_id": "25900322532069326821",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien, ¿qué quieres entonces?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25900322532069326821",
+    "prev_id": "1591816992796315541",
+    "next_id": "13995396844620528",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que quieres ser adalid de la Casa Hlaalu. Y has venido a mí. Muestras una sabiduría inusual en un extranjero. ¿Pero para qué te sirve el título de adalid? ¿Por qué quieres ser adalid?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_drenblackmail",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Cuentas tu historia y pides ser confirmado adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Para derrotar a Dagoth Ur y proteger Morrowind del Imperio.\" 2 \"Tengo unos papeles que creo que deberías ver.\" 4 \"No te importa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13995396844620528",
+    "prev_id": "25900322532069326821",
+    "next_id": "2598230672421517515",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que quieres ser adalid de la Casa Hlaalu. Y has venido a mí. Muestras una sabiduría inusual en un extranjero. ¿Pero para qué te sirve el título de adalid? ¿Por qué quieres ser adalid?",
+    "filters": [],
+    "script_text": "Choice \"Cuentas tu historia y pides ser confirmado adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Para derrotar a Dagoth Ur y proteger Morrowind del Imperio.\" 2 \"No te importa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2598230672421517515",
+    "prev_id": "13995396844620528",
+    "next_id": "2537347112881121228",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que quieres ser adalid de la Casa Hlaalu. Y has venido a mí. Muestras una sabiduría inusual en un extranjero. ¿Pero para qué te sirve el título de adalid? ¿Por qué quieres ser adalid?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_drenblackmail",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Cuentas tu historia y pides ser confirmado adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Tengo unos papeles que creo que deberías ver.\" 4 \"No te importa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2537347112881121228",
+    "prev_id": "2598230672421517515",
+    "next_id": "2690316738211220802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que quieres ser adalid de la Casa Hlaalu. Y has venido a mí. Muestras una sabiduría inusual en un extranjero. ¿Pero para qué te sirve el título de adalid? ¿Por qué quieres ser adalid?",
+    "filters": [],
+    "script_text": "Choice \"Cuentas tu historia y pides ser confirmado adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"No te importa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2690316738211220802",
+    "prev_id": "2537347112881121228",
+    "next_id": "7971145071337630401",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que fuiste nombrado adalid por la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_HlaaluHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7971145071337630401",
+    "prev_id": "2690316738211220802",
+    "next_id": "27784167642203728750",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay dos hombres con los que debes hablar. Orvas Dren en la Plantación Dren y Crassius Curio en Vivec.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27784167642203728750",
+    "prev_id": "7971145071337630401",
+    "next_id": "32217317781442828762",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, has sido nombrado adalid de la Casa Hlaalu. Espero que no tuvieses que hacer nada deshonroso para conseguir el título.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_RedoranHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32217317781442828762",
+    "prev_id": "27784167642203728750",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No conozco a ningún Hlaalu que pueda tratarte honorable y justamente. Sé que Crassius Curio, en Vivec, tiene algún grado de poder, aunque puede ser difícil tratar con él. Orvas Dren no es un miembro oficial de la Casa Hlaalu, pero al menos tiene más que influencia en el Consejo Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  }
+]

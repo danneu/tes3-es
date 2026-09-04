@@ -1,0 +1,104 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "aprendiz de los Espadas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18103192121783923995",
+    "prev_id": "",
+    "next_id": "32212141051164821657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquellos fueron los viejos buenos tiempos, ¿eh? Lo creas o no, una vez fui un aprendiz también. Pero eso fue hace MUUCHO tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32212141051164821657",
+    "prev_id": "18103192121783923995",
+    "next_id": "1010328727326818700",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Felicidades. Simplemente sigue tu camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1010328727326818700",
+    "prev_id": "32212141051164821657",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te asciendo al Rango de aprendiz, efectivo de inmediato. Y aquí tienes un pequeño regalo, dos pergaminos de hechizo. La Intervención Divina te devolverá al santuario imperial más cercano y la Intervención de Almsivi te llevará al  Templo más cercano. Son útiles para una rápida huida. No, no, %PCName. No me des las gracias. Estás haciendo un excelente trabajo. Ahora, sal de aquí y déjame leer.",
+    "filters": [],
+    "script_text": "Player->AddItem, \"sc_divineintervention\", 1\r\nPlayer->AddItem, \"sc_almsiviintervention\", 1\r\nJournal A1_4_MuzgobInformant 55"
+  }
+]

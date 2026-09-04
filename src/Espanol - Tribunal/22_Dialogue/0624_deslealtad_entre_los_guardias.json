@@ -1,0 +1,486 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "deslealtad entre los guardias",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31659248992245510913",
+    "prev_id": "",
+    "next_id": "119908176102382733",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por asistirme en identificar el riesgo de deslealtad entre los guardias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR08_Hlaalu",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "119908176102382733",
+    "prev_id": "31659248992245510913",
+    "next_id": "1515319115167534591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has dado evidencia sólida de la deslealtad entre los guardias. Ahora necesito que me ayudes a encontrar la evidencia de conspiración contra el rey Helseth entre los nobles Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1515319115167534591",
+    "prev_id": "119908176102382733",
+    "next_id": "2285517835287472448",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta es la letra de Ivulen Irano en la carta que encontraste. Él anota los turnos cuando Dralen, Aren e Irano son los únicos en la Sala del Trono. Creo que cambiaré los turnos para prevenir eso. Y los miraré de cerca. Un trabajo complicado, %PCName. Me has dado evidencia sólida de la deslealtad entre los guardias. Ahora necesito que me ayudes a encontrar la evidencia de conspiración contra el rey Helseth entre los nobles Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_Irano_note",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR07_Guard 100\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2285517835287472448",
+    "prev_id": "1515319115167534591",
+    "next_id": "259022840738889106",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La letra en la nota que encontraste es de Ivulen Irano. Él anota los turnos cuando Dralen, Aren e Irano son los únicos en la Sala del Trono. Creo que cambiaré los turnos para prevenir eso. Y los miraré de cerca. Un trabajo complicado, %PCName. Me has dado evidencia sólida de la deslealtad entre los guardias. Ahora necesito que me ayudes a encontrar la evidencia de conspiración contra el rey Helseth entre los nobles Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal TR07_Guard 100\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259022840738889106",
+    "prev_id": "2285517835287472448",
+    "next_id": "2228423445170918613",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que hablaste con Aleri Aren acerca de tus conexiones Hlaalu como sugirió Ivulen Irano, y Aleri Aren actuó como si no supiese de lo que estabas hablando. Tal vez tengas razón. Tal vez Aleri Aren estaba encubriendo a Ivulen Irano. Ve a ver si puedes encontrar más evidencias tangibles de deslealtad -- tal vez algo escrito. Ivulen Irano parece ser el eslabón débil. Mira cuidadosamente entre sus posesiones en el Cuartel de los guardias. Pero ten cuidado. Que no te vean, o te atacarán como a un ladrón común.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2228423445170918613",
+    "prev_id": "259022840738889106",
+    "next_id": "12491171362061518478",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que Ivulen Irano ha hecho un discurso memorizado y no muy sincero acerca del rey Helseth. Bueno, Ivulen Irano no es muy brillante. No es necesariamente evidencia de deslealtad. Pero sigue en ello. Puede haber más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12491171362061518478",
+    "prev_id": "2228423445170918613",
+    "next_id": "3202625736197012452",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. Esta copia de 'La Lengua Común' que has encontrado entre las cosas de Irano ciertamente es una fuente creíble de rumores concernientes a la  muerte del rey Llethan. Pero no necesariamente evidencia de deslealtad entre los guardias. Esperaría que los guardias trajeran estas cosas a mi atención. Pero no son inteligentes y tal vez no se den cuenta de lo tonto que es el escuchar rumores.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_commontongue_irano",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3202625736197012452",
+    "prev_id": "12491171362061518478",
+    "next_id": "152712966473895580",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado alguna evidencia de deslealtad entre los guardias?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "152712966473895580",
+    "prev_id": "3202625736197012452",
+    "next_id": "2216922178153614886",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No confío en ninguno de los anteriores guardias del rey: Evo Othreloth, Ivulen Irano, y Aleri Aren. Ninguno de ellos es particularmente inteligente. No tan estúpidos para admitir traición. Pero tal vez no tan inteligentes como para esconder evidencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Choice \"Me encargaré de ello.\" 1 \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2216922178153614886",
+    "prev_id": "152712966473895580",
+    "next_id": "32082166621918115704",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es TU criterio lo que estoy probando, no el mío. Habla tú con ellos. Forma tus propias conclusiones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": "Choice \"Me encargaré de ello.\" 1 \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32082166621918115704",
+    "prev_id": "2216922178153614886",
+    "next_id": "1013194036109162",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya veo. Espero que reconsideres. Es mucho más seguro si el rey te considera una persona leal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1013194036109162",
+    "prev_id": "32082166621918115704",
+    "next_id": "277225958307892082",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Si encuentras evidencia de deslealtad entre los guardias, tráemela.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TR07_Guard 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "277225958307892082",
+    "prev_id": "1013194036109162",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He cambiado a muchos de los guardias antiguos del rey por gente de mayor confianza. Pero tuve que mantener a los guardias con más experiencia, y no puedo estar seguro de su lealtad. Haremos como si quisieras unirte a la Guardia Real. Esa es tu excusa para hablar con los guardias, acaramelándolos, y buscando evidencia de deslealtad. Si encuentras la mínima evidencia de traición, dame informe. No tomes ninguna acción. Sólo repórtate a mí y yo decidiré la acción a tomar.",
+    "filters": [],
+    "script_text": "Choice \"Me encargaré de ello.\" 1 \"No me interesa.\" 2 \"Pregunta sobre ciertos guardias.\" 3"
+  }
+]
