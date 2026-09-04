@@ -273,7 +273,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Toma este libro, \"El Camino del Peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. Debo advertirte de que mientras que la mayoría de éstas son sencillas, las peregrinaciones de la Puerta Espiritual y la del Hombre Rubicundo son más difíciles. Puede que quieras hacerlas las últimas.",
+    "text": "Toma este libro, \"El Camino del Peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. Debo advertirte de que mientras que la mayoría de estas son sencillas, las peregrinaciones de la Puerta Espiritual y la del Hombre Rubicundo son más difíciles. Puede que quieras hacerlas las últimas.",
     "filters": [],
     "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Entrada Cueva Koal\"\r\nShowMap \"Campos de Kummu\""
   },

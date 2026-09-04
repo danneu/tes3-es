@@ -73,7 +73,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te dí la llave. Estoy arriesgando mi trabajo por ésto, si no mi vida. ¿Qué más quieres?",
+    "text": "Te dí la llave. Estoy arriesgando mi trabajo por esto, si no mi vida. ¿Qué más quieres?",
     "filters": [
       {
         "index": 0,
@@ -109,7 +109,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "De acuerdo, de acuerdo. Te lo diré porque confío en ti. Toma esta llave. Hay un libro de registros en el baúl de Odral Helvi, en el segundo piso. ¡Que Stendar tenga piedad de mí si alguien se entera de ésto.",
+    "text": "De acuerdo, de acuerdo. Te lo diré porque confío en ti. Toma esta llave. Hay un libro de registros en el baúl de Odral Helvi, en el segundo piso. ¡Que Stendar tenga piedad de mí si alguien se entera de esto.",
     "filters": [],
     "script_text": "Player->AddItem key_odral_helvi 1\r\nSet givenKey to 1\r\nJournal HR_CalderaCorrupt 30"
   },
@@ -301,7 +301,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vete a otro sitio con tus acusaciones. No tengo tiempo para ésto. Buen día, %PCRace.",
+    "text": "Vete a otro sitio con tus acusaciones. No tengo tiempo para esto. Buen día, %PCRace.",
     "filters": [],
     "script_text": "Goodbye"
   },

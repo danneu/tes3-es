@@ -94,7 +94,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Te has librado de él, y a la vista de toda la plebe local? ¡Bien hecho, pequeña abominación! Por tus esfuerzos, toma ésto. Es un amuleto que te permitirá volver a Ashmelech cuando lo necesites. Es posible que tenga futuros incentivos para ti. Deberías ser capaz de librar a este mundo de un gran número de los del clan Berne y el Quarra. Ahora vete.",
+    "text": "¿Te has librado de él, y a la vista de toda la plebe local? ¡Bien hecho, pequeña abominación! Por tus esfuerzos, toma esto. Es un amuleto que te permitirá volver a Ashmelech cuando lo necesites. Es posible que tenga futuros incentivos para ti. Deberías ser capaz de librar a este mundo de un gran número de los del clan Berne y el Quarra. Ahora vete.",
     "filters": [
       {
         "index": 0,
@@ -428,7 +428,7 @@
         }
       }
     ],
-    "script_text": "Journal \"VA_VampHunter\" 10\r\n\"ano vando\"->enable\r\nChoice \"Mataré a éste cazavampiros para que todos lo vean.\" 1 \"No haré ésto por ti.\" 2"
+    "script_text": "Journal \"VA_VampHunter\" 10\r\n\"ano vando\"->enable\r\nChoice \"Mataré a este cazavampiros para que todos lo vean.\" 1 \"No haré esto por ti.\" 2"
   },
   {
     "type": "DialogueInfo",
