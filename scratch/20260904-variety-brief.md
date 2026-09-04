@@ -3,7 +3,9 @@
 Shared instructions for the agents that rewrite a batch (ROADMAP pass 5,
 DECISIONS 39). A batch is a JSON list of items with `type`, `id`, `field`,
 `en` (the English original), `es` (the current Spanish), `flags` (the
-peninsular usages found in `es`) and `meta` (speaker, topic, book title).
+peninsular usages found in `es`), `protect` (the phrases that must survive
+verbatim), `twins` (other entries whose English is the very same, with
+their current Spanish) and `meta` (speaker, topic, book title).
 The output is a JSON list of `{type, id, field, es_new, note}`; `note` is
 empty unless the choice was non-obvious or something deliberately stays.
 
@@ -23,8 +25,17 @@ voseo.
 - Every item in `flags`, and nothing else unless a flagged change forces it
   (agreement, a clitic, word order). Do not "improve" unflagged prose; that
   is pass 6. Do not touch names, proper nouns or the English.
-- When `en` is empty (the English could not be aligned), work from the
-  Spanish alone and preserve its meaning exactly.
+- When `en` is empty (the English could not be aligned), when a pronoun's
+  referent is unclear, or when a word could mean two things ("got" as
+  received, understood or caught), run `just ctx DialogueInfo <id>` before
+  deciding. It prints the speaker, the topic, the filters that make the
+  line fire, the whole journal of any quest the filters name, the
+  neighbouring lines and the candidate English lines for an unaligned
+  entry. Work from the Spanish alone only after that still leaves the
+  meaning open, and then preserve the meaning exactly.
+- `twins` lists the other entries that say the very same thing in English.
+  If their Spanish already reads well and neutral, match it; if you rewrite
+  differently on purpose, say why in `note`.
 - No calques (GUIDELINES "No calques", DECISIONS 40). A flagged fix may
   restructure the clause it sits in: turn an English passive active
   ("fuimos tomados por sorpresa" -> "nos tomaron por sorpresa"), reorder,
@@ -41,22 +52,34 @@ voseo.
   "márchense", "mirad" -> "miren". If the English addresses one person and
   the upstream pluralized by mistake, use the singular tú form instead and
   say so in `note`.
-- coger: tomar (take an item, take a road or a silt strider, take payment),
-  agarrar (grab, seize physically), llevarse (take away, help yourself),
-  recoger (pick up from the ground), atrapar/capturar (catch), apoderarse
-  de (seize power, seize goods by force), sorprender (catch someone doing
-  something). "cogido" as caught -> atrapado. Sometimes the natural line has
-  no verb at all ("coge el zancador a Gnisis" -> "ve a Gnisis en zancador"):
-  that is allowed.
-- vale (interjection) -> está bien, de acuerdo, bueno, bien; "¿vale?" ->
-  "¿de acuerdo?" or "¿sí?"; "vale la pena" and "no vale nada" stay.
+- coger, by sense (read the English, then pick; tomar is NOT the default):
+  something handed over ("Here, take this") -> bare "Toma" / "Ten", never
+  "Toma, agarra X"; taking a thing off a person, or by threat -> quitarle;
+  ore, goods, water out of a mine, ship or well -> sacar; carrying off,
+  helping yourself, taking away -> llevarse; keeping what one is given or
+  owed -> quedarse con; a physical grab -> agarrar; picking up from the
+  ground -> recoger; catching a person or animal -> atrapar; catching
+  someone in the act -> sorprender; catching an illness (plain speech) ->
+  agarrar, (expository) -> contraer; a road, a bridge, a silt strider, a
+  boat, payment -> tomar, or no verb at all ("ve a Gnisis en zancador").
+  "cogido" as caught -> atrapado.
+- vale and other "okay/right" words, by what the line is doing: conceding
+  or agreeing ("Okay, okay", "Fine") -> "está bien"; opening or recapping
+  ("Okay, so here is the plan") -> "bueno"; marking something finished
+  ("There.", "Right, done") -> "listo" / "bien"; resuming a condition
+  ("Right. As I was saying") -> "bien"; the tag "right?" / "okay?" asking
+  for confirmation -> "¿verdad?" / "¿no?", and only a real request for
+  consent -> "¿de acuerdo?"; sarcastic "Yeah. Right." -> "Sí. Claro.";
+  "vale la pena" and "no vale nada" stay.
 - venga (interjection) -> vamos, anda, ya ("ándale" is too Mexican);
-  enfadar -> enojar, molestar; apetecer -> antojarse, tener
-  ganas de; chaval -> muchacho, chico; tío/tía as address -> amigo,
-  hombre, or drop it; echar de menos -> extrañar; pillar -> atrapar,
-  agarrar, entender (as "get it"); pasta as money -> dinero, oro (only if
-  it is money; the alchemical "pasta" stays); the rest of the list and its
-  suggested replacements is `variety-lexicon.tsv`.
+  "Go." as a dismissal -> "Anda" / "Ve", not "Vamos"; enfadar -> enojar,
+  molestar; apetecer -> antojarse, tener ganas de; chaval -> muchacho,
+  chico ("little buddy" said to a peer -> "amiguito", not "muchachito");
+  tío/tía as address -> amigo, hombre, or drop it; "those guys" -> "esos
+  tipos" ("tipa" for "gal"); echar de menos -> extrañar; pillar ->
+  atrapar, agarrar, entender / captar (as "get it"); pasta as money ->
+  dinero, oro (only if it is money; the alchemical "pasta" stays); the rest
+  of the list and its suggested replacements is `variety-lexicon.tsv`.
 - Register: if `es` reads archaic on purpose (a prayer, a quoted scripture
   inside plain text), keep that passage's vosotros/vos and write
   "keeps archaic register: <why>" in `note`. Ordinary NPCs, guards,
@@ -67,11 +90,13 @@ voseo.
 - Placeholders: %PCName, %PCRace, %PCClass, %PCRank, %Name, %Race,
   %Class, %Faction, %Rank, %Cell, %NextPCRank and any other %Token, exactly
   as many as before.
-- Topic links: every dialogue topic phrase present in `es` must remain in
-  `es_new`, same spelling and accents, any case. If you are not sure whether
-  a phrase is a topic, keep it verbatim. Typical topics: place names, item
-  names, "un poco de consejo", "servicios", "trabajo", "pequeña secreta",
-  "Nerevarine", faction and rank words.
+- Topic links and place names: the item's `protect` list holds every
+  Dialogue topic id and Cell name that occurs in `es`. Each one must remain
+  in `es_new` with the same spelling and accents (any case). The list is
+  computed, not a hint: if it names a phrase, keep the phrase. Anything you
+  suspect is a topic but is not listed, keep verbatim too. Typical topics:
+  place names, item names, "un poco de consejo", "servicios", "trabajo",
+  "pequeña secreta", "Nerevarine", faction and rank words.
 - Markup in books: <BR>, <DIV>, <FONT>, <IMG>, \r\n, same count and order.
 - Deliberate flavor: slurred, hissing or dialect speech, "sí?" tics of
   Khajiit and Argonian speakers, and in-fiction misspellings stay.

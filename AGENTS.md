@@ -19,6 +19,7 @@ append-only, never edit an old entry), `README.md` (tools).
     just typecheck                  # 0 mismatches
     just variety                    # peninsular usages left (pass 5)
     just en <type> <id>             # the English of a record
+    just ctx <type> <id>            # all the context for one record
     just batch-extract / batch-apply    # reviewed-batch round trip
 
 Topic ids only through `scripts/rename_topic.py`, cell names through
@@ -36,6 +37,11 @@ are never edited by a script.
   it for any pass that edits many records against a written spec; write
   the pass's brief in `scratch/` first (`scratch/20260904-variety-brief.md`
   is the model). The loop is described in README.md.
+- Before translating or reviewing any record whose context is not obvious,
+  run `just ctx <type> <id>`: it prints the English and Spanish, the speaker,
+  the topic, the decoded filters, the journal of any quest they name, the
+  neighbouring lines, the entries with identical English, and the topic ids
+  and cell names the Spanish must keep verbatim.
 - Judgment calls go to the owner one at a time, with a recommendation and
   the option rejected. When the English settles a question, fix it; do not
   defer to the upstream majority or to a later pass.

@@ -44,6 +44,8 @@ is free-form text for people, not something the scripts read. Notes live only in
 
     just align                # tmp/aligned.tsv: English vs Spanish, one row per field
     just en [<type>] <id>     # English and Spanish text of one record, field by field
+    just ctx [<type>] <id>    # all the context for one record: speaker, topic, filters,
+                              # journal, neighbours, twins, phrases to keep verbatim
     just glossary-candidates  # English names with more than one Spanish rendering
     just lint                 # records that disagree with glossary.tsv
     just lint-fix --dry-run   # rewrite those records' name fields to the glossary form
@@ -62,9 +64,23 @@ is free-form text for people, not something the scripts read. Notes live only in
 
 `en` reads `tmp/aligned.tsv` and runs `just align` first if it is missing;
 type and id are matched case-insensitively, and with the type left out every
-record with that id is shown. `align` needs the English masters; it reads
-them from `$MW_DATA`, which defaults to the GOG install path in the
-justfile. `lint-fix` only touches `name`, never prose, and skips a name that would pass
+record with that id is shown. `ctx` takes the same arguments and is the one
+call to make before judging a line: on top of the English and Spanish it
+prints the plugin files that hold the record (and their text when the copies
+disagree), and for a DialogueInfo the speaker and their race, class, faction
+and cell, the Dialogue topic and its type, every filter decoded to a line,
+the result script, the whole journal of any quest a filter names, the
+previous and next entry of the topic, the entries whose English is identical
+(marked `SAME` where the Spanish already matches), and `protect`: the topic
+ids and cell names occurring in the Spanish, which a rewrite must keep
+verbatim. `--full` prints long book text whole, `--no-twins` skips the
+corpus scan (its index is cached in `tmp/`). `align` needs the English
+masters; it reads them from `$MW_DATA`, which defaults to the GOG install
+path in the justfile. Its table also carries a `match` column: DialogueInfo
+entries whose id the Spanish plugins regenerated are matched by topic and
+filter signature instead (`scripts/align.py` documents the fallback), and
+what stays unmatched is listed in `tmp/aligned.candidates.tsv`, which `ctx`
+offers as candidates. `lint-fix` only touches `name`, never prose, and skips a name that would pass
 the 31 characters the engine shows, listing it for a hand edit;
 `glossary-fix.tsv` names the Spanish words each term retired.
 `sentence_case.py` and `demonyms.py` are the two halves of the casing pass
@@ -83,7 +99,10 @@ names the records that deliberately keep the archaic vosotros register.
 It only reports; nothing is rewritten. `batch-extract` turns that report into
 the JSON batches the variety migration is translated in -- one object per
 flagged field, with the English, the current Spanish, the flags and the
-speaker or book it belongs to -- and `batch-apply` writes the translated
+speaker or book it belongs to, plus `protect` (the topic ids and cell names
+the rewrite must keep verbatim, the same list `ctx` prints) and `twins` (the
+other entries with identical English and their current Spanish) -- and
+`batch-apply` writes the translated
 batch back into every plugin copy of each record, refusing the whole batch
 if an item drops a `%Placeholder`, a book tag, a topic link, or still reads
 peninsular (`scripts/batch.py` documents the checks). `.claude/workflows/translate-batches.js` is the reviewed-batch loop the

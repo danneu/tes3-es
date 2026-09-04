@@ -11,7 +11,7 @@ Usage:
         a JSON list, one object per group:
 
             {"type", "id", "field", "en", "es", "flags": ["category:match"],
-             "meta": {...}}
+             "protect": [...], "twins": [{"id", "es"}], "meta": {...}}
 
         "es" is the field's current Spanish text in src/. `meta.copies` says
         how many plugin files hold the id when more than one does, and
@@ -22,7 +22,16 @@ Usage:
         does not cover the field, which it does not for a record whose id
         differs between the English and Spanish plugins. "flags"
         lists the distinct "category:match" pairs the report holds for the
-        group, in the order they occur in the text. "meta" carries what a
+        group, in the order they occur in the text.
+
+        "protect" lists the Dialogue topic ids and Cell names that occur in
+        "es" whole-word: engine identifiers the rewrite has to keep verbatim
+        or the hyperlink and the map break (see protect.py). "twins" lists
+        the other DialogueInfo entries whose English is the very same, with
+        their current Spanish, so the same line does not drift apart in two
+        places; both are empty lists when there is nothing to say.
+
+        "meta" carries what a
         translator needs to judge register: for DialogueInfo the speaker,
         race, class, faction and cell, the Dialogue topic the entry lives
         under and its dialogue_type; for Book the item name.
@@ -74,6 +83,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import protect  # noqa: E402
 import spell  # noqa: E402
 import variety  # noqa: E402
 
@@ -224,6 +234,23 @@ def read_aligned(path):
     return out
 
 
+def english_twins(aligned):
+    """English dialogue line -> the entry ids that share it (two or more)."""
+    groups = {}
+    for (rtype, rid, field), en in aligned.items():
+        if rtype == "DialogueInfo" and field == "text" and en.strip():
+            groups.setdefault(en, []).append(rid)
+    return {k: v for k, v in groups.items() if len(v) > 1}
+
+
+def twins_of(rtype, rid, en, groups, said):
+    """[{"id", "es"}] for the other entries that say the same in English."""
+    if rtype != "DialogueInfo" or not en.strip():
+        return []
+    return [{"id": other, "es": said.get(other, "")}
+            for other in groups.get(en, ()) if other != rid]
+
+
 def read_ids(path):
     ids = set()
     with open(path, encoding="utf-8") as f:
@@ -299,6 +326,7 @@ def extract(args):
     skip = variety.read_skip(args.skip if args.skip else variety.DEF_SKIP)
     lexicon = variety.read_lexicon(args.lexicon)
     aligned = read_aligned(args.aligned)
+    same_en = english_twins(aligned)
     types = set(args.types.split(",")) if args.types else None
     only = read_ids(args.ids) if args.ids else None
 
@@ -308,14 +336,20 @@ def extract(args):
 
     found = collections.OrderedDict()  # (type, id) -> [record, ...]
     topics = {}                        # (type, id) -> (topic id, topic type)
+    vocab = protect.Vocabulary()       # what a rewrite must keep verbatim
+    said = {}                          # DialogueInfo id -> current Spanish
     topic_id = topic_type = None
     last_path = None
     for path, rec in load_src(args.src_dirs):
         if path != last_path:
             topic_id = topic_type = None
             last_path = path
+        vocab.add(rec)
         if rec.get("type") == "Dialogue":
             topic_id, topic_type = rec.get("id"), rec.get("dialogue_type")
+        elif rec.get("type") == "DialogueInfo":
+            said.setdefault(str(rec.get("id") or "").lower(),
+                            rec.get("text") or "")
         key = rec_key(rec)
         if key not in by_record or "DELETED" in str(rec.get("flags", "")):
             continue
@@ -349,13 +383,16 @@ def extract(args):
             meta = meta_for(rec, *topics[key], len(recs))
             if len({t for t in texts if t is not None}) > 1:
                 meta["copies_disagree"] = True
+            en = aligned.get((rtype, rid, field), "")
             out.append({
                 "type": rtype,
                 "id": rec.get("id", rid),
                 "field": field,
-                "en": aligned.get((rtype, rid, field), ""),
+                "en": en,
                 "es": es,
                 "flags": order_flags(pairs, es, rtype, field, lexicon),
+                "protect": [name for name, _kind in vocab.found(es)],
+                "twins": twins_of(rtype, rid, en, same_en, said),
                 "meta": meta,
             })
 
@@ -411,7 +448,7 @@ def counts(text, patterns):
     return {k: len(rx.findall(text)) for k, rx in patterns.items()}
 
 
-def check_item(item, es, topics, lexicon):
+def check_item(item, es, vocab, lexicon):
     """-> (failures, warnings, noop) for one batch item."""
     fails, warns = [], []
     es_new = item.get("es_new")
@@ -442,8 +479,7 @@ def check_item(item, es, topics, lexicon):
         else:
             warns.append(msg)
 
-    lost_topics = [tid for tid, rx in topics
-                   if rx.search(es) and not rx.search(es_new)]
+    lost_topics = vocab.topics_in(es) - vocab.topics_in(es_new)
     if lost_topics:
         fails.append("topic links dropped: " + ", ".join(sorted(lost_topics)))
 
@@ -474,15 +510,9 @@ def apply(args):
     # the batch names (keeping every plugin copy of each).
     wanted = {(str(i.get("type", "")), str(i.get("id", "")).lower())
               for i in items}
-    topics, index = [], collections.defaultdict(list)
-    seen_topics = set()
+    vocab, index = protect.Vocabulary(), collections.defaultdict(list)
     for path, rec in load_src(args.src_dirs):
-        if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic":
-            tid = str(rec.get("id") or "")
-            if tid and tid.lower() not in seen_topics:
-                seen_topics.add(tid.lower())
-                topics.append((tid.lower(), re.compile(
-                    variety.BEG + re.escape(tid) + variety.END, re.I)))
+        vocab.add(rec)
         key = rec_key(rec)
         if key in wanted:
             index[key].append((path, rec))
@@ -509,7 +539,7 @@ def apply(args):
         if len(set(texts)) > 1:
             warns.append((where, f"the {len(copies)} plugin copies disagree; "
                                  "all are overwritten"))
-        item_fails, item_warns, noop = check_item(item, es, topics, lexicon)
+        item_fails, item_warns, noop = check_item(item, es, vocab, lexicon)
         fails.extend((where, m) for m in item_fails)
         warns.extend((where, m) for m in item_warns)
         if noop:

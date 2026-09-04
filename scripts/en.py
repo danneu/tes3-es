@@ -4,8 +4,8 @@
 Usage:
     en.py <aligned.tsv> [<type>] <id>
 
-Reads the table written by align.py (columns type, id, field, en, es) and
-prints one block per matching record:
+Reads the table written by align.py (columns type, id, field, en, es, match)
+and prints one block per matching record:
 
     DialogueInfo 2039573792836428252
     text
@@ -54,27 +54,29 @@ def main(argv):
         next(f, None)  # header
         for line in f:
             parts = line.rstrip("\n").split("\t")
-            if len(parts) != 5:
+            if len(parts) < 5:
                 continue
-            rtype, rid, field, en, es = parts
+            rtype, rid, field, en, es = parts[:5]
+            how = parts[5] if len(parts) > 5 else ""
             if rid.lower() != want_id:
                 continue
             if want_type is not None and rtype.lower() != want_type:
                 continue
-            rows.append((rtype, rid, field, en, es))
+            rows.append((rtype, rid, field, en, es, how))
 
     if not rows:
         what = f"{want_type} {want_id}" if want_type else want_id
         sys.exit(f"en: no record matching {what} in {tsv}")
 
     last = None
-    for rtype, rid, field, en, es in rows:
+    for rtype, rid, field, en, es, how in rows:
         if (rtype, rid) != last:
             if last is not None:
                 print()
             print(f"{rtype} {rid}")
             last = (rtype, rid)
-        print(field)
+        print(field + (f"  [English matched by {how}]"
+                       if how and how != "id" else ""))
         print(f"  en: {unesc(en)}")
         print(f"  es: {unesc(es)}")
 

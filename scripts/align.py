@@ -38,6 +38,11 @@ Inside a paired topic the entries that matched by id are removed from both
 sides, the rest are grouped by signature, and a group is paired in record
 order only when the two sides hold the same number of entries. Anything
 ambiguous is left unmatched rather than guessed.
+
+What is left over is written next to the table as <out>.candidates.tsv
+(topic, id, speaker, en): the English entries of a paired topic that no
+Spanish entry claimed. ctx.py offers them to a reviewer when an entry ended
+up with no English of its own.
 """
 
 import collections
@@ -111,37 +116,186 @@ def key(rec):
     return rec["type"], str(rid).lower()
 
 
-def load_json_files(paths):
+def read_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def json_files(paths):
+    """One list of records per file."""
     for p in paths:
-        with open(p, encoding="utf-8") as f:
-            yield from json.load(f)
+        yield read_json(p)
 
 
-def load_src_dirs(dirs):
+def src_files(dirs):
+    """One list of records per file under the plugin directories."""
     for d in dirs:
         for entry in sorted(os.listdir(d)):
             p = os.path.join(d, entry)
             if os.path.isdir(p):
                 for topic in sorted(os.listdir(p)):
                     if topic.endswith(".json"):
-                        with open(os.path.join(p, topic), encoding="utf-8") as f:
-                            yield from json.load(f)
+                        yield read_json(os.path.join(p, topic))
             elif entry.endswith(".json"):
-                with open(p, encoding="utf-8") as f:
-                    yield from json.load(f)
+                yield read_json(p)
+
+
+def load_json_files(paths):
+    for records in json_files(paths):
+        yield from records
+
+
+def load_src_dirs(dirs):
+    for records in src_files(dirs):
+        yield from records
+
+
+def deleted(rec):
+    return "DELETED" in str(rec.get("flags", ""))
+
+
+# --- the DialogueInfo fallback -------------------------------------------
+
+MATCH_ID = "id"
+MATCH_FALLBACK = "topic+filters"
+
+# Fields a DialogueInfo carries that translation never touches. Together they
+# say when the entry fires, which is what identifies it inside its topic.
+SIG_FIELDS = ("speaker_id", "speaker_race", "speaker_class", "speaker_faction",
+              "speaker_cell", "player_faction")
+MIN_TOPIC_OVERLAP = 0.5  # share of signatures a fuzzy topic match must cover
+
+
+def info_sig(rec):
+    """The structural signature of a DialogueInfo, as a hashable string."""
+    return json.dumps([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+                      + [rec.get("data"), rec.get("filters")], sort_keys=True)
+
+
+def scan(files):
+    """One pass over `files`: the (type, id) index, and the dialogue topics.
+
+    A topic is (topic id, dialogue_type, [(entry id, signature, speaker),
+    ...]) in
+    record order, which is the order tes3conv lays dialogue out: a Dialogue
+    record followed by the DialogueInfo entries that belong to it. Topics do
+    not run across a file boundary, so `files` yields one list of records
+    per file (src/ keeps one topic per file).
+    """
+    index, topics = {}, []
+    for records in files:
+        cur = None
+        for rec in records:
+            rtype = rec.get("type")
+            if rtype == "Dialogue":
+                cur = (str(rec.get("id") or ""), rec.get("dialogue_type"), [])
+                topics.append(cur)
+            elif rtype == "DialogueInfo" and cur is not None and not deleted(rec):
+                cur[2].append((str(rec.get("id") or "").lower(), info_sig(rec),
+                               str(rec.get("speaker_id") or "")))
+            k = key(rec)
+            if k is None or deleted(rec):
+                continue
+            fields = dict(texts(rec))
+            if fields:
+                index[k] = fields
+    return index, topics
 
 
 def index(records):
     """(type, id) -> {field: text}. Later records override earlier ones."""
-    out = {}
-    for rec in records:
-        k = key(rec)
-        if k is None or "DELETED" in str(rec.get("flags", "")):
+    return scan([records])[0]
+
+
+def pair_topics(en_topics, es_topics):
+    """[(Spanish topic, English topic)] for the topics that pair up."""
+    by_entry, by_name = {}, {}
+    for i, (tid, dtype, infos) in enumerate(en_topics):
+        by_name.setdefault((tid.lower(), dtype), []).append(i)
+        for iid, _s, _sp in infos:
+            by_entry.setdefault(iid, []).append(i)
+
+    pairs, rest = [], []
+    for topic in es_topics:  # 1. shared entry ids
+        votes = collections.Counter()
+        for iid, _s, _sp in topic[2]:
+            for i in by_entry.get(iid, ()):
+                votes[i] += 1
+        if votes:
+            pairs.append((topic, votes.most_common(1)[0][0]))
+        else:
+            rest.append(topic)
+
+    rest2 = []
+    for topic in rest:  # 2. same topic id and kind
+        cand = by_name.get((topic[0].lower(), topic[1]), [])
+        if len(cand) == 1:
+            pairs.append((topic, cand[0]))
+        else:
+            rest2.append(topic)
+
+    taken = {i for _, i in pairs}
+    by_sig = {}
+    for i, (_, _, infos) in enumerate(en_topics):
+        if i in taken:
             continue
-        fields = dict(texts(rec))
-        if fields:
-            out[k] = fields
-    return out
+        for s in {s for _i, s, _sp in infos}:
+            by_sig.setdefault(s, []).append(i)
+    for topic in rest2:  # 3. signature overlap, when it names one topic
+        sigs = {s for _i, s, _sp in topic[2]}
+        votes = collections.Counter()
+        for s in sigs:
+            for i in by_sig.get(s, ()):
+                if en_topics[i][1] == topic[1]:
+                    votes[i] += 1
+        if not votes:
+            continue
+        best, n = votes.most_common(1)[0]
+        if sum(1 for v in votes.values() if v == n) > 1:
+            continue  # ambiguous
+        if n < MIN_TOPIC_OVERLAP * len(sigs):
+            continue
+        pairs.append((topic, best))
+    return pairs
+
+
+def dialogue_fallback(en_topics, es_topics):
+    """({Spanish entry id: English entry id}, {Spanish topic: [(id, speaker)]}).
+
+    The second value holds the English entries of a paired topic that no
+    Spanish entry claimed, so ctx.py can offer them as candidates where the
+    pairing was not clean enough to commit to.
+    """
+    out, clash, spare = {}, set(), {}
+    for topic, i in pair_topics(en_topics, es_topics):
+        en_infos = en_topics[i][2]
+        en_ids = {iid for iid, _s, _sp in en_infos}
+        used = {iid for iid, _s, _sp in topic[2] if iid in en_ids}
+        free = collections.defaultdict(list)
+        for iid, s, _sp in en_infos:
+            if iid not in used:
+                free[s].append(iid)
+        want = collections.defaultdict(list)
+        for iid, s, _sp in topic[2]:
+            if iid not in en_ids:
+                want[s].append(iid)
+        taken = set()
+        for s, ids in want.items():
+            cand = free.get(s, [])
+            if len(cand) != len(ids):
+                continue  # not a clean one-to-one group: leave it unmatched
+            taken.update(cand)
+            for es_id, en_id in zip(ids, cand):
+                if out.setdefault(es_id, en_id) != en_id:
+                    clash.add(es_id)
+        if want:  # entries left over: what a reviewer can choose from
+            left = [(iid, sp) for iid, _s, sp in en_infos
+                    if iid not in used and iid not in taken]
+            if left:
+                spare.setdefault(topic[0].lower(), []).extend(left)
+    for es_id in clash:  # the same entry paired two ways: trust neither
+        out.pop(es_id, None)
+    return out, spare
 
 
 def main(argv):
@@ -159,21 +313,58 @@ def main(argv):
         else:
             cur.append(a)
 
-    en = index(load_json_files(en_paths))
-    es = index(load_src_dirs(es_dirs))
-    n = 0
+    en, en_topics = scan(json_files(en_paths))
+    es, es_topics = scan(src_files(es_dirs))
+    fallback, spare = dialogue_fallback(en_topics, es_topics)
+
+    n = fell = 0
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write("type\tid\tfield\ten\tes\n")
+        f.write("type\tid\tfield\ten\tes\tmatch\n")
         for k in sorted(es):
+            how, src = MATCH_ID, k
             if k not in en:
-                continue
+                if k[0] != "DialogueInfo" or k[1] not in fallback:
+                    continue
+                how, src = MATCH_FALLBACK, (k[0], fallback[k[1]])
+                if src not in en:
+                    continue
             for field, es_text in es[k].items():
-                en_text = en[k].get(field)
+                en_text = en[src].get(field)
                 if en_text is None:
                     continue
-                f.write("\t".join([k[0], k[1], field, esc(en_text), esc(es_text)]) + "\n")
+                f.write("\t".join([k[0], k[1], field,
+                                   esc(en_text), esc(es_text), how]) + "\n")
                 n += 1
-    print(f"align: {n} fields written to {out_path}", file=sys.stderr)
+                fell += how == MATCH_FALLBACK
+    left = write_candidates(candidates_path(out_path), spare, en)
+    print(f"align: {n} fields written to {out_path} "
+          f"({fell} matched by {MATCH_FALLBACK}, "
+          f"{left} unclaimed English lines listed for review)", file=sys.stderr)
+
+
+def candidates_path(out_path):
+    """The sidecar next to <out.tsv> holding the unclaimed English lines."""
+    stem = out_path[:-4] if out_path.endswith(".tsv") else out_path
+    return stem + ".candidates.tsv"
+
+
+def write_candidates(path, spare, en):
+    """The English of a paired topic that no Spanish entry claimed.
+
+    Columns: topic (the Spanish topic id), id, speaker, en. ctx.py reads it
+    to offer a reviewer something to pick from when an entry got no English.
+    """
+    n = 0
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("topic\tid\tspeaker\ten\n")
+        for topic in sorted(spare):
+            for en_id, speaker in spare[topic]:
+                text = (en.get(("DialogueInfo", en_id)) or {}).get("text")
+                if not text:
+                    continue
+                f.write("\t".join([topic, en_id, speaker, esc(text)]) + "\n")
+                n += 1
+    return n
 
 
 if __name__ == "__main__":
