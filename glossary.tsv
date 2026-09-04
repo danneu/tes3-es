@@ -75,7 +75,7 @@ Daedra Lords	Señores daedra	Señoras daedra	Daedra Lord and Daedric Prince are 
 Daedra Prince	Príncipe daedra	Princesa daedra	See Daedra Lord; "Daedric Prince" is the same term.
 Daedric Prince	Príncipe daedra	Princesa daedra	See Daedra Lord.
 Dark Brother	Hermano oscuro		Dark Brotherhood rank; matches Hermandad Oscura.
-Dart of Judgment	Dardo del juicio		Dart -> Dardo; Saeta is reserved for bolts.
+Dart of Judgment	Dardo del juicio		Dart -> Dardo; Virote is the crossbow bolt (DECISIONS 35).
 Dead Adventurer	Aventurero muerto	Aventurera muerta	Gendered NPC pair.
 Dead Hero	Héroe muerto	Heroína muerta	Gendered pair; existing "Heroina" lacks its accent, see report.
 Dead Smuggler	Contrabandista muerto	Contrabandista muerta	Gendered NPC pair.
@@ -92,7 +92,7 @@ Emperor	Emperador	Emperadores|Emperatriz|Emperatrices	Gendered/plural forms tole
 Executioner	Verdugo		Dark Brotherhood rank.
 Expensive Shirt	Camisa cara	Falda cara	Variant is expensive_skirt_03, whose English name is wrong.
 Fearsome Grahl	Grahl temible		Miedoso means frightened, the opposite of fearsome.
-Flamebolt	Llamarada	Saeta de fuego|Saeta horrenda de fuego	Spell is Llamarada; the Weapon of the same name is a bolt. "Dire Flamebolt" puts its adjective inside the phrase.
+Flamebolt	Llamarada	Virote de fuego|Virote horrendo de fuego	Spell is Llamarada; the Weapon of the same name is a crossbow bolt (Virote). "Dire Flamebolt" puts its adjective inside the phrase.
 Flask	Frasco	Frascos	Redoma dropped.
 Fort	Fuerte	Fuertes|Fortaleza	Fort X -> Fuerte X, in prose and in Cell names.
 Friar	Fraile	Frailes	Trebbite monastery in bookskill_mysticism1.
@@ -161,7 +161,7 @@ Punisher	Castigador		Dark Brotherhood rank.
 Puzzle	Puzle	Puzles|enigma|enigmas|rompecabezas|acertijo|acertijos|desconcertar|desconcierta	RAE spelling; the Vivec cells are "Canal Puzle".
 Puzzle Canal	Canal puzle		Puzle is the spelling the six Vivec Cell records already use.
 Raider	Saqueador	Saqueadores	Riekling Raider; Riekling Saqueador keeps the head noun first.
-Raw Ebony	Ébano en bruto	Veta de ébano|Ébano	Variants are the mineable rock Container (ore vein) and the Ingredient, whose name is just Ébano.
+Raw Ebony	Ébano en bruto	Veta de ébano|Ébano	Variants are the mineable rock Container (all 12 ore veins, including the _colony copies, say Veta de ébano) and the Ingredient, whose name is just Ébano.
 Raw Glass	Vidrio en bruto	Veta de vidrio	Variant is the mineable rock Container (ore vein).
 Recall	Retorno	recordar|recuerdo|recuerda|recuerdan|recuerdos|recordaba|recordado|rememorar|memoria	The spell name in src (Spell:recall); the English verb sense is a variant.
 Redware Bowl	Cuenco de barro rojo		Bowl -> Cuenco; Redware -> Barro Rojo.
@@ -201,7 +201,7 @@ Tube	Tubo	Tubos	"Tubo Dwemer", not "Tubo Dwemer Tube".
 Twin Lamps	Lámparas Gemelas	Lámpara gemela	Singular variant is the rank held by one member.
 Umbra Sword	Espada de Umbra		Umbra is a name, so "de Umbra".
 Vampire	Vampiro	Vampiresa|Vampiros|Vampiresas|Vampira|Vampiras|Vampírico|Vampírica|Vampirismo	Gendered pair; the rest are plural/adjective forms.
-Viperbolt	Rayo de víbora	Saeta de víbora|Saeta horrenda de víbora	Spell is Rayo; the Weapon of the same name is a bolt. "Dire Viperbolt" puts its adjective inside the phrase.
+Viperbolt	Rayo de víbora	Virote de víbora|Virote horrendo de víbora	Spell is Rayo; the Weapon of the same name is a crossbow bolt (Virote). "Dire Viperbolt" puts its adjective inside the phrase.
 Warlock	Brujo	Brujos	Hechicero is already the Sorcerer class; plural tolerated.
 Warlock's Ring	Anillo del brujo		Warlock -> Brujo; do not leave "Warlock" untranslated.
 Werewolf	Hombre lobo	Hombres lobo|Licántropo|Licántropos	Castilian spelling, unhyphenated; Hombre-Lobo should be fixed.
@@ -224,3 +224,10 @@ Primate	Primado		Imperial Cult rank ten; the Church title, and the dialogue alre
 Gallant	Gallardo		Imperial Knights rank; Galán is a ladies' man.
 Ringleader	Cabecilla		Thieves Guild rank eight; upstream had Líder here and Cabecilla one rank up.
 Mastermind	Cerebro		Thieves Guild rank nine; "el cerebro de la operación".
+Bolt	Virote	Virotes|Rayo|Rayos|Rollo|Rollos	Crossbow ammunition; upstream Saeta is an arrow. Variants: a Spell or enchanted ring named "-bolt" is Rayo, and the MiscItem "Bolt of Cloth" is Rollo. DECISIONS 35.
+Petty Soul Gem	Gema de alma ínfima		Smallest rung of the tier ladder ínfima/menor/común/mayor/grande; upstream Banal means trivial, not small. DECISIONS 35.
+Raw Adamantium	Veta de adamantio		Mineable rock Container, so it takes the "Veta de X" pattern of Raw Ebony and Raw Glass; "en bruto" is the Ingredient form and adamantium has no ingredient. DECISIONS 35.
+Dead Rat	Rata muerta		Dead is muerto/muerta, as in Dead Adventurer/Hero/Smuggler; mortecino is a word for pallor. DECISIONS 35.
+Dead Scamp	Bribón muerto		See Dead Rat; agrees with the live creature name, Bribón.
+Dead Guar	Guar muerto		See Dead Rat.
+Jinkblade	Cuchilla evasiva		Every "-blade" in the silver family is Cuchilla; Jinksword stays Espada evasiva. DECISIONS 35.
