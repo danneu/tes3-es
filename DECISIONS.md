@@ -213,3 +213,9 @@ Context: reviewing Marshmerrow, Wolfsbane and Heartwood raised the fairness ques
 Decision: the rule now in GUIDELINES "Names": real word -> real word; transparent coinage -> Spanish coinage by a native pattern (verb+noun, -era plant suffix); "X de Y" as last resort; opaque coinages kept. Dialect-neutral words preferred (Pantanera, not Marismera, for a Mexican reader). Bonemold (entry 32) and Wickwheat ("Trigo de mecha", a crop-name shape) stand; Wickwheat may become "Trigomecha" in pass 6.
 Consequences: Marshmerrow -> Pantanera (5 names, topic, 47 prose uses with article agreement), Wolfsbane -> Matalobos (2 names, 12 prose), Heartwood -> Corazón de madera (1 name, 1 prose); glossary lines.
 Status: applied.
+
+## 34. Four faction ranks corrected against their sense (2026-09-04)
+Context: the majority sweep flagged rank names never scoped by pass 3: Primate rendered Cardenal while dialogue said Primado; Gallant as Galán (a ladies' man); Ringleader and Mastermind swapped on the Thieves Guild ladder.
+Decision: Primate -> Primado, Gallant -> Gallardo, Ringleader -> Cabecilla, Mastermind -> Cerebro.
+Consequences: 4 rank_names in 04_Faction.json; 4 Imperial Cult ladder lines and 1 Thieves Guild line in dialogue; glossary lines.
+Status: applied.
