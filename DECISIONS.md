@@ -105,3 +105,57 @@ Context: "Fortalecer Agilidad Barato" and 16 siblings had a masculine adjective;
 Decision: the quality adjective (Barata, Normal, Exclusiva, ...) is feminine in every potion name, agreeing with the implied Poción rather than the nearest noun.
 Consequences: 17 Alchemy renames; `_note` on p_fortify_agility_c; `scripts/typecheck.py` accepts the "Poción"-less names.
 Status: applied.
+
+## 16. "Chest" is Cofre, and the mesh-family split goes (2026-09-04)
+Context: 468 name rows contain Chest, split Cofre 216 / Baúl 118 / Arcón 108 / Cómoda 25. The split is not random -- upstream gave each mesh its own word (com_chest_02 = Baúl, de_p_chest_02 = Arcón, de_r_chest_01 = Cofre) -- but the English calls all of them "Chest", so the distinction is invented.
+Decision: Cofre for Chest and every compound (Wooden, Small, Large, Old, Ancient, Ornate Dwemer, Salyn Sarethi's). Chest of Drawers stays Cómoda, and the Armor "Chest of Fire" stays Peto de Fuego because its English deliberately says Chest, not Cuirass.
+Consequences: 226 records renamed; glossary variants Cómoda, Pecho (the body sense) and Peto keep the two exceptions quiet. One name passed 31 characters and was shortened by hand (see entry 25).
+Status: applied.
+
+## 17. "Common" is the quality tier Común, not Normal (2026-09-04)
+Context: the clothing tier reads Común 51 / Normal 59 across names. The 21 Common Ring and Common Amulet records were uniformly Común and had never been in the glossary, so "Normal" was only ever the clothing half of the tier.
+Decision: Común for every Common item, agreeing in number (Camisa Común, Pantalones Comunes). Normal is freed for the potion grade, where entry 15 already uses it.
+Consequences: 52 clothing renames; the jewellery is untouched; five glossary lines flipped and Common Ring / Amulet / Belt / Left Glove / Right Glove added.
+Status: applied.
+
+## 18. Armour head nouns: Casco, Grebas, Guantelete, Brazal (2026-09-04)
+Context: four slots had two live words each. Helm/Helmet: Casco 46 / Yelmo 25 names. Greaves: Grebas 15 (base game) / Canilleras 12 (expansions). Gauntlet: Guantelete 21 / Guante 22 -- but Guante is Glove, 27 Clothing records, so "Guante Izq. del Puño Óseo" named both. Bracer: Muñequera 25 / Brazal 2, and a muñequera is a sports wristband.
+Decision: Casco (both English words; the Helm/Helmet split is editorial, not a distinction), Grebas, Guantelete, Brazal. Cuirass stays Coraza, which was already uniform.
+Consequences: 25 + 12 + 22 + 25 renames. Guantelete is four characters longer than Guante, so seven names use the upstream abbreviation "Guant."; Brazal is three shorter than Muñequera and un-abbreviates four names. Slave's Bracer stays Esposa, a deliberate shackle pun, as a glossary variant.
+Status: applied.
+
+## 19. Claymore is Mandoble (2026-09-04)
+Context: six claymores were left as "Claymore" and five were called "Espada Larga", which is Longsword -- ten other weapons already use that name.
+Decision: Mandoble, the Spanish greatsword word and Bethesda's in Skyrim. Ice Blade of the Monarch keeps Espada de Hielo, being a name rather than a kind.
+Consequences: 11 renames; the Longsword collision is gone. typecheck.py already accepted mandoble for the "sword" kind.
+Status: applied.
+
+## 20. Belt is Cinturón; Cinto is the length variant (2026-09-04)
+Context: Cinturón 55 names / Cinto 11. The 11 are one set -- the ten Sanguine belts and Linus Iulus's -- and six of them pass the 31-character limit as Cinturón ("Cinturón Artes Marciales Sanguíneo" is 34), so upstream's shorter word was deliberate.
+Decision: Cinturón is canonical and is what prose uses; Cinto is an accepted variant, used only where 31 characters bite, and the Sanguine set stays uniformly Cinto rather than splitting mid-set.
+Consequences: zero renames; the glossary line carries Cinto as a variant so the checker stays quiet. Any future name that overflows may reach for the same variant.
+Status: applied.
+
+## 21. "Sanguíneo" agrees with the effect, not the item (2026-09-04)
+Context: the 54 Sanguine items are named "Belt of Sanguine Denial" in English: the adjective belongs to the effect, which is itself a Spell name. Five Spanish names agreed with the item instead ("Zapatos de Salto Sanguíneos").
+Decision: the adjective agrees with the effect noun, so the item name contains the Spell name verbatim, as the English does.
+Consequences: five renames; one of them, "Cinto Artes Marciales Sanguíneas", is 32 characters and was abbreviated by hand (see entry 25). The rule is not expressible in glossary.tsv, so it lives here.
+Status: applied.
+
+## 22. Daedra Lord and Daedric Prince are rendered 1:1 (2026-09-04)
+Context: the English itself uses both, about 70 Lord to 30 Prince. The Spanish had "Lord(s) Daedra" 49 (English word left in), Señor(es) Daedra 12, Príncipe(s) Daedra 26. Entry 9 settled the plural common noun but left the singular title open.
+Decision: Daedra Lord -> Señor Daedra, Daedric/Daedra Prince -> Príncipe Daedra, feminine where the prince is ("la Señora Daedra Azura"). No unification onto one word: the English distinction is carried, not erased.
+Consequences: glossary lines added now; the 49 "Lord Daedra" rows are prose and are rewritten in pass 4, not here.
+Status: proposed; applied in pass 4.
+
+## 23. Rusted is Oxidado, correcting the glossary (2026-09-04)
+Context: the glossary said Rusted -> Herrumbrado, a word the corpus uses twice against Oxidado's 39 names and 4 prose uses. The wrong line produced 30 of the lint rows on its own.
+Decision: Oxidado. Corrects the glossary line, not the translation.
+Consequences: two renames (Rusty Dwemer Key, Rusted Riekling Blade); 30 lint rows resolved.
+Status: applied.
+
+## 24. Goldbrand and Eltonbrand are a matched pair, pending a better one (2026-09-04)
+Context: "brand" here is the archaic word for a blade, so neither Marca (a cattle brand) nor upstream's Estigma (a stigma) is right; the two names existed in both renderings and did not match each other.
+Decision: Marca Dorada and Marca de Elton for pass 3, so the pair is consistent and one word governs both. A truer rendering goes on the pass-5 artifact list.
+Consequences: two renames; glossary line for Eltonbrand added.
+Status: applied; revisit in pass 5.
