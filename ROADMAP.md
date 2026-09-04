@@ -20,7 +20,7 @@ Mechanical, no style judgment. Shrinks noise for every later pass.
       records with deliberate misspellings (`spell-nofix.txt`)
 - [x] Rename the 11 topic ids that carried a misspelling so hyperlinks in
       the corrected text still resolve (`scripts/rename_topic.py`)
-- [ ] Hand-check the nofix records for accidental typos among the
+- [x] Hand-check the nofix records for accidental typos among the
       deliberate ones
 - [ ] Rename Cell "Vivec, Sala del Alfafero de San Delyn" (Alfarero);
       cell names are ids, so references must be updated too
