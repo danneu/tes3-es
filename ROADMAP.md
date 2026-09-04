@@ -120,13 +120,14 @@ The upstream is castellano; the target is neutral Latin American Spanish
 with Mexican tie-break (DECISIONS 39). Done before prose because
 naturalness is judged against the target variety.
 
-- [ ] `scripts/variety.py` / `just variety`: report vosotros forms, the
+- [x] `scripts/variety.py` / `just variety`: report vosotros forms, the
       "os" clitic, vuestro, second-person-plural verbs and the peninsular
       lexicon in `variety-lexicon.tsv`; inventory in
       `scratch/20260904-variety-inventory.md`
-- [ ] Decide the register allowlist: which records keep vosotros / vos
-      reverencial (English thee/thou/ye, 36 Lessons, Tribunal and Daedric
-      speech, prophecies); list them in `variety-keep.txt` with reasons
+- [x] Decide the register allowlist: 51 records keep vosotros / vos
+      reverencial (22 Lessons volumes, sermons and scripture, Dagoth speech,
+      7 archaic-English records) in `variety-keep.txt`; review in
+      `scratch/20260904-register-draft.md`. Deity dialogue stays plain.
 - [ ] Extend `variety-lexicon.tsv` from the inventory; settle the
       replacement for each word (coger, vale, venga, enfadar, ...)
 - [ ] Lexicon sweep over names (few hits expected); glossary lines updated
@@ -169,5 +170,8 @@ Names where 1:1 is flat and a bolder rendering fits the world.
 - [ ] NPC epithets and titles
 - [ ] Spell names
 - [ ] Book titles
+- [ ] Raise the other 15 volumes of the 36 Lessons to the sermon register
+      (vosotros / vos reverencial) so all 37 read in one voice; hand-raise
+      the quoted blessing and incantation in The Real Barenziah 1 and 4
 - [ ] Each change recorded in `glossary.tsv`; `just lint` clean after
 
