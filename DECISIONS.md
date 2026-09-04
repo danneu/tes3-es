@@ -268,3 +268,19 @@ Context: the book pass (135 books) left 13 disputes; seven turned on how charact
 Decision: the tú rule is about the player: NPC lines and letters to the player stay tú everywhere. Between characters in a book, address follows the relationship and the register the English marks: tú between equals, kin, friends and downward; usted upward where the English is deferential; vos/vosotros only in the archaic register. Honorifics are the fossilized "Su Majestad" / "Su Alteza" / "Su Excelencia" / "Su Señoría" or bare "Majestad", always with third-person agreement, never "Vuestra Majestad" outside the archaic register. One form per ordered pair per book, and a fix that changes a pair's address brings the pair's other lines along. Also decided: the 13 disputes as reviewed (6 writer, 1 reviewer, 6 third rendering; `scratch/20260904-book-disputes.md`); "haber de" for obligation, "llevar razón" and "atracar" for a hold-up join the lexicon; the topic-link check no longer runs on books, since books are never hyperlinked and the pronoun "vos" matched the town of Vos in 26 chunks.
 Consequences: GUIDELINES "Variety" bullet; a sweep over the books this pass had migrated to tú-plus-honorific (the 2920 series, heavy armor 4, speechcraft 4, hand to hand 5, marksman 4, Conjuration 3 leaves the keep list); a "haber de" batch of about 120 records.
 Status: applied.
+
+## 43. Verminous Fabricant is "Fabricado verminoso" (2026-09-04)
+Context: all nine uses of "abichado" translate Verminous Fabricant: seven
+Creature names, one Alchemy name and one MagicEffect description. "Abichado"
+is a regionally marked adjective for an animal or wound infested with
+parasites. The record contexts contain no infestation. Later lore identifies
+the Verminous as an extinct reptilian creature that Sotha Sil recreated with
+flesh and metal. Later Spanish Elder Scrolls material independently uses
+"verminoso"; this is informative under entry 38 rather than controlling.
+Decision: Verminous Fabricant -> Fabricado verminoso. "Verminoso" preserves
+the extinct creature's name and the unusual register of the English.
+"Fabricado" remains as settled in entry 31.
+Consequences: 7 Creature names, 1 Alchemy name and 1 MagicEffect description;
+glossary and glossary-fix entries updated; "verminoso" allowlisted because
+hunspell es_ES does not recognize the species epithet.
+Status: applied.

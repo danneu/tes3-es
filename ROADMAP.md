@@ -87,6 +87,8 @@ Settle terms before prose passes so prose is written against them.
       that pass the 31-character limit, the Muñequera -> Brazal agreement
       fixes, the eleven claymores and the five Sanguine names
 - [ ] Extend `glossary.tsv` from the remaining candidates list
+- [x] Correct Verminous Fabricant from "Fabricado abichado" to
+      "Fabricado verminoso" (DECISIONS 43)
 - [x] Done: `just lint` reports zero name-field divergences; the 421
       prose divergences are carried into pass 6
 
@@ -204,4 +206,3 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       (vosotros / vos reverencial) so all 37 read in one voice; hand-raise
       the quoted blessing and incantation in The Real Barenziah 1 and 4
 - [ ] Each change recorded in `glossary.tsv`; `just lint` clean after
-
