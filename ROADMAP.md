@@ -128,12 +128,12 @@ naturalness is judged against the target variety.
       reverencial (22 Lessons volumes, sermons and scripture, Dagoth speech,
       7 archaic-English records) in `variety-keep.txt`; review in
       `scratch/20260904-register-draft.md`. Deity dialogue stays plain.
-- [ ] Extend `variety-lexicon.tsv` from the inventory; settle the
+- [x] Extend `variety-lexicon.tsv` from the inventory; settle the
       replacement for each word (coger, vale, venga, enfadar, ...)
 - [x] Pilot: 30 dialogue lines, Sonnet writes, Opus verifies, batch
       dry-run checks between; 25/2/3 accepted/corrected/disputed, so this
       is the workflow for the pass (DECISIONS 40)
-- [ ] Lexicon sweep over names (few hits expected); glossary lines updated
+- [x] Lexicon sweep over names (few hits expected); glossary lines updated
 - [x] Dialogue text, all categories, in reviewed batches: 665 lines in 45
       chunks through `translate-batches` (525 accepted, 105 corrected, 38
       disputed; `scratch/20260904-dialogue-disputes.md`)
