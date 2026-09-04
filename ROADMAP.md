@@ -192,11 +192,11 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [ ] Leísmo: "matarle" 49x vs "matarlo" 25x; Latin American Spanish
       uses lo/la for a direct object. Decide whether pass 6 normalizes it
       (DECISIONS 39 left it alone as understood everywhere)
-- [ ] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
-      still capitalized while names lowercase them; decision brief with
-      the recommended rule, word list and four open cases in
-      `scratch/20260904-rank-words.md`; owner decides, then run (about
-      6300 occurrences in 3100 records plus ~35 topic ids)
+- [x] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
+      still capitalized while names lowercase them: decided lower case
+      (DECISIONS 46, brief in `scratch/20260904-rank-words.md`), run with
+      `scripts/ranks.py`: 5912 occurrences in 3031 records plus 128 by
+      hand, 48 topic ids (fe1600b, 48cb3a1, 56557ef), diff sample-verified
 - [x] Book title headings inside book text are still Title Case: 251 books
       sentence-cased with `scripts/book_headings.py` (DECISIONS 44, 322238c);
       titles cited inside prose are left to the prose batches

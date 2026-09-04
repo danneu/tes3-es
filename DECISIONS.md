@@ -320,3 +320,47 @@ holds the audit; earlier passes that judged one of the 30 mismatched pairs
 from `just en` may have judged against the wrong English, which the audit
 also catches.
 Status: applied; audit in progress.
+
+## 46. Ranks, offices and member nouns are common nouns in prose (2026-09-04)
+Context: pass 4 sentence-cased every name and rank_names entry, so the
+inventory read "Botas del apóstol" while the line that hands them over said
+"las Botas del Apóstol", and prose kept the upstream's English habit:
+"el Maestro Aryon", "los Ordenanzas", "el Emperador", 6274 occurrences in
+3124 records, split against itself (asesino 168 lower / 7 upper, mago
+353 / 220). Standard Spanish writes ranks and titles lower case, also before
+a name and in the vocative; Bethesda's own Spanish localizations do the
+same. Brief: `scratch/20260904-rank-words.md`.
+Decision: every faction rank, class name, civil, military and religious
+title and member noun goes lower case in prose ("el adalid", "los
+ordenanzas del Templo", "el maestro Aryon", "el capitán Carius", "el
+emperador", "Sí, capitán"). The capital survives at the start of a
+sentence; in the English loans Lord, Lady and Armiger; in the fossilized
+treatment formulas (Su Majestad, Su Alteza, Su Excelencia, Su Señoría,
+bare Majestad/Alteza); in San/Santa before a name; in the epithets
+Nerevarine and Encarnado ("el encarnado" would read as "the red one"); and
+in every phrase the proper-noun table protects: organizations (Gremio de
+Magos, Guardia Real, Boyantes Armiger, Sacerdotes Disidentes, Orden de los
+Vigías), god names and epithets (Señora de la Misericordia, Príncipe
+Daedra, Rey de los Gusanos, Reina Loba), personal epithets (Celarus el
+Sabio), and "los Tribunos" for the three god-kings. An NPC name that begins
+with its title keeps that capital as the first word of a label, so label
+and prose diverge on purpose ("Duque Vedam Dren" over his head, "el duque
+Vedam Dren" in speech). Rejected: keeping capitals as a game-flavor
+convention; it loses because names already went lower case and the corpus
+would stay split forever. Adalid lowercases like any office; "el Emperador"
+lowercases because the tolerated absolute-use capital cannot be mechanized
+without dragging Rey and Duque along.
+Consequences: `scripts/ranks.py` (modelled on demonyms.py, table-driven,
+`--apply`); 5912 occurrences in 3031 records by script plus 128 by hand in
+skip-list books (three archaic-register deity lines kept); 48 topic ids
+renamed; four prose-only glossary rows lowercased (señor daedra, príncipe
+daedra); GUIDELINES paragraph under the sentence-case bullets; an
+adversarial review of the diff by a second reviewer (about 2300
+occurrences read in context plus full mechanical sweeps) found 169 wrong
+occurrences in two systematic classes, both fixed: rank words inside
+quoted cell names and deity or personal epithets (Pabellón del Gobernador,
+Sotha Sil el Mago, Reyes Cercenados; 23 phrase rows added) and rank words
+after a hyphen, which the sentence-start test had treated as a sentence
+boundary (Lord-mago, maestra-maga). Viuda, Gentilhombre, Jefe and
+Prestamista joined the word list on the way (d889f77 and after).
+Status: applied.
