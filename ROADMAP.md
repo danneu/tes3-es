@@ -137,10 +137,17 @@ naturalness is judged against the target variety.
 - [x] Dialogue text, all categories, in reviewed batches: 665 lines in 45
       chunks through `translate-batches` (525 accepted, 105 corrected, 38
       disputed; `scratch/20260904-dialogue-disputes.md`)
-- [ ] Decide the 38 dialogue disputes; adjust the brief's coger table
-- [ ] Dialogue script literals (26 records) with a script-aware brief
-- [ ] Vosotros -> ustedes in books and scripts (MessageBox/Choice literals)
-- [ ] Lexicon replacements in prose, in reviewed batches
+- [x] Decide the 38 dialogue disputes (Fable review, owner approval);
+      coger and vale tables rewritten by sense (DECISIONS 41)
+- [x] Script literals (67 records, 7 chunks): MessageBox dismiss buttons
+      are "Aceptar", matching sOK
+- [x] Magic effect descriptions, game settings, item names and the
+      remaining dialogue (147 items, 10 chunks); Peach -> durazno in the
+      glossary
+- [x] `just ctx`: English, speaker, filters, journal, neighbours, twins and
+      protected phrases in one call; alignment fallback by topic and
+      filters recovers 2979 dialogue rows
+- [ ] Books (135 records, 106 chunks, Opus writes and verifies)
 - [ ] Done: `just variety` reports nothing outside `variety-keep.txt`;
       `just spell`, `just lint`, `just typecheck` unchanged
 

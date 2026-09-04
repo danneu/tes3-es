@@ -18,13 +18,13 @@
 pattern	note	replacement
 (?<![^\W\d_])cog[eií]\w*	coger in the indicative/infinitive; obscene in most of LatAm. recoger, escoger, acoger are not matched (a letter precedes "cog")	tomar, agarrar, atrapar
 (?<![^\W\d_])coj[ao]\w*	coger in the subjunctive/present 1sg (coja, cojan, cojo). FP: "cojo" the adjective "lame"	tome, agarre
-(?:^|[¡¿]|[.!?]\s{1,3})(?P<w>vale)(?![^\W\d_])(?!\s+la\s+pena)	"vale" as the interjection "OK", sentence-initial or after ¡ ¿ . ! ?	de acuerdo, está bien, bueno
-(?<![^\W\d_])(?P<w>vale)(?=\s*[.,?!])(?<!no vale)	standalone "vale." / "vale," / "vale?"; "no vale" and "vale la pena" are excluded	de acuerdo, está bien
+(?:^|[¡¿]|[.!?]\s{1,3})(?P<w>vale)(?![^\W\d_])(?!\s+la\s+pena)(?!\s+(?:más|menos|los|las|el|la|un|una|mucho|poco|tanto|\d))	"vale" as the interjection "OK", sentence-initial or after ¡ ¿ . ! ?	de acuerdo, está bien, bueno
+(?<!lo que )(?<!cuanto )(?<![^\W\d_])(?P<w>vale)(?=\s*[.,?!])(?<!no vale)	standalone "vale." / "vale," / "vale?"; "no vale" and "vale la pena" are excluded	de acuerdo, está bien
 (?:^|[¡¿]|[.!?]\s{1,3})(?P<w>venga)(?![^\W\d_])(?=\s*[,.!?]|\s+(?:ya|hombre|va|vamos))	"venga" as the interjection "come on" (not the subjunctive of venir)	vamos, dale, ándale
 (?<![^\W\d_])enfad\w*	enfadar/enfadado is peninsular	enojar, enojado, molestar
 (?<![^\W\d_])(?:apetec|apetez)\w*	apetecer is peninsular for "feel like"	antojarse, tener ganas de
 (?<![^\W\d_])chaval\w*	chaval/chavala/chavales	chico, muchacho, joven
-(?<!mi )(?<!tu )(?<!su )(?<![^\W\d_])(?P<w>t[ií][ao]s?)(?![^\W\d_])(?!\s+(?-i:[A-ZÁÉÍÓÚÑ]))	tío/tía as a vocative ("oye, tío"). Excluded: the kinship sense after mi/tu/su and the "Tío Crassius" style of nickname (a capitalized word follows). Plain kinship uses still come through as false positives	amigo, hermano, viejo
+(?<!mi )(?<!tu )(?<!su )(?<!del )(?<!al )(?<!un )(?<!el )(?<!ningún )(?<![^\W\d_])(?P<w>t[ií][ao]s?)(?![^\W\d_])(?!-)(?!\s+(?-i:[A-ZÁÉÍÓÚÑ]))	tío/tía as a vocative ("oye, tío"). Excluded: the kinship sense after mi/tu/su and the "Tío Crassius" style of nickname (a capitalized word follows). Plain kinship uses still come through as false positives	amigo, hermano, viejo
 (?<![^\W\d_])ech\w+\s+de\s+menos	echar de menos	extrañar
 (?<![^\W\d_])gilipollas(?![^\W\d_])	strongly peninsular insult	imbécil, idiota
 (?<![^\W\d_])hostia\w*	peninsular expletive	demonios, carajo, maldición
@@ -56,5 +56,5 @@ a\s+tomar\s+por\s+culo	strongly peninsular	al diablo, a la mierda
 (?<![^\W\d_])camarer[ao]s?(?![^\W\d_])	camarero is peninsular for waiter/bartender	mesero, cantinero
 (?<![^\W\d_])cuneta(?:s)?(?![^\W\d_])	cuneta as "roadside" is peninsular usage	junto al camino, orilla del camino
 (?<![^\W\d_])(?:ir|ve|vas|va|vamos|van|voy|fui|fue|ido|yendo|iré|irá|irán|vaya|vayan|vayas)\s+a\s+por(?![^\W\d_])	"ir a por" is peninsular	ir por
-(?<![^\W\d_])hasta\s+que\s+no(?![^\W\d_])	expletive "no" after "hasta que" is peninsular. FP: a real negation ("hasta que no quede nada") is fine everywhere; read the line	hasta que
+(?<![^\W\d_])hasta\s+que\s+no(?![^\W\d_])(?!\s+(?:haya|hubiera|hubiese|quede|queden|exista|existan)\b)	expletive "no" after "hasta que" is peninsular. FP: a real negation ("hasta que no quede nada") is fine everywhere; read the line	hasta que
 
