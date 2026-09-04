@@ -92,6 +92,24 @@ or missing punctuation mark. Scope limits opinions, not corrections.
   part of an organization's name is protected by that phrase, not by the
   word ("Legión Imperial", but "la ley imperial"). `scripts/demonyms.py`
   runs the prose side; it never touches the first word of a sentence.
+- Ranks, offices, posts and member nouns are common nouns and go lower case
+  in prose as well as in names, including before a personal name and in the
+  vocative: "el adalid", "los ordenanzas del Templo", "el maestro Aryon",
+  "la desaparición del capitán Carius", "el emperador Magnus", "Sí, capitán."
+  This covers every faction rank name, every class name and the civil and
+  military titles (rey, reina, duque, príncipe, emperador, general, señor,
+  señora). The capital survives in four places only: the first word of a
+  sentence; a word kept in English (Lord, Lady, Armiger); a fixed treatment
+  formula (Su Majestad, Su Alteza, Su Excelencia, Su Señoría); and a phrase
+  in `scratch/20260904-proper-nouns.tsv`, which protects organization names
+  ("Gremio de Magos", "Guardia Real", "Boyante Armiger"), god names and
+  epithets ("Señora de la Misericordia", "Príncipe Daedra", "Rey Sombrío"),
+  the office phrase "Mujer Sabia", and the epithets Nerevarine and Encarnado.
+  San and Santa keep their capital by DECISIONS 30. An Npc name that begins
+  with its title keeps that capital as the first word of a label, so prose and
+  label diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
+  Dren" in what people say about him. `scripts/ranks.py` runs the prose side
+  (ROADMAP pass 6, `scratch/20260904-rank-words.md`).
 - One English name gets one Spanish name. `glossary.tsv` is the list of
   decided terms; `just lint` reports records that disagree with it.
 - Coined names follow Spanish word formation, not English compounding.
