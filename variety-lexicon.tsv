@@ -53,3 +53,9 @@ pattern	note	replacement
 (?<![^\W\d_])chorrada(?:s)?(?![^\W\d_])	chorrada	tontería, estupidez
 (?<![^\W\d_])toc\w+\s+las\s+narices	tocar las narices	fastidiar, molestar
 a\s+tomar\s+por\s+culo	strongly peninsular	al diablo, a la mierda
+(?<![^\W\d_])coste(?:s)?(?![^\W\d_])	coste is peninsular; the alchemical/other senses do not occur	costo, costos
+(?<![^\W\d_])camarer[ao]s?(?![^\W\d_])	camarero is peninsular for waiter/bartender	mesero, cantinero
+(?<![^\W\d_])cuneta(?:s)?(?![^\W\d_])	cuneta as "roadside" is peninsular usage	junto al camino, orilla del camino
+(?<![^\W\d_])(?:ir|ve|vas|va|vamos|van|voy|fui|fue|ido|yendo|iré|irá|irán|vaya|vayan|vayas)\s+a\s+por(?![^\W\d_])	"ir a por" is peninsular	ir por
+(?<![^\W\d_])hasta\s+que\s+no(?![^\W\d_])	expletive "no" after "hasta que" is peninsular. FP: a real negation ("hasta que no quede nada") is fine everywhere; read the line	hasta que
+

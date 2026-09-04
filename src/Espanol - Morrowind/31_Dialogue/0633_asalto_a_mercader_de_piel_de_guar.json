@@ -49,7 +49,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Estás sugiriendo que nosotros hemos hecho eso? Está bien, %PCRace, es cierto. Kashtes y yo nos hemos apoderado de las pieles, y en nuestro poder permanecerán. Prepárate para reunirte con tus dioses, pues nadie puede tomar lo que ahora es nuestro.",
+    "text": "¿Estás sugiriendo que nosotros hicimos eso? Está bien, %PCRace, es cierto. Kashtes y yo tomamos las pieles, y en nuestro poder permanecerán. Prepárate para reunirte con tus dioses, pues nadie puede arrebatarnos lo que ahora es nuestro.",
     "filters": [],
     "script_text": "AddTopic \"pieles de guar de Athanden Girith\"\r\nSetFight 100\r\nStartCombat Player\r\n\"Kashtes Ilabael\"->StartCombat Player\r\nGoodbye"
   },

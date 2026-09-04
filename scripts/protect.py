@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""The phrases a rewrite of Spanish text must keep verbatim.
+
+Two kinds of phrase are engine identifiers as well as prose:
+
+  * Dialogue topic ids. The engine hyperlinks a topic in a dialogue line by
+    matching the topic id against the text, so dropping or bending the word
+    breaks the link.
+  * Cell names. A line that names a place the player can travel to has to
+    spell it the way the Cell record does, or the door and the map disagree.
+
+`Vocabulary` collects both from records and reports the ones a text uses.
+Matching is whole-word, case-insensitive and accent-sensitive, on the word
+edges variety.py defines (which count accented letters as word characters,
+unlike `\\b`).
+
+Used by batch.py (the topic-link check in `apply`, the `protect` list in
+`extract`) and by ctx.py.
+"""
+
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import variety  # noqa: E402
+
+# Dialogue kinds whose id the engine looks for in running text.
+LINKED_TYPES = {"Topic"}
+
+
+def word_re(term):
+    """A whole-word, case-insensitive regex for one phrase."""
+    return re.compile(variety.BEG + re.escape(term) + variety.END, re.I)
+
+
+class Vocabulary:
+    """Topic ids and cell names, and what a text uses of them."""
+
+    def __init__(self):
+        self.topics = {}   # lowercased -> as written
+        self.cells = {}
+        self._rx = None
+
+    def add(self, rec):
+        """Collect from one record; safe to call on every record in src/."""
+        t = rec.get("type")
+        if t == "Dialogue" and rec.get("dialogue_type") in LINKED_TYPES:
+            self._put(self.topics, rec.get("id"))
+        elif t == "Cell":
+            self._put(self.cells, rec.get("name"))
+
+    def add_all(self, records):
+        for rec in records:
+            self.add(rec)
+        return self
+
+    def _put(self, into, name):
+        if isinstance(name, str) and name.strip():
+            into.setdefault(name.lower(), name)
+            self._rx = None
+
+    def terms(self):
+        """lowercased -> (as written, "topic" | "cell"); topics win a clash."""
+        out = {k: (v, "cell") for k, v in self.cells.items()}
+        out.update({k: (v, "topic") for k, v in self.topics.items()})
+        return out
+
+    def regex(self):
+        """One alternation over every phrase, longest first."""
+        if self._rx is None:
+            names = sorted(self.terms(), key=lambda s: (-len(s), s))
+            if not names:
+                self._rx = re.compile(r"(?!)")  # matches nothing
+            else:
+                self._rx = re.compile(
+                    variety.BEG + "(?:" + "|".join(re.escape(n) for n in names)
+                    + ")" + variety.END, re.I)
+        return self._rx
+
+    def found(self, text):
+        """[(phrase as written, kind)] used by `text`, first occurrence order."""
+        if not text:
+            return []
+        terms = self.terms()
+        seen, out = set(), []
+        for m in self.regex().finditer(text):
+            key = m.group(0).lower()
+            if key in seen or key not in terms:
+                continue
+            seen.add(key)
+            out.append(terms[key])
+        return out
+
+    def topics_in(self, text):
+        """The lowercased topic ids `text` uses (batch.py's link check)."""
+        return {m.group(0).lower() for m in self.regex().finditer(text or "")
+                if m.group(0).lower() in self.topics}

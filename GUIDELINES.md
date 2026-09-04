@@ -17,6 +17,13 @@ minimal edit that leaves a calque standing is not finished. Fidelity is to
 the meaning and the register of the English, never to its shape
 (DECISIONS 40).
 
+A meaning error is never out of scope. Whatever a pass is for, an agent
+that rewrites a clause fixes every error in that clause: a mistranslated
+word ("I'll remember you" is "me acordaré de ti", not "te lo recordaré"),
+a reversed sense ("spare" is "prescindir de", not "reponer"), a gender
+slip, a dropped "please" or "as well", a wrong tense. Errors elsewhere in
+the line are noted, not fixed, so the pass stays reviewable (DECISIONS 41).
+
 ## Variety
 
 - Neutral Latin American Spanish ("español latino neutro"), with Mexican
@@ -32,7 +39,9 @@ the meaning and the register of the English, never to its shape
   are understood everywhere. Change a line only when it sounds off.
 - NPCs address the player with tú. "Usted" appears only a handful of times;
   do not introduce it as a default. Usted for a particular formal speaker
-  is a flavor choice for pass 7.
+  is a flavor choice for pass 7. A rank vocative ("mi señor", "mi
+  señoría", "sera") does not switch the grammar to usted: "mi señoría,
+  ¿quieres...?" is the pattern.
 - Vosotros and the reverential vos ("vos sois", "vuestra merced") survive
   only as an archaic or sacred register, where the English itself marks one
   (thee, thou, ye, sermon voice): the 36 Lessons, Tribunal and Daedric

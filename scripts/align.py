@@ -7,14 +7,40 @@ Usage:
 <english.json> are tes3conv dumps of the Bethesda masters. <src_dir> are the
 unpacked plugin directories under src/. Records are matched by type and id.
 
-Output columns: type, id, field, en, es. Newlines and tabs inside text are
-escaped as \\n, \\r, \\t so the file stays one row per field.
+Output columns: type, id, field, en, es, match. Newlines and tabs inside text
+are escaped as \\n, \\r, \\t so the file stays one row per field.
+
+`match` says how the English was found: "id" when the two languages use the
+same record id, "topic+filters" when it came from the DialogueInfo fallback
+below. Readers that only want the text can ignore the column.
 
 Not covered, because ids differ between the languages: Cell names (the Spanish
 plugins delete the English cell and add a renamed one) and Dialogue topics
 (the topic name is the id).
+
+The DialogueInfo fallback
+-------------------------
+The Spanish plugins regenerated the id of ~4000 dialogue entries, so matching
+by id alone leaves them without English. Those entries still carry every field
+the translator never touched -- speaker, race, class, faction, cell, the data
+block and the whole filter list -- so a record has a structural signature that
+survives translation. The fallback pairs topics first, then entries inside a
+paired topic:
+
+  1. topics by shared entry id: the English topic that most of the Spanish
+     topic's entries already live in;
+  2. topics by topic id, for the ones where every entry id was regenerated
+     but the topic name was not (journals, whose id is internal);
+  3. topics by signature overlap: the single free English topic of the same
+     kind that shares the most distinct entry signatures (at least half).
+
+Inside a paired topic the entries that matched by id are removed from both
+sides, the rest are grouped by signature, and a group is paired in record
+order only when the two sides hold the same number of entries. Anything
+ambiguous is left unmatched rather than guessed.
 """
 
+import collections
 import json
 import os
 import sys
