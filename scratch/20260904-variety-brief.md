@@ -22,6 +22,12 @@ voseo.
   is pass 6. Do not touch names, proper nouns or the English.
 - When `en` is empty (the English could not be aligned), work from the
   Spanish alone and preserve its meaning exactly.
+- No calques (GUIDELINES "No calques", DECISIONS 40). A flagged fix may
+  restructure the clause it sits in: turn an English passive active
+  ("fuimos tomados por sorpresa" -> "nos tomaron por sorpresa"), reorder,
+  drop a possessive or article Spanish would not use. Keeping the English
+  shape is not "minimal", it is wrong. Lines with no flag are still out of
+  scope.
 - Rewrite for the sentence, not word for word. Read the English and pick
   the verb or phrase a Latin American writer would use in that sentence.
   The tables below are defaults for when the context argues for nothing in

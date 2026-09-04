@@ -130,6 +130,9 @@ naturalness is judged against the target variety.
       `scratch/20260904-register-draft.md`. Deity dialogue stays plain.
 - [ ] Extend `variety-lexicon.tsv` from the inventory; settle the
       replacement for each word (coger, vale, venga, enfadar, ...)
+- [x] Pilot: 30 dialogue lines, Sonnet writes, Opus verifies, batch
+      dry-run checks between; 25/2/3 accepted/corrected/disputed, so this
+      is the workflow for the pass (DECISIONS 40)
 - [ ] Lexicon sweep over names (few hits expected); glossary lines updated
 - [ ] Vosotros -> ustedes in dialogue, in reviewed batches: pronoun, verb
       to third person plural, "os" -> los/les/se, "vuestro" -> su

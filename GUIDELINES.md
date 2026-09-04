@@ -5,6 +5,18 @@ that every fix stays consistent with the text around it. When in doubt,
 match the majority usage in `src/`; `just align` and `grep` on
 `tmp/aligned.tsv` show how a term is used elsewhere.
 
+## No calques
+
+The first rule of every pass: write what a Spanish speaker would say, not
+the English sentence with Spanish words. English word order, English
+passives ("fuimos tomados por sorpresa" for "nos tomaron por sorpresa"),
+English possessives and articles, literal idioms ("hacer sentido") and
+one-word-per-word verbs are calques, and a calque is an error even when
+every word is correct. A fix may restructure the clause it sits in; a
+minimal edit that leaves a calque standing is not finished. Fidelity is to
+the meaning and the register of the English, never to its shape
+(DECISIONS 40).
+
 ## Variety
 
 - Neutral Latin American Spanish ("español latino neutro"), with Mexican
