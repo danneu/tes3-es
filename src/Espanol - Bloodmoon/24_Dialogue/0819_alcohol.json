@@ -1472,7 +1472,7 @@
     "speaker_cell": "Fuerte Frostmoth",
     "player_faction": "",
     "sound_path": "",
-    "text": "Mmm... grief. Gracias, camarada. Nada es como antes desde que esto se convirtió en un fuerte seco. ¡Es ridículo!",
+    "text": "Mmm... greef. Gracias, camarada. Nada es como antes desde que esto se convirtió en un fuerte seco. ¡Es ridículo!",
     "filters": [
       {
         "index": 0,
@@ -1519,7 +1519,8 @@
         }
       }
     ],
-    "script_text": "ModDisposition 40\r\nset gavebooze to 1\r\nPlayer->RemoveItem potion_comberry_brandy_01 1\r\nAddItem potion_comberry_brandy_01 1\r\nJournal BM_Morale 30"
+    "script_text": "ModDisposition 40\r\nset gavebooze to 1\r\nPlayer->RemoveItem potion_comberry_brandy_01 1\r\nAddItem potion_comberry_brandy_01 1\r\nJournal BM_Morale 30",
+    "_note": "'greef' is the Nord drink, spelled 'greef' in the other 30 places in src; the English master misspells it 'grief' in this one line."
   },
   {
     "type": "DialogueInfo",
