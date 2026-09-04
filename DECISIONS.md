@@ -237,3 +237,9 @@ Context: after entry 33, five plants still carried a wrong real word or a gloss.
 Decision: Scathecraw -> Quemabuche (quema + buche, the plant that scathes the craw). Roobrush -> Zarzarrú (zarza + a Spanish-spelled roo; Bermejal and Matarroja were rejected, the first because Mexicans do not know bermejo, the second because it would read as a sibling of Matalobos; ESO's "Rastrojo" was considered and rejected as a basic dictionary word, though its "-rojo" is a happy accident). Further plants are appended to this entry as they are decided.
 Consequences: topic "ulcera" -> "quemabuche"; 1 Ingredient, 2 Container names, 1 prose use; glossary and allowlist lines.
 Status: applied.
+
+## 38. Other Spanish translations are consulted, never copied (2026-09-04)
+Context: Bethesda's Spanish for Online, Skyrim and Legends, and the Spanish fandom wiki, settle many of the same terms ("Asolador de acantilados" for Cliff Racer, "Rastrojo" for Roobrush, "Ira del berserker"). They are useful for seeing how a term was read and what a Spanish player may already know.
+Decision: those sources are informative only. A term is decided by this project's rules (entries 28 and 33): match the English register, prefer a Spanish coinage where the English has a unique or playful word, and never settle for a basic dictionary word just because another game did. Agreement with them is a bonus, not a goal; a rejected official term is noted in the glossary line so nobody re-proposes it.
+Consequences: GUIDELINES "Names" bullet; Riscazor and Zarzarrú stand over the official forms.
+Status: applied.

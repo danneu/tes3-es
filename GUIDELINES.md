@@ -50,6 +50,11 @@ match the majority usage in `src/`; `just align` and `grep` on
   reads naturally or the English is itself descriptive; an opaque coinage
   or proper name stays as it is (Scuttle, Kwama, Stalhrim). Prefer words
   every dialect knows (pantano over marisma).
+- Other Spanish translations (Elder Scrolls Online, Skyrim, the Spanish
+  fandom wiki) are worth checking to see how a term was read, but they
+  are informative only. Where the English has a unique or playful word,
+  coin one rather than borrowing a plain dictionary word from them
+  (DECISIONS 38).
 - Proper nouns of people and places are kept as in English unless the
   upstream already translated them (for example "Sexta Casa" for Sixth
   House). Check `tmp/aligned.tsv` before translating a name that looks
