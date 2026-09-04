@@ -72,18 +72,23 @@ Every fix defensible by pointing at the English.
 
 Settle terms before prose passes so prose is written against them.
 
-- [ ] Decide Chest: Cofre / Baúl / Arcón (drives 239 lint rows)
-- [ ] Decide the other 12 judgment calls in the glossary report
-- [ ] Decide whether "Sanguíneo/a" agrees with the effect or the item
-      (majority: effect, "Cinto de Negativa Sanguínea"; 5 records agree
-      with the item)
-- [ ] Decide Greaves: Grebas (16) / Canilleras (12); Helm: Casco (46) /
-      Yelmo (25); Belt: Cinturón / Cinto; Bracer: Muñequera / Brazal
-- [ ] Rename pass over the name-field lint rows (419); consider
-      `glossary.py fix` for name fields
+- [x] Decide Chest: Cofre (DECISIONS 16; drove 239 lint rows)
+- [x] Decide the other 12 judgment calls in the glossary report
+      (`scratch/20260904-term-decisions.md` is the decision sheet)
+- [x] Decide whether "Sanguíneo/a" agrees with the effect or the item:
+      the effect, "Cinto de Negativa Sanguínea" (DECISIONS 21; 5 records
+      agreed with the item)
+- [x] Decide Greaves (Grebas), Helm (Casco), Bracer (Brazal) and
+      Gauntlet (Guantelete): DECISIONS 18. Belt is Cinturón with Cinto as
+      the length variant: DECISIONS 20
+- [x] Rename pass over the name-field lint rows: `glossary.py fix`
+      (`just lint-fix`) rewrote 469 names from the glossary and
+      `glossary-fix.tsv`; 40 more were done by hand, being the eight names
+      that pass the 31-character limit, the Muñequera -> Brazal agreement
+      fixes, the eleven claymores and the five Sanguine names
 - [ ] Extend `glossary.tsv` from the remaining candidates list
-- [ ] Done: `just lint` reports zero name-field divergences; prose
-      divergences carried into pass 4
+- [x] Done: `just lint` reports zero name-field divergences; the 421
+      prose divergences are carried into pass 4
 
 ## 4. Naturalness in prose
 
@@ -93,7 +98,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       review workflow (subagent proposes, human approves)
 - [ ] Inventory of calques and English word order: literal idioms,
       progressive tenses, over-frequent "Vale", English punctuation
-- [ ] Fix the 186 prose glossary divergences
+- [ ] Fix the 421 prose glossary divergences
 - [ ] Main quest dialogue (Morrowind)
 - [ ] Faction and side quest dialogue (Morrowind)
 - [ ] Tribunal dialogue
