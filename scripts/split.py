@@ -4,7 +4,8 @@
 Layout of the output directory (one per plugin):
 
     NN_<Type>.json           one array per record type, in original order
-    NN_Cell.json             Cell records with their PathGrid records interleaved
+    NN_Cell/                 one file per cell: the Cell record followed by
+      SSSS_<cell>.json       its PathGrid records, in original order
     NN_Dialogue/             one file per topic: the Dialogue record followed by
       SSSS_<topic>.json      its DialogueInfo records, in original order
 
@@ -36,6 +37,9 @@ FOLLOWS: dict[str, str] = {
     "PathGrid": "Cell",
     "DialogueInfo": "Dialogue",
 }
+
+# Runs written as a directory of one file per group instead of one big array.
+AS_DIRECTORY: frozenset[str] = frozenset({"Cell", "Dialogue"})
 
 _UNSAFE = re.compile(r"[^A-Za-z0-9._-]+")
 
@@ -71,6 +75,33 @@ def group_key(rec: Record) -> str:
     return FOLLOWS.get(t, t)
 
 
+def group_label(rec: Record) -> str:
+    """Name of the file holding the group led by rec, without prefix."""
+    if rec["type"] == "Cell":
+        name = rec.get("name") or ""
+        if name:
+            return name
+        x, y = rec["data"]["grid"]
+        return f"{x}_{y}"
+    return rec["id"]
+
+
+def write_groups(recs: list[Record], key: str, group_dir: str) -> None:
+    """Write recs to group_dir, one file per leading record of type key."""
+    os.makedirs(group_dir)
+    groups: list[list[Record]] = []
+    for rec in recs:
+        if rec["type"] == key:
+            groups.append([rec])
+        else:
+            if not groups:
+                sys.exit(f"split: {rec['type']} before any {key}")
+            groups[-1].append(rec)
+    for i, group in enumerate(groups):
+        name = f"{i:04d}_{safe_name(group_label(group[0]))}.json"
+        dump(group, os.path.join(group_dir, name))
+
+
 def split(src: str, out_dir: str) -> None:
     records = load(src)
     if os.path.isdir(out_dir):
@@ -93,20 +124,8 @@ def split(src: str, out_dir: str) -> None:
             sys.exit(f"split: type {key} appears in more than one run; "
                      "layout assumes one contiguous run per type")
         prefix = f"{n:02d}_{key}"
-        if key == "Dialogue":
-            topic_dir = os.path.join(out_dir, prefix)
-            os.makedirs(topic_dir)
-            topics: list[list[Record]] = []
-            for rec in recs:
-                if rec["type"] == "Dialogue":
-                    topics.append([rec])
-                else:
-                    if not topics:
-                        sys.exit("split: DialogueInfo before any Dialogue")
-                    topics[-1].append(rec)
-            for i, topic in enumerate(topics):
-                name = f"{i:04d}_{safe_name(topic[0]['id'])}.json"
-                dump(topic, os.path.join(topic_dir, name))
+        if key in AS_DIRECTORY:
+            write_groups(recs, key, os.path.join(out_dir, prefix))
         else:
             dump(recs, os.path.join(out_dir, prefix + ".json"))
 
@@ -147,7 +166,10 @@ def join(in_dir: str, dst: str) -> None:
                 continue
             if not first:
                 out.write(",\n")
-            out.write(body)
+            # Re-indent the first line: the rest already carry the two spaces
+            # json.dump(indent=2) gave them inside their own array, so the
+            # output does not depend on how records are grouped into files.
+            out.write("  " + body)
             first = False
         out.write("\n]\n")
 
