@@ -99,3 +99,9 @@ Context: entry 13 said Manor -> Mansión. The live cells say "Ald-ruhn, Feudo Sa
 Decision: prose naming a manor uses the word its cell uses; the glossary line lists both. Corrects entry 13 for this term only.
 Consequences: "Feudo Sarethi", "Mansión Velas" in dialogue; glossary variants.
 Status: applied (03b2502).
+
+## 15. Quality adjectives on potion names agree with the implied "Poción" (2026-09-04)
+Context: "Fortalecer Agilidad Barato" and 16 siblings had a masculine adjective; "Restaurar Salud Barata", "Resistencia al Fuego Barata" and every "Poción de X <adj>" name were feminine. The quality-graded Fortify names drop "Poción" because the full name exceeds the 31-character limit.
+Decision: the quality adjective (Barata, Normal, Exclusiva, ...) is feminine in every potion name, agreeing with the implied Poción rather than the nearest noun.
+Consequences: 17 Alchemy renames; `_note` on p_fortify_agility_c; `scripts/typecheck.py` accepts the "Poción"-less names.
+Status: applied.

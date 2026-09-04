@@ -60,11 +60,13 @@ Every fix defensible by pointing at the English.
   - [x] 10. O3 term decisions (Warlock, drakes, Master/Mistress, ...)
   - [x] 11. "Miner Arobar": kept as a proper name, allowlist move only
   - [x] 12. "lords" -> "señores", topic "Lords Daedra" -> "Señores Daedra"
-- [ ] `just align` type check: English keyword implies an item kind
-      ("Ring", "Helm", "Robe", "Shield") but the Spanish names another
-- [ ] Grammar and agreement pass on names: gender/number mismatches
-      between adjective and noun
-- [ ] Done: type check reports zero mismatches
+- [x] `just typecheck`: English head noun implies an item kind ("Ring",
+      "Helm", "Robe", "Shield") but the Spanish names another. 4 hits, 3
+      real (signet ring, kwama egg sack, a scroll named as a note)
+- [x] Grammar and agreement pass on names: ~200 heuristic hits, 24 real
+      (17 "Fortalecer X" potions with a masculine quality adjective, a
+      feminine claymore, three plurals, three female Dreamers)
+- [x] Done: `just typecheck` reports zero mismatches
 
 ## 3. Term consistency for names
 
@@ -72,6 +74,11 @@ Settle terms before prose passes so prose is written against them.
 
 - [ ] Decide Chest: Cofre / Baúl / Arcón (drives 239 lint rows)
 - [ ] Decide the other 12 judgment calls in the glossary report
+- [ ] Decide whether "Sanguíneo/a" agrees with the effect or the item
+      (majority: effect, "Cinto de Negativa Sanguínea"; 5 records agree
+      with the item)
+- [ ] Decide Greaves: Grebas (16) / Canilleras (12); Helm: Casco (46) /
+      Yelmo (25); Belt: Cinturón / Cinto; Bracer: Muñequera / Brazal
 - [ ] Rename pass over the name-field lint rows (419); consider
       `glossary.py fix` for name fields
 - [ ] Extend `glossary.tsv` from the remaining candidates list
