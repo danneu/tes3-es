@@ -26,7 +26,7 @@ Status: applied.
 Context: 94% of multiword names are Title Case ("Cofre de Madera"); standard Spanish and Bethesda's official localizations use sentence case. Switching touches 4812 name rows and needs a proper-noun table.
 Decision: match the upstream for now; sentence case is ROADMAP pass 6, one mechanical commit.
 Consequences: case-only fixes in earlier passes normalize toward Title Case, not away from it.
-Status: applied.
+Status: superseded by 26.
 
 ## 3. Deliberate misspellings are protected by a list, not by judgment per run (2026-09-03)
 Context: illiterate letters, drunk slurring, hissing daedra and seseo dialect would be "corrected" by any scripted pass.
@@ -145,8 +145,8 @@ Status: applied.
 ## 22. Daedra Lord and Daedric Prince are rendered 1:1 (2026-09-04)
 Context: the English itself uses both, about 70 Lord to 30 Prince. The Spanish had "Lord(s) Daedra" 49 (English word left in), Señor(es) Daedra 12, Príncipe(s) Daedra 26. Entry 9 settled the plural common noun but left the singular title open.
 Decision: Daedra Lord -> Señor Daedra, Daedric/Daedra Prince -> Príncipe Daedra, feminine where the prince is ("la Señora Daedra Azura"). No unification onto one word: the English distinction is carried, not erased.
-Consequences: glossary lines added now; the 49 "Lord Daedra" rows are prose and are rewritten in pass 4, not here.
-Status: proposed; applied in pass 4.
+Consequences: glossary lines added now; the 49 "Lord Daedra" rows are prose and are rewritten in pass 5, not here.
+Status: proposed; applied in pass 5.
 
 ## 23. Rusted is Oxidado, correcting the glossary (2026-09-04)
 Context: the glossary said Rusted -> Herrumbrado, a word the corpus uses twice against Oxidado's 39 names and 4 prose uses. The wrong line produced 30 of the lint rows on its own.
@@ -158,10 +158,16 @@ Status: applied.
 Context: "brand" here is the archaic word for a blade, so neither Marca (a cattle brand) nor upstream's Estigma (a stigma) is right; the two names existed in both renderings and did not match each other.
 Decision: Marca Dorada and Marca de Elton for pass 3, so the pair is consistent and one word governs both. A truer rendering goes on the pass-5 artifact list.
 Consequences: two renames; glossary line for Eltonbrand added.
-Status: applied; revisit in pass 5.
+Status: applied; revisit in pass 6.
 
 ## 25. A name that passes 31 characters is abbreviated, never re-worded (2026-09-04)
 Context: the engine shows 31 characters of an item name, and entries 16-19 lengthened four head nouns (Cofre, Guantelete, Mandoble) while shortening two (Grebas, Brazal). Eight names came out over the limit, and eight abbreviated ones now fit unabbreviated.
 Decision: keep the decided word and shorten the rest of the name the way upstream already does -- the "Guant." abbreviation for Guantelete, dropping a preposition ("Cofre Abastos Gremio de Magos"), never by picking a different head noun. Where the decided word is shorter, the abbreviation is undone.
 Consequences: `glossary.py fix` skips and lists any name it would push over 31 instead of writing it. Seven gauntlets took "Guant."; the Mages' Guild supply chest dropped its "de"; four bracers and three Sanguine rings were un-abbreviated. Each carries a `_note` where the choice is not obvious.
 Status: applied.
+
+## 26. Sentence case for names, run right after pass 3 (2026-09-04)
+Context: entry 2 kept upstream Title Case ("Zapato Común") and deferred sentence case to the last pass. With the term pass done and lint clean on names, the prose passes are next, and they quote item names; writing them against final casing avoids a second correction round.
+Decision: names switch to standard Spanish sentence case ("Zapato común", "Espada de hierro") as ROADMAP pass 4, one mechanical commit driven by a proper-noun table, before any prose work. glossary.tsv converts in the same commit.
+Consequences: ROADMAP passes renumbered (prose is 5, flavor is 6); GUIDELINES "Names" to be rewritten when the pass lands; the "Deferred convention changes" section is folded into pass 4.
+Status: proposed.
