@@ -18,13 +18,28 @@ match the majority usage in `src/`; `just align` and `grep` on
 
 ## Names
 
-- Item, container, creature, spell, and faction rank names use Title Case:
-  "Cofre de Madera", "Túnica Normal". Prepositions and articles stay lower
-  case ("de", "la"). This is the upstream's convention (about 98% of
-  multiword names), not standard Spanish, which capitalizes only the first
-  word and proper nouns ("Espada de hierro", as in Bethesda's official
-  Spanish localizations). Switching would be a single mechanical pass with
-  a proper-noun list; until that is decided, keep matching the upstream.
+- Names use standard Spanish sentence case: only the first word and proper
+  nouns take a capital ("Cofre de madera", "Túnica común", "Espada de
+  hierro"), as Bethesda's own Spanish localizations do. This covers item,
+  container, door, creature, spell, class and faction rank names, and book
+  titles. The upstream's Title Case was converted in one pass
+  (DECISIONS 26 and 30, `scripts/sentence_case.py`).
+- Faction, Region and Birthsign names keep their capitals: they are proper
+  names of organizations, places and constellations. So do the five coined
+  artifact names and any name carrying an `_`, both listed in
+  `scratch/20260904-case-exceptions.tsv`, and every word and phrase in
+  `scratch/20260904-proper-nouns.tsv` ("Sexta Casa", "Legión Imperial",
+  "Ciudad Imperial"). A proper noun the tables do not know is added there,
+  never special-cased in a script.
+- Demonyms and race adjectives are lower case, in names and in prose:
+  "espada dwemer", "casco nórdico", "una maga dunmer", "los altos elfos",
+  "elfo oscuro". Spanish lowercases nationality nouns too ("los daneses"),
+  so a race name used as the name of a people follows the same rule ("los
+  dunmer", "un nórdico"). "Sanguíneo/a" goes with them: it is the Daedric
+  Prince's name used as a brand, not a title. A race word capitalized as
+  part of an organization's name is protected by that phrase, not by the
+  word ("Legión Imperial", but "la ley imperial"). `scripts/demonyms.py`
+  runs the prose side; it never touches the first word of a sentence.
 - One English name gets one Spanish name. `glossary.tsv` is the list of
   decided terms; `just lint` reports records that disagree with it.
 - Proper nouns of people and places are kept as in English unless the
@@ -50,9 +65,11 @@ match the majority usage in `src/`; `just align` and `grep` on
 - Record ids, script names, mesh and icon paths, sound paths.
 - Dialogue topic ids are the topic names players see, and the Spanish
   plugins already renamed them. The engine links a topic when its id appears
-  verbatim (accent-sensitive) in dialogue text, so a topic id and the text
-  that mentions it must be spelled identically. Rename topics only with
-  `scripts/rename_topic.py`, which also updates every AddTopic reference.
+  verbatim (accent-sensitive, case-insensitive) in dialogue text, so a topic
+  id and the text that mentions it must be spelled identically apart from
+  case: a casing pass over prose does not break a link, a spelling or accent
+  fix does. Rename topics only with `scripts/rename_topic.py`, which also
+  updates every AddTopic reference.
 - Cell names are ids too: doors, path grids, AI packages, dialogue filters
   and scripts all name a cell as a string. Rename cells only with
   `scripts/rename_cell.py`, which updates every reference, including the

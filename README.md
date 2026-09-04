@@ -52,6 +52,8 @@ is free-form text for people, not something the scripts read. Notes live only in
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     python3 scripts/rename_topic.py "old topic" "new topic" src/*/
     python3 scripts/rename_cell.py "old cell" "new cell" src/*/   # or --map <tsv>
+    python3 scripts/sentence_case.py --demonyms src/*/   # names: Title Case -> sentence case
+    python3 scripts/demonyms.py src/*/                   # prose: demonyms to lower case
 
 `en` reads `tmp/aligned.tsv` and runs `just align` first if it is missing;
 type and id are matched case-insensitively, and with the type left out every
@@ -60,6 +62,11 @@ them from `$MW_DATA`, which defaults to the GOG install path in the
 justfile. `lint-fix` only touches `name`, never prose, and skips a name that would pass
 the 31 characters the engine shows, listing it for a hand edit;
 `glossary-fix.tsv` names the Spanish words each term retired.
+`sentence_case.py` and `demonyms.py` are the two halves of the casing pass
+(ROADMAP pass 4): the first rewrites `name`, `rank_names` and `glossary.tsv`,
+the second the running text. Both read
+`scratch/20260904-proper-nouns.tsv` (words and phrases that keep their capital)
+and are dry-run by default, printing a before/after TSV; add `--apply` to write.
 `glossary.tsv` holds the decided terms (format documented in `scripts/glossary.py`), and
 `GUIDELINES.md` the style conventions. `spell-allow.txt` lists words the
 spellchecker accepts and `spell-nofix.txt` records with deliberate

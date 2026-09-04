@@ -1,7 +1,10 @@
 # Sentence case: dry run
 
-ROADMAP pass 4, DECISIONS 26. Groundwork only; nothing in `src/` or
-`glossary.tsv` has been written.
+ROADMAP pass 4, DECISIONS 26. Groundwork; the numbers below are the state
+before the pass ran. It has since been applied with `--demonyms`, which
+DECISIONS 30 decided, so `src/` and `glossary.tsv` are converted: 4625 names
+and 101 glossary rows, then 21 names and 12 hand corrections after the review
+in section 4-5. The prose half is `scripts/demonyms.py`.
 
 Command:
 

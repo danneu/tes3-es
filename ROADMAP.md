@@ -96,15 +96,22 @@ One scripted pass and one commit, run before the prose passes so that
 dialogue and books are written against final casing (DECISIONS 2 is
 superseded). Sizing in `scratch/20260903-case-inventory.md`.
 
-- [ ] Build the proper-noun table (people, places, gods, factions,
+- [x] Build the proper-noun table (people, places, gods, factions,
       artifacts that keep their capital) and the phrase exception list
-- [ ] Convert every name field and `glossary.tsv` from Title Case to
+      (`scratch/20260904-proper-nouns.tsv`, `-case-exceptions.tsv`,
+      sizing in `-case-dryrun.md`)
+- [x] Convert every name field and `glossary.tsv` from Title Case to
       sentence case ("Zapato común", "Espada de hierro"); commit as one
-      mechanical diff
-- [ ] Update GUIDELINES.md "Names"; add the DECISIONS entry
-- [ ] Decide demonym capitalization across names and dialogue; if
-      lowercase, run that pass in the same way
-- [ ] Done: `just lint` and `just typecheck` clean; no Title Case name
+      mechanical diff (4625 names, 101 glossary rows)
+- [x] Review the doubtful conversions and the AMBIGUOUS table rows: 8
+      words lowercased, 12 names corrected by hand, each recorded in the
+      tables so the pass stays idempotent
+- [x] Decide demonym capitalization across names and dialogue: lower
+      case (DECISIONS 30), run over names with
+      `sentence_case.py --demonyms` and over prose with the new
+      `scripts/demonyms.py` (8312 replacements in 4441 records)
+- [x] Update GUIDELINES.md "Names"; add the DECISIONS entry (30)
+- [x] Done: `just lint` and `just typecheck` clean; no Title Case name
       left outside the proper-noun table
 
 ## 5. Naturalness in prose
