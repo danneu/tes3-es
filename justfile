@@ -131,6 +131,15 @@ variety *args:
     mkdir -p "{{tmp}}"
     python3 scripts/variety.py "{{tmp}}/variety.tsv" src/*/ {{args}}
 
+# Select prose by batch unit -> a variety-style report batch-extract can read.
+# `just prose-report --write-plan tmp/prose-plan.tsv` writes the whole pass-6
+# partition; `just prose-report --plan tmp/prose-plan.tsv --out-dir tmp/prose`
+# writes one report per unit; a bare selector writes one report to tmp/prose.tsv:
+# `just prose-report --plugin Morrowind --quest A1_1_FindSpymaster`
+prose-report *args:
+    mkdir -p "{{tmp}}/prose"
+    python3 scripts/prose_report.py "{{tmp}}/prose.tsv" src/*/ {{args}}
+
 # Pull the records a variety report flags into a JSON batch for translation
 batch-extract report out *args:
     mkdir -p "$(dirname "{{out}}")"

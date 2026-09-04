@@ -1,0 +1,53 @@
+# Searchable calque patterns in dialogue (ROADMAP pass 6 inventory).
+# Companion to scratch/20260904-calques-dialogue.md; reader-only categories are
+# in that file's Part 2 and are deliberately absent here.
+#
+# Columns, tab separated:
+#   pattern             Python regex, matched case-insensitively with re.M over
+#                       the DialogueInfo text. Word edges are (?<![^\W\d_]) and
+#                       (?![^\W\d_]) so accented letters count as word chars,
+#                       the same convention as variety-lexicon.tsv. \\n is the
+#                       literal escape align.py writes for a newline.
+#   note                what the pattern catches and how common it is
+#                       (occ = matches, recs = records, whole dialogue corpus)
+#   replacement         the natural rendering, or "" when it depends
+#   false_positive_note what a reviewer must not "fix"
+pattern	note	replacement	false_positive_note
+(?<![^\W\d_])(?:fue|fueron|fui|fuiste|es|son|ser[áa]|ser[áa]n|ha sido|han sido|era|eran)\s+(?:\w+mente\s+)?\w+(?:ad[oa]s?|id[oa]s?)(?![^\W\d_])\s+por(?![^\W\d_])	English agent passive kept; occ=244 recs=243	active clause with the agent as subject: "fue tallada por un orco" -> "la talló un orco"	"por" introducing a cause or a duration, not an agent ("fue castigado por cobarde", "fue conocido por años"); a formal proclamation where the passive is the register
+(?<![^\W\d_])(?:fue|fueron|fui|fuiste|es|son|ser[áa]|ser[áa]n|ha sido|han sido|era|eran)\s+(?:\w+mente\s+)?\w+(?:ad[oa]s?|id[oa]s?)(?![^\W\d_])(?!\s+por(?![^\W\d_]))	agentless English passive; occ=1053 recs=989 (the ser+participle set of occ=1297 recs=1211, agent form excluded)	se + verb ("se denunció"), or third person plural ("lo mataron")	stative ser/estar + adjective ("está prohibido", "fue nombrado adalid"); participles that are plain adjectives ("son descuidados", "es raro")
+(?<![^\W\d_])(?:estoy|est[áa]s|est[áa]|estamos|est[áa]n|estaba|estabas|estaban)\s+\w+(?:ando|iendo)(?![^\W\d_])	estar + gerund copied from the English progressive; occ=1455 recs=1364	simple present ("¿Qué estás buscando?" -> "¿Qué buscas?"), or andar/seguir + gerund for a durative	an action genuinely in progress and contrasted with another ("ahora mismo estoy trabajando"); "está pasando" for "what is going on"
+(?<![^\W\d_])(?:Yo|Nosotros|Nosotras|Ustedes|Ellos|Ellas)\s+\w+	redundant subject pronoun from English; part of occ=1825 recs=1670	drop the pronoun ("Yo soy Engar" -> "Soy Engar")	contrastive or emphatic use ("yo no fui, fue él"), an answer to "who?", "nosotros" in a we-versus-them line
+(?<![^\W\d_])(?:Él|él|Ella|ella)\s+(?:es|era|est[áa]|fue|dijo|dice|tiene|ten[íi]a|puede|quiere|no)(?![^\W\d_])	third-person subject pronoun Spanish drops; part of occ=1825 recs=1670	drop it ("y él me pagó 25 draques" -> "y me pagó 25 draques")	needed to disambiguate two referents of different gender in the same line; "él" after a preposition
+(?:^|\\n|(?<=[.!?]) )\s*(?![¿¡])[^.!?¡¿\n]{2,120}\?	question with no opening ¿; occ=121 recs=104	open every interrogative clause with ¿	a clause that already opens with ¿ earlier in the same sentence and only closes here; a question mark inside a quoted English fragment
+(?:^|\\n|(?<=[.!?]) )\s*(?![¡¿])[^.!?¡¿\n]{2,120}!	exclamation with no opening ¡; occ=126 recs=107	open every exclamative clause with ¡	the exclamation is the tail of a clause opened with ¡ earlier; interjection strings in spell-nofix.txt records
+--	ASCII double hyphen used as a Spanish dash; occ=112 recs=88	a comma, colon or semicolon	inside a record whose English is a table or a list; never inside a topic id or a placeholder
+\w  \w	double space carried from the double-spaced English; occ=262 recs=256	single space	deliberate spacing inside ASCII art or a stuttering line
+:\s+[A-ZÁÉÍÓÚÑ]	capital after a colon; occ=1262 raw, occ=377 recs=377 once proper nouns are filtered out	lowercase after the colon ("Gremio de Magos: gema de alma falsa")	a proper noun, a book title or a direct quotation follows the colon; a time expression
+'\w[^']{2,60}'	single quotes used as quotation marks, copied from the English; occ=792 recs=579	double quotes, the corpus's majority convention	an apostrophe inside a name (Ald'ruhn, N'wah, M'Aiq) already excluded by the word-start requirement, but check Khajiit speech; owner decision 2 in the .md
+(?<=[a-záéíóúñ,;:'"] )[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}	mid-sentence capital on a common noun, carried from English Title Case; occ=6027 recs=3876 after filtering the proper-noun table and rare words	lower case	proper nouns, faction, region and birthsign names, god epithets, the phrases in scratch/20260904-proper-nouns.tsv, and the first word after a full stop; needs the lexicon filter, do not run bare
+(?<![^\W\d_])acerca de(?![^\W\d_])	"acerca de" for English "about"; occ=185 recs=177	de, sobre	formal register where "acerca de" is the intended tone (Temple doctrine, official letters)
+(?<![^\W\d_])asum\w*(?![^\W\d_])	"asumir" for "assume/suppose"; occ=25 recs=25	suponer, dar por hecho	"asumir" meaning to take on a duty or a risk ("asumir un deber de guardia") is correct
+(?<![^\W\d_])eventualmente(?![^\W\d_])	"eventualmente" for "eventually"; occ=10 recs=10	con el tiempo, tarde o temprano, al final	none in this corpus; the Spanish sense "occasionally" does not appear
+(?<![^\W\d_])actualmente(?![^\W\d_])	"actualmente" where the English is "at present/currently"; occ=36 recs=35	ahora, hoy en día	correct when the line really contrasts now with the past; never as a rendering of English "actually"
+(?<![^\W\d_])realiz(?:o|as|a|amos|an|ar|é|aste|ó|aron|ando|ad[oa]s?)(?![^\W\d_])	"realizar" for "perform/make/carry out"; occ=78 recs=78	hacer, llevar a cabo, efectuar	"realizar" for realizing a plan or a dream; never for English "realize" (notice), which does not occur here
+(?<![^\W\d_])localizaci[oó]n\w*(?![^\W\d_])	"localización" for "location"; occ=35 recs=35	lugar, sitio, ubicación	none
+(?<![^\W\d_])materias?(?![^\W\d_])	"materia" for English "matter"; occ=44 recs=44	asunto, cuestión, tema	"materia" as substance or as a school subject ("materia prima")
+(?<![^\W\d_])report\w*(?![^\W\d_])	"reportar" for "report"; occ=18 recs=18	denunciar, informar, dar parte	none in this corpus
+(?<![^\W\d_])requerimiento\w*(?![^\W\d_])	"requerimientos" for "requirements"; occ=21 recs=21	requisitos, materiales necesarios	legal "requerimiento" (a formal summons) does not occur here
+(?<![^\W\d_])de acuerdo con(?![^\W\d_])	"de acuerdo con X" for "according to X"; occ=46 recs=46	según	"de acuerdo con" meaning "in agreement with someone" ("estoy de acuerdo con él")
+per[íi]odo de tiempo	"periodo de tiempo" for "period of time"; occ=12 recs=12	tiempo, temporada, un buen rato	none
+(?<![^\W\d_])fall\w+\s+en\s+(?:\w+r)(?![^\W\d_])	"fallar en" + infinitive for "fail to"; occ=7 recs=7	no + verb ("no entregué el informe")	"fallar en" with a noun ("falló en el intento") is acceptable
+(?<![^\W\d_])es claro que(?![^\W\d_])	"es claro que" for "clearly"; occ=2 recs=2	está claro que, claramente	none
+(?<![^\W\d_])(?:hazme|h[áa]game|d[ée]jame)\s+saber(?![^\W\d_])	"let me know" rendered word for word; occ=22 recs=22	avísame, dime, házmelo saber	"déjame saber" inside a plea to be told something is still awkward; treat all hits
+(?<![^\W\d_])mi nombre es(?![^\W\d_])	"my name is" rendered word for word; occ=14 recs=14	me llamo, soy	a formal presentation where the name itself is the topic
+(?<![^\W\d_])t[úu] sabes(?![^\W\d_])	the filler "you know" rendered with an explicit pronoun; occ=6 recs=6	ya sabes, mira, ¿sabes?	"tú sabes" where the pronoun is contrastive ("tú sabes más que yo")
+(?:^|\\n)\s*Bien,	"Bien," opening a line for English "Well,"; occ=189 recs=189	Bueno, (opening or recap); Vaya, (surprise); De acuerdo / Está bien (acquiescence); Bien, only for completion	"Bien," genuinely closing something off ("Bien, ya está")
+(?<![^\W\d_])Muy bien(?![^\W\d_])	"Muy bien" for "Very well" as acquiescence; occ=268 against 191 English "Very well"	De acuerdo, Está bien, Como quieras	"muy bien" praising a job done ("lo has hecho muy bien")
+(?:^|\\n|[.!?]\s)\s*As[íi] que\b	sentence-initial "So" rendered "Así que"; occ=335 recs=333	Entonces, Conque, Así pues, or nothing	"así que" joining two clauses inside a sentence (consequence) is correct
+(?<![^\W\d_])realmente(?![^\W\d_])	"realmente" tracking English "really"; occ=282 recs=273	delete, or de veras / la verdad / en serio	emphatic contrast ("no lo dijo realmente")
+(?<![^\W\d_])ciertamente(?![^\W\d_])	"ciertamente" tracking English "certainly/sure"; occ=72 recs=70	sin duda, claro, or delete	archaic or sacred register lines listed in variety-keep.txt
+(?<![^\W\d_])aparentemente(?![^\W\d_])	"aparentemente" tracking English "apparently/seemingly"; occ=63 recs=62	por lo visto, al parecer	"aparentemente" contrasted with reality ("aparentemente noble, pero...")
+(?:^|\\n|[.!?]\s)\s*Tambi[ée]n\b	sentence-initial "también" copied from English "also/too"; occ=215 recs=208	move it next to what it modifies ("Tú también...", "Y has ganado también...")	a genuine additive opener after a full stop is acceptable once per paragraph
+(?<![^\W\d_])[Uu]stedes(?![^\W\d_])	plural "ustedes" addressing the player alone, from English generic "you Bretons / you people"; recs=42	a third-person noun phrase ("los bretones no valen la pena")	a speaker addressing an actual group in the fiction; check the record does not then use a tú imperative
+(?<![^\W\d_])(?:vosotros|vuestr[oa]s?)(?![^\W\d_])	residual vosotros after pass 5; recs=6	ustedes / su, unless the record is register-justified	records in variety-keep.txt keep the archaic register on purpose
+(?<![^\W\d_])(?:el|la)\s+Nerevarine(?![^\W\d_])	article before the epithet; occ=185 recs=173	depends: keep in third-person reference, drop in the vocative	owner decision 1 in the .md; do not sweep before it is settled
