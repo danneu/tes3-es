@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te dí la respuesta a la petición del Maestro Aryon. No cambiaré mi contestación.",
+    "text": "Te dí la respuesta a la petición del maestro Aryon. No cambiaré mi contestación.",
     "filters": [
       {
         "index": 3,
@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí. Lleva esto al Vocal Galos Mathendis. Dile que tengo que rechazar la inteligente proposición de su maestro.",
+    "text": "Aquí. Lleva esto al vocal Galos Mathendis. Dile que tengo que rechazar la inteligente proposición de su maestro.",
     "filters": [
       {
         "index": 0,
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Viniste aquí para contarme que tenías un mensaje del Maestro Aryon, pero que no me lo darás? La Casa Telvanni tolera la locura entre algunos de los miembros más... avanzados, pero no entre aquellos tan jóvenes como tú.",
+    "text": "¿Viniste aquí para contarme que tenías un mensaje del maestro Aryon, pero que no me lo darás? La Casa Telvanni tolera la locura entre algunos de los miembros más... avanzados, pero no entre aquellos tan jóvenes como tú.",
     "filters": [
       {
         "index": 0,
@@ -169,7 +169,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Un mensaje del Maestro Aryon? Sí, aceptaré este mensaje.",
+    "text": "¿Un mensaje del maestro Aryon? Sí, aceptaré este mensaje.",
     "filters": [],
     "script_text": "Choice \"Toma el mensaje.\" 3 \"No me interesa.\" 4"
   },
@@ -229,7 +229,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Oí que venciste a Divayth Fyr. Aunque estoy impresionado por esta hazaña, no creo que el Maestro Aryon me de instrucciones para asignarte más tareas.",
+    "text": "Oí que venciste a Divayth Fyr. Aunque estoy impresionado por esta hazaña, no creo que el maestro Aryon me de instrucciones para asignarte más tareas.",
     "filters": [
       {
         "index": 0,
@@ -265,7 +265,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias, %PCName. Entregaré este mensaje a mi patrón, el Maestro Aryon. Por favor, toma esta propina de mensajero de 500 draques.",
+    "text": "Gracias, %PCName. Entregaré este mensaje a mi patrón, el maestro Aryon. Por favor, toma esta propina de mensajero de 500 draques.",
     "filters": [
       {
         "index": 0,
@@ -420,7 +420,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Mi patrón, el Maestro Aryon, quiere que se entregue este mensaje codificado a Divayth Fyr. Él vive en Tel Fyr. Podrías tener necesidad de ayuda para llegar allí. ¿Por qué no tomas estas pociones de caminar sobre el agua? Y estas pociones de curación. Y quizás unas cuantas pociones de nado veloz también. Si Divayth Fyr responde este mensaje, por favor entrégame su respuesta.",
+    "text": "Mi patrón, el maestro Aryon, quiere que se entregue este mensaje codificado a Divayth Fyr. Él vive en Tel Fyr. Podrías tener necesidad de ayuda para llegar allí. ¿Por qué no tomas estas pociones de caminar sobre el agua? Y estas pociones de curación. Y quizás unas cuantas pociones de nado veloz también. Si Divayth Fyr responde este mensaje, por favor entrégame su respuesta.",
     "filters": [],
     "script_text": "Journal HT_FyrMessage 10\r\nPlayer->AddItem \"bk_MessageFromMasterAryon\" 1\r\nPlayer->AddItem \"p_water_walking_s\" 4\r\nPlayer->AddItem \"p_swift_swim_q\" 4\r\nPlayer->AddItem \"p_restore_health_q\" 7\r\nShowMap \"Tel Fyr\""
   }

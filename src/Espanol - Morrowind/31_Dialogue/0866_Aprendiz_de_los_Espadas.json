@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquellos fueron los viejos buenos tiempos, ¿eh? Lo creas o no, una vez fui un Aprendiz también. Pero eso fue hace MUUCHO tiempo.",
+    "text": "Aquellos fueron los viejos buenos tiempos, ¿eh? Lo creas o no, una vez fui un aprendiz también. Pero eso fue hace MUUCHO tiempo.",
     "filters": [
       {
         "index": 0,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te asciendo al Rango de Aprendiz, efectivo de inmediato. Y aquí tienes un pequeño regalo, dos pergaminos de hechizo. La Intervención Divina te devolverá al santuario imperial más cercano y la Intervención de Almsivi te llevará al  Templo más cercano. Son útiles para una rápida huida. No, no, %PCName. No me des las gracias. Estás haciendo un excelente trabajo. Ahora, sal de aquí y déjame leer.",
+    "text": "Te asciendo al Rango de aprendiz, efectivo de inmediato. Y aquí tienes un pequeño regalo, dos pergaminos de hechizo. La Intervención Divina te devolverá al santuario imperial más cercano y la Intervención de Almsivi te llevará al  Templo más cercano. Son útiles para una rápida huida. No, no, %PCName. No me des las gracias. Estás haciendo un excelente trabajo. Ahora, sal de aquí y déjame leer.",
     "filters": [],
     "script_text": "Player->AddItem, \"sc_divineintervention\", 1\r\nPlayer->AddItem, \"sc_almsiviintervention\", 1\r\nJournal A1_4_MuzgobInformant 55"
   }

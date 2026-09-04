@@ -9,9 +9,11 @@
 #   kind    type   -- every `name` on records of this type is left alone
 #           name   -- this exact name string is left alone
 #           regex  -- names matching this Python regex are left alone
+#           record -- Type:id of one record no prose pass touches;
+#                     scripts/sentence_case.py ignores the row
 #           policy -- advisory only, scripts/sentence_case.py ignores the row;
 #                     it records a recommendation for a class of names
-#   value   the type, name, regex or policy subject
+#   value   the type, name, regex, record or policy subject
 #   action  keep (do not convert) or convert (recommended to convert)
 #   reason  one line
 #
@@ -68,3 +70,8 @@ name	Llama Verdadera	keep	Trueflame; proper name of Nerevar's blade.
 name	Llama de Esperanza	keep	Hopesfire; proper name of Almalexia's blade, the matched pair of Trueflame.
 name	Guardamano Espectral	keep	Wraithguard; proper name of one of the three Tools of Kagrenac.
 name	Jícara de la Amargura	keep	Bittercup; proper name of a Daedric artifact.
+record	Book:bk_firmament	keep	ROADMAP pass 6: The Firmament is entirely about the thirteen constellations, where "el Guerrero", "el Mago", "el Ladrón", "el Aprendiz", the Guardians and their Wards are birthsign names, not ranks; scripts/ranks.py skips the whole record.
+record	Birthsign:Elfborn	keep	ROADMAP pass 6: the description names the constellation "El Aprendiz", a birthsign, not a rank.
+record	Birthsign:Fay	keep	ROADMAP pass 6: the description names the constellation "El Mago", a birthsign, not a rank.
+record	Birthsign:Hara	keep	ROADMAP pass 6: the description names the constellation "El Ladrón", a birthsign, not a rank.
+record	Birthsign:Warwyrd	keep	ROADMAP pass 6: the description names the constellation "El Guerrero", a birthsign, not a rank.

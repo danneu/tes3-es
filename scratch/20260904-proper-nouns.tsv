@@ -848,3 +848,72 @@ Cuchilla del Oeste	place	1	phrase	Region:West Gash Region	West Gash, a named reg
 Islas Ascadian	place	2	phrase	Region:Ascadian Isles Region	Ascadian Isles, a named region
 Primer Consejo	other	1	phrase	Book:bk_WaroftheFirstCouncil	the First Council, a historical body
 Oficina Imperial del Censo e Impuestos	faction	1	phrase	Faction:Census and Excise	named office, full form with Imperial (topic id)
+#
+# ROADMAP pass 6 (scratch/20260904-rank-words.md): phrases whose capital
+# survives the rank rule, which lower-cases ranks, offices and member nouns in
+# prose. `count` here is the number of times prose writes the phrase, not the
+# name-field count of the rows above. Organizations and places keep their
+# capital as names; god names and epithets keep it as names of a being; "Mujer
+# Sabia" and "Boyante Armiger" are the two office phrases the brief protects.
+#
+Boyante Armiger	faction	40	phrase	Class:Buoyant Armiger	the Temple order; "Armiger" is kept in English (glossary), so "Boyante" is not lower-cased inside it
+Boyantes Armiger	faction	63	phrase	Class:Buoyant Armiger	plural of the same order
+Mujer Sabia	other	23	phrase	DialogueInfo:16236176453205128578	the ashlander Wise Woman, a defined office; bare "sabia" is an adjective ("la sabia Manirai" reads as "wise Manirai")
+Mujeres Sabias	other	8	phrase	DialogueInfo:16236176453205128578	plural of the same office
+Sacerdotes Disidentes	faction	70	phrase	Book:bk_kagrenac'stools	the Dissident Priests, a named group of the Temple
+Sacerdote Disidente	faction	3	phrase	Book:bk_kagrenac'stools	singular of the same group
+Oficina de los Vigías	faction	92	phrase	DialogueInfo:1245199422851992	the Office of the Watch, an Ordinator office
+Orden de los Vigías	faction	14	phrase	DialogueInfo:1245199422851992	the Order of Watchmen, one of the four Temple orders
+Gremio de los Guerreros	faction	70	phrase	Faction:Fighters Guild	the journal titles' name for the Fighters Guild
+Gremio de los Ladrones	faction	67	phrase	Faction:Thieves Guild	the journal titles' name for the Thieves Guild
+Gremio de los Magos	faction	27	phrase	Faction:Mages Guild	the journal titles' name for the Mages Guild
+Guardia Imperial	faction	30	phrase	Faction:Imperial Legion	the Imperial Guard, an organization
+Guardia Costera	faction	4	phrase	DialogueInfo:1160119214684515811	the Coastguard of the Census and Excise, an organization
+Guardias Costeros	faction	4	phrase	DialogueInfo:1160119214684515811	plural of the same organization
+Guardia Vulkhel	place	2	phrase	DialogueInfo:34622617239783310	Vulkhel Guard, a town of Summerset
+Príncipe Daedra	deity	0	phrase	DECISIONS 22	the Daedric Prince title; prose writes "daedra" in lower case since pass 4, so this row only guards the capitalized spelling
+Príncipes Daedra	deity	0	phrase	DECISIONS 22	plural of the same title
+Señor Daedra	deity	0	phrase	DECISIONS 22	the Daedra Lord title; see Príncipe Daedra
+Señores Daedra	deity	0	phrase	DECISIONS 22	plural of the same title
+Señora Daedra	deity	0	phrase	DECISIONS 22	feminine of the same title
+Señora de la Misericordia	deity	12	phrase	DialogueInfo:0827_Almalexia	Almalexia's name as a goddess, not an office
+Señora de la Noche	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Nocturnal's name
+Señor de las Penalidades	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Molag Bal's name
+Dios Mercader	deity	7	phrase	DialogueInfo:1548219692720823641	Zenithar's name
+Príncipe de las Conspiraciones	deity	5	phrase	Book:bk_varietiesoffaithintheempire	Boethiah's name
+Príncipe de las Intrigas	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Mephala's name
+Princesa de las Intrigas	deity	1	phrase	Book:bk_varietiesoffaithintheempire	feminine of the same name
+Príncipe de la Rabia	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Mehrunes Dagon's name
+Príncipes de la Inconsciencia	deity	1	phrase	Book:bk_varietiesoffaithintheempire	the sleeping Daedra of the same catalogue
+Príncipe de las Nieves	person	13	phrase	MiscItem:key_snowprince	the Snow Prince, a character (case-exceptions row "Caída del Prínc. de las Nieves")
+Príncipe de la Nieve	person	2	phrase	MiscItem:key_snowprince	the same character, second spelling
+Reina del Cielo	deity	3	phrase	Book:bk_varietiesoffaithintheempire	Azura's name, also "Reina del Cielo Nocturno" and "Reina del Cielo de la Noche"
+Reina Rostro de Serpiente	deity	1	phrase	Book:BookSkill_Athletics3	Ayem's name in the 36 Lessons
+Reina Rostro-de-Serpiente	deity	1	phrase	Book:BookSkill_Mysticism4	the same name, hyphenated
+Rey de la Horda	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Malooc's name
+Rey de la Locura	deity	2	phrase	Book:bk_varietiesoffaithintheempire	Sheogorath's name
+Rey de los Asesinos	deity	2	phrase	Book:BookSkill_Athletics3	a Daedra's name in the 36 Lessons
+Rey de las Cenizas	person	5	phrase	Book:bk_ArcturianHeresy	Wulfharth's name
+Rey Sombrío	person	23	phrase	Book:bk_ArcturianHeresy	the Underking, a nickname used in place of a name
+Rey Gusano	person	2	phrase	DialogueInfo:1251219080309361440	Mannimarco's nickname
+Rey de los Gusanos	person	3	phrase	DialogueInfo:1251219080309361440	the same nickname, long form
+Rey del Estupro	deity	9	phrase	Book:bk_houseoftroubles_c	Molag Bal's name in the House of Troubles
+Reina Loba	person	25	phrase	Book:bk_briefhistoryempire2	Potema's nickname, the Wolf Queen
+Reina Negra	person	3	phrase	Book:bookskill_mysticism1	Morgiah's nickname
+Reina del Hacha	person	2	phrase	Book:BookSkill_Axe1	Ellabeth's nickname in the ballad
+Emperador Tigre-Dragón	person	1	phrase	Book:bk_MysteriousAkavir	the Tiger-Dragon Emperor of Akavir
+Emperador Parasoles	other	1	phrase	Book:bookskill_sneak5	the Umbrella Emperor, a plant of the 36 Lessons
+Barones de Mueve Así	deity	1	phrase	Book:BookSkill_Athletics3	daedra named in the 36 Lessons
+Magos Fuera Dedos	faction	2	phrase	Book:bk_uleni's_papers	the Telvanni council's full parody title
+San Delyn el Sabio	person	15	phrase	Cell:Vivec, Cantón de San Delyn	"el Sabio" is the saint's epithet, as in "Alfonso X el Sabio" (case-exceptions row)
+Tribuno	deity	0	prose 8U/0l	Book:bk_vivecandmephala	one of the three god-kings of the Tribunal ("los Tribunos"), a name of the gods, not the Roman office
+Tribunos	deity	0	prose 8U/0l	Book:bk_Dagoth_Urs_Plans	plural, the Tribunal gods
+Erur-Dan el Sabio	person	11	phrase	Book:bk_Erur-Dan	epithet after the name, capitalized as in "Alfonso X el Sabio"
+Celarus el Sabio	person	1	phrase	Book:bk_theoldways	epithet after the name
+Truptor, el Sabio	person	1	phrase	Book:bk_thepilgrimspath	epithet after the name
+Seis Veces el Sabio	other	1	phrase	Book:BookSkill_Armorer5	one of Vivec's named things in the 36 Lessons
+Guía de Vvardenfell	other	4	phrase	Book:bk_guide_to_vvardenfell	a book title quoted in dialogue, where the first word keeps the capital of a title
+Duque de los Bribones	deity	9	phrase	Book:BookSkill_Block4	the Duke of Scamps, a daedra named in the 36 Lessons
+Barones de Muévete-Así	deity	1	phrase	Book:bookskill_spear3	the Barons of Move Like This, second spelling
+Príncipe Daedroth	deity	3	phrase	Book:bookskill_light armor5	the Daedric Prince title in the archaic books
+Señores y Señoras de la Inconsciencia	deity	1	phrase	Book:bk_vivec_murders	the Lords and Ladies of Misrule, daedra

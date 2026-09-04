@@ -213,7 +213,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Te han dado una copia de \"El Camino del Peregrino\". Simplemente sigue las direcciones de ese libro para cada santuario. Cuando hayas visitado todos estos santuarios, vuelve a hablar conmigo.",
+    "text": "Te han dado una copia de \"El Camino del peregrino\". Simplemente sigue las direcciones de ese libro para cada santuario. Cuando hayas visitado todos estos santuarios, vuelve a hablar conmigo.",
     "filters": [
       {
         "index": 3,
@@ -249,7 +249,7 @@
     "speaker_cell": "Puerta Espiritual",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Toma este libro, \"El Camino del Peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. El peregrinaje a la Puerta Espiritual es el más difícil, pero si ya has llegado hasta tan lejos, el resto no será problema para ti. Deberías comenzar visitando el santuario de la Puerta Espiritual, justo al norte de la puerta, mientras estés aquí.",
+    "text": "Toma este libro, \"El Camino del peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. El peregrinaje a la Puerta Espiritual es el más difícil, pero si ya has llegado hasta tan lejos, el resto no será problema para ti. Deberías comenzar visitando el santuario de la Puerta Espiritual, justo al norte de la puerta, mientras estés aquí.",
     "filters": [],
     "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Entrada Cueva Koal\"\r\nShowMap \"Campos de Kummu\""
   },
@@ -273,7 +273,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Toma este libro, \"El Camino del Peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. Debo advertirte de que mientras que la mayoría de estas son sencillas, las peregrinaciones de la Puerta Espiritual y la del Hombre Rubicundo son más difíciles. Puede que quieras hacerlas las últimas.",
+    "text": "Toma este libro, \"El Camino del peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. Debo advertirte de que mientras que la mayoría de estas son sencillas, las peregrinaciones de la Puerta Espiritual y la del Hombre Rubicundo son más difíciles. Puede que quieras hacerlas las últimas.",
     "filters": [],
     "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Entrada Cueva Koal\"\r\nShowMap \"Campos de Kummu\""
   },
@@ -297,7 +297,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es costumbre que todo miembro del Templo haga las Peregrinaciones de las Siete Gracias. Si quieres saber más, lee \"El Camino del Peregrino\".",
+    "text": "Es costumbre que todo miembro del Templo haga las Peregrinaciones de las Siete Gracias. Si quieres saber más, lee \"El Camino del peregrino\".",
     "filters": [
       {
         "index": 3,
