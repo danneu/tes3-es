@@ -35,7 +35,6 @@ pattern	note	replacement
 (?<![^\W\d_])maj[ao]s?(?![^\W\d_])(?!\s+y\s+mortero)	majo/maja "nice". "Maja y mortero" (the alchemy apparatus, where maja is the pestle) is excluded	simpático, amable, buena gente
 (?<![^\W\d_])chul[ao]s?(?![^\W\d_])	chulo "cocky/cool" is peninsular; in LatAm it reads as "pimp" or "cute"	presumido, fanfarrón
 (?<![^\W\d_])curr(?:o|os|as|a|an|ar|ando|ado|ante|antes)(?![^\W\d_])	curro/currar "job/to work". FP: the given name Curro	trabajo, trabajar, chamba
-(?<![^\W\d_])(?P<w>pasta)(?![^\W\d_])	"pasta" as money. Heavy FP: the food and the paste/dough sense -- read the snippet	dinero, plata
 (?<![^\W\d_])pill(?:ar|o|as|a|amos|an|é|aste|ó|amos|aron|ado|ada|ados|adas|ando|aba|aban)(?![^\W\d_])	pillar "to catch/to get"	atrapar, agarrar, cachar
 (?<![^\W\d_])flip\w*	flipar	alucinar, quedar impresionado
 (?<![^\W\d_])cutre(?:s)?(?![^\W\d_])	cutre	corriente, de mala muerte, cochambroso

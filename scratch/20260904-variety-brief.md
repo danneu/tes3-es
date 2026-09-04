@@ -108,3 +108,29 @@ voseo.
 quotes and newlines). Use `note` sparingly: the non-obvious choice, a
 kept archaic passage, a suspected upstream error (wrong number, wrong
 meaning) that you did not fix because it is out of scope.
+
+## Script literals
+
+An item whose field is `script_text` (a dialogue result script) or a
+`Script` record's `text` carries the whole script. Only the quoted strings
+inside `MessageBox`, `Choice` and `Say` lines are player-visible text and
+only those change. Every other character of the script, including
+identifiers, numbers, commas, quotes, line breaks and `\r\n`, must be
+byte-identical: the engine compiles it. A `Choice` string is a button
+label: short, imperative or noun phrase, tú form. "Coges la nota" (a
+Choice) -> "Tomar la nota" or "Tomas la nota"; keep the upstream's
+person if it is consistent within the script.
+
+## Books
+
+A book item carries the whole book. Read it whole before writing: register
+must be consistent across the book (a sermon, a letter, a manual, a novel
+each have one voice), and a name or term must be rendered the same on every
+page. Markup (`<BR>`, `<DIV>`, `<FONT>`, `<IMG>`, `\r\n`) stays in place
+and count. Titles inside the text keep their current case. Verse keeps its
+line breaks. A quoted prayer or scripture inside a plain book may keep
+vosotros / vos; say so in the note ("keeps archaic register: quoted
+prayer"). A book listed in `variety-keep.txt` never reaches a batch. Write
+the output file with python3 (json.dump, ensure_ascii=False), never a
+heredoc: books are long and full of quotes.
+

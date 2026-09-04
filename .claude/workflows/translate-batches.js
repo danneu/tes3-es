@@ -1,7 +1,7 @@
 export const meta = {
   name: 'translate-batches',
   description: 'Fan out batch files to Sonnet writers, then Opus verifiers that correct, log disputes and dry-run the batch checks',
-  whenToUse: 'Any reviewed-batch pass (variety, prose): args = {chunks: [batch json paths], brief: path to the rewrite brief, what: "dialogue lines"}',
+  whenToUse: 'Any reviewed-batch pass (variety, prose): args = {chunks: [batch json paths], brief: path to the rewrite brief, what: "dialogue lines", writer: "sonnet" | "opus" (opus for books and long text)}',
   phases: [
     { title: 'Rewrite', detail: 'Sonnet rewrites each chunk per the brief', model: 'sonnet' },
     { title: 'Verify', detail: 'Opus reviews, corrects, runs the apply dry-run', model: 'opus' },
@@ -15,6 +15,7 @@ const ROOT = '/Users/dan/Code/tes3-es'
 const CHUNKS = args.chunks
 const BRIEF = args.brief
 const WHAT = args.what || 'lines'
+const WRITER = args.writer || 'sonnet'   // 'opus' for books and long text
 
 const WRITE_SCHEMA = {
   type: 'object',
@@ -44,8 +45,8 @@ const results = await pipeline(
 4. Write ${ROOT}/${chunk.replace('.json', '.out.json')} as a JSON list of {"type","id","field","es_new","note"} with one entry per input item, same order, valid JSON (write it with python3 rather than a heredoc if quoting is a concern).
 5. Run from ${ROOT}: python3 scripts/batch.py apply ${chunk.replace('.json', '.out.json')} src/*/ --dry-run   It only checks and prints diffs; it does not write. If it reports failures, fix your output and rerun, up to 3 times. Never run apply without --dry-run. Never edit src/.
 
-Return: out (the file path), count (items written), notes (each non-empty note as "id: note").`, { label: `rewrite:${i}`, phase: 'Rewrite', model: 'sonnet', effort: 'medium', schema: WRITE_SCHEMA }),
-  (w, chunk, i) => agent(`You are the reviewer for a batch of Morrowind Spanish ${WHAT} rewritten by a less capable writer. Working directory: ${ROOT}. Be strict about naturalness for a Mexican reader, about fidelity to the English, and about calques; be skeptical of the writer.
+Return: out (the file path), count (items written), notes (each non-empty note as "id: note").`, { label: `rewrite:${i}`, phase: 'Rewrite', model: WRITER, effort: WRITER === 'opus' ? 'high' : 'medium', schema: WRITE_SCHEMA }),
+  (w, chunk, i) => agent(`You are the reviewer for a batch of Morrowind Spanish ${WHAT} rewritten by another model. Working directory: ${ROOT}. Be strict about naturalness for a Mexican reader, about fidelity to the English, and about calques; be skeptical of the writer.
 
 1. Read ${ROOT}/GUIDELINES.md (the standing rules) and then ${ROOT}/${BRIEF} in full (the specification both of you follow). The "No calques" rule is top level: an English passive, word order, possessive or literal idiom left standing in an edited clause is a defect, not a taste.
 2. Read the input ${ROOT}/${chunk} (items with en, es, flags, protect, twins, meta; protect is the list of topic ids and cell names that must survive verbatim, twins the entries with identical English and their current Spanish) and the writer's output ${ROOT}/${w.out} (es_new per item; the writer reported ${w.count} items${w.notes && w.notes.length ? ', notes: ' + JSON.stringify(w.notes) : ''}).
