@@ -917,3 +917,33 @@ Duque de los Bribones	deity	9	phrase	Book:BookSkill_Block4	the Duke of Scamps, a
 Barones de Muévete-Así	deity	1	phrase	Book:bookskill_spear3	the Barons of Move Like This, second spelling
 Príncipe Daedroth	deity	3	phrase	Book:bookskill_light armor5	the Daedric Prince title in the archaic books
 Señores y Señoras de la Inconsciencia	deity	1	phrase	Book:bk_vivec_murders	the Lords and Ladies of Misrule, daedra
+#
+# ROADMAP pass 6, adversarial review of the rank run (commit fe1600b): phrases
+# the word-by-word rule lower-cased inside a proper name. Places are cell
+# names prose quotes, deities are epithets beside the ones above, and the two
+# person rows are Npc names whose epithet follows the name.
+#
+Pabellón del Gobernador	place	30	phrase	Cell:Caldera, Pabellón del Gobernador	the Governor's Hall of Caldera, a named building, not a governor's pavilion
+Yurta del Ashkhan	place	7	phrase	Cell:Campamento Urshilaku, Yurta del Ashkhan	the ashkhan's yurt of each Ashlander camp, a cell name prose sends the player to
+Choza del Chamán	place	3	phrase	Cell:Poblado Skaal, Choza del Chamán	the Skaal shaman's hut, a cell name
+Mercado de Esclavos	place	13	phrase	Cell:Suran, Mercado de Esclavos de Suran	the slave markets of Suran and Tel Aruhn, named places ("la Feria del Mercado de Esclavos")
+Cuarteles Generales	place	1	phrase	Cell:Fuerte Frostmoth, Cuarteles Generales	the General Quarters of Fort Frostmoth, a cell name
+Cuarteles de la Guardia	place	1	phrase	Cell:Mournhold, Palacio Real: Cuarteles de la Guardia	the Guard Quarters, a cell name
+Señora de la Gracia	deity	2	phrase	DialogueInfo:30039437991726608	Almalexia's name as a goddess, beside "Señora de la Misericordia"
+Sotha Sil el Mago	deity	8	phrase	DialogueInfo:65849731318017552	"Sotha Sil the Magus", the god's epithet after his name, as in "Erur-Dan el Sabio"
+el Lord y el Mago	deity	1	phrase	Book:BookSkill_Block1	the ALMSIVI named by epithet, "la Madre, el Lord y el Mago"
+el Lord, y el Mago	deity	1	phrase	Book:bk_poisonsong5	the same triad, second spelling
+la Madre, y el Mago	deity	1	phrase	Book:bk_poisonsong2	the same triad, third spelling
+Señores y Gobernadores	deity	6	phrase	Book:bk_indreledeed	the ALMSIVI's title in the land deeds, "Señores y Gobernadores de Todo"
+Señor de Morrowind	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Vivec's name in the catalogue of gods, beside "Señora de la Noche"
+Rey Dragón	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Alkosh's name in the same catalogue
+Rey Mecánico	deity	1	phrase	Book:bookskill_sneak5	Sotha Sil's name in the 36 Lessons
+Rey Mecanismo de Relojería	deity	1	phrase	Book:BookSkill_Athletics3	the same name, long form
+Reyes Cercenados	deity	6	phrase	DialogueInfo:239266742890828599	Tiber Septim's title, "Heredero del Puesto de los Reyes Cercenados"
+Reyes Divididos	deity	1	phrase	Book:bk_varietiesoffaithintheempire	the same title, second spelling
+Profeta Vacío	other	1	phrase	Book:BookSkill_Armorer5	one of the named things of the Scripture of Numbers, beside "La Estrella Herida"
+Vidente Cautivo	other	1	phrase	Book:BookSkill_Armorer5	another name of the same list
+Brujas Skeffington	faction	5	phrase	Book:BookSkill_Conjuration3	the Skeffington coven, "la Asamblea de Brujas Skeffington"
+Snedbrir el Herrero	person	2	phrase	Npc:Snedbrir el Herrero	epithet after the name, part of his Npc name
+Haema la Visionaria	person	1	phrase	Npc:Haema la Visionaria	epithet after the name, part of her Npc name
+Viudas y Huérfanos	faction	13	phrase	DialogueInfo:16720155441557895	the Imperial Cult's Widows and Orphans Fund, an organization ("Fondo de Viudas y Huérfanos", "Fundación de Viudas y Huérfanos")

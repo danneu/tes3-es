@@ -72,16 +72,17 @@ WORDS = """
     canciller capataz capitán centinela centurión cerebro chamán clérigo
     comandante concejal conde conjurador consejero curandero custodio defensor
     discípulo duque duquesa ejecutor embajador emisario emperador emperatriz
-    escudero esclavo espadachín espía evocador explorador general gobernador
-    guardia guardián guerrero guía gulakhan hechicero heraldo hermano hermana
-    herrero iniciado inquisidor invocador juez ladrón lancero legado legionario
+    escudero esclavo espadachín espía evocador explorador general
+    gentilhombre gobernador guardia guardián guerrero guía gulakhan hechicero
+    heraldo hermano hermana herrero iniciado inquisidor invocador jefe juez
+    ladrón lancero legado legionario
     maestro maestra maga mago magistrado mariscal matón mayordomo mercader
     monje notario novicio oficial oráculo ordenador ordenanza paladín pariente
     patriarca patrón peregrino prefecto primado primo princesa príncipe profeta
     profetisa protector ratero recluta redentor regente reina rey rufián sabia
     sabio sacerdote sacerdotisa salvador secuaz seglar senescal señor señora
     simpatizante sirviente soldado taumaturgo templario tribuno verdugo vidente
-    vigía vigilante visionario vocal
+    vigía vigilante visionario viuda vocal
 """.split()
 
 # Feminines and plurals the generator cannot reach from the base form.
@@ -91,6 +92,7 @@ IRREGULAR = {
     "profeta": ["profetas"],
     "juez": ["jueces"],
     "vigía": ["vigías"],
+    "jefe": ["jefa", "jefas"],
     "guía": ["guías"],
 }
 
@@ -146,6 +148,7 @@ PHRASES = {
     "Caballero del Dragón Imperial": "caballero del dragón imperial",
     "Caballero del Dragón": "caballero del dragón",
     "Jefe de Guerra": "jefe de guerra",
+    "Jefe Militar": "jefe militar",
     "Protector del Pueblo": "protector del pueblo",
     "Protector de su Pueblo": "protector de su pueblo",
     "Prefecto de Hospitalidad": "prefecto de hospitalidad",
