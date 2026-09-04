@@ -171,3 +171,9 @@ Context: entry 2 kept upstream Title Case ("Zapato Común") and deferred sentenc
 Decision: names switch to standard Spanish sentence case ("Zapato común", "Espada de hierro") as ROADMAP pass 4, one mechanical commit driven by a proper-noun table, before any prose work. glossary.tsv converts in the same commit.
 Consequences: ROADMAP passes renumbered (prose is 5, flavor is 6); GUIDELINES "Names" to be rewritten when the pass lands; the "Deferred convention changes" section is folded into pass 4.
 Status: proposed.
+
+## 27. Nordic Fur is Piel Nórdica (2026-09-04)
+Context: upstream named nine pieces of the set "de Cuero Nórdico" and the left gauntlet "de Piel Nórdica"; pass 3 had matched the odd one to the majority.
+Decision: the set is fur, the winter base of Solstheim, so Fur -> Piel and all ten pieces say "Piel Nórdica". Cuero stays for leather (Netch Leather).
+Consequences: 10 Armor renames; glossary line "Nordic Fur".
+Status: applied.
