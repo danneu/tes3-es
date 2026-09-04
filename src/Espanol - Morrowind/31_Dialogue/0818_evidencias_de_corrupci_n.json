@@ -109,7 +109,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "De acuerdo, de acuerdo. Te lo diré porque confío en tí. Toma esta llave. Hay un libro de registros en el baúl de Odral Helvi, en el segundo piso. ¡Que Stendar tenga piedad de mí si alguien se entera de ésto.",
+    "text": "De acuerdo, de acuerdo. Te lo diré porque confío en ti. Toma esta llave. Hay un libro de registros en el baúl de Odral Helvi, en el segundo piso. ¡Que Stendar tenga piedad de mí si alguien se entera de ésto.",
     "filters": [],
     "script_text": "Player->AddItem key_odral_helvi 1\r\nSet givenKey to 1\r\nJournal HR_CalderaCorrupt 30"
   },

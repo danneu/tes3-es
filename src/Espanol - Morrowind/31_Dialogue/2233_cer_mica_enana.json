@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Lo has conseguido! Bien hecho, %PCName. Estaba empezando a pensar que nunca volvería a ver este tipo de mercancía. Como prometí, aquí está tu gratificación. Espero que no fuese demasiado difícil para tí.",
+    "text": "¡Lo has conseguido! Bien hecho, %PCName. Estaba empezando a pensar que nunca volvería a ver este tipo de mercancía. Como prometí, aquí está tu gratificación. Espero que no fuese demasiado difícil para ti.",
     "filters": [
       {
         "index": 0,
@@ -561,7 +561,7 @@
         }
       }
     ],
-    "script_text": "Journal \"EB_Shipment\" 10\r\nChoice \"Conseguiré la cerámica para tí.\" 1 \"No puedo ayudarte.\" 2"
+    "script_text": "Journal \"EB_Shipment\" 10\r\nChoice \"Conseguiré la cerámica para ti.\" 1 \"No puedo ayudarte.\" 2"
   },
   {
     "type": "DialogueInfo",

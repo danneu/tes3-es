@@ -249,7 +249,7 @@
     "speaker_cell": "Puerta Espiritual",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Toma este libro, \"El Camino del Peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. El peregrinaje a la Puerta Espiritual es el más difícil, pero si ya has llegado hasta tan lejos, el resto no será problema para tí. Deberías comenzar visitando el santuario de la Puerta Espiritual, justo al norte de la puerta, mientras estés aquí.",
+    "text": "Toma este libro, \"El Camino del Peregrino.\" Describe dónde se encuentran los lugares de peregrinaje. Una vez hayas completado estas peregrinaciones, vuelve a hablar conmigo. El peregrinaje a la Puerta Espiritual es el más difícil, pero si ya has llegado hasta tan lejos, el resto no será problema para ti. Deberías comenzar visitando el santuario de la Puerta Espiritual, justo al norte de la puerta, mientras estés aquí.",
     "filters": [],
     "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Entrada Cueva Koal\"\r\nShowMap \"Campos de Kummu\""
   },

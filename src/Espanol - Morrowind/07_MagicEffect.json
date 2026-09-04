@@ -709,7 +709,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de magia de una víctima. Cualquier atributo derivado es recalculado. La magia no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restuarar magia. La magnitud son los puntos de magia perdidos cada segundo de duración.",
+    "description": "Este efecto baja el valor de magia de una víctima. Cualquier atributo derivado es recalculado. La magia no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar magia. La magnitud son los puntos de magia perdidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 8.0,
@@ -1550,7 +1550,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto temporalmente aumenta las posibilidades de que un humanoide huya (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huída. Cuando el efecto acaba, el comportamiento del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, Daedra y artefactos.",
+    "description": "Este efecto temporalmente aumenta las posibilidades de que un humanoide huya (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huida. Cuando el efecto acaba, el comportamiento del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, Daedra y artefactos.",
     "data": {
       "school": "Mysticism",
       "base_cost": 1.0,
@@ -1579,7 +1579,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto temporalmente aumenta las posibilidades de que una criatura huya (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huída. Cuando el efecto acaba, el comportamiento de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, Daedra, y artefactos.",
+    "description": "Este efecto temporalmente aumenta las posibilidades de que una criatura huya (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huida. Cuando el efecto acaba, el comportamiento de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, Daedra, y artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 1.0,
@@ -1608,7 +1608,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto disminuye temporalmente la posibilidad de huída de un humanoide (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución en la posibilidad de huída. Cuando el efecto acaba, la posibilidad de huída del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, Daedra, y artefactos.",
+    "description": "Este efecto disminuye temporalmente la posibilidad de huida de un humanoide (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución en la posibilidad de huida. Cuando el efecto acaba, la posibilidad de huida del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, Daedra, y artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 0.2,
@@ -1637,7 +1637,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto disminuye temporalmente la posibilidad de huída de una criatura (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución de la posibilidad de huída. Cuando el efecto acaba, la posibilidad de huida de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, Daedra, y artefactos.",
+    "description": "Este efecto disminuye temporalmente la posibilidad de huida de una criatura (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución de la posibilidad de huida. Cuando el efecto acaba, la posibilidad de huida de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, Daedra, y artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 0.2,
@@ -2942,7 +2942,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "Este efecto aumenta temporalmente la posibilidad de huída de una criatura no-muerta (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de la posibilidad de huida. ",
+    "description": "Este efecto aumenta temporalmente la posibilidad de huida de una criatura no-muerta (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de la posibilidad de huida. ",
     "data": {
       "school": "Conjuration",
       "base_cost": 0.2,
@@ -2971,7 +2971,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un bribón de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un bribón de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 12.0,
@@ -3000,7 +3000,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un clannfear de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un clannfear de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 22.0,
@@ -3029,7 +3029,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un daedroth de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un daedroth de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 32.0,
@@ -3058,7 +3058,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un dremora de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un dremora de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 28.0,
@@ -3087,7 +3087,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca a un fantasma antepasado de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al mismo hasta que el efecto acabe o la invocación sea matada. Cuando muere o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores.  Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca a un fantasma antepasado de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al mismo hasta que el efecto acabe o la invocación sea matada. Cuando muere o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores.  Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 7.0,
@@ -3116,7 +3116,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un siervo esqueleto de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un siervo esqueleto de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 13.0,
@@ -3145,7 +3145,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un muerto viviente menor de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un muerto viviente menor de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 13.0,
@@ -3174,7 +3174,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un muerto viviente mayor de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un muerto viviente mayor de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 15.0,
@@ -3203,7 +3203,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un señor esqueleto de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un señor esqueleto de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 25.0,
@@ -3232,7 +3232,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca una penumbra alada de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca una penumbra alada de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 52.0,
@@ -3261,7 +3261,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un devorador de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un devorador de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 29.0,
@@ -3290,7 +3290,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un santo dorado de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.\r\n",
+    "description": "Este efecto invoca un santo dorado de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.\r\n",
     "data": {
       "school": "Conjuration",
       "base_cost": 55.0,
@@ -3319,7 +3319,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un atronach de fuego de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un atronach de fuego de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 23.0,
@@ -3348,7 +3348,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un atronach de hielo de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un atronach de hielo de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 27.0,
@@ -3377,7 +3377,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un atronach de tormenta de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un atronach de tormenta de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 38.0,
@@ -3609,7 +3609,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de una mágica y maravillosamente ligera lanza Daédrica. La lanza aparece automáticamente equipada en el lanzador, desplanzando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, la lanza desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un Daedra menor vinculado en forma de una mágica y maravillosamente ligera lanza Daédrica. La lanza aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, la lanza desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3899,7 +3899,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un centurión esfera de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a tí y a la invocación cuando os vean.",
+    "description": "Este efecto invoca un centurión esfera de la Inconsciencia. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a la Inconsciencia. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando os vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 25.0,

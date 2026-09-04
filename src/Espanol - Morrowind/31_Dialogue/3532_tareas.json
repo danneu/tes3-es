@@ -72,7 +72,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Este paquete llegó con las noticias de tu llegada. Tienes que llevárselo a Caius Cosades, en la ciudad de Balmora. Ve al Club del Muro Sur, y pregunta por Caius Cosades; ellos sabrán dónde encontrarle. Sírvele como servirías al mismísimo Emperador. También tengo una carta para tí, y un giro a tu nombre.",
+    "text": "Este paquete llegó con las noticias de tu llegada. Tienes que llevárselo a Caius Cosades, en la ciudad de Balmora. Ve al Club del Muro Sur, y pregunta por Caius Cosades; ellos sabrán dónde encontrarle. Sírvele como servirías al mismísimo Emperador. También tengo una carta para ti, y un giro a tu nombre.",
     "filters": [
       {
         "index": 0,
@@ -86,7 +86,7 @@
         }
       }
     ],
-    "script_text": "Journal, \"A1_1_FindSpymaster\", 1\r\nplayer->AddItem, \"bk_A1_1_DirectionsCaiusCosades\", 1\r\nplayer->AddItem,  \"bk_a1_1_caiuspackage\", 1\r\nplayer->Additem, \"Gold_001\", 87\r\naddtopic \"Caius Cosades\"\r\nAddtopic \"Muro Sur\"\r\naddtopic \"lugar específico\"\r\naddtopic \"alguien en particular\"\r\naddtopic \"servicios\"\r\naddtopic \"mi oficio\"\r\naddtopic \"pequeño secreto\"\r\naddtopic \"ultimos rumores\"\r\naddtopic \"pequeño consejo\""
+    "script_text": "Journal, \"A1_1_FindSpymaster\", 1\r\nplayer->AddItem, \"bk_A1_1_DirectionsCaiusCosades\", 1\r\nplayer->AddItem,  \"bk_a1_1_caiuspackage\", 1\r\nplayer->Additem, \"Gold_001\", 87\r\naddtopic \"Caius Cosades\"\r\nAddtopic \"Muro Sur\"\r\naddtopic \"lugar específico\"\r\naddtopic \"alguien en particular\"\r\naddtopic \"servicios\"\r\naddtopic \"mi oficio\"\r\naddtopic \"pequeño secreto\"\r\naddtopic \"últimos rumores\"\r\naddtopic \"pequeño consejo\""
   },
   {
     "type": "DialogueInfo",
@@ -180,7 +180,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Si quieres ascender en la Casa Redoran, necesitarás que uno de los Consejeros te apoye. Habla con cada uno de ellos a ver si alguno está dispuesto a apoyar a un extranjero. También puede que quieras hablar con Faral Retheran en Vivec. Él puede que tenga más tareas para tí también.",
+    "text": "No tengo más tareas para ti. Si quieres ascender en la Casa Redoran, necesitarás que uno de los Consejeros te apoye. Habla con cada uno de ellos a ver si alguno está dispuesto a apoyar a un extranjero. También puede que quieras hablar con Faral Retheran en Vivec. Él puede que tenga más tareas para ti también.",
     "filters": [
       {
         "index": 3,
@@ -252,7 +252,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "No tengo tareas para nadie bajo el rango de Hombre de Ley. Debes prestar más atención a tu ascenso en la Casa Redoran. Si tienes necesidad de más tareas, pregunta a Tuveso Beleth aquí en la sala del consejo o a Faral Retheran en Vivec. Theldyn Virith en Ald Velothi podría tener algo más para tí.",
+    "text": "No tengo tareas para nadie bajo el rango de Hombre de Ley. Debes prestar más atención a tu ascenso en la Casa Redoran. Si tienes necesidad de más tareas, pregunta a Tuveso Beleth aquí en la sala del consejo o a Faral Retheran en Vivec. Theldyn Virith en Ald Velothi podría tener algo más para ti.",
     "filters": [
       {
         "index": 3,
@@ -646,7 +646,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Te has ganado el respaldo de todos los Consejeros salvo uno, el Maestro Supremo Bolvyn Venim. Él nunca permitirá que un extranjero se convierta en el Maestro Supremo de la Casa Redoran. La única manera de ganarte el liderazgo de la Casa Redoran por tí mismo es desafiar a Bolvyn Venim a un duelo.",
+    "text": "Te has ganado el respaldo de todos los Consejeros salvo uno, el Maestro Supremo Bolvyn Venim. Él nunca permitirá que un extranjero se convierta en el Maestro Supremo de la Casa Redoran. La única manera de ganarte el liderazgo de la Casa Redoran por ti mismo es desafiar a Bolvyn Venim a un duelo.",
     "filters": [
       {
         "index": 3,
@@ -704,7 +704,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Tendré más tareas para tí cuando seas un Consejero de la Casa Redoran. ¿Has consultado las necesidades para tu ascenso? Quizás debieras dirigirte a Faral Retheran en Vivec. He oído que estaba buscando a alguien para que hiciese algunas labores para él.",
+    "text": "Tendré más tareas para ti cuando seas un Consejero de la Casa Redoran. ¿Has consultado las necesidades para tu ascenso? Quizás debieras dirigirte a Faral Retheran en Vivec. He oído que estaba buscando a alguien para que hiciese algunas labores para él.",
     "filters": [
       {
         "index": 3,
@@ -820,7 +820,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Tendré más tareas para tí cuando seas un Padre de la Casa. Deberías consultar sobre las necesidades para tu ascenso. ¿Has conversado con Tuveso Beleth? Ella es un herrero de la Sala del Consejo Redoran. Creo que ella podría tener algunas tareas para tí.",
+    "text": "Tendré más tareas para ti cuando seas un Padre de la Casa. Deberías consultar sobre las necesidades para tu ascenso. ¿Has conversado con Tuveso Beleth? Ella es un herrero de la Sala del Consejo Redoran. Creo que ella podría tener algunas tareas para ti.",
     "filters": [
       {
         "index": 3,
@@ -1044,7 +1044,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Ondres Nerano, un Noble Hlaalu, afirma que el Maestro Supremo Bolvyn Venim es culpable de ciertas indiscrecciones con la esposa de otro consejero. Aunque no apruebo todo lo que hace el Maestro Supremo, como Concejal de la Casa Redoran no puedo permitir que esta acusación se mantenga. Quiero que detengas las calumnias de Ondres Nerano.",
+    "text": "Ondres Nerano, un Noble Hlaalu, afirma que el Maestro Supremo Bolvyn Venim es culpable de ciertas indiscreciones con la esposa de otro consejero. Aunque no apruebo todo lo que hace el Maestro Supremo, como Concejal de la Casa Redoran no puedo permitir que esta acusación se mantenga. Quiero que detengas las calumnias de Ondres Nerano.",
     "filters": [
       {
         "index": 3,
@@ -1221,7 +1221,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Ve a informar a Neminda. Quizás cuando las cosas se hayan calmado tenga algunas tareas para tí.",
+    "text": "Ve a informar a Neminda. Quizás cuando las cosas se hayan calmado tenga algunas tareas para ti.",
     "filters": [
       {
         "index": 3,
@@ -1292,7 +1292,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Oí que fuistes expulsado por romper nuestras reglas. No puedo hablar contigo sobre ésto hasta que no consigas expiar tus culpas.",
+    "text": "Oí que fuiste expulsado por romper nuestras reglas. No puedo hablar contigo sobre ésto hasta que no consigas expiar tus culpas.",
     "filters": [
       {
         "index": 0,
@@ -1447,7 +1447,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Giras Indaram me debe varias reparaciones de su armadura. Le he pedido que pague la deuda, pero se niega. No puedo pretender una indemnización de un ConcejaI, ya que los hermanos de Giras están entre los más respetados Boyantes Armiger. Tengo la necesidad de que alguien haga pagar a Giras Indaram sus deudas de reparación de armadura.",
+    "text": "Giras Indaram me debe varias reparaciones de su armadura. Le he pedido que pague la deuda, pero se niega. No puedo pretender una indemnización de un Concejal, ya que los hermanos de Giras están entre los más respetados Boyantes Armiger. Tengo la necesidad de que alguien haga pagar a Giras Indaram sus deudas de reparación de armadura.",
     "filters": [
       {
         "index": 3,
@@ -1842,7 +1842,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "No tengo tareas para tí, %PCRank. Habla conmigo de nuevo cuando seas un Hermano de la Casa Redoran.",
+    "text": "No tengo tareas para ti, %PCRank. Habla conmigo de nuevo cuando seas un Hermano de la Casa Redoran.",
     "filters": [
       {
         "index": 3,
@@ -1974,7 +1974,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quebrantastes las reglas y has sido expulsado de la Casa Redoran. Trata de expiar tus culpas, %PCName.",
+    "text": "Quebrantaste las reglas y has sido expulsado de la Casa Redoran. Trata de expiar tus culpas, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -2010,7 +2010,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "¿Qué puedo hacer por tí, %PCRank?",
+    "text": "¿Qué puedo hacer por ti, %PCRank?",
     "filters": [
       {
         "index": 3,
@@ -2046,7 +2046,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Habla con el Concejal Athyn Sarethi o el Sobrecargo de la Casa Redoran, Faral Retheran, en Vivec.",
+    "text": "No tengo más tareas para ti. Habla con el Concejal Athyn Sarethi o el Sobrecargo de la Casa Redoran, Faral Retheran, en Vivec.",
     "filters": [
       {
         "index": 3,
@@ -2393,7 +2393,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Habla con Faral Retheran en la Tesorería Redoran de Vivec o con Athyn Sarethi.",
+    "text": "No tengo más tareas para ti. Habla con Faral Retheran en la Tesorería Redoran de Vivec o con Athyn Sarethi.",
     "filters": [
       {
         "index": 3,
@@ -2429,7 +2429,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Tengo algunas tareas para tí, pero esta es de las complicadas. Necesitamos que alguien mate a los cultistas de Ashalmawia.",
+    "text": "Tengo algunas tareas para ti, pero esta es de las complicadas. Necesitamos que alguien mate a los cultistas de Ashalmawia.",
     "filters": [
       {
         "index": 3,
@@ -2465,7 +2465,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Como dije, hay calma aquí en Ald Velothi. Consulta a Neminda en Ald'ruhn o a Faral Retheran en Vivec.",
+    "text": "No tengo más tareas para ti. Como dije, hay calma aquí en Ald Velothi. Consulta a Neminda en Ald'ruhn o a Faral Retheran en Vivec.",
     "filters": [
       {
         "index": 3,
@@ -2620,7 +2620,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "No tengo más tareas para tí en este momento. Las cosas suelen estar calmadas aquí en Ald Velothi. Algo podría ocurrir. ¿Por qué no haces unas cuantas tareas más para Neminda y vuelves después a consultarme?",
+    "text": "No tengo más tareas para ti en este momento. Las cosas suelen estar calmadas aquí en Ald Velothi. Algo podría ocurrir. ¿Por qué no haces unas cuantas tareas más para Neminda y vuelves después a consultarme?",
     "filters": [
       {
         "index": 3,
@@ -2788,7 +2788,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Fuistes expulsado? ¿O ya aclarastes éso? Debes expiar tus culpas con el Maestro del Gremio Trebonius sólo para estar seguro.",
+    "text": "¿Fuiste expulsado? ¿O ya aclaraste éso? Debes expiar tus culpas con el Maestro del Gremio Trebonius sólo para estar seguro.",
     "filters": [
       {
         "index": 0,
@@ -2896,7 +2896,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Más tareas para tí? Hm... Déjame pensarlo.",
+    "text": "¿Más tareas para ti? Hm... Déjame pensarlo.",
     "filters": [
       {
         "index": 3,
@@ -2979,7 +2979,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, resolviste nuestro pequeño misterio Enano con bastante facilidad, estoy seguro. Una vez los últimos problemas hayan pasado, puede que tenga más tareas para tí.",
+    "text": "Sí, resolviste nuestro pequeño misterio Enano con bastante facilidad, estoy seguro. Una vez los últimos problemas hayan pasado, puede que tenga más tareas para ti.",
     "filters": [
       {
         "index": 3,
@@ -3051,7 +3051,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Umm... ¿Tareas, dices? Sí, hay varias cosas que el Gremio de Magos necesita que se hagan. Veamos. Umm... Averigua lo que puedas acerca de la desaparición de los Enanos. Sí, esa es una excelente tarea para tí, %PCRank.",
+    "text": "Umm... ¿Tareas, dices? Sí, hay varias cosas que el Gremio de Magos necesita que se hagan. Veamos. Umm... Averigua lo que puedas acerca de la desaparición de los Enanos. Sí, esa es una excelente tarea para ti, %PCRank.",
     "filters": [],
     "script_text": "Journal MG_Dwarves 10\r\nAddTopic \"Trebonius\""
   },
@@ -3147,7 +3147,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Quizás deberías hablar con los sobrecargos del gremio en Balmora o Sadrith Mora.",
+    "text": "No tengo más tareas para ti. Quizás deberías hablar con los sobrecargos del gremio en Balmora o Sadrith Mora.",
     "filters": [
       {
         "index": 3,
@@ -3338,7 +3338,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Ahora no tengo tareas para tí, pero vuelve a hablar conmigo cuando hayas alcanzado el rango de Conjurador.",
+    "text": "Ahora no tengo tareas para ti, pero vuelve a hablar conmigo cuando hayas alcanzado el rango de Conjurador.",
     "filters": [
       {
         "index": 3,
@@ -3410,7 +3410,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Varios informes desde Maar Gan me han distraido de mis estudios. Aparentemente hay algún tipo de alboroto en la cabaña de Huleen.",
+    "text": "Varios informes desde Maar Gan me han distraído de mis estudios. Aparentemente hay algún tipo de alboroto en la cabaña de Huleen.",
     "filters": [
       {
         "index": 3,
@@ -3614,7 +3614,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Me honra haber trabajado contigo, %PCName, y tengo una labor más para tí. Lleva esta carta al Mago Supremo Trebonius en Vivec.",
+    "text": "Me honra haber trabajado contigo, %PCName, y tengo una labor más para ti. Lleva esta carta al Mago Supremo Trebonius en Vivec.",
     "filters": [
       {
         "index": 3,
@@ -3650,7 +3650,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Averigua lo que necesitas para tu ascenso y dirígite a mí de nuevo.",
+    "text": "Averigua lo que necesitas para tu ascenso y dirígete a mí de nuevo.",
     "filters": [
       {
         "index": 3,
@@ -3686,7 +3686,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Tengo otra tarea para tí, %PCRank, pero es complicada. Creo que hay otro libro sobre Vampiros: los escritos de Galur Rithari.",
+    "text": "Tengo otra tarea para ti, %PCRank, pero es complicada. Creo que hay otro libro sobre Vampiros: los escritos de Galur Rithari.",
     "filters": [
       {
         "index": 3,
@@ -3722,7 +3722,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Estoy al tanto de los contínuos problemas con estas extrañas criaturas de Ceniza. Quizás si tuviera un alma de una de estas criaturas para estudiarla... ¿me traerías el alma de un Ghoul de Ceniza?",
+    "text": "Estoy al tanto de los continuos problemas con estas extrañas criaturas de Ceniza. Quizás si tuviera un alma de una de estas criaturas para estudiarla... ¿me traerías el alma de un Ghoul de Ceniza?",
     "filters": [
       {
         "index": 3,
@@ -3758,7 +3758,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Ahora no tengo tareas para tí, pero vuelve a hablar conmigo cuando hayas alcanzado el rango de Mago.",
+    "text": "Ahora no tengo tareas para ti, pero vuelve a hablar conmigo cuando hayas alcanzado el rango de Mago.",
     "filters": [
       {
         "index": 3,
@@ -3974,7 +3974,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Puede que tenga tareas para tí más tarde, %PCName. En este momento estoy ocupado haciendo una poción de Detectar Criaturas para Edwinna en Ald'ruhn.",
+    "text": "Puede que tenga tareas para ti más tarde, %PCName. En este momento estoy ocupado haciendo una poción de Detectar Criaturas para Edwinna en Ald'ruhn.",
     "filters": [],
     "script_text": ""
   },
@@ -4285,7 +4285,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "No tengo tareas para un %PCRank. Vuelve a hablar conmigo cuando hayas probado tu valía. Mientras tanto, habla con Ajira. Creo que ella puede tener algunas pequeñas labores para tí.",
+    "text": "No tengo tareas para un %PCRank. Vuelve a hablar conmigo cuando hayas probado tu valía. Mientras tanto, habla con Ajira. Creo que ella puede tener algunas pequeñas labores para ti.",
     "filters": [],
     "script_text": ""
   },
@@ -4309,7 +4309,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ajira tiene tareas para tí, sí, pero primero debes hablar con Ranis Athrys y unirte al Gremio de Magos.",
+    "text": "Ajira tiene tareas para ti, sí, pero primero debes hablar con Ranis Athrys y unirte al Gremio de Magos.",
     "filters": [
       {
         "index": 0,
@@ -4489,7 +4489,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Ajira sabe muchos secretos, pero aún no son para su amigo %PCName. Vuelve a hablar con Ajira cuando seas un Brujo. Ranis Athrys, aquí, puede que tenga tareas para tí, pero a Ajira no le gusta Ranis mucho. ¿Quizás deberías hablar con la buena amiga de Ajira Edwinna Elbert, en el Gremio de Magos de Ald'ruhn?",
+    "text": "Ajira sabe muchos secretos, pero aún no son para su amigo %PCName. Vuelve a hablar con Ajira cuando seas un Brujo. Ranis Athrys, aquí, puede que tenga tareas para ti, pero a Ajira no le gusta Ranis mucho. ¿Quizás deberías hablar con la buena amiga de Ajira Edwinna Elbert, en el Gremio de Magos de Ald'ruhn?",
     "filters": [
       {
         "index": 3,
@@ -4716,7 +4716,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Sí, Ajira tiene tareas para tí. Antes de que Ajira pueda ser una Oficial en el Gremio de Magos, Ajira debe estudiar los hongos locales.",
+    "text": "Sí, Ajira tiene tareas para ti. Antes de que Ajira pueda ser una Oficial en el Gremio de Magos, Ajira debe estudiar los hongos locales.",
     "filters": [],
     "script_text": ""
   },
@@ -4978,7 +4978,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "¿Qué puedo hacer por tí, %PCRank?",
+    "text": "¿Qué puedo hacer por ti, %PCRank?",
     "filters": [],
     "script_text": ""
   },
@@ -5002,7 +5002,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He oído que afirmas ser el Nerevarine. No estoy seguro de qué pensar sobre ésto, pero no confío en tí y no te asignaré tareas.",
+    "text": "He oído que afirmas ser el Nerevarine. No estoy seguro de qué pensar sobre ésto, pero no confío en ti y no te asignaré tareas.",
     "filters": [
       {
         "index": 3,
@@ -5319,7 +5319,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No tengo tareas para tí en este momento, %PCRank. Vuelve a hablar conmigo cuando hayas alcanzado el rango de Adivino.",
+    "text": "No tengo tareas para ti en este momento, %PCRank. Vuelve a hablar conmigo cuando hayas alcanzado el rango de Adivino.",
     "filters": [],
     "script_text": ""
   },
@@ -5343,7 +5343,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Habla con Uvoo Llaren en la Puerta Espiritual o Endryn Llethan en Vivec. Gracias por todo lo que has hecho.",
+    "text": "No tengo más tareas para ti. Habla con Uvoo Llaren en la Puerta Espiritual o Endryn Llethan en Vivec. Gracias por todo lo que has hecho.",
     "filters": [
       {
         "index": 3,
@@ -5630,7 +5630,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Gracias por todo lo que has hecho, %PCRank %PCName. Habla con Tuls Valen en Ald'ruhn o Tharer Rotheloth en Molag Mar si buscas más tareas.",
+    "text": "No tengo más tareas para ti. Gracias por todo lo que has hecho, %PCRank %PCName. Habla con Tuls Valen en Ald'ruhn o Tharer Rotheloth en Molag Mar si buscas más tareas.",
     "filters": [
       {
         "index": 3,
@@ -5834,7 +5834,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Intenta hablar con Tuls Valen en Ald'ruhn o Uvoo Llaren en la Puerta Espiritual.",
+    "text": "No tengo más tareas para ti. Intenta hablar con Tuls Valen en Ald'ruhn o Uvoo Llaren en la Puerta Espiritual.",
     "filters": [
       {
         "index": 3,
@@ -5906,7 +5906,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vuelve a hablar conmigo cuando hayas alcanzado el rango de Clérigo. No tendré más tareas para tí hasta entonces. Hasta entonces, podrías preguntar a Tuls Valen en el Templo de Ald'ruhn, o Endryn Llethan en la Gran Catedral de Vivec.",
+    "text": "Vuelve a hablar conmigo cuando hayas alcanzado el rango de Clérigo. No tendré más tareas para ti hasta entonces. Hasta entonces, podrías preguntar a Tuls Valen en el Templo de Ald'ruhn, o Endryn Llethan en la Gran Catedral de Vivec.",
     "filters": [
       {
         "index": 3,
@@ -6071,7 +6071,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "No tengo más tareas para tí. Habla con Endryn Llethan en Vivec o Tharer Rotheloth en Molag Mar.",
+    "text": "No tengo más tareas para ti. Habla con Endryn Llethan en Vivec o Tharer Rotheloth en Molag Mar.",
     "filters": [
       {
         "index": 3,
@@ -6299,7 +6299,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No tengo tareas para tí. Quizás podrías hablar con Endryn Llethan en Ald'ruhn o Tharer Rotheloth en Molag Mar.",
+    "text": "No tengo tareas para ti. Quizás podrías hablar con Endryn Llethan en Ald'ruhn o Tharer Rotheloth en Molag Mar.",
     "filters": [],
     "script_text": ""
   }
