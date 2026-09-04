@@ -10661,7 +10661,7 @@
     "type": "Clothing",
     "flags": "",
     "id": "robe of burdens",
-    "name": "Anillo de Sobrecarga",
+    "name": "Túnica de Sobrecarga",
     "script": "",
     "mesh": "c\\C_M_Robe_Common_3_GND.NIF",
     "icon": "c\\tx_Robe_com03.tga",
@@ -10688,7 +10688,8 @@
       "weight": 3.0,
       "value": 80,
       "enchantment": 10
-    }
+    },
+    "_note": "English is \"Robe of Burdens\" and the record is a Robe (clothing_type Robe, mesh C_M_Robe_Common_3, chest slot); the upstream \"Anillo\" (ring) was wrong. \"Sobrecarga\" is the established Spanish name of the Burden effect (GameSetting sEffectBurden, Spell \"Sobrecarga\", the Burden potions), so only the head noun changed."
   },
   {
     "type": "Clothing",

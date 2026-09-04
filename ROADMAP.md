@@ -35,10 +35,13 @@ Mechanical, no style judgment. Shrinks noise for every later pass.
 
 Every fix defensible by pointing at the English.
 
-- [ ] Fix the 14 errors in `scratch/20260903-glossary-report.md`
+- [x] Fix the errors in `scratch/20260903-glossary-report.md`
       (untranslated "Assassin" rank, "Anillo del Warlock", Robe of Burdens
-      as a ring, Storm Helm as a shield, ...)
-- [ ] Translate the ~6 untranslated dialogue lines listed in the status doc
+      as a ring, Storm Helm as a shield, the lowercase and trailing-space
+      slips, "Nada-en-Pozos" for Swims-In-Swells). The accent typos in the
+      table (Caliz, Heroina, Majistral) were already fixed by pass 1. The
+      Jug, Crate and Wooden Chest rows are term choices, held for pass 3.
+- [x] Translate the ~6 untranslated dialogue lines listed in the status doc
 - [ ] Translate the 389 English words in `spell-allow.txt`'s untranslated
       section (rank names, GameSetting strings, MessageBox "Ok"/"Continue",
       bilingual book passages); remove each from the allowlist when done

@@ -7258,7 +7258,7 @@
     "type": "Armor",
     "flags": "",
     "id": "storm helm",
-    "name": "Escudo de Tormenta",
+    "name": "Casco de Tormenta",
     "script": "",
     "mesh": "a\\A_Bonemold_Gah_Julan_h.nif",
     "icon": "a\\TX_Bonemold_Gah_Julan_h.tga",
@@ -7277,7 +7277,8 @@
       "health": 160,
       "enchantment": 200,
       "armor_rating": 16
-    }
+    },
+    "_note": "English is \"Storm Helm\" and the record is a helmet (armor_type Helmet, head slot, bonemold helm mesh); the upstream \"Escudo\" (shield) was wrong. \"Casco\" follows the other unique Helm artifacts (Casco de Sangre de Gusano, Casco de Oreyn Garra-de-Oso, Casco Imperial de Plata); \"Yelmo\" is kept for English \"Helmet\"."
   },
   {
     "type": "Armor",
