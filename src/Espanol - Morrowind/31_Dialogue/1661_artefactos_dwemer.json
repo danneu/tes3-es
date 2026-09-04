@@ -1,0 +1,888 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "artefactos dwemer",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3263126373777822635",
+    "prev_id": "",
+    "next_id": "3112512971438213564",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hasphat antabolis",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Armas, armaduras, vajillas, monedas y otros objetos de diseño dwemer son encontrados a menudo en ruinas dwemer. Son apreciadas por historiadores y anticuarios, y son muy valiosas. El Emperador, no obstante, ha declarado que todos los artefactos dwemer de reciente descubrimiento pertenecen a la Corona, y prohíbe su comercio o venta. Ahora el contrabando de artefactos dwemer es traición, pero los contrabandistas seguirán arriesgándose a ser ejecutados por un crimen tan rentable.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3112512971438213564",
+    "prev_id": "3263126373777822635",
+    "next_id": "1911025251312228169",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "En su negación tanto del phenomena como del noumena, los dwemer encontraron comodidad en la creación de los Animunculi, que en su operación, combinó dos principios incompatibles. Por eso niegan ambos. En la primera ruina de los dwemer que estudié, muy de casualidad en mi errante juventud, alguien había activado los guardianes Animunculi y fui incapaz de hacer un estudio apropiado de ellos. Desde entonces he, en ocasiones, encontrado ruinas, aquí en Vvardenfell, donde los Animunculi todavía están activos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_SpyBaladas",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HT_SpyBaladas 61"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1911025251312228169",
+    "prev_id": "3112512971438213564",
+    "next_id": "2612777662828831020",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Si buscas los artefactos de los dwemer, visita una de las ruinas dwemer.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_SpyBaladas",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": "Journal HT_SpyBaladas 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2612777662828831020",
+    "prev_id": "1911025251312228169",
+    "next_id": "2928961812277113889",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mallam ryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, esta es una de las tres preguntas que quiero que le hagas a Baladas Demnevanni.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "HT_SpyBaladas",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HT_SpyBaladas",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2928961812277113889",
+    "prev_id": "2612777662828831020",
+    "next_id": "2655711563833725418",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habasi oye que rompiste nuestro acuerdo. Habasi no quiere hablar contigo ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2655711563833725418",
+    "prev_id": "2928961812277113889",
+    "next_id": "1178827732781011393",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Trajiste los artefactos a tu buena amiga Habasi.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_OverduePayments",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1178827732781011393",
+    "prev_id": "2655711563833725418",
+    "next_id": "1325328534240305774",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Habasi mira. Sí, un tubo dwemer, un cuenco dwemer, un cáliz dwemer. Todos aquí. Has hecho a Habasi un favor y Habasi te hace un favor. Habasi te da algunas herramientas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal TG_OverduePayments 100\r\nPlayer->RemoveItem misc_dwrv_artifact60 1\r\nPlayer->RemoveItem misc_dwrv_goblet00 1\r\nPlayer->RemoveItem misc_dwrv_bowl00 1\r\nPlayer->AddItem Pick_Master 2\r\nPlayer->AddItem Probe_Journeyman_01 2\r\nPlayer->AddItem Repair_Journeyman_01 1\r\nModPCFacRep 5 \"Thieves Guild\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1325328534240305774",
+    "prev_id": "1178827732781011393",
+    "next_id": "7368138471054730439",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Consíguelos donde Ra'Zhid antes de que Ra'Zhid los venda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7368138471054730439",
+    "prev_id": "1325328534240305774",
+    "next_id": "223815512493222338",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "¿Tienes los artefactos dwemer de Ra'Zhid?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_artifact60",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_bowl00",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_goblet00",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_OverduePayments",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, aquí los tienes.\" 1 \"No, no me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223815512493222338",
+    "prev_id": "7368138471054730439",
+    "next_id": "25967322452727227524",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "No, Ra'Zhid es un mentiroso. Ra'Zhid tiene los artefactos dwemer. Habasi lo sabe. Si matas a Ra'Zhid, Habasi cree menos en ti, pero eso es todo. Si robas a Ra'Zhid, Habasi cree que eres listo. Vuelve a Hla Oad, encuentra el cuenco, el tubo y el cáliz dwemer y tráelos todos a Habasi.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_OverduePayments",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal TG_OverduePayments 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25967322452727227524",
+    "prev_id": "223815512493222338",
+    "next_id": "22868983018850449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "No, Ra'Zhid es un mentiroso, como todos los hombres khajiita. Ra'Zhid tiene los artefactos dwemer. Habasi lo sabe. Si matas a Ra'Zhid, Habasi cree menos en ti, pero eso es todo. Si robas a Ra'Zhid, Habasi cree que eres listo. Vuelve a Hla Oad, encuentra el cuenco, el tubo y el cáliz dwemer y tráelos todos a Habasi.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_OverduePayments",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": "Journal TG_OverduePayments 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22868983018850449",
+    "prev_id": "25967322452727227524",
+    "next_id": "186065066243399448",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "habasi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Ve al Apeo de Pierna Gorda en Hla Oad. Si Ra'Zhid no te da los artefactos dwemer, encuéntralos, y devuélveselos a Habasi. Debes traer a Habasi un cáliz enano, un cuenco enano y un tubo dwemer.",
+    "filters": [],
+    "script_text": "Journal TG_OverduePayments 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "186065066243399448",
+    "prev_id": "22868983018850449",
+    "next_id": "2032240142386719995",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ra'zhid",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Así que sabes quién es quién por aquí. Ra'Zhid no tiene los artefactos dwemer. ¿Entiendes? Lárgate, gatito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem misc_dwrv_artifact60 1\r\nAddItem misc_dwrv_artifact60 1\r\nPlayer->RemoveItem misc_dwrv_goblet00 1\r\nAddItem misc_dwrv_goblet00 1\r\nPlayer->RemoveItem misc_dwrv_bowl00 1\r\nAddItem misc_dwrv_bowl00 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2032240142386719995",
+    "prev_id": "186065066243399448",
+    "next_id": "2920626030746112878",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ra'zhid",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ra'Zhid te dará una lección.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2920626030746112878",
+    "prev_id": "2032240142386719995",
+    "next_id": "180167512227784148",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ra'zhid",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ra'Zhid puede ver que has estado husmeando por aquí. ¿Devolverás esos artefactos a Ra'Zhid o Ra'Zhid tendrá que matarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_artifact60",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_bowl00",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_goblet00",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das los artefactos.\" 1 \"Te quedas los artefactos.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "180167512227784148",
+    "prev_id": "2920626030746112878",
+    "next_id": "2794019488239862828",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ra'zhid",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué artefactos dwemer?",
+    "filters": [],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2794019488239862828",
+    "prev_id": "180167512227784148",
+    "next_id": "210561776243114158",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mebestian ence",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡¿Dónde conseguiste eso?! Es ilegal poseer artefactos dwemer. Márchate de aquí antes de que llame a las autoridades.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "misc_dwrv_artifact50",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_BrotherBragor",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "210561776243114158",
+    "prev_id": "2794019488239862828",
+    "next_id": "166087851215241700",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mebestian ence",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Informé de tus implicaciones. Soy un honesto mercader.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_BrotherBragor",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166087851215241700",
+    "prev_id": "210561776243114158",
+    "next_id": "4732196832773417472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name oye que Ra'Zhid tiene artefactos dwemer. %Name te lo dice porque a %Name no le gusta Ra'Zhid.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4732196832773417472",
+    "prev_id": "166087851215241700",
+    "next_id": "2760747682152631446",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad, El Apeo de Pierna Gorda",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé nada sobre éso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2760747682152631446",
+    "prev_id": "4732196832773417472",
+    "next_id": "7960125311936721429",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oí que Ra'Zhid en el Apeo de Pierna Gorda estaba buscando un comprador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7960125311936721429",
+    "prev_id": "2760747682152631446",
+    "next_id": "30087211412896015428",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los artefactos rescatados de ruinas dwemer son valiosos, pero están protegidos por la ley imperial, y comerciar con tales artefactos es ilegal. Los más valiosos son las armaduras y armas de los enanos, ambas por su soberbio artesanado y por su valor para coleccionistas y eruditos.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30087211412896015428",
+    "prev_id": "7960125311936721429",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los artefactos rescatados de ruinas dwemer son valiosos, pero están protegidos por la ley imperial, y comerciar con tales artefactos es ilegal. Los más valiosos son las armaduras y armas de los enanos, ambas por su soberbio artesanado y por su valor para coleccionistas y eruditos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant"
+  }
+]

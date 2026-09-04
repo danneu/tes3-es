@@ -1,0 +1,331 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Animunculi dwemer",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14311186513004232144",
+    "prev_id": "",
+    "next_id": "2669115851278242069",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me has traído el libro, %PCName. Espero que tu fortaleza sea satisfactoria.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 270
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2669115851278242069",
+    "prev_id": "14311186513004232144",
+    "next_id": "1998731449465219076",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ésto es exactamente lo que necesito. Ésto, junto con los esquemas que me trajiste debería ser suficiente para desentrañar los secretos de los Centuriones dwemer. Daré las ordenes para comenzar la última fase de tu fortaleza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal HT_Stronghold 270\r\nStartScript Strong_Build3_T\r\nPlayer->ModReputation 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1998731449465219076",
+    "prev_id": "2669115851278242069",
+    "next_id": "5271195083179124376",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces vuelve con Galom Daeus y continúa tu búsqueda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5271195083179124376",
+    "prev_id": "1998731449465219076",
+    "next_id": "26563136502914214839",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has encontrado este libro, %PCName?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_SecretsDwemerAnimunculi",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HT_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 210
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, aquí está.\" 1 \"No, aún no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26563136502914214839",
+    "prev_id": "5271195083179124376",
+    "next_id": "2993715840115852415",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "llunela hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Hay un libro, \"Secretos del Animunculi dwemer,\" que ha estado perdido durante muchos años. Sé que este libro se encuentra en las ruinas infestadas de Vampiros de Galom Daeus. Cuando tenga este libro en mi posesión, tu fortaleza será la primera en eras que es guardada por Centuriones dwemer.",
+    "filters": [],
+    "script_text": "Journal HT_Stronghold 210"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2993715840115852415",
+    "prev_id": "26563136502914214839",
+    "next_id": "11705292952047724908",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Sí, ya me has enseñado el libro. Fue un gran hallazgo. Estoy segura de que tendré un centurión operativo el día que menos te lo esperes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "givenDocuments",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11705292952047724908",
+    "prev_id": "2993715840115852415",
+    "next_id": "2458523151117863616",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¡Sí! Éste es el que estaba buscando. Supongo que no estarías dispuesto a desprenderte de él... Déjame hacer unas cuantas anotaciones, entonces... Listo. Ahora tengo casi todo lo que necesito para hacer mis propios centuriones. Me has hecho... es decir, nos has hecho famosos. Espera a que se lo cuente a Ocato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Set givenDocuments to 1\r\nModPCFacRep 20 \"Mages Guild\"\r\nModDisposition 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2458523151117863616",
+    "prev_id": "11705292952047724908",
+    "next_id": "1866119503363327767",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¡¿Cómo puedes hacerme ésto?! ¡¡Me he pasado la vida entera buscándolo!!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1866119503363327767",
+    "prev_id": "2458523151117863616",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¡Déjame que lo vea inmediatamente!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_SecretsDwemerAnimunculi",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Le das el libro.\" 1 \"Te quedas el libro.\" 2"
+  }
+]

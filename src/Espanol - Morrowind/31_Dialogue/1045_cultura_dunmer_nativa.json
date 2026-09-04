@@ -1,0 +1,151 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "cultura dunmer nativa",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23951288952897431261",
+    "prev_id": "",
+    "next_id": "317991975187928862",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las estructuras de clan y familia de Gran Casa dunmer son fuerzas firmes para la estabilidad social y política. La monarquía feudal de los altmer, por el contrario, tiene una larga historia de conflictos e inestabilidad, mientras que la anarquía informal de las estructuras de clan bosmer son la causa de una sociedad a sabiendas inestable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "317991975187928862",
+    "prev_id": "23951288952897431261",
+    "next_id": "207292410674511100",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura dunmer nativa comparte raíces comunes con las demás razas Aldmeri; los altmer, o altos elfos, y los bosmer, o elfos del bosque. Todas las culturas Aldmeri son antiguas, complejas y sofisticadas. Los nativos dunmer tienen la piel gris oscura, a diferencia de sus primos. Los nativos dunmer tienen fuertes tradiciones belicistas y dictatoriales, fundadas en sus antiguas prácticas de la veneración a los antepasados, y auspiciadas y elaboradas en la religión teocrática del Templo del Tribunal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; \r\nChoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "207292410674511100",
+    "prev_id": "317991975187928862",
+    "next_id": "3047516577275949806",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las estructuras de clan y familia de Gran Casa dunmer son fuerzas firmes para la estabilidad social y política. La monarquía feudal de los altmer, por el contrario, tiene una larga historia de conflictos e inestabilidad, mientras que la anarquía informal de las estructuras de clan bosmer son la causa de una sociedad a sabiendas inestable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; CHOICE 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3047516577275949806",
+    "prev_id": "207292410674511100",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La cultura dunmer nativa comparte raíces comunes con las demás razas Aldmeri; los altmer, o altos elfos, y los bosmer, o elfos del bosque. Todas las culturas Aldmeri son antiguas, complejas y sofisticadas. Los nativos dunmer tienen la piel gris oscura, a diferencia de sus primos. Los nativos dunmer tienen fuertes tradiciones belicistas y dictatoriales, fundadas en sus antiguas prácticas de la veneración a los antepasados, y auspiciadas y elaboradas en la religión teocrática del Templo del Tribunal.",
+    "filters": [],
+    "script_text": "; bard, bookseller, savant; \r\nChoice \"Continúa.\" 1"
+  }
+]

@@ -1,0 +1,514 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "mujer dunmer con una daga",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14084282822740328547",
+    "prev_id": "",
+    "next_id": "2777721523432623030",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Club del Shalk Negro",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así. Pero recuerdo a alguien, quizás uno de los limpiadores de las cloacas, diciendo algo de haber visto a una mujer dunmer abajo en la Planta Subterránea. En realidad, no es que sea raro, aunque a los dunmer no se les ve mucho en el Cuartel Extranjero. Pero en la Planta Subterránea. Eso sí es raro. No hay nada allí abajo salvo ratas y cloacas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Foreign Quarter; Journal town_Vivec < 50; \r\nJournal town_Vivec 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2777721523432623030",
+    "prev_id": "14084282822740328547",
+    "next_id": "48281048278007230",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Gremio de Magos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así. Pero recuerdo a alguien, quizás uno de los limpiadores de las cloacas, diciendo algo de haber visto a una mujer dunmer abajo en la Planta Subterránea. En realidad, no es que sea raro, aunque a los dunmer no se les ve mucho en el Cuartel Extranjero. Pero en la Planta Subterránea. Eso sí es raro. No hay nada allí abajo salvo ratas y cloacas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Foreign Quarter; Journal town_Vivec < 50; \r\nJournal town_Vivec 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "48281048278007230",
+    "prev_id": "2777721523432623030",
+    "next_id": "506627801079729715",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Gremio de Luchadores",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así. Pero recuerdo a alguien, quizás uno de los limpiadores de las cloacas, diciendo algo de haber visto a una mujer dunmer abajo en la Planta Subterránea. En realidad, no es que sea raro, aunque a los dunmer no se les ve mucho en el Cuartel Extranjero. Pero en la Planta Subterránea. Eso sí es raro. No hay nada allí abajo salvo ratas y cloacas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Foreign Quarter; Journal town_Vivec < 50; \r\nJournal town_Vivec 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "506627801079729715",
+    "prev_id": "48281048278007230",
+    "next_id": "2944879423168445",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, J'Rasha: Sanador",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así. Pero recuerdo a alguien, quizás uno de los limpiadores de las cloacas, diciendo algo de haber visto a una mujer dunmer abajo en la Planta Subterránea. En realidad, no es que sea raro, aunque a los dunmer no se les ve mucho en el Cuartel Extranjero. Pero en la Planta Subterránea. Eso sí es raro. No hay nada allí abajo salvo ratas y cloacas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Foreign Quarter; Journal town_Vivec < 50; \r\nJournal town_Vivec 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2944879423168445",
+    "prev_id": "506627801079729715",
+    "next_id": "2732010266116258577",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Jeanne: Mercader",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así. Pero recuerdo a alguien, quizás uno de los limpiadores de las cloacas, diciendo algo de haber visto a una mujer dunmer abajo en la Planta Subterránea. En realidad, no es que sea raro, aunque a los dunmer no se les ve mucho en el Cuartel Extranjero. Pero en la Planta Subterránea. Eso sí es raro. No hay nada allí abajo salvo ratas y cloacas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Foreign Quarter; Journal town_Vivec < 50; \r\nJournal town_Vivec 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2732010266116258577",
+    "prev_id": "2944879423168445",
+    "next_id": "998325926235847817",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Agrippina Herennia: Ropero",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así. Pero recuerdo a alguien, quizás uno de los limpiadores de las cloacas, diciendo algo de haber visto a una mujer dunmer abajo en la Planta Subterránea. En realidad, no es que sea raro, aunque a los dunmer no se les ve mucho en el Cuartel Extranjero. Pero en la Planta Subterránea. Eso sí es raro. No hay nada allí abajo salvo ratas y cloacas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Foreign Quarter; Journal town_Vivec < 50; \r\nJournal town_Vivec 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "998325926235847817",
+    "prev_id": "2732010266116258577",
+    "next_id": "499672231288811582",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Simine Fralinie: Librero",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así. Pero recuerdo a alguien, quizás uno de los limpiadores de las cloacas, diciendo algo de haber visto a una mujer dunmer abajo en la Planta Subterránea. En realidad, no es que sea raro, aunque a los dunmer no se les ve mucho en el Cuartel Extranjero. Pero en la Planta Subterránea. Eso sí es raro. No hay nada allí abajo salvo ratas y cloacas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Foreign Quarter; Journal town_Vivec < 50; \r\nJournal town_Vivec 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "499672231288811582",
+    "prev_id": "998325926235847817",
+    "next_id": "1759225764308088861",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Cuartel Extranjero",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así. Pero recuerdo a alguien, quizás uno de los limpiadores de las cloacas, diciendo algo de haber visto a una mujer dunmer abajo en la Planta Subterránea. En realidad, no es que sea raro, aunque a los dunmer no se les ve mucho en el Cuartel Extranjero. Pero en la Planta Subterránea. Eso sí es raro. No hay nada allí abajo salvo ratas y cloacas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Foreign Quarter; Journal town_Vivec < 50; \r\nJournal town_Vivec 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1759225764308088861",
+    "prev_id": "499672231288811582",
+    "next_id": "1308638141804531535",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Hlaalu",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec, Hlaalu Compound; Journal town_Vivec < 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1308638141804531535",
+    "prev_id": "1759225764308088861",
+    "next_id": "1001381012925314157",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec, Coliseo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Una mujer dunmer con una falda y armadura de cuero de netch? ¿Con una daga? No. No he visto a nadie así.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec, Arena; Journal town_Vivec < 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1001381012925314157",
+    "prev_id": "1308638141804531535",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elam andas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Esa es la única descripción que tenemos. Una mujer dunmer con una daga, vestida con una falda y una armadura de cuero de netch.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ";Vivec, Arena; Journal town_Vivec < 50;"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Espadas imperiales",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "50685829859412698",
+    "prev_id": "",
+    "next_id": "1014725587488710844",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Espadas son una prestigiosa orden de servicio para los ciudadanos que demuestran la mayor de las lealtades al Emperador. Ser nombrado para los Espadas por el Emperador es un gran honor, y los miembros públicamente conocidos sirven en cortes nobles y puestos diplomáticos. En secreto, muchos miembros de los Espadas constituyen la agencia de inteligencia del Imperio. Tales agentes se esconden tras identidades secretas, operando encubiertos como mensajeros, observadores y espías por todo el Imperio.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1014725587488710844",
+    "prev_id": "50685829859412698",
+    "next_id": "2759978043089618030",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Espadas son una prestigiosa orden de servicio para los ciudadanos que demuestran la mayor de las lealtades al Emperador. Ser nombrado para los Espadas por el Emperador es un gran honor, y los miembros públicamente conocidos sirven en cortes nobles y puestos diplomáticos. En secreto, muchos miembros de los Espadas constituyen la agencia de inteligencia del Imperio. Tales agentes se esconden tras identidades secretas, operando encubiertos como mensajeros, observadores y espías por todo el Imperio.",
+    "filters": [],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2759978043089618030",
+    "prev_id": "1014725587488710844",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": 5,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Espadas son una prestigiosa orden de servicio para los ciudadanos que demuestran la mayor de las lealtades al Emperador. Ser nombrado para los Espadas por el Emperador es un gran honor, y los miembros públicamente conocidos sirven en cortes nobles y puestos diplomáticos. En secreto, muchos miembros de los Espadas constituyen la agencia de inteligencia del Imperio. Tales agentes se esconden tras identidades secretas, operando encubiertos como mensajeros, observadores y espías por todo el Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Imperial Legion; Imperial cult;"
+  }
+]

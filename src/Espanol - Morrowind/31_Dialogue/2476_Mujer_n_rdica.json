@@ -1,0 +1,140 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Mujer nórdica",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12081556374155920",
+    "prev_id": "",
+    "next_id": "3190416226829188",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dro'zhirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dro'zhirr ya no habla más de ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_BanditVictim",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3190416226829188",
+    "prev_id": "12081556374155920",
+    "next_id": "30730297309815675",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dro'zhirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmmm... un asunto interesante. Si la mujer te paga lo que dice, sería un buen trato, mejor que el que Dro'zhirr puede conseguir de nuestros asociados. Parece un trato justo, amigo. Asegúrate de que vuelves con mi parte, no obstante. Dro'zhirr tiene amigos a los que no les gustaría saber que han sido engañados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BanditVictim\" 50\r\nRemoveItem \"expensive_amulet_aeta\" 1\r\nRemoveItem \"expensive_ring_aeta\" 1\r\nPlayer->AddItem \"expensive_amulet_aeta\" 1\r\nPlayer->AddItem \"expensive_ring_aeta\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30730297309815675",
+    "prev_id": "3190416226829188",
+    "next_id": "1333416029989022865",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dro'zhirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Nada más que decir? Entonces, por lo que a mí concierne, no eres más que otra víctima, entrando sin permiso en mi propiedad. Sería mejor que te fueses. Ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "ModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1333416029989022865",
+    "prev_id": "30730297309815675",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dro'zhirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La has encontrado, ¿eh? ¿Qué tiene eso que ver conmigo? Dro'zhirr está en esto por el dinero, no por ningún ridículo sentimiento. No tengo nada más que decirte, a menos que tengas una oferta mejor.",
+    "filters": [],
+    "script_text": "Choice \"Se las llevaré a ella y después te daré la mitad de lo que me pague.\" 1 \"Sólo quiero las joyas.\" 2"
+  }
+]
