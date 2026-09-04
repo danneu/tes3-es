@@ -76,7 +76,7 @@ WORDS = """
     gentilhombre gobernador guardia guardián guerrero guía gulakhan hechicero
     heraldo hermano hermana herrero iniciado inquisidor invocador jefe juez
     ladrón lancero legado legionario
-    maestro maestra maga mago magistrado mariscal matón mayordomo mercader
+    maestro maestra maga mago magistrado mariscal matón mayordomo mercader prestamista
     monje notario novicio oficial oráculo ordenador ordenanza paladín pariente
     patriarca patrón peregrino prefecto primado primo princesa príncipe profeta
     profetisa protector ratero recluta redentor regente reina rey rufián sabia
