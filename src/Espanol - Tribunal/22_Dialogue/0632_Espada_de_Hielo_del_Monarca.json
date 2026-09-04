@@ -2,15 +2,15 @@
   {
     "type": "Dialogue",
     "flags": "",
-    "id": "Espada Umbra",
+    "id": "Espada de Hielo del Monarca",
     "dialogue_type": "Topic"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "472811413275762790",
+    "id": "1968023780967625722",
     "prev_id": "",
-    "next_id": "22547195552112716787",
+    "next_id": "8764105801200218491",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -25,14 +25,14 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Qué? ¡Cómo es que tienes eso! Es parte de la colección del museo! ¡GUARDIAS!",
+    "text": "¿Qué?  ¿Cómo es que tienes esto?  ¡Esto era parte de la colección del museo!  ¡GUARDIAS!",
     "filters": [
       {
         "index": 0,
         "filter_type": "Local",
         "function": "VariableCompare",
         "comparison": "Equal",
-        "id": "umbrasword",
+        "id": "active",
         "value": {
           "type": "Integer",
           "data": 3
@@ -43,21 +43,21 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Greater",
-        "id": "longsword_umbra_unique",
+        "id": "claymore_iceblade_unique",
         "value": {
           "type": "Integer",
           "data": 0
         }
       }
     ],
-    "script_text": "SetPCCrimeLevel 110000\r\nSet PCThief to 1\r\nGoodbye"
+    "script_text": "SetPCCrimeLevel 100000\r\nSet PCThief to 1\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "22547195552112716787",
-    "prev_id": "472811413275762790",
-    "next_id": "322437860266455099",
+    "id": "8764105801200218491",
+    "prev_id": "1968023780967625722",
+    "next_id": "478610814206447492",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -72,14 +72,14 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias por permitirnos añadirla a la colección, %PCName.",
+    "text": "Sí, gracias por dejar que lo agreguemos a nuestra colección.",
     "filters": [
       {
         "index": 0,
         "filter_type": "Local",
         "function": "VariableCompare",
         "comparison": "GreaterEqual",
-        "id": "umbrasword",
+        "id": "iceblade",
         "value": {
           "type": "Integer",
           "data": 2
@@ -90,7 +90,7 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Equal",
-        "id": "longsword_umbra_unique",
+        "id": "claymore_iceblade_unique",
         "value": {
           "type": "Integer",
           "data": 0
@@ -102,9 +102,9 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "322437860266455099",
-    "prev_id": "22547195552112716787",
-    "next_id": "18252267563226419186",
+    "id": "478610814206447492",
+    "prev_id": "8764105801200218491",
+    "next_id": "2867330323207527168",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -119,7 +119,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es tu elección. Yo tendría cuidado con ella si fuera tú.",
+    "text": "Personalmente no creo en los rumores que dicen que la espada elige a quien la lleva, y creo que estará bastante seguro aquí en la vitrina.  Gracias, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -129,18 +129,29 @@
         "id": "",
         "value": {
           "type": "Integer",
-          "data": 2
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "claymore_iceblade_unique",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],
-    "script_text": ""
+    "script_text": "set iceblade to 2\r\nplayer->removeitem \"claymore_iceblade_unique\" 1\r\nset MuseumDonations to MuseumDonations + 1\r\n\"claymore_iceblade_unique_x\"->Enable"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "18252267563226419186",
-    "prev_id": "322437860266455099",
-    "next_id": "766114239271575798",
+    "id": "2867330323207527168",
+    "prev_id": "478610814206447492",
+    "next_id": "1931995349818839",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -155,7 +166,54 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias, %PCName. Aquí estará a salvo, te lo aseguro.",
+    "text": "Personalmente no creo en los rumores que dicen que el sable elige a quien lo lleva, y creo que estará bastante seguro aquí en la vitrina.  Gracias, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "claymore_iceblade_unique",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "set iceblade to 2\r\nplayer->removeitem \"claymore_iceblade_unique\" 1\r\nplayer->additem \"gold_001\" 30000\r\n\"claymore_iceblade_unique_x\"->Enable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1931995349818839",
+    "prev_id": "2867330323207527168",
+    "next_id": "1936516852889025188",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No tienes la Espada de hielo del monarca contigo? Entonces regresa con ella, y cerraremos el trato.",
     "filters": [
       {
         "index": 0,
@@ -173,137 +231,7 @@
         "filter_type": "Item",
         "function": "ItemType",
         "comparison": "Equal",
-        "id": "longsword_umbra_unique",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      }
-    ],
-    "script_text": "set umbrasword to 2\r\nplayer->removeitem \"longsword_umbra_unique\" 1\r\nset MuseumDonations to MuseumDonations + 1\r\n\"longsword_umbra_unique_x\"->Enable\r\nmoddisposition 5"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "766114239271575798",
-    "prev_id": "18252267563226419186",
-    "next_id": "171463337184022059",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "Torasa Aram",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Gracias, %PCName. Aquí estará a salvo, te lo aseguro.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "Choice",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Item",
-        "function": "ItemType",
-        "comparison": "Equal",
-        "id": "longsword_umbra_unique",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      }
-    ],
-    "script_text": "set umbrasword to 2\r\nplayer->removeitem \"longsword_umbra_unique\" 1\r\nplayer->additem \"gold_001\" 30000\r\n\"longsword_umbra_unique_x\"->Enable"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "171463337184022059",
-    "prev_id": "766114239271575798",
-    "next_id": "84312090587334982",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "Torasa Aram",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "¿No tienes la Espada Umbra contigo? Entonces regresa con ella, y cerraremos el trato.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "Choice",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 3
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "84312090587334982",
-    "prev_id": "171463337184022059",
-    "next_id": "686785033247018204",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "Torasa Aram",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "¿No tienes la Espada Umbra contigo? Entonces regresa con ella, y cerraremos el trato.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "Choice",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Item",
-        "function": "ItemType",
-        "comparison": "Equal",
-        "id": "longsword_umbra_unique",
+        "id": "claymore_iceblade_unique",
         "value": {
           "type": "Integer",
           "data": 0
@@ -315,9 +243,9 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "686785033247018204",
-    "prev_id": "84312090587334982",
-    "next_id": "298821418328528668",
+    "id": "1936516852889025188",
+    "prev_id": "1931995349818839",
+    "next_id": "4962145891898924872",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -332,14 +260,97 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Intrigante. Nunca he visto una espada como esta. ¿Y dices que la encontraste dónde? Hmm. Bueno, sin duda es digna de la atención del museo. ¿Deseas desprenderte de ella? Si es así, puedo darte 30000 piezas de oro si decides venderla.",
+    "text": "¿No tienes la Espada de hielo del monarca contigo? Entonces regresa con ella, y cerraremos el trato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Equal",
+        "id": "claymore_iceblade_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4962145891898924872",
+    "prev_id": "1936516852889025188",
+    "next_id": "563619714394218768",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien, %PCName.  Pero mantén tus ojos en él -- dicen que pasa de dueño a dueño cuando quiere.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "563619714394218768",
+    "prev_id": "4962145891898924872",
+    "next_id": "29916235122868524627",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, el Sable de Hielo. He escuchado rumores sobre él continuamente... uno se pregunta que habrá sido de él, si el asesinato tuvo éxito.  Bueno, no importa. ¿Aún quieres venderlo? ¿O tal vez donarlo? Puedo ofrecerte 3000 monedas de oro si eliges venderlo.",
     "filters": [
       {
         "index": 0,
         "filter_type": "Local",
         "function": "VariableCompare",
         "comparison": "Equal",
-        "id": "umbrasword",
+        "id": "iceblade",
         "value": {
           "type": "Integer",
           "data": 1
@@ -362,8 +373,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "298821418328528668",
-    "prev_id": "686785033247018204",
+    "id": "29916235122868524627",
+    "prev_id": "563619714394218768",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -379,14 +390,14 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es intrigante. Nunca he visto una espada como esta. ¿Y dices que la encontraste dónde? Hmm. Bueno, sin duda es digna de la atención del museo. ¿Deseas desprenderte de ella? Si es así, puedo darte 30000 piezas de oro.",
+    "text": "Ah, el Sable de Hielo. He escuchado rumores sobre él continuamente... uno se pregunta que habrá sido de él, si el asesinato tuvo éxito.  Bueno, no importa. ¿Aún quieres venderlo? Puedo ofrecerte 30000 monedas de oro por él.",
     "filters": [
       {
         "index": 0,
         "filter_type": "Local",
         "function": "VariableCompare",
         "comparison": "Equal",
-        "id": "umbrasword",
+        "id": "iceblade",
         "value": {
           "type": "Integer",
           "data": 1

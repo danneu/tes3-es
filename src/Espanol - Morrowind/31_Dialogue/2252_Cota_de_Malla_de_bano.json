@@ -2,7 +2,7 @@
   {
     "type": "Dialogue",
     "flags": "",
-    "id": "Arnés de Ébano",
+    "id": "Cota de Malla de Ébano",
     "dialogue_type": "Topic"
   },
   {
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He oído que afirmas ser el Encarnado. Este es un asunto serio. Antes de discutir acerca del Arnés de Ébano, permite que rece y medite sobre la autenticidad de estos rumores.",
+    "text": "He oído que afirmas ser el Encarnado. Este es un asunto serio. Antes de discutir acerca de la Cota de malla de ébano, permite que rece y medite sobre la autenticidad de estos rumores.",
     "filters": [
       {
         "index": 3,
@@ -144,7 +144,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "El Arnés de Ébano es tuyo. Tú eres el nuevo %NextPCRank del Templo.",
+    "text": "La Cota de malla de ébano es tuya. Tú eres el nuevo %NextPCRank del Templo.",
     "filters": [
       {
         "index": 3,
@@ -180,7 +180,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Ah, quédate el Arnés de Ébano, %PCName. Trátalo bien y haz buenas obras cuando lo lleves puesto. Eres el nuevo %NextPCRank. He esperado mucho para retirarme de la política del Templo y escribir otro libro de sermones.",
+    "text": "Ah, quédate la Cota de malla de ébano, %PCName. Trátala bien y haz buenas obras cuando la lleves puesta. Eres el nuevo %NextPCRank. He esperado mucho para retirarme de la política del Templo y escribir otro libro de sermones.",
     "filters": [
       {
         "index": 0,
@@ -299,7 +299,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "¿Has encontrado el Arnés de Ébano, %PCName?",
+    "text": "¿Has encontrado la Cota de malla de ébano, %PCName?",
     "filters": [
       {
         "index": 3,
@@ -335,7 +335,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "El Arnés de Ébano puede encontrarse en el Monte Assarnibibi, que está al norte de Molag Mar. El Monte Assarnibibi es donde Molag Bal cuidó a las 99 amantes de Boethiah que dieron a luz a Almalexia. Ve allí y reza ante el santuario. Si eres digno, recibirás el Arnés de Ébano. Devuélvemelo y te haré %NextPCRank del Templo.",
+    "text": "La Cota de malla de ébano puede encontrarse en el Monte Assarnibibi, que está al norte de Molag Mar. El Monte Assarnibibi es donde Molag Bal cuidó a las 99 amantes de Boethiah que dieron a luz a Almalexia. Ve allí y reza ante el santuario. Si eres digno, recibirás la Cota de malla de ébano. Devuélvemela y te haré %NextPCRank del Templo.",
     "filters": [],
     "script_text": "Journal TT_Assarnibibi 10\r\nShowMap \"Monte Assarnibibi\""
   }
