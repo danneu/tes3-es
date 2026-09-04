@@ -1,0 +1,851 @@
+# Proper nouns that keep their capital when names go to sentence case.
+#
+# ROADMAP pass 4 groundwork. Every row is a word that appears capitalized in a
+# non-initial position of a Spanish `name` (or `rank_names`) field and must not
+# be lowercased by scripts/sentence_case.py. A word not listed here is
+# lowercased when it is not the first word of the name.
+#
+# Sources: the classification in scratch/20260903-case-inventory.md (classes b,
+# c and d), re-derived against the corpus -- Npc, Cell, Faction, Race and Region
+# names from src/ and from the English masters in tmp/en/, plus the case
+# statistics of the same word in 28919 lines of Spanish dialogue prose.
+#
+# Columns
+#   word      the token, matched whole-word and case-sensitively
+#   category  person | place | deity | faction | race-or-people | artifact |
+#             numeral | other | demonym
+#   count     occurrences as a capitalized non-initial word in name fields
+#   evidence  record types whose names contain the word, then the prose counts
+#             (U = capitalized mid-sentence, l = lowercase)
+#   example   one record that uses it
+#   note      set when the row needs a human decision
+#
+# category "demonym" is NOT decided here: standard Spanish writes "espada
+# dwemer", "casco nordico", "mandoble daedrico", but GUIDELINES leaves demonym
+# capitalization to its own decision and the prose capitalizes these words
+# thousands of times. sentence_case.py treats demonym rows as protected, so the
+# default run leaves them alone; --demonyms lowercases them in one extra pass.
+#
+# category "other" rows carry no independent corpus evidence. They come from the
+# inventory heuristic (a word never written lowercase in 28919 lines of prose is
+# almost certainly a proper noun) and are mostly in-world personal names that
+# have no Npc record: scroll and spell authors, book authors, the owners of
+# unique items, Dwemer ruins.
+word	category	count	evidence	example	note
+Divayth	person	11	npc,prose 70U/0l	MiscItem:key_divayth00  637ª Llave de Divayth	
+Veloth	person	10	npc,cell,prose 51U/0l	Spell:veloth's benison  Bendición de Veloth	
+Barenziah	person	9	npc,cell,prose 42U/0l	Book:bk_BiographyBarenziah1  Biografía de Barenziah: v. I	
+Aryon	person	7	npc,cell,prose 173U/0l	Spell:Aryon_rest  Reposo de Aryon	
+Caius	person	7	npc,cell,prose 125U/0l	MiscItem:key_caius_cosades  Llave de Caius Cosades	
+Odral	person	7	npc,prose 66U/0l	MiscItem:key_odral_helvi  Llave de Odral Helvi	
+Balyna	person	6	prose 4U/0l	Spell:balyna's antidote  Antídoto de Balyna	
+Dren	person	6	npc,cell,prose 237U/0l	MiscItem:key_dren_manor  Llave del Feudo de Dren	
+Frernis	person	5	npc,cell,prose 17U/0l	MiscItem:key_aurane1  Llave de Aurane Frernis	
+Glenmoril	person	5	npc,prose 9U/0l	Spell:glenmoril_ring  Teletr. de Bruja de Glenmoril	
+Helvi	person	5	npc,cell,prose 89U/0l	MiscItem:key_helvi  Llave de Helvi	
+Aurane	person	4	npc,cell,prose 13U/0l	MiscItem:key_aurane1  Llave de Aurane Frernis	
+Cosades	person	4	npc,cell,prose 46U/0l	MiscItem:key_caius_cosades  Llave de Caius Cosades	
+Erna	person	4	npc,cell,prose 16U/0l	Clothing:expensive_ring_erna  Anillo de Erna la Silenciosa	
+Fyr	person	4	npc,cell,prose 187U/0l	MiscItem:key_divayth_fyr  Llave de Divayth Fyr	
+Ogrul	person	4	npc,prose 14U/0l	Spell:Ogrul's_Lucky_Again  Suerte de Ogrul	
+Sarethi	person	4	npc,cell,prose 179U/0l	MiscItem:key_Sarethi_tomb  Llave de la tumba de Sarethi	
+Seryn	person	4	npc,prose 8U/0l	Spell:seryn's blessing  Bendición de Seryn	
+Tranasa	person	4	prose 0U/0l	Spell:tranasa's spelltrap  Hechizo Trampa de Tranasa	
+Ulfgar	person	4	npc,cell,prose 5U/0l	Spell:Ulfgar_Ghost_sp  Fantasma de Ulfgar	
+Aralor	person	3	prose 23U/0l	Spell:aralor's intervention  Intervención de Aralor	
+Arobar	person	3	npc,cell,prose 66U/0l	MiscItem:key_arobarmanor_01  Llave del Feudo Arobar	
+Callonus	person	3	npc,cell,prose 4U/0l	MiscItem:key_chest_coduscallonus_01  Llave de Codus Callonus	
+Gaenor	person	3	npc,prose 5U/0l	Spell:gaenor_abilities  Habilidades de Gaenor	
+Irano	person	3	npc,cell,prose 22U/0l	Container:de_r_chest_01_irano  Cofre de Ivulen Irano	
+Llethri	person	3	npc,cell,prose 51U/0l	MiscItem:key_Llethri  Llave de Llaro Llethri	
+Nuncius	person	3	npc,prose 22U/0l	MiscItem:key_nuncius  Llave de Nuncius	
+Ondusi	person	3	prose 1U/0l	Spell:ondusi's open door  Apertura de Ondusi	
+Ravel	person	3	npc,cell,prose 1U/0l	MiscItem:key_Ravel_chest  Llave del cofre de Ravel	
+Redas	person	3	npc,cell,prose 18U/0l	MiscItem:misc_de_goblet_01_redas  Cáliz Redas	
+Rilm	person	3	prose 2U/0l	Spell:rilm's cure  La Cura de Rilm	
+Rotheran	person	3	npc,cell,prose 16U/0l	MiscItem:index_roth  Índice Propylon de Rotheran	
+Salyn	person	3	npc,prose 23U/0l	Container:com_chest_02_salynsaret  Cofre de Salyn Sarethi	
+Sarano	person	3	npc,cell,prose 52U/0l	MiscItem:key_Sarano_chest  Llave del cofre de Sarano	
+Saryoni	person	3	npc,prose 86U/0l	MiscItem:key_saryoni  Llave de Saryoni	
+Teneran	person	3	npc,cell,prose 54U/0l	MiscItem:key_bivaleteneran_01  Llave de Bivale Teneran	
+Vabdas	person	3	npc,cell,prose 22U/0l	MiscItem:key_widow_vabdas  Llave de la Viuda Vabdas	
+Wulfharth	person	3	prose 0U/0l	Spell:wulfharth's cups  Fortuna de Wulfharth	
+Yngling	person	3	npc,cell,prose 55U/0l	MiscItem:key_yinglingbasement  Llave del Sótano Feudo Yngling	
+Adusamsi	person	2	npc,prose 14U/0l	Clothing:Adusamsi's_Ring  Anillo de Adusamsi	
+Ahaz	person	2	npc,prose 16U/0l	Spell:father ahaz  Padre Ahaz	
+Ajira	person	2	npc,prose 94U/0l	Book:bk_Ajira1  Informe sobre Hongos de Ajira	
+Aleri	person	2	npc,prose 10U/0l	Container:de_r_chest_01_aleri  Cofre de Aleri Aren	
+Alusannah	person	2	npc,prose 0U/0l	Container:de_r_chest_01_Alusan  Cofre de Alusannah	
+Andalen	person	2	npc,cell,prose 0U/0l	MiscItem:key_Andalen_chest  Llave del cofre de Andalen	
+Andrano	person	2	npc,cell,prose 25U/0l	MiscItem:misc_Skull_Llevule  Calavera de Llevule Andrano	
+Antonius	person	2	npc,prose 12U/0l	Container:de_p_closet_02_nuncius  Armario de Antonius Nuncius	
+Arano	person	2	npc,cell,prose 3U/0l	MiscItem:Key_Arano_chest  Llave del cofre de Arano	
+Aren	person	2	npc,cell,prose 20U/0l	Container:de_r_chest_01_aleri  Cofre de Aleri Aren	
+Arenim	person	2	npc,cell,prose 11U/0l	MiscItem:key_Arenim  Llave del sepulcro de Arenim	
+Armiger	person	2	npc,cell,prose 94U/0l	Spell:shield of the armiger  El Escudo del Armiger	AMBIGUOUS -- owner decides: Buoyant Armiger order title, unclear if proper in Spanish
+Barilzar	person	2	prose 15U/0l	Clothing:mazed_band  Cinta Laberíntica de Barilzar	
+Bivale	person	2	npc,cell,prose 41U/0l	MiscItem:key_bivaleteneran_01  Llave de Bivale Teneran	
+Brallion	person	2	npc,prose 19U/0l	MiscItem:key_brallion  Llave de Brallion	
+Chodala	person	2	npc,prose 5U/0l	Weapon:conoon_chodala_axe_unique  Hacha de Conoon Chodala	
+Conoon	person	2	npc,prose 5U/0l	Weapon:conoon_chodala_axe_unique  Hacha de Conoon Chodala	
+Daerir	person	2	prose 4U/0l	Book:sc_cureblight_ranged  Pergamino: Bendición de Daerir	
+Darvel	person	2	npc,cell,prose 3U/0l	Activator:furn_bannerd_books_balmorabook  Dorisa Darvel: Librera	
+Diradeni	person	2	npc,prose 0U/0l	Container:de_r_chest_01_Diradeni  Cofre de Diradeni Farano	
+Dralas	person	2	npc,cell,prose 2U/0l	MiscItem:Key_Dralas_chest  Llave del cofre de Dralas	
+Dralen	person	2	npc,prose 3U/0l	Container:de_r_chest_01_dralen  Cofre de Milvela Dralen	
+Dralor	person	2	npc,cell,prose 11U/0l	MiscItem:key_dralor  Llave de Guldrise Dralor	
+Dredil	person	2	npc,prose 14U/0l	Book:bk_letterfromllaalam  Carta de Llaalam Dredil	
+Drinar	person	2	npc,cell,prose 24U/0l	MiscItem:key_chest_drinarvaryon_01  Llave de Drinar Varyon	
+Drusus	person	2	npc,prose 0U/0l	Container:de_r_chest_01_Drusus  Cofre de Drusus Gratus	
+Durgok	person	2	prose 0U/0l	MiscItem:key_durgok  Llave de Durgok	
+Elanande	person	2	npc,prose 5U/0l	Weapon:ebony war axe_elanande  Hacha de Guerra de Elanande	
+Eleidon	person	2	prose 2U/0l	Armor:towershield_eleidon_unique  Protección de Eleidon	
+Elvul	person	2	npc,cell,prose 3U/0l	MiscItem:key_dreynos  Llave de Dreynos Elvul	
+Erlendr	person	2	prose 3U/0l	Spell:stone_erlendr  Velocidad de Erlendr	
+Erur-Dan	person	2	npc,prose 14U/0l	Armor:erur_dan_cuirass_unique  Coraza de Erur-Dan	
+Ervis	person	2	npc,prose 0U/0l	Container:de_r_chest_01_Ervis  Cofre de Ervis Verano	
+Falas	person	2	npc,cell,prose 0U/0l	MiscItem:key_Falas_chest  Llave del cofre de Falas	
+Fals	person	2	npc,prose 0U/0l	MiscItem:key_fals  Llave de Dagoth Fals	
+Farano	person	2	npc,prose 5U/0l	Container:de_r_chest_01_Diradeni  Cofre de Diradeni Farano	
+Fenrick	person	2	prose 0U/0l	Spell:fenrick's doorjam  Cerrojo de Fenrick	
+Fralinie	person	2	npc,cell,prose 7U/0l	Activator:furn_bannerd_books_V_SF  Simine Fralinie: Librero	
+Galmis	person	2	npc,prose 8U/0l	MiscItem:key_galmis  Llave de Dagoth Galmis	
+Gothren	person	2	npc,prose 67U/0l	Spell:Gothren_gout  Gota de Gothren	
+Gratus	person	2	npc,prose 0U/0l	Container:de_r_chest_01_Drusus  Cofre de Drusus Gratus	
+Gustav	person	2	prose 15U/0l	MiscItem:key_gustav_chest  Llave del Cofre de Gustav	
+Hanin	person	2	prose 0U/0l	Book:bk_bartendersguide  El Despertar de Hanin	
+Hasphat	person	2	npc,prose 23U/0l	MiscItem:key_hasphat_antabolis  Llave de Hasphat Antabolis	
+Helas	person	2	npc,cell,prose 30U/0l	MiscItem:key_Helas_tomb  Llave de la tumba de Helas	
+Hlervu	person	2	npc,cell,prose 27U/0l	Clothing:exquisite_amulet_hlervu1  Medallón de Hlervu	
+Hunroor	person	2	prose 3U/0l	Spell:stone_hunroor  Agilidad de Hunroor	
+Ienith	person	2	npc,cell,prose 45U/0l	MiscItem:key_Ienith_chest  Llave del cofre de Ienith	
+Indalen	person	2	npc,cell,prose 6U/0l	MiscItem:key_Indalen_tomb  Llave de la tumba de Indalen	
+Iulus	person	2	npc,prose 86U/0l	Clothing:Linus_Iulus_Maran Amulet  Amuleto Maran de Linus Iulus	
+Ivulen	person	2	npc,prose 14U/0l	Container:de_r_chest_01_irano  Cofre de Ivulen Irano	
+J'zhirr	person	2	prose 2U/0l	MiscItem:key_j'zhirr  Llave de J'zhirr	
+Jobasha	person	2	npc,cell,prose 61U/0l	Activator:furn_bannerd_books_V_JRB  Libros Raros de Jobasha	
+Kummu	person	2	npc,cell,prose 25U/0l	Spell:shrine_kummu_sp  Bendición d los Campos de Kummu	
+Llaalam	person	2	npc,cell,prose 6U/0l	Book:bk_letterfromllaalam  Carta de Llaalam Dredil	
+Madach	person	2	npc,cell,prose 19U/0l	MiscItem:key_madach_room  Llave de la Habitación d Madach	
+Maren	person	2	npc,cell,prose 33U/0l	MiscItem:key_maryn  Llave de la Casa de Maren	
+Maurrie	person	2	npc,prose 15U/0l	Clothing:extravagant_glove_left_maur  Guante Izquierdo de Maurrie	
+Milvela	person	2	npc,prose 1U/0l	Container:de_r_chest_01_dralen  Cofre de Milvela Dralen	
+Morvayn	person	2	npc,cell,prose 43U/0l	MiscItem:key_morvaynmanor  Llave del Feudo Morvayn	
+Murudius	person	2	npc,cell,prose 19U/0l	MiscItem:key_murudius_01  Llave de Murudius	
+Nerano	person	2	npc,cell,prose 54U/0l	MiscItem:key_Nerano_chest  Llave del cofre de Nerano	
+Nikulas	person	2	prose 3U/0l	Spell:stone_nikulas  Personalidad de Nikulas	
+Norvayn	person	2	npc,cell,prose 1U/0l	MiscItem:key_Norvayn_chest  Llave del cofre de Norvayn	
+Orethi	person	2	npc,cell,prose 16U/0l	MiscItem:key_Orethi_tomb  Llave de la tumba de Orethi	
+Oreyn	person	2	npc,prose 23U/0l	Armor:helm_bearclaw_unique  Casco de Oreyn Garra-de-Oso	
+Othril	person	2	npc,prose 26U/0l	Clothing:othril_ring  Anillo de Othril	
+Piedracantor	person	2	prose 2U/0l	Weapon:BM_Mace_Aevar_UNI  Maza de Aevar Piedracantor	added after the sentence_case.py dry run; the inventory missed it
+Saren	person	2	npc,cell,prose 52U/0l	MiscItem:key_Saren_chest  Llave del cofre de Saren	
+Savile	person	2	npc,prose 14U/0l	MiscItem:key_savilecagekey  Llave de los Esclavos de Savile	
+Shashev	person	2	npc,prose 9U/0l	MiscItem:key_shashev  Llave de Shashev	
+Sintieve	person	2	npc,cell,prose 3U/0l	MiscItem:key_ciennesintieve_01  Llave de Cienne Sintieve	
+Sirilonwe	person	2	npc,prose 8U/0l	MiscItem:key_sirilonwe  Llave de Sirilonwe	
+Soscean	person	2	npc,prose 5U/0l	Weapon:ebony shortsword_soscean  Espada Corta de Soscean	
+Suldreni	person	2	npc,prose 4U/0l	Weapon:dwarven mace_salandas  Maza de Suldreni	
+Tevral	person	2	prose 0U/0l	Spell:tevral's hawkshaw  Halcón del Bosque de Tevral	
+Tinur	person	2	prose 0U/0l	Spell:tinur's hoptoad  Sapo Saltarín de Tinur	
+Trebonius	person	2	npc,prose 86U/0l	Weapon:ebony_staff_trebonius  Bastón de Ébano de Trebonius	
+Tsiya	person	2	npc,cell,prose 9U/0l	Clothing:common_ring_tsiya  Anillo de Tsiya	
+Umbra	person	2	npc,prose 9U/0l	Weapon:longsword_umbra_unique  Espada de Umbra	
+Variner	person	2	prose 27U/0l	Creature:ancestor_ghost_Variner  Fantasma de Variner	
+Varyon	person	2	npc,cell,prose 32U/0l	MiscItem:key_chest_drinarvaryon_01  Llave de Drinar Varyon	
+Velos	person	2	prose 7U/0l	Creature:ash_ghoul_fgr  Dagoth Velos	added after the sentence_case.py dry run; the inventory missed it
+Venim	person	2	npc,cell,prose 95U/0l	MiscItem:key_Venim  Llave grabada "Venim"	
+Wyrd	person	2	npc,prose 5U/0l	Creature:glenmoril_raven  Ettiene de Glenmoril Wyrd	AMBIGUOUS -- owner decides: Wyrd Tree / Wyrd sisters; loanword used as both name and modifier
+Ahnassi	person	1	npc,cell,prose 172U/0l	MiscItem:key_ahnassi  Llave de Ahnassi	
+Ahnia	person	1	npc,prose 9U/0l	Book:bk_ahnia  Nota para Ahnia	
+Airan-Ahhe	person	1	prose 8U/0l	Weapon:Airan_Ahhe's_Spirit_Spear_uniq  Lanza Espiritual de Airan-Ahhe	
+Alad	person	1	prose 0U/0l	Spell:alad's caliginy  Calígine de Alad	
+Aladus	person	1	prose 0U/0l	Creature:dagoth aladus  Dagoth Aladus	added after the sentence_case.py dry run; the inventory missed it
+Alleius	person	1	npc,prose 14U/0l	MiscItem:key_Rufinus_Alleius  Llave de Rufinus Alleius	
+Alvur	person	1	npc,prose 3U/0l	MiscItem:key_alvur  Llave de Alvur	
+Alvusia	person	1	prose 0U/0l	Book:sc_alvusiaswarping  Pergamino de Colapso de Alvusia	
+Anarenen	person	1	npc,prose 2U/0l	Weapon:devil_tanto_tgamg  Tanto Demoniaco de Anarenen	
+Andavel	person	1	npc,cell,prose 0U/0l	MiscItem:key_Andavel_tomb  Llave de la tumba de Andavel	
+Andrethi	person	1	npc,cell,prose 5U/0l	MiscItem:key_Andrethi_chest  Llave del cofre de Andrethi	
+Andules	person	1	npc,cell,prose 3U/0l	MiscItem:key_Andules_chest  Llave del cofre de Andules	
+Andus	person	1	npc,cell,prose 14U/0l	Activator:furn_banner_tavern_maar gaan  Tienda de Andus	
+Ane	person	1	npc,prose 5U/0l	Weapon:ane_teria_mace_unique  Maza de Ane Teria	
+Angria	person	1	prose 0U/0l	Container:contain_corpse_angria  Cadáver de Angria	
+Anja	person	1	npc,cell,prose 0U/0l	MiscItem:key_anja  Llave de Anja	
+Anora	person	1	npc,prose 0U/0l	Weapon:daedric_club_tgdc  Garrote de Anora	
+Antabolis	person	1	npc,prose 35U/0l	MiscItem:key_hasphat_antabolis  Llave de Hasphat Antabolis	
+Aralen	person	1	npc,cell,prose 2U/0l	MiscItem:key_Aralen  Llave de las Tumbas de Aralen	
+Areleth	person	1	npc,cell,prose 1U/0l	Activator:furn_bannerd_alchemy_telaruhn  Bildren Areleth: Apotecario	
+Arethi	person	1	npc,cell,prose 50U/0l	Activator:furn_bannerd_alchemy_V_EA  Edryno Arethi: Alquimista	
+Arrille	person	1	npc,cell,prose 17U/0l	Activator:furn_sign_inn_arrille  Tienda de Arrille	
+Aryni	person	1	npc,cell,prose 4U/0l	MiscItem:key_chest_aryniorethi_01  Llave de Aryni Orethi	
+Ashamanu	person	1	npc,cell,prose 9U/0l	Clothing:amulet of ashamanu (unique)  Amuleto de Ashamanu	
+Ashurnisammis	person	1	prose 6U/0l	Creature:ancestor_mg_wisewoman  Kanit Ashurnisammis	added after the sentence_case.py dry run; the inventory missed it
+Assi	person	1	npc,cell,prose 4U/0l	MiscItem:key_assi  Llave de Assi	
+Assirnarari	person	1	npc,cell,prose 1U/0l	Activator:furn_bannerd_alchemy_suran  Ibarnadad Assirnarari: Apoteca	
+Athram	person	1	npc,cell,prose 0U/0l	Activator:furn_bannerd_goods_telaruhn  Ferele Athram: Mercader	
+Aumine	person	1	prose 17U/0l	Clothing:Julielle_Aumines_Amulet  Amuleto de Julielle Aumine	
+Avon	person	1	npc,prose 16U/0l	MiscItem:key_chest_avonravel_01  Hlormaren - Llave de Avon Ravel	
+Bagarn	person	1	prose 35U/0l	Creature:yagrum bagarn  Yagrum Bagarn	added after the sentence_case.py dry run; the inventory missed it
+Baler	person	1	prose 0U/0l	Creature:dagoth baler  Dagoth Baler	added after the sentence_case.py dry run; the inventory missed it
+Balyn	person	1	npc,cell,prose 7U/0l	Activator:active_cauldron_balyn  Caldero de Balyn	
+Baram	person	1	npc,cell,prose 2U/0l	MiscItem:key_Baram_tomb  Llave de la tumba de Baram	
+Bashuk	person	1	npc,cell,prose 12U/0l	Book:bk_notefrombashuk  Nota de Bashuk	
+Belaram	person	1	npc,cell,prose 1U/0l	Activator:furn_de_banner_pawn_suran  Goldyn Belaram: Prestamista	
+Beleth	person	1	npc,cell,prose 19U/0l	MiscItem:key_tuvesobeleth_01  Llave de Tuveso Beleth	
+Beluelle	person	1	npc,prose 17U/0l	MiscItem:misc_Beluelle_silver_bowl  Cuenco de Plata de Beluelle	
+Berer	person	1	npc,cell,prose 2U/0l	Activator:furn_bannerd_wa_shop_a4_01  Galen Berer: Armero	
+Bero	person	1	npc,prose 55U/0l	Book:bookskill_destruction2  Respuesta al Discurso de Bero	
+Berwen	person	1	npc,cell,prose 28U/0l	Book:bk_notefromberwen  Nota de Berwen	
+Bildren	person	1	npc,cell,prose 1U/0l	Book:bk_notefrombildren  Nota de Bildren	
+Blonia	person	1	npc,cell,prose 2U/0l	MiscItem:key_malpenixblonia_01  Llave de Malpenix Blonia	
+Bolayne	person	1	prose 0U/0l	MiscItem:key_bolayn  Llave del cofre de Bolayne	
+Brandr	person	1	npc,prose 8U/0l	Book:sc_Erna  Nota de Erna a Brandr	
+Braven	person	1	npc,cell,prose 0U/0l	Activator:furn_bannerd_goods_braven  Tervur Braven: Mercader	
+Brevusa	person	1	prose 0U/0l	Spell:brevusa's averted eyes  Impedimento Visual de Brevusa	
+Bthuangth	person	1	prose 0U/0l	Weapon:dwarven halberd_soultrap  Segadora de Bthuangth	
+Bugharz	person	1	npc,prose 0U/0l	Clothing:bugharz's belt  Cinturón de Bugharz	
+Bugrol	person	1	npc,prose 10U/0l	Book:bk_notefrombugrol  Nota de Bugrol	
+Cadiusus	person	1	npc,prose 16U/0l	Book:bk_a1_2_introtocadiusus  Carta para Senilias Cadiusus	
+Carnius	person	1	npc,prose 142U/0l	Book:bk_carniusnote  Nota de Carnius	
+Caryarel	person	1	npc,cell,prose 12U/0l	MiscItem:key_caryarel  Llave de Caryarel	
+Cherim	person	1	prose 0U/0l	Book:bookskill_medium armor1  Corazón de Anequina de Cherim	
+Chriditte	person	1	npc,prose 0U/0l	Book:sc_chridittepanacea  Pergamino: Panacea de Chriditte	
+Cienne	person	1	npc,cell,prose 1U/0l	MiscItem:key_ciennesintieve_01  Llave de Cienne Sintieve	
+Clanler	person	1	npc,cell,prose 0U/0l	Activator:furn_bannerd_goods_balmoraoutf  Clagius Clanler: Camisero	
+Codus	person	1	npc,cell,prose 2U/0l	MiscItem:key_chest_coduscallonus_01  Llave de Codus Callonus	
+Colovia	person	1	prose 6U/0l	Spell:colovia's grace  Bendición de Colovia	
+Danar	person	1	npc,prose 8U/0l	Clothing:common_ring_danar  Anillo de Danar	
+Darvam	person	1	npc,prose 0U/0l	MiscItem:key_standard_01_darvam hlaren  Llave de Darvam Hlaren	
+Daydene	person	1	prose 0U/0l	Book:sc_daydenespanacea  Pergamino: Panacea de Daydene	
+Daynar	person	1	prose 0U/0l	Book:sc_daynarsairybubble  Perg. Etérea Burbuja de Daynar	
+Daynil	person	1	npc,prose 0U/0l	Creature:dagoth daynil  Dagoth Daynil	added after the sentence_case.py dry run; the inventory missed it
+Delnus	person	1	prose 0U/0l	Creature:dagoth delnus  Dagoth Delnus	added after the sentence_case.py dry run; the inventory missed it
+Delyna	person	1	npc,prose 18U/0l	Clothing:expensive_amulet_delyna  Dije de Delyna	
+Denstagmer	person	1	prose 0U/0l	Clothing:ring_denstagmer_unique  Anillo de Denstagmer	
+Dhrur	person	1	cell,prose 3U/0l	Creature:dremora_lord_khash_uni  Khash-Ti Dhrur	added after the sentence_case.py dry run; the inventory missed it
+Didala	person	1	prose 0U/0l	Book:sc_didalasknack  Pergamino de la Maña de Didala	
+Dratha	person	1	npc,prose 81U/0l	Spell:Dratha_Spite  El Rencor de Dratha	
+Draven	person	1	prose 0U/0l	Creature:Dagoth Draven  Dagoth Draven	added after the sentence_case.py dry run; the inventory missed it
+Dregas	person	1	prose 0U/0l	Creature:dremora_special_Fyr  Lord Dregas Volar	added after the sentence_case.py dry run; the inventory missed it
+Dreloth	person	1	npc,cell,prose 0U/0l	MiscItem:key_Dreloth_tomb  Llave de la tumba de Dreloth	
+Dreynos	person	1	npc,cell,prose 0U/0l	MiscItem:key_dreynos  Llave de Dreynos Elvul	
+Drothan	person	1	npc,cell,prose 12U/0l	Activator:furn_bannerd_alchemy_V_AD  Andilu Drothan: Alquimista	
+Dumbuk	person	1	npc,prose 2U/0l	MiscItem:key_dumbuk_strongbox  Llave Caja Fuerte de Dumbuk	
+Ekash	person	1	prose 0U/0l	Book:sc_ekashslocksplitter  Pergam. Parte-Cerrojos de Ekash	
+Elam	person	1	npc,prose 14U/0l	Creature:dagoth elam  Dagoth Elam	added after the sentence_case.py dry run; the inventory missed it
+Elante	person	1	npc,prose 0U/0l	Book:bk_Ibardad_Elante_notes  Notas de Elante	
+Elberoth	person	1	npc,prose 16U/0l	Weapon:steel saber_elberoth  Sable de Elberoth	
+Elevram	person	1	prose 0U/0l	Book:sc_elevramssty  Pergamino de Pocilga de Elevram	
+Elone	person	1	npc,prose 6U/0l	Book:bk_a1_1_elone_to_Balmora  Indicaciones de Elone a Balmora	
+Erelvam	person	1	prose 0U/0l	Spell:erelvam's wild sty  Pocilga Salvaje de Erelvam	
+Erich	person	1	npc,prose 31U/0l	MiscItem:key_erich  Llave de Erich el Indigno	
+Ernil	person	1	npc,prose 11U/0l	Book:bk_notefromernil  Nota de Ernil	
+Erud-Dan	person	1	prose 0U/0l	Weapon:erur_dan_spear_unique  Lanza de Erud-Dan	
+Fader	person	1	prose 0U/0l	Book:sc_fadersleadenflesh  Pergamino: Carne Pesada d Fader	
+Falanaamo	person	1	npc,cell,prose 11U/0l	Book:bk_falanaamonote  Nota para Falanaamo	
+Fandril	person	1	prose 0U/0l	Creature:dagoth fandril  Dagoth Fandril	added after the sentence_case.py dry run; the inventory missed it
+Fara	person	1	npc,cell,prose 19U/0l	Activator:furn_banner_tavern_sadrithmora  El Hoyo de Fara en el Muro	
+Faram	person	1	npc,prose 11U/0l	Book:sc_summondaedroth_hto  Pergamino de Milyn Faram	
+Fathasa	person	1	npc,prose 3U/0l	Clothing:ring_fathasa_unique  Anillo de Fathasa	
+Favel	person	1	npc,cell,prose 2U/0l	MiscItem:key_Favel_chest  Llave del cofre de Favel	
+Feldram	person	1	prose 0U/0l	Book:sc_feldramstrepidation  Pergamino del Temor de Feldram	
+Felen	person	1	npc,prose 12U/0l	Weapon:ebony staff caper  Bastón de Ébano de Felen	
+Felm	person	1	prose 0U/0l	Clothing:st. felm's fire  Fuego de San Felm	
+Felmis	person	1	prose 0U/0l	Creature:dagoth felmis  Dagoth Felmis	added after the sentence_case.py dry run; the inventory missed it
+Ferele	person	1	npc,cell,prose 0U/0l	Book:bk_notefromferele  Nota de Ferele	
+Fererus	person	1	npc,cell,prose 0U/0l	Activator:furn_bannerd_goods_fererus  Mevel Fererus: Mercader	
+Fervas	person	1	npc,prose 0U/0l	Creature:dagoth fervas  Dagoth Fervas	added after the sentence_case.py dry run; the inventory missed it
+Fovon	person	1	prose 7U/0l	Creature:dagoth fovon  Dagoth Fovon	added after the sentence_case.py dry run; the inventory missed it
+Fphyggi	person	1	prose 0U/0l	Book:sc_fphyggisgemfeeder  Perg. Alimenta-Gemas de Fphyggi	
+Fryssa	person	1	npc,prose 0U/0l	Book:bk_fryssajournal  Diario de Fryssa	
+Gadar	person	1	npc,prose 10U/0l	Book:bk_tiramgadarscredentials  Credenciales de Tiram Gadar	
+Gadayn	person	1	npc,prose 14U/0l	Book:bk_letterfromgadayn  Carta de Gadayn	
+Galbedir	person	1	npc,prose 22U/0l	Container:de_p_desk_01_galbedir  Escritorio de Galbedir	
+Galos	person	1	npc,prose 12U/0l	Creature:ancestor_guardian_heler  Fantasma de Galos Heleran	
+Galtis	person	1	npc,prose 7U/0l	Book:bk_galtisguvronsnote  Nota de Galtis Guvron	
+Ganel	person	1	prose 0U/0l	Creature:ash_ghoul_ganel  Dagoth Ganel	added after the sentence_case.py dry run; the inventory missed it
+Garel	person	1	prose 0U/0l	Creature:dagoth garel  Dagoth Garel	added after the sentence_case.py dry run; the inventory missed it
+Gares	person	1	prose 27U/0l	Creature:dagoth gares  Dagoth Gares	added after the sentence_case.py dry run; the inventory missed it
+Giden	person	1	npc,prose 0U/0l	Book:bk_shalit_note  Nota para Giden	
+Gilvayn	person	1	npc,cell,prose 1U/0l	Activator:furn_bannerd_goods_suran_02  Ranosa Gilvayn: Camisero	
+Girer	person	1	prose 0U/0l	Creature:dagoth girer  Dagoth Girer	added after the sentence_case.py dry run; the inventory missed it
+Girith	person	1	npc,prose 22U/0l	Ingredient:ingred_guar_hide_girith  Piel del Guar de Girith	
+Golanar	person	1	prose 0U/0l	Spell:golanar's eye-maze  Camuflaje de Golanar	
+Golnara	person	1	prose 0U/0l	Book:sc_golnaraseyemaze  Per. Ojo Enmarañado de Golnara	
+Gonar	person	1	prose 0U/0l	Book:sc_gonarsgoad  Pergamino del Aguijón de Gonar	
+Goral	person	1	prose 0U/0l	Creature:dagoth goral  Dagoth Goral	added after the sentence_case.py dry run; the inventory missed it
+Goris	person	1	npc,prose 0U/0l	Container:chest_Goris  Cofre Pequeño de Goris	
+Grunda	person	1	prose 2U/0l	Creature:winged twilight_grunda_  Molag Grunda	added after the sentence_case.py dry run; the inventory missed it
+Guldrise	person	1	npc,prose 1U/0l	MiscItem:key_dralor  Llave de Guldrise Dralor	
+Guvron	person	1	npc,prose 8U/0l	Book:bk_galtisguvronsnote  Nota de Galtis Guvron	
+Guylaine	person	1	prose 0U/0l	Book:bk_guylainesarchitecture  Arquitectura de Guylaine	
+Gwai	person	1	prose 2U/0l	Creature:atronach_frost_gwai_uni  Nomeg Gwai	added after the sentence_case.py dry run; the inventory missed it
+Haakon	person	1	npc,prose 0U/0l	Weapon:Lucky_Break  Suerte de Haakon	
+Hallgerd	person	1	prose 0U/0l	Book:bookskill_heavy armor1  El Cuento de Hallgerd	
+Harthoon	person	1	prose 0U/0l	Spell:heavy_eyes_unique  Ojos Pesados de Harthoon	
+Hastien	person	1	npc,cell,prose 1U/0l	Activator:furn_bannerd_clothing_01_hastie  Milie Hastien: Ropero Elegante	
+Heleran	person	1	npc,cell,prose 44U/0l	Creature:ancestor_guardian_heler  Fantasma de Galos Heleran	
+Helseth	person	1	npc,cell,prose 190U/0l	Clothing:Helseth's Collar  Collar de Helseth	
+Hentus	person	1	npc,prose 4U/0l	Clothing:common_pants_02_hentus  Pantalones de Hentus	
+Heran	person	1	npc,cell,prose 0U/0l	MiscItem:key_Heran  Llave de la tumba de Heran	
+Herennia	person	1	npc,cell,prose 1U/0l	Activator:furn_bannerd_clothing_V_AH  Agrippina Herennia: Ropero	
+Hlaalo	person	1	npc,cell,prose 51U/0l	MiscItem:key_hlaalo_manor  Llave del Feudo Hlaalo	
+Hlaren	person	1	npc,cell,prose 28U/0l	MiscItem:key_standard_01_darvam hlaren  Llave de Darvam Hlaren	
+Hleras	person	1	npc,cell,prose 0U/0l	Container:contain_dead_mehrunes00  Cadáver de Varner Hleras	
+Hlevala	person	1	npc,cell,prose 0U/0l	Book:bk_Dren_Hlevala_note  Nota para Hlevala	
+Hlevul	person	1	prose 0U/0l	Creature:dagoth_hlevul  Dagoth Hlevul	added after the sentence_case.py dry run; the inventory missed it
+Hort-Ledd	person	1	prose 5U/0l	Clothing:hort_ledd_robe_unique  Túnica de Hort-Ledd	
+Hrisskar	person	1	npc,prose 6U/0l	Book:note to hrisskar  Carta para Hrisskar	
+Hroldar	person	1	npc,prose 28U/0l	Spell:hroldar_death  Ráfaga mortífera de Hroldar	
+Huleeya	person	1	npc,prose 23U/0l	Book:bk_A1_7_HuleeyaInformant  Notas de Huleeya	
+Ienas	person	1	npc,cell,prose 110U/0l	Creature:dagoth ienas  Dagoth Ienas	added after the sentence_case.py dry run; the inventory missed it
+Ienasa	person	1	npc,cell,prose 0U/0l	MiscItem:key_ienasa  Llave de Ienasa Radas	
+Illnea	person	1	prose 1U/0l	Book:sc_illneasbreath  Pergamino del Aliento de Illnea	
+Ilmeni	person	1	npc,prose 20U/0l	Clothing:expensive_glove_left_ilmeni  Guante de Ilmeni	
+Imayn	person	1	npc,prose 24U/0l	MiscItem:key_tel_aruhn_slave1  Llave d Jaula Esclavos de Imayn	
+Inasi	person	1	prose 0U/0l	Book:sc_inasismysticfinger  Perg. del Dedo Místico de Inasi	
+Indaren	person	1	npc,cell,prose 12U/0l	MiscItem:key_Indaren  Llave oxidada de tumba Indaren	
+Indrele	person	1	npc,cell,prose 9U/0l	Book:bk_indreledeed  Venta de la Casa de Indrele	
+Inorra	person	1	npc,prose 0U/0l	Book:bk_notetoinorra  Nota para Inorra	
+Inquisidor	person	1	npc,prose 2U/0l	Container:de_p_desk_ministry  Escritorio del Gran Inquisidor	AMBIGUOUS -- owner decides: Temple rank/title vs common noun
+Irgola	person	1	npc,cell,prose 6U/0l	Book:bk_notefromirgola  Nota de Irgola	
+Irvyn	person	1	prose 0U/0l	Creature:dagoth irvyn  Dagoth Irvyn	added after the sentence_case.py dry run; the inventory missed it
+Itar	person	1	npc,cell,prose 0U/0l	MiscItem:key_itar  Llave de Itar	
+Itermerel	person	1	npc,prose 14U/0l	Book:bk_itermerelsnotes  Notas de Itermerel	
+Ivrosa	person	1	npc,prose 1U/0l	MiscItem:key_ivrosa  Llave de Ivrosa Verethi	
+J'Zhirr	person	1	npc,prose 8U/0l	Book:bk_letterfromjzhirr  Carta de J'Zhirr	
+Jeanne	person	1	npc,cell,prose 13U/0l	MiscItem:key_jeanne  Llave de Jeanne	
+Jeleen	person	1	npc,prose 12U/0l	Book:sc_jeleen  Triste adiós de Jeleen	
+Jolda	person	1	npc,cell,prose 3U/0l	Book:bk_propertyofjolda  Propiedad de Jolda	
+Jornibret	person	1	prose 0U/0l	Book:bookskill_light armor3  Último Baile de Lord Jornibret	
+Juiceda	person	1	prose 0U/0l	Book:sc_ulmjuicedasfeather  Per. de Emplumar de Ulm Juiceda	
+Karpal	person	1	prose 0U/0l	Weapon:Karpal's Friend  Amiga de Karpal	
+Ker	person	1	prose 0U/0l	Book:bk_TalMarogKersResearches  Indagaciones de Tal Marog Ker	
+Kind	person	1	npc,cell,prose 0U/0l	MiscItem:key_kind  Llave de Kind	
+Lassnr	person	1	npc,cell,prose 8U/0l	MiscItem:key_Lassnr_well  Llave del Pozo de Lassnr	
+Llaro	person	1	npc,prose 0U/0l	MiscItem:key_Llethri  Llave de Llaro Llethri	
+Llendo	person	1	npc,prose 29U/0l	Activator:active_nels_pelagiad  Nels Llendo Scriptholder	added after the sentence_case.py dry run; the inventory missed it
+Lleran	person	1	npc,cell,prose 0U/0l	MiscItem:key_Lleran_tomb  Llave de la tumba de Lleran	
+Llervu	person	1	npc,cell,prose 35U/0l	MiscItem:key_Llervu  Llave de la tumba de Llervu	
+Llether	person	1	npc,cell,prose 17U/0l	MiscItem:key_llethervari_01  Llave de Llether Vari	
+Lliros	person	1	npc,prose 0U/0l	Book:sc_llirosglowingeye  Perg. Ojo Brillante de Lliros	
+Llivam	person	1	prose 0U/0l	Spell:llivam's reversal  Inversión de Llivam	
+Llorayna	person	1	npc,prose 2U/0l	MiscItem:key_sethan  Llave de Llorayna Sethan	
+Lugrub	person	1	npc,prose 16U/0l	Weapon:lugrub's axe  Hacha de Lugrub	
+M'aiq	person	1	prose 1U/0l	Spell:water_walk_UNIQUE  Caminar sobre el Agua de M'aiq	
+Malan	person	1	prose 0U/0l	Creature:dagoth malan  Dagoth Malan	added after the sentence_case.py dry run; the inventory missed it
+Malar	person	1	npc,prose 1U/0l	Container:crate_Malar_UNI  Cosas de Malar	
+Malipu-Ataman	person	1	prose 17U/0l	Clothing:malipu_ataman's_belt  Cinturón de Malipu-Ataman	
+Malpenix	person	1	npc,cell,prose 0U/0l	MiscItem:key_malpenixblonia_01  Llave de Malpenix Blonia	
+Malsa	person	1	npc,prose 0U/0l	Book:bk_notetomalsa  Nota para Malsa Ules	
+Manarape	person	1	prose 0U/0l	Book:sc_manarape  Pergamino de Manarape	added after the sentence_case.py dry run; the inventory missed it
+Mandas	person	1	npc,prose 53U/1l	Clothing:mandas_locket  Dije de la Familia Mandas	
+Marara	person	1	npc,prose 6U/0l	Clothing:ring_marara_unique  Anillo de Marara	
+Maro	person	1	npc,prose 7U/0l	Book:bk_talostreason  Nota de Oritius Maro	
+Marsus	person	1	npc,prose 8U/0l	Ingredient:ingred_guar_hide_marsus  Piel del Guar de Marsus	
+Maryon	person	1	npc,prose 9U/0l	Weapon:ebony_staff_tges  Bastón de Ébano de Maryon	
+Mebastien	person	1	prose 0U/0l	MiscItem:key_mebastien  Llave de Mebastien	
+Mebestien	person	1	npc,cell,prose 6U/0l	Activator:active_sign_c_goods_mebestien  Suministros de Mebestien	
+Mendras	person	1	prose 0U/0l	Creature:dagoth mendras  Dagoth Mendras	added after the sentence_case.py dry run; the inventory missed it
+Menus	person	1	npc,cell,prose 0U/0l	Book:bk_notetomenus  Nota para Menus	
+Methas	person	1	npc,prose 0U/0l	Clothing:expensive_amulet_methas  Amuleto de Methas Hlaalu	
+Mette	person	1	npc,cell,prose 0U/0l	MiscItem:key_mette  Llave de Mette	
+Milo	person	1	npc,cell,prose 69U/0l	MiscItem:key_Private Quarters  Llave del Cuartel de Milo	
+Milyn	person	1	npc,prose 8U/0l	Book:sc_summondaedroth_hto  Pergamino de Milyn Faram	
+Molos	person	1	prose 0U/0l	Creature:dagoth molos  Dagoth Molos	added after the sentence_case.py dry run; the inventory missed it
+Monden	person	1	prose 0U/0l	Book:sc_mondensinstigator  Pergamino: Instigador de Monden	
+Mulis	person	1	prose 0U/0l	Creature:dagoth mulis  Dagoth Mulis	added after the sentence_case.py dry run; the inventory missed it
+Mulyn	person	1	prose 0U/0l	Creature:ash_ghoul_mulyn  Dagoth Mulyn	added after the sentence_case.py dry run; the inventory missed it
+Muriel	person	1	npc,cell,prose 16U/0l	Activator:furn_sign_inn_muriel  Club de la Sucia Muriel	
+Muthes	person	1	prose 0U/0l	Creature:dagoth muthes  Dagoth Muthes	added after the sentence_case.py dry run; the inventory missed it
+Nads	person	1	npc,prose 18U/0l	MiscItem:key_tgbt  Llave de Nads Tharen	
+Nchunak	person	1	prose 21U/0l	Book:bk_nchunaksfireandfaith  La Pasión y la Fe de Nchunak	
+Nedhelas	person	1	npc,cell,prose 22U/0l	MiscItem:key_nedhelas  Llave de Nedhelas	
+Nelas	person	1	npc,cell,prose 11U/0l	MiscItem:key_Nelas_chest  Llave del cofre de Nelas	
+Nelos	person	1	npc,prose 15U/0l	Book:bk_notefromnelos  Nota de Nelos	
+Neminda	person	1	npc,prose 48U/0l	Book:bk_nemindasorders  Órdenes de Neminda	
+Nerusi	person	1	prose 0U/0l	Book:sc_nerusislockjaw  Pergamino: Tétano de Nerusi	
+Nervion	person	1	npc,prose 3U/0l	Clothing:Expensive_Ring_01_HRDT  Anillo del Antepasado Nervion	
+Nibenay	person	1	prose 5U/0l	Spell:nibenay's wit  Ingenio de Nibenay	
+Nilor	person	1	prose 0U/0l	Creature:dagoth nilor  Dagoth Nilor	added after the sentence_case.py dry run; the inventory missed it
+Nithryon	person	1	npc,cell,prose 0U/0l	Activator:furn_bannerd_goods_balmorapawn  Dralasa Nithryon: Prestamista	
+Nuccius	person	1	npc,cell,prose 9U/0l	Clothing:Nuccius_ring  Anillo Maldito de Nuccius	
+Omalen	person	1	npc,cell,prose 2U/0l	MiscItem:key_Omalen_tomb  Llave de la tumba de Omalen	
+Omani	person	1	npc,cell,prose 35U/0l	MiscItem:key_omani_01  Llave del Feudo Omani	
+Omaren	person	1	npc,cell,prose 0U/0l	MiscItem:key_Omaren_chest  Llave del cofre de Omaren	
+Ordenanza	person	1	npc,prose 29U/0l	Weapon:gavel of the ordinator  Maza del Ordenanza	AMBIGUOUS -- owner decides: Ordinator as an order title vs common noun
+Oren	person	1	npc,prose 26U/0l	Activator:furn_bannerd_alchemy_V_RO  Rolasa Oren: Alquimista	
+Oril	person	1	npc,cell,prose 29U/0l	Activator:furn_bannerd_goods_suran_01  Ralds Oril: Mercader	
+Oritius	person	1	npc,prose 8U/0l	Book:bk_talostreason  Nota de Oritius Maro	
+Orvas	person	1	npc,prose 60U/0l	MiscItem:key_orvas_dren  Llave de Orvas Dren	
+Othrelas	person	1	npc,cell,prose 5U/0l	MiscItem:key_Othrelas_door  Llave de la tumba de Othrelas	
+Ov	person	1	prose 0U/0l	Book:sc_princeovsbrightball  Pergamino: Luz del Príncipe Ov	
+Processus	person	1	npc,prose 20U/0l	Clothing:exquisite_ring_processus  Anillo de Processus Vitellius	
+Radas	person	1	npc,cell,prose 0U/0l	MiscItem:key_ienasa  Llave de Ienasa Radas	
+Radiya	person	1	prose 0U/0l	Book:sc_radiyasicymask  Perg. Máscara Gélida de Radiya	
+Radras	person	1	npc,cell,prose 2U/0l	Book:bk_notefromradras  Nota de Radras	
+Ralas	person	1	npc,cell,prose 0U/0l	Creature:dagoth ralas  Dagoth Ralas	added after the sentence_case.py dry run; the inventory missed it
+Ralen	person	1	npc,cell,prose 79U/0l	Clothing:belt_goval  Cinturón de la Familia Ralen	
+Rather	person	1	prose 0U/0l	Creature:dagoth rather  Dagoth Rather	added after the sentence_case.py dry run; the inventory missed it
+Redothril	person	1	npc,cell,prose 24U/0l	Activator:furn_bannerd_goods_aldruhnpawn  Daynes Redothril: Prestamista	
+Reler	person	1	prose 0U/0l	Creature:dagoth reler  Dagoth Reler	added after the sentence_case.py dry run; the inventory missed it
+Rels	person	1	npc,prose 13U/0l	Book:bk_shalitjournal_deal  Página del Diario de Rels Tenim	
+Relvel	person	1	cell,prose 20U/0l	Creature:lich_relvel  Gedna Relvel	added after the sentence_case.py dry run; the inventory missed it
+Reman	person	1	prose 0U/0l	Spell:reman's girdle  Ceñidura de Reman	
+Rendo	person	1	npc,cell,prose 1U/0l	Activator:furn_bannerd_clothing_suran  Verara Rendo: Ropero	
+Repartedulces	person	1	npc,cell,prose 12U/0l	Book:sc_unclesweetshare  La canción de Tío Repartedulces	
+Rethan	person	1	npc,cell,prose 34U/0l	Book:bk_stronghold_ld_hlaalu  Venta del Feudo Rethan	
+Rigmor	person	1	npc,cell,prose 20U/0l	Book:bk_BMtrial_unique  Carta de Rigmor a Risi	
+Risi	person	1	npc,prose 8U/0l	Book:bk_BMtrial_unique  Carta de Rigmor a Risi	
+Rithari	person	1	prose 11U/0l	Book:bk_galur_rithari's_papers  Escritos de Galur Rithari	
+Roland	person	1	prose 9U/0l	Ingredient:ingred_gold_kanet_unique  Lágrima de Roland	
+Rothan	person	1	npc,cell,prose 5U/0l	MiscItem:key_Rothan_tomb  Llave de la tumba de Rothan	
+Rufinus	person	1	npc,prose 8U/0l	MiscItem:key_Rufinus_Alleius  Llave de Rufinus Alleius	
+Saccus	person	1	npc,prose 0U/0l	RepairItem:repair_secretmaster_01  Martillo de Sirollus Saccus	
+Sadryon	person	1	npc,cell,prose 0U/0l	MiscItem:key_Sadryon_tomb  Llave de la tumba de Sadryon	
+Sadus	person	1	npc,cell,prose 40U/0l	Activator:furn_bannerd_goods_aldruhntrade  Tiras Sadus: Mercader Común	
+Sanil	person	1	prose 0U/0l	Spell:sanil's murdrum  Murdrum de Sanil	
+Sanit-Kil	person	1	prose 11U/0l	Clothing:heart_of_fire  Corazón de Fuego de Sanit-Kil	
+Sarys	person	1	npc,cell,prose 3U/0l	MiscItem:key_Sarys_chest  Llave del cofre de Sarys	
+Savel	person	1	npc,cell,prose 0U/0l	MiscItem:key_Savel_tomb  Llave de la tumba de Savel	
+Selaro	person	1	npc,cell,prose 2U/0l	Activator:furn_bannerd_wa_shop_aldruhn  Dandera Selaro: Herrero	
+Seloth	person	1	npc,cell,prose 26U/0l	Activator:furn_bannerd_alchemy_sadrithmor  Anis Seloth: Alquimista	
+Selvayn	person	1	npc,cell,prose 1U/0l	Activator:furn_bannerd_goods_a4_01  Fadase Selvayn: Mercader	
+Selyn	person	1	prose 0U/0l	Book:sc_selynsmistslippers  Pergamino: Babuchas de Selyn	
+Senilias	person	1	npc,prose 13U/0l	Book:bk_a1_2_introtocadiusus  Carta para Senilias Cadiusus	
+Senim	person	1	npc,cell,prose 0U/0l	MiscItem:key_Senim_chest  Llave del cofre de Senim	
+Sethan	person	1	npc,cell,prose 5U/0l	MiscItem:key_sethan  Llave de Llorayna Sethan	
+Severia	person	1	npc,prose 8U/0l	Weapon:imperial shortsword severio  Espada Corta Imperial Severia	
+Shalidor	person	1	prose 0U/0l	Spell:shalidor's mirror  El Espejo de Shalidor	
+Shara	person	1	npc,cell,prose 2U/0l	Book:bk_suicidenote  Para Shara, el día de mi muerte	
+Sharn	person	1	npc,prose 14U/0l	Book:bk_sharnslegionsofthedead  Legiones de la Muerte de Sharn	
+Shenk	person	1	npc,cell,prose 10U/0l	Activator:active_sign_c_inn_shenks  Pala de Shenk	
+Shilipuran	person	1	npc,cell,prose 0U/0l	MiscItem:key_shilipuran  Llave de Shilipuran	
+Shishi	person	1	npc,cell,prose 31U/0l	Book:bk_shishireport  Informe sobre Shishi	
+Sinyaramen	person	1	npc,prose 11U/0l	Alchemy:p_sinyaramen_UNIQUE  Poción de Sinyaramen	
+Sirollus	person	1	npc,prose 0U/0l	RepairItem:repair_secretmaster_01  Martillo de Sirollus Saccus	
+Skink	person	1	prose 0U/0l	Clothing:amulet_skink_unique  Amuleto de Skink	
+Soler	person	1	prose 0U/0l	Creature:dagoth soler  Dagoth Soler	added after the sentence_case.py dry run; the inventory missed it
+Sondaale	person	1	npc,prose 16U/0l	Book:bk_notefromsondaale  Nota de Sondaale	
+Sottilde	person	1	npc,prose 5U/0l	Book:bk_sottildescodebook  Libro Codificado de Sottilde	
+Starlover	person	1	prose 0U/0l	Book:bk_SamarStarloversJournal  Diario de Starlover	added after the sentence_case.py dry run; the inventory missed it
+Stungnthumz	person	1	prose 5U/0l	Creature:dwarven ghost_radac  Radac Stungnthumz	added after the sentence_case.py dry run; the inventory missed it
+Sur	person	1	npc,cell,prose 70U/369l	Activator:furn_banner_tavern_southwall  Club del Muro Sur	AMBIGUOUS -- owner decides: compass direction (lowercase) vs part of a region name
+Taldam	person	1	prose 1U/0l	Book:sc_taldamsscorcher  Perg. Día Abrasador de Taldam	
+Tanis	person	1	prose 14U/0l	Creature:dagoth tanis  Dagoth Tanis	added after the sentence_case.py dry run; the inventory missed it
+Taren	person	1	npc,prose 9U/0l	Activator:Script_Taren_Enable  Script_Taren_Enable	added after the sentence_case.py dry run; the inventory missed it
+Tarer	person	1	npc,prose 5U/0l	Book:bk_Aedra_Tarer_Unique  Aedra y Daedra de Tarer	
+Tarhiel	person	1	npc,prose 0U/0l	Book:bk_falljournal_unique  Diario de Tarhiel	
+Tarvyn	person	1	npc,prose 17U/0l	Creature:guar_pack_tarvyn_unique  Guar de Tarvyn	
+Telnim	person	1	npc,cell,prose 0U/0l	Activator:furn_bannerd_wa_shop_telaruhn  Aryne Telnim: Herrero	
+Telvin	person	1	prose 0U/0l	Book:sc_telvinscourage  Pergamino del Coraje de Telvin	
+Telvon	person	1	npc,prose 0U/0l	Book:bk_notetotelvon  Nota para Telvon	
+Tendil	person	1	prose 0U/0l	Book:sc_tendilstrembling  Pergamino del Temblor de Tendil	
+Tenim	person	1	npc,prose 20U/0l	Book:bk_shalitjournal_deal  Página del Diario de Rels Tenim	
+Teria	person	1	npc,prose 5U/0l	Weapon:ane_teria_mace_unique  Maza de Ane Teria	
+Tevil	person	1	prose 0U/0l	Book:sc_tevilspeace  Pergamino de la Paz de Tevil	
+Thalas	person	1	npc,cell,prose 0U/0l	MiscItem:key_Thalas_tomb  Llave de la tumba de Thalas	
+Tharen	person	1	npc,prose 34U/0l	MiscItem:key_tgbt  Llave de Nads Tharen	
+Tharys	person	1	npc,cell,prose 1U/0l	MiscItem:key_Tharys_chest  Llave del cofre de Tharys	
+Thauraver	person	1	npc,prose 0U/0l	Book:sc_sjobalnote  Ordenes de Thauraver	
+Thelas	person	1	npc,cell,prose 10U/0l	MiscItem:key_Thelas_chest  Llave del cofre de Thelas	
+Thendas	person	1	npc,cell,prose 11U/0l	MiscItem:key_thendas  Llave Thendas	
+Therana	person	1	npc,cell,prose 91U/0l	Clothing:therana's skirt  Falda de Therana	
+Thiralas	person	1	npc,cell,prose 1U/0l	MiscItem:key_Thiralas_tomb  Llave de la tumba de Thiralas	
+Thirsk	person	1	npc,cell,region,prose 90U/0l	Region:Thirsk Region  Región de Thirsk	
+Thorek	person	1	npc,prose 0U/0l	MiscItem:key_thorek  Llave de Thorek	
+Tiram	person	1	npc,prose 7U/0l	Book:bk_tiramgadarscredentials  Credenciales de Tiram Gadar	
+Todd	person	1	npc,cell,prose 0U/0l	Container:barrel_01_todd  Barril de Pruebas de Todd	
+Tousu	person	1	prose 0U/0l	Book:sc_toususabidingbeast  Perg. Bestia Constante de Tousu	
+Tsrazami	person	1	npc,prose 9U/0l	Book:bk_miungei  Carta de Tsrazami	
+Tuveso	person	1	npc,cell,prose 6U/0l	MiscItem:key_tuvesobeleth_01  Llave de Tuveso Beleth	
+Tyronius	person	1	npc,prose 0U/0l	Book:sc_Tyronius  Pergamino de Tyronius	
+Ulen	person	1	prose 0U/0l	Creature:dagoth ulen  Dagoth Ulen	added after the sentence_case.py dry run; the inventory missed it
+Ules	person	1	npc,cell,prose 27U/0l	Book:bk_notetomalsa  Nota para Malsa Ules	
+Ulms	person	1	npc,prose 0U/0l	Spell:ulms juicedaw's feather  Extracto de Pluma de Ulms	
+Ulvil	person	1	npc,cell,prose 0U/0l	MiscItem:key_ulvil  Llave de Ulvil	
+Uth	person	1	prose 0U/0l	Book:sc_uthshandofheaven  Perg. de Mano del Cielo de Uth	
+Uulernil	person	1	npc,cell,prose 0U/0l	Activator:furn_sign_arms_uulernil  Armería de Uulernil	
+Uvil	person	1	prose 0U/0l	Creature:dagoth uvil  Dagoth Uvil	added after the sentence_case.py dry run; the inventory missed it
+Valvius	person	1	npc,cell,prose 0U/0l	Book:bk_notetovalvius  Nota para Valvius	
+Vaner	person	1	prose 0U/0l	Creature:dagoth vaner  Dagoth Vaner	added after the sentence_case.py dry run; the inventory missed it
+Vari	person	1	npc,cell,prose 22U/0l	MiscItem:key_llethervari_01  Llave de Llether Vari	
+Varo	person	1	npc,cell,prose 11U/0l	MiscItem:key_varostorage  Llave Almacén de Tienda de Varo	
+Verethi	person	1	npc,cell,prose 17U/0l	MiscItem:key_ivrosa  Llave de Ivrosa Verethi	
+Vitellius	person	1	npc,prose 5U/0l	Clothing:exquisite_ring_processus  Anillo de Processus Vitellius	
+Volar	person	1	cell,prose 0U/22l	Creature:dremora_special_Fyr  Lord Dregas Volar	added after the sentence_case.py dry run; the inventory missed it
+Volrina	person	1	npc,prose 18U/0l	MiscItem:key_volrina_01  Llave de Volrina Quarra	
+Vorar	person	1	npc,cell,prose 19U/0l	MiscItem:key_vorarhelas  Llave de Vorar Helas	
+Yagrum	person	1	prose 10U/0l	MiscItem:key_yagram  Llave de Yagrum	
+Zainab	person	1	npc,cell,prose 228U/0l	Clothing:thong  Azote Zainab	
+Zainsubani	person	1	npc,prose 60U/0l	Book:bk_a1_11_zainsubaninotes  Notas de Zainsubani	
+Zoaraym	person	1	prose 0U/0l	Book:bookskill_hand to hand5  El Cuento del Maestro Zoaraym	
+San	place	23	cell,prose 261U/0l	Spell:ordeal of st. olms  Viacrucis de San Olms	AMBIGUOUS -- owner decides: `san` is lowercase before a saint's name but capitalized in place names (`Cantón de San Delyn`)
+Dagoth	place	19	cell,prose 775U/0l	Spell:dagoth's bosom  Pecho de Dagoth	
+Propylon	place	10	cell,prose 0U/7l	MiscItem:index_andra  Índice Propylon de Andasreth	AMBIGUOUS -- owner decides: Dunmer term of art, capitalized in-world but arguably a common noun
+Ur	place	9	cell,prose 509U/0l	Spell:dagoth_ur_shield_01  Fuego de Dagoth Ur	
+Tel	place	8	cell,prose 417U/0l	MiscItem:key_nelothtelnaga  Llave de Tel Naga	
+Olms	place	6	cell,prose 88U/0l	Spell:olms' benediction  Bendición de Olms	
+Buckmoth	place	5	cell,prose 184U/0l	MiscItem:key_cell_buckmoth_01  Llave Celda Prisión de Buckmoth	
+Delyn	place	5	cell,prose 83U/0l	Spell:shield of st. delyn  Escudo de San Delyn	
+Gan	place	5	cell,prose 207U/0l	Spell:shrine_maargan_npc_sp  Bendiciones de Maar Gan	
+Gnisis	place	4	cell,prose 206U/0l	Spell:shrine_gnisis_sp  Bendición Santuario de Gnisis	
+Hlormaren	place	4	cell,prose 4U/0l	MiscItem:index_hlor  Índice Propylon de Hlormaren	
+Ministerio	place	4	cell,prose 45U/0l	MiscItem:key_ministry_cells  Llave Celda Ministerio d Verdad	AMBIGUOUS -- owner decides: `Ministerio de la Verdad` (proper) vs generic ministry
+Naga	place	4	cell,prose 50U/0l	MiscItem:key_nelothtelnaga  Llave de Tel Naga	added after the sentence_case.py dry run; the inventory missed it
+Santo	place	4	cell,prose 3U/18l	Spell:summon golden saint  Invocar Santo Dorado	AMBIGUOUS -- owner decides: saint title vs adjective || same as Santa
+Aesliip	place	3	cell,prose 14U/0l	Creature:draugr_aesliip  Draugr Lord Aesliip	
+Consejo	place	3	cell,prose 283U/237l	Activator:furn_banner_councilclub  Club del Consejo	AMBIGUOUS -- owner decides: the Grand Council vs generic council
+Gedna	place	3	cell,prose 18U/0l	Spell:relvel_damage  Daño de Gedna	
+Gimothran	place	3	cell,prose 0U/0l	MiscItem:Key_Gimothran_chest  Llave del cofre de Gimothran	
+Kagrenac	place	3	cell,prose 83U/0l	Book:bk_kagrenac'sjournal_excl  Diario de Kagrenac	
+Kand	place	3	cell,prose 50U/0l	Spell:shrine_mountkand_sp  Santuario del Monte Kand	
+Maar	place	3	cell,prose 208U/0l	Spell:shrine_maargan_npc_sp  Bendiciones de Maar Gan	
+Mok	place	3	cell,prose 104U/0l	Activator:Act_banner_Gnaar_Mok  Gnaar Mok	added after the sentence_case.py dry run; the inventory missed it
+Oad	place	3	cell,prose 95U/0l	Activator:Act_banner_Hla_Oad  Hla Oad	added after the sentence_case.py dry run; the inventory missed it
+Pelagiad	place	3	cell,prose 189U/0l	MiscItem:key_standard_01_pel_fort_prison  Llave Prisión Fuerte Pelagiad	
+Vos	place	3	cell,prose 165U/0l	MiscItem:key_telvosjailslaves_01  Llave Cárcel Esclavos Tel Vos	
+Abadía	place	2	cell,prose 2U/0l	Activator:furn_banner_temple_Delyn  La Abadía de San Delyn el Sabio	AMBIGUOUS -- owner decides: named abbey vs common noun
+Abebaal	place	2	cell,prose 5U/0l	MiscItem:key_abebaalslaves_01  Llave del Esclavo de Abebaal	
+Addamasartus	place	2	cell,prose 2U/0l	MiscItem:key_addamasartusslaves_01  Llave d Esclavo de Addamasartus	
+Andasreth	place	2	cell,prose 13U/0l	MiscItem:index_andra  Índice Propylon de Andasreth	
+Aruhn	place	2	cell,prose 80U/0l	MiscItem:key_telaruhnslaves_01  Llave del Esclavo de Tel Aruhn	
+Assarnibibi	place	2	cell,prose 22U/0l	Activator:ac_shrine_assarnibibi  Santuario Assarnibibi	
+Balmora	place	2	cell,prose 405U/0l	Book:bk_a1_1_elone_to_Balmora  Indicaciones de Elone a Balmora	
+Berandas	place	2	cell,prose 18U/0l	MiscItem:index_beran  Índice Propylon de Berandas	
+Branora	place	2	cell,prose 68U/0l	MiscItem:key_telbranoraslaves_01  Llave de Esclavo de Tel Branora	
+Falasmaryon	place	2	cell,prose 5U/0l	MiscItem:index_falas  Índice Propylon de Falasmaryon	
+Falensarano	place	2	cell,prose 2U/0l	MiscItem:index_falen  Índice Propylon de Falensarano	
+Hrothmund	place	2	cell,prose 39U/0l	Spell:hrothmund blessing  Bendición de Hrothmund	
+Indoranyon	place	2	cell,prose 8U/0l	MiscItem:index_indo  Índice Propylon de Indoranyon	
+Karstaag	place	2	cell,prose 28U/0l	Door:BM_KarstCav_Door  Pasaje al Castillo Karstaag	
+Koal	place	2	cell,prose 51U/0l	Spell:shrine_koalcave_sp  Bendición de la Cueva Koal	
+Marandus	place	2	cell,prose 2U/0l	MiscItem:index_maran  Índice Propylon de Marandus	
+Mournhold	place	2	cell,region,prose 223U/0l	Region:Mournhold Region  Región de Mournhold	
+Mudan	place	2	cell,prose 0U/0l	MiscItem:key_door_Mudan00  Llave Caja Fuerte Dwemer Mudan	
+Nchardahrk	place	2	cell,prose 0U/0l	MiscItem:key_Nchardahrk  Llave de Nchardahrk	
+Nchuleftingth	place	2	cell,prose 21U/0l	MiscItem:key_Nchuleftingth  Llave de Nchuleftingth	
+Neen	place	2	cell,prose 103U/0l	Activator:active_sign_seydaneen_01  Seyda Neen	added after the sentence_case.py dry run; the inventory missed it
+Norte	place	2	cell,prose 22U/415l	Spell:blood of the north  Sangre del Norte	AMBIGUOUS -- owner decides: compass direction (lowercase) vs part of a region name
+Oeste	place	2	cell,region,prose 193U/380l	Region:West Gash Region  Región de la Cuchilla del Oeste	AMBIGUOUS -- owner decides: compass direction (lowercase) vs part of a region name
+Rethandus	place	2	cell,prose 2U/0l	MiscItem:key_Rethandus_chest  Llave del cofre de Rethandus	
+Sadrith	place	2	cell,prose 306U/0l	MiscItem:key_sadrithmoraslaves_01  Llave d Esclavo de Sadrith Mora	
+Salvel	place	2	cell,prose 0U/0l	MiscItem:key_Salvel_chest  Llave del cofre de Salvel	
+Sha-Adnius	place	2	cell,prose 0U/0l	MiscItem:key_shaadnius  Llave de Sha-Adnius	
+Suran	place	2	cell,prose 111U/0l	MiscItem:key_suranslaves_01  Llave del Esclavo de Suran	
+Telasero	place	2	cell,prose 9U/0l	MiscItem:index_telas  Índice Propylon de Telasero	
+Udyrfrykte	place	2	cell,prose 34U/0l	Creature:BM_udyrfrykte  El Udyrfrykte	
+Valenvaryon	place	2	cell,prose 2U/0l	MiscItem:index_valen  Índice Propylon de Valenvaryon	
+Velothi	place	2	cell,prose 98U/0l	Activator:Act_banner_Ald_Velothi  Ald Velothi	added after the sentence_case.py dry run; the inventory missed it
+Abernanit	place	1	cell,prose 4U/0l	Book:BookSkill_Block1  Golpe Mortal de Abernanit	
+Aharunartus	place	1	cell,prose 0U/0l	MiscItem:key_aharunartusslaves_01  Llave de Esclavo de Aharunartus	
+Ahemmusa	place	1	cell,prose 226U/0l	Clothing:madstone  Piedra Insana de los Ahemmusa	
+Ald	place	1	cell,prose 216U/0l	Activator:furn_banner_tavern_aldruhnskar  Posada Ald Skar	
+Ald-ruhn	place	1	cell,prose 4U/0l	Activator:furn_banner_tavern_aldruhncounc  Club del Consejo de Ald-ruhn	
+Aleft	place	1	cell,prose 0U/0l	MiscItem:key_Aleft_chest  Llave del cofre de Aleft	added after the sentence_case.py dry run; the inventory missed it
+Amur	place	1	region,prose 54U/0l	Region:Molag Mar Region  Región de Molag Amur	
+Anudnabia	place	1	cell,prose 2U/0l	Door:Ex_Dae_door_static  Puerta Bloqueada de Anudnabia	added after the sentence_case.py dry run; the inventory missed it
+Aran	place	1	cell,prose 0U/0l	MiscItem:key_Aran_tomb  Llave de la tumba de Aran	
+Arb	place	1	region,prose 0U/0l	Region:Brodir Grove Region  Solstheim, Región Arb. Brodir	
+Arkngthand	place	1	cell,prose 12U/0l	MiscItem:misc_dwrv_ark_key00  Llave Planta Baja de Arkngthand	
+Arvs-Drelen	place	1	cell,prose 0U/0l	MiscItem:key_arvs-drelen_cell  Llave de Celda de Arvs-Drelen	
+Assarnud	place	1	cell,prose 0U/0l	MiscItem:key_assarnudslaves_01  Llave del Esclavo de Assarnud	
+Brodir	place	1	cell,region,prose 13U/0l	Region:Brodir Grove Region  Solstheim, Región Arb. Brodir	
+Bthanchend	place	1	cell,prose 0U/0l	MiscItem:key_Bthanchend_chest  Llave del cofre de Bthanchend	
+Bthuand	place	1	cell,prose 15U/0l	MiscItem:key_Bthuand  Llave de Bthuand	
+Daeus	place	1	cell,prose 25U/0l	MiscItem:key_Galom_Daeus  Llave de Galom Daeus	
+Dareleth	place	1	cell,prose 2U/0l	MiscItem:key_Dareleth_tomb  Llave de la tumba de Dareleth	
+Eddard	place	1	cell,prose 0U/0l	Spell:bm_draugr_curse  Furia de Eddard	
+Erabenimsun	place	1	cell,prose 203U/0l	Clothing:seizing  El Agarre de los Erabenimsun	
+Fadathram	place	1	cell,prose 0U/0l	MiscItem:key_Fadathram_tomb  Llave de la tumba de Fadathram	
+Fel	place	1	cell,prose 87U/0l	Activator:active_sign_dagon_fel_01  Dagon Fel	added after the sentence_case.py dry run; the inventory missed it
+Fell	place	1	cell,prose 24U/0l	Activator:active_sign_dagon_fell_01  Dagon Fell	added after the sentence_case.py dry run; the inventory missed it
+Felsaad	place	1	region,prose 0U/0l	Region:Felsaad Coast Region  Solstheim, Región Costa Felsaad	
+Galom	place	1	cell,prose 20U/0l	MiscItem:key_Galom_Daeus  Llave de Galom Daeus	
+Grazelands	place	1	region,prose 63U/0l	Region:Grazelands Region  Región de las Grazelands	
+Gyldenhul	place	1	cell,prose 7U/0l	MiscItem:key_gyldenhul  Llave a Gyldenhul	
+Habinbaes	place	1	cell,prose 0U/0l	MiscItem:key_habinbaesslaves_01  Llave del Esclavo de Habinbaes	
+Hawkmoth	place	1	cell,prose 21U/0l	MiscItem:key_cell_ebonheart_01  Llave Celda Prisión de Hawkmoth	
+Hinnabi	place	1	cell,prose 0U/0l	MiscItem:key_hinnabislaves_01  Llave del Esclavo de Hinnabi	
+Hirstaang	place	1	region,prose 0U/0l	Region:Hirstaang Forest Region  Solstheim, Bosque Hirstaang	
+Huleen	place	1	cell,prose 26U/0l	MiscItem:key_huleen's_hut  Llave de la Cabaña de Huleen	
+Isinfier	place	1	region,prose 0U/0l	Region:Isinfier Plains Region  Solstheim, Planicies Isinfier	
+Kogoruhn	place	1	cell,prose 20U/0l	MiscItem:key_kogoruhn_sewer  Llave de Kogoruhn Inferior	
+Kudanat	place	1	cell,prose 0U/0l	MiscItem:key_kudanatslaves_01  Llave del Esclavo de Kudanat	
+Minabi	place	1	cell,prose 0U/0l	MiscItem:key_minabislaves_01  Llave del Esclavo de Minabi	
+Moesring	place	1	region,prose 9U/0l	Region:Moesring Mountains Region  Solstheim, Montañas Moesring	
+Moonmoth	place	1	cell,prose 111U/0l	Activator:active_sign_moonmoth_01  Fuerte de la Legión Moonmoth	
+Mzahnch	place	1	cell,prose 6U/0l	MiscItem:key_Mzahnch_chest  Llave del cofre de Mzahnch	
+Mzanchend	place	1	cell,prose 3U/0l	MiscItem:key_Mzanchend_chest  Llave del cofre de Mzanchend	
+Mzuleft	place	1	cell,prose 13U/0l	MiscItem:key_Mzuleft  Llave de Mzuleft	
+Nchuleft	place	1	cell,prose 56U/0l	Book:bk_ChroniclesNchuleft  Crónicas de Nchuleft	
+Odibaal	place	1	cell,prose 0U/0l	MiscItem:key_Odibaal  Llave de Odibaal el Forajido	
+Odirniran	place	1	cell,prose 38U/0l	MiscItem:key_Odirniran  Llave de Odirniran	
+Panat	place	1	cell,prose 0U/0l	MiscItem:key_panatslaves_01  Llave del Esclavo de Panat	
+Raviro	place	1	cell,prose 0U/0l	MiscItem:key_Raviro_tomb  Llave de la tumba de Raviro	
+Sandas	place	1	cell,prose 8U/0l	MiscItem:key_Sandas_tomb  Llave de la tumba de Sandas	
+Saturan	place	1	cell,prose 2U/0l	MiscItem:key_saturanslaves_01  Llave del Esclavo de Saturan	
+Sheogorad	place	1	region,prose 51U/0l	Region:Sheogorad  Región de Sheogorad	
+Shushan	place	1	cell,prose 0U/0l	MiscItem:key_shushanslaves_01  Llave del Esclavo de Shushan	
+Sinsibadon	place	1	cell,prose 0U/0l	MiscItem:key_sinsibadonslaves_01  Llave del Esclavo de Sinsibadon	
+Skar	place	1	cell,prose 37U/0l	Activator:furn_banner_tavern_aldruhnskar  Posada Ald Skar	
+Urshilaku	place	1	cell,prose 121U/0l	Clothing:teeth  Dientes de los Urshilaku	
+Vandus	place	1	cell,prose 0U/0l	MiscItem:key_Vandus_tomb  Llave de la tumba de Vandus	
+Verelnim	place	1	cell,prose 0U/0l	MiscItem:key_Verelnim_tomb  Llave de la tumba de Verelnim	
+Yakanalit	place	1	cell,prose 0U/0l	MiscItem:key_yakanalitslaves_01  Llave del Esclavo de Yakanalit	
+Zainsipilu	place	1	cell,prose 2U/0l	MiscItem:key_zainsipiluslaves_01  Llave del Esclavo de Zainsipilu	
+Zebabi	place	1	cell,prose 0U/0l	MiscItem:key_zebabislaves_01  Llave del Esclavo de Zebabi	
+Vivec	deity	54	cell,prose 912U/0l	Spell:HealingTouch_SP_uniq  Toque de Vivec	
+Almsivi	deity	9	prose 48U/0l	Spell:Almsivi Restoration  Restauración de Almsivi	AMBIGUOUS -- owner decides: deity triad acronym, used adjectivally in `Intervención Almsivi`
+Azura	deity	9	cell,region,prose 183U/0l	Region:Azura's Coast Region  Región de la Costa de Azura	
+Boethiah	deity	9	prose 30U/0l	Weapon:boethiah's walking stick  Cayado de Boethiah	
+Zenithar	deity	9	prose 58U/0l	Spell:Zenithar_blessing  Bendición de Zenithar	
+Bal	deity	8	cell,prose 208U/0l	Weapon:mace of molag bal_unique  Maza de Molag Bal	
+Molag	deity	8	cell,region,prose 271U/0l	Region:Molag Mar Region  Región de Molag Amur	
+Almalexia	deity	7	faction,prose 247U/0l	Spell:almalexia's grace  Bendición de Almalexia	
+Sotha	deity	7	cell,prose 117U/0l	Spell:sotha's grace  Bendición de Sotha	
+Mephala	deity	6	prose 96U/0l	Spell:skillmephala_sp  Habilidad de Mephala	
+Mehrunes	deity	5	prose 78U/0l	Weapon:mehrunes'_razor_unique  Filo de Mehrunes	
+Auriel	deity	4	prose 14U/0l	Weapon:ebony_bow_auriel  Arco de Auriel	
+Dagon	deity	4	cell,prose 158U/0l	Activator:active_dae_mehrunes  Estatua de Mehrunes Dagon	
+Hircine	deity	4	npc,prose 30U/0l	Creature:BM_hircine_huntaspect  Aspecto del Engaño de Hircine	
+Mora	deity	4	cell,prose 443U/16l	MiscItem:key_sadrithmoraslaves_01  Llave d Esclavo de Sadrith Mora	
+Nerevar	deity	4	prose 187U/0l	Spell:spirit of nerevar  Espíritu de Nerevar	
+Sheogorath	deity	4	prose 78U/0l	Spell:sheogorath's blessing  Bendición de Sheogorath	
+Malacath	deity	3	prose 46U/0l	Activator:active_dae_malacath  Estatua de Malacath	
+Mara	deity	3	prose 39U/0l	Spell:mara's gift  El Obsequio de Mara	
+Stendarr	deity	3	prose 34U/0l	Clothing:Stendarran Belt  Cinturón de Stendarr	
+Akatosh	deity	2	prose 24U/0l	Clothing:Akatosh Ring  Anillo de Akatosh	
+Lorkhan	deity	2	prose 23U/0l	Creature:heart_akulakhan  Corazón de Lorkhan	
+Magnus	deity	2	prose 17U/0l	Weapon:staff_magnus_unique  Bastón de Magnus	
+Talos	deity	2	faction,prose 36U/0l	Faction:Talos Cult  Culto de Talos	
+Clavicus	deity	1	prose 11U/0l	Armor:daedric_helm_clavicusvile  Máscara de Clavicus Vile	
+Vaermina	deity	1	prose 2U/0l	Book:sc_vaerminaspromise  Pergamino: Promesa de Vaermina	
+Vile	deity	1	prose 11U/0l	Armor:daedric_helm_clavicusvile  Máscara de Clavicus Vile	
+Ysmir	deity	1	prose 4U/0l	Spell:ysmir's cough  Tos de Ysmir	AMBIGUOUS -- owner decides: epithet/deity name used as a title
+Telvanni	faction	19	npc,cell,faction,prose 1166U/0l	Faction:Telvanni  Gran Casa Telvanni	
+Casa	faction	18	cell,faction,prose 1940U/380l	MiscItem:key_maryn  Llave de la Casa de Maren	AMBIGUOUS -- owner decides: Great House (`Casa Dagoth`) vs `casa` the building
+Redoran	faction	16	npc,cell,faction,prose 1004U/0l	Faction:Redoran  Gran Casa Redoran	
+Hlaalu	faction	14	npc,cell,faction,prose 981U/0l	Faction:Hlaalu  Gran Casa Hlaalu	
+Imperio	faction	11	cell,faction,prose 562U/1l	Faction:East Empire Company  Compañía del Imperio del Este	AMBIGUOUS -- owner decides: the Empire as a polity vs generic `imperio`
+Gremio	faction	6	cell,faction,prose 1016U/171l	Class:Guild Guide  Guía del Gremio	AMBIGUOUS -- owner decides: named Guilds (`Gremio de Magos`) vs generic guild
+Quarra	faction	4	npc,faction,prose 79U/0l	Faction:Clan Quarra  Clan Quarra	
+Templo	faction	4	cell,faction,prose 1146U/58l	MiscItem:key_temple_01  Llave del Templo	AMBIGUOUS -- owner decides: the Tribunal Temple (institution) vs a generic temple building
+Aundae	faction	3	npc,faction,prose 51U/0l	Faction:Clan Aundae  Clan Aundae	
+Este	faction	3	cell,faction,prose 170U/1544l	Faction:East Empire Company  Compañía del Imperio del Este	AMBIGUOUS -- owner decides: compass direction (lowercase) vs part of a region name
+Legión	faction	3	cell,faction,prose 267U/38l	Activator:active_sign_buckmoth_01  Fuerte de la Legión Buckmoth	AMBIGUOUS -- owner decides: organization (Legión Imperial) vs common noun `legion`
+Tong	faction	3	cell,faction,prose 555U/0l	Faction:Camonna Tong  Camonna Tong	AMBIGUOUS -- owner decides: part of the `Morag Tong` organization name
+Berne	faction	2	npc,faction,prose 61U/0l	Faction:Clan Berne  Clan Berne	
+Censo	faction	2	cell,faction,prose 45U/0l	Faction:Census and Excise  Oficina del Censo e Impuestos	AMBIGUOUS -- owner decides: Census and Excise office (institution) vs common noun
+Morag	faction	1	cell,faction,prose 285U/0l	Armor:morag_tong_helm  Casco de Morag Tong	AMBIGUOUS -- owner decides: part of the `Morag Tong` organization name
+Nerevarine	faction	1	faction,prose 819U/0l	Book:bk_a1_4_sharnsnotes  Notas del Culto Nerevarine	AMBIGUOUS -- owner decides: prophesied title; may be a role (lowercase) or a name
+Skaal	faction	1	npc,cell,faction,prose 251U/0l	MiscItem:misc_skull_Skaal  Calavera de un guerrero Skaal	AMBIGUOUS -- owner decides: tribe/people name; Spanish lowercases peoples, but it is also a settlement name (`Aldea Skaal`)
+Talara	artifact	6	prose 0U/0l	Book:BookSkill_Acrobatics5  Misterio de Talara, Parte 1	
+Odros	artifact	4	prose 1U/0l	Spell:hand of odros  Mano de Odros	
+Tureynul	artifact	4	prose 1U/0l	Spell:hand of tureynul  Mano de Tureynul	
+Araynys	artifact	3	prose 1U/0l	Spell:hand of araynys  Mano de Araynys	
+Endus	artifact	3	prose 4U/0l	Spell:hand of endus  Mano de Endus	
+Gilvoth	artifact	3	prose 1U/0l	Spell:hand of gilvoth  Mano de Gilvoth	
+Griss	artifact	3	prose 1U/0l	MiscItem:misc_skull_griss  Calavera de Griss el Amarillo	
+Llothis	artifact	3	prose 27U/0l	Spell:the rock of llothis  La Roca de Llothis	
+Tamriel	artifact	3	prose 110U/0l	Book:bk_provinces_of_tamriel  Provincias de Tamriel	
+Uthol	artifact	3	prose 2U/0l	Spell:hand of uthol  Mano de Uthol	
+Vemyn	artifact	3	prose 1U/0l	Spell:hand of vemyn  Mano de Vemyn	
+Aevar	artifact	2	prose 3U/0l	Weapon:BM_Mace_Aevar_UNI  Maza de Aevar Piedracantor	
+Agustas	artifact	2	prose 0U/0l	Weapon:claymore_Agustas  Espada de Agustas	
+Drathis	artifact	2	prose 1U/0l	Book:sc_drathissoulrot  Pergam. Alma Podrida de Drathis	
+Hasedoki	artifact	2	prose 6U/0l	Weapon:staff_hasedoki_unique  Bastón de Hasedoki	
+Haynekhtnamet	artifact	2	prose 2U/0l	Weapon:dagger_fang_unique  Colmillo de Haynekhtnamet	
+Llevule	artifact	2	prose 3U/0l	MiscItem:misc_Skull_Llevule  Calavera de Llevule Andrano	
+Peke	artifact	2	prose 0U/0l	Container:contain_corpse_Peke  Cadáver de Peke Utchoo	
+Phynaster	artifact	2	prose 4U/0l	Clothing:ring_phynaster_unique  Anillo de Phynaster	
+Randagulf	artifact	2	prose 0U/0l	Armor:gauntlet_fists_l_unique  Guant. Izq. Puño de Randagulf	
+Reynos	artifact	2	prose 0U/0l	Book:sc_reynosbeastfinder  Perg. Busca-Bestias de Reynos	
+Sul-Senipul	artifact	2	prose 4U/0l	Weapon:bonebiter_bow_unique  Arco Roehuesos de Sul-Senipul	
+Symmachus	artifact	2	prose 6U/0l	Weapon:glass dagger_symmachus_unique  Daga de Symmachus	
+Airan	artifact	1	prose 31U/0l	Weapon:war_axe_airan_ammu  Hacha de Guerra de Airan Ammu	
+Akrash	artifact	1	prose 0U/0l	Book:BookSkill_Armorer2  Última Vaina de Akrash	
+Anequina	artifact	1	prose 0U/0l	Book:bookskill_medium armor1  Corazón de Anequina de Cherim	
+Baranat	artifact	1	prose 0U/0l	Book:bookskill_hand to hand1  Las Súplicas de Baranat	
+Benitah	artifact	1	prose 0U/0l	Book:bookskill_restoration3  Los 4 Pretendientes de Benitah	
+Dahrk	artifact	1	prose 11U/0l	Clothing:ring_dahrkmezalf_uniq  Anillo de Dahrk Mezalf	
+Dedres	artifact	1	prose 0U/0l	Book:sc_dedresmasterfuleye  Pergamino: Ojo Experto d Dedres	
+Galmes	artifact	1	prose 0U/0l	Book:sc_galmsesseal  Pergamino del Sello de Galmes	
+Graff	artifact	1	prose 0U/0l	Armor:imperial_helm_frald_uniq  Casco de Graff el Blanco	
+Igniis	artifact	1	prose 0U/0l	Clothing:amulet of igniis  Amuleto de Igniis	
+Inas	artifact	1	prose 0U/0l	Book:sc_inaschastening  Pergamino: Reprimenda de Inas	
+Kemel-Ze	artifact	1	prose 0U/0l	Book:bk_tamrielicreligions  Las Ruinas de Kemel-Ze	
+Nirn	artifact	1	prose 0U/0l	Book:bk_spiritofnirn  Espíritu de Nirn	AMBIGUOUS -- owner decides: world name, always proper, but appears adjectivally
+Pai	artifact	1	prose 0U/0l	Clothing:ring of the five fingers of pai  Anillo d los Cinco Dedos de Pai	
+Pelagius	artifact	1	prose 0U/0l	Book:bk_madnessofpelagius  La Demencia de Pelagius	
+Radrene	artifact	1	prose 0U/0l	Book:sc_radrenesspellbreaker  Per.Tritura-Hechizos de Radrene	
+Selis	artifact	1	prose 0U/0l	Book:sc_selisfieryward  Perg. Fiera Defensa de Selis	
+Sertises	artifact	1	prose 0U/0l	Book:sc_sertisesporphyry  Pergamino: Pórfido de Sertises	
+Ulm	artifact	1	prose 0U/0l	Book:sc_ulmjuicedasfeather  Per. de Emplumar de Ulm Juiceda	
+Usheeja	artifact	1	prose 0U/0l	Clothing:amulet_usheeja  Amuleto de Usheeja	
+Zarek	artifact	1	prose 0U/0l	Book:BookSkill_Athletics1  La Liberación de Zarek	
+I	numeral	9	prose 0U/0l	Book:BookSkill_Enchant1  Feyfolken I	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+II	numeral	9	prose 7U/0l	Book:BookSkill_Conjuration1  Feyfolken II	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+III	numeral	6	prose 0U/0l	Book:BookSkill_Conjuration2  Feyfolken III	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+IV	numeral	3	prose 0U/0l	Book:bk_poisonsong4  Canción Venenosa IV	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+V	numeral	3	prose 1U/0l	Book:bk_RealBarenziah5  La Auténtica Barenziah: v. V	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+VI	numeral	2	prose 0U/0l	Book:bk_poisonsong6  Canción Venenosa VI	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+VII	numeral	2	prose 11U/0l	Book:bk_poisonsong7  Canción Venenosa VII	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+VIII	numeral	1	prose 0U/0l	Book:BookSkill_Enchant2  La Reina Loba, Libro VIII	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+Indoril	other	11	prose 39U/0l	Armor:indoril boots  Botas Indoril	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Templar	other	8	prose 0U/0l	Armor:templar bracer left  Brazal Templar Imperial Izq.	AMBIGUOUS -- owner decides: Temple order member vs verb / common noun || Temple order member used adjectivally ('brazal templar imperial') -- recommend removing this row
+Beram	other	5	prose 0U/0l	Book:bk_BeramJournal1  Diario de Beram: Entrada 1	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Gah-Julan	other	5	prose 0U/0l	Armor:bonemold_gah-julan_cuirass  Coraza de Hueso Gah-Julan	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Stalhrim	other	5	prose 48U/1l	Weapon:BM ice dagger  Daga de Stalhrim	AMBIGUOUS -- owner decides: material name of Nord origin; material or proper substance
+Armun-An	other	4	prose 0U/0l	Armor:bonemold_armun-an_cuirass  Coraza de Hueso de Armun-An	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Koniinge	other	4	prose 0U/0l	Book:BookSkill_Mysticism5  Charwich y Koniinge, Volumen 3	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Roris	other	4	prose 22U/0l	Spell:roris' bloom  Germinación de Roris	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Santa	other	4	prose 34U/11l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	AMBIGUOUS -- owner decides: saint title vs adjective || Spanish writes 'santa Rilms' lowercase before a name but 'Santa Delyn' in a place name
+Brinne	other	3	prose 0U/0l	MiscItem:devote_Brinne_Dust_00  Cenizas de Lord Brinne	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Caenlorn	other	3	prose 6U/0l	Creature:BM_wolf_caenlorn1  Lobo Caenlorn	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Facia	other	3	prose 5U/2l	Container:flora_bc_shelffungus_03  Hypha Facia	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun || added after the sentence_case.py dry run; the inventory missed it
+Felms	other	3	prose 26U/0l	Spell:felms' glory  Gloria de Felms	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Meris	other	3	prose 10U/0l	Spell:meris' warding  Protección de Meris	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Merisan	other	3	prose 0U/0l	Weapon:merisan club  Garrote de Merisan	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Morrowind	other	3	prose 605U/1l	Book:bk_OnMorrowind  En Morrowind	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Vvardenfell	other	3	prose 637U/0l	Book:bk_guide_to_vvardenfell  Guía de Vvardenfell	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Anuad	other	2	prose 8U/0l	Book:bk_AnnotatedAnuad  El Comentado Anuad	AMBIGUOUS -- owner decides: title of a work (`Anuad Pictórico`) vs in-world common noun
+Apóstol	other	2	prose 19U/0l	Armor:boots_apostle_unique  Botas del Apóstol	AMBIGUOUS -- owner decides: Temple rank/title vs common noun || Temple rank used as a title; Spanish lowercases ranks -- recommend removing this row
+Asmelech	other	2	prose 0U/0l	MiscItem:key_Ashmelech  Llave de Asmelech 	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Bryant	other	2	prose 0U/0l	MiscItem:devote_Nan_Dust_00  Cenizas de D. Bryant	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Droth	other	2	prose 23U/0l	Weapon:silver dagger_droth_unique  Daga Droth	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Germain	other	2	prose 0U/0l	Activator:active_sign_c_goods_01  Verick Germain: Mercader	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Kvakis	other	2	prose 0U/0l	Book:bk_NGastaKvataKvakis_c  ¡N'Gasta! ¡Kvata! ¡Kvakis!	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Kvata	other	2	prose 0U/0l	Book:bk_NGastaKvataKvakis_c  ¡N'Gasta! ¡Kvata! ¡Kvakis!	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Linus	other	2	prose 23U/0l	Clothing:Linus_Iulus_Maran Amulet  Amuleto Maran de Linus Iulus	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Lyngas	other	2	prose 0U/0l	MiscItem:devote_Lyngas_Dust_00  Cenizas de G. Lyngas	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Maran	other	2	prose 4U/0l	Clothing:Linus_Iulus_Maran Amulet  Amuleto Maran de Linus Iulus	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun || adjective derived from Mara; behaves like a demonym
+Mezalf	other	2	prose 14U/0l	Creature:Dahrk Mezalf  Dahrk Mezalf	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Molagmer	other	2	prose 90U/0l	Clothing:common_glove_l_balmolagmer  Guante Izq. de Bal Molagmer	AMBIGUOUS -- owner decides: Dunmer word used as a modifier || part of the order name 'Bal Molagmer'; keep while Bal is kept
+Nirthfly	other	2	prose 0U/0l	Container:flora_plant_02  Tallos de Nirthfly	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Rilms	other	2	prose 27U/0l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Templares	other	2	prose 0U/0l	Armor:templar boots  Botas Imperiales Templares	AMBIGUOUS -- owner decides: Temple order members vs common noun || same as Templar -- recommend removing this row
+Timsa-Viene	other	2	prose 0U/0l	Container:flora_plant_03  Flores Timsa-Viene	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Utchoo	other	2	prose 0U/0l	Container:contain_corpse_Peke  Cadáver de Peke Utchoo	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Xyr	other	2	prose 7U/0l	Book:bookskill_destruction1  El Horror del Castillo Xyr	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Ícaro	other	2	prose 0U/0l	Spell:icarian_flight  Vuelo de Ícaro	AMBIGUOUS -- owner decides: mythological name used as a product name (`Suerte de Ícaro`) || mythological name used as a product name ('Vuelo de Ícaro') -- keep
+Aegis	other	1	prose 0U/0l	Weapon:steel jinkblade of the aegis  Cuchilla Evasiva Acero de Aegis	AMBIGUOUS -- owner decides: loanword used as an artifact name || loanword used as an artifact name; keep only if the artifact reading is intended
+Ahnissi	other	1	prose 0U/0l	Book:bk_wordsclanmother  Palabras Madre Clan Ahnissi	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Akavir	other	1	prose 5U/0l	Book:bk_MysteriousAkavir  El Misterioso Akavir	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Ald'ruhn	other	1	prose 426U/0l	Book:bk_guide_to_ald_ruhn  Guía de Ald'ruhn	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Ammu	other	1	prose 1U/0l	Weapon:war_axe_airan_ammu  Hacha de Guerra de Airan Ammu	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Anumidium	other	1	prose 13U/0l	MiscItem:misc_dwrv_artifact30  Planos del Anumidium	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun || added after the sentence_case.py dry run; the inventory missed it
+Arcanix	other	1	prose 0U/0l	Book:sc_corruptarcanix  Pergamino del Corrupto Arcanix	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Arkngthunch	other	1	prose 0U/0l	MiscItem:key_Arkngthunch_chest  Llave del cofre de Arkngthunch	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Artaeum	other	1	prose 0U/0l	Book:bk_fragmentonartaeum  Fragmento: En Artaeum	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Augustus	other	1	prose 1U/0l	Clothing:amulet_Agustas_unique  Amuleto de Augustus	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Bakarak	other	1	prose 0U/0l	Book:bk_Nerano  Nota de Bakarak	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Bourlor	other	1	prose 0U/0l	Book:bookskill_marksman3  Vernaccus y Bourlor	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Chuzei	other	1	prose 0U/0l	Armor:bonemold_chuzei_helm  Casco Nativo de Hueso Chuzei	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Durgoc	other	1	prose 0U/0l	Creature:goblin_warchief1  Jefe de guerra Durgoc	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Elton	other	1	prose 0U/0l	Weapon:katana_bluebrand_unique  Marca de Elton	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Firsthold	other	1	prose 0U/0l	Book:bookskill_mysticism1  La Rebelión de Firsthold	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Galur	other	1	prose 12U/0l	Book:bk_galur_rithari's_papers  Escritos de Galur Rithari	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Hrelvesuu	other	1	prose 3U/0l	Spell:sp_nchurdamzsummon  Invocación de Hrelvesuu	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Iryon	other	1	prose 0U/0l	Weapon:silver dagger_iryon_unique  Daga Iryon	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Julielle	other	1	prose 23U/0l	Clothing:Julielle_Aumines_Amulet  Amuleto de Julielle Aumine	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Kurog	other	1	prose 0U/0l	Creature:goblin_warchief2  Jefe de guerra Kurog	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Labio-Blanco	other	1	prose 15U/0l	MiscItem:misc_skull_oddfrid  Oddfrid Labio-Blanco	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Legionis	other	1	prose 0U/0l	Book:bk_ordolegionis  Ordo Legionis	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun || added after the sentence_case.py dry run; the inventory missed it
+Lloramor	other	1	prose 0U/0l	Ingredient:Ingred_lloramor_spines_01  Espinas de Lloramor	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Lupinus	other	1	prose 0U/0l	Spell:werewolf blood  Sanies Lupinus	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun || added after the sentence_case.py dry run; the inventory missed it
+Lustidrike	other	1	prose 2U/0l	Spell:lustidrike_cocktail  Combinado de Lustidrike	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Marog	other	1	prose 0U/0l	Book:bk_TalMarogKersResearches  Indagaciones de Tal Marog Ker	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Merris	other	1	prose 0U/0l	Spell:rest of st. merris  Descanso de San Merris	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Mhas	other	1	prose 0U/0l	Book:sc_lordmhasvengeance  Pergam. Venganza de Lord Mhas	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Murdrum	other	1	prose 0U/0l	Clothing:murdrum ring  Anillo Murdrum	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Necrom	other	1	prose 0U/0l	Book:bookskill_illusion3  Incidente en Necrom	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Ocato	other	1	prose 7U/0l	Book:bk_ocato_recommendation  Carta de Ocato	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Orsinium	other	1	prose 1U/0l	Book:bookskill_heavy armor4  Cómo Orsinium Pasó a los Orcos	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Persiguelobos	other	1	prose 0U/0l	Armor:wolfwalkers  Garras del Persiguelobos	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Pyroil	other	1	prose 7U/0l	Alchemy:pyroil_tar_unique  Alquitrán Pyroil	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Rathalas	other	1	prose 0U/0l	Weapon:silver dagger_rathalas_unique  Daga Rathalas	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Ravila	other	1	prose 0U/0l	Book:bk_ravilamemorial  En Memoria de Ravila	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Senilius	other	1	prose 0U/0l	Book:bk_seniliasreport  Informe de Senilius	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Sentinel	other	1	prose 0U/0l	Book:bookskill_blunt weapon3  Cae la Noche En Sentinel	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Sethans	other	1	prose 0U/0l	Activator:furn_banner_tavern_a4_01  Tienda de Sethans	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Sheorgorath	other	1	prose 0U/0l	Activator:talker_dae_sheogorath  Estatua Parlante de Sheorgorath	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Varner	other	1	prose 0U/0l	Container:contain_dead_mehrunes00  Cadáver de Varner Hleras	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
+Dwemer	demonym	114	cell,prose 537U/6l	Spell:summon_centurion_unique  Animunculi Dwemer	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Imperial	demonym	73	npc,cell,faction,race,prose 1532U/4l	Weapon:imperial shortsword severio  Espada Corta Imperial Severia	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Daédrica	demonym	28	prose 62U/28l	Spell:daedric agility  Agilidad Daédrica	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Nórdica	demonym	28	npc,prose 11U/1l	Weapon:BM nordic silver axe  Hacha Nórdica de Plata	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Daédrico	demonym	18	prose 42U/1l	Spell:daedric bite  Mordisco Daédrico	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Enana	demonym	16	prose 6U/3l	Weapon:dwarven battle axe  Hacha de Guerra Enana	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Nórdico	demonym	14	cell,race,prose 174U/5l	Weapon:BM Nordic Pick  Pico Ancestral Nórdico	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Dunmer	demonym	10	prose 874U/1l	Activator:furn_banner_tavern_01  Taberna Dunmer	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Orco	demonym	8	race,prose 118U/33l	Spell:orc's strength  Fuerza de Orco	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Daedra	demonym	7	prose 331U/45l	Ingredient:ingred_cursed_daedras_heart_01  Corazón de Daedra	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Enano	demonym	7	prose 17U/15l	MiscItem:misc_dwarfbone_unique  Hueso Enano	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Imperiales	demonym	7	cell,faction,prose 282U/5l	Faction:Imperial Knights  Caballeros Imperiales	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Riekling	demonym	5	prose 15U/0l	Weapon:BM riekling lance  Lanza Riekling	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Orca	demonym	4	prose 8U/0l	Weapon:orcish bolt  Saeta Orca	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Ascadian	demonym	3	region,prose 98U/0l	Region:Ascadian Isles Region  Región de las Islas Ascadian	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Coloviano	demonym	3	prose 4U/0l	Armor:fur_colovian_helm_red  Casco de Piel Rojo Coloviano	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Daédricas	demonym	3	prose 54U/3l	Armor:daedric_boots  Botas Daédricas	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Dremora	demonym	2	prose 7U/11l	Spell:summon dremora  Invocar Dremora	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Nórdicas	demonym	2	prose 0U/0l	Armor:BM_NordicMail_Boots  Botas Nórdicas de Malla	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Orcas	demonym	2	prose 0U/0l	Armor:orcish_boots  Botas Orcas	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Orcos	demonym	2	prose 42U/11l	Book:bk_truenatureoforcs  La Real Naturaleza de los Orcos	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Velothiano	demonym	2	prose 10U/0l	Armor:velothian_helm  Casco Velothiano	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Élficas	demonym	2	cell,prose 24U/2l	Activator:furn_banner_tavern_V_ENC  Club de las Naciones Élficas	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Akaviriano	demonym	1	prose 18U/0l	Spell:akaviri danger-sense  Sentido del Peligro Akaviriano	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Arcturiana	demonym	1	prose 0U/0l	Book:bk_ArcturianHeresy  La Herejía Arcturiana	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Argoniana	demonym	1	cell,prose 69U/0l	Book:bk_lustyargonianmaid  La Lujuriosa Criada Argoniana	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Ashland	demonym	1	prose 9U/0l	Book:bk_Ashland_Hymns  Himnos Ashland	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Bretón	demonym	1	race,prose 92U/0l	Activator:misc_skull00_shishi  Un Cráneo Bretón	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Cyrodílico	demonym	1	prose 112U/3l	Alchemy:potion_cyro_brandy_01  Brandy Cyrodílico	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Dewmer	demonym	1	prose 0U/0l	MiscItem:misc_dwrv_goblet10_tgcp  Cáliz Dewmer Grande	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Elfo	demonym	1	race,prose 95U/26l	Race:High Elf  Alto Elfo	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Elfos	demonym	1	prose 99U/14l	Book:bk_wildelves  Los Elfos Salvajes	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Khajiita	demonym	1	race,prose 170U/2l	Clothing:ring_khajiit_unique  Anillo del Khajiita	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Stendarran	demonym	1	prose 1U/0l	Clothing:Linus_Iulus_Stendarran_Belt  Cinto Stendarran de Linus Iulus	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Tamriélica	demonym	1	prose 5U/0l	Book:bk_Yagrum's_Book  Ciencia Tamriélica	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Velothiánico	demonym	1	prose 0U/0l	Armor:velothian shield  Escudo Velothiánico	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+#
+# Multiword phrases. Matched before single words, so every word
+# inside the phrase keeps the capital it has here. These exist
+# because their component words are common nouns on their own:
+# lowercasing 'Amuleto de la Sexta Casa' word by word destroys an
+# organization name built out of two class (a) words.
+#
+Sexta Casa	faction	2	phrase	Faction:Sixth House	the Sixth House; both words are common nouns in isolation
+Gran Casa	faction	3	phrase	Faction:Hlaalu  Gran Casa Hlaalu	the Great House formula, always followed by a House name
+Casa Dagoth	faction	3	phrase	MiscItem:misc_de_goblet_04_dagoth	House name; 'Casa' alone is a building
+Casa Hlaalu	faction	3	phrase	Faction:Hlaalu	House name
+Casa Redoran	faction	3	phrase	Faction:Redoran	House name
+Casa Telvanni	faction	1	phrase	Faction:Telvanni	House name
+Casa Indoril	faction	0	phrase	Faction:Indoril	House name
+Casa Dres	faction	0	phrase	Faction:Dres	House name
+Hermandad Oscura	faction	10	phrase	Clothing:dark brotherhood boots	the Dark Brotherhood, an organization
+Guardia Real	faction	9	phrase	Armor:royal guard boots	the Royal Guard, an organization
+Gremio de Magos	faction	6	phrase	Container:chest_mageguild_supply	named guild
+Gremio de Luchadores	faction	3	phrase	Faction:Fighters Guild	named guild
+Gremio de Ladrones	faction	1	phrase	Faction:Thieves Guild	named guild
+Culto Imperial	faction	2	phrase	Faction:Imperial Cult	named cult
+Culto de Talos	faction	1	phrase	Faction:Talos Cult	named cult
+Legión Imperial	faction	1	phrase	Faction:Imperial Legion	named organization
+Caballeros Imperiales	faction	1	phrase	Faction:Imperial Knights	named order
+Compañía del Imperio del Este	faction	1	phrase	Faction:East Empire Company	named company
+Oficina del Censo e Impuestos	faction	1	phrase	Faction:Census and Excise	named office
+Lámparas Gemelas	faction	1	phrase	Faction:Twin Lamps	named organization
+Manos de Almalexia	faction	1	phrase	Faction:Hands of Almalexia	named order
+Morag Tong	faction	2	phrase	Faction:Morag Tong	named organization
+Camonna Tong	faction	1	phrase	Faction:Camonna Tong	named organization
+Clan Aundae	faction	1	phrase	Faction:Vampire Aundae	named vampire clan
+Clan Berne	faction	1	phrase	Faction:Vampire Berne	named vampire clan
+Clan Quarra	faction	1	phrase	Faction:Vampire Quarra	named vampire clan
+Ministerio de la Verdad	place	2	phrase	MiscItem:key_ministry_ext	named building
+Puerta Espiritual	place	3	phrase	Spell:shrine_ghostgate_sp	Ghostgate, a named place
+Montaña Roja	place	4	phrase	Region:Red Mountain Region	Red Mountain, a named place
+Costa Amarga	place	1	phrase	Region:Bitter Coast Region	Bitter Coast, a named region
+Costa de Azura	place	1	phrase	Region:Azura's Coast Region	Azura's Coast, a named region
+Cuchilla del Oeste	place	1	phrase	Region:West Gash Region	West Gash, a named region
+Islas Ascadian	place	2	phrase	Region:Ascadian Isles Region	Ascadian Isles, a named region
+Primer Consejo	other	1	phrase	Book:bk_WaroftheFirstCouncil	the First Council, a historical body

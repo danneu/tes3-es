@@ -1,0 +1,63 @@
+# Whole names and whole record types that sentence case does NOT touch.
+#
+# ROADMAP pass 4 groundwork, companion to scratch/20260904-proper-nouns.tsv.
+# That file lists words inside a name; this file lists names (or families of
+# names) that are titles or identifiers rather than descriptions, so the whole
+# string keeps the casing it has.
+#
+# Columns
+#   kind    type   -- every `name` on records of this type is left alone
+#           name   -- this exact name string is left alone
+#           regex  -- names matching this Python regex are left alone
+#           policy -- advisory only, scripts/sentence_case.py ignores the row;
+#                     it records a recommendation for a class of names
+#   value   the type, name, regex or policy subject
+#   action  keep (do not convert) or convert (recommended to convert)
+#   reason  one line
+#
+# ------------------------------------------------------------------ policies
+#
+# The recommendation for each class of name that could plausibly be exempted.
+# Only the "keep" ones get machine rows below.
+#
+policy	Book titles	convert	Standard Spanish sets book and article titles in sentence case ("La guerra del Primer Consejo"); Title Case here is an English import, and proper nouns inside the title are already protected word by word.
+policy	Spell and enchantment names	convert	They are descriptions of an effect, not titles ("Toque drenante: acrobacias"); the author names in "Gloria de Felms" survive through the proper-noun table.
+policy	Faction rank names	convert	Ranks and offices are common nouns in Spanish and are written lowercase mid-sentence ("maestro de armas"); as a standalone UI label they take sentence case, not Title Case.
+policy	Class names	convert	Character classes are common nouns ("Mago de batalla", "Guardia real"); same argument as ranks.
+policy	Race names	convert	"Elfo oscuro", "Alto elfo" is what Bethesda's own Spanish localizations use -- BUT this overlaps the demonym decision, so run it in whichever direction demonyms go.
+policy	Creature names	convert	Mostly descriptive ("Rata gigante"); the named ones ("Dagoth Aladus", "Lobo Caenlorn") are all proper-noun words and are protected already.
+policy	Door and container names	convert	Purely descriptive ("Puerta de celda", "Cofre de madera").
+policy	GameSetting values	keep	They are not `name` fields and this pass does not read them; they are UI labels, menu strings and sentence fragments whose casing is set by the engine's context, so they need their own review if anyone wants one.
+policy	Cell names	keep	Ids the engine matches on; renamed only through scripts/rename_cell.py (GUIDELINES, "What never changes").
+policy	Dialogue topic ids	keep	Ids the engine matches on, accent- and case-sensitively; renamed only through scripts/rename_topic.py.
+policy	Npc names	keep	Proper names of people; nothing in them is a common noun to lowercase.
+policy	Named artifacts	keep	A handful of unique objects whose English name is one coined word (Goldbrand, Trueflame, Wraithguard). The Spanish renders them as a multiword proper name, so the whole string is a name, not a description -- listed below.
+#
+# ------------------------------------------------------- record-type keeps
+#
+type	Faction	keep	Faction names are proper names of organizations ("Gran Casa Redoran", "Gremio de Magos", "Lámparas Gemelas"); only the 204 rank_names inside them convert.
+type	Region	keep	Region names are proper names of places ("Región de la Costa Amarga", "Solstheim, Bosque Hirstaang").
+type	Birthsign	keep	The thirteen constellations are proper names ("El Guerrero", "La Doncella"), not descriptions.
+#
+# --------------------------------------------------------- technical names
+#
+regex	^(Sound|Script|Act|active|furn)_	keep	Internal Activator ids used as names; never shown to the player and mangled by any word-level rule ("Sound_Cave_Wind00").
+regex	_	keep	Any name with an underscore is an id leaked into the name field, not player-facing text.
+name	Karstaag Resists1	keep	Scripted marker spell, not a player-visible name.
+name	Karstaag Resists2	keep	Scripted marker spell, not a player-visible name.
+name	Karstaag Resists3	keep	Scripted marker spell, not a player-visible name.
+name	Karstaag Resists4	keep	Scripted marker spell, not a player-visible name.
+#
+# ---------------------------------------------------------- named artifacts
+#
+# The test is: the English is a single coined word with no descriptive
+# reading, and the Spanish spends more than one word rendering it. Everything
+# else that people call an artifact ("Amuleto del Nigromante", "Cota de malla
+# de ébano", "Botas de velocidad cegadora") reads as a description in both
+# languages and converts.
+#
+name	Marca Dorada	keep	Goldbrand; a proper name of a unique sword (DECISIONS 24), not "a golden brand".
+name	Llama Verdadera	keep	Trueflame; proper name of Nerevar's blade.
+name	Llama de Esperanza	keep	Hopesfire; proper name of Almalexia's blade, the matched pair of Trueflame.
+name	Guardamano Espectral	keep	Wraithguard; proper name of one of the three Tools of Kagrenac.
+name	Jícara de la Amargura	keep	Bittercup; proper name of a Daedric artifact.

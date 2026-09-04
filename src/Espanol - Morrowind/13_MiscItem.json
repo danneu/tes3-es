@@ -5211,7 +5211,7 @@
     "type": "MiscItem",
     "flags": "",
     "id": "misc_beaker_01",
-    "name": "Jarra",
+    "name": "Probeta",
     "script": "",
     "mesh": "m\\Misc_beaker_01.nif",
     "icon": "m\\Tx_beaker_01.tga",
@@ -5219,7 +5219,8 @@
       "weight": 0.5,
       "value": 2,
       "flags": ""
-    }
+    },
+    "_note": "English \"Beaker\", a laboratory vessel. Jarra is Mug and Vaso is taken by Green/Yellow Glass, so the lab word is used."
   },
   {
     "type": "MiscItem",
@@ -6037,7 +6038,7 @@
     "type": "MiscItem",
     "flags": "",
     "id": "misc_com_wood_cup_01",
-    "name": "Copa",
+    "name": "Taza",
     "script": "",
     "mesh": "m\\Misc_Com_Wood_Cup_01.NIF",
     "icon": "m\\Misc_Com_Wood_Cup_01.tga",
@@ -6045,7 +6046,8 @@
       "weight": 1.0,
       "value": 1,
       "flags": ""
-    }
+    },
+    "_note": "Cup -> Taza; its sibling misc_com_wood_cup_02 already said Taza. Copa is reserved for Silverware/Limeware Cup."
   },
   {
     "type": "MiscItem",
@@ -6261,7 +6263,7 @@
     "type": "MiscItem",
     "flags": "",
     "id": "misc_de_bowl_glass_peach_01",
-    "name": "Cuenco de Cristal Marrón",
+    "name": "Cuenco de Cristal Melocotón",
     "script": "",
     "mesh": "m\\Misc_bowl_glass_peach_01.NIF",
     "icon": "m\\Tx_bowl_glass_peach_01.tga",
@@ -6695,7 +6697,7 @@
     "type": "MiscItem",
     "flags": "",
     "id": "misc_de_pot_glass_peach_01",
-    "name": "Vasija de Cristal Marrón",
+    "name": "Vasija de Cristal Melocotón",
     "script": "",
     "mesh": "m\\Misc_pot_glass_peach_01.NIF",
     "icon": "m\\Tx_pot_glass_peach_01.tga",
@@ -6710,7 +6712,7 @@
     "type": "MiscItem",
     "flags": "",
     "id": "misc_de_pot_glass_peach_02",
-    "name": "Vasija de Cristal Marrón",
+    "name": "Vasija de Cristal Melocotón",
     "script": "",
     "mesh": "m\\Misc_pot_glass_peach_02.NIF",
     "icon": "m\\Tx_pot_glass_peach_02.tga",
@@ -6921,7 +6923,7 @@
     "type": "MiscItem",
     "flags": "",
     "id": "misc_dwrv_artifact50",
-    "name": "Extraño Artefacto Dwemer",
+    "name": "Cohesor Dwemer",
     "script": "",
     "mesh": "m\\misc_dwrv_artifact50.nif",
     "icon": "m\\misc_dwrv_artifact50.tga",
@@ -6929,7 +6931,8 @@
       "weight": 40.0,
       "value": 60,
       "flags": ""
-    }
+    },
+    "_note": "English \"Dwemer Coherer\"; its sibling misc_dwrv_weather (\"Powered Dwemer Coherer\") already says Cohesor Dwemer Alimentado."
   },
   {
     "type": "MiscItem",
