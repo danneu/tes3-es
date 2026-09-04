@@ -207,3 +207,9 @@ Context: 22 armor pieces said "de hueso", the bow, arrow and bolt "de pasta de h
 Decision: item names use "de hueso"; prose discussing the material keeps "pasta de hueso". A documented split, not a rename.
 Consequences: 3 Weapon renames; glossary line with the prose variant.
 Status: applied.
+
+## 33. Coined names use Spanish word formation (2026-09-04)
+Context: reviewing Marshmerrow, Wolfsbane and Heartwood raised the fairness question: the English gets one-word coinages and the Spanish was degrading to "X de Y" glosses ("Perdición de lobos", "Corazón de la madera") or a wrong real word ("Malvavisco", the candy).
+Decision: the rule now in GUIDELINES "Names": real word -> real word; transparent coinage -> Spanish coinage by a native pattern (verb+noun, -era plant suffix); "X de Y" as last resort; opaque coinages kept. Dialect-neutral words preferred (Pantanera, not Marismera, for a Mexican reader). Bonemold (entry 32) and Wickwheat ("Trigo de mecha", a crop-name shape) stand; Wickwheat may become "Trigomecha" in pass 6.
+Consequences: Marshmerrow -> Pantanera (5 names, topic, 47 prose uses with article agreement), Wolfsbane -> Matalobos (2 names, 12 prose), Heartwood -> Corazón de madera (1 name, 1 prose); glossary lines.
+Status: applied.

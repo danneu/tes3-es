@@ -42,6 +42,14 @@ match the majority usage in `src/`; `just align` and `grep` on
   runs the prose side; it never touches the first word of a sentence.
 - One English name gets one Spanish name. `glossary.tsv` is the list of
   decided terms; `just lint` reports records that disagree with it.
+- Coined names follow Spanish word formation, not English compounding.
+  In order: a real English word gets the real Spanish word (Wolfsbane ->
+  Matalobos, Heartwood -> Corazón de madera); a transparent coinage gets a
+  Spanish coinage by a native pattern, verb+noun (Rompehechizos) or a plant
+  suffix like -era (Marshmerrow -> Pantanera); "X de Y" only when no pattern
+  reads naturally or the English is itself descriptive; an opaque coinage
+  or proper name stays as it is (Scuttle, Kwama, Stalhrim). Prefer words
+  every dialect knows (pantano over marisma).
 - Proper nouns of people and places are kept as in English unless the
   upstream already translated them (for example "Sexta Casa" for Sixth
   House). Check `tmp/aligned.tsv` before translating a name that looks
