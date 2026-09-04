@@ -1,0 +1,926 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Zainab, Yurta de Ashibaal",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 25593,
+        "id": "ashibaal",
+        "temporary": false,
+        "translation": [
+          113.62583,
+          581.88245,
+          -238.49455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25594,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          17.769,
+          449.307,
+          -130.913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            76860.58,
+            84068.24,
+            859.165
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7122416
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25595,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -11.191971,
+          613.4016,
+          -172.37082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25596,
+        "id": "light_ashl_lantern_01",
+        "temporary": true,
+        "translation": [
+          12.774806,
+          362.6869,
+          -62.966846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80019665
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25597,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          205.03503,
+          545.3995,
+          -227.94241
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283188
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25598,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          206.64754,
+          346.13385,
+          -202.58353
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25599,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          185.40697,
+          295.53665,
+          -202.19745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25600,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          240.9025,
+          407.91425,
+          -219.6235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25601,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          100.74623,
+          233.96922,
+          -231.18248
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25602,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          238.39905,
+          407.72687,
+          -232.4214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831866
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25603,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          66.05483,
+          221.00256,
+          -203.04474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25604,
+        "id": "misc_com_bottle_15",
+        "temporary": true,
+        "translation": [
+          -6.4689198,
+          638.33905,
+          -160.00711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25605,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -28.405,
+          623.641,
+          -176.209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25606,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -31.992262,
+          629.35565,
+          -175.3657
+        ],
+        "rotation": [
+          0.0,
+          6.083185,
+          0.6
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25607,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          39.122322,
+          627.64606,
+          -176.14062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.099999
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25608,
+        "id": "light_ashl_lantern_03",
+        "temporary": true,
+        "translation": [
+          14.915411,
+          537.35315,
+          -61.009644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25609,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          -162.12416,
+          366.84845,
+          -198.64586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25610,
+        "id": "urn_05",
+        "temporary": true,
+        "translation": [
+          -142.7313,
+          316.9113,
+          -183.43547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.399999
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25611,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -43.393974,
+          230.02264,
+          -212.24956
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831866
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25612,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -198.39485,
+          443.42172,
+          -208.40508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000005
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25613,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -198.79541,
+          445.05728,
+          -234.48312
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25614,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -200.94391,
+          446.48227,
+          -221.5005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25615,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -192.72484,
+          529.301,
+          -219.71518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1000004
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25616,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -193.51237,
+          526.35004,
+          -233.74088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1999998
+        ],
+        "owner": "ashibaal",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25617,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          17.768724,
+          449.3069,
+          -130.91287
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25618,
+        "id": "in_ashl_tent_banner_01",
+        "temporary": true,
+        "translation": [
+          -182.07727,
+          448.1329,
+          -152.25287
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25619,
+        "id": "in_ashl_tent_banner_01",
+        "temporary": true,
+        "translation": [
+          218.04263,
+          456.22937,
+          -154.54388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25620,
+        "id": "in_ashl_tent_banner_01",
+        "temporary": true,
+        "translation": [
+          10.408714,
+          644.4524,
+          -154.54387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.553343
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25621,
+        "id": "in_ashl_tent_banner_02",
+        "temporary": true,
+        "translation": [
+          -98.62299,
+          254.51201,
+          -138.08717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25622,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          28.22693,
+          450.38467,
+          -179.4245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25623,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -60.6866,
+          635.1987,
+          -221.37592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25624,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          10.54793,
+          631.95166,
+          -209.50435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25625,
+        "id": "furn_ashl_bugbowl_01",
+        "temporary": true,
+        "translation": [
+          -53.219032,
+          427.327,
+          -238.59085
+        ],
+        "rotation": [
+          6.1831865,
+          0.0999999,
+          1.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25626,
+        "id": "furn_ashl_bugbowl_03",
+        "temporary": true,
+        "translation": [
+          -137.33957,
+          607.3446,
+          -189.94354
+        ],
+        "rotation": [
+          4.9000006,
+          2.5000005,
+          1.5999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25627,
+        "id": "in_ashl_tent_banner_12",
+        "temporary": true,
+        "translation": [
+          124.97978,
+          253.17581,
+          -137.38287
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.017453292
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25628,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          287.8217,
+          150.27005,
+          -229.3946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25629,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          2.2088883,
+          624.20526,
+          -178.62527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "ashibaal",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25630,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          8.266731,
+          621.11646,
+          -179.04066
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "ashibaal",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25631,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          15.583239,
+          439.8994,
+          -236.94363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25632,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          10.366213,
+          437.10995,
+          -229.51219
+        ],
+        "rotation": [
+          6.0999985,
+          1.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25633,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          22.796516,
+          445.3997,
+          -230.44653
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25634,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          31.961233,
+          457.4057,
+          -236.72514
+        ],
+        "rotation": [
+          0.10000001,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25635,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          47.373177,
+          439.49057,
+          -236.09319
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.3831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25636,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          29.464056,
+          442.78198,
+          -223.79251
+        ],
+        "rotation": [
+          3.0999997,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25637,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          36.726902,
+          445.2032,
+          -226.846
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          6.083186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Zainab, Yurta de Ashibaal",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          19,
+          302,
+          -240
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -131,
+          426,
+          -246
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          155,
+          443,
+          -243
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -96,
+          524,
+          -244
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          117,
+          544,
+          -243
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -75,
+          344,
+          -242
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1,
+          557,
+          -243
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          111,
+          352,
+          -242
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYfQEAFAIQAAAABQAAAAcAAAADBAEAAAAGAAAAAgADAAAAAAIAAAAFBARHyc27cjOvly8="
+  }
+]

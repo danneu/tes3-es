@@ -1,0 +1,975 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Urshilaku, Yurta de Kurapli",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 36869,
+        "id": "kurapli",
+        "temporary": false,
+        "translation": [
+          74.23335,
+          627.9829,
+          -260.07562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36870,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          -20.472,
+          484.402,
+          -153.455
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -27225.389,
+            149924.73,
+            791.23267
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.8833575
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36871,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -188.88937,
+          500.23547,
+          -205.75262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36872,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -25.85868,
+          687.5686,
+          -255.5291
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36873,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          168.40689,
+          381.2293,
+          -229.98306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.383187
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36874,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          147.16632,
+          330.63208,
+          -229.24423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36875,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -136.4009,
+          296.66232,
+          -249.05446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999996
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36876,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          62.505585,
+          269.06467,
+          -254.09863
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36877,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -137.04022,
+          299.00876,
+          -257.94226
+        ],
+        "rotation": [
+          0.0,
+          6.1831856,
+          3.5831869
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36878,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          27.814186,
+          256.09802,
+          -239.58124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36879,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -201.90536,
+          485.01328,
+          -209.53094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831878
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36880,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -208.14658,
+          482.4494,
+          -208.57988
+        ],
+        "rotation": [
+          0.0,
+          6.083185,
+          5.4831862
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36881,
+        "id": "urn_04_ingred",
+        "temporary": true,
+        "translation": [
+          -200.3648,
+          401.94388,
+          -222.37704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36882,
+        "id": "urn_05",
+        "temporary": true,
+        "translation": [
+          -180.97192,
+          352.0067,
+          -209.13893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.399999
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36883,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          109.22077,
+          312.04602,
+          -241.41708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831864
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36884,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          191.8263,
+          437.90356,
+          -236.87973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000014
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36885,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          191.59106,
+          439.57108,
+          -247.26833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.000001
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36886,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          189.59549,
+          441.2034,
+          -258.35767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999988
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36887,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          199.58,
+          521.545,
+          -246.451
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7996554
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36888,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          199.70016,
+          518.49304,
+          -257.5431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000007
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36889,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          -13.647413,
+          483.40515,
+          -229.5451
+        ],
+        "rotation": [
+          5.983186,
+          1.0000001,
+          2.983186
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36890,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -183.37659,
+          477.2227,
+          -211.15123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36891,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -118.6749,
+          705.6136,
+          -259.78995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36892,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -137.58218,
+          298.5925,
+          -237.84763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483185
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36893,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -79.664,
+          266.863,
+          -246.58572
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2008603
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36894,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -198.02563,
+          613.6093,
+          -230.08656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831876
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36895,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -191.85818,
+          569.05273,
+          -205.41718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36896,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -188.65639,
+          537.5195,
+          -210.8438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36897,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -222.94456,
+          552.1466,
+          -210.59698
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36898,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -209.52104,
+          510.973,
+          -193.68799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36899,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -124.219604,
+          682.0506,
+          -245.91219
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36900,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -228.39345,
+          492.57098,
+          -208.25035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36901,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          184.36328,
+          580.7627,
+          -241.43658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "kurapli",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36902,
+        "id": "light_ashl_lantern_01",
+        "temporary": true,
+        "translation": [
+          53.63924,
+          561.2817,
+          -90.69878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36903,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          -20.471924,
+          484.40234,
+          -153.45522
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36904,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          -16.835218,
+          490.44275,
+          -201.96684
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36905,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -198.60474,
+          613.9882,
+          -248.6016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80000037
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36906,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -203.47438,
+          524.81195,
+          -242.57388
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36907,
+        "id": "furn_ashl_bugbowl_01",
+        "temporary": true,
+        "translation": [
+          -167.77307,
+          656.4811,
+          -229.08987
+        ],
+        "rotation": [
+          2.0000002,
+          0.6000005,
+          4.8831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36908,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          -20.717518,
+          483.52304,
+          -221.14024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36909,
+        "id": "furn_ashl_bugbowl_03",
+        "temporary": true,
+        "translation": [
+          136.916,
+          624.3505,
+          -255.5584
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36910,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -218.78188,
+          455.16565,
+          -246.58209
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000036
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36911,
+        "id": "in_ashl_tent_banner_16",
+        "temporary": true,
+        "translation": [
+          85.5468,
+          285.55988,
+          -160.62466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36912,
+        "id": "in_ashl_tent_banner_07",
+        "temporary": true,
+        "translation": [
+          -136.19481,
+          289.10315,
+          -161.43231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36913,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          178.38068,
+          488.80914,
+          -175.52182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36914,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -221.59033,
+          486.9644,
+          -175.52443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36915,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -24.226091,
+          680.683,
+          -175.52182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36916,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -364.1387,
+          126.72037,
+          -184.5788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36917,
+        "id": "dark_64",
+        "temporary": true,
+        "translation": [
+          -0.91060996,
+          485.80664,
+          -251.094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Urshilaku, Yurta de Kurapli",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          -23,
+          337,
+          -264
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          121,
+          493,
+          -265
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -45,
+          643,
+          -266
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -137,
+          470,
+          -269
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYnQAAWAgAAAABAAAAAwACAgAzkxgAEg=="
+  }
+]

@@ -1,0 +1,816 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Ahemmusa, Yurta de Mamaea",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 146274,
+        "id": "mamaea",
+        "temporary": false,
+        "translation": [
+          4.332924,
+          632.52356,
+          -258.4447
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.283187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146275,
+        "id": "mabarrabael",
+        "temporary": false,
+        "translation": [
+          117.203514,
+          479.64282,
+          -258.27853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7999973
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146276,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          -32.65,
+          483.335,
+          -146.497
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            93861.7,
+            134396.08,
+            894.643
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.6528268
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146277,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          106.42143,
+          642.6826,
+          -197.70769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999995
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146278,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          119.224976,
+          579.3003,
+          -199.03952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999995
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146279,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -233.45567,
+          529.9613,
+          -248.57118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831877
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146280,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -222.5967,
+          405.8158,
+          -223.02515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2123895
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146281,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -211.15775,
+          343.06235,
+          -222.2863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000005
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146282,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          50.326694,
+          267.99686,
+          -247.1407
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146283,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          15.635292,
+          255.03021,
+          -232.62332
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146284,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          70.78371,
+          631.24023,
+          -201.75908
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146285,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          63.41167,
+          618.0448,
+          -201.24818
+        ],
+        "rotation": [
+          4.483186,
+          6.0824723,
+          1.4998276
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146286,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -93.81351,
+          264.0503,
+          -234.45915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831866
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146287,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -152.90388,
+          304.57532,
+          -238.67189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7000005
+        ],
+        "scale": 1.35,
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146288,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -150.12976,
+          303.2977,
+          -250.58516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999998
+        ],
+        "scale": 1.35,
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146289,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          136.144,
+          572.054,
+          -202.703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.700098
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146290,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          137.52711,
+          572.19836,
+          -202.13945
+        ],
+        "rotation": [
+          0.2,
+          6.282472,
+          3.3998275
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146291,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -96.38452,
+          672.50476,
+          -248.57118
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831878
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146292,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          151.7188,
+          402.7299,
+          -214.66708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999999
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146293,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          132.30795,
+          601.2478,
+          -188.43652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999981
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146294,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          133.57481,
+          345.7456,
+          -212.70386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146295,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          102.06388,
+          611.0679,
+          -185.52539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146296,
+        "id": "light_ashl_lantern_01",
+        "temporary": true,
+        "translation": [
+          -157.9101,
+          480.54556,
+          -91.89848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146297,
+        "id": "light_ashl_lantern_04",
+        "temporary": true,
+        "translation": [
+          62.26245,
+          392.6902,
+          -93.25405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146298,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          -32.650623,
+          483.33444,
+          -146.49753
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146299,
+        "id": "Furn_De_Firepit_01",
+        "temporary": true,
+        "translation": [
+          -45.88331,
+          473.44745,
+          -263.77814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146300,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          86.22879,
+          668.3535,
+          -238.78407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146301,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          106.7771,
+          600.7455,
+          -235.6161
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005159
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146302,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          167.26636,
+          556.62976,
+          -245.80818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146303,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          100.308334,
+          594.30554,
+          -250.80568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146304,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          -192.15376,
+          640.14355,
+          -214.80682
+        ],
+        "rotation": [
+          5.183186,
+          2.3000002,
+          1.900001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146305,
+        "id": "in_ashl_tent_banner_06",
+        "temporary": true,
+        "translation": [
+          -150.29166,
+          287.8669,
+          -155.9181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146306,
+        "id": "in_ashl_tent_banner_15",
+        "temporary": true,
+        "translation": [
+          72.23723,
+          286.05066,
+          -152.95433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146307,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -233.45213,
+          483.9394,
+          -169.26097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146308,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          167.44383,
+          488.29785,
+          -169.81387
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146309,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -38.50537,
+          679.04504,
+          -169.26048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146310,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          244.22263,
+          116.43276,
+          -269.19217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146311,
+        "id": "chest_01_v_potion_h_01",
+        "temporary": true,
+        "translation": [
+          21.582,
+          686.075,
+          -239.011
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2829642
+        ],
+        "owner": "mamaea",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 146312,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          -37.2064,
+          472.83194,
+          -247.68556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Ahemmusa, Yurta de Mamaea",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -80,
+          348,
+          -259
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          34,
+          358,
+          -258
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          90,
+          477,
+          -258
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -90,
+          600,
+          -259
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -171,
+          519,
+          -259
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          22,
+          564,
+          -259
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -162,
+          414,
+          -259
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYTQEA0A4AAAABAAAABgACBQAAAAQDAgAAAAAEAAAABQAvWYbKdyXrzMwG0AU="
+  }
+]

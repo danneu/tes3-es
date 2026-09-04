@@ -1,0 +1,994 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Erabenimsun, Yurta de Han-Ammu",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631720,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        15,
+        15,
+        15,
+        0
+      ],
+      "fog_color": [
+        40,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 98692,
+        "id": "han-ammu",
+        "temporary": false,
+        "translation": [
+          -104.6753,
+          596.1747,
+          -252.43489
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98693,
+        "id": "yantus",
+        "temporary": false,
+        "translation": [
+          118.75903,
+          607.6118,
+          -255.18987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98694,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          25.792,
+          470.745,
+          -142.578
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            109386.7,
+            -2780.8186,
+            630.8516
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.499385
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98695,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -11.306182,
+          627.20026,
+          -193.84113
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98696,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          43.878784,
+          650.983,
+          -195.12013
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999997
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98697,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          207.39143,
+          371.23022,
+          -244.6518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000018
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98698,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -169.877,
+          402.679,
+          -219.106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98699,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -148.9983,
+          341.61252,
+          -218.36691
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000005
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98700,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          108.76913,
+          255.40717,
+          -243.22131
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98701,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          74.07772,
+          242.44052,
+          -228.70393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98702,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -26.000082,
+          638.2843,
+          -197.83969
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98703,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -28.534342,
+          638.8639,
+          -197.3288
+        ],
+        "rotation": [
+          0.1,
+          6.0824723,
+          0.49982753
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98704,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -35.37108,
+          251.46059,
+          -230.53976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831866
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98705,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -190.37196,
+          464.85968,
+          -226.00243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000005
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98706,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -190.77252,
+          466.49524,
+          -247.46075
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98707,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -192.92102,
+          467.92023,
+          -236.88593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98708,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -102.770744,
+          291.4698,
+          -234.7525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7000005
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98709,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -99.99662,
+          290.19214,
+          -246.6658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999998
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98710,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          10.041514,
+          659.8305,
+          -182.76569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98711,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          36.15236,
+          673.1172,
+          -184.41887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98712,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          -17.052507,
+          660.5646,
+          -194.20424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98713,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          59.117977,
+          661.30444,
+          -198.78363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999997
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98714,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          61.125862,
+          661.83014,
+          -198.28386
+        ],
+        "rotation": [
+          5.883186,
+          6.0824723,
+          2.3998277
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98715,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          208.88722,
+          563.10925,
+          -244.6518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1831878
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98716,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          237.07309,
+          468.4405,
+          -235.42812
+        ],
+        "rotation": [
+          1.4901161e-08,
+          0.10000002,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98717,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          253.19246,
+          451.84576,
+          -249.14656
+        ],
+        "rotation": [
+          0.0,
+          0.10000002,
+          0.0
+        ],
+        "owner": "han-ammu",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98718,
+        "id": "light_ashl_lantern_07",
+        "temporary": true,
+        "translation": [
+          -68.83582,
+          383.89877,
+          -87.47361
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98719,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          25.791803,
+          470.74472,
+          -142.57816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98720,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          24.205866,
+          438.60977,
+          -190.24594
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98721,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -59.627586,
+          646.4141,
+          -235.70477
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98722,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          18.57082,
+          653.3896,
+          -231.69656
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98723,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          82.408936,
+          681.70026,
+          -241.8888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98724,
+        "id": "furn_ashl_bugbowl_03",
+        "temporary": true,
+        "translation": [
+          -174.12257,
+          550.1958,
+          -246.89137
+        ],
+        "rotation": [
+          3.2000005,
+          3.2000003,
+          1.4999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98725,
+        "id": "furn_ashl_bugbowl_02",
+        "temporary": true,
+        "translation": [
+          -155.24854,
+          620.11444,
+          -221.83307
+        ],
+        "rotation": [
+          1.8999999,
+          1.0999995,
+          5.0831842
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98726,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          -175.86058,
+          471.33432,
+          -166.03302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98727,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          226.91524,
+          475.9061,
+          -166.03302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98728,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          20.334286,
+          667.2625,
+          -166.03302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98729,
+        "id": "in_ashl_tent_banner_04",
+        "temporary": true,
+        "translation": [
+          -91.56621,
+          275.32236,
+          -152.10342
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98730,
+        "id": "in_ashl_tent_banner_13",
+        "temporary": true,
+        "translation": [
+          131.83298,
+          273.78058,
+          -151.07724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98731,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -216.55928,
+          145.97548,
+          -162.5097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98732,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          0.5147038,
+          644.0815,
+          -200.46176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "han-ammu",
+        "health_left": 0,
+        "object_count": 5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98733,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          3.8134289,
+          641.80554,
+          -200.93077
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "han-ammu",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98734,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          6.5920634,
+          426.35986,
+          -238.80035
+        ],
+        "rotation": [
+          6.0999985,
+          1.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98735,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          11.809088,
+          429.14932,
+          -246.23181
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98736,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          19.022362,
+          434.6496,
+          -239.73471
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98737,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          25.6899,
+          432.0319,
+          -233.08069
+        ],
+        "rotation": [
+          3.0999997,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98738,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          32.95273,
+          434.4531,
+          -236.13416
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          6.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98739,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          43.599022,
+          428.74048,
+          -245.38135
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.3831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 98740,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          28.18707,
+          446.65558,
+          -246.0133
+        ],
+        "rotation": [
+          0.10000001,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Erabenimsun, Yurta de Han-Ammu",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          28,
+          317,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          166,
+          493,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5,
+          568,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -101,
+          430,
+          -257
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          131,
+          384,
+          -254
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          86,
+          549,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -88,
+          520,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -63,
+          349,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYRQEAqBAAAAAEAAAABwUGBgABAgMAAwAAAAcAOoeAfLvMcKPdzLLLd1k5Ag=="
+  }
+]

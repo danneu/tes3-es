@@ -1,0 +1,834 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Urshilaku, Yurta de Ahasour",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1515584,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        64,
+        32,
+        23,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 36767,
+        "id": "ahasour",
+        "temporary": false,
+        "translation": [
+          168.89128,
+          502.84244,
+          -274.22037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36768,
+        "id": "senipu",
+        "temporary": false,
+        "translation": [
+          57.53998,
+          661.5709,
+          -274.3901
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36769,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          11.877,
+          506.285,
+          -165.488
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -26839.053,
+            150933.81,
+            787.237
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.183554
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36770,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          150.9488,
+          665.63257,
+          -216.69821
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999995
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36771,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          163.75235,
+          602.25024,
+          -218.03004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999995
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36772,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -188.9283,
+          552.91125,
+          -267.5617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831877
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36773,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -178.06932,
+          428.76578,
+          -242.01567
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2123895
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36774,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -166.63037,
+          366.01233,
+          -241.27682
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000005
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36775,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          94.854065,
+          290.94684,
+          -266.13123
+        ],
+        "rotation": [
+          1.3000005,
+          5.083186,
+          5.1831856
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36776,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          60.162663,
+          277.9802,
+          -251.61385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999999
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36777,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          107.93904,
+          640.9948,
+          -220.23871
+        ],
+        "rotation": [
+          4.483186,
+          6.0824723,
+          1.4998276
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36778,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          -53.82688,
+          294.68442,
+          -247.9178
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831609
+        ],
+        "scale": 1.3900001,
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36779,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -116.68581,
+          327.00946,
+          -257.6624
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7000005
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36780,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -113.91168,
+          325.73184,
+          -269.57568
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7999998
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36781,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          180.67133,
+          595.00366,
+          -221.69354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999993
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36782,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          182.05449,
+          595.1484,
+          -221.12997
+        ],
+        "rotation": [
+          0.2,
+          6.282472,
+          3.3998275
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36783,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -51.85715,
+          695.4548,
+          -267.5617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831878
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36784,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          196.24617,
+          425.67987,
+          -233.65761
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1999999
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36785,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          176.83533,
+          624.19775,
+          -207.42705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999981
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36786,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          178.10219,
+          368.6956,
+          -231.69438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36787,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          149.05835,
+          629.4134,
+          -204.51591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36788,
+        "id": "light_ashl_lantern_01",
+        "temporary": true,
+        "translation": [
+          7.443741,
+          394.9784,
+          -102.15188
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36789,
+        "id": "light_ashl_lantern_02",
+        "temporary": true,
+        "translation": [
+          -83.74874,
+          598.983,
+          -105.254005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36790,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          11.876748,
+          506.28442,
+          -165.48805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36791,
+        "id": "Furn_De_Firepit_01",
+        "temporary": true,
+        "translation": [
+          7.405942,
+          509.94724,
+          -282.89993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36792,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          130.75616,
+          691.30347,
+          -257.7746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36793,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          151.30447,
+          623.69543,
+          -254.60663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9005159
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36794,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          211.79373,
+          579.5797,
+          -264.7987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36795,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          143.79405,
+          623.67755,
+          -269.79355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36796,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          -147.62639,
+          663.09357,
+          -233.79735
+        ],
+        "rotation": [
+          5.183186,
+          2.3000002,
+          1.900001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36797,
+        "id": "in_ashl_tent_banner_06",
+        "temporary": true,
+        "translation": [
+          -105.76429,
+          310.8169,
+          -174.90863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36798,
+        "id": "in_ashl_tent_banner_15",
+        "temporary": true,
+        "translation": [
+          116.764595,
+          309.00064,
+          -171.94485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36799,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -188.92476,
+          506.88937,
+          -188.2515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36800,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          211.9712,
+          511.24783,
+          -188.8044
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36801,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          6.022,
+          701.995,
+          -188.251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36802,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -319.37332,
+          228.83237,
+          -197.8377
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36803,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          115.311,
+          654.19,
+          -221.52191
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "ahasour",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36804,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          15.386921,
+          499.67987,
+          -262.61835
+        ],
+        "rotation": [
+          2.8000002,
+          3.6999998,
+          4.5831885
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36805,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -9.25738,
+          499.01974,
+          -269.30853
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          3.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36806,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          11.21595,
+          514.2621,
+          -262.20438
+        ],
+        "rotation": [
+          6.183186,
+          2.6999996,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36807,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          2.636383,
+          501.82858,
+          -267.79007
+        ],
+        "rotation": [
+          0.10000002,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36808,
+        "id": "dark_64",
+        "temporary": true,
+        "translation": [
+          2.034264,
+          518.043,
+          -260.5283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Urshilaku, Yurta de Ahasour",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          14,
+          362,
+          -277
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -126,
+          484,
+          -280
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -10,
+          645,
+          -278
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          147,
+          501,
+          -277
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYnQAAWAgAAAABAAAAAwACAgAzkxgAEg=="
+  }
+]

@@ -1,0 +1,1184 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Urshilaku, Yurta de la Mujer Sabia",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2367260,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        28,
+        31,
+        36,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 37087,
+        "id": "nibani maesa",
+        "temporary": false,
+        "translation": [
+          92.269714,
+          242.08304,
+          -154.57655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37088,
+        "id": "in_ashl_door_01",
+        "temporary": false,
+        "translation": [
+          -32.0,
+          32.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -27096.371,
+            151332.86,
+            794.0764
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.3999014
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37089,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          214.83574,
+          -53.86439,
+          -153.51157
+        ],
+        "rotation": [
+          0.034906585,
+          0.06981317,
+          5.0485244
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37090,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -267.36343,
+          -60.263832,
+          -156.85597
+        ],
+        "rotation": [
+          0.034906585,
+          6.2308254,
+          4.4348817
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37091,
+        "id": "misc_com_iron_ladle",
+        "temporary": true,
+        "translation": [
+          -20.875309,
+          24.004637,
+          -147.87207
+        ],
+        "rotation": [
+          0.0,
+          6.0831857,
+          5.883186
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37092,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          193.108,
+          151.78754,
+          -152.52055
+        ],
+        "rotation": [
+          6.1959186,
+          0.034906585,
+          0.96474785
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37093,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          261.4308,
+          72.83511,
+          -158.41452
+        ],
+        "rotation": [
+          0.0,
+          0.09999943,
+          6.0831857
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37094,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          228.93126,
+          45.849106,
+          -148.19481
+        ],
+        "rotation": [
+          0.0,
+          0.19999942,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37095,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -86.91654,
+          287.83685,
+          -108.75881
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5663722
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37096,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -104.660225,
+          261.2472,
+          -98.53442
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37097,
+        "id": "potion_t_bug_musk_01",
+        "temporary": true,
+        "translation": [
+          -53.030003,
+          299.10614,
+          -105.70779
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831865
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37098,
+        "id": "ingred_crab_meat_01",
+        "temporary": true,
+        "translation": [
+          -3.841941,
+          277.0376,
+          -114.23247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37099,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -13.673557,
+          270.3355,
+          -111.012505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37100,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          -18.438559,
+          275.868,
+          -110.82862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37101,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          1.0909922,
+          265.99472,
+          -111.160545
+        ],
+        "rotation": [
+          0.30000004,
+          0.0,
+          0.40000007
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37102,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          8.358469,
+          267.66522,
+          -110.312096
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37103,
+        "id": "ingred_resin_01",
+        "temporary": true,
+        "translation": [
+          6.6487727,
+          287.64127,
+          -113.37452
+        ],
+        "rotation": [
+          6.1831856,
+          0.20000002,
+          0.0
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37104,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          -81.64587,
+          253.13354,
+          -114.32037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37105,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -308.06946,
+          60.430695,
+          -156.02792
+        ],
+        "rotation": [
+          6.1831856,
+          6.0831857,
+          0.0
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37106,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          -226.51712,
+          231.00418,
+          -144.273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37107,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -128.08972,
+          266.19855,
+          -112.8876
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9000003
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37108,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -126.864815,
+          245.0789,
+          -114.81169
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37109,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -128.187,
+          249.252,
+          -114.212
+        ],
+        "rotation": [
+          0.0,
+          6.2011547,
+          0.0
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37110,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -119.525986,
+          288.34622,
+          -111.623146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37111,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -276.9675,
+          36.776157,
+          -152.03973
+        ],
+        "rotation": [
+          6.1831856,
+          6.0831857,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37112,
+        "id": "light_ashl_lantern_01_512",
+        "temporary": true,
+        "translation": [
+          -31.467604,
+          -190.83621,
+          78.342125
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ],
+        "scale": 0.77000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37113,
+        "id": "urn_02_ingred",
+        "temporary": true,
+        "translation": [
+          -104.3249,
+          -277.43655,
+          -100.18168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8000005
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37114,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -142.14972,
+          -228.88509,
+          -124.64094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000004
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37115,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -206.16283,
+          -200.20303,
+          -133.93512
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          0.51681423
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37116,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -206.163,
+          -200.203,
+          -156.68022
+        ],
+        "rotation": [
+          6.1837015,
+          0.0,
+          0.60039324
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37117,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -206.16283,
+          -200.20303,
+          -145.82376
+        ],
+        "rotation": [
+          6.1831856,
+          0.0,
+          3.9999998
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37118,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -250.8936,
+          134.88475,
+          -154.06425
+        ],
+        "rotation": [
+          6.2308254,
+          6.2482786,
+          2.117895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37119,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          120.52548,
+          -188.71193,
+          -131.8375
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37120,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          77.71608,
+          -220.80792,
+          -131.44781
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37121,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          163.89479,
+          -169.32271,
+          -143.13182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831876
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37122,
+        "id": "urn_01_ingred",
+        "temporary": true,
+        "translation": [
+          47.6,
+          -266.359,
+          -108.076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.082399
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37123,
+        "id": "furn_ashl_chime_06",
+        "temporary": true,
+        "translation": [
+          -37.52049,
+          48.090843,
+          126.94954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.000001
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37124,
+        "id": "furn_ashl_chime_05",
+        "temporary": true,
+        "translation": [
+          -26.846632,
+          47.20022,
+          125.92024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000009
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37125,
+        "id": "furn_ashl_chime_04",
+        "temporary": true,
+        "translation": [
+          -21.573195,
+          39.26273,
+          125.03841
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5000005
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37126,
+        "id": "furn_ashl_chime_07",
+        "temporary": true,
+        "translation": [
+          -42.17089,
+          38.809605,
+          129.94366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37127,
+        "id": "furn_ashl_chime_08",
+        "temporary": true,
+        "translation": [
+          -33.098614,
+          33.700294,
+          133.64581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000013
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37128,
+        "id": "furn_ashl_chime_01",
+        "temporary": true,
+        "translation": [
+          -40.038067,
+          26.731546,
+          124.406586
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37129,
+        "id": "furn_ashl_chime_02",
+        "temporary": true,
+        "translation": [
+          -31.489239,
+          24.21592,
+          124.32065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1000013
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37130,
+        "id": "furn_ashl_chime_03",
+        "temporary": true,
+        "translation": [
+          -23.86421,
+          29.247173,
+          124.034515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000012
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37131,
+        "id": "in_ashl_tent_05",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          32.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37132,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          -22.723755,
+          30.972439,
+          -104.223366
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37133,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          -56.02595,
+          272.83398,
+          -147.65202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37134,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          5.5981936,
+          107.88573,
+          -162.08185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37135,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -169.568,
+          251.207,
+          -149.903
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37136,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -99.867874,
+          -14.084946,
+          -162.08185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.383187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37137,
+        "id": "furn_com_cauldron_01",
+        "temporary": true,
+        "translation": [
+          -22.511848,
+          22.660448,
+          -125.08485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37138,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -4.238308,
+          278.94363,
+          -109.2231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37139,
+        "id": "furn_de_ashl_post",
+        "temporary": true,
+        "translation": [
+          -31.520374,
+          -236.26114,
+          71.44261
+        ],
+        "rotation": [
+          1.0297443,
+          0.0,
+          6.1348324
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37140,
+        "id": "furn_ashl_chimes_01",
+        "temporary": true,
+        "translation": [
+          -31.56541,
+          36.99717,
+          170.5638
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37141,
+        "id": "index_valen",
+        "temporary": true,
+        "translation": [
+          -82.02439,
+          252.30568,
+          -113.24933
+        ],
+        "rotation": [
+          0.0,
+          4.8171086,
+          5.2831116
+        ],
+        "owner": "nibani maesa",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37142,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -296.83,
+          -381.05307,
+          163.03326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37143,
+        "id": "dark_64",
+        "temporary": true,
+        "translation": [
+          -19.026869,
+          32.02245,
+          -154.45996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37144,
+        "id": "apparatus_m_mortar_01",
+        "temporary": true,
+        "translation": [
+          -50.397133,
+          268.3393,
+          -114.46279
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nibani maesa",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 37145,
+        "id": "Sound_Ashl_Chimes",
+        "temporary": true,
+        "translation": [
+          -31.655437,
+          36.633804,
+          94.276825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Urshilaku, Yurta de la Mujer Sabia",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -19,
+          -187,
+          -162
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          150,
+          -85,
+          -162
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          143,
+          98,
+          -165
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          42,
+          186,
+          -166
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -136,
+          170,
+          -160
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -226,
+          58,
+          -169
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -175,
+          -126,
+          -163
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYFQEAkA4AAAABAAAABgACAwQFBQAAAAYASxEA+UBmL1lm5jsAJA=="
+  }
+]

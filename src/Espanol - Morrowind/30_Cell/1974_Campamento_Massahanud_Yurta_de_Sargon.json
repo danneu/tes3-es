@@ -1,0 +1,703 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Massahanud, Yurta de Sargon",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631720,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        77,
+        77,
+        77,
+        0
+      ],
+      "sunlight_color": [
+        23,
+        23,
+        23,
+        0
+      ],
+      "fog_color": [
+        40,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 87719,
+        "id": "sargon santumatus",
+        "temporary": false,
+        "translation": [
+          4063.5051,
+          4154.8867,
+          15718.189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87720,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          4160.0,
+          4096.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            109066.234,
+            70085.6,
+            1338.3967
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.5831847
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87721,
+        "id": "light_ashl_lantern_07",
+        "temporary": true,
+        "translation": [
+          4205.132,
+          4059.132,
+          15891.173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87722,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          4264.276,
+          4138.0444,
+          15706.539
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4123893
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87723,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          4179.2676,
+          4203.4224,
+          15712.132
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87724,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          4013.999,
+          3960.466,
+          15775.436
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87725,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          3947.158,
+          4125.2295,
+          15700.828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87726,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3951.5693,
+          4170.699,
+          15702.416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87727,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          3951.9507,
+          4148.6904,
+          15713.346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000001
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87728,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          4010.8567,
+          4003.969,
+          15758.852
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831851
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87729,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          4006.4026,
+          3983.0898,
+          15764.162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87730,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          4017.6333,
+          4001.0632,
+          15760.191
+        ],
+        "rotation": [
+          0.4,
+          6.1831856,
+          3.6831875
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87731,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          4020.6487,
+          4247.9727,
+          15746.134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 0.83000004,
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87732,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          4106.087,
+          4291.733,
+          15730.424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999995
+        ],
+        "scale": 0.76000005,
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87733,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          4065.3674,
+          4266.119,
+          15739.794
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "scale": 0.83000004,
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87734,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          4319.174,
+          3951.4636,
+          15727.868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831874
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87735,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          4016.789,
+          3917.0615,
+          15729.21
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.333185
+        ],
+        "scale": 0.76000005,
+        "owner": "abassel asserbassalit",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87736,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          4163.9014,
+          4111.287,
+          15703.129
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.612389
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87737,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          4278.0474,
+          4278.3164,
+          15731.612
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87738,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          3999.5361,
+          3993.1013,
+          15726.491
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87739,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          4032.2256,
+          4007.8352,
+          15709.917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87740,
+        "id": "in_ashl_tent_banner_08",
+        "temporary": true,
+        "translation": [
+          4154.793,
+          4293.0225,
+          15784.255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87741,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          3959.2341,
+          4098.4897,
+          15787.621
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87742,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          4362.1094,
+          4101.358,
+          15784.249
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87743,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          4160.0,
+          4096.0,
+          15808.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87744,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4712.5317,
+          4161.156,
+          15844.195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87745,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          4039.4746,
+          3890.5837,
+          15720.561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87746,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4330.8833,
+          4005.3528,
+          15718.127
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.17500001
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87747,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          4362.5337,
+          3989.3533,
+          15722.685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87748,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          4015.845,
+          3973.2183,
+          15757.483
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87749,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          4017.5435,
+          3978.611,
+          15757.878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ],
+        "owner": "abassel asserbassalit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 87750,
+        "id": "furn_ashl_bugbowl_03",
+        "temporary": true,
+        "translation": [
+          4377.3457,
+          4052.3215,
+          15704.49
+        ],
+        "rotation": [
+          3.1999993,
+          6.0831857,
+          4.7831864
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Massahanud, Yurta de Sargon",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          4176,
+          3939,
+          15697
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4085,
+          4042,
+          15696
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4047,
+          4168,
+          15698
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4204,
+          4262,
+          15697
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4304,
+          4178,
+          15696
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4289,
+          4070,
+          15698
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4187,
+          4112,
+          15695
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      }
+    ],
+    "connections": "KLUv/QBY1QEAFAIYAAAABQAAAAEAAAAGAAIBAAAAAwIAAAAEAwABAwUAAAAKADuzPJUHbOy0AyGuyhdkDbK+ZHYASg=="
+  }
+]

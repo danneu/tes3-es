@@ -1,0 +1,932 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Zainab, Yurta de Tussi",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        0,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        75,
+        75,
+        75,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 25938,
+        "id": "tussi",
+        "temporary": false,
+        "translation": [
+          -150.53099,
+          536.44867,
+          -243.18092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25939,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          1.899,
+          504.722,
+          -143.8
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            78351.016,
+            83962.664,
+            1009.659
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.2307515
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25940,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -190.78848,
+          422.9308,
+          -187.67563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.799508
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25941,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -129.36511,
+          661.08435,
+          -245.07782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583187
+        ],
+        "owner_faction": "Ashlanders",
+        "owner_faction_rank": 0,
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25942,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          101.206924,
+          355.9866,
+          -219.30995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.012388
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25943,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          54.631096,
+          324.59012,
+          -218.08267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25944,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -106.616936,
+          294.38956,
+          -242.55507
+        ],
+        "rotation": [
+          1.3000005,
+          1.183187,
+          4.583187
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25945,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -67.477715,
+          280.6519,
+          -226.11914
+        ],
+        "rotation": [
+          4.7683716e-07,
+          5.983186,
+          0.1999999
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25946,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          179.35147,
+          640.0786,
+          -224.54704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.083187
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25947,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          63.88624,
+          720.34814,
+          -233.45284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3000004
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25948,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -174.36304,
+          441.47098,
+          -192.84697
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6999993
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25949,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -174.15912,
+          440.01425,
+          -192.04454
+        ],
+        "rotation": [
+          0.2,
+          6.282472,
+          3.3998275
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25950,
+        "id": "urn_04",
+        "temporary": true,
+        "translation": [
+          178.01953,
+          596.46436,
+          -211.49571
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.49999997
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25951,
+        "id": "light_de_candle_09_64",
+        "temporary": true,
+        "translation": [
+          -163.88416,
+          413.72696,
+          -175.47246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25952,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -50.63138,
+          275.9777,
+          -223.05585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1999999
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25953,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -175.29346,
+          391.67178,
+          -177.36198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25954,
+        "id": "urn_01_ingred",
+        "temporary": true,
+        "translation": [
+          186.134,
+          477.327,
+          -206.015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7994344
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25955,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          181.13623,
+          538.92505,
+          -197.52899
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25956,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          66.93893,
+          720.2516,
+          -246.31877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3999997
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25957,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          145.76376,
+          686.9724,
+          -220.46294
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.39999992
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25958,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          137.16623,
+          685.1952,
+          -242.58833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999998
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25959,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          137.16623,
+          685.1952,
+          -230.14688
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8999999
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25960,
+        "id": "misc_com_basket_01",
+        "temporary": true,
+        "translation": [
+          -140.17934,
+          375.70792,
+          -186.31355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25961,
+        "id": "light_ashl_lantern_06",
+        "temporary": true,
+        "translation": [
+          -0.46430543,
+          610.08344,
+          -82.06081
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25962,
+        "id": "light_ashl_lantern_01",
+        "temporary": true,
+        "translation": [
+          -2.8173707,
+          394.74014,
+          -86.54894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25963,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          1.8990364,
+          504.72244,
+          -143.80019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25964,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          30.930902,
+          521.3041,
+          -200.04411
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25965,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -121.805305,
+          338.02094,
+          -234.16937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25966,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          186.03687,
+          423.63754,
+          -246.7606
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25967,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -157.61404,
+          402.32306,
+          -225.93379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.326671
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25968,
+        "id": "in_ashl_tent_banner_12",
+        "temporary": true,
+        "translation": [
+          108.39702,
+          309.27737,
+          -149.17795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25969,
+        "id": "in_ashl_tent_banner_02",
+        "temporary": true,
+        "translation": [
+          -114.50187,
+          310.29105,
+          -149.48175
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25970,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          201.95026,
+          511.27597,
+          -165.48862
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25971,
+        "id": "in_ashl_tent_banner_03",
+        "temporary": true,
+        "translation": [
+          -198.90305,
+          505.21707,
+          -165.48857
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25972,
+        "id": "in_ashl_tent_banner_01",
+        "temporary": true,
+        "translation": [
+          -6.1450424,
+          700.1719,
+          -167.23195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25973,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -207.26103,
+          469.13412,
+          -239.3076
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25974,
+        "id": "furn_ashl_bugbowl",
+        "temporary": true,
+        "translation": [
+          -21.549603,
+          723.02747,
+          -248.66711
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25975,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          179.18787,
+          140.89188,
+          -225.38982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.983185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25976,
+        "id": "chest_01_v_potion_h_01",
+        "temporary": true,
+        "translation": [
+          -158.3,
+          399.361,
+          -240.088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2007865
+        ],
+        "owner": "tussi",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 75
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25977,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          19.599638,
+          520.60535,
+          -251.07033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25978,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          14.382616,
+          517.81586,
+          -243.63889
+        ],
+        "rotation": [
+          6.0999985,
+          1.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25979,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          26.812918,
+          526.1055,
+          -244.57323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25980,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          35.97765,
+          538.1115,
+          -250.85184
+        ],
+        "rotation": [
+          0.10000001,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25981,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          51.38959,
+          520.1965,
+          -250.21988
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.3831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25982,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          33.480473,
+          523.4878,
+          -237.9192
+        ],
+        "rotation": [
+          3.0999997,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 25983,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          40.74331,
+          525.90906,
+          -240.97269
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          6.083186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Zainab, Yurta de Tussi",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -1,
+          377,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          129,
+          528,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -95,
+          543,
+          -259
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -23,
+          637,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          100,
+          437,
+          -255
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -73,
+          445,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          91,
+          624,
+          -256
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYXQEA4A4AAAAEAAAABQYAAAADAgAAAAABAQAAAAMAAAAFADcHpFwFmc3Mb1mRAw=="
+  }
+]

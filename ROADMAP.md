@@ -22,9 +22,13 @@ Mechanical, no style judgment. Shrinks noise for every later pass.
       the corrected text still resolve (`scripts/rename_topic.py`)
 - [x] Hand-check the nofix records for accidental typos among the
       deliberate ones
-- [ ] Rename Cell "Vivec, Sala del Alfafero de San Delyn" (Alfarero);
-      cell names are ids, so references must be updated too
-- [ ] Decide "yurt" -> "yurta" (touches Cell names; a term decision)
+- [x] Renamed Cell "Vivec, Sala del Alfafero de San Delyn" to "Alfarero"
+      with `scripts/rename_cell.py`, which also fixed its door destination
+      and path grid
+- [x] Decided "yurt" -> "yurta": 54 Cell names renamed with
+      `rename_cell.py --map` (doors, path grids and the cell literals in
+      scripts and result scripts followed), plus 74 text uses replaced from
+      `scratch/20260903-yurta-fixes.tsv`; term recorded in `glossary.tsv`
 - [x] Done: `just spell` reports zero unallowed words
 
 ## 2. Correctness: translation errors

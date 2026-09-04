@@ -1,0 +1,901 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Elanius, Yurta de Yapal",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2961975,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        53,
+        40,
+        28,
+        0
+      ],
+      "sunlight_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "fog_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 97273,
+        "id": "yapal esatliballit",
+        "temporary": false,
+        "translation": [
+          197.81325,
+          4.1822815,
+          -90.73982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97274,
+        "id": "in_ashl_door_02",
+        "temporary": false,
+        "translation": [
+          64.43,
+          -18.053,
+          -3.732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3002703
+        ],
+        "destination": {
+          "translation": [
+            86155.28,
+            63565.363,
+            1120.2356
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.483186
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97275,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -56.661808,
+          -164.77171,
+          -43.713326
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97276,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          77.498505,
+          -222.67896,
+          -103.52892
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2331862
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97277,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -25.04143,
+          -184.18552,
+          -32.667263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000004
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97278,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -41.567074,
+          -146.24777,
+          -48.703674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2663703
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97279,
+        "id": "light_ashl_lantern_06",
+        "temporary": true,
+        "translation": [
+          63.29799,
+          -15.393188,
+          153.61627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97280,
+        "id": "light_de_candle_01",
+        "temporary": true,
+        "translation": [
+          279.92697,
+          -62.388668,
+          -92.9846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97281,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          -67.32318,
+          -149.2096,
+          -47.53709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8663692
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97282,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -99.18631,
+          -165.29161,
+          -44.64913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97283,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -94.35533,
+          -162.17953,
+          -50.263027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831844
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97284,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -92.74344,
+          -164.7328,
+          -40.813114
+        ],
+        "rotation": [
+          0.4,
+          5.983186,
+          5.883185
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97285,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -96.16141,
+          -153.74342,
+          -39.848488
+        ],
+        "rotation": [
+          0.4,
+          5.983186,
+          2.9831862
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97286,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -30.983837,
+          -156.99118,
+          -49.24466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97287,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -55.510616,
+          -135.40305,
+          -49.895763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97288,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          129.40164,
+          198.07475,
+          -75.20914
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183184
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97289,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          176.76746,
+          174.56244,
+          -73.98666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.958185
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97290,
+        "id": "crate_01_de_weapons",
+        "temporary": true,
+        "translation": [
+          71.36531,
+          184.02518,
+          -83.02923
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97291,
+        "id": "chest_small_02_gold_10",
+        "temporary": true,
+        "translation": [
+          85.68974,
+          177.39777,
+          -44.729233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 10
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97292,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          -95.91403,
+          99.2713,
+          -55.33763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97293,
+        "id": "urn_01_ingred",
+        "temporary": true,
+        "translation": [
+          -59.775578,
+          137.36937,
+          -72.42592
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8999994
+        ],
+        "scale": 0.81000006,
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97294,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -12.778997,
+          154.76569,
+          -70.1273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.900887
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97295,
+        "id": "in_ashl_tent_02",
+        "temporary": true,
+        "translation": [
+          64.42969,
+          -18.052956,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97296,
+        "id": "in_ashl_tent_banner_07",
+        "temporary": true,
+        "translation": [
+          -153.33963,
+          44.765186,
+          -8.220341
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97297,
+        "id": "in_ashl_tent_banner_10",
+        "temporary": true,
+        "translation": [
+          13.371515,
+          178.26508,
+          -21.43693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97298,
+        "id": "in_ashl_tent_banner_10",
+        "temporary": true,
+        "translation": [
+          251.78333,
+          41.890553,
+          -22.732704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8707957
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97299,
+        "id": "in_ashl_tent_banner_10",
+        "temporary": true,
+        "translation": [
+          122.51335,
+          -209.63472,
+          -24.838745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.4415917
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97300,
+        "id": "furn_de_ex_table_02",
+        "temporary": true,
+        "translation": [
+          -54.00091,
+          -167.75047,
+          -81.85822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97301,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -39.45229,
+          -150.90761,
+          -94.52166
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97302,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          560.82275,
+          -4.633343,
+          2.0424504
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97303,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          258.0991,
+          36.308903,
+          -101.83444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999997
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97304,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          228.09102,
+          -143.10738,
+          -99.51153
+        ],
+        "rotation": [
+          0.04712389,
+          0.04712389,
+          5.365142
+        ],
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97305,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          213.38916,
+          160.16751,
+          -87.94782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5749998
+        ],
+        "scale": 1.08,
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97306,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          12.365601,
+          123.45765,
+          -87.94782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0999999
+        ],
+        "scale": 1.1600001,
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97307,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -30.536139,
+          117.97312,
+          -87.94782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.775
+        ],
+        "scale": 1.08,
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97308,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          142.98297,
+          163.30977,
+          -87.94782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5
+        ],
+        "scale": 1.08,
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97309,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -43.930275,
+          -178.88023,
+          -33.50955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2415926
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97310,
+        "id": "Furn_De_Firepit_01",
+        "temporary": true,
+        "translation": [
+          67.61044,
+          -16.227085,
+          -118.02237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97311,
+        "id": "Flame Light_64",
+        "temporary": true,
+        "translation": [
+          72.68766,
+          -13.427719,
+          -103.319664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97312,
+        "id": "furn_de_minercave_grill_01",
+        "temporary": true,
+        "translation": [
+          69.1688,
+          -19.417086,
+          -109.62165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97313,
+        "id": "ingred_hound_meat_01",
+        "temporary": true,
+        "translation": [
+          70.51518,
+          -33.614323,
+          -103.26642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3000007
+        ],
+        "scale": 1.1400001,
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97314,
+        "id": "ingred_hound_meat_01",
+        "temporary": true,
+        "translation": [
+          77.494736,
+          -10.670551,
+          -103.26642
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3000007
+        ],
+        "scale": 1.1400001,
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 97315,
+        "id": "ingred_hound_meat_01",
+        "temporary": true,
+        "translation": [
+          63.238155,
+          -13.23703,
+          -103.626526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 1.1400001,
+        "owner": "yapal esatliballit",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Elanius, Yurta de Yapal",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          -57,
+          -51,
+          -113
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          49,
+          -121,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          177,
+          18,
+          -113
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          90,
+          91,
+          -110
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -41,
+          45,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          162,
+          -89,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYNQEAyAwAAAAEAAAAAQAFAAAAAwIAAQAAAAIAAAAEADez/Mx3JesBIAE="
+  }
+]

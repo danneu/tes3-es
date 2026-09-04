@@ -1,0 +1,1020 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Campamento Kaushtababi, Yurta de Adibael",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3289650,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        50,
+        50,
+        50,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 78464,
+        "id": "adibael hainnabibi",
+        "temporary": false,
+        "translation": [
+          168.31459,
+          -95.44275,
+          -159.06093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78465,
+        "id": "assurdan serdimapal",
+        "temporary": false,
+        "translation": [
+          -259.59427,
+          109.72988,
+          -156.45337
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2749994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78466,
+        "id": "in_ashl_door_01",
+        "temporary": false,
+        "translation": [
+          -27.635029,
+          -28.337046,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "destination": {
+          "translation": [
+            110395.375,
+            -72924.695,
+            1079.31
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.8833575
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78467,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          38.060795,
+          211.14738,
+          -91.90427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78468,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          160.98602,
+          -143.23259,
+          -161.45245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78469,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -25.799938,
+          218.25148,
+          -91.69889
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78470,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          187.78934,
+          58.814384,
+          -132.90831
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78471,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -5.568413,
+          194.9469,
+          -97.26157
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78472,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          46.8165,
+          185.32346,
+          -97.263374
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78473,
+        "id": "de_p_chest_02_adibael",
+        "temporary": true,
+        "translation": [
+          228.494,
+          -92.57,
+          -147.75912
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.733112
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 100,
+        "key": "key_adibael"
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78474,
+        "id": "com_chest_02_gold_25",
+        "temporary": true,
+        "translation": [
+          -122.839005,
+          224.3275,
+          -144.34543
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083185
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78475,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -143.43732,
+          -19.307165,
+          -138.063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883505
+        ],
+        "scale": 0.77000004,
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78476,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          -113.529396,
+          16.149305,
+          -127.4356
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "scale": 0.93000007,
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78477,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          66.18631,
+          210.80652,
+          -82.664825
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58539814
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78478,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          13.954522,
+          217.79765,
+          -80.79693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78479,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -308.61334,
+          39.05548,
+          -155.36507
+        ],
+        "rotation": [
+          0.1,
+          6.0831857,
+          4.7831845
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78480,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -316.54132,
+          42.51194,
+          -143.56381
+        ],
+        "rotation": [
+          0.0,
+          0.10000049,
+          1.8831861
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78481,
+        "id": "Com_Sack_02_Gold_05",
+        "temporary": true,
+        "translation": [
+          19.565557,
+          -298.19946,
+          -139.1256
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.31681186
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78482,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -36.487225,
+          -305.9799,
+          -156.7681
+        ],
+        "rotation": [
+          0.0,
+          0.10000002,
+          0.19999942
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78483,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          -286.76242,
+          -205.81908,
+          -107.448814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78484,
+        "id": "in_ashl_tent_01",
+        "temporary": true,
+        "translation": [
+          -27.635029,
+          -28.337046,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78485,
+        "id": "furn_de_firepit",
+        "temporary": true,
+        "translation": [
+          -21.592117,
+          -20.567,
+          -106.14603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3999975
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78486,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          10.985702,
+          211.33963,
+          -131.67792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78487,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          32.24845,
+          176.02667,
+          -149.171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78488,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -29.286186,
+          195.89984,
+          -147.41905
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78489,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -281.43253,
+          -206.2249,
+          -143.33704
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78490,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          161.92984,
+          -207.59795,
+          -152.54842
+        ],
+        "rotation": [
+          0.09999971,
+          0.049999714,
+          5.508185
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78491,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -96.59845,
+          191.71593,
+          -146.66815
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5915926
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78492,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -181.06052,
+          214.34402,
+          -145.98453
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3165927
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78493,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          232.50334,
+          -78.43225,
+          -116.06675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5999996
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78494,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          231.97829,
+          -110.252655,
+          -114.042435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.533186
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78495,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          228.77402,
+          -94.46048,
+          -114.042435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78496,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          124.36199,
+          197.96721,
+          -143.65762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.783186
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78497,
+        "id": "com_sack_02_pos",
+        "temporary": true,
+        "translation": [
+          158.65762,
+          176.72894,
+          -147.10933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.358186
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78498,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -515.14716,
+          -62.688313,
+          -5.3382263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78499,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          65.42604,
+          185.0042,
+          -98.29012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78500,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -4.922994,
+          194.22911,
+          -96.27717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78501,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          30.834055,
+          189.29091,
+          -97.45646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78502,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -22.726412,
+          198.9397,
+          -97.45646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78503,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          165.9327,
+          121.63394,
+          -129.34155
+        ],
+        "rotation": [
+          6.0831857,
+          6.1831856,
+          1.4000001
+        ],
+        "owner": "adibael hainnabibi",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78504,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -31.880796,
+          -26.187922,
+          -159.20497
+        ],
+        "rotation": [
+          6.0999985,
+          1.0,
+          2.7000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78505,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -26.66377,
+          -23.398462,
+          -166.6364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78506,
+        "id": "furn_log_03",
+        "temporary": true,
+        "translation": [
+          -19.450495,
+          -17.898188,
+          -160.1393
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78507,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -12.782965,
+          -20.515896,
+          -153.48528
+        ],
+        "rotation": [
+          3.0999997,
+          0.0,
+          0.10000048
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78508,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          -5.520123,
+          -18.09469,
+          -156.53877
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          6.083186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78509,
+        "id": "furn_log_04",
+        "temporary": true,
+        "translation": [
+          5.1261683,
+          -23.807306,
+          -165.78593
+        ],
+        "rotation": [
+          0.1,
+          0.0,
+          3.3831866
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78510,
+        "id": "furn_log_02",
+        "temporary": true,
+        "translation": [
+          -10.285787,
+          -5.8922076,
+          -166.4179
+        ],
+        "rotation": [
+          0.10000001,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 78511,
+        "id": "Light_Fire_NoSmoke",
+        "temporary": true,
+        "translation": [
+          -15.013765,
+          -24.903772,
+          -190.82864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Campamento Kaushtababi, Yurta de Adibael",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 0,
+      "point_count": 12
+    },
+    "points": [
+      {
+        "location": [
+          -235,
+          112,
+          -165
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -210,
+          -250,
+          -165
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -121,
+          109,
+          -166
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -7,
+          116,
+          -162
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          34,
+          -201,
+          -158
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          125,
+          -9,
+          -167
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          82,
+          53,
+          -169
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -229,
+          -11,
+          -166
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -204,
+          -130,
+          -169
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -63,
+          -214,
+          -167
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          107,
+          -114,
+          -165
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          125,
+          -213,
+          -148
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYpQIANAMgAAAAAgAAAAcAAAAIAAAACQADAgAAAAYAAAAFCgAAAAsAAAAECgUIAAAAAQkEBAoAAAAMAEcg8DTfGDJ7ZTFE1idMZHXvqcx2Zvkzy5tZGEAY"
+  }
+]
