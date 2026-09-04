@@ -12,6 +12,7 @@
         default = pkgs.mkShell {
           packages = with pkgs; [
             just
+            jq
             python3
             hunspell
             hunspellDicts.es-es
