@@ -84,6 +84,16 @@ align:
         --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \
         --es src/*/
 
+# Show the English and Spanish text of one record: `just en [<type>] <id>`.
+# Builds tmp/aligned.tsv first if it is not there yet.
+en a b="":
+    @[ -f "{{tmp}}/aligned.tsv" ] || just align
+    @if [ -n "{{b}}" ]; then \
+        python3 scripts/en.py "{{tmp}}/aligned.tsv" "{{a}}" "{{b}}"; \
+    else \
+        python3 scripts/en.py "{{tmp}}/aligned.tsv" "{{a}}"; \
+    fi
+
 # List English names with more than one Spanish rendering (glossary candidates)
 glossary-candidates: align
     python3 scripts/glossary.py candidates "{{tmp}}/aligned.tsv"

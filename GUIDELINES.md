@@ -62,8 +62,10 @@ match the majority usage in `src/`; `just align` and `grep` on
 ## Workflow for a fix
 
 1. `just find "phrase seen in game"` to locate the record.
-2. Edit the Spanish field in `src/`.
-3. If the change is a term choice, add or update the line in `glossary.tsv`
+2. `just en <type> <id>` to read the English before changing a line.
+3. Edit the Spanish field in `src/`. Leave a `"_note"` on the record when the
+   choice is not obvious from the text; `just build` strips it.
+4. If the change is a term choice, add or update the line in `glossary.tsv`
    and run `just lint` to find the other records that use the old form.
-4. `just build`, relaunch OpenMW, verify.
-5. Commit with a message naming the record type and id or topic.
+5. `just build`, relaunch OpenMW, verify.
+6. Commit with a message naming the record type and id or topic.

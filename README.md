@@ -25,6 +25,12 @@ untouched upstream plugins live in `original/`.
 
 The `NN_` and `SSSS_` prefixes preserve record order. Do not rename files.
 
+Any record may carry a `"_note"` key holding a translator's rationale -- why a
+term was chosen, or that a misspelling is deliberate. `just build` strips every
+key starting with `_` while joining, so a note never reaches the plugin, and it
+is free-form text for people, not something the scripts read. Notes live only in
+`src/`, so `just unpack` (which overwrites `src/` from `original/`) drops them.
+
 ## Workflow
 
     just setup       # once: builds tes3conv into tools/ (needs cargo)
@@ -37,15 +43,18 @@ The `NN_` and `SSSS_` prefixes preserve record order. Do not rename files.
 ## Consistency tools
 
     just align                # tmp/aligned.tsv: English vs Spanish, one row per field
+    just en [<type>] <id>     # English and Spanish text of one record, field by field
     just glossary-candidates  # English names with more than one Spanish rendering
     just lint                 # records that disagree with glossary.tsv
     just spell                # hunspell es_ES report -> tmp/spell.tsv (needs nix develop)
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     python3 scripts/rename_topic.py "old topic" "new topic" src/*/
 
-`align` needs the English masters; it reads them from `$MW_DATA`, which
-defaults to the GOG install path in the justfile. `glossary.tsv` holds the
-decided terms (format documented in `scripts/glossary.py`), and
+`en` reads `tmp/aligned.tsv` and runs `just align` first if it is missing;
+type and id are matched case-insensitively, and with the type left out every
+record with that id is shown. `align` needs the English masters; it reads
+them from `$MW_DATA`, which defaults to the GOG install path in the
+justfile. `glossary.tsv` holds the decided terms (format documented in `scripts/glossary.py`), and
 `GUIDELINES.md` the style conventions. `spell-allow.txt` lists words the
 spellchecker accepts and `spell-nofix.txt` records with deliberate
 misspellings that no scripted pass may edit; both carry a reason per line. `ROADMAP.md` lists the work passes

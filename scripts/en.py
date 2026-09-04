@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Print the English and Spanish text of one record, side by side.
+
+Usage:
+    en.py <aligned.tsv> [<type>] <id>
+
+Reads the table written by align.py (columns type, id, field, en, es) and
+prints one block per matching record:
+
+    DialogueInfo 2039573792836428252
+    text
+      en: ...
+      es: ...
+
+<type> and <id> are matched case-insensitively; with <type> omitted every
+record with that id is printed. Exits non-zero if nothing matches.
+"""
+
+import sys
+
+
+def unesc(s):
+    """Reverse align.py's esc(): \\n \\r \\t \\\\ back to the real characters."""
+    out = []
+    i = 0
+    codes = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\"}
+    while i < len(s):
+        c = s[i]
+        if c == "\\" and i + 1 < len(s) and s[i + 1] in codes:
+            out.append(codes[s[i + 1]])
+            i += 2
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def main(argv):
+    if len(argv) == 3:
+        tsv, want_type, want_id = argv[1], None, argv[2]
+    elif len(argv) == 4:
+        tsv, want_type, want_id = argv[1], argv[2].lower(), argv[3]
+    else:
+        sys.exit(__doc__)
+    want_id = want_id.lower()
+
+    try:
+        f = open(tsv, encoding="utf-8")
+    except OSError as e:
+        sys.exit(f"en: {e}\nen: run `just align` first")
+
+    rows = []
+    with f:
+        next(f, None)  # header
+        for line in f:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) != 5:
+                continue
+            rtype, rid, field, en, es = parts
+            if rid.lower() != want_id:
+                continue
+            if want_type is not None and rtype.lower() != want_type:
+                continue
+            rows.append((rtype, rid, field, en, es))
+
+    if not rows:
+        what = f"{want_type} {want_id}" if want_type else want_id
+        sys.exit(f"en: no record matching {what} in {tsv}")
+
+    last = None
+    for rtype, rid, field, en, es in rows:
+        if (rtype, rid) != last:
+            if last is not None:
+                print()
+            print(f"{rtype} {rid}")
+            last = (rtype, rid)
+        print(field)
+        print(f"  en: {unesc(en)}")
+        print(f"  es: {unesc(es)}")
+
+
+if __name__ == "__main__":
+    main(sys.argv)

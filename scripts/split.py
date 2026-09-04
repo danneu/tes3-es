@@ -11,6 +11,10 @@ Layout of the output directory (one per plugin):
 The two-digit NN prefix and four-digit SSSS prefix preserve the original
 record order so that `join` reproduces the same sequence.
 
+A record may carry extra keys whose name starts with "_" (for example
+"_note", a translator's rationale). They are editor-only: `split` never
+writes them and `join` strips them, so they never reach tes3conv.
+
 Usage:
     split.py split  <in.json>  <out_dir>
     split.py join   <in_dir>   <out.json>
@@ -41,9 +45,19 @@ def safe_name(s: str) -> str:
     return s[:60] or "_"
 
 
+def strip_private(obj: Any) -> Any:
+    """Drop every key starting with "_" (editor-only notes), recursively."""
+    if isinstance(obj, dict):
+        return {k: strip_private(v) for k, v in obj.items()
+                if not (isinstance(k, str) and k.startswith("_"))}
+    if isinstance(obj, list):
+        return [strip_private(v) for v in obj]
+    return obj
+
+
 def dump(obj: Any, path: str) -> None:
     with open(path, "w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=2, ensure_ascii=False)
+        json.dump(strip_private(obj), f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
@@ -113,6 +127,8 @@ def join(in_dir: str, dst: str) -> None:
     # Every file split() wrote is a JSON array of records, so the join is a
     # textual concatenation of their contents: parsing and re-serializing the
     # whole plugin costs seconds, splicing the text costs a fraction of one.
+    # Only a file that might carry an editor-only "_" key is parsed, so that
+    # those keys can be dropped before tes3conv sees them.
     with open(dst, "w", encoding="utf-8") as out:
         out.write("[\n")
         first = True
@@ -121,6 +137,11 @@ def join(in_dir: str, dst: str) -> None:
                 body = f.read().strip()
             if not (body.startswith("[") and body.endswith("]")):
                 sys.exit(f"join: {path} is not a JSON array")
+            if '"_' in body:
+                # Cheap textual test; a false positive (a "_ inside a string)
+                # only costs the reparse, which reproduces the same JSON.
+                body = json.dumps(strip_private(json.loads(body)),
+                                  indent=2, ensure_ascii=False).strip()
             body = body[1:-1].strip()
             if not body:
                 continue
