@@ -20,11 +20,17 @@
 #   example   one record that uses it
 #   note      set when the row needs a human decision
 #
-# category "demonym" is NOT decided here: standard Spanish writes "espada
-# dwemer", "casco nordico", "mandoble daedrico", but GUIDELINES leaves demonym
-# capitalization to its own decision and the prose capitalizes these words
-# thousands of times. sentence_case.py treats demonym rows as protected, so the
-# default run leaves them alone; --demonyms lowercases them in one extra pass.
+# category "demonym" is DECIDED (DECISIONS 30, 2026-09-04): demonyms and race
+# adjectives are lower case in names and in prose, as standard Spanish writes
+# them ("espada dwemer", "casco nordico", "los daneses"). The rows are kept so
+# the list of words is one list: sentence_case.py --demonyms lowercases them in
+# names, and scripts/demonyms.py reads the same rows for the prose pass. A
+# demonym that is part of a protected phrase below ("Legion Imperial", "Ciudad
+# Imperial") keeps its capital through that phrase, not through its own row.
+#
+# The Temple ranks used adjectivally (Apostol, Templar, Templares, Inquisidor)
+# were removed from this table by the same decision: ranks and offices are
+# common nouns in Spanish.
 #
 # category "other" rows carry no independent corpus evidence. They come from the
 # inventory heuristic (a word never written lowercase in 28919 lines of prose is
@@ -308,7 +314,6 @@ Inasi	person	1	prose 0U/0l	Book:sc_inasismysticfinger  Perg. del Dedo Místico d
 Indaren	person	1	npc,cell,prose 12U/0l	MiscItem:key_Indaren  Llave oxidada de tumba Indaren	
 Indrele	person	1	npc,cell,prose 9U/0l	Book:bk_indreledeed  Venta de la Casa de Indrele	
 Inorra	person	1	npc,prose 0U/0l	Book:bk_notetoinorra  Nota para Inorra	
-Inquisidor	person	1	npc,prose 2U/0l	Container:de_p_desk_ministry  Escritorio del Gran Inquisidor	AMBIGUOUS -- owner decides: Temple rank/title vs common noun
 Irgola	person	1	npc,cell,prose 6U/0l	Book:bk_notefromirgola  Nota de Irgola	
 Irvyn	person	1	prose 0U/0l	Creature:dagoth irvyn  Dagoth Irvyn	added after the sentence_case.py dry run; the inventory missed it
 Itar	person	1	npc,cell,prose 0U/0l	MiscItem:key_itar  Llave de Itar	
@@ -694,7 +699,6 @@ VI	numeral	2	prose 0U/0l	Book:bk_poisonsong6  Canción Venenosa VI	AMBIGUOUS -- 
 VII	numeral	2	prose 11U/0l	Book:bk_poisonsong7  Canción Venenosa VII	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
 VIII	numeral	1	prose 0U/0l	Book:BookSkill_Enchant2  La Reina Loba, Libro VIII	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
 Indoril	other	11	prose 39U/0l	Armor:indoril boots  Botas Indoril	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Templar	other	8	prose 0U/0l	Armor:templar bracer left  Brazal Templar Imperial Izq.	AMBIGUOUS -- owner decides: Temple order member vs verb / common noun || Temple order member used adjectivally ('brazal templar imperial') -- recommend removing this row
 Beram	other	5	prose 0U/0l	Book:bk_BeramJournal1  Diario de Beram: Entrada 1	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Gah-Julan	other	5	prose 0U/0l	Armor:bonemold_gah-julan_cuirass  Coraza de Hueso Gah-Julan	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Stalhrim	other	5	prose 48U/1l	Weapon:BM ice dagger  Daga de Stalhrim	AMBIGUOUS -- owner decides: material name of Nord origin; material or proper substance
@@ -711,7 +715,6 @@ Merisan	other	3	prose 0U/0l	Weapon:merisan club  Garrote de Merisan	no record ty
 Morrowind	other	3	prose 605U/1l	Book:bk_OnMorrowind  En Morrowind	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Vvardenfell	other	3	prose 637U/0l	Book:bk_guide_to_vvardenfell  Guía de Vvardenfell	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Anuad	other	2	prose 8U/0l	Book:bk_AnnotatedAnuad  El Comentado Anuad	AMBIGUOUS -- owner decides: title of a work (`Anuad Pictórico`) vs in-world common noun
-Apóstol	other	2	prose 19U/0l	Armor:boots_apostle_unique  Botas del Apóstol	AMBIGUOUS -- owner decides: Temple rank/title vs common noun || Temple rank used as a title; Spanish lowercases ranks -- recommend removing this row
 Asmelech	other	2	prose 0U/0l	MiscItem:key_Ashmelech  Llave de Asmelech 	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Bryant	other	2	prose 0U/0l	MiscItem:devote_Nan_Dust_00  Cenizas de D. Bryant	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Droth	other	2	prose 23U/0l	Weapon:silver dagger_droth_unique  Daga Droth	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
@@ -725,7 +728,6 @@ Mezalf	other	2	prose 14U/0l	Creature:Dahrk Mezalf  Dahrk Mezalf	no record type c
 Molagmer	other	2	prose 90U/0l	Clothing:common_glove_l_balmolagmer  Guante Izq. de Bal Molagmer	AMBIGUOUS -- owner decides: Dunmer word used as a modifier || part of the order name 'Bal Molagmer'; keep while Bal is kept
 Nirthfly	other	2	prose 0U/0l	Container:flora_plant_02  Tallos de Nirthfly	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Rilms	other	2	prose 27U/0l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Templares	other	2	prose 0U/0l	Armor:templar boots  Botas Imperiales Templares	AMBIGUOUS -- owner decides: Temple order members vs common noun || same as Templar -- recommend removing this row
 Timsa-Viene	other	2	prose 0U/0l	Container:flora_plant_03  Flores Timsa-Viene	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Utchoo	other	2	prose 0U/0l	Container:contain_corpse_Peke  Cadáver de Peke Utchoo	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Xyr	other	2	prose 7U/0l	Book:bookskill_destruction1  El Horror del Castillo Xyr	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun

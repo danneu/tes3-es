@@ -6,8 +6,9 @@
 #   1. en       English term as it appears in a record `name` or faction
 #               rank name. Matched whole-word and case-insensitively against
 #               the English side of the aligned table.
-#   2. es       The canonical Spanish rendering. Item names use Title Case,
-#               which is the dominant pattern in the existing translation.
+#   2. es       The canonical Spanish rendering. Names use standard Spanish
+#               sentence case: only the first word and proper nouns take a
+#               capital (DECISIONS 26 and 30).
 #   3. variants `|`-separated list of other Spanish forms that are also
 #               accepted, so the checker does not flag them: gendered NPC
 #               forms, genuine sense splits by record type, and records
@@ -19,196 +20,196 @@
 # tmp/glossary-report.md instead.
 #
 Admiral	Almirante		Rank title before a name; Npc:ken, Admiral Rolston.
-Ancient Chest	Cofre Antiguo		Follows Chest -> Cofre; Arcon/Baul forms dropped.
-Ancient, rusted Daedric Key	Antigua Llave Daédrica Oxidada		Title Case, like other unique keys.
+Ancient Chest	Cofre antiguo		Follows Chest -> Cofre; Arcon/Baul forms dropped.
+Ancient, rusted Daedric Key	Antigua llave daédrica oxidada		Sentence case, like other unique keys.
 Apprentice	Aprendiz	Aprendices	Guild rank, as in the Fighters Guild ladder.
-Assassin	Asesino	Asesino a Sueldo|Asesinos|Asesina|Asesinas	Asesino a Sueldo is the Class; rest are plurals.
+Assassin	Asesino	Asesino a sueldo|Asesinos|Asesina|Asesinas	Asesino a Sueldo is the Class; rest are plurals.
 Associate	Afiliado	Afiliados|Asociado|Asociados	Guild rank; Asociado (Morag Tong) tolerated, Afiliado preferred.
 Auriel's Bow	Arco de Auriel		Literal; the "de Ébano" form adds a material not in the name.
 Basket	Cesto		Majority; Cesta/Canasta dropped.
 Beaker	Probeta		A laboratory vessel; Jarra is Mug (glossary) and Vaso is taken by Green/Yellow Glass.
 Belt	Cinturón	Cinto|Cinturones|Cintos	Cinturón is canonical; Cinto only where the 31-character name limit bites (the ten Sanguine belts, Linus Iulus's).
-Black Lichen	Liquen Negro		Same for the plant Container and the Ingredient.
-Bloodworm Helm	Casco del Gusano de Sangre		A bloodworm is a worm; "Casco de Sangre de Gusano" reversed the compound into a helm of worm's blood. Topic renamed with it.
-Bonemeal	Harina de Hueso		Meal is ground bone, and "Pasta de Hueso" is the Bonemold word on three weapons, so the two English materials shared one Spanish name.
-Bonewalker	Muerto Viviente	Muerto Viviente Mayor	Variant is the summoned Greater Bonewalker.
+Black Lichen	Liquen negro		Same for the plant Container and the Ingredient.
+Bloodworm Helm	Casco del gusano de sangre		A bloodworm is a worm; "Casco de Sangre de Gusano" reversed the compound into a helm of worm's blood. Topic renamed with it.
+Bonemeal	Harina de hueso		Meal is ground bone, and "Pasta de Hueso" is the Bonemold word on three weapons, so the two English materials shared one Spanish name.
+Bonewalker	Muerto viviente	Muerto viviente mayor	Variant is the summoned Greater Bonewalker.
 Bowl	Cuenco	Cuencos	Majority; Tazón and Taza dropped.
 Bracer	Brazal	Brazales|Esposa	The armour piece (RAE: cubre el brazo), not the wristband Muñequera; Esposa is Slave's Bracer, a deliberate shackle pun.
 Brawler	Pendenciero		Belt name; Luchador is taken by the Fighters Guild and the class.
 Buoyant Armiger	Boyante Armiger	Boyantes Armiger|Armiger|Armigers	The Temple order; "Armiger" itself is kept, only "Buoyant" is translated. The Class id, Npc.class and speaker_class filters keep the English id.
 Captain	Capitán	Capitanes|Capitana	Rank title before a name: Capitán Carius.
-Cell Door	Puerta de Celda		Generic, not "de la Celda".
-Centurion Archer	Centurión Arquero		Centurión first, as in Centurion Sphere and Centurion Spider.
-Centurion Sphere	Centurión Esfera		Head noun stays Centurión, as in Centurion Spider.
-Centurion Spider	Centurión Araña		Head noun stays Centurión; minority form chosen for consistency.
+Cell Door	Puerta de celda		Generic, not "de la Celda".
+Centurion Archer	Centurión arquero		Centurión first, as in Centurion Sphere and Centurion Spider.
+Centurion Sphere	Centurión esfera		Head noun stays Centurión, as in Centurion Spider.
+Centurion Spider	Centurión araña		Head noun stays Centurión; minority form chosen for consistency.
 Chaplain	Capellán	Capellanes	Imperial Cult title: Capellán Ogrul at Fuerte Darius.
 Chest	Cofre	Cómoda|Cofres|Pecho|Peto	Cofre over Baúl/Arcón (DECISIONS 16); Cómoda = drawers, Pecho = the body sense, Peto = the Armor "Chest of Fire".
 Chest of Drawers	Cómoda		"Cofre de cajone" is a typo, see report.
-Chest of Fire	Peto de Fuego		The English says Chest, not Cuirass, for this Armor; the Spanish keeps the cuirass word.
-Chitin Arrow	Flecha de Quitina		Quitina is the standard Spanish term for chitin.
+Chest of Fire	Peto de fuego		The English says Chest, not Cuirass, for this Armor; the Spanish keeps the cuirass word.
+Chitin Arrow	Flecha de quitina		Quitina is the standard Spanish term for chitin.
 Claymore	Mandoble	Mandobles	The Spanish greatsword word; "Espada Larga" is Longsword, a real collision.
 Clerk	Escribano	Funcionario|Escribanos|Funcionarios	Variant kept for the Census and Excise civil-service rank.
-Cloth Sack	Saco de Tela		"Saco de Ropas" mistakes cloth for clothes.
+Cloth Sack	Saco de tela		"Saco de Ropas" mistakes cloth for clothes.
 Club	Garrote	Garrotes|Club	Porra and Palo dropped. The Club variant is the Ald-ruhn Council Club, a society, not a weapon.
-Colovian Fur Helm	Casco de Piel Coloviano	Casco de Piel Rojo Coloviano|Casco de Piel Blanco Coloviano	Fur -> Piel (DECISIONS 27); the red and white siblings already said Piel and are the variants.
+Colovian Fur Helm	Casco de piel coloviano	Casco de piel rojo coloviano|Casco de piel blanco coloviano	Fur -> Piel (DECISIONS 27); the red and white siblings already said Piel and are the variants.
 Comberry	Baya	Bayal|Bayas	Bayal is the plant Container; Baya the Ingredient.
-Common Amulet	Amuleto Común		Common -> Común across the whole quality tier.
-Common Belt	Cinturón Común		Common -> Común across the whole quality tier.
-Common Left Glove	Guante Izquierdo Común		Common -> Común; Glove is Guante, Gauntlet is Guantelete.
-Common Pants	Pantalones Comunes		Common -> Común across the whole quality tier.
-Common Right Glove	Guante Derecho Común		Common -> Común; Glove is Guante, Gauntlet is Guantelete.
-Common Ring	Anillo Común		Common -> Común across the whole quality tier.
-Common Robe	Túnica Común		Common -> Común across the whole quality tier.
-Common Shirt	Camisa Común		Common -> Común across the whole quality tier.
-Common Shoes	Zapatos Comunes		Common -> Común across the whole quality tier.
-Common Skirt	Falda Común		Common -> Común across the whole quality tier.
+Common Amulet	Amuleto común		Common -> Común across the whole quality tier.
+Common Belt	Cinturón común		Common -> Común across the whole quality tier.
+Common Left Glove	Guante izquierdo común		Common -> Común; Glove is Guante, Gauntlet is Guantelete.
+Common Pants	Pantalones comunes		Common -> Común across the whole quality tier.
+Common Right Glove	Guante derecho común		Common -> Común; Glove is Guante, Gauntlet is Guantelete.
+Common Ring	Anillo común		Common -> Común across the whole quality tier.
+Common Robe	Túnica común		Common -> Común across the whole quality tier.
+Common Shirt	Camisa común		Common -> Común across the whole quality tier.
+Common Shoes	Zapatos comunes		Common -> Común across the whole quality tier.
+Common Skirt	Falda común		Common -> Común across the whole quality tier.
 Corky	Corky		The guar's pet name (Creature:guar_llovyn_unique), not the adjective "corky"; kept as in English, like other named animals.
 Coven	Aquelarre	Aquelarres|asamblea|asambleas	The Glenmoril Wyrd witches; "asamblea de brujas" is the prose variant.
 Crate	Caja		Cajón/Arcón are one-off slips.
 Cuirass	Coraza	Corazas	Peto survives only in "Chest of Fire", whose English says Chest.
-Cuirass of the Savior's Hide	Coraza de la Piel del Salvador		With the article; reads better in Castilian.
+Cuirass of the Savior's Hide	Coraza de la piel del salvador		With the article; reads better in Castilian.
 Cup	Taza	Copa	Copa kept for Silverware Cup; Goblet is Cáliz, Mug is Jarra.
 Cupboard	Aparador		Majority; Alacena dropped.
-Daedra Lord	Señor Daedra	Señora Daedra	The English uses both Daedra Lord and Daedric Prince, so the Spanish does too: 1:1, no unification. Prose only (no names); applied in pass 4.
-Daedra Lords	Señores Daedra	Señoras Daedra	Daedra Lord and Daedric Prince are rendered 1:1, so the plural of the first is Señores Daedra. Prose only; applied in pass 4.
-Daedra Prince	Príncipe Daedra	Princesa Daedra	See Daedra Lord; "Daedric Prince" is the same term.
-Daedric Prince	Príncipe Daedra	Princesa Daedra	See Daedra Lord.
-Dark Brother	Hermano Oscuro		Dark Brotherhood rank; matches Hermandad Oscura.
-Dart of Judgment	Dardo del Juicio		Dart -> Dardo; Saeta is reserved for bolts.
-Dead Adventurer	Aventurero Muerto	Aventurera Muerta	Gendered NPC pair.
-Dead Hero	Héroe Muerto	Heroína Muerta	Gendered pair; existing "Heroina" lacks its accent, see report.
-Dead Smuggler	Contrabandista Muerto	Contrabandista Muerta	Gendered NPC pair.
-Diamond	Diamante	Veta de Diamantes|Diamantes	Veta de Diamantes is the mineable rock Container.
+Daedra Lord	Señor daedra	Señora daedra	The English uses both Daedra Lord and Daedric Prince, so the Spanish does too: 1:1, no unification. Prose only (no names); applied in pass 4.
+Daedra Lords	Señores daedra	Señoras daedra	Daedra Lord and Daedric Prince are rendered 1:1, so the plural of the first is Señores Daedra. Prose only; applied in pass 4.
+Daedra Prince	Príncipe daedra	Princesa daedra	See Daedra Lord; "Daedric Prince" is the same term.
+Daedric Prince	Príncipe daedra	Princesa daedra	See Daedra Lord.
+Dark Brother	Hermano oscuro		Dark Brotherhood rank; matches Hermandad Oscura.
+Dart of Judgment	Dardo del juicio		Dart -> Dardo; Saeta is reserved for bolts.
+Dead Adventurer	Aventurero muerto	Aventurera muerta	Gendered NPC pair.
+Dead Hero	Héroe muerto	Heroína muerta	Gendered pair; existing "Heroina" lacks its accent, see report.
+Dead Smuggler	Contrabandista muerto	Contrabandista muerta	Gendered NPC pair.
+Diamond	Diamante	Veta de diamantes|Diamantes	Veta de Diamantes is the mineable rock Container.
 Drake	Draque	Draques	The septim; "draques" is the currency word throughout.
 Dreamer	Soñador	Soñadora|Soñadores|Soñadoras	Gendered by the NPC's sex.
-Dreugh Wax	Cera de Dreugh		Wax is cera; cerumen is specifically earwax.
-Dwemer Coherer	Cohesor Dwemer		Matches its sibling "Powered Dwemer Coherer" -> Cohesor Dwemer Alimentado.
-Dwemer Mug	Jarra Dwemer		Mug -> Jarra; Cup -> Taza; Pitcher -> Jarro.
-Ebony Mail	Cota de Malla de Ébano		Mail -> Cota de Malla; "Arnés" is a harness.
+Dreugh Wax	Cera de dreugh		Wax is cera; cerumen is specifically earwax.
+Dwemer Coherer	Cohesor dwemer		Matches its sibling "Powered Dwemer Coherer" -> Cohesor Dwemer Alimentado.
+Dwemer Mug	Jarra dwemer		Mug -> Jarra; Cup -> Taza; Pitcher -> Jarro.
+Ebony Mail	Cota de malla de ébano		Mail -> Cota de Malla; "Arnés" is a harness.
 Eleidon's Ward	Protección de Eleidon		Clearer than "Custodia" for a warding shield.
 Eltonbrand	Marca de Elton		Pairs with Goldbrand -> Marca Dorada; both revisited in pass 5.
 Emperor	Emperador	Emperadores|Emperatriz|Emperatrices	Gendered/plural forms tolerated.
 Executioner	Verdugo		Dark Brotherhood rank.
-Expensive Shirt	Camisa Cara	Falda Cara	Variant is expensive_skirt_03, whose English name is wrong.
-Fearsome Grahl	Grahl Temible		Miedoso means frightened, the opposite of fearsome.
-Flamebolt	Llamarada	Saeta de Fuego|Saeta Horrenda de Fuego	Spell is Llamarada; the Weapon of the same name is a bolt. "Dire Flamebolt" puts its adjective inside the phrase.
+Expensive Shirt	Camisa cara	Falda cara	Variant is expensive_skirt_03, whose English name is wrong.
+Fearsome Grahl	Grahl temible		Miedoso means frightened, the opposite of fearsome.
+Flamebolt	Llamarada	Saeta de fuego|Saeta horrenda de fuego	Spell is Llamarada; the Weapon of the same name is a bolt. "Dire Flamebolt" puts its adjective inside the phrase.
 Flask	Frasco	Frascos	Redoma dropped.
 Fort	Fuerte	Fuertes|Fortaleza	Fort X -> Fuerte X, in prose and in Cell names.
 Friar	Fraile	Frailes	Trebbite monastery in bookskill_mysticism1.
-Frostguard Robe	Túnica de Resistencia: Hielo		Matches the other -guard robes ("de Resistencia: X").
+Frostguard Robe	Túnica de resistencia: hielo		Matches the other -guard robes ("de Resistencia: X").
 Gateway	Portal		The Sadrith Mora inn, its haunt and its topics; a pasarela is a catwalk (DECISIONS 29).
-Gateway Haunt	Aparición del Portal		Matches the topic "aparición del Portal" and the prose around it.
-Gateway Inn	Posada del Portal		The Cell records and every prose mention say Posada del Portal.
-Gateway Inn Slave Key	Llave Esclavo Posada del Portal		Follows Gateway Inn; exactly 31 characters.
+Gateway Haunt	Aparición del portal		Matches the topic "aparición del Portal" and the prose around it.
+Gateway Inn	Posada del portal		The Cell records and every prose mention say Posada del Portal.
+Gateway Inn Slave Key	Llave esclavo posada del portal		Follows Gateway Inn; exactly 31 characters.
 Gauntlet	Guantelete	Guanteletes|Guant.	Guante is Glove (Clothing), so it cannot also be Gauntlet; "Guant." is the upstream abbreviation used where 31 characters bite.
 Goblet	Cáliz	Cálices|Copa	"Caliz" is missing its accent, see report; Copa ok in prose.
-Goldbrand	Marca Dorada		"Estigma" (stigma) misreads brand; Marca pairs with Eltonbrand. A truer rendering is a pass-5 question.
-Golden Saint	Santo Dorado		Majority; "Santo de Oro" dropped.
+Goldbrand	Marca dorada		"Estigma" (stigma) misreads brand; Marca pairs with Eltonbrand. A truer rendering is a pass-5 question.
+Golden Saint	Santo dorado		Majority; "Santo de Oro" dropped.
 Gondolier	Gondolero		Vivec gondolier gear; the word already appears in the dialogue.
 Greaves	Grebas		The base game's word; Canilleras is the expansion translator's.
-Green Lichen	Liquen Verde		Same for the plant Container and the Ingredient.
+Green Lichen	Liquen verde		Same for the plant Container and the Ingredient.
 Growl	Gruñido	Grrrr	Prose interjection: "Growl!" -> "¡Grrrr!", "Growl." -> "Gruñido."
 Hand of Dagoth	Mano de Dagoth	Mano de Azura	Variant is spell id "hand of azura", whose English name is wrong.
-Heavy Dwemer Door	Puerta Dwemer Pesada		Ethnic adjective first, then the qualifier.
+Heavy Dwemer Door	Puerta dwemer pesada		Ethnic adjective first, then the qualifier.
 Helm	Casco	Cascos	Majority in names and prose, and the same length as Yelmo; the game's Helm/Helmet split is editorial, not a distinction.
 Helm of Oreyn Bearclaw	Casco de Oreyn Garra-de-Oso		Helm -> Casco.
 Helmet	Casco	Cascos	Same word as Helm; the expansions say Helmet where the base game says Helm.
-Her Hand's Greaves	Grebas de Su Mano		Greaves -> Grebas; "Her Hand" is Almalexia's singular title, as Spell:her_hand already says.
+Her Hand's Greaves	Grebas de Su mano		Greaves -> Grebas; "Her Hand" is Almalexia's singular title, as Spell:her_hand already says.
 Herder	Pastor		Herder's Belt and Herder's Crook; Pastor is the corpus word.
 Hide	Ocultarse	Piel|Pieles	The Spell (Spell:hide) is the verb, so Ocultarse; the animal-skin noun is Piel, which every "X Hide" ingredient uses.
 Hlervu Locket	Medallón de Hlervu		Medallón over the Latin-American-leaning "Dije".
-Hloggar the Bloody	Hloggar el Sangriento		Epithet translated; the record id stays English.
-Hollowed-Out Ice Rock	Roca de Hielo Ahuecada		Bloodmoon fake-rock container.
-Holly Berries	Bayas de Acebo		Bare "Bayas" dropped the holly and collided with Comberry -> Baya.
-Horn Lily	Lirio Cornudo		A lily is a lirio, not a lila (lilac); "horn" is not espinosa (thorny).
-Horn Lily Bulb	Bulbo de Lirio Cornudo		Follows Horn Lily.
-Ice Blade of the Monarch	Espada de Hielo del Monarca		It is a claymore, so Espada; Sable and Hoja dropped.
-Imperial Silver Helm	Casco Imperial de Plata		Helm -> Casco.
+Hloggar the Bloody	Hloggar el sangriento		Epithet translated; the record id stays English.
+Hollowed-Out Ice Rock	Roca de hielo ahuecada		Bloodmoon fake-rock container.
+Holly Berries	Bayas de acebo		Bare "Bayas" dropped the holly and collided with Comberry -> Baya.
+Horn Lily	Lirio cornudo		A lily is a lirio, not a lila (lilac); "horn" is not espinosa (thorny).
+Horn Lily Bulb	Bulbo de lirio cornudo		Follows Horn Lily.
+Ice Blade of the Monarch	Espada de hielo del monarca		It is a claymore, so Espada; Sable and Hoja dropped.
+Imperial Silver Helm	Casco imperial de plata		Helm -> Casco.
 Invoice	Factura		An invoice is a bill; an albarán is a delivery note.
 Journeyman	Oficial		Guild rank; same rendering as the Fighters Guild ladder.
 Jug	Cántaro	Jarra	A bombona is a butane cylinder; dialogue calls a jug of sujamma a jarra.
-Knahaten Flu	Gripe Knahaten		A plague, not a proper name.
-Lame Corprus	Cojitranco Corprus		English name has a stray trailing space.
+Knahaten Flu	Gripe knahaten		A plague, not a proper name.
+Lame Corprus	Cojitranco corprus		English name has a stray trailing space.
 Lantern	Farol		Head noun added: both lantern compounds resolve to Farol.
-Large Chest	Cofre Grande		Follows Chest -> Cofre.
-Lizard's Head	Cabeza del Lagarto	Cabeza de Lagarto	The Vivec slave market; the Cell is 'Vivec, La Cabeza del Lagarto'.
-Lord's Mail	Cota de Malla del Señor		Same pattern as Ebony Mail; translates Lord.
+Large Chest	Cofre grande		Follows Chest -> Cofre.
+Lizard's Head	Cabeza del lagarto	Cabeza de lagarto	The Vivec slave market; the Cell is 'Vivec, La Cabeza del Lagarto'.
+Lord's Mail	Cota de malla del señor		Same pattern as Ebony Mail; translates Lord.
 Manor	Feudo	Mansión|Feudos|Mansiones|hacienda|haciendas|señorío|solariega	Ald-ruhn manors are Feudo, Mournhold's are Mansión; both are Cell names.
 Master	Maestro	Maestra|Maestros|Maestras|Maestre|Supremo|Suprema|Señor|Señora|sepulcro|amo|amos|dueño|dueña|dominar|domina|dominio|maestría|experto	Telvanni and guild title: Maestro Neloth, Maestra Therana; the common-noun senses are variants ("master burial" is the sepulcro of a tomb).
-Master Assassin	Maestro Asesino		Dark Brotherhood top rank.
-Masterful Red Wisdom	Saber Rojo Magistral		"Majistral" is a typo, see report.
+Master Assassin	Maestro asesino		Dark Brotherhood top rank.
+Masterful Red Wisdom	Saber rojo magistral		"Majistral" is a typo, see report.
 Miner Arobar	Miner Arobar		Proper name: Miner is the councilor's given name, not a mining title. Kept as in English.
 Mistress	Maestra	Maestro|Señora|Dueña|Ama|amante|amantes	Telvanni title: Maestra Therana; "mistress" as lover is amante.
 Monarch	Monarca	Monarcas	No live record left; kept so the term stays decided.
 Mug	Jarra	Jarras|Mug	Mug is Jarra, Cup is Taza, Pitcher is Jarro, Goblet is Cáliz, Tankard is Pichel. The Mug variant is the Orc Npc of that name.
 Novice	Novicio	Novato|Novicios|Novatos	Novicio for religious ranks, Novato for secular guild ranks.
-Old Chest	Cofre Viejo		Follows Chest -> Cofre.
+Old Chest	Cofre viejo		Follows Chest -> Cofre.
 Onyx	Ónice		Cell 'Torre de Tel Fyr, Salon de Onice'.
 Operator	Operador		Dark Brotherhood rank.
 Ornate	Decorado	Decorada|Decorados|Decoradas	Majority; Adornado dropped.
-Ornate Dwemer Bowl	Cuenco Dwemer Decorado		Ornate -> Decorado throughout.
-Ornate Dwemer Chest	Cofre Dwemer Decorado	Cofre Pequeño Dwemer Decorado	Ornate -> Decorado; Chest -> Cofre. The variant is dwrv_chest_small, whose English is "Small Ornate Dwemer Chest".
-Ornate Dwemer Goblet	Cáliz Dwemer Decorado		Ornate -> Decorado; Goblet -> Cáliz.
-Ornate Dwemer Pitcher	Jarro Dwemer Decorado		Ornate -> Decorado; Pitcher -> Jarro.
-Paper Lantern	Farol de Papel		Lantern -> Farol, not Linterna (a torch/flashlight).
-Peach Glass Bowl	Cuenco de Cristal Melocotón		Bowl -> Cuenco; peach is a colour, not Marrón (brown).
-Peach Glass Pot	Vasija de Cristal Melocotón		Pot -> Vasija; peach is a colour, not Marrón (brown).
+Ornate Dwemer Bowl	Cuenco dwemer decorado		Ornate -> Decorado throughout.
+Ornate Dwemer Chest	Cofre dwemer decorado	Cofre pequeño dwemer decorado	Ornate -> Decorado; Chest -> Cofre. The variant is dwrv_chest_small, whose English is "Small Ornate Dwemer Chest".
+Ornate Dwemer Goblet	Cáliz dwemer decorado		Ornate -> Decorado; Goblet -> Cáliz.
+Ornate Dwemer Pitcher	Jarro dwemer decorado		Ornate -> Decorado; Pitcher -> Jarro.
+Paper Lantern	Farol de papel		Lantern -> Farol, not Linterna (a torch/flashlight).
+Peach Glass Bowl	Cuenco de cristal melocotón		Bowl -> Cuenco; peach is a colour, not Marrón (brown).
+Peach Glass Pot	Vasija de cristal melocotón		Pot -> Vasija; peach is a colour, not Marrón (brown).
 Pitcher	Jarro		Jarro for pitchers, Jarra for mugs, Taza for cups.
 Poison	Veneno	Ponzoña|Venenos|Venenoso|Venenosa|Envenenar|Envenenado|Envenenada|Envenenamiento|Ponzoñoso	Ponzoña is the Ingredient; the rest are Spanish inflections.
 Pot	Vasija	Vasijas|Puchero	The misc_de_pot_* meshes are ceramic vessels; the Container "Pot" (pot_01) is a cooking Puchero.
 Punisher	Castigador		Dark Brotherhood rank.
 Puzzle	Puzle	Puzles|enigma|enigmas|rompecabezas|acertijo|acertijos|desconcertar|desconcierta	RAE spelling; the Vivec cells are "Canal Puzle".
-Puzzle Canal	Canal Puzle		Puzle is the spelling the six Vivec Cell records already use.
+Puzzle Canal	Canal puzle		Puzle is the spelling the six Vivec Cell records already use.
 Raider	Saqueador	Saqueadores	Riekling Raider; Riekling Saqueador keeps the head noun first.
-Raw Ebony	Ébano en Bruto	Veta de Ébano|Ébano	Variants are the mineable rock Container (ore vein) and the Ingredient, whose name is just Ébano.
-Raw Glass	Vidrio en Bruto	Veta de Vidrio	Variant is the mineable rock Container (ore vein).
+Raw Ebony	Ébano en bruto	Veta de ébano|Ébano	Variants are the mineable rock Container (ore vein) and the Ingredient, whose name is just Ébano.
+Raw Glass	Vidrio en bruto	Veta de vidrio	Variant is the mineable rock Container (ore vein).
 Recall	Retorno	recordar|recuerdo|recuerda|recuerdan|recuerdos|recordaba|recordado|rememorar|memoria	The spell name in src (Spell:recall); the English verb sense is a variant.
-Redware Bowl	Cuenco de Barro Rojo		Bowl -> Cuenco; Redware -> Barro Rojo.
-Redware Pot	Vasija de Barro Rojo		Pot -> Vasija; Redware -> Barro Rojo.
-Resist Fire	Resistir el Fuego	Resistencia al Fuego	Keeps the article, like Resist Cold/Frost; prose uses Resistencia.
+Redware Bowl	Cuenco de barro rojo		Bowl -> Cuenco; Redware -> Barro Rojo.
+Redware Pot	Vasija de barro rojo		Pot -> Vasija; Redware -> Barro Rojo.
+Resist Fire	Resistir el fuego	Resistencia al fuego	Keeps the article, like Resist Cold/Frost; prose uses Resistencia.
 River	Río	Ríos	Iggnir River -> río Iggnir.
-Rowboat	Bote de Remos		Title Case like other Activator names.
+Rowboat	Bote de remos		Sentence case like other Activator names.
 Rusted	Oxidado	Oxidada	Oxidado is the corpus majority (39 names to 2); Herrumbrado dropped.
 Rusty	Oxidado	Oxidada	Same word as Rusted (DECISIONS 23); the Rusted line alone never matched "Rusty".
 Salyn Sarethi's Chest	Cofre de Salyn Sarethi		Follows Chest -> Cofre; neither existing form did.
 Scarab	Escarabajo	Escarabajos	The Dwemer scarab plans quest.
 Scuttle	Scuttle		The scrib-based food, kept as in English: barrena is a drill bit, read off the nautical verb "to scuttle".
 Shaman	Chamán	Chamanes|Chamana	Skaal/Ashlander title; Cell "Poblado Skaal, Choza del Chamán".
-Silver Flameskewer	Espiga de Plata Abrasadora	Espiga de Plata de Esquirlas	Variant is "silver shardskewer", whose English name is wrong.
-Silver Staff	Bastón de Plata	Bastón del Alba de Plata|Bastón Plata	Variants are silver_staff_dawn_uniq, whose English name is wrong, and the Divine Judgement staff, which drops "de" to fit 31 characters.
-Silverware Cup	Copa de Plata		Silverware set piece; keeps Copa rather than Taza.
-Simple Key	Llave Sencilla		Majority; "Simple" is a false friend here.
+Silver Flameskewer	Espiga de plata abrasadora	Espiga de plata de esquirlas	Variant is "silver shardskewer", whose English name is wrong.
+Silver Staff	Bastón de plata	Bastón del alba de plata|Bastón plata	Variants are silver_staff_dawn_uniq, whose English name is wrong, and the Divine Judgement staff, which drops "de" to fit 31 characters.
+Silverware Cup	Copa de plata		Silverware set piece; keeps Copa rather than Taza.
+Simple Key	Llave sencilla		Majority; "Simple" is a false friend here.
 Skull Crusher	Rompecráneos		Matches the Rompehechizos compounding pattern.
-Small Chest	Cofre Pequeño		Follows Chest -> Cofre.
+Small Chest	Cofre pequeño		Follows Chest -> Cofre.
 Smith	Herrero	Herrería	Variant is the shop-sign Activator (the smithy, not the smith).
-Soul Ring	Anillo del Alma		With the article.
-Spear of Bitter Mercy	Lanza de la Amarga Piedad		Adjective before noun, as in the English.
+Soul Ring	Anillo del alma		With the article.
+Spear of Bitter Mercy	Lanza de la amarga piedad		Adjective before noun, as in the English.
 Spell Breaker	Rompehechizos		Compound form, like Rompecráneos.
 Staff	Bastón	Bastones	Báculo dropped.
 Staff of Hasedoki	Bastón de Hasedoki		Staff -> Bastón throughout.
 Staff of Magnus	Bastón de Magnus		Staff -> Bastón throughout.
-Steam Centurion	Centurión de Vapor		Head noun stays Centurión.
-Surpassing Sunlight	Luz del Sol Insuperable	Tiro Insuperable	Variant is "surpassing sureflight", whose English name is wrong.
+Steam Centurion	Centurión de vapor		Head noun stays Centurión.
+Surpassing Sunlight	Luz del sol insuperable	Tiro insuperable	Variant is "surpassing sureflight", whose English name is wrong.
 Tankard	Pichel	Picheles	Distinct from Jarra (mug) and Cáliz (goblet).
-Temple Zero	Templo Cero		"Zero" is an ordinary numeral, so it is translated.
-Ten Pace Boots	Botas de Diez Pasos		Without the article, closer to the English.
+Temple Zero	Templo cero		"Zero" is an ordinary numeral, so it is translated.
+Ten Pace Boots	Botas de diez pasos		Without the article, closer to the English.
 Terminator	Exterminador		Dark Brotherhood rank.
-The Horror of Castle Xyr	El Horror del Castillo Xyr		Book titles use Title Case.
+The Horror of Castle Xyr	El horror del castillo Xyr		Book titles use sentence case.
 Tower Shield	Escudo-Torre		Upstream's hyphen kept; it is un-Spanish, so revisit with the case pass.
-Travel Lantern	Farol de Viaje		Lantern -> Farol, not Linterna.
+Travel Lantern	Farol de viaje		Lantern -> Farol, not Linterna.
 Tube	Tubo	Tubos	"Tubo Dwemer", not "Tubo Dwemer Tube".
-Twin Lamps	Lámparas Gemelas	Lámpara Gemela	Singular variant is the rank held by one member.
+Twin Lamps	Lámparas Gemelas	Lámpara gemela	Singular variant is the rank held by one member.
 Umbra Sword	Espada de Umbra		Umbra is a name, so "de Umbra".
 Vampire	Vampiro	Vampiresa|Vampiros|Vampiresas|Vampira|Vampiras|Vampírico|Vampírica|Vampirismo	Gendered pair; the rest are plural/adjective forms.
-Viperbolt	Rayo de Víbora	Saeta de Víbora|Saeta Horrenda de Víbora	Spell is Rayo; the Weapon of the same name is a bolt. "Dire Viperbolt" puts its adjective inside the phrase.
+Viperbolt	Rayo de víbora	Saeta de víbora|Saeta horrenda de víbora	Spell is Rayo; the Weapon of the same name is a bolt. "Dire Viperbolt" puts its adjective inside the phrase.
 Warlock	Brujo	Brujos	Hechicero is already the Sorcerer class; plural tolerated.
-Warlock's Ring	Anillo del Brujo		Warlock -> Brujo; do not leave "Warlock" untranslated.
+Warlock's Ring	Anillo del brujo		Warlock -> Brujo; do not leave "Warlock" untranslated.
 Werewolf	Hombre lobo	Hombres lobo|Licántropo|Licántropos	Castilian spelling, unhyphenated; Hombre-Lobo should be fixed.
 Wetboy	Sicario		Dark Brotherhood rank; wet work, so the hired-killer word.
-Wild Durzog	Durzog Salvaje		Salvaje for wild animals; Silvestre is for plants.
+Wild Durzog	Durzog salvaje		Salvaje for wild animals; Silvestre is for plants.
 Witch	Bruja	Brujas	Feminine: the Glenmoril and Bloodmoon witches are women. Warlock is Brujo, so the Class "Witch" cannot be.
-Wooden Barrel	Barril de Madera		Title Case.
-Wooden Chest	Cofre de Madera		Follows Chest -> Cofre.
+Wooden Barrel	Barril de madera		Sentence case.
+Wooden Chest	Cofre de madera		Follows Chest -> Cofre.
 Worshipper	Devoto	Devota|Devotos|Devotas|Adorador|Adoradora|Adoradores	Gendered pair; Adorador is how dialogue says it.
 Yurt	Yurta	Yurtas	The Ashlander tent; plural yurtas. Cell names carry it too.
-Nordic Fur	Piel Nórdica		The Solstheim winter armor is fur, not leather; upstream had Cuero on nine of ten pieces (DECISIONS 27).
+Nordic Fur	Piel nórdica		The Solstheim winter armor is fur, not leather; upstream had Cuero on nine of ten pieces (DECISIONS 27).
