@@ -72,7 +72,9 @@ match the majority usage in `src/`; `just align` and `grep` on
 1. `just find "phrase seen in game"` to locate the record.
 2. `just en <type> <id>` to read the English before changing a line.
 3. Edit the Spanish field in `src/`. Leave a `"_note"` on the record when the
-   choice is not obvious from the text; `just build` strips it.
+   choice is not obvious from the text; `just build` strips it. If the choice
+   affects more than one record or will come up again, add an entry to
+   `DECISIONS.md` instead.
 4. If the change is a term choice, add or update the line in `glossary.tsv`
    and run `just lint` to find the other records that use the old form.
 5. `just build`, relaunch OpenMW, verify.

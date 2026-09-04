@@ -59,7 +59,8 @@ justfile. `glossary.tsv` holds the decided terms (format documented in `scripts/
 `GUIDELINES.md` the style conventions. `spell-allow.txt` lists words the
 spellchecker accepts and `spell-nofix.txt` records with deliberate
 misspellings that no scripted pass may edit; both carry a reason per line. `ROADMAP.md` lists the work passes
-in order, with checkboxes.
+in order, with checkboxes. `DECISIONS.md` is the append-only log of choices
+made along the way (why a term or rule was settled, and when).
 
 ## OpenMW setup
 
