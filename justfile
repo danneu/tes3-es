@@ -94,3 +94,8 @@ lint: align
 
 clean:
     rm -rf "{{tmp}}" out
+
+# Spellcheck Spanish text with hunspell es_ES (run inside `nix develop`)
+spell:
+    mkdir -p "{{tmp}}"
+    python3 scripts/spell.py "{{tmp}}/spell.tsv" spell-allow.txt src/*/
