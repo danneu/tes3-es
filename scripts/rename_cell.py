@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Rename a Cell by name and every reference to it, across plugin trees.
+
+A Morrowind cell name is an id: doors, path grids, AI packages, dialogue
+filters and scripts all name the cell as a string. Renaming a cell means
+touching every one of those, or the cell silently loses its doors, its
+pathfinding, or the dialogue that was filtered to it. Cell names are
+compared case-insensitively, as the engine does.
+
+Survey of the corpus (`src/`, every string value of every record compared
+against the 1326 cell names the plugins define) -- the fields that really
+hold a cell name, with the number of values that match one:
+
+    4118  DialogueInfo.speaker_cell            the info's Cell filter
+    2283  Cell.references[].destination.cell   door destinations
+    1355  Cell.name                            the record itself
+    1139  PathGrid.cell                        interior and named exterior grids
+     176  DialogueInfo.filters[].id            filter_type Cell / NotCell
+     115  Script.text                          quoted literal (see below)
+      23  Npc.travel_destinations[].cell       travel service destinations
+      15  DialogueInfo.script_text             quoted literal
+       2  Npc.ai_packages[].cell               Follow / Escort target cell
+
+Everything else the survey turned up is coincidence, not a reference, and is
+left alone: Activator.name ("Ald Velothi" is a signpost as well as a cell),
+Creature.name ("Dagoth Ur"), Npc.id / Npc.name / Cell.references[].owner /
+DialogueInfo.speaker_id ("ainab"), Dialogue.id (a topic that shares a place
+name), Spell.name, GameSetting values. Creature AI packages and travel
+destinations exist in the schema but no Creature names a cell.
+
+The functions that take a cell name as a quoted argument, as used in this
+corpus: ShowMap, PositionCell, PlaceItemCell, AiEscortCell, AiFollowCell,
+CenterOnCell, GetPCCell. A quoted literal equal to the old name is renamed
+only on a line that calls one of them.
+
+Script records are never edited. tes3conv preserves the compiled bytecode
+(the "bytecode" field) verbatim -- a round trip through tes3conv keeps it
+byte for byte while carrying an edited "text" through -- so rewriting
+Script.text changes the listing the editor shows and nothing the engine
+runs. A cell that a Script names therefore cannot be renamed by editing
+JSON at all, and this tool refuses the rename and lists the scripts instead
+of pretending. (scripts/rename_topic.py rewrites AddTopic in Script.text
+without this check; that edit is cosmetic for the same reason.)
+DialogueInfo.script_text has no bytecode and is compiled at load, so it is
+safe to edit.
+
+GetPCCell and the dialogue Cell filter match on a *prefix* of the current
+cell name, so renaming "Vivec, Foo" also changes what a GetPCCell "Vivec"
+test does. Prefix relationships are reported, never edited.
+
+A rename is refused when no Cell record carries the old name, when a
+non-deleted cell already has the new name, when the new name is longer than
+64 characters, or when a Script record names the cell.
+
+Records whose header flags say DELETED are skipped, including the
+English-named cell record the Spanish plugins delete next to the renamed
+Spanish one.
+
+Files are written the way split.py writes them (indent=2, ensure_ascii off,
+trailing newline) so an untouched file produces no diff, except that
+editor-only "_note" keys are preserved.
+
+Usage:
+    rename_cell.py <old name> <new name> <src_dir>...
+    rename_cell.py --map <renames.tsv> <src_dir>...   old<TAB>new per line
+    rename_cell.py --dry-run ...                      report, write nothing
+"""
+
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import split  # noqa: E402
+
+# A cell NAME is a variable-length string, not the 32-byte fixed field that
+# object ids use: 737 of the 2551 cell names in this corpus are longer than 31
+# characters (the longest is 56), so a name over 31 is only worth a warning.
+# The construction set's own cell-name box stops at 64, which is a real limit.
+WARN_NAME = 31
+MAX_NAME = 64
+
+# Script functions whose arguments include a cell name as a quoted string.
+CELL_FUNCS = (
+    "AiEscortCell",
+    "AiFollowCell",
+    "CenterOnCell",
+    "GetPCCell",
+    "PlaceItemCell",
+    "PositionCell",
+    "ShowMap",
+)
+FUNC_RE = re.compile("|".join(CELL_FUNCS), re.IGNORECASE)
+# Functions that test a prefix of the player's current cell name.
+PREFIX_FUNCS = ("GetPCCell",)
+PREFIX_FUNC_RE = re.compile("|".join(PREFIX_FUNCS), re.IGNORECASE)
+
+QUOTED_RE = re.compile(r'"([^"\r\n]*)"')
+
+CELL_FILTERS = ("Cell", "NotCell")
+
+COUNT_KEYS = (
+    "cell",
+    "door",
+    "pathgrid",
+    "speaker_cell",
+    "filter",
+    "script_text",
+    "ai",
+    "travel",
+)
+
+
+def deleted(rec):
+    return "DELETED" in str(rec.get("flags", ""))
+
+
+def dump(records, path):
+    """Write like split.dump, but keep editor-only "_" keys."""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(records, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def json_files(src_dir):
+    out = []
+    for root, _dirs, files in os.walk(src_dir):
+        for f in files:
+            if f.endswith(".json"):
+                out.append(os.path.join(root, f))
+    return sorted(out)
+
+
+def load_corpus(dirs):
+    """Return {path: records} for every record file under dirs."""
+    corpus = {}
+    for d in dirs:
+        if not os.path.isdir(d):
+            sys.exit(f"rename_cell: not a directory: {d}")
+        for path in json_files(d):
+            records = split.load(path)
+            if isinstance(records, list):
+                corpus[path] = records
+    return corpus
+
+
+def sub_line(line, low, new):
+    """Rename quoted literals equal to `low` on a cell-function line."""
+    if not FUNC_RE.search(line):
+        return line, 0
+    n = 0
+
+    def repl(m):
+        nonlocal n
+        if m.group(1).lower() != low:
+            return m.group(0)
+        n += 1
+        return '"' + new + '"'
+
+    return QUOTED_RE.sub(repl, line), n
+
+
+def sub_script(text, low, new):
+    total = 0
+    out = []
+    for line in text.splitlines(keepends=True):
+        line, n = sub_line(line, low, new)
+        total += n
+        out.append(line)
+    return "".join(out), total
+
+
+def script_hits(text, low):
+    """Cell-function literals equal to `low`, as (line, function) pairs."""
+    hits = []
+    for line in text.splitlines():
+        m = FUNC_RE.search(line)
+        if not m:
+            continue
+        for q in QUOTED_RE.finditer(line):
+            if q.group(1).lower() == low:
+                hits.append((line.strip(), m.group(0)))
+    return hits
+
+
+def prefix_related(a, b):
+    """True if a prefix test for `b` matches a cell named `a`."""
+    return a != b and a.startswith(b)
+
+
+def scan_prefixes(corpus, low, lownew):
+    """Report-only: prefix tests whose result the rename changes.
+
+    A test for a prefix that both the old and the new name start with (a
+    GetPCCell "Vivec" test on "Vivec, Foo") is unaffected and not reported.
+    """
+
+    def affected(v):
+        return prefix_related(low, v) != prefix_related(lownew, v)
+
+    out = []
+    for path, records in corpus.items():
+        for rec in records:
+            if deleted(rec):
+                continue
+            t = rec.get("type")
+            if t == "DialogueInfo":
+                cell = rec.get("speaker_cell")
+                if isinstance(cell, str) and cell and affected(cell.lower()):
+                    out.append((path, cell, f"speaker_cell of info {rec.get('id')}"))
+                for flt in rec.get("filters") or []:
+                    fid = flt.get("id")
+                    if (
+                        flt.get("filter_type") in CELL_FILTERS
+                        and isinstance(fid, str)
+                        and affected(fid.lower())
+                    ):
+                        out.append(
+                            (path, fid, f"{flt['filter_type']} filter of info {rec.get('id')}")
+                        )
+            text = rec.get("text") if t == "Script" else rec.get("script_text")
+            if not isinstance(text, str) or not text:
+                continue
+            for line in text.splitlines():
+                if not PREFIX_FUNC_RE.search(line):
+                    continue
+                for q in QUOTED_RE.finditer(line):
+                    v = q.group(1)
+                    if affected(v.lower()):
+                        out.append((path, v, f"{t} {rec.get('id')}: {line.strip()}"))
+    return out
+
+
+def check(corpus, old, new):
+    """Validate a rename. Return (ok, defining_records, blocking_scripts)."""
+    low, lownew = old.lower(), new.lower()
+    ok = True
+    if not old or not new:
+        print("  error: old and new names must be non-empty")
+        return False, 0, []
+    if low == lownew:
+        print("  error: old and new names are the same")
+        return False, 0, []
+    if len(new) > MAX_NAME:
+        print(f"  error: new name is {len(new)} characters, the limit is {MAX_NAME}")
+        ok = False
+    elif len(new) > WARN_NAME:
+        print(
+            f"  note: new name is {len(new)} characters; cell names are "
+            f"variable length and {WARN_NAME}+ is common here, but check it "
+            "still reads in the map and cell-name box"
+        )
+
+    defining = 0
+    taken = 0
+    blocking = []
+    for path, records in corpus.items():
+        for rec in records:
+            if rec.get("type") == "Cell" and not deleted(rec):
+                name = rec.get("name")
+                if isinstance(name, str):
+                    if name.lower() == low:
+                        defining += 1
+                    elif name.lower() == lownew:
+                        taken += 1
+            if rec.get("type") == "Script" and not deleted(rec):
+                for line, func in script_hits(rec.get("text") or "", low):
+                    blocking.append((path, rec.get("id"), func, line))
+    if taken:
+        print(f"  error: a cell named {new!r} already exists ({taken} record(s))")
+        ok = False
+    if not defining:
+        print(f"  error: no Cell record carries the name {old!r}")
+        ok = False
+    if blocking:
+        ok = False
+        print(
+            f"  error: {len(blocking)} Script record line(s) name this cell. "
+            "tes3conv keeps the compiled bytecode, so editing Script.text "
+            "would not change what the engine runs; rename these in the "
+            "construction set (or recompile) instead:"
+        )
+        for path, sid, func, line in blocking:
+            print(f"    {path}: Script {sid}: {func}: {line}")
+    return ok, defining, blocking
+
+
+def apply_rename(corpus, old, new, dry_run):
+    """Rename `old` to `new` throughout corpus. Return (counts, changed paths)."""
+    low = old.lower()
+    total = dict.fromkeys(COUNT_KEYS, 0)
+    changed_paths = []
+    deleted_seen = 0
+
+    for path in sorted(corpus):
+        records = corpus[path]
+        counts = dict.fromkeys(COUNT_KEYS, 0)
+
+        for rec in records:
+            t = rec.get("type")
+            if deleted(rec):
+                if t == "Cell" and isinstance(rec.get("name"), str) \
+                        and rec["name"].lower() == low:
+                    deleted_seen += 1
+                continue
+
+            if t == "Cell":
+                if isinstance(rec.get("name"), str) and rec["name"].lower() == low:
+                    rec["name"] = new
+                    counts["cell"] += 1
+                for ref in rec.get("references") or []:
+                    dest = ref.get("destination")
+                    if not isinstance(dest, dict):
+                        continue
+                    c = dest.get("cell")
+                    if isinstance(c, str) and c.lower() == low:
+                        dest["cell"] = new
+                        counts["door"] += 1
+
+            elif t == "PathGrid":
+                c = rec.get("cell")
+                if isinstance(c, str) and c.lower() == low:
+                    rec["cell"] = new
+                    counts["pathgrid"] += 1
+
+            elif t == "DialogueInfo":
+                c = rec.get("speaker_cell")
+                if isinstance(c, str) and c.lower() == low:
+                    rec["speaker_cell"] = new
+                    counts["speaker_cell"] += 1
+                for flt in rec.get("filters") or []:
+                    fid = flt.get("id")
+                    if (
+                        flt.get("filter_type") in CELL_FILTERS
+                        and isinstance(fid, str)
+                        and fid.lower() == low
+                    ):
+                        flt["id"] = new
+                        counts["filter"] += 1
+                st = rec.get("script_text")
+                if isinstance(st, str) and st:
+                    st2, n = sub_script(st, low, new)
+                    if n:
+                        rec["script_text"] = st2
+                        counts["script_text"] += n
+
+            for pkg in rec.get("ai_packages") or []:
+                c = pkg.get("cell")
+                if isinstance(c, str) and c.lower() == low:
+                    pkg["cell"] = new
+                    counts["ai"] += 1
+            for dest in rec.get("travel_destinations") or []:
+                c = dest.get("cell")
+                if isinstance(c, str) and c.lower() == low:
+                    dest["cell"] = new
+                    counts["travel"] += 1
+
+        if not any(counts.values()):
+            continue
+        changed_paths.append(path)
+        for k, v in counts.items():
+            total[k] += v
+        if not dry_run:
+            dump(records, path)
+        print(f"  {path}: " + ", ".join(f"{k} {v}" for k, v in counts.items() if v))
+
+    if deleted_seen:
+        print(f"  ({deleted_seen} DELETED Cell record(s) keep the old name, as they should)")
+    return total, changed_paths
+
+
+def rename(corpus, old, new, dry_run):
+    """Run one rename. Return True if it was applied."""
+    print(f"{old!r} -> {new!r}")
+    ok, _defining, _blocking = check(corpus, old, new)
+    if not ok:
+        print("  skipped")
+        return False
+
+    by_value = {}
+    for path, value, ctx in scan_prefixes(corpus, old.lower(), new.lower()):
+        by_value.setdefault(value, []).append(f"{path}: {ctx}")
+    for value, where in sorted(by_value.items()):
+        print(
+            f"  note: {len(where)} prefix test(s) for {value!r} change meaning "
+            "with this rename; left alone, check them by hand:"
+        )
+        for w in where[:3]:
+            print(f"    {w}")
+        if len(where) > 3:
+            print(f"    ... and {len(where) - 3} more")
+
+    total, changed = apply_rename(corpus, old, new, dry_run)
+    print(
+        "  cell records: {cell}, door destinations: {door}, path grids: "
+        "{pathgrid}, info cell filters: {speaker_cell}, Cell/NotCell filter "
+        "ids: {filter}, result-script literals: {script_text}, AI packages: "
+        "{ai}, travel destinations: {travel}".format(**total)
+        + f", files {'to write' if dry_run else 'written'}: {len(changed)}"
+    )
+    return True
+
+
+def read_map(path):
+    pairs = []
+    with open(path, encoding="utf-8") as f:
+        for n, line in enumerate(f, 1):
+            line = line.rstrip("\n")
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) < 2 or not parts[0].strip() or not parts[1].strip():
+                sys.exit(f"rename_cell: {path}:{n}: expected old<TAB>new")
+            pairs.append((parts[0], parts[1]))
+    return pairs
+
+
+def main(argv):
+    args = [a for a in argv[1:] if a != "--dry-run"]
+    dry_run = "--dry-run" in argv[1:]
+
+    if args and args[0] == "--map":
+        if len(args) < 3:
+            sys.exit(__doc__)
+        pairs = read_map(args[1])
+        dirs = args[2:]
+    else:
+        if len(args) < 3:
+            sys.exit(__doc__)
+        pairs = [(args[0], args[1])]
+        dirs = args[2:]
+
+    corpus = load_corpus(dirs)
+    if not corpus:
+        sys.exit("rename_cell: no JSON records found in " + ", ".join(dirs))
+    if dry_run:
+        print("dry run: nothing will be written")
+
+    done = sum(rename(corpus, old, new, dry_run) for old, new in pairs)
+    if len(pairs) > 1:
+        print(f"{done} of {len(pairs)} renames applied")
+    sys.exit(0 if done == len(pairs) else 1)
+
+
+if __name__ == "__main__":
+    main(sys.argv)

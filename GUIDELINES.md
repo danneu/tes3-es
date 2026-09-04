@@ -53,6 +53,10 @@ match the majority usage in `src/`; `just align` and `grep` on
   verbatim (accent-sensitive) in dialogue text, so a topic id and the text
   that mentions it must be spelled identically. Rename topics only with
   `scripts/rename_topic.py`, which also updates every AddTopic reference.
+- Cell names are ids too: doors, path grids, AI packages, dialogue filters
+  and scripts all name a cell as a string. Rename cells only with
+  `scripts/rename_cell.py`, which updates every reference and refuses a
+  rename that a compiled Script depends on.
 - Records listed in `spell-nofix.txt` contain deliberate misspellings
   (illiterate letters, drunk or hissing speech). Scripted passes skip them;
   edit them by hand only.

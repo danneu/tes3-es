@@ -49,6 +49,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     just spell                # hunspell es_ES report -> tmp/spell.tsv (needs nix develop)
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     python3 scripts/rename_topic.py "old topic" "new topic" src/*/
+    python3 scripts/rename_cell.py "old cell" "new cell" src/*/   # or --map <tsv>
 
 `en` reads `tmp/aligned.tsv` and runs `just align` first if it is missing;
 type and id are matched case-insensitively, and with the type left out every
