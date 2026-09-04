@@ -234,7 +234,7 @@ Status: applied.
 
 ## 37. The remaining plants read off the English get coinages (2026-09-04)
 Context: after entry 33, five plants still carried a wrong real word or a gloss. Reviewed one at a time with the owner.
-Decision: Scathecraw -> Quemabuche (quema + buche, the plant that scathes the craw). Roobrush -> Zarzarrú (zarza + a Spanish-spelled roo; Bermejal and Matarroja were rejected, the first because Mexicans do not know bermejo, the second because it would read as a sibling of Matalobos; ESO's "Rastrojo" was considered and rejected as a basic dictionary word, though its "-rojo" is a happy accident). Kreshweed / Kresh Fiber -> Hierba kresh / Fibra de kresh (the opaque half stays, as in the English; upstream "Jaramago" was hedge mustard). Further plants are appended to this entry as they are decided.
+Decision: Scathecraw -> Quemabuche (quema + buche, the plant that scathes the craw). Roobrush -> Zarzarrú (zarza + a Spanish-spelled roo; Bermejal and Matarroja were rejected, the first because Mexicans do not know bermejo, the second because it would read as a sibling of Matalobos; ESO's "Rastrojo" was considered and rejected as a basic dictionary word, though its "-rojo" is a happy accident). Kreshweed / Kresh Fiber -> Hierba kresh / Fibra de kresh (the opaque half stays, as in the English; upstream "Jaramago" was hedge mustard). Hackle-lo stays "Palma-lo": upstream already coined it by our rule. Further plants are appended to this entry as they are decided.
 Consequences: topic "ulcera" -> "quemabuche"; 1 Ingredient, 2 Container names, 1 prose use; glossary and allowlist lines.
 Status: applied.
 
