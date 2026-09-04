@@ -120,6 +120,13 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 
 - [ ] Choose a batching unit (journal quest, dialogue topic, or book) and a
       review workflow (subagent proposes, human approves)
+- [ ] Lowercase the demonym in the 126 topic ids that still carry a capital
+      ("cultura Imperial", "ruinas Dwemer") with `rename_topic.py`; the
+      engine matches topics case-insensitively so this is cosmetic, but the
+      topic list is player-visible
+- [ ] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
+      still capitalized while names lowercase them; decide and run
+- [ ] Book title headings inside book text are still Title Case
 - [ ] Inventory of calques and English word order: literal idioms,
       progressive tenses, over-frequent "Vale", English punctuation
 - [ ] Fix the 421 prose glossary divergences
