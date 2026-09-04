@@ -111,6 +111,7 @@ DATIVE = """
     sobrevenir llegar venir valer tender conseguir asegurar entristecer
     complacer rebanar llenar dirigir aguardar prometer confesar contestar
     encargar arrebatar sentar apetecer bastar quitar reprochar
+    sugerir rendir vendar
 """.split()
 
 # The direct object of these is the person, so le/les is leísmo.
@@ -132,6 +133,9 @@ TRANS = """
     evitar forzar obligar acorralar aterrorizar humillar castigar juzgar
     interrogar apresar acuchillar aniquilar sepultar linchar apalear
     envenenar estrangular masacrar despertar despreciar envidiar
+    redimir retar representar relegar retratar convertir reasignar
+    dispersar asediar morder rozar regir encerrar encarcelar coronar
+    derribar abatir aturdir empujar atar amarrar
 """.split()
 
 # The verb takes either object; the English settles the line. In neutral
@@ -143,6 +147,7 @@ AMBIG = """
     llamar llevar mantener molestar obedecer oír pegar perdonar preparar
     presentar querer recordar satisfacer seguir servir tratar traer
     asociar tomar unir vestir confirmar parar sujetar apoyar creerse
+    recomendar
 """.split()
 
 CLASS = {}
@@ -286,6 +291,33 @@ IRREGULAR = {
     "comenzar": ["comienzo", "comienzas", "comienza", "comienzan",
                  "comience", "comiencen"],
     "encubrir": ["encubierto", "encubierta"],
+    "herir": ["hiero", "hieres", "hiere", "hieren", "hiera", "hieras",
+              "hieran", "hirió", "hirieron", "hiriera", "hirieran",
+              "hiriese", "hiriesen", "hiriendo"],
+    "forzar": ["fuerzo", "fuerzas", "fuerza", "fuerzan", "fuerce",
+               "fuerces", "fuercen"],
+    "elegir": ["elijo", "elige", "eliges", "eligen", "elija", "elijas",
+               "elijan", "eligió", "eligieron", "eligiera", "eligieran",
+               "eligiendo"],
+    "despertar": ["despierto", "despiertas", "despierta", "despiertan",
+                  "despierte", "despiertes", "despierten"],
+    "despedir": ["despido", "despide", "despides", "despiden", "despida",
+                 "despidas", "despidan", "despidió", "despidieron",
+                 "despidiera", "despidieran", "despidiendo"],
+    "reducir": ["reduzco", "reduzca", "reduzcas", "reduzcan", "redujo",
+                "redujeron", "redujera", "redujeran", "redujese"],
+    "morder": ["muerdo", "muerdes", "muerde", "muerden", "muerda",
+               "muerdas", "muerdan"],
+    "convertir": ["convierto", "conviertes", "convierte", "convierten",
+                  "convierta", "conviertas", "conviertan", "convirtió",
+                  "convirtieron", "convirtiera", "convirtieran",
+                  "convirtiese", "convirtiendo"],
+    "encerrar": ["encierro", "encierras", "encierra", "encierran",
+                 "encierre", "encierres", "encierren"],
+    "regir": ["rijo", "rige", "riges", "rigen", "rija", "rijas", "rijan",
+              "rigió", "rigieron", "rigiendo"],
+    "sugerir": ["sugiero", "sugieres", "sugiere", "sugieren", "sugiera",
+                "sugieran", "sugirió", "sugirieron", "sugiriendo"],
     "satisfacer": ["satisfago", "satisface", "satisfacen", "satisfaga",
                    "satisfagan", "satisfizo", "satisfecho", "satisfecha"],
     "sonreír": ["sonrío", "sonríes", "sonríe", "sonríen", "sonría",
@@ -430,6 +462,70 @@ EN_FEMALE = re.compile(r"\b(her|herself|hers|she|woman|women|mother|sister|"
                        r"daughter|wife|lady|queen|mistress|girl|aunt|niece|"
                        r"priestess)\b", re.I)
 EN_PLURAL = re.compile(r"\b(them|themselves|they|their)\b", re.I)
+
+# --- the object test on the English ---------------------------------------
+#
+# DECISIONS: the ambiguous verbs are converted by default, with le kept only
+# where the English shows an indirect object. The reliable evidence is the
+# pronoun the English verb itself governs, so these lemmas are promoted to
+# `auto` only when the aligned English writes "<verb> him/her/them/it" with
+# no second noun phrase after the pronoun ("bring him the ring" is
+# ditransitive and stays le). The pronoun also gives the gender directly,
+# which is stronger evidence than a pronoun anywhere in the field.
+#
+# `llamar` is deliberately absent: its naming sense ("le llamamos elfo",
+# "al hielo se le llama Stalhrim") keeps le in every variety.
+EN_OBJECT = {
+    "ayudar": r"help(?:s|ed|ing)?|aid(?:s|ed|ing)?|assist(?:s|ed|ing)?",
+    "seguir": r"follow(?:s|ed|ing)?",
+    "obedecer": r"obey(?:s|ed|ing)?",
+    "creer": r"believ(?:e|es|ed|ing)",
+    "escuchar": r"listen(?:s|ed|ing)?|hear(?:s|d|ing)?",
+    "oír": r"hear(?:s|d|ing)?|listen(?:s|ed|ing)?",
+}
+
+# llevar, dejar and hacer are deliberately absent. All three are ditransitive
+# or causative in Spanish, so the English pronoun does not settle the case:
+# "bring him evidence" and "it will take them two weeks" are datives, and a
+# causative "hacerle visualizar el sonido" keeps le because the infinitive
+# carries its own object. Their rows stay in the check file for the batch.
+
+# A determiner right after the pronoun makes the English ditransitive, so the
+# Spanish clitic is the indirect object: "bring him the ring", "make him a
+# knight", "leave her his sword".
+EN_SECOND_OBJECT = (r"a|an|the|his|her|hers|their|its|my|our|your|this|that|"
+                    r"these|those|some|any|no|one|two|three|another|enough")
+
+# "her" is also a possessive, so it only counts as the object when what
+# follows cannot be the noun it would determine.
+EN_AFTER_HER = (r"to|from|with|in|on|at|for|about|and|or|but|if|when|so|"
+                r"that|back|out|up|down|away|again|now|then|here|there|"
+                r"before|after|until|while|as|because|of|into|through|over|"
+                r"first|too|anyway|instead|alone|off|along|behind|around")
+
+EN_PRONOUN_GENDER = {"him": "m", "himself": "m", "it": "m",
+                     "her": "f", "herself": "f",
+                     "them": "p", "themselves": "p"}
+
+
+def object_gender(lemma, en):
+    """-> 'm', 'f', 'p' or None from "<English verb> him/her/them/it"."""
+    forms = EN_OBJECT.get(lemma)
+    if not forms or not en or len(en) > EN_MAX:
+        return None
+    rx = re.compile(
+        r"\b(?:" + forms + r")\s+(?:to\s+|at\s+|for\s+)?"
+        r"(him|himself|her|herself|them|themselves|it)\b"
+        r"(?!\s+(?:" + EN_SECOND_OBJECT + r")\b)", re.I)
+    for m in rx.finditer(en):
+        pron = m.group(1).lower()
+        if pron == "her":
+            tail = en[m.end():m.end() + 30].lstrip()
+            if tail and not re.match(
+                    r"(?:[^\w\s]|(?:" + EN_AFTER_HER + r")\b)", tail, re.I):
+                continue
+        return EN_PRONOUN_GENDER[pron]
+    return None
 # The pronouns that name the object outright, as against "his"/"her", which
 # are also possessives and so say nothing about the object of the verb.
 EN_MALE_STRONG = re.compile(r"\b(him|himself|he)\b", re.I)
@@ -446,6 +542,11 @@ ES_MALE = re.compile(
     r"anciano|viudo|maestro|capitán|guardia)(?![^\W\d_])", re.I)
 
 
+# Above this many characters the aligned English is a whole book rather than
+# the line, so a pronoun in it says nothing about this sentence's referent.
+EN_MAX = 600
+
+
 def gender_from(en, es_window):
     """-> ('m' | 'f' | None, 'en' | 'es' | '') for a singular referent.
 
@@ -454,6 +555,8 @@ def gender_from(en, es_window):
     field can say "her friend" about a man and "his family" about a woman.
     Everything else advises ("es") and the row goes to the check file.
     """
+    if en and len(en) > EN_MAX:
+        en = ""
     if en:
         male = bool(EN_MALE_STRONG.search(en))
         female = bool(EN_FEMALE.search(en))
@@ -475,6 +578,8 @@ def number_gender_plural(en, es_window):
     female word in the field decides; an all-female group is the only wrong
     reading and the female words catch it.
     """
+    if en and len(en) > EN_MAX:
+        en = ""
     if en and EN_PLURAL.search(en) and not EN_FEMALE.search(en) \
             and not EN_FEMALE_PLURAL.search(en):
         return "m", "en"
@@ -572,8 +677,11 @@ def guards(text, start, end, head=None):
         i = tail.lower().find(head.lower())
         if i >= 0:
             tail = tail[i + len(head):]
-    nxt = TOKEN.search(tail)
-    if nxt and nxt.group(0).lower() in DETERMINER:
+    # Only whitespace may separate the verb from the determiner: a sentence
+    # boundary in between means the next clause has started ("...pueda
+    # verle. El objetivo puede atacar").
+    nxt = re.match(r"[ \t]*([^\W\d_]+)", tail)
+    if nxt and nxt.group(1).lower() in DETERMINER:
         return "object-ahead"      # the direct object follows the verb
     return ""
 
@@ -640,6 +748,12 @@ def classify(clitic, lemma, en, window):
     klass = CLASS.get(lemma, "unknown")
     if klass == "dative":
         return "dative", "", "keep", ""
+    obj = object_gender(lemma, en)
+    if obj:
+        g = "m" if obj == "p" else obj
+        proposal = REPLACEMENT.get((clitic, g), "")
+        if proposal and ((clitic == "les") == (obj == "p")):
+            return klass, proposal, "auto", g
     if clitic == "les":
         g, source = number_gender_plural(en, window)
     else:
@@ -669,20 +783,30 @@ def fix_record(rec, aligned, rows, counts, want_all):
             counts[("*", klass, "*")] += 1
             if klass in ("dative",) and not want_all:
                 continue
-            if klass == "unknown" and not want_all:
-                continue
+
+            shown = proposal
+            if shown and text[a:a + 1].isupper():
+                shown = shown[:1].upper() + shown[1:]
             rows.append([rtype, rid, field, kind, clitic, verb, lemma or "",
-                         klass, gender, proposal, conf, reason,
+                         klass, gender, shown, conf, reason,
                          demonyms.window(text, a, b),
-                         demonyms.window(text, a, b, proposal or clitic),
+                         demonyms.window(text, a, b, shown or clitic),
                          en[:160]])
             if conf == "auto" and proposal:
+                if text[a:a + 1].isupper():   # "Le encontrarás" -> "Lo ..."
+                    proposal = proposal[:1].upper() + proposal[1:]
                 edits.append((a, b, proposal))
         if not edits:
             return text
         dirty = True
+        # The enclitic and proclitic passes yield in their own order, so the
+        # edits are sorted before the text is rebuilt; an unsorted list would
+        # splice the same span twice ("seguirle" -> "seguirloLo").
+        edits.sort()
         out, last = [], 0
         for a, b, proposal in edits:
+            if a < last:
+                continue
             out.append(text[last:a])
             out.append(proposal)
             last = b
