@@ -34,7 +34,8 @@ What is never touched:
     Imperial"). A phrase written with a lower-case head noun is not the
     organization's name and converts like any other prose.
 
-Inside scripts only MessageBox and Choice string literals are read, as in
+Inside scripts only the player-visible string literals are read (MessageBox
+and Choice arguments, Say subtitles), as in
 replace.py. Files are rewritten in split.py's format, so an untouched record
 produces no diff.
 
@@ -240,10 +241,8 @@ def fix_record(rec, rx, lower, phrases, rows, counts):
     field = "text" if rtype == "Script" else \
         "script_text" if rtype == "DialogueInfo" else None
     if field and isinstance(rec.get(field), str):
-        rec[field] = spell.SCRIPT_LINE_RE.sub(
-            lambda line: spell.STRING_RE.sub(
-                lambda m: '"' + run(m.group(1), field) + '"', line.group(0)),
-            rec[field])
+        rec[field] = spell.sub_script_literals(
+            rec[field], lambda text: run(text, field))
     return dirty
 
 

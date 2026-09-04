@@ -6,7 +6,8 @@ Usage:
 
 Checks every translatable field align.py knows about, plus Cell names,
 Topic/Greeting/Persuasion dialogue ids (the topic name shown to the player),
-and MessageBox/Choice string literals in scripts and dialogue result scripts.
+and the player-visible string literals of scripts and dialogue result scripts
+(MessageBox/Choice arguments and Say subtitles).
 
 Output is one TSV row per unknown word, most frequent first:
     word, count, kind, suggestions, examples
@@ -38,8 +39,15 @@ import align  # noqa: E402
 
 TAG_RE = re.compile(r"<[^>]*>")
 PLACEHOLDER_RE = re.compile(r"%\w+")
-# Player-visible string literals in scripts: MessageBox and Choice lines
-SCRIPT_LINE_RE = re.compile(r"^[ \t]*(?:MessageBox|Choice)\b[^\n]*", re.I | re.M)
+# Player-visible string literals in scripts: MessageBox, Choice and Say
+# lines, each optionally called on a target ("Player->Say ...").
+SCRIPT_LINE_RE = re.compile(
+    r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?(?:MessageBox|Choice|Say)\b[^\n]*',
+    re.I | re.M)
+# The head of a Say line, up to and including the call name: `Say` takes
+# `"sound file" "subtitle"`, so its FIRST string is a path, not text.
+SAY_HEAD_RE = re.compile(
+    r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?Say\b', re.I)
 STRING_RE = re.compile(r'"([^"]*)"')
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 TOPIC_TYPES = {"Topic", "Greeting", "Persuasion"}
@@ -55,6 +63,44 @@ def strip_accents(s):
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
 
 
+def line_literals(line):
+    """The player-visible string literals of one script line, in order.
+
+    On a Say line the first string is the sound file it plays and only the
+    second is the subtitle shown to the player, so the path is dropped. The
+    optional `Target->` prefix may itself be a quoted id, so the strings are
+    read from after the call name.
+    """
+    m = SAY_HEAD_RE.match(line)
+    if m:
+        return STRING_RE.findall(line[m.end():])[1:]
+    return STRING_RE.findall(line)
+
+
+def script_literals(text):
+    """The player-visible string literals of a script, in order."""
+    out = []
+    for line in SCRIPT_LINE_RE.findall(text):
+        out.extend(line_literals(line))
+    return out
+
+
+def sub_script_literals(text, fn):
+    """Rewrite every player-visible string literal of a script through `fn`."""
+    def one_line(match):
+        line = match.group(0)
+        m = SAY_HEAD_RE.match(line)
+        head, rest = (line[:m.end()], line[m.end():]) if m else ("", line)
+        if m:
+            path = STRING_RE.search(rest)  # the sound file stays as it is
+            if path:
+                head, rest = head + rest[:path.end()], rest[path.end():]
+        return head + STRING_RE.sub(
+            lambda s: '"' + fn(s.group(1)) + '"', rest)
+
+    return SCRIPT_LINE_RE.sub(one_line, text)
+
+
 def record_texts(rec):
     """Yield (field, text) for everything a player can read in this record."""
     t = rec.get("type")
@@ -68,9 +114,8 @@ def record_texts(rec):
     for field in ("script_text", "text") if t in ("DialogueInfo", "Script") else ():
         v = rec.get(field)
         if isinstance(v, str) and (t == "Script" or field == "script_text"):
-            for line in SCRIPT_LINE_RE.findall(v):
-                for m in STRING_RE.findall(line):
-                    yield f"{field}:script", m
+            for m in script_literals(v):
+                yield f"{field}:script", m
 
 
 def location(rec):

@@ -9,7 +9,8 @@ lists `Type:id` records that are never edited (deliberate misspellings). Matchin
 whole-word and case-sensitive, so list each capitalization separately
 ("dió" and "Dió"). Applies to the same fields spell.py checks, except
 record ids: Dialogue topic ids and Cell names are identifiers and are never
-touched. Inside scripts only MessageBox and Choice string literals are changed.
+touched. Inside scripts only the player-visible string literals are changed
+(MessageBox and Choice arguments, Say subtitles).
 
 Files are rewritten in split.py's format (json indent=2, ensure_ascii off)
 so an untouched record produces no diff. Prints one line per replacement
@@ -70,10 +71,8 @@ def fix_record(rec, fixes, counts):
                 rec[field] = apply(v, fixes, counts)
     field = "text" if t == "Script" else "script_text" if t == "DialogueInfo" else None
     if field and isinstance(rec.get(field), str):
-        rec[field] = spell.SCRIPT_LINE_RE.sub(
-            lambda line: spell.STRING_RE.sub(
-                lambda m: '"' + apply(m.group(1), fixes, counts) + '"', line.group(0)),
-            rec[field])
+        rec[field] = spell.sub_script_literals(
+            rec[field], lambda text: apply(text, fixes, counts))
 
 
 def json_files(dirs):

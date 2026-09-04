@@ -221,14 +221,12 @@ def is_script(rtype, field):
 def scan_texts(rtype, field, text):
     """The pieces of a field that variety.py actually scans.
 
-    A script field is only scanned inside its MessageBox/Choice literals,
-    so a batch is not failed by a variable name that looks peninsular.
+    A script field is only scanned inside its player-visible literals (the
+    MessageBox/Choice arguments and the Say subtitle), so a batch is not
+    failed by a variable name or a sound path that looks peninsular.
     """
     if is_script(rtype, field):
-        out = []
-        for line in spell.SCRIPT_LINE_RE.findall(text):
-            out.extend(spell.STRING_RE.findall(line))
-        return out
+        return spell.script_literals(text)
     return [text]
 
 

@@ -16,7 +16,7 @@ Two categories of hit:
             edited without touching code; see the header there for the format.
 
 Fields scanned are the ones spell.py checks: everything align.py knows about,
-plus Cell names, Topic/Greeting/Persuasion ids, and MessageBox/Choice string
+plus Cell names, Topic/Greeting/Persuasion ids, and the player-visible string
 literals in scripts.
 
 Records named in spell-nofix.txt (deliberate misspellings) and in
