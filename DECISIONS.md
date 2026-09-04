@@ -284,3 +284,39 @@ Consequences: 7 Creature names, 1 Alchemy name and 1 MagicEffect description;
 glossary and glossary-fix entries updated; "verminoso" allowlisted because
 hunspell es_ES does not recognize the species epithet.
 Status: applied.
+
+## 44. Headings inside book text follow the names' sentence case (2026-09-04)
+Context: pass 4 sentence-cased every Book `name`, but the title, part and
+chapter lines inside the `text` field kept the upstream Title Case, so the
+inventory read "Un baile en el fuego, cap. 1" and the open book "Un Baile en
+el Fuego, Capítulo I". 251 books were affected.
+Decision: every heading line inside a book (title, part, chapter, volume,
+the lowercase part after a colon) takes the same sentence case as names,
+with the same proper-noun tables; bylines, datelines and ALL-CAPS headings
+(scroll incantations, a few shouted titles) stay as written. A title cited
+inside prose is prose and is left to the prose pass.
+Consequences: `scripts/book_headings.py` (dry-run by default, `--apply`);
+251 records, 41 of them in the skip lists done by hand; one pass 4 residue
+found on the way (names whose small words stayed capitalized, "Un juego En
+La cena") is fixed in the same wave.
+Status: applied.
+
+## 45. DialogueInfo records are keyed by topic; duplicated vanilla ids are real (2026-09-04)
+Context: the roadmap listed two DialogueInfo ids that exist twice with
+different content and asked whether to split them. Both are vanilla: Bethesda
+reused 98 INFO ids under a second topic in Morrowind.esm, and the engine and
+tes3conv key an INFO inside its DIAL group. Until now `align.py` collapsed
+each such id to one row, so for about 30 of them `just en` and `just ctx`
+showed the English of the other copy, and `batch apply` refused the id.
+Decision: the ids stay as the ESM has them. The record identity in the tools
+is (type, id, topic): `align.py` writes a `topic` column, `en.py` and
+`ctx.py` print every copy under its topic, `batch.py` matches on
+`meta.topic` and refuses an ambiguous item that lacks it. The one wrong copy
+found so far (Neminda's Ascenso line, which carried the Thieves Guild
+requirements text) is fixed; the other 97 ids are audited copy by copy
+against their own English before the prose pass starts.
+Consequences: commits 1c2310a and ac54a19; `scratch/20260904-duplicate-ids.md`
+holds the audit; earlier passes that judged one of the 30 mismatched pairs
+from `just en` may have judged against the wrong English, which the audit
+also catches.
+Status: applied; audit in progress.

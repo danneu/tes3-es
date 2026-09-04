@@ -166,23 +166,29 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 
 - [ ] Choose a batching unit (journal quest, dialogue topic, or book) and a
       review workflow (subagent proposes, human approves)
-- [ ] Lowercase the demonym in the 126 topic ids that still carry a capital
-      ("cultura Imperial", "ruinas Dwemer") with `rename_topic.py`; the
-      engine matches topics case-insensitively so this is cosmetic, but the
-      topic list is player-visible
-- [ ] Two DialogueInfo ids exist twice with different content
-      (2498952861388531122 in the Fighters and Thieves Guild files,
-      1991564472663317568 in Requisitos and Ascenso): decide which copy
-      is right or split the ids; `batch-apply` refuses them until then
-- [ ] Gyna to Prince Sylon in bookskill_illusion5 says "Su Alteza" with tú
-      inside a seduction on tú: decide whether the honorific or the pair
-      moves
+- [x] Lowercase the demonym in the topic ids that still carry a capital
+      ("cultura Imperial", "ruinas Dwemer") with `rename_topic.py`: 108
+      ids renamed (commit ccf1519); the 14 DELETED English topics and the
+      named "Oficina Imperial del Censo e Impuestos" keep theirs
+- [x] Two DialogueInfo ids exist twice with different content: both are
+      vanilla reuse, and 98 ids are like that. The tools now key records by
+      (type, id, topic) (DECISIONS 45, commit 1c2310a); Neminda's Ascenso
+      copy carried the Thieves Guild text and is fixed (ac54a19)
+- [ ] Audit the other 97 duplicated ids copy by copy against their own
+      English (`scratch/20260904-duplicate-ids.md`, batch
+      `tmp/batches/duplicate-ids.json`) and apply the fixes
+- [x] Gyna to Prince Sylon in bookskill_illusion5: the pair stays tú and
+      the honorific becomes the bare vocative "Alteza" (14c7975). The
+      Helseth dinner book (BookSkill_Alchemy1) has guests on tú with "Su
+      Alteza" to a prince; that is a books-batch question, not a one-liner
 - [ ] Leísmo: "matarle" 49x vs "matarlo" 25x; Latin American Spanish
       uses lo/la for a direct object. Decide whether pass 6 normalizes it
       (DECISIONS 39 left it alone as understood everywhere)
 - [ ] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
       still capitalized while names lowercase them; decide and run
-- [ ] Book title headings inside book text are still Title Case
+- [x] Book title headings inside book text are still Title Case: 251 books
+      sentence-cased with `scripts/book_headings.py` (DECISIONS 44, 322238c);
+      titles cited inside prose are left to the prose batches
 - [ ] Inventory of calques and English word order: literal idioms,
       progressive tenses, over-frequent "Vale", English punctuation
 - [ ] Fix the 421 prose glossary divergences
