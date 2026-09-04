@@ -106,6 +106,11 @@ typecheck: align
 lint: align
     python3 scripts/glossary.py check glossary.tsv "{{tmp}}/aligned.tsv"
 
+# Rewrite the name fields `lint` reports to the glossary form (pass --dry-run first)
+lint-fix *args: align
+    python3 scripts/glossary.py fix glossary.tsv "{{tmp}}/aligned.tsv" src/*/ \
+        --map glossary-fix.tsv {{args}}
+
 clean:
     rm -rf "{{tmp}}" out
 

@@ -13,19 +13,53 @@ Usage:
         canonical form nor an allowed variant. Output is TSV:
         type, id, field, term, expected, en, es.
 
+    glossary.py fix <glossary.tsv> <aligned.tsv> <src_dir>...
+                    [--map <retired.tsv>] [--dry-run]
+        Rewrite the `name` field of the records `check` reports, so they say
+        what the glossary decided. Two rules produce the new name:
+
+          * the English name IS a glossary term ("Wooden Chest"): the whole
+            name becomes that term's canonical Spanish;
+          * a retired Spanish word is named in <retired.tsv>: it is replaced
+            whole-word by the decided one, keeping the capitalization the
+            record had.
+
+        Only `name` is touched, never prose, and never a Cell or Dialogue
+        record, whose names are ids (see rename_cell.py / rename_topic.py).
+        Every plugin copy of a record id is rewritten, so the copies agree
+        (DECISIONS 11). A name that would pass the 31 characters the engine
+        shows is skipped and listed; shorten it by hand. Files are rewritten
+        in split.py's format, so an untouched record produces no diff, and
+        editor-only "_" keys are kept.
+
 Glossary format (TSV, `#` comments allowed):
     en<TAB>es<TAB>variants<TAB>notes
 `variants` is a `|`-separated list of other accepted Spanish forms (for
 example gendered forms). Matching on the Spanish side is also whole-word and
 case-insensitive, so capitalization differences are reported by a separate
 check, not by the glossary.
+
+Retired-word table for `fix` (TSV, `#` comments allowed):
+    en term<TAB>retired Spanish<TAB>replacement<TAB>notes
+The replacement happens only inside records that `check` flags for that very
+term, and the replacement must itself be a form the term accepts, so a
+mapping can never introduce a word the glossary does not know.
 """
 
 import collections
 import csv
+import json
+import os
 import re
 import sys
 import unicodedata
+
+# Records whose `name` is an identifier the engine matches on, so a rename
+# has to go through rename_cell.py / rename_topic.py instead.
+ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
+
+# What the engine shows of an item name before it is cut off.
+NAME_LIMIT = 31
 
 
 def fold(s):
@@ -58,7 +92,7 @@ def read_glossary(path):
                 parts.append("")
             en, es, variants, notes = parts[:4]
             forms = [es] + [v.strip() for v in variants.split("|") if v.strip()]
-            entries.append((en, es, [word_re(x) for x in forms], notes))
+            entries.append((en, es, forms, [word_re(x) for x in forms], notes))
     return entries
 
 
@@ -83,7 +117,7 @@ def candidates(aligned, min_count):
 
 def check(glossary, aligned):
     entries = read_glossary(glossary)
-    compiled = [(en, es, word_re(en), forms) for en, es, forms, _ in entries]
+    compiled = [(en, es, word_re(en), res) for en, es, _, res, _ in entries]
     n = 0
     for row in read_aligned(aligned):
         en_f, es_f = fold(row["en"]), fold(row["es"])
@@ -95,11 +129,141 @@ def check(glossary, aligned):
     print(f"check: {n} divergences", file=sys.stderr)
 
 
+def read_retired(path):
+    """[(en term, retired Spanish, replacement)] from a `fix` mapping table."""
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) < 3:
+                sys.exit(f"fix: {path}: need en<TAB>retired<TAB>replacement")
+            rows.append(tuple(p.strip() for p in parts[:3]))
+    return rows
+
+
+def match_case(src, dst):
+    """dst, capitalized the way src is."""
+    if src.isupper() and len(src) > 1:
+        return dst.upper()
+    if src[:1].isupper():
+        return dst[:1].upper() + dst[1:]
+    return dst[:1].lower() + dst[1:]
+
+
+def substitute(text, retired, replacement):
+    """Replace `retired` whole-word in text, keeping the case it was written in."""
+    rx = re.compile(r"(?<!\w)" + re.escape(retired) + r"(?!\w)", re.IGNORECASE)
+    return rx.sub(lambda m: match_case(m.group(0), replacement), text)
+
+
+def divergences(entries, aligned):
+    """(type, id) -> {name: es, terms: [entry], en: en} for divergent names."""
+    compiled = [(e, word_re(e[0])) for e in entries]
+    out = {}
+    for row in read_aligned(aligned):
+        if row["field"] != "name" or row["type"] in ID_NAMED:
+            continue
+        en_f, es_f = fold(row["en"]), fold(row["es"])
+        bad = [e for e, en_re in compiled
+               if en_re.search(en_f) and not any(r.search(es_f) for r in e[3])]
+        if bad:
+            out[(row["type"], row["id"])] = {"en": row["en"], "es": row["es"],
+                                             "terms": bad}
+    return out
+
+
+def new_name(info, retired):
+    """The glossary form of a divergent name, or the name unchanged."""
+    name = info["es"]
+    en_f = fold(info["en"]).strip()
+    # Shortest term first, so the longest whole-name term has the last word.
+    for en, es, forms, _, _ in sorted(info["terms"], key=lambda e: len(e[0])):
+        if fold(en).strip() == en_f:
+            name = es
+            continue
+        for term, old, new in retired:
+            if fold(term) == fold(en) and new in forms:
+                name = substitute(name, old, new)
+    return name
+
+
+def json_files(dirs):
+    for d in dirs:
+        for root, _, files in os.walk(d):
+            for f in sorted(files):
+                if f.endswith(".json"):
+                    yield os.path.join(root, f)
+
+
+def fix(glossary, aligned, src_dirs, map_path=None, dry=False):
+    entries = read_glossary(glossary)
+    retired = read_retired(map_path) if map_path else []
+    known = {fold(e[0]): e[2] for e in entries}
+    for term, old, new in retired:
+        if fold(term) not in known:
+            sys.exit(f"fix: no glossary term {term!r} for {old!r}")
+        if new not in known[fold(term)]:
+            sys.exit(f"fix: {term!r} does not accept {new!r}")
+
+    plan, unresolved, toolong = {}, [], []
+    for key, info in sorted(divergences(entries, aligned).items()):
+        want = new_name(info, retired)
+        if want == info["es"]:
+            unresolved.append((key, info))
+        elif len(want) > NAME_LIMIT:
+            toolong.append((key, info, want))
+        else:
+            plan[key] = want
+
+    changed = renamed = 0
+    for path in json_files(src_dirs):
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        dirty = False
+        for rec in data:
+            key = (rec.get("type"), str(rec.get("id", "")).lower())
+            want = plan.get(key)
+            if want is None or rec.get("name") == want:
+                continue
+            print("\t".join([key[0], key[1], rec["name"], want]))
+            rec["name"] = want
+            dirty, renamed = True, renamed + 1
+        if dirty:
+            changed += 1
+            if not dry:
+                with open(path, "w", encoding="utf-8") as f:
+                    json.dump(data, f, indent=2, ensure_ascii=False)
+                    f.write("\n")
+
+    for (t, i), info in unresolved:
+        print(f"fix: {t}:{i} {info['en']!r} -> {info['es']!r}: no rule for "
+              + ", ".join(repr(e[0]) for e in info["terms"]), file=sys.stderr)
+    for (t, i), info, want in toolong:
+        print(f"fix: {t}:{i} {want!r} is {len(want)} characters, over "
+              f"{NAME_LIMIT}; left as {info['es']!r}", file=sys.stderr)
+    print(f"fix: {renamed} names in {changed} files"
+          f"{' (dry run)' if dry else ''}; {len(toolong)} too long, "
+          f"{len(unresolved)} with no rule", file=sys.stderr)
+
+
 def main(argv):
     if len(argv) >= 3 and argv[1] == "candidates":
         candidates(argv[2], int(argv[3]) if len(argv) > 3 else 2)
     elif len(argv) == 4 and argv[1] == "check":
         check(argv[2], argv[3])
+    elif len(argv) >= 5 and argv[1] == "fix":
+        argv = list(argv)
+        dry = "--dry-run" in argv
+        argv = [a for a in argv if a != "--dry-run"]
+        map_path = None
+        if "--map" in argv:
+            i = argv.index("--map")
+            map_path = argv[i + 1]
+            del argv[i:i + 2]
+        fix(argv[2], argv[3], argv[4:], map_path, dry)
     else:
         sys.exit(__doc__)
 

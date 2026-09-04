@@ -1,0 +1,36 @@
+# Retired Spanish words, for `glossary.py fix` (see its docstring).
+#
+# Format: TSV, four columns.
+#   1. en           the glossary term whose divergences this rule repairs
+#   2. retired      the Spanish word the corpus used instead
+#   3. replacement  what it becomes; must be a form the term accepts
+#   4. notes        why the word was retired (the long story is DECISIONS.md)
+#
+# The replacement is whole-word and applied only inside `name` fields the
+# checker flags for that term, so a word that is right elsewhere (Guante for
+# Glove, Jarra for Mug) is never touched. Capitalization is taken from the
+# text being replaced.
+#
+Chest	Arcón	Cofre	One English word, one Spanish word: DECISIONS 16.
+Chest	Baúl	Cofre	One English word, one Spanish word: DECISIONS 16.
+Club	Palo	Garrote	A palo is a stick, not a weapon name.
+Club	Porra	Garrote	One word for the weapon kind.
+Flask	Redoma	Frasco	Redoma is a one-off.
+Gauntlet	Guante	Guantelete	Guante is Glove; the two cannot share a word (DECISIONS 18).
+Greaves	Canilleras	Grebas	The expansions' word; the base game says Grebas (DECISIONS 18).
+Helm	Yelmo	Casco	DECISIONS 18.
+Helmet	Yelmo	Casco	DECISIONS 18.
+Bracer	Muñequera	Brazal	A muñequera is a sports wristband (DECISIONS 18).
+Mug	Taza	Jarra	Taza is Cup.
+Pitcher	Jarra	Jarro	Jarra is Mug.
+Pot	Marmita	Vasija	The misc_de_pot_* meshes are ceramic vessels, not cooking pots.
+Pot	Tarro	Vasija	As above.
+Pot	Tiesto	Vasija	A tiesto is a flowerpot.
+Resist Fire	Resistir Fuego	Resistir el Fuego	Keeps the article, like Resist Cold and Resist Frost.
+Rusted	Herrumbrada	Oxidada	DECISIONS 23.
+Rusted	Herrumbrado	Oxidado	DECISIONS 23.
+Simple Key	Simple Llave	Llave Sencilla	"Simple" is a false friend; also fixes the word order.
+Steam Centurion	Vapor Centurión	Centurión de Vapor	Centurión is the head noun, and Spanish puts it first.
+Tower Shield	Escudo Torre	Escudo-Torre	Upstream's hyphen; revisited with the case pass.
+Warlock	Hechicero	Brujo	Hechicero is the Sorcerer class (DECISIONS 13).
+Werewolf	Hombre-lobo	Hombre lobo	Castilian spelling is unhyphenated.

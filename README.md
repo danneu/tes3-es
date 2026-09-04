@@ -46,6 +46,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     just en [<type>] <id>     # English and Spanish text of one record, field by field
     just glossary-candidates  # English names with more than one Spanish rendering
     just lint                 # records that disagree with glossary.tsv
+    just lint-fix --dry-run   # rewrite those records' name fields to the glossary form
     just typecheck            # names whose Spanish names another item kind
     just spell                # hunspell es_ES report -> tmp/spell.tsv (needs nix develop)
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
@@ -56,7 +57,10 @@ is free-form text for people, not something the scripts read. Notes live only in
 type and id are matched case-insensitively, and with the type left out every
 record with that id is shown. `align` needs the English masters; it reads
 them from `$MW_DATA`, which defaults to the GOG install path in the
-justfile. `glossary.tsv` holds the decided terms (format documented in `scripts/glossary.py`), and
+justfile. `lint-fix` only touches `name`, never prose, and skips a name that would pass
+the 31 characters the engine shows, listing it for a hand edit;
+`glossary-fix.tsv` names the Spanish words each term retired.
+`glossary.tsv` holds the decided terms (format documented in `scripts/glossary.py`), and
 `GUIDELINES.md` the style conventions. `spell-allow.txt` lists words the
 spellchecker accepts and `spell-nofix.txt` records with deliberate
 misspellings that no scripted pass may edit; both carry a reason per line. `ROADMAP.md` lists the work passes
