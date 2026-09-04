@@ -39,6 +39,9 @@
 # unique items, Dwemer ruins.
 word	category	count	evidence	example	note
 Divayth	person	11	npc,prose 70U/0l	MiscItem:key_divayth00  637ª Llave de Divayth	
+Medusa	person	2	prose 0U/0l	Spell:medusa's gaze  Mirada de Medusa	mythological name; "Medusa's Gaze" is her gaze, not a jellyfish
+Breva	person	1	prose 0U/0l	Book:sc_brevasavertedeyes  Pergamino Ojos Turbios de Breva	the scroll author, "Breva's Averted Eyes"
+Mollismo	place	1	prose 0U/0l	Book:bk_orderfrommollismo  Orden de Mollismo	"Order From Mollismo"; the only occurrence in the corpus is this name
 Veloth	person	10	npc,cell,prose 51U/0l	Spell:veloth's benison  Bendición de Veloth	
 Barenziah	person	9	npc,cell,prose 42U/0l	Book:bk_BiographyBarenziah1  Biografía de Barenziah: v. I	
 Aryon	person	7	npc,cell,prose 173U/0l	Spell:Aryon_rest  Reposo de Aryon	
@@ -88,7 +91,7 @@ Antonius	person	2	npc,prose 12U/0l	Container:de_p_closet_02_nuncius  Armario de 
 Arano	person	2	npc,cell,prose 3U/0l	MiscItem:Key_Arano_chest  Llave del cofre de Arano	
 Aren	person	2	npc,cell,prose 20U/0l	Container:de_r_chest_01_aleri  Cofre de Aleri Aren	
 Arenim	person	2	npc,cell,prose 11U/0l	MiscItem:key_Arenim  Llave del sepulcro de Arenim	
-Armiger	person	2	npc,cell,prose 94U/0l	Spell:shield of the armiger  El Escudo del Armiger	AMBIGUOUS -- owner decides: Buoyant Armiger order title, unclear if proper in Spanish
+Armiger	person	2	npc,cell,prose 94U/0l	Spell:shield of the armiger  El Escudo del Armiger	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Buoyant Armiger order title, unclear if proper in Spanish
 Barilzar	person	2	prose 15U/0l	Clothing:mazed_band  Cinta Laberíntica de Barilzar	
 Bivale	person	2	npc,cell,prose 41U/0l	MiscItem:key_bivaleteneran_01  Llave de Bivale Teneran	
 Brallion	person	2	npc,prose 19U/0l	MiscItem:key_brallion  Llave de Brallion	
@@ -161,7 +164,7 @@ Variner	person	2	prose 27U/0l	Creature:ancestor_ghost_Variner  Fantasma de Varin
 Varyon	person	2	npc,cell,prose 32U/0l	MiscItem:key_chest_drinarvaryon_01  Llave de Drinar Varyon	
 Velos	person	2	prose 7U/0l	Creature:ash_ghoul_fgr  Dagoth Velos	added after the sentence_case.py dry run; the inventory missed it
 Venim	person	2	npc,cell,prose 95U/0l	MiscItem:key_Venim  Llave grabada "Venim"	
-Wyrd	person	2	npc,prose 5U/0l	Creature:glenmoril_raven  Ettiene de Glenmoril Wyrd	AMBIGUOUS -- owner decides: Wyrd Tree / Wyrd sisters; loanword used as both name and modifier
+Wyrd	person	2	npc,prose 5U/0l	Creature:glenmoril_raven  Ettiene de Glenmoril Wyrd	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Wyrd Tree / Wyrd sisters; loanword used as both name and modifier
 Ahnassi	person	1	npc,cell,prose 172U/0l	MiscItem:key_ahnassi  Llave de Ahnassi	
 Ahnia	person	1	npc,prose 9U/0l	Book:bk_ahnia  Nota para Ahnia	
 Airan-Ahhe	person	1	prose 8U/0l	Weapon:Airan_Ahhe's_Spirit_Spear_uniq  Lanza Espiritual de Airan-Ahhe	
@@ -379,7 +382,6 @@ Nuccius	person	1	npc,cell,prose 9U/0l	Clothing:Nuccius_ring  Anillo Maldito de N
 Omalen	person	1	npc,cell,prose 2U/0l	MiscItem:key_Omalen_tomb  Llave de la tumba de Omalen	
 Omani	person	1	npc,cell,prose 35U/0l	MiscItem:key_omani_01  Llave del Feudo Omani	
 Omaren	person	1	npc,cell,prose 0U/0l	MiscItem:key_Omaren_chest  Llave del cofre de Omaren	
-Ordenanza	person	1	npc,prose 29U/0l	Weapon:gavel of the ordinator  Maza del Ordenanza	AMBIGUOUS -- owner decides: Ordinator as an order title vs common noun
 Oren	person	1	npc,prose 26U/0l	Activator:furn_bannerd_alchemy_V_RO  Rolasa Oren: Alquimista	
 Oril	person	1	npc,cell,prose 29U/0l	Activator:furn_bannerd_goods_suran_01  Ralds Oril: Mercader	
 Oritius	person	1	npc,prose 8U/0l	Book:bk_talostreason  Nota de Oritius Maro	
@@ -436,7 +438,6 @@ Sondaale	person	1	npc,prose 16U/0l	Book:bk_notefromsondaale  Nota de Sondaale
 Sottilde	person	1	npc,prose 5U/0l	Book:bk_sottildescodebook  Libro Codificado de Sottilde	
 Starlover	person	1	prose 0U/0l	Book:bk_SamarStarloversJournal  Diario de Starlover	added after the sentence_case.py dry run; the inventory missed it
 Stungnthumz	person	1	prose 5U/0l	Creature:dwarven ghost_radac  Radac Stungnthumz	added after the sentence_case.py dry run; the inventory missed it
-Sur	person	1	npc,cell,prose 70U/369l	Activator:furn_banner_tavern_southwall  Club del Muro Sur	AMBIGUOUS -- owner decides: compass direction (lowercase) vs part of a region name
 Taldam	person	1	prose 1U/0l	Book:sc_taldamsscorcher  Perg. Día Abrasador de Taldam	
 Tanis	person	1	prose 14U/0l	Creature:dagoth tanis  Dagoth Tanis	added after the sentence_case.py dry run; the inventory missed it
 Taren	person	1	npc,prose 9U/0l	Activator:Script_Taren_Enable  Script_Taren_Enable	added after the sentence_case.py dry run; the inventory missed it
@@ -486,9 +487,8 @@ Yagrum	person	1	prose 10U/0l	MiscItem:key_yagram  Llave de Yagrum
 Zainab	person	1	npc,cell,prose 228U/0l	Clothing:thong  Azote Zainab	
 Zainsubani	person	1	npc,prose 60U/0l	Book:bk_a1_11_zainsubaninotes  Notas de Zainsubani	
 Zoaraym	person	1	prose 0U/0l	Book:bookskill_hand to hand5  El Cuento del Maestro Zoaraym	
-San	place	23	cell,prose 261U/0l	Spell:ordeal of st. olms  Viacrucis de San Olms	AMBIGUOUS -- owner decides: `san` is lowercase before a saint's name but capitalized in place names (`Cantón de San Delyn`)
+San	place	23	cell,prose 261U/0l	Spell:ordeal of st. olms  Viacrucis de San Olms	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: `san` is lowercase before a saint's name but capitalized in place names (`Cantón de San Delyn`)
 Dagoth	place	19	cell,prose 775U/0l	Spell:dagoth's bosom  Pecho de Dagoth	
-Propylon	place	10	cell,prose 0U/7l	MiscItem:index_andra  Índice Propylon de Andasreth	AMBIGUOUS -- owner decides: Dunmer term of art, capitalized in-world but arguably a common noun
 Ur	place	9	cell,prose 509U/0l	Spell:dagoth_ur_shield_01  Fuego de Dagoth Ur	
 Tel	place	8	cell,prose 417U/0l	MiscItem:key_nelothtelnaga  Llave de Tel Naga	
 Olms	place	6	cell,prose 88U/0l	Spell:olms' benediction  Bendición de Olms	
@@ -497,11 +497,10 @@ Delyn	place	5	cell,prose 83U/0l	Spell:shield of st. delyn  Escudo de San Delyn
 Gan	place	5	cell,prose 207U/0l	Spell:shrine_maargan_npc_sp  Bendiciones de Maar Gan	
 Gnisis	place	4	cell,prose 206U/0l	Spell:shrine_gnisis_sp  Bendición Santuario de Gnisis	
 Hlormaren	place	4	cell,prose 4U/0l	MiscItem:index_hlor  Índice Propylon de Hlormaren	
-Ministerio	place	4	cell,prose 45U/0l	MiscItem:key_ministry_cells  Llave Celda Ministerio d Verdad	AMBIGUOUS -- owner decides: `Ministerio de la Verdad` (proper) vs generic ministry
+Ministerio	place	4	cell,prose 45U/0l	MiscItem:key_ministry_cells  Llave Celda Ministerio d Verdad	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: `Ministerio de la Verdad` (proper) vs generic ministry
 Naga	place	4	cell,prose 50U/0l	MiscItem:key_nelothtelnaga  Llave de Tel Naga	added after the sentence_case.py dry run; the inventory missed it
-Santo	place	4	cell,prose 3U/18l	Spell:summon golden saint  Invocar Santo Dorado	AMBIGUOUS -- owner decides: saint title vs adjective || same as Santa
 Aesliip	place	3	cell,prose 14U/0l	Creature:draugr_aesliip  Draugr Lord Aesliip	
-Consejo	place	3	cell,prose 283U/237l	Activator:furn_banner_councilclub  Club del Consejo	AMBIGUOUS -- owner decides: the Grand Council vs generic council
+Consejo	place	3	cell,prose 283U/237l	Activator:furn_banner_councilclub  Club del Consejo	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: the Grand Council vs generic council
 Gedna	place	3	cell,prose 18U/0l	Spell:relvel_damage  Daño de Gedna	
 Gimothran	place	3	cell,prose 0U/0l	MiscItem:Key_Gimothran_chest  Llave del cofre de Gimothran	
 Kagrenac	place	3	cell,prose 83U/0l	Book:bk_kagrenac'sjournal_excl  Diario de Kagrenac	
@@ -511,7 +510,7 @@ Mok	place	3	cell,prose 104U/0l	Activator:Act_banner_Gnaar_Mok  Gnaar Mok	added a
 Oad	place	3	cell,prose 95U/0l	Activator:Act_banner_Hla_Oad  Hla Oad	added after the sentence_case.py dry run; the inventory missed it
 Pelagiad	place	3	cell,prose 189U/0l	MiscItem:key_standard_01_pel_fort_prison  Llave Prisión Fuerte Pelagiad	
 Vos	place	3	cell,prose 165U/0l	MiscItem:key_telvosjailslaves_01  Llave Cárcel Esclavos Tel Vos	
-Abadía	place	2	cell,prose 2U/0l	Activator:furn_banner_temple_Delyn  La Abadía de San Delyn el Sabio	AMBIGUOUS -- owner decides: named abbey vs common noun
+Abadía	place	2	cell,prose 2U/0l	Activator:furn_banner_temple_Delyn  La Abadía de San Delyn el Sabio	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: named abbey vs common noun
 Abebaal	place	2	cell,prose 5U/0l	MiscItem:key_abebaalslaves_01  Llave del Esclavo de Abebaal	
 Addamasartus	place	2	cell,prose 2U/0l	MiscItem:key_addamasartusslaves_01  Llave d Esclavo de Addamasartus	
 Andasreth	place	2	cell,prose 13U/0l	MiscItem:index_andra  Índice Propylon de Andasreth	
@@ -532,8 +531,6 @@ Mudan	place	2	cell,prose 0U/0l	MiscItem:key_door_Mudan00  Llave Caja Fuerte Dwem
 Nchardahrk	place	2	cell,prose 0U/0l	MiscItem:key_Nchardahrk  Llave de Nchardahrk	
 Nchuleftingth	place	2	cell,prose 21U/0l	MiscItem:key_Nchuleftingth  Llave de Nchuleftingth	
 Neen	place	2	cell,prose 103U/0l	Activator:active_sign_seydaneen_01  Seyda Neen	added after the sentence_case.py dry run; the inventory missed it
-Norte	place	2	cell,prose 22U/415l	Spell:blood of the north  Sangre del Norte	AMBIGUOUS -- owner decides: compass direction (lowercase) vs part of a region name
-Oeste	place	2	cell,region,prose 193U/380l	Region:West Gash Region  Región de la Cuchilla del Oeste	AMBIGUOUS -- owner decides: compass direction (lowercase) vs part of a region name
 Rethandus	place	2	cell,prose 2U/0l	MiscItem:key_Rethandus_chest  Llave del cofre de Rethandus	
 Sadrith	place	2	cell,prose 306U/0l	MiscItem:key_sadrithmoraslaves_01  Llave d Esclavo de Sadrith Mora	
 Salvel	place	2	cell,prose 0U/0l	MiscItem:key_Salvel_chest  Llave del cofre de Salvel	
@@ -602,7 +599,7 @@ Yakanalit	place	1	cell,prose 0U/0l	MiscItem:key_yakanalitslaves_01  Llave del Es
 Zainsipilu	place	1	cell,prose 2U/0l	MiscItem:key_zainsipiluslaves_01  Llave del Esclavo de Zainsipilu	
 Zebabi	place	1	cell,prose 0U/0l	MiscItem:key_zebabislaves_01  Llave del Esclavo de Zebabi	
 Vivec	deity	54	cell,prose 912U/0l	Spell:HealingTouch_SP_uniq  Toque de Vivec	
-Almsivi	deity	9	prose 48U/0l	Spell:Almsivi Restoration  Restauración de Almsivi	AMBIGUOUS -- owner decides: deity triad acronym, used adjectivally in `Intervención Almsivi`
+Almsivi	deity	9	prose 48U/0l	Spell:Almsivi Restoration  Restauración de Almsivi	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: deity triad acronym, used adjectivally in `Intervención Almsivi`
 Azura	deity	9	cell,region,prose 183U/0l	Region:Azura's Coast Region  Región de la Costa de Azura	
 Boethiah	deity	9	prose 30U/0l	Weapon:boethiah's walking stick  Cayado de Boethiah	
 Zenithar	deity	9	prose 58U/0l	Spell:Zenithar_blessing  Bendición de Zenithar	
@@ -628,24 +625,22 @@ Talos	deity	2	faction,prose 36U/0l	Faction:Talos Cult  Culto de Talos
 Clavicus	deity	1	prose 11U/0l	Armor:daedric_helm_clavicusvile  Máscara de Clavicus Vile	
 Vaermina	deity	1	prose 2U/0l	Book:sc_vaerminaspromise  Pergamino: Promesa de Vaermina	
 Vile	deity	1	prose 11U/0l	Armor:daedric_helm_clavicusvile  Máscara de Clavicus Vile	
-Ysmir	deity	1	prose 4U/0l	Spell:ysmir's cough  Tos de Ysmir	AMBIGUOUS -- owner decides: epithet/deity name used as a title
+Ysmir	deity	1	prose 4U/0l	Spell:ysmir's cough  Tos de Ysmir	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: epithet/deity name used as a title
 Telvanni	faction	19	npc,cell,faction,prose 1166U/0l	Faction:Telvanni  Gran Casa Telvanni	
-Casa	faction	18	cell,faction,prose 1940U/380l	MiscItem:key_maryn  Llave de la Casa de Maren	AMBIGUOUS -- owner decides: Great House (`Casa Dagoth`) vs `casa` the building
+Casa	faction	18	cell,faction,prose 1940U/380l	MiscItem:key_maryn  Llave de la Casa de Maren	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Great House (`Casa Dagoth`) vs `casa` the building
 Redoran	faction	16	npc,cell,faction,prose 1004U/0l	Faction:Redoran  Gran Casa Redoran	
 Hlaalu	faction	14	npc,cell,faction,prose 981U/0l	Faction:Hlaalu  Gran Casa Hlaalu	
-Imperio	faction	11	cell,faction,prose 562U/1l	Faction:East Empire Company  Compañía del Imperio del Este	AMBIGUOUS -- owner decides: the Empire as a polity vs generic `imperio`
-Gremio	faction	6	cell,faction,prose 1016U/171l	Class:Guild Guide  Guía del Gremio	AMBIGUOUS -- owner decides: named Guilds (`Gremio de Magos`) vs generic guild
+Imperio	faction	11	cell,faction,prose 562U/1l	Faction:East Empire Company  Compañía del Imperio del Este	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: the Empire as a polity vs generic `imperio`
+Gremio	faction	6	cell,faction,prose 1016U/171l	Class:Guild Guide  Guía del Gremio	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: named Guilds (`Gremio de Magos`) vs generic guild
 Quarra	faction	4	npc,faction,prose 79U/0l	Faction:Clan Quarra  Clan Quarra	
-Templo	faction	4	cell,faction,prose 1146U/58l	MiscItem:key_temple_01  Llave del Templo	AMBIGUOUS -- owner decides: the Tribunal Temple (institution) vs a generic temple building
+Templo	faction	4	cell,faction,prose 1146U/58l	MiscItem:key_temple_01  Llave del Templo	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: the Tribunal Temple (institution) vs a generic temple building
 Aundae	faction	3	npc,faction,prose 51U/0l	Faction:Clan Aundae  Clan Aundae	
-Este	faction	3	cell,faction,prose 170U/1544l	Faction:East Empire Company  Compañía del Imperio del Este	AMBIGUOUS -- owner decides: compass direction (lowercase) vs part of a region name
-Legión	faction	3	cell,faction,prose 267U/38l	Activator:active_sign_buckmoth_01  Fuerte de la Legión Buckmoth	AMBIGUOUS -- owner decides: organization (Legión Imperial) vs common noun `legion`
-Tong	faction	3	cell,faction,prose 555U/0l	Faction:Camonna Tong  Camonna Tong	AMBIGUOUS -- owner decides: part of the `Morag Tong` organization name
+Legión	faction	3	cell,faction,prose 267U/38l	Activator:active_sign_buckmoth_01  Fuerte de la Legión Buckmoth	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: organization (Legión Imperial) vs common noun `legion`
+Tong	faction	3	cell,faction,prose 555U/0l	Faction:Camonna Tong  Camonna Tong	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: part of the `Morag Tong` organization name
 Berne	faction	2	npc,faction,prose 61U/0l	Faction:Clan Berne  Clan Berne	
-Censo	faction	2	cell,faction,prose 45U/0l	Faction:Census and Excise  Oficina del Censo e Impuestos	AMBIGUOUS -- owner decides: Census and Excise office (institution) vs common noun
-Morag	faction	1	cell,faction,prose 285U/0l	Armor:morag_tong_helm  Casco de Morag Tong	AMBIGUOUS -- owner decides: part of the `Morag Tong` organization name
-Nerevarine	faction	1	faction,prose 819U/0l	Book:bk_a1_4_sharnsnotes  Notas del Culto Nerevarine	AMBIGUOUS -- owner decides: prophesied title; may be a role (lowercase) or a name
-Skaal	faction	1	npc,cell,faction,prose 251U/0l	MiscItem:misc_skull_Skaal  Calavera de un guerrero Skaal	AMBIGUOUS -- owner decides: tribe/people name; Spanish lowercases peoples, but it is also a settlement name (`Aldea Skaal`)
+Censo	faction	2	cell,faction,prose 45U/0l	Faction:Census and Excise  Oficina del Censo e Impuestos	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Census and Excise office (institution) vs common noun
+Morag	faction	1	cell,faction,prose 285U/0l	Armor:morag_tong_helm  Casco de Morag Tong	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: part of the `Morag Tong` organization name
+Nerevarine	faction	1	faction,prose 819U/0l	Book:bk_a1_4_sharnsnotes  Notas del Culto Nerevarine	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: prophesied title; may be a role (lowercase) or a name
 Talara	artifact	6	prose 0U/0l	Book:BookSkill_Acrobatics5  Misterio de Talara, Parte 1	
 Odros	artifact	4	prose 1U/0l	Spell:hand of odros  Mano de Odros	
 Tureynul	artifact	4	prose 1U/0l	Spell:hand of tureynul  Mano de Tureynul	
@@ -681,7 +676,7 @@ Graff	artifact	1	prose 0U/0l	Armor:imperial_helm_frald_uniq  Casco de Graff el B
 Igniis	artifact	1	prose 0U/0l	Clothing:amulet of igniis  Amuleto de Igniis	
 Inas	artifact	1	prose 0U/0l	Book:sc_inaschastening  Pergamino: Reprimenda de Inas	
 Kemel-Ze	artifact	1	prose 0U/0l	Book:bk_tamrielicreligions  Las Ruinas de Kemel-Ze	
-Nirn	artifact	1	prose 0U/0l	Book:bk_spiritofnirn  Espíritu de Nirn	AMBIGUOUS -- owner decides: world name, always proper, but appears adjectivally
+Nirn	artifact	1	prose 0U/0l	Book:bk_spiritofnirn  Espíritu de Nirn	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: world name, always proper, but appears adjectivally
 Pai	artifact	1	prose 0U/0l	Clothing:ring of the five fingers of pai  Anillo d los Cinco Dedos de Pai	
 Pelagius	artifact	1	prose 0U/0l	Book:bk_madnessofpelagius  La Demencia de Pelagius	
 Radrene	artifact	1	prose 0U/0l	Book:sc_radrenesspellbreaker  Per.Tritura-Hechizos de Radrene	
@@ -690,22 +685,22 @@ Sertises	artifact	1	prose 0U/0l	Book:sc_sertisesporphyry  Pergamino: Pórfido de
 Ulm	artifact	1	prose 0U/0l	Book:sc_ulmjuicedasfeather  Per. de Emplumar de Ulm Juiceda	
 Usheeja	artifact	1	prose 0U/0l	Clothing:amulet_usheeja  Amuleto de Usheeja	
 Zarek	artifact	1	prose 0U/0l	Book:BookSkill_Athletics1  La Liberación de Zarek	
-I	numeral	9	prose 0U/0l	Book:BookSkill_Enchant1  Feyfolken I	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
-II	numeral	9	prose 7U/0l	Book:BookSkill_Conjuration1  Feyfolken II	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
-III	numeral	6	prose 0U/0l	Book:BookSkill_Conjuration2  Feyfolken III	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
-IV	numeral	3	prose 0U/0l	Book:bk_poisonsong4  Canción Venenosa IV	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
-V	numeral	3	prose 1U/0l	Book:bk_RealBarenziah5  La Auténtica Barenziah: v. V	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
-VI	numeral	2	prose 0U/0l	Book:bk_poisonsong6  Canción Venenosa VI	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
-VII	numeral	2	prose 11U/0l	Book:bk_poisonsong7  Canción Venenosa VII	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
-VIII	numeral	1	prose 0U/0l	Book:BookSkill_Enchant2  La Reina Loba, Libro VIII	AMBIGUOUS -- owner decides: flagged in the 20260903 inventory
+I	numeral	9	prose 0U/0l	Book:BookSkill_Enchant1  Feyfolken I	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
+II	numeral	9	prose 7U/0l	Book:BookSkill_Conjuration1  Feyfolken II	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
+III	numeral	6	prose 0U/0l	Book:BookSkill_Conjuration2  Feyfolken III	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
+IV	numeral	3	prose 0U/0l	Book:bk_poisonsong4  Canción Venenosa IV	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
+V	numeral	3	prose 1U/0l	Book:bk_RealBarenziah5  La Auténtica Barenziah: v. V	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
+VI	numeral	2	prose 0U/0l	Book:bk_poisonsong6  Canción Venenosa VI	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
+VII	numeral	2	prose 11U/0l	Book:bk_poisonsong7  Canción Venenosa VII	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
+VIII	numeral	1	prose 0U/0l	Book:BookSkill_Enchant2  La Reina Loba, Libro VIII	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: flagged in the 20260903 inventory
 Indoril	other	11	prose 39U/0l	Armor:indoril boots  Botas Indoril	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Beram	other	5	prose 0U/0l	Book:bk_BeramJournal1  Diario de Beram: Entrada 1	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Gah-Julan	other	5	prose 0U/0l	Armor:bonemold_gah-julan_cuirass  Coraza de Hueso Gah-Julan	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Stalhrim	other	5	prose 48U/1l	Weapon:BM ice dagger  Daga de Stalhrim	AMBIGUOUS -- owner decides: material name of Nord origin; material or proper substance
+Stalhrim	other	5	prose 48U/1l	Weapon:BM ice dagger  Daga de Stalhrim	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: material name of Nord origin; material or proper substance
 Armun-An	other	4	prose 0U/0l	Armor:bonemold_armun-an_cuirass  Coraza de Hueso de Armun-An	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Koniinge	other	4	prose 0U/0l	Book:BookSkill_Mysticism5  Charwich y Koniinge, Volumen 3	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Roris	other	4	prose 22U/0l	Spell:roris' bloom  Germinación de Roris	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Santa	other	4	prose 34U/11l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	AMBIGUOUS -- owner decides: saint title vs adjective || Spanish writes 'santa Rilms' lowercase before a name but 'Santa Delyn' in a place name
+Santa	other	4	prose 34U/11l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: saint title vs adjective || Spanish writes 'santa Rilms' lowercase before a name but 'Santa Delyn' in a place name
 Brinne	other	3	prose 0U/0l	MiscItem:devote_Brinne_Dust_00  Cenizas de Lord Brinne	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Caenlorn	other	3	prose 6U/0l	Creature:BM_wolf_caenlorn1  Lobo Caenlorn	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Facia	other	3	prose 5U/2l	Container:flora_bc_shelffungus_03  Hypha Facia	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun || added after the sentence_case.py dry run; the inventory missed it
@@ -714,7 +709,7 @@ Meris	other	3	prose 10U/0l	Spell:meris' warding  Protección de Meris	no record 
 Merisan	other	3	prose 0U/0l	Weapon:merisan club  Garrote de Merisan	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Morrowind	other	3	prose 605U/1l	Book:bk_OnMorrowind  En Morrowind	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Vvardenfell	other	3	prose 637U/0l	Book:bk_guide_to_vvardenfell  Guía de Vvardenfell	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Anuad	other	2	prose 8U/0l	Book:bk_AnnotatedAnuad  El Comentado Anuad	AMBIGUOUS -- owner decides: title of a work (`Anuad Pictórico`) vs in-world common noun
+Anuad	other	2	prose 8U/0l	Book:bk_AnnotatedAnuad  El Comentado Anuad	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: title of a work (`Anuad Pictórico`) vs in-world common noun
 Asmelech	other	2	prose 0U/0l	MiscItem:key_Ashmelech  Llave de Asmelech 	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Bryant	other	2	prose 0U/0l	MiscItem:devote_Nan_Dust_00  Cenizas de D. Bryant	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Droth	other	2	prose 23U/0l	Weapon:silver dagger_droth_unique  Daga Droth	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
@@ -725,14 +720,14 @@ Linus	other	2	prose 23U/0l	Clothing:Linus_Iulus_Maran Amulet  Amuleto Maran de L
 Lyngas	other	2	prose 0U/0l	MiscItem:devote_Lyngas_Dust_00  Cenizas de G. Lyngas	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Maran	other	2	prose 4U/0l	Clothing:Linus_Iulus_Maran Amulet  Amuleto Maran de Linus Iulus	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun || adjective derived from Mara; behaves like a demonym
 Mezalf	other	2	prose 14U/0l	Creature:Dahrk Mezalf  Dahrk Mezalf	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Molagmer	other	2	prose 90U/0l	Clothing:common_glove_l_balmolagmer  Guante Izq. de Bal Molagmer	AMBIGUOUS -- owner decides: Dunmer word used as a modifier || part of the order name 'Bal Molagmer'; keep while Bal is kept
+Molagmer	other	2	prose 90U/0l	Clothing:common_glove_l_balmolagmer  Guante Izq. de Bal Molagmer	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: Dunmer word used as a modifier || part of the order name 'Bal Molagmer'; keep while Bal is kept
 Nirthfly	other	2	prose 0U/0l	Container:flora_plant_02  Tallos de Nirthfly	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Rilms	other	2	prose 27U/0l	Clothing:shoes of st. rilms  Zapatos de Santa Rilms	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Timsa-Viene	other	2	prose 0U/0l	Container:flora_plant_03  Flores Timsa-Viene	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Utchoo	other	2	prose 0U/0l	Container:contain_corpse_Peke  Cadáver de Peke Utchoo	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Xyr	other	2	prose 7U/0l	Book:bookskill_destruction1  El Horror del Castillo Xyr	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Ícaro	other	2	prose 0U/0l	Spell:icarian_flight  Vuelo de Ícaro	AMBIGUOUS -- owner decides: mythological name used as a product name (`Suerte de Ícaro`) || mythological name used as a product name ('Vuelo de Ícaro') -- keep
-Aegis	other	1	prose 0U/0l	Weapon:steel jinkblade of the aegis  Cuchilla Evasiva Acero de Aegis	AMBIGUOUS -- owner decides: loanword used as an artifact name || loanword used as an artifact name; keep only if the artifact reading is intended
+Ícaro	other	2	prose 0U/0l	Spell:icarian_flight  Vuelo de Ícaro	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: mythological name used as a product name (`Suerte de Ícaro`) || mythological name used as a product name ('Vuelo de Ícaro') -- keep
+Aegis	other	1	prose 0U/0l	Weapon:steel jinkblade of the aegis  Cuchilla Evasiva Acero de Aegis	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: loanword used as an artifact name || loanword used as an artifact name; keep only if the artifact reading is intended
 Ahnissi	other	1	prose 0U/0l	Book:bk_wordsclanmother  Palabras Madre Clan Ahnissi	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Akavir	other	1	prose 5U/0l	Book:bk_MysteriousAkavir  El Misterioso Akavir	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Ald'ruhn	other	1	prose 426U/0l	Book:bk_guide_to_ald_ruhn  Guía de Ald'ruhn	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
@@ -774,42 +769,42 @@ Sentinel	other	1	prose 0U/0l	Book:bookskill_blunt weapon3  Cae la Noche En Senti
 Sethans	other	1	prose 0U/0l	Activator:furn_banner_tavern_a4_01  Tienda de Sethans	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Sheorgorath	other	1	prose 0U/0l	Activator:talker_dae_sheogorath  Estatua Parlante de Sheorgorath	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
 Varner	other	1	prose 0U/0l	Container:contain_dead_mehrunes00  Cadáver de Varner Hleras	no record type confirms it; kept from the inventory's never-lowercase-in-prose test -- verify if it looks like a common noun
-Dwemer	demonym	114	cell,prose 537U/6l	Spell:summon_centurion_unique  Animunculi Dwemer	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Imperial	demonym	73	npc,cell,faction,race,prose 1532U/4l	Weapon:imperial shortsword severio  Espada Corta Imperial Severia	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Daédrica	demonym	28	prose 62U/28l	Spell:daedric agility  Agilidad Daédrica	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Nórdica	demonym	28	npc,prose 11U/1l	Weapon:BM nordic silver axe  Hacha Nórdica de Plata	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Daédrico	demonym	18	prose 42U/1l	Spell:daedric bite  Mordisco Daédrico	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Enana	demonym	16	prose 6U/3l	Weapon:dwarven battle axe  Hacha de Guerra Enana	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Nórdico	demonym	14	cell,race,prose 174U/5l	Weapon:BM Nordic Pick  Pico Ancestral Nórdico	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Dunmer	demonym	10	prose 874U/1l	Activator:furn_banner_tavern_01  Taberna Dunmer	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Orco	demonym	8	race,prose 118U/33l	Spell:orc's strength  Fuerza de Orco	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Daedra	demonym	7	prose 331U/45l	Ingredient:ingred_cursed_daedras_heart_01  Corazón de Daedra	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Enano	demonym	7	prose 17U/15l	MiscItem:misc_dwarfbone_unique  Hueso Enano	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Imperiales	demonym	7	cell,faction,prose 282U/5l	Faction:Imperial Knights  Caballeros Imperiales	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Riekling	demonym	5	prose 15U/0l	Weapon:BM riekling lance  Lanza Riekling	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Orca	demonym	4	prose 8U/0l	Weapon:orcish bolt  Saeta Orca	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Ascadian	demonym	3	region,prose 98U/0l	Region:Ascadian Isles Region  Región de las Islas Ascadian	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Coloviano	demonym	3	prose 4U/0l	Armor:fur_colovian_helm_red  Casco de Piel Rojo Coloviano	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Daédricas	demonym	3	prose 54U/3l	Armor:daedric_boots  Botas Daédricas	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Dremora	demonym	2	prose 7U/11l	Spell:summon dremora  Invocar Dremora	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Nórdicas	demonym	2	prose 0U/0l	Armor:BM_NordicMail_Boots  Botas Nórdicas de Malla	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Orcas	demonym	2	prose 0U/0l	Armor:orcish_boots  Botas Orcas	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Orcos	demonym	2	prose 42U/11l	Book:bk_truenatureoforcs  La Real Naturaleza de los Orcos	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Velothiano	demonym	2	prose 10U/0l	Armor:velothian_helm  Casco Velothiano	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Élficas	demonym	2	cell,prose 24U/2l	Activator:furn_banner_tavern_V_ENC  Club de las Naciones Élficas	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Akaviriano	demonym	1	prose 18U/0l	Spell:akaviri danger-sense  Sentido del Peligro Akaviriano	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Arcturiana	demonym	1	prose 0U/0l	Book:bk_ArcturianHeresy  La Herejía Arcturiana	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Argoniana	demonym	1	cell,prose 69U/0l	Book:bk_lustyargonianmaid  La Lujuriosa Criada Argoniana	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Ashland	demonym	1	prose 9U/0l	Book:bk_Ashland_Hymns  Himnos Ashland	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Bretón	demonym	1	race,prose 92U/0l	Activator:misc_skull00_shishi  Un Cráneo Bretón	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Cyrodílico	demonym	1	prose 112U/3l	Alchemy:potion_cyro_brandy_01  Brandy Cyrodílico	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Dewmer	demonym	1	prose 0U/0l	MiscItem:misc_dwrv_goblet10_tgcp  Cáliz Dewmer Grande	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Elfo	demonym	1	race,prose 95U/26l	Race:High Elf  Alto Elfo	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Elfos	demonym	1	prose 99U/14l	Book:bk_wildelves  Los Elfos Salvajes	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Khajiita	demonym	1	race,prose 170U/2l	Clothing:ring_khajiit_unique  Anillo del Khajiita	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Stendarran	demonym	1	prose 1U/0l	Clothing:Linus_Iulus_Stendarran_Belt  Cinto Stendarran de Linus Iulus	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Tamriélica	demonym	1	prose 5U/0l	Book:bk_Yagrum's_Book  Ciencia Tamriélica	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
-Velothiánico	demonym	1	prose 0U/0l	Armor:velothian shield  Escudo Velothiánico	OWNER DECISION: demonym / derived adjective. Standard Spanish lowercases it; the corpus capitalizes it in prose too. The script keeps it capitalized until this is decided.
+Dwemer	demonym	114	cell,prose 537U/6l	Spell:summon_centurion_unique  Animunculi Dwemer	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Imperial	demonym	73	npc,cell,faction,race,prose 1532U/4l	Weapon:imperial shortsword severio  Espada Corta Imperial Severia	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Daédrica	demonym	28	prose 62U/28l	Spell:daedric agility  Agilidad Daédrica	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Nórdica	demonym	28	npc,prose 11U/1l	Weapon:BM nordic silver axe  Hacha Nórdica de Plata	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Daédrico	demonym	18	prose 42U/1l	Spell:daedric bite  Mordisco Daédrico	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Enana	demonym	16	prose 6U/3l	Weapon:dwarven battle axe  Hacha de Guerra Enana	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Nórdico	demonym	14	cell,race,prose 174U/5l	Weapon:BM Nordic Pick  Pico Ancestral Nórdico	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Dunmer	demonym	10	prose 874U/1l	Activator:furn_banner_tavern_01  Taberna Dunmer	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Orco	demonym	8	race,prose 118U/33l	Spell:orc's strength  Fuerza de Orco	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Daedra	demonym	7	prose 331U/45l	Ingredient:ingred_cursed_daedras_heart_01  Corazón de Daedra	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Enano	demonym	7	prose 17U/15l	MiscItem:misc_dwarfbone_unique  Hueso Enano	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Imperiales	demonym	7	cell,faction,prose 282U/5l	Faction:Imperial Knights  Caballeros Imperiales	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Riekling	demonym	5	prose 15U/0l	Weapon:BM riekling lance  Lanza Riekling	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Orca	demonym	4	prose 8U/0l	Weapon:orcish bolt  Saeta Orca	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Ascadian	demonym	3	region,prose 98U/0l	Region:Ascadian Isles Region  Región de las Islas Ascadian	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Coloviano	demonym	3	prose 4U/0l	Armor:fur_colovian_helm_red  Casco de Piel Rojo Coloviano	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Daédricas	demonym	3	prose 54U/3l	Armor:daedric_boots  Botas Daédricas	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Dremora	demonym	2	prose 7U/11l	Spell:summon dremora  Invocar Dremora	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Nórdicas	demonym	2	prose 0U/0l	Armor:BM_NordicMail_Boots  Botas Nórdicas de Malla	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Orcas	demonym	2	prose 0U/0l	Armor:orcish_boots  Botas Orcas	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Orcos	demonym	2	prose 42U/11l	Book:bk_truenatureoforcs  La Real Naturaleza de los Orcos	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Velothiano	demonym	2	prose 10U/0l	Armor:velothian_helm  Casco Velothiano	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Élficas	demonym	2	cell,prose 24U/2l	Activator:furn_banner_tavern_V_ENC  Club de las Naciones Élficas	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Akaviriano	demonym	1	prose 18U/0l	Spell:akaviri danger-sense  Sentido del Peligro Akaviriano	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Arcturiana	demonym	1	prose 0U/0l	Book:bk_ArcturianHeresy  La Herejía Arcturiana	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Argoniana	demonym	1	cell,prose 69U/0l	Book:bk_lustyargonianmaid  La Lujuriosa Criada Argoniana	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Ashland	demonym	1	prose 9U/0l	Book:bk_Ashland_Hymns  Himnos Ashland	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Bretón	demonym	1	race,prose 92U/0l	Activator:misc_skull00_shishi  Un Cráneo Bretón	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Cyrodílico	demonym	1	prose 112U/3l	Alchemy:potion_cyro_brandy_01  Brandy Cyrodílico	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Dewmer	demonym	1	prose 0U/0l	MiscItem:misc_dwrv_goblet10_tgcp  Cáliz Dewmer Grande	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Elfo	demonym	1	race,prose 95U/26l	Race:High Elf  Alto Elfo	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Elfos	demonym	1	prose 99U/14l	Book:bk_wildelves  Los Elfos Salvajes	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Khajiita	demonym	1	race,prose 170U/2l	Clothing:ring_khajiit_unique  Anillo del Khajiita	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Stendarran	demonym	1	prose 1U/0l	Clothing:Linus_Iulus_Stendarran_Belt  Cinto Stendarran de Linus Iulus	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Tamriélica	demonym	1	prose 5U/0l	Book:bk_Yagrum's_Book  Ciencia Tamriélica	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
+Velothiánico	demonym	1	prose 0U/0l	Armor:velothian shield  Escudo Velothiánico	DECIDED 2026-09-04 (DECISIONS 30): lower case in names and in prose. sentence_case.py --demonyms lowercases it in names; scripts/demonyms.py does the prose.
 #
 # Multiword phrases. Matched before single words, so every word
 # inside the phrase keeps the capital it has here. These exist
@@ -835,6 +830,7 @@ Culto de Talos	faction	1	phrase	Faction:Talos Cult	named cult
 Legión Imperial	faction	1	phrase	Faction:Imperial Legion	named organization
 Caballeros Imperiales	faction	1	phrase	Faction:Imperial Knights	named order
 Compañía del Imperio del Este	faction	1	phrase	Faction:East Empire Company	named company
+Imperio Este	faction	1	faction	Book:bk_eastempirecompanyledger  Cuentas compañía Imperio Este	the abbreviated East Empire Company name, where the full phrase does not fit
 Oficina del Censo e Impuestos	faction	1	phrase	Faction:Census and Excise	named office
 Lámparas Gemelas	faction	1	phrase	Faction:Twin Lamps	named organization
 Manos de Almalexia	faction	1	phrase	Faction:Hands of Almalexia	named order
