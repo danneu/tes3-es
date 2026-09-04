@@ -149,7 +149,10 @@ naturalness is judged against the target variety.
       filters recovers 2979 dialogue rows
 - [x] Books (135 records, 106 chunks, Opus writes and verifies: 62
       accepted, 67 corrected, 13 disputed; `scratch/20260904-book-disputes.md`)
-- [ ] Decide the 13 book disputes (forms of address inside books)
+- [x] Decide the 13 book disputes; forms of address inside books follow
+      the characters, usted upward (DECISIONS 42); sweep over 13 books
+- [x] "haber de", "llevar razón", "atracar" batch (97 dialogue records,
+      21 books)
 - [ ] Done: `just variety` reports nothing outside `variety-keep.txt`;
       `just spell`, `just lint`, `just typecheck` unchanged
 
@@ -163,6 +166,13 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       ("cultura Imperial", "ruinas Dwemer") with `rename_topic.py`; the
       engine matches topics case-insensitively so this is cosmetic, but the
       topic list is player-visible
+- [ ] Two DialogueInfo ids exist twice with different content
+      (2498952861388531122 in the Fighters and Thieves Guild files,
+      1991564472663317568 in Requisitos and Ascenso): decide which copy
+      is right or split the ids; `batch-apply` refuses them until then
+- [ ] Gyna to Prince Sylon in bookskill_illusion5 says "Su Alteza" with tú
+      inside a seduction on tú: decide whether the honorific or the pair
+      moves
 - [ ] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
       still capitalized while names lowercase them; decide and run
 - [ ] Book title headings inside book text are still Title Case
