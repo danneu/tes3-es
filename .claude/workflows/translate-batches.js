@@ -1,0 +1,71 @@
+export const meta = {
+  name: 'translate-batches',
+  description: 'Fan out batch files to Sonnet writers, then Opus verifiers that correct, log disputes and dry-run the batch checks',
+  whenToUse: 'Any reviewed-batch pass (variety, prose): args = {chunks: [batch json paths], brief: path to the rewrite brief, what: "dialogue lines"}',
+  phases: [
+    { title: 'Rewrite', detail: 'Sonnet rewrites each chunk per the brief', model: 'sonnet' },
+    { title: 'Verify', detail: 'Opus reviews, corrects, runs the apply dry-run', model: 'opus' },
+  ],
+}
+
+// Loop: `just variety` -> `just batch-extract` (or hand chunking) -> this
+// workflow -> owner decides the disputes -> `just batch-apply` per verified
+// chunk -> `just spell`, `just build` -> commit. Nothing here writes src/.
+const ROOT = '/Users/dan/Code/tes3-es'
+const CHUNKS = args.chunks
+const BRIEF = args.brief
+const WHAT = args.what || 'lines'
+
+const WRITE_SCHEMA = {
+  type: 'object',
+  properties: { out: { type: 'string' }, count: { type: 'integer' }, notes: { type: 'array', items: { type: 'string' } } },
+  required: ['out', 'count'],
+}
+const VERIFY_SCHEMA = {
+  type: 'object',
+  properties: {
+    verified: { type: 'string' },
+    accepted: { type: 'integer' },
+    corrected: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, reason: { type: 'string' } }, required: ['id', 'reason'] } },
+    disputed: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, es_writer: { type: 'string' }, es_verifier: { type: 'string' }, reason: { type: 'string' } }, required: ['id', 'es_writer', 'es_verifier', 'reason'] } },
+    dryrun_ok: { type: 'boolean' },
+    dryrun_tail: { type: 'string' },
+  },
+  required: ['verified', 'accepted', 'corrected', 'disputed', 'dryrun_ok'],
+}
+
+const results = await pipeline(
+  CHUNKS,
+  (chunk, _item, i) => agent(`You are rewriting Morrowind Spanish ${WHAT}. Working directory: ${ROOT}.
+
+1. Read ${ROOT}/${BRIEF} in full. It is the complete specification. Follow it exactly, including the "No calques" rule: a flagged fix may restructure the clause it sits in.
+2. Read ${ROOT}/${chunk}: a JSON list of items with type, id, field, en, es, flags, meta.
+3. For every item, produce es_new: the full field text with every flagged usage rewritten per the brief, nothing else changed unless the change forces it. Read the English (en) when present; when en is empty, work from the Spanish alone. Keep placeholders (%PCName etc.), topic phrases, markup and deliberate flavor exactly as they are. Add a short note only when the choice was non-obvious or something deliberately stays (then start the note with "keeps").
+4. Write ${ROOT}/${chunk.replace('.json', '.out.json')} as a JSON list of {"type","id","field","es_new","note"} with one entry per input item, same order, valid JSON (write it with python3 rather than a heredoc if quoting is a concern).
+5. Run from ${ROOT}: python3 scripts/batch.py apply ${chunk.replace('.json', '.out.json')} src/*/ --dry-run   It only checks and prints diffs; it does not write. If it reports failures, fix your output and rerun, up to 3 times. Never run apply without --dry-run. Never edit src/.
+
+Return: out (the file path), count (items written), notes (each non-empty note as "id: note").`, { label: `rewrite:${i}`, phase: 'Rewrite', model: 'sonnet', effort: 'medium', schema: WRITE_SCHEMA }),
+  (w, chunk, i) => agent(`You are the reviewer for a batch of Morrowind Spanish ${WHAT} rewritten by a less capable writer. Working directory: ${ROOT}. Be strict about naturalness for a Mexican reader, about fidelity to the English, and about calques; be skeptical of the writer.
+
+1. Read ${ROOT}/${BRIEF} in full: it is the specification both of you follow. The "No calques" rule is top level: an English passive, word order, possessive or literal idiom left standing in an edited clause is a defect, not a taste.
+2. Read the input ${ROOT}/${chunk} (items with en, es, flags, meta) and the writer's output ${ROOT}/${w.out} (es_new per item; the writer reported ${w.count} items${w.notes && w.notes.length ? ', notes: ' + JSON.stringify(w.notes) : ''}).
+3. For every item, compare en, es and es_new. Classify:
+   - accepted: es_new is correct, natural, complete (every flag handled), calque-free in the edited clause, and nothing unrelated changed.
+   - corrected: es_new has a clear defect (a flag left, an unnatural or Spain-flavored choice, a calque in the edited clause, a meaning drift from the English, a lost placeholder/topic/markup, an unrelated change, an accent or agreement error). Write the correct es_new yourself and record a one-line reason.
+   - disputed: two readings are both defensible and the choice is a matter of taste or of a project rule the brief does not settle. Keep the writer's version in the file, record both versions and why it is a judgment call.
+   If the writer's version is fine but you would have phrased it differently, that is accepted, not corrected.
+4. Write ${ROOT}/${chunk.replace('.json', '.verified.json')}: same shape as the writer's file, one entry per input item, with your corrections applied.
+5. Run from ${ROOT}: python3 scripts/batch.py apply ${chunk.replace('.json', '.verified.json')} src/*/ --dry-run   and make it pass (exit 0). Fix your file and rerun if it reports failures, up to 3 times. Never run apply without --dry-run. Never edit src/.
+
+Return: verified (the file path), accepted (count), corrected (list of {id, reason}), disputed (list of {id, es_writer, es_verifier, reason}), dryrun_ok, dryrun_tail (last 3 lines of the dry-run output).`, { label: `verify:${i}`, phase: 'Verify', model: 'opus', effort: 'high', schema: VERIFY_SCHEMA }),
+)
+
+const out = results.filter(Boolean)
+const failed = results.map((r, i) => (r ? null : CHUNKS[i])).filter(Boolean)
+const totals = { chunks: out.length, failed_chunks: failed, accepted: 0, corrected: 0, disputed: 0, dryrun_failed: [] }
+for (const r of out) {
+  totals.accepted += r.accepted; totals.corrected += r.corrected.length; totals.disputed += r.disputed.length
+  if (!r.dryrun_ok) totals.dryrun_failed.push(r.verified)
+}
+log(`${totals.accepted} accepted, ${totals.corrected} corrected, ${totals.disputed} disputed across ${totals.chunks} chunks; ${failed.length} chunks failed`)
+return { totals, corrected: out.flatMap(r => r.corrected), disputed: out.flatMap(r => r.disputed) }

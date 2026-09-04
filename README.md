@@ -86,7 +86,18 @@ flagged field, with the English, the current Spanish, the flags and the
 speaker or book it belongs to -- and `batch-apply` writes the translated
 batch back into every plugin copy of each record, refusing the whole batch
 if an item drops a `%Placeholder`, a book tag, a topic link, or still reads
-peninsular (`scripts/batch.py` documents the checks). `ROADMAP.md` lists the work passes
+peninsular (`scripts/batch.py` documents the checks). `.claude/workflows/translate-batches.js` is the reviewed-batch loop the
+prose passes run on: each chunk file goes to a Sonnet writer, which rewrites
+the flagged lines against a brief (`scratch/*-brief.md`) and runs the batch
+dry-run; then to an Opus verifier, which corrects clear defects, keeps the
+writer's version where two readings are defensible and reports those as
+disputes, and makes the dry-run pass. The owner decides the disputes, then
+`batch-apply` writes each verified chunk, `spell` and `build` run, and the
+batch is committed. The pilot (30 lines) went 25 accepted, 2 corrected, 3
+disputed, which is why the cheap model writes and the strong one reviews
+(DECISIONS 40). Nothing inside the workflow writes `src/`. Run it with
+`args: {chunks: [...], brief: "scratch/20260904-variety-brief.md", what:
+"dialogue lines"}`. `ROADMAP.md` lists the work passes
 in order, with checkboxes. `DECISIONS.md` is the append-only log of choices
 made along the way (why a term or rule was settled, and when).
 
