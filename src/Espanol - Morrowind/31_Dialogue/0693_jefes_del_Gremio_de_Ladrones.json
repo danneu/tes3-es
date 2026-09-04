@@ -235,7 +235,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Como te dije, en Sadrith Mora, mata a Helende en el Club de la Sucia Muriel. No pasa nada si matas a otros ladrones allí. En Balmora, el Gremio de Ladrones es la taberna del Muro Sur. Mata a Habasi la Khajiita. Después ve a la Rata en el Puchero, en Ald'ruhn, y mata a Aengoth. Cuando hayas hecho tu trabajo, ven a verme.",
+    "text": "Como te dije, en Sadrith Mora, mata a Helende en el Club de la Sucia Muriel. No pasa nada si matas a otros ladrones allí. En Balmora, el Gremio de Ladrones es la taberna del Muro Sur. Mata a Habasi la khajiita. Después ve a la Rata en el Puchero, en Ald'ruhn, y mata a Aengoth. Cuando hayas hecho tu trabajo, ven a verme.",
     "filters": [
       {
         "index": 0,
@@ -271,7 +271,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "En Sadrith Mora, mata a Helende en el Club de la Sucia Muriel. No pasa nada si matas a otros ladrones allí. En Balmora, el Gremio de Ladrones es la taberna del Muro Sur. Mata a Habasi la Khajiita. Después ve a la Rata en el Puchero, en Ald'ruhn, y mata a Aengoth. Cuando los jefes del Gremio de Ladrones estén muertos, vuelve para hablar conmigo. Aquí tienes algo de oro para tratar con los guardias.",
+    "text": "En Sadrith Mora, mata a Helende en el Club de la Sucia Muriel. No pasa nada si matas a otros ladrones allí. En Balmora, el Gremio de Ladrones es la taberna del Muro Sur. Mata a Habasi la khajiita. Después ve a la Rata en el Puchero, en Ald'ruhn, y mata a Aengoth. Cuando los jefes del Gremio de Ladrones estén muertos, vuelve para hablar conmigo. Aquí tienes algo de oro para tratar con los guardias.",
     "filters": [],
     "script_text": "Player->AddItem Gold_001 5000\r\n;note: change gold amount when price for paying off murder is known\r\nJournal FG_KillBosses 10"
   }
