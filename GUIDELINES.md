@@ -46,6 +46,17 @@ or missing punctuation mark. Scope limits opinions, not corrections.
   is a flavor choice for pass 7. A rank vocative ("mi señor", "mi
   señoría", "sera") does not switch the grammar to usted: "mi señoría,
   ¿quieres...?" is the pattern.
+- Forms of address inside books follow the characters, not the player
+  rule. Between characters: tú between equals, kin, friends and from a
+  superior downward; usted upward where the English is deferential (a
+  courtier to a monarch, a soldier to an officer, a servant to a master,
+  official correspondence); vos and vosotros only in the archaic register.
+  Honorifics are the fossilized "Su Majestad", "Su Alteza", "Su
+  Excelencia", "Su Señoría", or bare "Majestad" as a vocative, always with
+  third-person agreement ("Su Majestad debe ser valiente"), never "Vuestra
+  Majestad" outside the archaic register. One form per ordered pair of
+  characters per book; asymmetry is normal. A fix that changes one pair's
+  address brings the pair's other lines with it (DECISIONS 42).
 - Vosotros and the reverential vos ("vos sois", "vuestra merced") survive
   only as an archaic or sacred register, where the English itself marks one
   (thee, thou, ye, sermon voice): the 36 Lessons, Tribunal and Daedric
