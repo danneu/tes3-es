@@ -58,9 +58,11 @@ Records whose header flags say DELETED are skipped, including the
 English-named cell record the Spanish plugins delete next to the renamed
 Spanish one.
 
-Files are written the way split.py writes them (indent=2, ensure_ascii off,
-trailing newline) so an untouched file produces no diff, except that
-editor-only "_note" keys are preserved.
+Every rename is applied to one in-memory copy of the tree and each touched
+file is written once at the end, so a --map run of sixty renames costs one
+pass over the corpus. Files are written the way split.py writes them
+(indent=2, ensure_ascii off, trailing newline) so an untouched file
+produces no diff, except that editor-only "_note" keys are preserved.
 
 Usage:
     rename_cell.py <old name> <new name> <src_dir>...
@@ -121,10 +123,16 @@ def deleted(rec):
 
 
 def dump(records, path):
-    """Write like split.dump, but keep editor-only "_" keys."""
-    with open(path, "w", encoding="utf-8") as f:
+    """Write like split.dump, but keep editor-only "_" keys.
+
+    Writes a sibling temporary file and renames it over the target, so an
+    interrupted run cannot leave a half-written record file behind.
+    """
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(records, f, indent=2, ensure_ascii=False)
         f.write("\n")
+    os.replace(tmp, path)
 
 
 def json_files(src_dir):
@@ -289,8 +297,12 @@ def check(corpus, old, new, no_scripts):
     return ok, defining, blocking
 
 
-def apply_rename(corpus, old, new, dry_run, no_scripts):
-    """Rename `old` to `new` throughout corpus. Return (counts, changed paths)."""
+def apply_rename(corpus, old, new, no_scripts):
+    """Rename `old` to `new` in the loaded corpus, without writing.
+
+    Returns (counts, changed paths); the caller writes each changed file
+    once, after every rename has been applied.
+    """
     low = old.lower()
     total = dict.fromkeys(COUNT_KEYS, 0)
     changed_paths = []
@@ -372,8 +384,6 @@ def apply_rename(corpus, old, new, dry_run, no_scripts):
         changed_paths.append(path)
         for k, v in counts.items():
             total[k] += v
-        if not dry_run:
-            dump(records, path)
         print(f"  {path}: " + ", ".join(f"{k} {v}" for k, v in counts.items() if v))
 
     if deleted_seen:
@@ -381,8 +391,8 @@ def apply_rename(corpus, old, new, dry_run, no_scripts):
     return total, changed_paths
 
 
-def rename(corpus, old, new, dry_run, no_scripts):
-    """Run one rename. Return True if it was applied."""
+def rename(corpus, old, new, no_scripts, changed_paths):
+    """Run one rename against the loaded corpus. Return True if applied."""
     print(f"{old!r} -> {new!r}")
     ok, _defining, _blocking = check(corpus, old, new, no_scripts)
     if not ok:
@@ -402,15 +412,16 @@ def rename(corpus, old, new, dry_run, no_scripts):
         if len(where) > 3:
             print(f"    ... and {len(where) - 3} more")
 
-    total, changed = apply_rename(corpus, old, new, dry_run, no_scripts)
+    total, changed = apply_rename(corpus, old, new, no_scripts)
     print(
         "  cell records: {cell}, door destinations: {door}, path grids: "
         "{pathgrid}, info cell filters: {speaker_cell}, Cell/NotCell filter "
         "ids: {filter}, result-script literals: {script_text}, Script "
         "literals: {script}, AI packages: {ai}, travel destinations: "
         "{travel}".format(**total)
-        + f", files {'to write' if dry_run else 'written'}: {len(changed)}"
+        + f", files touched: {len(changed)}"
     )
+    changed_paths.update(changed)
     if total["script"]:
         print(
             f"  notice: {total['script']} Script record line(s) edited; "
@@ -457,9 +468,17 @@ def main(argv):
     if dry_run:
         print("dry run: nothing will be written")
 
-    done = sum(rename(corpus, old, new, dry_run, no_scripts) for old, new in pairs)
+    changed_paths = set()
+    done = sum(
+        rename(corpus, old, new, no_scripts, changed_paths)
+        for old, new in pairs
+    )
+    if not dry_run:
+        for path in sorted(changed_paths):
+            dump(corpus[path], path)
     if len(pairs) > 1:
         print(f"{done} of {len(pairs)} renames applied")
+    print(f"{len(changed_paths)} file(s) {'to write' if dry_run else 'written'}")
     sys.exit(0 if done == len(pairs) else 1)
 
 
