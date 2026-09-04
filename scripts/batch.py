@@ -391,7 +391,7 @@ def extract(args):
                 "en": en,
                 "es": es,
                 "flags": order_flags(pairs, es, rtype, field, lexicon),
-                "protect": [name for name, _kind in vocab.found(es)],
+                "protect": [] if rtype == "Book" else [name for name, _kind in vocab.found(es)],
                 "twins": twins_of(rtype, rid, en, same_en, said),
                 "meta": meta,
             })
@@ -479,7 +479,11 @@ def check_item(item, es, vocab, lexicon):
         else:
             warns.append(msg)
 
-    lost_topics = vocab.topics_in(es) - vocab.topics_in(es_new)
+    # Books are never hyperlinked, and the pronoun "vos" matches the town
+    # Vos: the topic-link check applies to dialogue and scripts only.
+    lost_topics = set()
+    if item.get("type") != "Book":
+        lost_topics = vocab.topics_in(es) - vocab.topics_in(es_new)
     if lost_topics:
         fails.append("topic links dropped: " + ", ".join(sorted(lost_topics)))
 

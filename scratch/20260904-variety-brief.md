@@ -140,7 +140,10 @@ page. Markup (`<BR>`, `<DIV>`, `<FONT>`, `<IMG>`, `\r\n`) stays in place
 and count. Titles inside the text keep their current case. Verse keeps its
 line breaks. A quoted prayer or scripture inside a plain book may keep
 vosotros / vos; say so in the note ("keeps archaic register: quoted
-prayer"). A book listed in `variety-keep.txt` never reaches a batch. Write
+prayer"). A book's forms of address are one unit: when a flagged fix changes how one
+character addresses another, bring every other line between that pair
+along in the same item, so the pair ends with one consistent form. A book
+listed in `variety-keep.txt` never reaches a batch. Write
 the output file with python3 (json.dump, ensure_ascii=False), never a
 heredoc: books are long and full of quotes.
 
