@@ -231,3 +231,9 @@ Context: upstream invented "Guñazú" (59 uses) with no link to the English, and
 Decision: Cliff Racer -> Riscazor (risco + azor, by the entry 33 rule), plural riscazores. Berserker -> "berserker", the loanword Spanish fantasy already uses, invariable in gender; Denmother -> "Matriarca berserker"; the Orc power Berserk -> "Frenesí".
 Consequences: topics "guñazú", "plumas de guñazú", "luchadores salvajes" renamed; 3 Creature + 1 Ingredient + 1 Clothing names and 52 prose uses for Riscazor; 9 Npc, 3 Creature, 2 Weapon, 1 Spell names and 15 prose uses for berserker; both words allowlisted.
 Status: applied.
+
+## 37. The remaining plants read off the English get coinages (2026-09-04)
+Context: after entry 33, five plants still carried a wrong real word or a gloss. Reviewed one at a time with the owner.
+Decision: Scathecraw -> Quemabuche (quema + buche, the plant that scathes the craw). Further plants are appended to this entry as they are decided.
+Consequences: topic "ulcera" -> "quemabuche"; 1 Ingredient, 2 Container names, 1 prose use; glossary and allowlist lines.
+Status: applied.
