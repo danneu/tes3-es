@@ -93,3 +93,9 @@ Context: warlock, drakes, Master/Mistress, Manor, Emperor, Friar, Chaplain, Sham
 Decision: Brujo, draques, Maestro/Maestra, Mansión, Emperador, Fraile, Capellán, Chamán, Aquelarre, Escarabajo, Río, Monarca, following the majority form already in src. Kept: "phenomena/noumena" (philosophical Latin) and Cell names upstream left English.
 Consequences: glossary lines per term; Buoyant Armiger -> Boyante Armiger across the corpus.
 Status: applied (03b2502, d735200).
+
+## 14. Manor follows the cell name, not one word (2026-09-03)
+Context: entry 13 said Manor -> Mansión. The live cells say "Ald-ruhn, Feudo Sarethi" (every Ald-ruhn manor is Feudo) and "Mournhold, Mansión Velas".
+Decision: prose naming a manor uses the word its cell uses; the glossary line lists both. Corrects entry 13 for this term only.
+Consequences: "Feudo Sarethi", "Mansión Velas" in dialogue; glossary variants.
+Status: applied (03b2502).

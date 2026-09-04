@@ -42,13 +42,12 @@ Every fix defensible by pointing at the English.
       table (Caliz, Heroina, Majistral) were already fixed by pass 1. The
       Jug, Crate and Wooden Chest rows are term choices, held for pass 3.
 - [x] Translate the ~6 untranslated dialogue lines listed in the status doc
-- [ ] Translate the 389 English words in `spell-allow.txt`'s untranslated
+- [x] Translate the 389 English words in `spell-allow.txt`'s untranslated
       section (rank names, GameSetting strings, MessageBox "Ok"/"Continue",
       bilingual book passages); remove each from the allowlist when done.
       Batched by record family in `scratch/20260903-untranslated-inventory.md`.
-      3 words left: `frost`, `raiders`, `riders`, all in the Thirsk books
-      (`bk_ThirskHistory`, `sc_frosselnote`) -- the O3 terms batch 10 did not
-      decide.
+      The section is empty; deliberately English words moved to permanent
+      sections with a reason each.
   - [x] 1. Allowlist hygiene: move the deliberately-English words
   - [x] 2. GameSettings: class names (scripted) + Bloodmoon UI strings
   - [x] 3. Faction ranks + the untranslated dialogue topic ids
