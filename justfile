@@ -61,8 +61,8 @@ check:
     for esp in out/*.esp; do \
         name=$(basename "$esp"); \
         echo "== $name"; \
-        "{{tes3conv}}" "original/$name" "{{tmp}}/check/a.json"; \
-        "{{tes3conv}}" "{{tmp}}/check/a.json" "{{tmp}}/check/a.esp"; \
+        "{{tes3conv}}" --overwrite "original/$name" "{{tmp}}/check/a.json"; \
+        "{{tes3conv}}" --overwrite "{{tmp}}/check/a.json" "{{tmp}}/check/a.esp"; \
         cp "$esp" "{{tmp}}/check/b.esp"; \
         (cd "{{tmp}}/check" && "{{tes3cmd}}" diff --not-equal --1-not-2 --2-not-1 a.esp b.esp 2>&1 | grep -av 'Can.t find "Data Files"') || true; \
     done
@@ -78,7 +78,7 @@ export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/ThElderScr
 align:
     mkdir -p "{{tmp}}/en"
     for esm in Morrowind Tribunal Bloodmoon; do \
-        "{{tes3conv}}" "$MW_DATA/$esm.esm" "{{tmp}}/en/$esm.json"; \
+        "{{tes3conv}}" --overwrite "$MW_DATA/$esm.esm" "{{tmp}}/en/$esm.json"; \
     done
     python3 scripts/align.py "{{tmp}}/aligned.tsv" \
         --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \

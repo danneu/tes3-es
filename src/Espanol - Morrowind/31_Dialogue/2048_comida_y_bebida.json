@@ -454,7 +454,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Lleva esta comida y bebida a Sendas Sathis. Es un ermitaño que vive en la Isla Shuran, entre Sheogorad y Vvardenfell. Coge un barco a Dagon Fel y después ve hacia Rotheran. La Isla Shuran está justo al oeste de Rotheran. Marcaré esta fortaleza en tu mapa.",
+    "text": "Lleva esta comida y bebida a Sendas Sathis. Es un ermitaño que vive en la Isla Shuran, entre Sheogorad y Vvardenfell. Toma un barco a Dagon Fel y después ve hacia Rotheran. La Isla Shuran está justo al oeste de Rotheran. Marcaré esta fortaleza en tu mapa.",
     "filters": [],
     "script_text": "Journal TT_SupplyMonk 10\r\nPlayer->AddItem Food_Kwama_Egg_01 4\r\nPlayer->AddItem Potion_Local_Brew_01 4\r\nShowMap \"Rotheran\""
   }

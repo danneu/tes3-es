@@ -312,7 +312,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Shunari? Sí, la conozco. Pero baja la voz. La guardia la ha estado buscando. Parece que es una ladrona muy competente. Toma, coge este pergamino. Si necesita curación, pero no querrá saber nada de pociones. Piensa que todas son veneno, o como poco podrían serlo. Si tienes un conjuro que puedas lanzar, eso también funcionará. Creo que Galsa ofrece algo que podría servirte para este trabajo. Ve rápido, %PCName. ¡Necesitamos toda la información que podamos reunir!",
+    "text": "¿Shunari? Sí, la conozco. Pero baja la voz. La guardia la ha estado buscando. Parece que es una ladrona muy competente. Toma, llévate este pergamino. Si necesita curación, pero no querrá saber nada de pociones. Piensa que todas son veneno, o como poco podrían serlo. Si tienes un conjuro que puedas lanzar, eso también funcionará. Creo que Galsa ofrece algo que podría servirte para este trabajo. Ve rápido, %PCName. ¡Necesitamos toda la información que podamos reunir!",
     "filters": [],
     "script_text": "player->additem \"sc_chridittepanacea\" 1\r\nJournal MS_CrimsonPlague 105"
   }

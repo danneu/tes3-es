@@ -360,7 +360,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Yo no robé los contratos mineros. Echa un vistazo si quieres, pero no cojas nada.",
+    "text": "Yo no robé los contratos mineros. Echa un vistazo si quieres, pero no te lleves nada.",
     "filters": [],
     "script_text": ""
   },
@@ -420,7 +420,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te he dado la llave. Lleva los documentos de vuelta a Odral, pero no le digas que fui yo, ¿vale? Sólo tienes que inventarte alguna historia.",
+    "text": "Te he dado la llave. Lleva los documentos de vuelta a Odral, pero no le digas que fui yo, ¿de acuerdo? Sólo tienes que inventarte alguna historia.",
     "filters": [
       {
         "index": 3,
@@ -516,7 +516,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vale, confieso. Los robé bajo contrato con el Gremio de Ladrones. Están en el cofre del alféizar de mi ventana. Aquí tienes la llave. Odral Helvi ha abusado de su poder y ha hecho muchos enemigos. Halágale un poco, inventa una historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la Casa Hlaalu.",
+    "text": "Está bien, confieso. Los robé bajo contrato con el Gremio de Ladrones. Están en el cofre del alféizar de mi ventana. Aquí tienes la llave. Odral Helvi ha abusado de su poder y ha hecho muchos enemigos. Halágale un poco, inventa una historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la Casa Hlaalu.",
     "filters": [],
     "script_text": "Journal HH_CaptureSpy 40\r\nPlayer->AddItem key_elmussadamori 1\r\nSet OwnershipHHCS to 1"
   },

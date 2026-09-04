@@ -134,8 +134,11 @@ naturalness is judged against the target variety.
       dry-run checks between; 25/2/3 accepted/corrected/disputed, so this
       is the workflow for the pass (DECISIONS 40)
 - [ ] Lexicon sweep over names (few hits expected); glossary lines updated
-- [ ] Vosotros -> ustedes in dialogue, in reviewed batches: pronoun, verb
-      to third person plural, "os" -> los/les/se, "vuestro" -> su
+- [x] Dialogue text, all categories, in reviewed batches: 665 lines in 45
+      chunks through `translate-batches` (525 accepted, 105 corrected, 38
+      disputed; `scratch/20260904-dialogue-disputes.md`)
+- [ ] Decide the 38 dialogue disputes; adjust the brief's coger table
+- [ ] Dialogue script literals (26 records) with a script-aware brief
 - [ ] Vosotros -> ustedes in books and scripts (MessageBox/Choice literals)
 - [ ] Lexicon replacements in prose, in reviewed batches
 - [ ] Done: `just variety` reports nothing outside `variety-keep.txt`;

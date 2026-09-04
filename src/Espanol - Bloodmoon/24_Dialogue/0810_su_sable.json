@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Cómo pudiste... pero dónde... así que es cierto? ¿Está muerto? No querrás decirme que tú... es decir, que tú no... tu NO LE HAS MATADO, ¿verdad? De acuerdo, escucha. Tal vez yo haya cometido un pequeño error, ¿vale? ¿Qué tal si cojo el barco y entrego el mineral, y nos olvidamos de esto? No... no me hagas daño. Mira, me marcho ya, ¿ves?",
+    "text": "¿Cómo pudiste... pero dónde... así que es cierto? ¿Está muerto? No querrás decirme que tú... es decir, que tú no... tu NO LE HAS MATADO, ¿verdad? De acuerdo, escucha. Tal vez yo haya cometido un pequeño error, ¿sí? ¿Qué tal si tomo el barco y entrego el mineral, y nos olvidamos de esto? No... no me hagas daño. Mira, me marcho ya, ¿ves?",
     "filters": [
       {
         "index": 0,
@@ -205,7 +205,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "De verdad que me va a venir muy bien. Aunque ahora que lo pienso, en realidad no le puedo sacar mucho provecho. Toma, cógelo. No es que sea muy valioso, pero los de tu tipo lo utilizáis mucho más que yo.",
+    "text": "De verdad que me va a venir muy bien. Aunque ahora que lo pienso, en realidad no le puedo sacar mucho provecho. Toma, llévatelo. No es que sea muy valioso, pero los de tu tipo lo utilizan mucho más que yo.",
     "filters": [],
     "script_text": "removeitem \"steel saber_elberoth\" 1\r\nplayer->additem \"steel saber_elberoth\" 1\r\nJournal CO_5 50"
   }
