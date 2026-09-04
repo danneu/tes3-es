@@ -43,7 +43,10 @@ voseo.
   shape is not "minimal", it is wrong. The unit you own is the whole
   sentence that carries the flag: fix every error in it (meaning, gender,
   a dropped word, a calque in another clause). Other sentences of the
-  record are out of scope: note, do not fix.
+  record are out of scope for judgment edits: note, do not fix. A
+  mechanical error is fixed anywhere in the record, no note needed: a typo
+  ("cn" for "con"), a missing accent, a doubled word, a stray punctuation
+  mark.
 - Buttons are not speech. A MessageBox dismiss button is "Aceptar" (the
   sOK setting); Choice buttons are short, infinitive or noun phrase; the
   vale/okay table above is for spoken lines only.

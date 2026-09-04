@@ -22,9 +22,11 @@ that rewrites a clause fixes every error in that clause: a mistranslated
 word ("I'll remember you" is "me acordaré de ti", not "te lo recordaré"),
 a reversed sense ("spare" is "prescindir de", not "reponer"), a gender
 slip, a dropped "please" or "as well", a wrong tense. The unit is the sentence
-that carries the flag, whichever clause the flag sits in. Errors in other
+that carries the flag, whichever clause the flag sits in. Judgment edits in other
 sentences of the record are noted, not fixed, so the pass stays reviewable
-(DECISIONS 41).
+(DECISIONS 41). A mechanical error needs no judgment and is fixed wherever
+it is: a typo ("cn" for "con"), a missing accent, a doubled word, a stray
+or missing punctuation mark. Scope limits opinions, not corrections.
 
 ## Variety
 
