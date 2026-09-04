@@ -201,3 +201,9 @@ Context: the majority sweep (entry 28) left ASK items where the English did not 
 Decision: Wickwheat -> Trigo de mecha (wick is mecha; upstream "Maíz torcido" was corn). Fabricant -> Fabricado (a thing fabricated; "Fabricante" is a manufacturer); Hulking -> descomunal. Whimsy rule: match the English register; translate the sense of transparent compounds, keep opaque coinages and proper names, and leave bolder renderings to pass 6.
 Consequences: topic "maíz torcido" -> "trigo de mecha"; 14 Creature, 2 Alchemy, 1 Spell and ~9 prose rows for Fabricant; glossary lines. Further items append to this entry's successors.
 Status: applied.
+
+## 32. Bonemold is "de hueso" in names and "pasta de hueso" in prose (2026-09-04)
+Context: 22 armor pieces said "de hueso", the bow, arrow and bolt "de pasta de hueso"; the truer form overflows 31 characters on four names, and prose already calls the material "pasta de hueso" 17 times.
+Decision: item names use "de hueso"; prose discussing the material keeps "pasta de hueso". A documented split, not a rename.
+Consequences: 3 Weapon renames; glossary line with the prose variant.
+Status: applied.
