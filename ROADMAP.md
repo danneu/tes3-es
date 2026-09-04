@@ -153,8 +153,10 @@ naturalness is judged against the target variety.
       the characters, usted upward (DECISIONS 42); sweep over 13 books
 - [x] "haber de", "llevar razón", "atracar" batch (97 dialogue records,
       21 books)
-- [ ] Done: `just variety` reports nothing outside `variety-keep.txt`;
-      `just spell`, `just lint`, `just typecheck` unchanged
+- [x] Done: `just variety` reports 0 hits outside `variety-keep.txt` (82
+      records kept: 27 deliberate misspellings, 55 archaic register or
+      invented language); `just spell` 0, `just lint` name rows 0,
+      `just typecheck` 0, `just build` clean
 
 ## 6. Naturalness in prose
 
@@ -173,6 +175,9 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [ ] Gyna to Prince Sylon in bookskill_illusion5 says "Su Alteza" with tú
       inside a seduction on tú: decide whether the honorific or the pair
       moves
+- [ ] Leísmo: "matarle" 49x vs "matarlo" 25x; Latin American Spanish
+      uses lo/la for a direct object. Decide whether pass 6 normalizes it
+      (DECISIONS 39 left it alone as understood everywhere)
 - [ ] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
       still capitalized while names lowercase them; decide and run
 - [ ] Book title headings inside book text are still Title Case

@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tus tareas son para con tus Señores y hermanos. Siempre, procede con honor y valor. Mantén una mente ágil y vigilante y nunca sucumbas a los cobardes trucos de los débiles. Como miembro, te está permitido usar los objetos de nuestro baúl de equipo. Se considera traición luchar o robar a los demás miembros de tu gremio. Si quebrantas estas reglas, has de hablar con al menos un Centinela del Gremio para redimirte. ¿Sientes que puedes mantener estos sencillos ideales?",
+    "text": "Tus tareas son para con tus Señores y hermanos. Siempre, procede con honor y valor. Mantén una mente ágil y vigilante y nunca sucumbas a los cobardes trucos de los débiles. Como miembro, te está permitido usar los objetos de nuestro baúl de equipo. Se considera traición luchar o robar a los demás miembros de tu gremio. Si quebrantas estas reglas, tienes que hablar con al menos un Centinela del Gremio para redimirte. ¿Sientes que puedes mantener estos sencillos ideales?",
     "filters": [
       {
         "index": 0,
@@ -75,7 +75,8 @@
         }
       }
     ],
-    "script_text": "Choice \"¡Seguro!\" 1 \"No.\" 4"
+    "script_text": "Choice \"¡Seguro!\" 1 \"No.\" 4",
+    "_note": "This id also exists in the Thieves Guild file with different text; edited in place, not through batch-apply (ROADMAP pass 6)."
   },
   {
     "type": "DialogueInfo",
