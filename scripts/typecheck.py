@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Item-kind check over the aligned English/Spanish table from align.py.
+
+Usage:
+    typecheck.py <aligned.tsv>
+
+Reports `name` fields whose English contains an item-kind keyword in head
+noun position (the last word, or the last word before " of ") while the
+Spanish contains none of the Spanish words that kind is rendered with. It
+catches an English Ring that came out as a Túnica, not a term variant: every
+rendering the upstream uses legitimately for a kind is listed in KINDS, so
+Cofre / Baúl / Arcón all pass (choosing between them is a glossary matter,
+see DECISIONS 10).
+
+Output is TSV: type, id, en, es, expected.
+"""
+
+import csv
+import re
+import sys
+import unicodedata
+
+
+def fold(s):
+    """Lowercase and strip accents, for matching only."""
+    s = unicodedata.normalize("NFD", s.lower())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
+# English kind keywords -> the Spanish words that render them. Every form
+# listed is one the upstream already uses for that kind, including the
+# abbreviations it falls back on when a name would pass the 31-character
+# limit the engine shows ("Perg." for Pergamino, "Guant." for Guantelete).
+# Forms are matched as whole words, so "perg" matches "Perg." but not
+# "Pergamino"; both are listed where both occur.
+KINDS = [
+    # armor and clothing
+    ("ring",                "anillo sortija"),
+    ("amulet",              "amuleto colgante"),
+    ("belt",                "cinturon cinto faja"),
+    ("helm helmet",         "yelmo casco"),
+    ("robe robes",          "tunica toga"),
+    ("shield",              "escudo broquel rodela"),
+    ("boot boots",          "bota botas botines"),
+    ("gauntlet gauntlets",  "guantelete guanteletes guant guante guantes"),
+    ("glove gloves",        "guante guantes guant"),
+    ("cuirass",             "coraza peto"),
+    ("greaves",             "grebas canillera canilleras quijotes"),
+    ("pauldron",            "hombrera hombr"),
+    ("bracer bracers",      "brazal brazales munequera esposa"),
+    ("shirt",               "camisa"),
+    ("pants",               "pantalones pantalon calzas"),
+    ("skirt",               "falda"),
+    ("shoes",               "zapatos"),
+    # weapons
+    ("dagger",              "daga punal"),
+    ("sword",               "espada mandoble sable"),
+    ("axe",                 "hacha pico segur"),
+    ("mace",                "maza mazo"),
+    ("bow",                 "arco"),
+    ("spear",               "lanza"),
+    ("staff",               "baston baculo vara cayado"),
+    # consumables and misc
+    ("potion",              "pocion pocima elixir brebaje"),
+    ("scroll",              "pergamino pergam perg per rollo"),
+    ("key",                 "llave"),
+    ("book",                "libro tomo volumen"),
+    # containers
+    ("chest",               "cofre baul arcon comoda"),
+    ("crate",               "caja cajon arcon"),
+    ("barrel",              "barril tonel"),
+    ("sack",                "saco bolsa talega"),
+    ("urn",                 "urna"),
+]
+
+# Kinds that only ever describe a container, so a body part of the same name
+# ("Chest of Fire" is a cuirass) is not one of them.
+CONTAINER_KINDS = {"chest", "crate", "barrel", "sack", "urn"}
+WEARABLE_TYPES = {"Armor", "Clothing"}
+
+# Alchemy names graded by quality drop "Poción" when the effect name already
+# fills the 31 characters the engine shows ("Standard Fortify Health Potion"
+# -> "Fortalecer Salud Normal"; with the kind word it would be 33).
+GRADES = re.compile(r"^(bargain|cheap|standard|quality|exclusive|fresh)\b")
+
+# Records where the English name itself is wrong, so the Spanish rightly
+# names another kind. Each carries a "_note" in src/ saying so.
+EXEMPT = {
+    # A skirt mesh that vanilla named "Expensive Shirt"; "Falda Cara" is
+    # right and matches expensive_skirt_01/02/04.
+    ("Clothing", "expensive_skirt_03"),
+}
+
+
+def head_words(en):
+    """The last word of the English name, and of the part before " of "."""
+    f = fold(en)
+    heads = []
+    for part in (re.split(r"(?<![\w])of(?![\w])", f)[0], f):
+        words = re.findall(r"[\w']+", part)
+        if words:
+            heads.append(words[-1])
+    return heads
+
+
+def read_aligned(path):
+    with open(path, encoding="utf-8", newline="") as f:
+        r = csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+        header = next(r)
+        for row in r:
+            yield dict(zip(header, row))
+
+
+def exempt(kind, row):
+    if (row["type"], row["id"]) in EXEMPT:
+        return True
+    if kind in CONTAINER_KINDS and row["type"] in WEARABLE_TYPES:
+        return True
+    if kind == "potion" and row["type"] == "Alchemy":
+        return bool(GRADES.match(fold(row["en"])))
+    return False
+
+
+def main(argv):
+    if len(argv) != 2:
+        sys.exit(__doc__)
+    kinds = []
+    for keywords, forms in KINDS:
+        for kw in keywords.split():
+            kinds.append((kw, forms.split(),
+                          [re.compile(r"(?<![\w])" + f + r"(?![\w])")
+                           for f in forms.split()]))
+    n = 0
+    for row in read_aligned(argv[1]):
+        if row["field"] != "name" or not row["es"].strip():
+            continue
+        heads = head_words(row["en"])
+        es = fold(row["es"])
+        for kw, forms, res in kinds:
+            if kw not in heads or exempt(kw, row):
+                continue
+            if not any(p.search(es) for p in res):
+                print("\t".join([row["type"], row["id"], row["en"], row["es"],
+                                 "/".join(forms)]))
+                n += 1
+                break
+    print(f"typecheck: {n} kind mismatches", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main(sys.argv)

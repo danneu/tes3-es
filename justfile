@@ -98,6 +98,10 @@ en a b="":
 glossary-candidates: align
     python3 scripts/glossary.py candidates "{{tmp}}/aligned.tsv"
 
+# Report names whose Spanish names a different item kind than the English
+typecheck: align
+    python3 scripts/typecheck.py "{{tmp}}/aligned.tsv"
+
 # Report Spanish text that diverges from glossary.tsv
 lint: align
     python3 scripts/glossary.py check glossary.tsv "{{tmp}}/aligned.tsv"

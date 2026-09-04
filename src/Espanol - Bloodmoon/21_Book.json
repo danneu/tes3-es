@@ -310,7 +310,7 @@
     "type": "Book",
     "flags": "PERSISTENT",
     "id": "sc_Chappy_sniper_test",
-    "name": "Nota del Asesino Escondido",
+    "name": "Pergamino: Asesino Escondido",
     "script": "",
     "mesh": "m\\Text_Scroll_01.nif",
     "icon": "m\\Tx_scroll_open_01.tga",
@@ -322,7 +322,8 @@
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 100
-    }
+    },
+    "_note": "English \"Scroll of the Hidden killer\"; it is a scroll, not a note, and it duplicates sc_hiddenkiller, so it carries that record's name."
   },
   {
     "type": "Book",

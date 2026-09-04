@@ -46,6 +46,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     just en [<type>] <id>     # English and Spanish text of one record, field by field
     just glossary-candidates  # English names with more than one Spanish rendering
     just lint                 # records that disagree with glossary.tsv
+    just typecheck            # names whose Spanish names another item kind
     just spell                # hunspell es_ES report -> tmp/spell.tsv (needs nix develop)
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     python3 scripts/rename_topic.py "old topic" "new topic" src/*/
