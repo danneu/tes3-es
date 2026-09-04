@@ -55,13 +55,17 @@ match the majority usage in `src/`; `just align` and `grep` on
   `scripts/rename_topic.py`, which also updates every AddTopic reference.
 - Cell names are ids too: doors, path grids, AI packages, dialogue filters
   and scripts all name a cell as a string. Rename cells only with
-  `scripts/rename_cell.py`, which updates every reference and refuses a
-  rename that a compiled Script depends on.
+  `scripts/rename_cell.py`, which updates every reference, including the
+  cell literals in scripts.
 - Records listed in `spell-nofix.txt` contain deliberate misspellings
   (illiterate letters, drunk or hissing speech). Scripted passes skip them;
   edit them by hand only.
 - Anything inside a dialogue result script (the `script_text` field), other
-  than string literals shown to the player via MessageBox.
+  than string literals shown to the player via MessageBox. The same holds
+  for `Script.text`, which OpenMW compiles from the source text at load
+  time, ignoring the compiled bytecode tes3conv preserves -- so a `text`
+  edit is authoritative here (only the vanilla engine would need a
+  construction set recompile).
 
 ## Workflow for a fix
 

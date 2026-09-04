@@ -18,8 +18,9 @@ short id is not matched inside a longer one.
 
 The topic's file under NN_Dialogue/ is renamed too, keeping the SSSS_ order
 prefix and deriving the slug with split.safe_name, so that a fresh unpack
-produces the same filename. Files are written exactly as split.py writes
-them, so only the changed lines show up in a diff.
+produces the same filename. Files are written with rename_cell.dump: the
+format split.py writes, so only the changed lines show up in a diff, but
+keeping editor-only "_note" keys instead of stripping them.
 
 Usage:
     rename_topic.py <old> <new> <src_dir>...
@@ -29,6 +30,7 @@ import os
 import re
 import sys
 
+import rename_cell
 import split
 
 # Word characters for the purposes of a topic id: letters (including accented
@@ -131,7 +133,7 @@ def rename_in_dir(old: str, new: str, src_dir: str) -> dict[str, int]:
         if not changed:
             continue
 
-        split.dump(records, path)
+        rename_cell.dump(records, path)
         counts["files"] += 1
         print(f"  {path}")
 

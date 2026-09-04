@@ -33,16 +33,17 @@ corpus: ShowMap, PositionCell, PlaceItemCell, AiEscortCell, AiFollowCell,
 CenterOnCell, GetPCCell. A quoted literal equal to the old name is renamed
 only on a line that calls one of them.
 
-Script records are never edited. tes3conv preserves the compiled bytecode
-(the "bytecode" field) verbatim -- a round trip through tes3conv keeps it
-byte for byte while carrying an edited "text" through -- so rewriting
-Script.text changes the listing the editor shows and nothing the engine
-runs. A cell that a Script names therefore cannot be renamed by editing
-JSON at all, and this tool refuses the rename and lists the scripts instead
-of pretending. (scripts/rename_topic.py rewrites AddTopic in Script.text
-without this check; that edit is cosmetic for the same reason.)
-DialogueInfo.script_text has no bytecode and is compiled at load, so it is
-safe to edit.
+Script.text is edited like any other reference. tes3conv preserves the
+compiled bytecode (the "bytecode" field, SCDT) verbatim -- a round trip
+keeps it byte for byte while carrying an edited "text" through -- so under
+the vanilla engine, which runs that bytecode, a text edit would be
+cosmetic. This project targets OpenMW, which compiles every script from its
+source text (SCTX) at load time and ignores the stored bytecode: here the
+text *is* what runs. A rename that touches Script records prints a notice
+saying so; `--no-scripts` restores the refusal for anyone targeting the
+vanilla engine, who has to redo the rename in the construction set to get
+the bytecode recompiled. DialogueInfo.script_text has no bytecode at all
+and is compiled at load by both engines.
 
 GetPCCell and the dialogue Cell filter match on a *prefix* of the current
 cell name, so renaming "Vivec, Foo" also changes what a GetPCCell "Vivec"
@@ -50,7 +51,8 @@ test does. Prefix relationships are reported, never edited.
 
 A rename is refused when no Cell record carries the old name, when a
 non-deleted cell already has the new name, when the new name is longer than
-64 characters, or when a Script record names the cell.
+64 characters, or -- under --no-scripts -- when a Script record names the
+cell.
 
 Records whose header flags say DELETED are skipped, including the
 English-named cell record the Spanish plugins delete next to the renamed
@@ -64,6 +66,7 @@ Usage:
     rename_cell.py <old name> <new name> <src_dir>...
     rename_cell.py --map <renames.tsv> <src_dir>...   old<TAB>new per line
     rename_cell.py --dry-run ...                      report, write nothing
+    rename_cell.py --no-scripts ...                   refuse if a Script names it
 """
 
 import json
@@ -107,6 +110,7 @@ COUNT_KEYS = (
     "speaker_cell",
     "filter",
     "script_text",
+    "script",
     "ai",
     "travel",
 )
@@ -232,7 +236,7 @@ def scan_prefixes(corpus, low, lownew):
     return out
 
 
-def check(corpus, old, new):
+def check(corpus, old, new, no_scripts):
     """Validate a rename. Return (ok, defining_records, blocking_scripts)."""
     low, lownew = old.lower(), new.lower()
     ok = True
@@ -264,7 +268,7 @@ def check(corpus, old, new):
                         defining += 1
                     elif name.lower() == lownew:
                         taken += 1
-            if rec.get("type") == "Script" and not deleted(rec):
+            if no_scripts and rec.get("type") == "Script" and not deleted(rec):
                 for line, func in script_hits(rec.get("text") or "", low):
                     blocking.append((path, rec.get("id"), func, line))
     if taken:
@@ -276,17 +280,16 @@ def check(corpus, old, new):
     if blocking:
         ok = False
         print(
-            f"  error: {len(blocking)} Script record line(s) name this cell. "
-            "tes3conv keeps the compiled bytecode, so editing Script.text "
-            "would not change what the engine runs; rename these in the "
-            "construction set (or recompile) instead:"
+            f"  error: --no-scripts and {len(blocking)} Script record line(s) "
+            "name this cell. Rename them in the construction set, which "
+            "recompiles the bytecode the vanilla engine runs:"
         )
         for path, sid, func, line in blocking:
             print(f"    {path}: Script {sid}: {func}: {line}")
     return ok, defining, blocking
 
 
-def apply_rename(corpus, old, new, dry_run):
+def apply_rename(corpus, old, new, dry_run, no_scripts):
     """Rename `old` to `new` throughout corpus. Return (counts, changed paths)."""
     low = old.lower()
     total = dict.fromkeys(COUNT_KEYS, 0)
@@ -317,6 +320,14 @@ def apply_rename(corpus, old, new, dry_run):
                     if isinstance(c, str) and c.lower() == low:
                         dest["cell"] = new
                         counts["door"] += 1
+
+            elif t == "Script" and not no_scripts:
+                txt = rec.get("text")
+                if isinstance(txt, str) and txt:
+                    txt2, n = sub_script(txt, low, new)
+                    if n:
+                        rec["text"] = txt2
+                        counts["script"] += n
 
             elif t == "PathGrid":
                 c = rec.get("cell")
@@ -370,10 +381,10 @@ def apply_rename(corpus, old, new, dry_run):
     return total, changed_paths
 
 
-def rename(corpus, old, new, dry_run):
+def rename(corpus, old, new, dry_run, no_scripts):
     """Run one rename. Return True if it was applied."""
     print(f"{old!r} -> {new!r}")
-    ok, _defining, _blocking = check(corpus, old, new)
+    ok, _defining, _blocking = check(corpus, old, new, no_scripts)
     if not ok:
         print("  skipped")
         return False
@@ -391,14 +402,21 @@ def rename(corpus, old, new, dry_run):
         if len(where) > 3:
             print(f"    ... and {len(where) - 3} more")
 
-    total, changed = apply_rename(corpus, old, new, dry_run)
+    total, changed = apply_rename(corpus, old, new, dry_run, no_scripts)
     print(
         "  cell records: {cell}, door destinations: {door}, path grids: "
         "{pathgrid}, info cell filters: {speaker_cell}, Cell/NotCell filter "
-        "ids: {filter}, result-script literals: {script_text}, AI packages: "
-        "{ai}, travel destinations: {travel}".format(**total)
+        "ids: {filter}, result-script literals: {script_text}, Script "
+        "literals: {script}, AI packages: {ai}, travel destinations: "
+        "{travel}".format(**total)
         + f", files {'to write' if dry_run else 'written'}: {len(changed)}"
     )
+    if total["script"]:
+        print(
+            f"  notice: {total['script']} Script record line(s) edited; "
+            "vanilla Morrowind would need a CS recompile, OpenMW compiles "
+            "from text"
+        )
     return True
 
 
@@ -417,8 +435,10 @@ def read_map(path):
 
 
 def main(argv):
-    args = [a for a in argv[1:] if a != "--dry-run"]
+    flags = ("--dry-run", "--no-scripts")
+    args = [a for a in argv[1:] if a not in flags]
     dry_run = "--dry-run" in argv[1:]
+    no_scripts = "--no-scripts" in argv[1:]
 
     if args and args[0] == "--map":
         if len(args) < 3:
@@ -437,7 +457,7 @@ def main(argv):
     if dry_run:
         print("dry run: nothing will be written")
 
-    done = sum(rename(corpus, old, new, dry_run) for old, new in pairs)
+    done = sum(rename(corpus, old, new, dry_run, no_scripts) for old, new in pairs)
     if len(pairs) > 1:
         print(f"{done} of {len(pairs)} renames applied")
     sys.exit(0 if done == len(pairs) else 1)
