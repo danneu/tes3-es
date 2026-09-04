@@ -82,6 +82,17 @@ def fold(s):
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
 
 
+# align.py escapes the newlines and tabs inside a field as the two characters
+# \n, \r, \t so that a row stays a row. Left alone, the `n` of a `\n` counts as
+# a word character, so a term at the start of a line ("...<BR>\r\nCoraza de
+# ebano") never matches. Turn the escapes back into whitespace before matching.
+UNESCAPE = re.compile(r"\\[nrt]")
+
+
+def unescape(s):
+    return UNESCAPE.sub(" ", s)
+
+
 def word_re(term):
     return re.compile(r"(?<![\w])" + re.escape(fold(term)) + r"(?![\w])")
 
@@ -157,7 +168,7 @@ def check(glossary, aligned, prose_ok=None):
     compiled = [(en, es, word_re(en), res) for en, es, _, res, _ in entries]
     n = 0
     for row in read_aligned(aligned):
-        en_f, es_f = fold(row["en"]), fold(row["es"])
+        en_f, es_f = fold(unescape(row["en"])), fold(unescape(row["es"]))
         for en, es, en_re, forms in compiled:
             if en_re.search(en_f) and not any(f.search(es_f) for f in forms):
                 key = (row["type"], row["id"], row["field"], fold(en))
