@@ -1,0 +1,11 @@
+# Records whose English uses a glossary term in a sense the glossary does not
+# cover, so the Spanish is right without the decided word. Read by
+# `scripts/glossary.py check` (see its docstring); the name side of the
+# glossary is never relaxed by this file.
+#
+# Format: TSV, five columns, `#` comments allowed.
+#   1. type    record type, as in the aligned table (Book, DialogueInfo, ...)
+#   2. id      record id
+#   3. field   field name (text, value, description, ...)
+#   4. term    the English glossary term, matched folding case and accents
+#   5. reason  which other sense this is; required

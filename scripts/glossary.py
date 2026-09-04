@@ -7,11 +7,15 @@ Usage:
         variants first. Output is TSV: count, en, renderings "es (n) | es (n)".
         Only the `name` and `rank_names` fields are considered.
 
-    glossary.py check <glossary.tsv> <aligned.tsv>
+    glossary.py check <glossary.tsv> <aligned.tsv> [<prose-ok.tsv>]
         Report fields whose English text contains a glossary term (whole
         words, case-insensitive) but whose Spanish text contains neither the
         canonical form nor an allowed variant. Output is TSV:
         type, id, field, term, expected, en, es.
+
+        Rows listed in <prose-ok.tsv> are not reported. The default is
+        `prose-ok.tsv` beside <glossary.tsv>; it is optional. Exceptions that
+        matched nothing are counted on stderr, so a stale one shows up.
 
     glossary.py fix <glossary.tsv> <aligned.tsv> <src_dir>...
                     [--map <retired.tsv>] [--dry-run]
@@ -38,6 +42,16 @@ Glossary format (TSV, `#` comments allowed):
 example gendered forms). Matching on the Spanish side is also whole-word and
 case-insensitive, so capitalization differences are reported by a separate
 check, not by the glossary.
+
+Prose exception table for `check` (TSV, `#` comments allowed):
+    type<TAB>id<TAB>field<TAB>en term<TAB>reason
+One row per reviewed record whose English uses a glossary term in a sense the
+glossary does not cover, so the Spanish is right without the decided word:
+"master" as the amo of a slave, "hide" the verb against the Hide spell,
+"staff" as personnel, "master files" in a GameSetting. The reason column is
+required and says which sense it is. Only `check` reads this file; the name
+side of the glossary is untouched, so an exception can never let a wrong item
+name through. Term matching folds case and accents, like the glossary itself.
 
 Retired-word table for `fix` (TSV, `#` comments allowed):
     en term<TAB>retired Spanish<TAB>replacement<TAB>notes
@@ -115,18 +129,47 @@ def candidates(aligned, min_count):
         print(f"{nvar}\t{en}\t{rend}")
 
 
-def check(glossary, aligned):
+def read_prose_ok(path):
+    """{(type, id, field, folded term)} of reviewed sense splits in prose."""
+    allowed = set()
+    if not path or not os.path.exists(path):
+        return allowed
+    with open(path, encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            line = line.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) < 5 or not parts[4].strip():
+                sys.exit(f"{path}:{lineno}: need type<TAB>id<TAB>field<TAB>"
+                         "term<TAB>reason")
+            t, i, field, term = (p.strip() for p in parts[:4])
+            allowed.add((t, i, field, fold(term)))
+    return allowed
+
+
+def check(glossary, aligned, prose_ok=None):
+    if prose_ok is None:
+        prose_ok = os.path.join(os.path.dirname(glossary) or ".", "prose-ok.tsv")
     entries = read_glossary(glossary)
+    allowed = read_prose_ok(prose_ok)
+    used = set()
     compiled = [(en, es, word_re(en), res) for en, es, _, res, _ in entries]
     n = 0
     for row in read_aligned(aligned):
         en_f, es_f = fold(row["en"]), fold(row["es"])
         for en, es, en_re, forms in compiled:
             if en_re.search(en_f) and not any(f.search(es_f) for f in forms):
+                key = (row["type"], row["id"], row["field"], fold(en))
+                if key in allowed:
+                    used.add(key)
+                    continue
                 print("\t".join([row["type"], row["id"], row["field"], en, es,
                                  row["en"][:80], row["es"][:80]]))
                 n += 1
-    print(f"check: {n} divergences", file=sys.stderr)
+    stale = len(allowed) - len(used)
+    print(f"check: {n} divergences, {len(used)} allowed by {prose_ok}"
+          + (f", {stale} stale" if stale else ""), file=sys.stderr)
 
 
 def read_retired(path):
@@ -252,8 +295,8 @@ def fix(glossary, aligned, src_dirs, map_path=None, dry=False):
 def main(argv):
     if len(argv) >= 3 and argv[1] == "candidates":
         candidates(argv[2], int(argv[3]) if len(argv) > 3 else 2)
-    elif len(argv) == 4 and argv[1] == "check":
-        check(argv[2], argv[3])
+    elif len(argv) in (4, 5) and argv[1] == "check":
+        check(argv[2], argv[3], argv[4] if len(argv) == 5 else None)
     elif len(argv) >= 5 and argv[1] == "fix":
         argv = list(argv)
         dry = "--dry-run" in argv
