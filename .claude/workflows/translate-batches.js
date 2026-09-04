@@ -38,7 +38,7 @@ const results = await pipeline(
   CHUNKS,
   (chunk, _item, i) => agent(`You are rewriting Morrowind Spanish ${WHAT}. Working directory: ${ROOT}.
 
-1. Read ${ROOT}/${BRIEF} in full. It is the complete specification. Follow it exactly, including the "No calques" rule: a flagged fix may restructure the clause it sits in.
+1. Read ${ROOT}/GUIDELINES.md (the standing rules of the translation: no calques, variety, names, text) and then ${ROOT}/${BRIEF} in full (the specification for this pass). Follow both; the brief says what to change, the guidelines say what every line must respect. The "No calques" rule is top level: a flagged fix may restructure the clause it sits in.
 2. Read ${ROOT}/${chunk}: a JSON list of items with type, id, field, en, es, flags, meta.
 3. For every item, produce es_new: the full field text with every flagged usage rewritten per the brief, nothing else changed unless the change forces it. Read the English (en) when present; when en is empty, work from the Spanish alone. Keep placeholders (%PCName etc.), topic phrases, markup and deliberate flavor exactly as they are. Add a short note only when the choice was non-obvious or something deliberately stays (then start the note with "keeps").
 4. Write ${ROOT}/${chunk.replace('.json', '.out.json')} as a JSON list of {"type","id","field","es_new","note"} with one entry per input item, same order, valid JSON (write it with python3 rather than a heredoc if quoting is a concern).
@@ -47,7 +47,7 @@ const results = await pipeline(
 Return: out (the file path), count (items written), notes (each non-empty note as "id: note").`, { label: `rewrite:${i}`, phase: 'Rewrite', model: 'sonnet', effort: 'medium', schema: WRITE_SCHEMA }),
   (w, chunk, i) => agent(`You are the reviewer for a batch of Morrowind Spanish ${WHAT} rewritten by a less capable writer. Working directory: ${ROOT}. Be strict about naturalness for a Mexican reader, about fidelity to the English, and about calques; be skeptical of the writer.
 
-1. Read ${ROOT}/${BRIEF} in full: it is the specification both of you follow. The "No calques" rule is top level: an English passive, word order, possessive or literal idiom left standing in an edited clause is a defect, not a taste.
+1. Read ${ROOT}/GUIDELINES.md (the standing rules) and then ${ROOT}/${BRIEF} in full (the specification both of you follow). The "No calques" rule is top level: an English passive, word order, possessive or literal idiom left standing in an edited clause is a defect, not a taste.
 2. Read the input ${ROOT}/${chunk} (items with en, es, flags, meta) and the writer's output ${ROOT}/${w.out} (es_new per item; the writer reported ${w.count} items${w.notes && w.notes.length ? ', notes: ' + JSON.stringify(w.notes) : ''}).
 3. For every item, compare en, es and es_new. Classify:
    - accepted: es_new is correct, natural, complete (every flag handled), calque-free in the edited clause, and nothing unrelated changed.

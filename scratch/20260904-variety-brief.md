@@ -7,6 +7,9 @@ peninsular usages found in `es`) and `meta` (speaker, topic, book title).
 The output is a JSON list of `{type, id, field, es_new, note}`; `note` is
 empty unless the choice was non-obvious or something deliberately stays.
 
+Read `GUIDELINES.md` first: this brief says what to change in this pass;
+the guidelines say what every line must respect regardless of pass.
+
 ## Target
 
 Neutral Latin American Spanish, Mexican tie-break. No Mexican slang, no
