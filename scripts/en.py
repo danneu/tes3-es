@@ -4,8 +4,8 @@
 Usage:
     en.py <aligned.tsv> [<type>] <id>
 
-Reads the table written by align.py (columns type, id, field, en, es, match)
-and prints one block per matching record:
+Reads the table written by align.py (columns type, id, field, en, es, match,
+topic) and prints one block per matching record:
 
     DialogueInfo 2039573792836428252
     text
@@ -13,7 +13,9 @@ and prints one block per matching record:
       es: ...
 
 <type> and <id> are matched case-insensitively; with <type> omitted every
-record with that id is printed. Exits non-zero if nothing matches.
+record with that id is printed. A DialogueInfo id that Bethesda reused in
+two topics names two records, and both are printed, each headed by its
+topic. Exits non-zero if nothing matches.
 """
 
 import sys
@@ -58,23 +60,28 @@ def main(argv):
                 continue
             rtype, rid, field, en, es = parts[:5]
             how = parts[5] if len(parts) > 5 else ""
+            topic = parts[6] if len(parts) > 6 else ""
             if rid.lower() != want_id:
                 continue
             if want_type is not None and rtype.lower() != want_type:
                 continue
-            rows.append((rtype, rid, field, en, es, how))
+            rows.append((rtype, rid, field, en, es, how, topic))
 
     if not rows:
         what = f"{want_type} {want_id}" if want_type else want_id
         sys.exit(f"en: no record matching {what} in {tsv}")
 
+    # A reused id names one record per topic: head each with its topic.
+    reused = len({(r[0], r[1], r[6]) for r in rows}) > len({(r[0], r[1])
+                                                            for r in rows})
     last = None
-    for rtype, rid, field, en, es, how in rows:
-        if (rtype, rid) != last:
+    for rtype, rid, field, en, es, how, topic in rows:
+        if (rtype, rid, topic if reused else "") != last:
             if last is not None:
                 print()
-            print(f"{rtype} {rid}")
-            last = (rtype, rid)
+            print(f"{rtype} {rid}" + (f"  topic: {topic}" if reused and topic
+                                      else ""))
+            last = (rtype, rid, topic if reused else "")
         print(field + (f"  [English matched by {how}]"
                        if how and how != "id" else ""))
         print(f"  en: {unesc(en)}")

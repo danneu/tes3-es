@@ -7,12 +7,19 @@ Usage:
 <english.json> are tes3conv dumps of the Bethesda masters. <src_dir> are the
 unpacked plugin directories under src/. Records are matched by type and id.
 
-Output columns: type, id, field, en, es, match. Newlines and tabs inside text
-are escaped as \\n, \\r, \\t so the file stays one row per field.
+Output columns: type, id, field, en, es, match, topic. Newlines and tabs inside
+text are escaped as \\n, \\r, \\t so the file stays one row per field.
 
 `match` says how the English was found: "id" when the two languages use the
 same record id, "topic+filters" when it came from the DialogueInfo fallback
 below. Readers that only want the text can ignore the column.
+
+`topic` is the Dialogue topic a DialogueInfo lives under, empty for every
+other type. A DialogueInfo id is unique only inside its topic: Bethesda
+reused a few INFO ids in two topics, and tes3conv keys an INFO inside its
+DIAL group, so (type, id) alone does not name one record. Such an id gets
+one row per topic, and its English comes from the entry of the same id in
+the English topic the pairing below matched the Spanish topic with.
 
 Not covered, because ids differ between the languages: Cell names (the Spanish
 plugins delete the English cell and add a renamed one) and Dialogue topics
@@ -173,7 +180,8 @@ def info_sig(rec):
 
 
 def scan(files):
-    """One pass over `files`: the (type, id) index, and the dialogue topics.
+    """One pass over `files`: the (type, id) index, the dialogue topics, and
+    the per-topic DialogueInfo index.
 
     A topic is (topic id, dialogue_type, [(entry id, signature, speaker),
     ...]) in
@@ -181,8 +189,11 @@ def scan(files):
     record followed by the DialogueInfo entries that belong to it. Topics do
     not run across a file boundary, so `files` yields one list of records
     per file (src/ keeps one topic per file).
+
+    The third value is {(topic index, entry id): {field: text}}, which is
+    what addresses a DialogueInfo whose id is reused in another topic.
     """
-    index, topics = {}, []
+    index, topics, in_topic = {}, [], {}
     for records in files:
         cur = None
         for rec in records:
@@ -199,7 +210,9 @@ def scan(files):
             fields = dict(texts(rec))
             if fields:
                 index[k] = fields
-    return index, topics
+                if rtype == "DialogueInfo" and cur is not None:
+                    in_topic.setdefault((len(topics) - 1, k[1]), fields)
+    return index, topics, in_topic
 
 
 def index(records):
@@ -207,8 +220,30 @@ def index(records):
     return scan([records])[0]
 
 
+def topic_names(topics):
+    """entry id -> the topic id it first occurs under."""
+    out = {}
+    for tid, _dtype, infos in topics:
+        for iid, _s, _sp in infos:
+            out.setdefault(iid, tid)
+    return out
+
+
+def reused_ids(topics):
+    """{entry id: {topic id (lower): [topic index, ...]}} for reused ids.
+
+    An id Bethesda gave entries in two different topics; the id names a
+    record only together with its topic.
+    """
+    where = {}
+    for i, (tid, _dtype, infos) in enumerate(topics):
+        for iid, _s, _sp in infos:
+            where.setdefault(iid, {}).setdefault(tid.lower(), []).append(i)
+    return {iid: t for iid, t in where.items() if len(t) > 1}
+
+
 def pair_topics(en_topics, es_topics):
-    """[(Spanish topic, English topic)] for the topics that pair up."""
+    """[(Spanish topic index, English topic index)] for the topics that pair."""
     by_entry, by_name = {}, {}
     for i, (tid, dtype, infos) in enumerate(en_topics):
         by_name.setdefault((tid.lower(), dtype), []).append(i)
@@ -216,23 +251,24 @@ def pair_topics(en_topics, es_topics):
             by_entry.setdefault(iid, []).append(i)
 
     pairs, rest = [], []
-    for topic in es_topics:  # 1. shared entry ids
+    for n, topic in enumerate(es_topics):  # 1. shared entry ids
         votes = collections.Counter()
         for iid, _s, _sp in topic[2]:
             for i in by_entry.get(iid, ()):
                 votes[i] += 1
         if votes:
-            pairs.append((topic, votes.most_common(1)[0][0]))
+            pairs.append((n, votes.most_common(1)[0][0]))
         else:
-            rest.append(topic)
+            rest.append(n)
 
     rest2 = []
-    for topic in rest:  # 2. same topic id and kind
+    for n in rest:  # 2. same topic id and kind
+        topic = es_topics[n]
         cand = by_name.get((topic[0].lower(), topic[1]), [])
         if len(cand) == 1:
-            pairs.append((topic, cand[0]))
+            pairs.append((n, cand[0]))
         else:
-            rest2.append(topic)
+            rest2.append(n)
 
     taken = {i for _, i in pairs}
     by_sig = {}
@@ -241,7 +277,8 @@ def pair_topics(en_topics, es_topics):
             continue
         for s in {s for _i, s, _sp in infos}:
             by_sig.setdefault(s, []).append(i)
-    for topic in rest2:  # 3. signature overlap, when it names one topic
+    for n in rest2:  # 3. signature overlap, when it names one topic
+        topic = es_topics[n]
         sigs = {s for _i, s, _sp in topic[2]}
         votes = collections.Counter()
         for s in sigs:
@@ -250,24 +287,29 @@ def pair_topics(en_topics, es_topics):
                     votes[i] += 1
         if not votes:
             continue
-        best, n = votes.most_common(1)[0]
-        if sum(1 for v in votes.values() if v == n) > 1:
+        best, most = votes.most_common(1)[0]
+        if sum(1 for v in votes.values() if v == most) > 1:
             continue  # ambiguous
-        if n < MIN_TOPIC_OVERLAP * len(sigs):
+        if most < MIN_TOPIC_OVERLAP * len(sigs):
             continue
-        pairs.append((topic, best))
+        pairs.append((n, best))
     return pairs
 
 
 def dialogue_fallback(en_topics, es_topics):
-    """({Spanish entry id: English entry id}, {Spanish topic: [(id, speaker)]}).
+    """({Spanish entry id: English entry id}, {Spanish topic: [(id, speaker)]},
+    {Spanish topic index: English topic index}).
 
     The second value holds the English entries of a paired topic that no
     Spanish entry claimed, so ctx.py can offer them as candidates where the
-    pairing was not clean enough to commit to.
+    pairing was not clean enough to commit to. The third is the topic
+    pairing itself, which is what places a reused entry id (see
+    `reused_ids`) on the right side of the table.
     """
     out, clash, spare = {}, set(), {}
-    for topic, i in pair_topics(en_topics, es_topics):
+    pairs = pair_topics(en_topics, es_topics)
+    for n, i in pairs:
+        topic = es_topics[n]
         en_infos = en_topics[i][2]
         en_ids = {iid for iid, _s, _sp in en_infos}
         used = {iid for iid, _s, _sp in topic[2] if iid in en_ids}
@@ -295,7 +337,41 @@ def dialogue_fallback(en_topics, es_topics):
                 spare.setdefault(topic[0].lower(), []).extend(left)
     for es_id in clash:  # the same entry paired two ways: trust neither
         out.pop(es_id, None)
-    return out, spare
+    return out, spare, dict(pairs)
+
+
+def reused_rows(en, en_in, es_in, es_topics, paired, fallback):
+    """{("DialogueInfo", id): [(topic id, es fields, en fields, match)]}.
+
+    One row per topic for every entry id that occurs under more than one
+    Spanish topic, so a reused vanilla id does not collapse into a single
+    line of the table. The English is the entry of the same id inside the
+    English topic `pair_topics` matched the Spanish topic with; where that
+    pairing is missing the id lookup (and then the fallback) is used, which
+    is what the table did for every copy before.
+    """
+    out = {}
+    for iid, by_topic in reused_ids(es_topics).items():
+        rows = []
+        for tid in sorted(by_topic, key=lambda t: by_topic[t][0]):
+            i = by_topic[tid][0]
+            es_fields = es_in.get((i, iid))
+            if not es_fields:
+                continue
+            how = MATCH_ID
+            j = paired.get(i)
+            en_fields = en_in.get((j, iid)) if j is not None else None
+            if en_fields is None:
+                en_fields = en.get(("DialogueInfo", iid))
+            if en_fields is None and iid in fallback:
+                how = MATCH_FALLBACK
+                en_fields = en.get(("DialogueInfo", fallback[iid]))
+            if en_fields is None:
+                continue
+            rows.append((es_topics[i][0], es_fields, en_fields, how))
+        if rows:
+            out[("DialogueInfo", iid)] = rows
+    return out
 
 
 def main(argv):
@@ -313,29 +389,36 @@ def main(argv):
         else:
             cur.append(a)
 
-    en, en_topics = scan(json_files(en_paths))
-    es, es_topics = scan(src_files(es_dirs))
-    fallback, spare = dialogue_fallback(en_topics, es_topics)
+    en, en_topics, en_in = scan(json_files(en_paths))
+    es, es_topics, es_in = scan(src_files(es_dirs))
+    fallback, spare, paired = dialogue_fallback(en_topics, es_topics)
+    reused = reused_rows(en, en_in, es_in, es_topics, paired, fallback)
+    topic_of = topic_names(es_topics)
 
     n = fell = 0
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write("type\tid\tfield\ten\tes\tmatch\n")
+        f.write("type\tid\tfield\ten\tes\tmatch\ttopic\n")
         for k in sorted(es):
-            how, src = MATCH_ID, k
-            if k not in en:
-                if k[0] != "DialogueInfo" or k[1] not in fallback:
-                    continue
-                how, src = MATCH_FALLBACK, (k[0], fallback[k[1]])
-                if src not in en:
-                    continue
-            for field, es_text in es[k].items():
-                en_text = en[src].get(field)
-                if en_text is None:
-                    continue
-                f.write("\t".join([k[0], k[1], field,
-                                   esc(en_text), esc(es_text), how]) + "\n")
-                n += 1
-                fell += how == MATCH_FALLBACK
+            copies = reused.get(k)
+            if copies is None:
+                how, src = MATCH_ID, k
+                if k not in en:
+                    if k[0] != "DialogueInfo" or k[1] not in fallback:
+                        continue
+                    how, src = MATCH_FALLBACK, (k[0], fallback[k[1]])
+                    if src not in en:
+                        continue
+                topic = topic_of.get(k[1], "") if k[0] == "DialogueInfo" else ""
+                copies = [(topic, es[k], en[src], how)]
+            for topic, es_fields, en_fields, how in copies:
+                for field, es_text in es_fields.items():
+                    en_text = en_fields.get(field)
+                    if en_text is None:
+                        continue
+                    f.write("\t".join([k[0], k[1], field, esc(en_text),
+                                       esc(es_text), how, topic]) + "\n")
+                    n += 1
+                    fell += how == MATCH_FALLBACK
     left = write_candidates(candidates_path(out_path), spare, en)
     print(f"align: {n} fields written to {out_path} "
           f"({fell} matched by {MATCH_FALLBACK}, "

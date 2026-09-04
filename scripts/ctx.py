@@ -7,7 +7,10 @@ Usage:
 Prints plain text, one labelled section per kind of context. Sections that
 have nothing to say are left out.
 
-    == <Type>:<id>       the record, and every plugin file that holds it
+    == <Type>:<id>       the record, and every plugin file that holds it.
+                         A DialogueInfo id is unique only inside its topic
+                         (Bethesda reused a few INFO ids), so a reused id
+                         gets one section per topic, headed by it
     en:/es:              each text field, English and current Spanish
     copies:              per-file text, only when the plugin copies disagree
     speaker:             DialogueInfo: speaker id, race, class, faction,
@@ -92,7 +95,7 @@ GLOSS = {
 # --- aligned.tsv ----------------------------------------------------------
 
 def read_aligned(path):
-    """[(type, id, field, en, es, match)] with the escapes undone."""
+    """[(type, id, field, en, es, match, topic)] with the escapes undone."""
     if not os.path.exists(path):
         sys.exit(f"ctx: {path} is missing; run `just align` first")
     rows = []
@@ -103,7 +106,8 @@ def read_aligned(path):
             if len(p) < 5:
                 continue
             rows.append((p[0], p[1], p[2], unesc(p[3]), unesc(p[4]),
-                         p[5] if len(p) > 5 else ""))
+                         p[5] if len(p) > 5 else "",
+                         p[6] if len(p) > 6 else ""))
     return rows
 
 
@@ -132,7 +136,7 @@ def twin_index(tsv, rows):
     except (OSError, ValueError, KeyError):
         pass
     groups = {}
-    for rtype, rid, field, en, _es, _how in rows:
+    for rtype, rid, field, en, _es, _how, _topic in rows:
         if rtype != "DialogueInfo" or not en.strip():
             continue
         groups.setdefault(digest(en), []).append(rid)
@@ -160,7 +164,7 @@ class Src:
         self.infos = []                  # compact dicts, in file order
         self.by_id = {}                  # entry id -> [index into infos]
         self.by_topic = {}               # topic id (lower) -> [index]
-        self.hits = []                   # (path, record) for the wanted key
+        self.hits = []                   # (path, topic, record) for the key
         want_type, want_id = want
         path = topic = ttype = None
         for p, rec in load_src(dirs):
@@ -186,7 +190,7 @@ class Src:
                       or rec.get("skill_id") or "")
             if rid.lower() == want_id and (want_type is None
                                            or str(rtype).lower() == want_type):
-                self.hits.append((p, rec))
+                self.hits.append((p, topic, rec))
 
     def neighbours(self, i):
         """(previous, next) entry in the same topic, or None."""
@@ -302,23 +306,28 @@ def main(argv=None):
     if not src.hits:
         sys.exit(f"ctx: no record matching {' '.join(args.what)} in src/")
 
+    # A DialogueInfo id is unique only inside its topic: Bethesda reused a
+    # few INFO ids, so an id can name two records and both are reported.
     by_key = {}
-    for path, rec in src.hits:
-        by_key.setdefault(str(rec.get("type")), []).append((path, rec))
-    for rtype, copies in by_key.items():
-        report(rtype, copies, rows, src, args)
+    for path, topic, rec in src.hits:
+        rtype = str(rec.get("type"))
+        group = topic if rtype == "DialogueInfo" else None
+        by_key.setdefault((rtype, group), []).append((path, topic, rec))
+    for (rtype, topic), copies in by_key.items():
+        report(rtype, topic, copies, rows, src, args)
     return 0
 
 
-def report(rtype, copies, rows, src, args):
-    rec = copies[0][1]
+def report(rtype, topic, copies, rows, src, args):
+    rec = copies[0][2]
     rid = str(rec.get("id") or rec.get("effect_id") or rec.get("skill_id"))
-    print(f"== {rtype}:{rid}")
-    for path, _ in copies:
+    print(f"== {rtype}:{rid}" + (f"  topic: {topic}" if topic else ""))
+    for path, _topic, _rec in copies:
         print(f"file: {short(path)}")
 
     aligned = {r[2]: r for r in rows
-               if r[0] == rtype and r[1].lower() == rid.lower()}
+               if r[0] == rtype and r[1].lower() == rid.lower()
+               and (not topic or not r[6] or r[6] == topic)}
     dialogue = rtype == "DialogueInfo"
     es_parts = []
     for field, text in align.texts(rec):
@@ -333,7 +342,7 @@ def report(rtype, copies, rows, src, args):
         print(f"  es: {body(text, args.full, dialogue)}")
         es_parts.append(text)
         # Only the copy read first is shown above; say so when they differ.
-        others = {p: t for p, r in copies
+        others = {p: t for p, _tp, r in copies
                   for f2, t in align.texts(r) if f2 == field}
         if len(set(others.values())) > 1:
             print("  copies:")
@@ -341,7 +350,9 @@ def report(rtype, copies, rows, src, args):
                 print(f"    {short(path)}: {text2}")
 
     if dialogue:
-        dialogue_sections(rec, rid, rows, src, args)
+        row = aligned.get("text")
+        dialogue_sections(rec, rid, topic, row[3] if row else "",
+                          rows, src, args)
 
     found = src.vocab.found("\n".join(es_parts))
     if found:
@@ -351,7 +362,7 @@ def report(rtype, copies, rows, src, args):
     print()
 
 
-def dialogue_sections(rec, rid, rows, src, args):
+def dialogue_sections(rec, rid, topic, en_text, rows, src, args):
     bits = [f"{k}={rec[s]!r}" for k, s in
             (("race", "speaker_race"), ("class", "speaker_class"),
              ("faction", "speaker_faction"), ("cell", "speaker_cell"),
@@ -370,7 +381,8 @@ def dialogue_sections(rec, rid, rows, src, args):
     print("speaker: " + (rec.get("speaker_id") or "(anyone)")
           + ("  " + " ".join(bits) if bits else ""))
 
-    here = src.by_id.get(rid.lower(), [])
+    here = [i for i in src.by_id.get(rid.lower(), [])
+            if not topic or src.infos[i]["topic"] == topic]
     # The entry can sit in several plugins; show the copy with the most
     # neighbours, which is the plugin that carries the whole topic.
     here.sort(key=lambda i: -sum(1 for n in src.neighbours(i) if n))
@@ -386,10 +398,10 @@ def dialogue_sections(rec, rid, rows, src, args):
     if (rec.get("script_text") or "").strip():
         print("script: " + " ; ".join(rec["script_text"].split("\n")))
 
-    en_by_id = {r[1].lower(): r[3] for r in rows if r[0] == "DialogueInfo"}
+    en_of = english_lookup(rows)
     for flt in filters:
         if isinstance(flt, dict) and flt.get("filter_type") == "Journal":
-            journal(flt.get("id") or "", src, en_by_id)
+            journal(flt.get("id") or "", src, en_of)
 
     if info:
         prev, nxt = src.neighbours(here[0])
@@ -400,14 +412,15 @@ def dialogue_sections(rec, rid, rows, src, args):
                     continue
                 print(f"  {label} {other['id']} "
                       f"({other['speaker'] or 'anyone'})")
-                print(f"    en: {snippet(en_by_id.get(other['id'].lower(), ''))}")
+                print(f"    en: {snippet(en_of(other['id'], other['topic']))}")
                 print(f"    es: {snippet(other['text'])}")
 
-    if info and not en_by_id.get(rid.lower(), "").strip():
-        candidates(info, src, en_by_id, args.aligned)
+    if info and not en_text.strip():
+        candidates(info, args.aligned)
 
     if args.twins:
-        show_twins(rid, rows, src, en_by_id, args.aligned)
+        show_twins(rid, en_text, info["text"] if info else "",
+                   rows, src, args.aligned)
 
 
 def read_candidates(tsv):
@@ -426,7 +439,24 @@ def read_candidates(tsv):
     return out
 
 
-def candidates(info, src, en_by_id, tsv):
+def english_lookup(rows):
+    """(entry id, topic) -> English, falling back to the id on its own.
+
+    A DialogueInfo id is unique only inside its topic (align.py gives a
+    reused id one row per topic), so the topic picks the right row where
+    there is more than one.
+    """
+    by_id = {r[1].lower(): r[3] for r in rows if r[0] == "DialogueInfo"}
+    by_topic = {(r[1].lower(), r[6]): r[3] for r in rows
+                if r[0] == "DialogueInfo" and r[6]}
+
+    def look(rid, topic=None):
+        return (by_topic.get((str(rid).lower(), topic))
+                or by_id.get(str(rid).lower(), ""))
+    return look
+
+
+def candidates(info, tsv):
     """When no English matched, the English lines a reviewer can pick from.
 
     align.py cannot always pair a regenerated id with its English (see the
@@ -450,7 +480,7 @@ def candidates(info, src, en_by_id, tsv):
               f"{short(align.candidates_path(tsv))}")
 
 
-def journal(name, src, en_by_id):
+def journal(name, src, en_of):
     """The whole of one journal topic, so the quest situation is visible."""
     entries = src.by_topic.get(name.lower(), [])
     print(f"journal: {name}" + ("" if entries else "  (not in src)"))
@@ -461,7 +491,7 @@ def journal(name, src, en_by_id):
         e = src.infos[i]
         idx = e["index"] if e["index"] is not None else -1
         variants = by_index.setdefault(idx, {})
-        variants.setdefault((en_by_id.get(e["id"].lower(), ""), e["text"]),
+        variants.setdefault((en_of(e["id"], e["topic"]), e["text"]),
                             []).append(e["path"])
     for idx in sorted(by_index):
         for (en, es), paths in by_index[idx].items():
@@ -471,16 +501,13 @@ def journal(name, src, en_by_id):
             print(f"    es: {es}")
 
 
-def show_twins(rid, rows, src, en_by_id, tsv):
-    en = en_by_id.get(rid.lower())
+def show_twins(rid, en, mine, rows, src, tsv):
     if not en or not en.strip():
         return
     groups = twin_index(tsv, rows)
     ids = [i for i in groups.get(digest(en), []) if i.lower() != rid.lower()]
     if not ids:
         return
-    mine = next((src.infos[i]["text"] for i in src.by_id.get(rid.lower(), [])),
-                "")
     print(f"twins: {len(ids)} other entries with the same English")
     for other in ids:
         idxs = src.by_id.get(other.lower(), [])

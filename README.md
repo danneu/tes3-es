@@ -74,7 +74,12 @@ previous and next entry of the topic, the entries whose English is identical
 (marked `SAME` where the Spanish already matches), and `protect`: the topic
 ids and cell names occurring in the Spanish, which a rewrite must keep
 verbatim. `--full` prints long book text whole, `--no-twins` skips the
-corpus scan (its index is cached in `tmp/`). `align` needs the English
+corpus scan (its index is cached in `tmp/`). A DialogueInfo id is unique
+only inside its topic -- Bethesda reused a few vanilla INFO ids in two
+topics -- so `align` gives such an id one row per topic in a `topic`
+column, `en` and `ctx` print both copies headed by their topic, and
+`batch-apply` addresses a record by the topic in its item's `meta.topic`,
+refusing a reused id that carries none. `align` needs the English
 masters; it reads them from `$MW_DATA`, which defaults to the GOG install
 path in the justfile. Its table also carries a `match` column: DialogueInfo
 entries whose id the Spanish plugins regenerated are matched by topic and

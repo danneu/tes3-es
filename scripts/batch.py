@@ -34,7 +34,9 @@ Usage:
         "meta" carries what a
         translator needs to judge register: for DialogueInfo the speaker,
         race, class, faction and cell, the Dialogue topic the entry lives
-        under and its dialogue_type; for Book the item name.
+        under and its dialogue_type; for Book the item name. "meta.topic"
+        is also part of the record's identity -- see `apply` -- so an item
+        keeps it.
 
         Script literals are reported by variety.py as "<field>:script"
         (DialogueInfo result scripts as "script_text:script", Script records
@@ -52,6 +54,13 @@ Usage:
         <batch.json> is a list of {"type", "id", "field", "es_new", "note"?}.
         Every plugin copy of the record has the field set to "es_new", so the
         copies keep agreeing (DECISIONS 11).
+
+        A DialogueInfo is addressed by its topic as well as its id, taken
+        from the item's "meta.topic" (which `extract` writes): Bethesda
+        reused a handful of vanilla INFO ids in two topics, and tes3conv
+        keys an INFO inside its DIAL group, so the id alone names two
+        different records. Without a meta.topic the id is looked up on its
+        own, which is refused when it is one of the reused ones.
 
         The whole batch is checked before anything is written, and refused
         (exit 1) if any item fails, unless --force:
@@ -111,21 +120,32 @@ ID_FIELDS = {"id"}
 # --- src ------------------------------------------------------------------
 
 def load_src(dirs):
-    """Yield (path, record) over src/, in the order align.py reads them."""
+    """Yield (path, topic, record) over src/, in align.py's reading order.
+
+    `topic` is the id of the Dialogue record the file opened with, so a
+    DialogueInfo can be addressed by (type, id, topic). Its id alone does
+    not name one record: Bethesda reused a few vanilla INFO ids in two
+    topics, and tes3conv keys an INFO inside its DIAL group.
+    """
     for d in dirs:
         for entry in sorted(os.listdir(d)):
             p = os.path.join(d, entry)
             if os.path.isdir(p):
-                for topic in sorted(os.listdir(p)):
-                    if topic.endswith(".json"):
-                        q = os.path.join(p, topic)
-                        with open(q, encoding="utf-8") as f:
-                            for rec in json.load(f):
-                                yield q, rec
+                for name in sorted(os.listdir(p)):
+                    if name.endswith(".json"):
+                        yield from read_records(os.path.join(p, name))
             elif entry.endswith(".json"):
-                with open(p, encoding="utf-8") as f:
-                    for rec in json.load(f):
-                        yield p, rec
+                yield from read_records(p)
+
+
+def read_records(path):
+    """(path, topic, record) for one file, tracking the Dialogue it opens."""
+    topic = None
+    with open(path, encoding="utf-8") as f:
+        for rec in json.load(f):
+            if rec.get("type") == "Dialogue":
+                topic = rec.get("id")
+            yield path, topic, rec
 
 
 def rec_key(rec):
@@ -133,6 +153,16 @@ def rec_key(rec):
     loc = spell.location(rec)
     rtype, _, rid = loc.partition(":")
     return rtype, rid.lower()
+
+
+def full_key(rec, topic):
+    """(type, lowercased id, lowercased topic) -- the record's identity.
+
+    The topic is empty for everything but a DialogueInfo, whose id is only
+    unique inside its topic (see `load_src`).
+    """
+    rtype, rid = rec_key(rec)
+    return rtype, rid, str(topic or "").lower() if rtype == "DialogueInfo" else ""
 
 
 def base_field(field):
@@ -220,7 +250,12 @@ def unesc(s):
 
 
 def read_aligned(path):
-    """(type, id, field) -> English text."""
+    """(type, id, field, topic) -> English text.
+
+    align.py gives a DialogueInfo id that occurs under two topics one row
+    per topic, so the topic is part of the key; the entry under topic ""
+    is the id-only fallback, for a caller that does not know the topic.
+    """
     if not os.path.exists(path):
         sys.exit(f"batch: {path} is missing; run `just align` first")
     out = {}
@@ -230,15 +265,24 @@ def read_aligned(path):
             row = line.rstrip("\n").split("\t")
             if len(row) < 5:
                 continue
-            out[(row[0], row[1].lower(), row[2])] = unesc(row[3])
+            en = unesc(row[3])
+            topic = row[6] if len(row) > 6 else ""
+            out[(row[0], row[1].lower(), row[2], topic)] = en
+            out.setdefault((row[0], row[1].lower(), row[2], ""), en)
     return out
+
+
+def english(aligned, rtype, rid, field, topic):
+    """The English of one field, by topic where the table knows it."""
+    return (aligned.get((rtype, rid, field, topic or ""))
+            or aligned.get((rtype, rid, field, ""), ""))
 
 
 def english_twins(aligned):
     """English dialogue line -> the entry ids that share it (two or more)."""
     groups = {}
-    for (rtype, rid, field), en in aligned.items():
-        if rtype == "DialogueInfo" and field == "text" and en.strip():
+    for (rtype, rid, field, topic), en in aligned.items():
+        if rtype == "DialogueInfo" and field == "text" and topic and en.strip():
             groups.setdefault(en, []).append(rid)
     return {k: v for k, v in groups.items() if len(v) > 1}
 
@@ -334,24 +378,22 @@ def extract(args):
     for (t, i, field), pairs in groups.items():
         by_record.setdefault((t, i), []).append((field, pairs))
 
-    found = collections.OrderedDict()  # (type, id) -> [record, ...]
-    topics = {}                        # (type, id) -> (topic id, topic type)
+    # Keyed by (type, id, topic): a reused DialogueInfo id names one record
+    # per topic, and each gets its own group.
+    found = collections.OrderedDict()  # full key -> [record, ...]
+    topics = {}                        # full key -> (topic id, topic type)
     vocab = protect.Vocabulary()       # what a rewrite must keep verbatim
     said = {}                          # DialogueInfo id -> current Spanish
-    topic_id = topic_type = None
-    last_path = None
-    for path, rec in load_src(args.src_dirs):
-        if path != last_path:
-            topic_id = topic_type = None
-            last_path = path
+    topic_type = None
+    for path, topic_id, rec in load_src(args.src_dirs):
         vocab.add(rec)
         if rec.get("type") == "Dialogue":
-            topic_id, topic_type = rec.get("id"), rec.get("dialogue_type")
+            topic_type = rec.get("dialogue_type")
         elif rec.get("type") == "DialogueInfo":
             said.setdefault(str(rec.get("id") or "").lower(),
                             rec.get("text") or "")
-        key = rec_key(rec)
-        if key not in by_record or "DELETED" in str(rec.get("flags", "")):
+        key = full_key(rec, topic_id)
+        if key[:2] not in by_record or "DELETED" in str(rec.get("flags", "")):
             continue
         if key not in found:
             found[key] = []
@@ -360,7 +402,7 @@ def extract(args):
 
     out, missing = [], []
     for key, recs in found.items():
-        rtype, rid = key
+        rtype, rid, _topic = key
         loc = f"{rtype}:{rid}".lower()
         if loc in skip:
             continue
@@ -368,7 +410,7 @@ def extract(args):
             continue
         if only is not None and loc not in only:
             continue
-        for field, pairs in by_record[key]:
+        for field, pairs in by_record[key[:2]]:
             texts = [get_field(rec, field) for rec in recs]
             if all(t is None for t in texts):
                 missing.append(f"{rtype}:{rid} {field}")
@@ -383,7 +425,7 @@ def extract(args):
             meta = meta_for(rec, *topics[key], len(recs))
             if len({t for t in texts if t is not None}) > 1:
                 meta["copies_disagree"] = True
-            en = aligned.get((rtype, rid, field), "")
+            en = english(aligned, rtype, rid, field, topics[key][0])
             out.append({
                 "type": rtype,
                 "id": rec.get("id", rid),
@@ -396,7 +438,7 @@ def extract(args):
                 "meta": meta,
             })
 
-    for key in set(by_record) - set(found):
+    for key in set(by_record) - {k[:2] for k in found}:
         missing.append(f"{key[0]}:{key[1]} (no record in src)")
 
     if args.limit is not None:
@@ -503,6 +545,28 @@ def check_item(item, es, vocab, lexicon):
     return fails, warns, False
 
 
+def copies_of(index, rtype, rid, topic):
+    """([(path, record)], failure) for the record an item names.
+
+    With a topic the lookup is exact. Without one it falls back to the id,
+    which names a record only while the id sits in a single topic: a
+    DialogueInfo id Bethesda reused is ambiguous, and the item has to say
+    which topic it means (batch extract writes it as meta.topic).
+    """
+    if topic:
+        copies = index.get((rtype, rid.lower(), topic.lower()), [])
+        return copies, "" if copies else \
+            f"no {rtype} {rid} under the topic {topic!r} in src"
+    keys = [k for k in index if k[:2] == (rtype, rid.lower())]
+    if not keys:
+        return [], "no record with that type and id in src"
+    if len(keys) > 1:
+        return [], ("the id is in " + str(len(keys)) + " topics ("
+                    + ", ".join(sorted(k[2] for k in keys))
+                    + "); the item needs meta.topic to say which")
+    return index[keys[0]], ""
+
+
 def apply(args):
     with open(args.batch, encoding="utf-8") as f:
         items = json.load(f)
@@ -511,25 +575,27 @@ def apply(args):
     lexicon = variety.read_lexicon(args.lexicon)
 
     # One pass over src/: the topic ids for the link check, and the records
-    # the batch names (keeping every plugin copy of each).
+    # the batch names (keeping every plugin copy of each). Records are
+    # indexed by (type, id, topic), because a DialogueInfo id is unique only
+    # inside its topic; `copies_of` falls back to the id when it is.
     wanted = {(str(i.get("type", "")), str(i.get("id", "")).lower())
               for i in items}
     vocab, index = protect.Vocabulary(), collections.defaultdict(list)
-    for path, rec in load_src(args.src_dirs):
+    for path, topic, rec in load_src(args.src_dirs):
         vocab.add(rec)
-        key = rec_key(rec)
-        if key in wanted:
-            index[key].append((path, rec))
+        if rec_key(rec) in wanted:
+            index[full_key(rec, topic)].append((path, rec))
 
     fails, warns, noops, plan = [], [], [], []
     for item in items:
         rtype = str(item.get("type", ""))
         rid = str(item.get("id", ""))
         field = str(item.get("field", ""))
-        where = f"{rtype}:{rid} {field}"
-        copies = index.get((rtype, rid.lower()), [])
-        if not copies:
-            fails.append((where, "no record with that type and id in src"))
+        topic = str((item.get("meta") or {}).get("topic") or "")
+        where = f"{rtype}:{rid} {field}" + (f" [{topic}]" if topic else "")
+        copies, why = copies_of(index, rtype, rid, topic)
+        if why:
+            fails.append((where, why))
             continue
         texts = [t for t in (get_field(rec, field) for _, rec in copies)
                  if t is not None]

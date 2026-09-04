@@ -160,10 +160,20 @@ def rename_in_dir(
                 want = f"{m.group(1)}_{split.safe_name(new)}.json"
                 if want != base:
                     dst = os.path.join(os.path.dirname(path), want)
-                    if os.path.exists(dst):
+                    # A name that differs only by case is the same path on a
+                    # case-insensitive filesystem: os.path.exists then finds
+                    # the file being renamed, not another one.
+                    same_file = want.lower() == base.lower()
+                    if os.path.exists(dst) and not same_file:
                         print(f"  warning: {dst} exists, not renaming {path}")
                     else:
-                        os.rename(path, dst)
+                        if same_file:
+                            # macOS refuses a no-op case rename in one step.
+                            tmp = dst + ".tmp"
+                            os.rename(path, tmp)
+                            os.rename(tmp, dst)
+                        else:
+                            os.rename(path, dst)
                         print(f"  renamed file -> {want}")
 
     if skipped_types:
