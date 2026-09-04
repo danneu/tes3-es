@@ -1,0 +1,55 @@
+# Peninsular vocabulary that the neutral Latin American pass should replace.
+# Read by scripts/variety.py (`just variety`); editable without touching code.
+# The vosotros/second-person-plural rules stay in the script, not here.
+#
+# Columns, tab separated:
+#   pattern      Python regex, matched case-insensitively over the field text
+#                with re.M (so ^ is a line start). Word edges are written as
+#                (?<![^\W\d_]) and (?![^\W\d_]) so accented letters count as
+#                word characters. If the pattern has a group named `w`, that
+#                group is what gets reported and highlighted; otherwise the
+#                whole match is.
+#   note         why it is peninsular, and any known false positive
+#   replacement  the neutral form(s) suggested, or "" when it depends
+#
+# Deliberately NOT listed (they are neutral, or universal enough to keep):
+#   echar un vistazo, gafas, conducir, tontería, me da igual, fastidiar,
+#   recoger/escoger/acoger (only bare "coger" is the problem).
+pattern	note	replacement
+(?<![^\W\d_])cog[eií]\w*	coger in the indicative/infinitive; obscene in most of LatAm. recoger, escoger, acoger are not matched (a letter precedes "cog")	tomar, agarrar, atrapar
+(?<![^\W\d_])coj[ao]\w*	coger in the subjunctive/present 1sg (coja, cojan, cojo). FP: "cojo" the adjective "lame"	tome, agarre
+(?:^|[¡¿]|[.!?]\s{1,3})(?P<w>vale)(?![^\W\d_])(?!\s+la\s+pena)	"vale" as the interjection "OK", sentence-initial or after ¡ ¿ . ! ?	de acuerdo, está bien, bueno
+(?<![^\W\d_])(?P<w>vale)(?=\s*[.,?!])(?<!no vale)	standalone "vale." / "vale," / "vale?"; "no vale" and "vale la pena" are excluded	de acuerdo, está bien
+(?:^|[¡¿]|[.!?]\s{1,3})(?P<w>venga)(?![^\W\d_])(?=\s*[,.!?]|\s+(?:ya|hombre|va|vamos))	"venga" as the interjection "come on" (not the subjunctive of venir)	vamos, dale, ándale
+(?<![^\W\d_])enfad\w*	enfadar/enfadado is peninsular	enojar, enojado, molestar
+(?<![^\W\d_])(?:apetec|apetez)\w*	apetecer is peninsular for "feel like"	antojarse, tener ganas de
+(?<![^\W\d_])chaval\w*	chaval/chavala/chavales	chico, muchacho, joven
+(?<!mi )(?<!tu )(?<!su )(?<![^\W\d_])(?P<w>t[ií][ao]s?)(?![^\W\d_])(?!\s+(?-i:[A-ZÁÉÍÓÚÑ]))	tío/tía as a vocative ("oye, tío"). Excluded: the kinship sense after mi/tu/su and the "Tío Crassius" style of nickname (a capitalized word follows). Plain kinship uses still come through as false positives	amigo, hermano, viejo
+(?<![^\W\d_])ech\w+\s+de\s+menos	echar de menos	extrañar
+(?<![^\W\d_])gilipollas(?![^\W\d_])	strongly peninsular insult	imbécil, idiota
+(?<![^\W\d_])hostia\w*	peninsular expletive	demonios, carajo, maldición
+(?<![^\W\d_])joder(?![^\W\d_])	peninsular as an interjection	maldición, carajo
+(?<![^\W\d_])capullo(?![^\W\d_])	insult sense is peninsular. FP: the botanical "capullo" (bud, cocoon)	imbécil, idiota
+(?<![^\W\d_])(?:mola|molas|molan|molaba|molaban|molar)(?![^\W\d_])	molar "to be cool". FP: "molar" the tooth/adjective	estar genial, gustar
+(?<![^\W\d_])guay(?![^\W\d_])	peninsular slang	genial, buenísimo
+(?<![^\W\d_])maj[ao]s?(?![^\W\d_])(?!\s+y\s+mortero)	majo/maja "nice". "Maja y mortero" (the alchemy apparatus, where maja is the pestle) is excluded	simpático, amable, buena gente
+(?<![^\W\d_])chul[ao]s?(?![^\W\d_])	chulo "cocky/cool" is peninsular; in LatAm it reads as "pimp" or "cute"	presumido, fanfarrón
+(?<![^\W\d_])curr(?:o|os|as|a|an|ar|ando|ado|ante|antes)(?![^\W\d_])	curro/currar "job/to work". FP: the given name Curro	trabajo, trabajar, chamba
+(?<![^\W\d_])(?P<w>pasta)(?![^\W\d_])	"pasta" as money. Heavy FP: the food and the paste/dough sense -- read the snippet	dinero, plata
+(?<![^\W\d_])pill(?:ar|o|as|a|amos|an|é|aste|ó|amos|aron|ado|ada|ados|adas|ando|aba|aban)(?![^\W\d_])	pillar "to catch/to get"	atrapar, agarrar, cachar
+(?<![^\W\d_])flip\w*	flipar	alucinar, quedar impresionado
+(?<![^\W\d_])cutre(?:s)?(?![^\W\d_])	cutre	corriente, de mala muerte, cochambroso
+(?<![^\W\d_])coche(?:s)?(?![^\W\d_])	coche	carro, auto
+(?<![^\W\d_])ordenador(?:es)?(?![^\W\d_])	ordenador	computadora
+(?<![^\W\d_])patata(?:s)?(?![^\W\d_])	patata	papa
+(?<![^\W\d_])zumo(?:s)?(?![^\W\d_])	zumo	jugo
+(?<![^\W\d_])cerilla(?:s)?(?![^\W\d_])	cerilla	fósforo, cerillo
+(?<![^\W\d_])melocot[oó]n(?:es)?(?![^\W\d_])	melocotón	durazno
+(?<![^\W\d_])(?:jud[ií]as|alubias)(?![^\W\d_])	judías/alubias. FP: "judías" the demonym (feminine of judío)	frijoles
+(?<![^\W\d_])aparc\w*	aparcar	estacionar
+(?<![^\W\d_])foll[oó]n(?:es)?(?![^\W\d_])	follón	lío, desorden, relajo
+(?<![^\W\d_])cabre[aá]\w*	cabrear/cabreado	enojar, enojado, molestar
+(?<![^\W\d_])mosque[aá]\w*	mosquear(se)	molestar(se), sospechar
+(?<![^\W\d_])chorrada(?:s)?(?![^\W\d_])	chorrada	tontería, estupidez
+(?<![^\W\d_])toc\w+\s+las\s+narices	tocar las narices	fastidiar, molestar
+a\s+tomar\s+por\s+culo	strongly peninsular	al diablo, a la mierda

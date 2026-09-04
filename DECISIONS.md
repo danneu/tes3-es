@@ -20,7 +20,7 @@ Template:
 Context: upstream uses vosotros (421), coger (343), "vale" (70); tú 766 vs usted 6.
 Decision: keep castellano and tú; do not introduce usted or Latin American forms.
 Consequences: GUIDELINES "Variety" section.
-Status: applied.
+Status: superseded by 39.
 
 ## 2. Keep upstream Title Case in names until a dedicated pass (2026-09-03)
 Context: 94% of multiword names are Title Case ("Cofre de Madera"); standard Spanish and Bethesda's official localizations use sentence case. Switching touches 4812 name rows and needs a proper-noun table.
@@ -243,3 +243,10 @@ Context: Bethesda's Spanish for Online, Skyrim and Legends, and the Spanish fand
 Decision: those sources are informative only. A term is decided by this project's rules (entries 28 and 33): match the English register, prefer a Spanish coinage where the English has a unique or playful word, and never settle for a basic dictionary word just because another game did. Agreement with them is a bonus, not a goal; a rejected official term is noted in the glossary line so nobody re-proposes it.
 Consequences: GUIDELINES "Names" bullet; Riscazor and Zarzarrú stand over the official forms.
 Status: applied.
+
+## 39. Target variety is neutral Latin American Spanish, Mexican tie-break (2026-09-04)
+Context: entry 1 kept the upstream's castellano (vosotros 421, coger 343, "vale" 70) because no pass had reached prose yet. The owner's readers are Latin American, Mexican first. Naturalness (the prose pass) is dialect-relative: "coge el dinero, vale" is natural castellano and unnatural for a Mexican, so every prose rewrite done under the old target would be touched twice.
+Decision: the target is "español latino neutro", the dubbing and game-localization standard: Latin American Spanish that avoids regionalisms, with Mexican usage as the tie-breaker when varieties disagree. Not Mexican slang. Concretely: ustedes replaces vosotros (with the verb moving to third person plural), the peninsular lexicon is replaced (coger -> tomar/agarrar, vale -> "está bien"/"de acuerdo", and the rest of `variety-lexicon.tsv`), tú stays as the informal address (entry 1's second half stands; usted for particular formal speakers is a flavor choice for the whimsy pass, not a migration item). The present perfect for recent past and leísmo are NOT migrated globally: both are understood everywhere and a blanket rewrite would do more harm; the prose pass handles a line only when it sounds off.
+Vosotros and the reverential vos ("vos sois", "vuestra merced") keep one deliberate use: as the archaic or sacred register that Latin American readers know from the Bible and dubbed period drama. They are allowed where the English itself marks register (thee, thou, ye, sermon voice): the 36 Lessons, Tribunal and Daedric speech, prophecies, ancient books. They are not used to mark foreigners or Imperials: that would split shared guard and greeting lines by race, be impossible to keep consistent, and carry overtones the project does not want. The migration must otherwise be complete, since a stray vosotros in a guard's line reads as a bug, not flavor.
+Consequences: new ROADMAP pass 5 "Variety", before prose; the old passes 5 and 6 become 6 and 7 (earlier entries that say "pass 5" mean prose and "pass 6" mean whimsy). `scripts/variety.py` and `just variety` report peninsular usages; `variety-lexicon.tsv` holds the word list; `variety-keep.txt` lists the records that keep the archaic register, in the format of `spell-nofix.txt`, each with a reason, and every scripted pass skips them. GUIDELINES "Variety" rewritten. Names get the same lexicon sweep (few hits expected); the whimsy pass already follows the Mexican tie-break (entry 33).
+Status: proposed.

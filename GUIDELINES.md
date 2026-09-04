@@ -7,10 +7,26 @@ match the majority usage in `src/`; `just align` and `grep` on
 
 ## Variety
 
-- Spain Spanish (castellano), as in the upstream. Keep vosotros/vuestro,
-  "coger", "vale", and the rest of the peninsular vocabulary.
+- Neutral Latin American Spanish ("español latino neutro"), with Mexican
+  usage as the tie-breaker when varieties disagree. Not Mexican slang:
+  prefer the word every dialect knows; when none exists, the Mexican one.
+  The upstream is castellano and is being migrated (DECISIONS 39, ROADMAP
+  pass 5); until that pass is done, text still carries vosotros and
+  peninsular words, and `just variety` lists them.
+- Ustedes, not vosotros, with the verb in third person plural ("marchaos"
+  -> "márchense", "vuestro" -> "su"). "Coger" -> tomar, agarrar; "vale" ->
+  está bien, de acuerdo; the rest of the list is `variety-lexicon.tsv`.
+- Do not rewrite the present perfect ("he visto") or leísmo globally; both
+  are understood everywhere. Change a line only when it sounds off.
 - NPCs address the player with tú. "Usted" appears only a handful of times;
-  do not introduce it.
+  do not introduce it as a default. Usted for a particular formal speaker
+  is a flavor choice for pass 7.
+- Vosotros and the reverential vos ("vos sois", "vuestra merced") survive
+  only as an archaic or sacred register, where the English itself marks one
+  (thee, thou, ye, sermon voice): the 36 Lessons, Tribunal and Daedric
+  speech, prophecies, ancient books. Never for foreigners or Imperials. A
+  record that keeps them is listed in `variety-keep.txt` with a reason;
+  scripted passes skip it. A vosotros outside that list is a bug.
 - The player is addressed by placeholders that must survive untouched:
   `%PCName`, `%PCRace`, `%PCClass`, `%PCRank`, `%Name`, `%Race`, `%Class`,
   `%Faction`, `%Rank`, `%Cell`, `%NextPCRank`, and the like. They are

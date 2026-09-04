@@ -88,7 +88,7 @@ Settle terms before prose passes so prose is written against them.
       fixes, the eleven claymores and the five Sanguine names
 - [ ] Extend `glossary.tsv` from the remaining candidates list
 - [x] Done: `just lint` reports zero name-field divergences; the 421
-      prose divergences are carried into pass 5
+      prose divergences are carried into pass 6
 
 ## 4. Sentence case for names
 
@@ -114,7 +114,30 @@ superseded). Sizing in `scratch/20260903-case-inventory.md`.
 - [x] Done: `just lint` and `just typecheck` clean; no Title Case name
       left outside the proper-noun table
 
-## 5. Naturalness in prose
+## 5. Variety: neutral Latin American Spanish
+
+The upstream is castellano; the target is neutral Latin American Spanish
+with Mexican tie-break (DECISIONS 39). Done before prose because
+naturalness is judged against the target variety.
+
+- [ ] `scripts/variety.py` / `just variety`: report vosotros forms, the
+      "os" clitic, vuestro, second-person-plural verbs and the peninsular
+      lexicon in `variety-lexicon.tsv`; inventory in
+      `scratch/20260904-variety-inventory.md`
+- [ ] Decide the register allowlist: which records keep vosotros / vos
+      reverencial (English thee/thou/ye, 36 Lessons, Tribunal and Daedric
+      speech, prophecies); list them in `variety-keep.txt` with reasons
+- [ ] Extend `variety-lexicon.tsv` from the inventory; settle the
+      replacement for each word (coger, vale, venga, enfadar, ...)
+- [ ] Lexicon sweep over names (few hits expected); glossary lines updated
+- [ ] Vosotros -> ustedes in dialogue, in reviewed batches: pronoun, verb
+      to third person plural, "os" -> los/les/se, "vuestro" -> su
+- [ ] Vosotros -> ustedes in books and scripts (MessageBox/Choice literals)
+- [ ] Lexicon replacements in prose, in reviewed batches
+- [ ] Done: `just variety` reports nothing outside `variety-keep.txt`;
+      `just spell`, `just lint`, `just typecheck` unchanged
+
+## 6. Naturalness in prose
 
 Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 
@@ -137,7 +160,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [ ] Books
 - [ ] Done: every batch reviewed once
 
-## 6. Flavor and whimsy
+## 7. Flavor and whimsy
 
 Names where 1:1 is flat and a bolder rendering fits the world.
 

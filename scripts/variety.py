@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Report peninsular Spanish usages in src/, for the neutral LatAm migration.
+
+Usage:
+    variety.py <report.tsv> <src_dir>... [--lexicon <tsv>] [--skip <ids.txt>]
+               [--category vosotros|lexicon]
+
+Two categories of hit:
+
+  vosotros  the second person plural: vosotros/vosotras, the clitic "os",
+            vuestro/a/os/as, verb forms in -áis/-éis/-ís, -asteis/-isteis,
+            -abais/-íais, -arais/-ierais/-ieseis, and plural imperatives
+            (mirad, decidme, marchaos). The rules live in this file.
+  lexicon   peninsular words with a neutral replacement (coger, vale, coche,
+            patata...). The list lives in variety-lexicon.tsv so it can be
+            edited without touching code; see the header there for the format.
+
+Fields scanned are the ones spell.py checks: everything align.py knows about,
+plus Cell names, Topic/Greeting/Persuasion ids, and MessageBox/Choice string
+literals in scripts.
+
+Records named in spell-nofix.txt (deliberate misspellings) and in
+variety-keep.txt (deliberate archaic vosotros: 36 Lessons, Tribunal and
+Daedric speech, prophecies) are skipped. Both files are
+`Type:id<TAB># reason`, one record per line.
+
+Output is a TSV, one row per hit:
+
+    type, id, field, category, match, snippet (~80 chars around the match)
+
+and a summary on stdout: hits per category, hits per record type, distinct
+records touched. This is a report, not a gate: the exit status is always 0.
+"""
+
+import argparse
+import collections
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import spell  # noqa: E402
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEF_LEXICON = os.path.join(HERE, "variety-lexicon.tsv")
+DEF_SKIP = [os.path.join(HERE, "spell-nofix.txt"),
+            os.path.join(HERE, "variety-keep.txt")]
+
+# Word edges that count accented letters as word characters, unlike \b.
+BEG = r"(?<![^\W\d_])"
+END = r"(?![^\W\d_])"
+
+# --- vosotros ---------------------------------------------------------------
+
+# Nouns and adjectives that end like a second-person-plural verb form.
+# Everything here is checked against the whole lower-cased word.
+STOP = {
+    # -ís nouns (and plurals of nouns in -í)
+    "país", "países", "anís", "anises", "maíz", "raíz", "jabalís", "rubís",
+    "esquís", "colibrís", "bisturís", "maravedís", "maniquís", "borceguís",
+    "alhelís", "frenesís", "gris", "iris", "tenis", "lapsus",
+    # -ais/-eis nouns
+    "seis", "veintiséis", "dieciséis", "reis",
+    # -aos/-eos/-íos nouns and adjectives (see IMP_REFLEX below)
+    "caos", "nabos", "reos", "feos", "recreos", "correos", "paseos", "deseos",
+    "empleos", "museos", "ateos", "hebreos", "europeos", "trofeos", "bloqueos",
+    "sorteos", "rodeos", "himeneos", "líos", "ríos", "bríos", "judíos", "tíos",
+    "críos", "desafíos", "escalofríos", "navíos", "rocíos", "sombríos",
+    "vacíos", "impíos", "fríos", "estíos", "míos", "mediodíos", "gentíos",
+    "hastíos", "extravíos", "atavíos", "envíos", "monjíos", "señoríos",
+    "poderíos", "regadíos", "albedríos", "caseríos", "cabríos", "sonríos",
+}
+
+# Bare plural imperatives: no clitic, so nothing but the word tells us.
+BARE_IMP = {
+    "mirad", "escuchad", "venid", "decid", "haced", "tened", "ved", "dejad",
+    "llevad", "buscad", "tomad", "coged", "salid", "seguid", "esperad",
+    "hablad", "dad", "poned", "traed", "marchad", "volved", "cuidad",
+    "recordad", "olvidad", "pensad", "sabed", "oíd", "callad", "huid",
+    "matad", "morid", "entrad", "quedad", "andad", "parad", "mostrad",
+    "vivid", "abrid", "cerrad", "permitid", "disculpad", "perdonad",
+    "aceptad", "creed", "temed", "guardad", "contad", "pagad", "dormid",
+}
+# Also nouns or other words ("la sed", "el id"), so only flagged when they
+# open a sentence or follow ¡ / ¿ / a comma.
+BARE_IMP_AMBIG = {"id", "sed"}
+
+# Reflexive plural imperatives from -er and -ir verbs. These are a closed list
+# on purpose: -eos and -íos are also the plural of a great many nouns and
+# adjectives (cráneos, subterráneos, torneos, amoríos, desvaríos), and the
+# stem gives no way to tell them apart. The -ar forms in -aos are matched by
+# regex instead -- there "caos" is the only word in the way.
+IMP_REFLEX = {
+    "poneos", "moveos", "protegeos", "defendeos", "deshaceos", "haceos",
+    "creeos", "temeos", "volveos", "veos", "tendeos", "ponedme",
+    "vestíos", "uníos", "reuníos", "dirigíos", "arrepentíos", "sentíos",
+    "dividíos", "decidíos", "subíos", "salíos", "venios", "idos", "iros",
+    "medíos", "seguíos", "abríos",
+}
+
+# Clitics that can follow a plural imperative. "os" is deliberately absent:
+# -ad + os loses the d ("sentaos", never "sentados"), so every -ados/-idos hit
+# would be a past participle, not an imperative. The -aos/-eos/-íos rule below
+# is what catches the reflexive form.
+CLITIC = r"(?:me|te|se|le|les|lo|la|los|las|nos)"
+
+# Each rule is (name, compiled regex). The regex matches a whole word unless
+# it says otherwise; a `w` group narrows what gets reported.
+VOSOTROS_RULES = [
+    ("pronoun", re.compile(BEG + r"(?:vosotros|vosotras)" + END, re.I)),
+    ("vuestro", re.compile(BEG + r"vuestr[oa]s?" + END, re.I)),
+    ("clitic-os", re.compile(BEG + r"os" + END, re.I)),
+    # -asteis/-isteis, -abais/-íais, -arais/-ierais/-aseis/-ieseis
+    ("preterite", re.compile(BEG + r"\w{2,}(?:asteis|isteis)" + END, re.I)),
+    ("imperfect", re.compile(BEG + r"\w{2,}(?:abais|íais)" + END, re.I)),
+    ("subjunctive", re.compile(
+        BEG + r"\w{2,}(?:arais|ierais|aseis|ieseis|areis|iereis)" + END, re.I)),
+    # -áis / -éis (future -aréis/-eréis/-iréis and conditional -aríais are
+    # subsumed) and -ís, minus the nouns in STOP.
+    ("present", re.compile(BEG + r"\w{2,}(?:áis|éis|ís)" + END, re.I)),
+    # irregular forms without a written accent
+    ("present", re.compile(BEG + r"(?:vais|sois|veis|dais|ibais|erais)" + END, re.I)),
+    # imperative + clitic: miradlo, decidme, poneos
+    ("imperative", re.compile(BEG + r"\w{2,}(?:ad|ed|id)" + CLITIC + r"s?" + END, re.I)),
+    ("imperative", re.compile(BEG + r"\w{2,}aos" + END, re.I)),
+]
+
+SENT_START = re.compile(r"(?:^|[¡¿,.!?;:\r\n\"«»—])[\s\"'«»]*$")
+
+
+def sentence_initial(text, pos):
+    """True if the word at `pos` opens a sentence or follows ¡ ¿ or a comma."""
+    head = text[max(0, pos - 40):pos]
+    head = re.sub(r"<[^>]*>", " ", head)
+    return bool(SENT_START.search(head))
+
+
+def hyphenated(text, a, b):
+    """True inside a hyphenated proper name (Foyada Bani-Dad, Ashar-Dad)."""
+    return text[a - 1:a] == "-" or text[b:b + 1] == "-"
+
+
+def vosotros_hits(text):
+    """Yield (start, end, form) for every second-person-plural usage."""
+    seen = set()
+
+    def take(a, b, word):
+        if (a, b) in seen or hyphenated(text, a, b):
+            return False
+        seen.add((a, b))
+        return True
+
+    for _, rx in VOSOTROS_RULES:
+        for m in rx.finditer(text):
+            word = (m.group("w") if "w" in rx.groupindex else m.group(0))
+            if word.lower() in STOP:
+                continue
+            if take(m.start(), m.end(), word):
+                yield m.start(), m.end(), word
+    # word lists: bare plural imperatives and the -eos/-íos reflexive forms
+    for m in re.finditer(BEG + r"[^\W\d_]{2,}" + END, text):
+        low = m.group(0).lower()
+        if low in BARE_IMP or low in IMP_REFLEX:
+            if take(m.start(), m.end(), m.group(0)):
+                yield m.start(), m.end(), m.group(0)
+    # "id" and "sed" are also words ("la sed"), so only at a sentence start
+    for m in re.finditer(BEG + r"(?:id|sed)" + END, text, re.I):
+        if m.group(0).lower() in BARE_IMP_AMBIG \
+                and sentence_initial(text, m.start()) \
+                and take(m.start(), m.end(), m.group(0)):
+            yield m.start(), m.end(), m.group(0)
+
+
+# --- lexicon ----------------------------------------------------------------
+
+def read_lexicon(path):
+    """-> [(compiled regex, note, replacement)] from variety-lexicon.tsv."""
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            line = line.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            row = line.split("\t")
+            if row[0] == "pattern":
+                continue
+            if len(row) < 2:
+                sys.exit(f"{path}:{lineno}: expected pattern<TAB>note<TAB>replacement")
+            try:
+                rx = re.compile(row[0], re.I | re.M)
+            except re.error as e:
+                sys.exit(f"{path}:{lineno}: bad regex: {e}")
+            out.append((rx, row[1], row[2] if len(row) > 2 else ""))
+    return out
+
+
+def lexicon_hits(text, lexicon):
+    seen = set()
+    for rx, _, _ in lexicon:
+        for m in rx.finditer(text):
+            if "w" in rx.groupindex and m.group("w") is not None:
+                a, b, word = m.start("w"), m.end("w"), m.group("w")
+            else:
+                a, b, word = m.start(), m.end(), m.group(0)
+            if (a, b) in seen:
+                continue
+            seen.add((a, b))
+            yield a, b, word
+
+
+# --- report -----------------------------------------------------------------
+
+def snippet(text, a, b, width=80):
+    pad = max(0, (width - (b - a)) // 2)
+    s = text[max(0, a - pad):a] + "[" + text[a:b] + "]" + text[b:b + pad]
+    s = re.sub(r"\s+", " ", s)
+    return s.replace("\t", " ").strip()
+
+
+def read_skip(paths):
+    ids = set()
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            ids |= {line.split("#", 1)[0].strip().lower() for line in f} - {""}
+    return ids
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(
+        description=__doc__.split("\n\n")[0],
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="\n".join(__doc__.split("\n")[3:]))
+    p.add_argument("report", help="TSV report to write")
+    p.add_argument("src_dirs", nargs="+", help="unpacked plugin directories")
+    p.add_argument("--lexicon", default=DEF_LEXICON,
+                   help=f"peninsular word list (default {DEF_LEXICON})")
+    p.add_argument("--skip", action="append", metavar="FILE",
+                   help="records to leave unchecked; repeatable "
+                        "(default spell-nofix.txt and variety-keep.txt)")
+    p.add_argument("--category", choices=("vosotros", "lexicon"),
+                   help="report only this category")
+    args = p.parse_args(argv)
+
+    lexicon = read_lexicon(args.lexicon)
+    skip = read_skip(args.skip if args.skip else DEF_SKIP)
+
+    rows = []
+    skipped = 0
+    for rec in spell.align.load_src_dirs(args.src_dirs):
+        loc = spell.location(rec)
+        if loc.lower() in skip:
+            skipped += 1
+            continue
+        rtype, _, rid = loc.partition(":")
+        for field, text in spell.record_texts(rec):
+            finders = []
+            if args.category in (None, "vosotros"):
+                finders.append(("vosotros", vosotros_hits(text)))
+            if args.category in (None, "lexicon"):
+                finders.append(("lexicon", lexicon_hits(text, lexicon)))
+            for category, hits in finders:
+                for a, b, word in hits:
+                    rows.append((rtype, rid, field, category, word,
+                                 snippet(text, a, b)))
+
+    rows.sort(key=lambda r: (r[3], r[4].lower(), r[0], r[1]))
+    with open(args.report, "w", encoding="utf-8") as f:
+        f.write("type\tid\tfield\tcategory\tmatch\tsnippet\n")
+        for row in rows:
+            f.write("\t".join(row) + "\n")
+
+    by_cat = collections.Counter(r[3] for r in rows)
+    by_type = collections.Counter(r[0] for r in rows)
+    records = {(r[0], r[1]) for r in rows}
+    print(f"variety: {len(rows)} hits in {len(records)} records "
+          f"({skipped} records skipped) -> {args.report}")
+    print("  by category:")
+    for k, n in by_cat.most_common():
+        print(f"    {n:6d}  {k}")
+    print("  by record type:")
+    for k, n in by_type.most_common():
+        print(f"    {n:6d}  {k}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

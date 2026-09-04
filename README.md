@@ -49,6 +49,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     just lint-fix --dry-run   # rewrite those records' name fields to the glossary form
     just typecheck            # names whose Spanish names another item kind
     just spell                # hunspell es_ES report -> tmp/spell.tsv (needs nix develop)
+    just variety              # peninsular usages report -> tmp/variety.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     python3 scripts/rename_topic.py "old topic" "new topic" src/*/
     python3 scripts/rename_cell.py "old cell" "new cell" src/*/   # or --map <tsv>
@@ -70,7 +71,12 @@ and are dry-run by default, printing a before/after TSV; add `--apply` to write.
 `glossary.tsv` holds the decided terms (format documented in `scripts/glossary.py`), and
 `GUIDELINES.md` the style conventions. `spell-allow.txt` lists words the
 spellchecker accepts and `spell-nofix.txt` records with deliberate
-misspellings that no scripted pass may edit; both carry a reason per line. `ROADMAP.md` lists the work passes
+misspellings that no scripted pass may edit; both carry a reason per line.
+`variety` flags peninsular Spanish for the neutral Latin American pass:
+the vosotros rules live in `scripts/variety.py`, the word list in
+`variety-lexicon.tsv` (pattern, note, replacement), and `variety-keep.txt`
+names the records that deliberately keep the archaic vosotros register.
+It only reports; nothing is rewritten. `ROADMAP.md` lists the work passes
 in order, with checkboxes. `DECISIONS.md` is the append-only log of choices
 made along the way (why a term or rule was settled, and when).
 
