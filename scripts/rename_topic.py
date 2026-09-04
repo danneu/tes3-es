@@ -9,12 +9,22 @@ touching every place the id is stored as an identifier:
   * the Dialogue record itself (type Dialogue, dialogue_type Topic)
   * AddTopic in DialogueInfo result scripts (field "script_text")
   * AddTopic in Script records (field "text")
-  * DialogueInfo filter ids (filters[].id) that name the topic exactly
 
 AddTopic is matched case-insensitively, with or without quotes around the
 topic, and with either a comma or whitespace after the function name. An
 unquoted topic must run to the end of the line (or to a comment) so that a
 short id is not matched inside a longer one.
+
+DialogueInfo filter ids (filters[].id) are *not* touched. A Morrowind
+dialogue filter cannot test a topic: every filter type that carries an id
+names something else -- Journal a journal id, Item an item, Dead / NotId an
+NPC or creature, Local / NotLocal a script variable, Global a global,
+NotClass a class, NotRace a race, NotFaction a faction, NotCell a cell.
+Topic ids collide with those names constantly (a topic named after an NPC,
+a class, a place), so rewriting a filter that happens to match the old topic
+corrupts the filter: renaming the topic "guard" once rewrote 230 NotClass
+filters naming the Guard class. Filters whose id equals the old topic are
+reported and left alone.
 
 The topic's file under NN_Dialogue/ is renamed too, keeping the SSSS_ order
 prefix and deriving the slug with split.safe_name, so that a fresh unpack
@@ -24,6 +34,7 @@ keeping editor-only "_note" keys instead of stripping them.
 
 Usage:
     rename_topic.py <old> <new> <src_dir>...
+    rename_topic.py --dry-run <old> <new> <src_dir>...   report, write nothing
 """
 
 import os
@@ -74,10 +85,20 @@ def json_files(src_dir: str) -> list[str]:
     return sorted(out)
 
 
-def rename_in_dir(old: str, new: str, src_dir: str) -> dict[str, int]:
+def rename_in_dir(
+    old: str, new: str, src_dir: str, dry_run: bool = False
+) -> dict[str, int]:
     pats = addtopic_patterns(old)
     low = old.lower()
-    counts = {"dialogue": 0, "script_text": 0, "script": 0, "filter": 0, "files": 0}
+    counts = {
+        "dialogue": 0,
+        "script_text": 0,
+        "script": 0,
+        "filter_skipped": 0,
+        "files": 0,
+    }
+
+    skipped_types: set[str] = set()
 
     for path in json_files(src_dir):
         records = split.load(path)
@@ -111,15 +132,9 @@ def rename_in_dir(old: str, new: str, src_dir: str) -> dict[str, int]:
                 for flt in rec.get("filters") or []:
                     fid = flt.get("id")
                     if isinstance(fid, str) and fid.lower() == low:
-                        flt["id"] = new
-                        counts["filter"] += 1
-                        changed = True
-                        print(
-                            f"  warning: {path}: renamed a filter id matching "
-                            f"the topic (filter_type "
-                            f"{flt.get('filter_type')!r}) -- check this is "
-                            f"really a topic reference"
-                        )
+                        # Never a topic reference: see the module docstring.
+                        counts["filter_skipped"] += 1
+                        skipped_types.add(str(flt.get("filter_type")))
 
             if rtype == "Script":
                 txt = rec.get("text")
@@ -133,11 +148,12 @@ def rename_in_dir(old: str, new: str, src_dir: str) -> dict[str, int]:
         if not changed:
             continue
 
-        rename_cell.dump(records, path)
+        if not dry_run:
+            rename_cell.dump(records, path)
         counts["files"] += 1
         print(f"  {path}")
 
-        if topic_here:
+        if topic_here and not dry_run:
             base = os.path.basename(path)
             m = re.match(r"(\d+)_", base)
             if m:
@@ -150,30 +166,46 @@ def rename_in_dir(old: str, new: str, src_dir: str) -> dict[str, int]:
                         os.rename(path, dst)
                         print(f"  renamed file -> {want}")
 
+    if skipped_types:
+        print(
+            f"  note: left {counts['filter_skipped']} dialogue filter id(s) "
+            f"equal to {old!r} alone (filter_type "
+            f"{', '.join(sorted(skipped_types))}) -- filters never name a topic"
+        )
     return counts
 
 
 def main(argv: list[str]) -> None:
+    dry_run = "--dry-run" in argv[1:]
+    argv = [a for a in argv if a != "--dry-run"]
     if len(argv) < 4:
         sys.exit(__doc__)
     old, new, dirs = argv[1], argv[2], argv[3:]
     if not old or not new:
         sys.exit("rename_topic: old and new ids must be non-empty")
 
-    total = {"dialogue": 0, "script_text": 0, "script": 0, "filter": 0, "files": 0}
+    total = {
+        "dialogue": 0,
+        "script_text": 0,
+        "script": 0,
+        "filter_skipped": 0,
+        "files": 0,
+    }
     print(f"{old!r} -> {new!r}")
+    if dry_run:
+        print("dry run: nothing will be written")
     for d in dirs:
         if not os.path.isdir(d):
             sys.exit(f"rename_topic: not a directory: {d}")
-        for k, v in rename_in_dir(old, new, d).items():
+        for k, v in rename_in_dir(old, new, d, dry_run).items():
             total[k] += v
 
     print(
         f"  Dialogue records: {total['dialogue']}, "
         f"AddTopic in result scripts: {total['script_text']}, "
         f"AddTopic in Script records: {total['script']}, "
-        f"filter ids: {total['filter']}, "
-        f"files written: {total['files']}"
+        f"filter ids left alone: {total['filter_skipped']}, "
+        f"files {'to write' if dry_run else 'written'}: {total['files']}"
     )
     if total["dialogue"] == 0:
         print("  warning: no Dialogue Topic record carried that id")
