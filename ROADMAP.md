@@ -174,9 +174,17 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       vanilla reuse, and 98 ids are like that. The tools now key records by
       (type, id, topic) (DECISIONS 45, commit 1c2310a); Neminda's Ascenso
       copy carried the Thieves Guild text and is fixed (ac54a19)
-- [ ] Audit the other 97 duplicated ids copy by copy against their own
-      English (`scratch/20260904-duplicate-ids.md`, batch
-      `tmp/batches/duplicate-ids.json`) and apply the fixes
+- [x] Audit the other 97 duplicated ids copy by copy against their own
+      English (`scratch/20260904-duplicate-ids.md`): 305 copies fine, 3
+      more Requisitos/Ascenso copies carried another entry's text, fixed
+      (b266a59); `align.py` now pairs sibling topics one-to-one (18bc961)
+- [x] Drop the pre-2010 accents on demonstratives (ésto, éso, éste, aquél):
+      1214 occurrences in 1113 records (24f6778), plus the six in Say
+      subtitles, which spell/variety/batch now scan (a6bdd57)
+- [x] Pass 4 residue: nine names kept a capitalized small word ("Un juego
+      En La cena") (b49220a); "Fragment: On Artaeum" is "sobre Artaeum"
+      (1b0b980); "a por" was only caught after ir, now after every verb:
+      34 records and one Tribunal topic id (see git log)
 - [x] Gyna to Prince Sylon in bookskill_illusion5: the pair stays tú and
       the honorific becomes the bare vocative "Alteza" (14c7975). The
       Helseth dinner book (BookSkill_Alchemy1) has guests on tú with "Su
@@ -185,7 +193,10 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       uses lo/la for a direct object. Decide whether pass 6 normalizes it
       (DECISIONS 39 left it alone as understood everywhere)
 - [ ] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
-      still capitalized while names lowercase them; decide and run
+      still capitalized while names lowercase them; decision brief with
+      the recommended rule, word list and four open cases in
+      `scratch/20260904-rank-words.md`; owner decides, then run (about
+      6300 occurrences in 3100 records plus ~35 topic ids)
 - [x] Book title headings inside book text are still Title Case: 251 books
       sentence-cased with `scripts/book_headings.py` (DECISIONS 44, 322238c);
       titles cited inside prose are left to the prose batches
