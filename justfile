@@ -99,3 +99,7 @@ clean:
 spell:
     mkdir -p "{{tmp}}"
     python3 scripts/spell.py "{{tmp}}/spell.tsv" spell-allow.txt src/*/
+
+# Apply whole-word replacements from a TSV (from<TAB>to) to the Spanish text
+replace fixes *args:
+    python3 scripts/replace.py "{{fixes}}" src/*/ {{args}}
