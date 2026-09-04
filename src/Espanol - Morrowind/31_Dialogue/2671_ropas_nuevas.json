@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Give %Name the skirt. Yes, %Name wears the skirt.",
+    "text": "Dale la falda a %Name. Sí, %Name se pone la falda.",
     "filters": [
       {
         "index": 0,
@@ -39,7 +39,8 @@
         }
       }
     ],
-    "script_text": "Journal HT_TheranaClothes 72\r\nPlayer->RemoveItem \"Therana's Skirt\" 1\r\nAddItem \"Therana's Skirt\" 1\r\nTherana->StartCombat \"Ra'Zahr\"\r\nGoodbye"
+    "script_text": "Journal HT_TheranaClothes 72\r\nPlayer->RemoveItem \"Therana's Skirt\" 1\r\nAddItem \"Therana's Skirt\" 1\r\nTherana->StartCombat \"Ra'Zahr\"\r\nGoodbye",
+    "_note": "translated from English; was untranslated upstream"
   },
   {
     "type": "DialogueInfo",
