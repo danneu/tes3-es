@@ -51,6 +51,10 @@ is free-form text for people, not something the scripts read. Notes live only in
     just spell                # hunspell es_ES report -> tmp/spell.tsv (needs nix develop)
     just variety              # peninsular usages report -> tmp/variety.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
+    just batch-extract tmp/variety.tsv tmp/batches/b.json --chunk 25
+                              # a variety report -> JSON batches to translate
+    just batch-apply tmp/batches/b.json --dry-run
+                              # translated batch -> src/, after the checks pass
     python3 scripts/rename_topic.py "old topic" "new topic" src/*/
     python3 scripts/rename_cell.py "old cell" "new cell" src/*/   # or --map <tsv>
     python3 scripts/sentence_case.py --demonyms src/*/   # names: Title Case -> sentence case
@@ -76,7 +80,13 @@ misspellings that no scripted pass may edit; both carry a reason per line.
 the vosotros rules live in `scripts/variety.py`, the word list in
 `variety-lexicon.tsv` (pattern, note, replacement), and `variety-keep.txt`
 names the records that deliberately keep the archaic vosotros register.
-It only reports; nothing is rewritten. `ROADMAP.md` lists the work passes
+It only reports; nothing is rewritten. `batch-extract` turns that report into
+the JSON batches the variety migration is translated in -- one object per
+flagged field, with the English, the current Spanish, the flags and the
+speaker or book it belongs to -- and `batch-apply` writes the translated
+batch back into every plugin copy of each record, refusing the whole batch
+if an item drops a `%Placeholder`, a book tag, a topic link, or still reads
+peninsular (`scripts/batch.py` documents the checks). `ROADMAP.md` lists the work passes
 in order, with checkboxes. `DECISIONS.md` is the append-only log of choices
 made along the way (why a term or rule was settled, and when).
 

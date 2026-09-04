@@ -124,6 +124,15 @@ variety *args:
     mkdir -p "{{tmp}}"
     python3 scripts/variety.py "{{tmp}}/variety.tsv" src/*/ {{args}}
 
+# Pull the records a variety report flags into a JSON batch for translation
+batch-extract report out *args:
+    mkdir -p "$(dirname "{{out}}")"
+    python3 scripts/batch.py extract "{{report}}" "{{out}}" src/*/ {{args}}
+
+# Write a translated batch back into src/ (pass --dry-run first)
+batch-apply batch *args:
+    python3 scripts/batch.py apply "{{batch}}" src/*/ {{args}}
+
 # Apply whole-word replacements from a TSV (from<TAB>to) to the Spanish text
 replace fixes *args:
     python3 scripts/replace.py "{{fixes}}" src/*/ --exclude spell-nofix.txt {{args}}

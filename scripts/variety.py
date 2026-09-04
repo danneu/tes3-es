@@ -208,6 +208,22 @@ def lexicon_hits(text, lexicon):
             yield a, b, word
 
 
+# --- the scan, as one call -------------------------------------------------
+
+def hits(text, lexicon, category=None):
+    """Yield (start, end, match, category) for every variety hit in `text`.
+
+    The reusable form of what `main` does per field; `category` narrows the
+    scan to "vosotros" or "lexicon" exactly as the CLI flag does.
+    """
+    if category in (None, "vosotros"):
+        for a, b, word in vosotros_hits(text):
+            yield a, b, word, "vosotros"
+    if category in (None, "lexicon"):
+        for a, b, word in lexicon_hits(text, lexicon):
+            yield a, b, word, "lexicon"
+
+
 # --- report -----------------------------------------------------------------
 
 def snippet(text, a, b, width=80):
@@ -255,15 +271,9 @@ def main(argv=None):
             continue
         rtype, _, rid = loc.partition(":")
         for field, text in spell.record_texts(rec):
-            finders = []
-            if args.category in (None, "vosotros"):
-                finders.append(("vosotros", vosotros_hits(text)))
-            if args.category in (None, "lexicon"):
-                finders.append(("lexicon", lexicon_hits(text, lexicon)))
-            for category, hits in finders:
-                for a, b, word in hits:
-                    rows.append((rtype, rid, field, category, word,
-                                 snippet(text, a, b)))
+            for a, b, word, category in hits(text, lexicon, args.category):
+                rows.append((rtype, rid, field, category, word,
+                             snippet(text, a, b)))
 
     rows.sort(key=lambda r: (r[3], r[4].lower(), r[0], r[1]))
     with open(args.report, "w", encoding="utf-8") as f:
