@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Yo? No, estás equivocado. Fue ese argoniano, Nueve-Dedos.",
+    "text": "¿Yo? No, te equivocas. Fue ese argoniano, Nueve-Dedos.",
     "filters": [],
     "script_text": ""
   },
@@ -237,7 +237,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, yo era uno de los sirvientes de Ralen Hlaalo. Vi al dunmer que lo mató con mis propios ojos. Puedo darte la descripción del asesino.",
+    "text": "Sí, era una de los sirvientes de Ralen Hlaalo. Vi con mis propios ojos al dunmer que lo mató. Puedo darte la descripción del asesino.",
     "filters": [],
     "script_text": ""
   },
@@ -344,7 +344,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He oído rumores, pero yo no soy un asesino. Creo que alguien está esparciendo estos rumores porque soy extranjero y argoniano.",
+    "text": "He oído los rumores, pero no soy ningún asesino. Creo que alguien anda difundiendo estos rumores porque soy extranjero y argoniano.",
     "filters": [],
     "script_text": ""
   },
@@ -368,7 +368,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado de la Casa Hlaalu. Tienes que expiar tus culpas.",
+    "text": "Te han expulsado de la Casa Hlaalu. Tienes que expiar tus culpas.",
     "filters": [
       {
         "index": 0,
@@ -664,7 +664,7 @@
     "speaker_cell": "",
     "player_faction": "Hlaalu",
     "sound_path": "",
-    "text": "Ralen Hlaalo era un noble que vivía aquí en Balmora. Cuando averigües quién asesinó a Ralen Hlaalo, mátale para que nadie se atreva nunca más a levantar su mano contra un noble Hlaalu. Aquí tienes una llave del feudo Hlaalo donde Ser Ralen fue asesinado.",
+    "text": "Ralen Hlaalo era un noble que vivía aquí en Balmora. Cuando averigües quién asesinó a Ralen Hlaalo, mátalo para que nadie vuelva a atreverse a levantar la mano contra un noble Hlaalu. Aquí tienes la llave del feudo Hlaalo, donde Ser Ralen apareció asesinado.",
     "filters": [],
     "script_text": "Journal HH_Retaliation 10\r\nPlayer->AddItem key_hlaalo_manor 1"
   },
@@ -688,7 +688,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Veamos. Eres un Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me aseguraré de que la Casa Hlaalu sepa lo que hiciste. Había una gratificación de 1000 draques que ahora es tuya.",
+    "text": "Vaya. Eres un Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la Casa Hlaalu se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
     "filters": [
       {
         "index": 0,
@@ -724,7 +724,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Veamos. Eres un Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me aseguraré de que la Casa Hlaalu sepa lo que hiciste. Había una gratificación de 1000 draques que ahora es tuya.",
+    "text": "Vaya. Eres un Telvanni, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la Casa Hlaalu se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
     "filters": [
       {
         "index": 0,
@@ -760,7 +760,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Veamos. Eres un Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me aseguraré de que la Casa Hlaalu sepa lo que hiciste. Había una gratificación de 1000 draques que ahora es tuya.",
+    "text": "Vaya. Eres un Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la Casa Hlaalu se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
     "filters": [
       {
         "index": 0,
@@ -796,7 +796,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Veamos. Eres un Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me aseguraré de que la Casa Hlaalu sepa lo que hiciste. Había una gratificación de 1000 draques que ahora es tuya.",
+    "text": "Vaya. Eres un Redoran, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la Casa Hlaalu se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya.",
     "filters": [
       {
         "index": 0,
@@ -832,7 +832,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Veamos. No perteneces a ninguna Casa, pero has hecho justicia con el asesino de Ralen Hlaalo. Me aseguraré de que la Casa Hlaalu sepa lo que hiciste. Había una gratificación de 1000 draques que ahora es tuya. Si deseas unirte a la Casa Hlaalu, les hablaré bien de ti.",
+    "text": "Vaya. No perteneces a ninguna Casa, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la Casa Hlaalu se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya. Si deseas unirte a la Casa Hlaalu, hablaré bien de ti.",
     "filters": [
       {
         "index": 0,
@@ -868,7 +868,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Veamos. No perteneces a ninguna Casa, pero has hecho justicia con el asesino de Ralen Hlaalo. Me aseguraré de que la Casa Hlaalu sepa lo que hiciste. Había una gratificación de 1000 draques que ahora es tuya. Si deseas unirte a la Casa Hlaalu, les hablaré bien de ti.",
+    "text": "Vaya. No perteneces a ninguna Casa, pero has hecho justicia con el asesino de Ralen Hlaalo. Me encargaré de que la Casa Hlaalu se entere de lo que hiciste. Había una gratificación de 1000 draques y ahora es tuya. Si deseas unirte a la Casa Hlaalu, hablaré bien de ti.",
     "filters": [
       {
         "index": 0,
@@ -904,7 +904,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, estoy buscando al asesino de Ralen Hlaalo. Si encuentras al asesino y le ajusticias, házmelo saber.",
+    "text": "Sí, busco al asesino de Ralen Hlaalo. Si lo encuentras y lo llevas ante la justicia, quiero saber de ello.",
     "filters": [],
     "script_text": "Journal HH_Retaliation 15"
   },
@@ -1508,7 +1508,7 @@
     "speaker_cell": "Balmora",
     "player_faction": "",
     "sound_path": "",
-    "text": "El Feudo Hlaalo está en la parte noroeste de la ciudad. Dirígete al suroeste desde el Templo, sube las primeras escaleras que veas y después mira a tu izquierda. Aunque no sé por qué querrías ir allí después de lo que ocurrió.",
+    "text": "El Feudo Hlaalo está en la parte noroeste de la ciudad. Desde el Templo ve hacia el suroeste, sube las primeras escaleras que veas y luego mira a la izquierda. Aunque no sé para qué quieres ir ahí después de lo que pasó.",
     "filters": [
       {
         "index": 0,

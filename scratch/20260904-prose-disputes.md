@@ -1424,3 +1424,166 @@ Owner calls:
    with the spell-allow row, on the guidelines' rule that an opaque coinage stays
    as it is. Rejected: "el Súper", which reads as Spanish but strands "Im-Leet"
    as the only English half of a two-part joke.
+
+## Run 23a (mw-topic-176..200): 22 disputed
+
+Decided by the reviewer. Verifier taken in thirteen, writer kept in four, a
+third rendering in five. Writer and verifier were both Opus.
+
+- 119802667289912807 "Bien por ellos.": "More power to them" is a wry blessing,
+  and the speaker's point is that some people go for the challenge on purpose.
+  "Allá ellos" is washing one's hands of them, which reverses the attitude.
+- 2725921431877518630 and its twin 1381779252051721597 "si quisiera saber": the
+  English is a present hypothesis ("the person I'd talk to if I wanted to know"),
+  and the writer's "acudía siempre que quería saber" turns it into a past habit
+  the speaker never claims, only to keep the protected topic "quería saber". That
+  topic is answered by Boderi Farano alone, filtered to journal
+  A1_11_ZainsubaniInformant >= 20, and she is class Publican while both lines are
+  filtered to Apothecary and Apothecary Service, so no speaker of either line can
+  ever link it: the speaker test of DECISIONS 67(4) and 68(8) applies. Applied
+  with --force.
+- 1851625773620019475 "En fin.": "Oh, well" is resignation and both readings say
+  so, but the target asks for the word every dialect knows first and only
+  tie-breaks with Mexico. "Ni modo" is the Mexican form where a neutral one
+  exists.
+- 3843120242447521497 "la rata de los yermos ... Las ratas de los yermos se
+  encuentran por todas partes": a third rendering. "waste rat" is already "rata
+  de los yermos" in the four Chancro Herrumbrado records ("It may be contracted
+  from the waste rat"), so "rata de los páramos" would break "one English name,
+  one Spanish name"; the verifier's word wins on the corpus, not on taste. The
+  third rendering also repairs a vanilla slip under the rule of entry 67: "Cave
+  rats are found everywhere, often in close proximities to their slightly larger
+  relative, the cave rat and the rust rat" lists the cave rat as its own relative,
+  and the paragraph introduces the waste rat and then describes it, so the subject
+  is the waste rat. "rust rat" has no other occurrence and stays "rata de
+  herrumbre". Glossary rows below.
+- 1342724055123930659 "elige pareja y ponte a moverte": the same speaker
+  (Hlireni Indavel) says "pick a partner, and start swinging" in
+  1973114401957732587, where the line is explicitly a dance and the corpus already
+  reads "elige pareja y ponte a moverte". One speaker, one phrase, one rendering;
+  "ponte a repartir golpes" also spoils the dance-for-violence euphemism the
+  character builds.
+- 1576720351886129646 "para un arranque de fuerza en plena pelea": "golpe de
+  fuerza" is a fixed phrase for a show of force, so it reads past the intended
+  "short burst of power"; "arranque" carries the burst and its brevity.
+- 1749492502145129794 and 24938220543234722849 "simpatizante": a third rendering
+  (the writer's text with the corpus word restored, keeping "sitio", which the
+  verifier changed by preference). "retainer" is genuinely a paid servant and
+  "simpatizante" is a poor rendering, but Retainer is rank 2 of all three Great
+  Houses and 04_Faction.json names it "Simpatizante", so the player reads that
+  word on their own sheet and in some two dozen prose records. Fixing it in two
+  lines would break the link between the line and the rank. Owner call below.
+- 610086641422821251 "Como tengo caridad y compasión, me aflijo.": "I grieve" is
+  the verb, and "me duele" leaves it subjectless in Dagoth Ur's elevated register.
+  The rest of the writer's rewrite stands.
+- 10635168362742624578 "preferiríamos tener la cédula de Caldera": "would much
+  rather have" is a present counterfactual preference, and the sentences after it
+  comment on the present arrangement; the writer's "habríamos preferido" puts the
+  wish in a past that never closed. Two out-of-batch twins are swept to match.
+- 3286199062031024269 "Muy famoso.": the English opens and closes on "Very
+  famous", and the brief keeps a deliberate repetition as parallelism. The orc's
+  broken register also does not reach for "Famosísimo".
+- 24480637466627054 "nadie se nos compara": "we stand alone" means to have no
+  peer, and "nos alzamos solos" is the word-for-word shape, which in Spanish reads
+  as rising alone rather than standing above.
+- 22525220452408515427 "Sí, era una de los sirvientes de Ralen Hlaalo.": a third
+  rendering. Uryne Nirith is female, so "una" is right, but "las sirvientas"
+  asserts an all-female household the English does not have; dropping the
+  verifier's "yo" removes a subject pronoun the line does not contrast (brief 5),
+  and "una" already marks the speaker.
+- 27644243831807731996 "Sí, nos hemos rebelado.": the writer's "nos rebelamos" is
+  ambiguous between present and preterite in the first plural of an -ar verb, so
+  the line can be read as a single past act; the present perfect states the revolt
+  and leaves it standing.
+- 3236713812201266595 "que está en posesión de alguien del todo indigno de ella":
+  a third rendering, the upstream phrasing with the writer's other gains kept.
+  "obrar en poder de" is administrative-legal Spanish, a register Neloth's
+  pompous but ordinary English does not have; "en manos de" drops the formality
+  the English does keep.
+- 156044058427417824 "He oído que yace en Bthuand": the English puns on "lies"
+  (the shield rests there, the former owner lies dead there), and the second
+  "yace" is in the line either way, so "se encuentra" breaks an echo that costs
+  nothing to keep.
+- 1438120599186623259 "El maestro herrero Hilbongard de Skyrim forjó en la Primera
+  Era un artefacto legendario con ese nombre": the writer's clitic left
+  dislocation of an indefinite object ("Un artefacto legendario con ese nombre lo
+  forjó...") is marginal in Spanish, which admits the construction for specific,
+  usually definite topics. Its twin 31546307791646227693 is patched identically in
+  the same file.
+
+Writer kept: 686310959678021230 ("por la pinta y el modo de moverte": "pinta" is
+colloquial, not regional, and current in Mexico; the thief's cant register earns
+it, and the verifier's "por cómo te ves y cómo te mueves" repeats the
+subordinator); 1216548943246229535 ("quiero saber de ello": the brief retires
+"házmelo saber", and "saber" is a protected topic, so the verifier's "quiero que
+me lo hagas saber" keeps the link by restoring exactly the shape the brief
+retired; the writer's keeps the link and reads straight); 824626281811019302
+("los miembros del Gremio": the record's own first sentence says "El Gremio" of
+the same organization, and the corpus runs 526/132 for the capital when a named
+guild is meant; the brief's "never uppercase one" is about carried English
+capitals of ordinary common nouns); 11940141231877526804 ("Ahora eres
+%NextPCRank %PCName de la Casa Redoran": the corpus uses both orders and the
+Telvanni sibling uses this one; the upstream apposition also lands the emphasis
+on the name the player already has rather than on the rank being conferred).
+
+Sweeps recommended:
+
+- The "últimos rumores" twins of 10635168362742624578, 2 records
+  (src/Espanol - Tribunal/22_Dialogue/0761_ltimos_rumores.json,
+  src/Espanol - Morrowind/31_Dialogue/2061_ltimos_rumores.json; rg -c on the old
+  string gives 1 each). Old: "La Casa Hlaalu tendría que tener la cédula de
+  Caldera, muchas gracias, y dirigir las minas de ébano nosotros mismos. Pero las
+  cosas no han ido tan mal. La Compañía Minera de Caldera, imperial, maneja el
+  dinero y hace el trabajo, y nosotros nos quedamos lo mejor con sobornos y
+  cohechos. No es de extrañar que los Redoran estén furiosos. Y cuando lo están,
+  son peligrosos." New: "En la Casa Hlaalu preferiríamos tener la cédula de
+  Caldera, muchas gracias, y explotar nosotros mismos esas minas de ébano. Pero
+  tampoco nos ha ido tan mal. La Compañía Minera de Caldera, que es imperial, pone
+  el dinero y hace el trabajo, y nosotros nos llevamos la mejor tajada en
+  comisiones y sobornos. No es de extrañar que los Redoran estén furiosos. Y
+  cuando lo están, son peligrosos." ("tendría que tener" is "should have", not
+  "would much rather have", and "cohecho" is legalese for "graft".) Neither
+  record is an item of any pending mw-topic-2xx unit.
+- No sweep for "rata de los yermos": the four Chancro Herrumbrado records already
+  carry it and the batch record now agrees with them.
+
+Forced links:
+
+- mw-topic-179.000 (2725921431877518630 and 1381779252051721597) drops the
+  protected topic "quería saber". The topic is answered by Boderi Farano alone
+  (class Publican, journal-filtered to the Zainsubani quest), and both lines are
+  filtered to the apothecary classes, so the link can never fire: speaker test of
+  entry 67(4). Apply with --force. Every other touched file dry-runs clean:
+  mw-topic-176.000, 182.000, 184.000, 185.000, 187.000, 188.000, 189.000, 190.000,
+  192.000, 194.000, 195.000, 200.000.
+
+Glossary / prose-ok / spell-allow rows:
+
+- glossary: `waste rat	rata de los yermos` (5 records: the four Chancro
+  Herrumbrado twins and mw-topic-184's predator line).
+- glossary: `rust rat	rata de herrumbre` (1 record; the only occurrence in the
+  corpus, so the row exists to hold the coinage).
+- glossary: `nix-hound	sabueso de la nada` (already the corpus form and a
+  protected topic; the row records it).
+- No spell-allow row: every word used is in the dictionary.
+
+Owner calls:
+
+1. The Great House rank "Retainer" is "Simpatizante" in 04_Faction.json (all
+   three Houses, rank 2) and in about two dozen prose records. A retainer is a
+   sworn, paid servant of the House; "simpatizante" is a sympathizer, which is
+   the opposite of a sworn member and reads as a fellow traveller.
+   Recommendation: rename the rank to "Servidor" with the faction record and the
+   prose in one commit, and add a glossary row, so "Telvanni retainer" lines can
+   say what the English says. Rejected: keeping "Simpatizante" indefinitely,
+   which forces every prose line about retainers to use a word that contradicts
+   the English (this run kept it in two lines only to avoid splitting the rank
+   from its prose mid-pass).
+2. "Guildsman" and the bare "el Gremio". The brief says a carried English capital
+   is never introduced, and proper-nouns.tsv gives "Gremio" a capital when a named
+   guild is meant; the corpus runs 526/132 for the capital. Recommendation: state
+   in DECISIONS that "el Gremio" standing for a named guild (Fighters, Mages,
+   Thieves) keeps the capital, and that "los miembros del Gremio" follows it, so
+   writers stop re-litigating it per record. Rejected: lowercasing the short form,
+   which would leave a record saying "El Gremio busca..." and "los miembros del
+   gremio" two sentences apart.

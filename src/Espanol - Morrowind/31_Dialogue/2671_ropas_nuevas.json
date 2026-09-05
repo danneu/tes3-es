@@ -62,7 +62,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "%Name hace lo que diga %PCName.",
+    "text": "%Name hace lo que %PCName diga.",
     "filters": [
       {
         "index": 0,
@@ -217,7 +217,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Primero debes fijar una Marca. Después puedes usar Retorno para volver a esa Marca cuando quieras. [Felisa te enseña cómo lanzar estos hechizos.]",
+    "text": "Primero tienes que fijar una Marca. Después puedes usar Retorno para volver a esa Marca cuando quieras. [Felisa te enseña a lanzar estos hechizos.]",
     "filters": [
       {
         "index": 0,
@@ -253,7 +253,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Lo que tú digas, %PCName.",
+    "text": "Tú decides, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -433,7 +433,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Toma esta falda y entrégasela a la maestra Therana. Vive en Tel Branora y puede ser... excéntrica a veces. Toma estos pergaminos de intervención de ALMSIVI. No dudes en usarlos si Therana se vuelve... difícil.",
+    "text": "Toma esta falda y llévasela a la maestra Therana. Vive en Tel Branora y a veces puede ser... excéntrica. Llévate estos pergaminos de intervención de ALMSIVI. No dudes en usarlos si Therana se pone... difícil.",
     "filters": [],
     "script_text": "Journal HT_TheranaClothes 10\r\nPlayer->AddItem \"therana's skirt\" 1\r\nPlayer->AddItem \"sc_almsiviintervention\" 2\r\nShowMap \"Tel Branora\""
   }
