@@ -372,3 +372,27 @@ and the reason to make it soon: rename the seven join topics with
 lines that mention the organizations -- 93 records contain "al Templo",
 50 "a la Morag Tong", 28 "al Culto Imperial", 26 "al Gremio de Magos", 25
 "al Consejo", 19 "a la Casa Redoran", 15 "al Gremio de Luchadores".
+
+## Run 9 (mw-quest-029..042): 448 accepted, 18 corrected, 9 disputed
+
+Decided by the orchestrator. Verifier taken in six, writer kept in three.
+
+- 3098265283247113720 "Enviaron a varios soldados": agentless passive stays
+  impersonal (brief), not "Enviamos".
+- 2073414532732426400 "que me ayude a encontrar": a bare "ayudar a" reads
+  truncated in Spanish.
+- 1714021159217420843 "Tuveso Beleth": the English "Beloth" is a Bethesda
+  erratum in one line; the player has to find the NPC, so the record name wins.
+- 23842240963192316566 "rebaños de guars": corpus majority for the plural of
+  the animal (31 "guars" against an uncounted mix of invariable uses). The
+  invariable plural in 79189961011616681 ("mis guar") is left for a sweep.
+- 15762241253205011873 "fue muy amigo de mi padre": same English phrase as its
+  sibling line; "amigo cercano" tracks the English shape.
+- 281954452458613273 "¡Que Vivec te proteja!": optative "Que + subjuntivo"
+  formulas take exclamation marks regardless of the English full stop.
+- Writer kept: 85505330202053551 (second "Telvanni" dropped as redundant),
+  487814942695519454 ("la de los consejeros", distributive singular),
+  143436503739124 ("hazme el favor de", topic "Favor" preserved).
+
+Rules learned: English one-off misspellings of an NPC name follow the NPC
+record; optative formulas are exclaimed; agentless passives stay impersonal.
