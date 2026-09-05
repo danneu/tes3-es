@@ -1,0 +1,163 @@
+# Rulings for scripts/book_sections.py (ROADMAP pass 6, DECISIONS 44/49).
+# ruling: heading (sentence-case it) | title (write the Book name verbatim)
+#         | verse | name | skip (leave the line alone)
+id	line	ruling	replacement	why
+sc_GrandfatherFrost	La canción del Abuelo Escarcha	title	La canción del Abuelo Escarcha	the scroll's own name, whose name field was corrected in the same commit
+sc_GrandfatherFrost	Llega el Abuelo Escarcha	verse		refrain of the song
+sc_fjaldingnote	Heinlen el Pesado	name		signature, a personal epithet
+sc_jeleen	sacerdote del Culto Imperial, Fuerte Frostmoth	skip		signature; "Fuerte Frostmoth" is a cell name
+sc_unclesweetshare	Llega el Tío Repartedulces	verse		refrain of the song
+BookSkill_Acrobatics2	Lugar: La Ciudad Imperial, Cyrodiil	skip		dateline (DECISIONS 44)
+BookSkill_Acrobatics2	Fecha: 7 del Deshielo, 397 3E	skip		dateline (DECISIONS 44)
+BookSkill_Alchemy1	-- Nerris Gan, Editor	skip		byline (DECISIONS 44)
+BookSkill_Athletics4	Vivec les dijo, su Trino:	skip		a speech tag introducing the quoted sermon, not a heading
+BookSkill_Block1	Prometió entonces por el Templo y el Sagrado Tribunal	verse		a line of the sermon, not a heading
+BookSkill_Conjuration3	Gideon, Pantano Negro	skip		dateline (DECISIONS 44)
+BookSkill_Long Blade2	Gideon, Pantano Negro	skip		dateline (DECISIONS 44)
+BookSkill_Long Blade2	El Año Continúa en la Aurora del Sol	skip		colophon naming a month; month case is a books-batch question
+BookSkill_Mercantile3	El Mar Interior, Morrowind	skip		dateline (DECISIONS 44)
+BookSkill_Mysticism2	La Isla de Artaeum, Summerset	skip		dateline (DECISIONS 44)
+BookSkill_Mysticism2	Gilverdale, Bosque de Valen	skip		dateline (DECISIONS 44)
+BookSkill_Restoration4	Puerto-Helado, Inconsciencia	skip		dateline (DECISIONS 44)
+BookSkill_Restoration4	La Isla de Artaeum, Summerset	skip		dateline (DECISIONS 44)
+BookSkill_Sneak2	Paso Dorsza, Pantano Negro	skip		dateline (DECISIONS 44)
+BookSkill_Speechcraft3	Gideon, Pantano Negro	skip		dateline (DECISIONS 44)
+bk_A1_7_HuleeyaInformant	Estrella Cúspide y otros Encarnados en el pasado	skip		already converted; the row keeps the pass idempotent over "Estrella Cúspide"
+bk_AnnotatedAnuad	Los dwemer (los Profundos, a veces llamados enanos)	name		gloss list: the Anuad names of the peoples
+bk_AnnotatedAnuad	Los dunmer (los Oscuros o Malditos, los elfos oscuros)	name		gloss list: the Anuad names of the peoples
+bk_AnnotatedAnuad	Los bosmer (los Verdes o del Bosque, los elfos del bosque)	name		gloss list: the Anuad names of the peoples
+bk_ChildrensAnuad	Los dwemer (los Profundos, a veces llamados enanos)	name		gloss list: the Anuad names of the peoples
+bk_ChildrensAnuad	Los dunmer (los Oscuros o Malditos, los elfos oscuros)	name		gloss list: the Anuad names of the peoples
+bk_ChildrensAnuad	Los bosmer (los Verdes o del Bosque, los elfos del bosque)	name		gloss list: the Anuad names of the peoples
+bk_HomiliesOfBlessedAlmalexia	Sotha Sil y los scribs	skip		already converted; the row keeps the pass idempotent over "Sotha Sil"
+bk_PilgrimsPath	El Canal Puzle: el santuario de la cortesía	skip		already converted; the row keeps the pass idempotent over "Canal Puzle"
+bk_ShortHistoryMorrowind	[en el Distrito de Vvardenfell]	skip		editorial insert; "Distrito de Vvardenfell" is a place name
+bk_TalMarogKersResearches	Final de la Recolección, año 172 3E	skip		dateline (DECISIONS 44)
+bk_a1_1_packagedecoded	Secretario Personal del emperador	skip		byline
+bk_a2_2_dagoth_message	Mi Señor, Amigo, y Compañero	skip		salutation in the archaic register (hand: variety-keep)
+bk_bartendersguide	2 Partes de Sangre de Traidores	skip		list line: item names follow the glossary
+bk_bartendersguide	1 Parte de Corazón de daedra	skip		list line: item names follow the glossary
+bk_bartendersguide	1 Parte de Azúcar Lunar	skip		list line: item names follow the glossary
+bk_bartendersguide	5 Partes de Flin	skip		list line: item names follow the glossary
+bk_bartendersguide_01	2 Partes de Sangre de Traidores	skip		list line: item names follow the glossary
+bk_bartendersguide_01	1 Parte de Corazón de daedra	skip		list line: item names follow the glossary
+bk_bartendersguide_01	1 Parte de Azúcar Lunar	skip		list line: item names follow the glossary
+bk_bartendersguide_01	5 Partes de Flin	skip		list line: item names follow the glossary
+bk_clientlist	Fendryn Drelvi - Gema de alma grande, daedra (alguna)	skip		list line: item names follow the glossary
+bk_clientlist	Garas Seloth - Anillo, Misticismo	skip		list line: item names follow the glossary
+bk_clientlist	Fevyn Ralen - Espada Centella de Acero	skip		list line: item names follow the glossary
+bk_clientlist	Landa - Flechas de Centella Destructora (40)	skip		list line: item names follow the glossary
+bk_clientlist	Salver Lleran - Anillo de Fuego Salvaje (exquisito)	skip		list line: item names follow the glossary
+bk_clientlist	Tolmera Relenim - Gemas de alma mayores (10, vacías)	skip		list line: item names follow the glossary
+bk_contract_ralen	Espada Corta de Hierro (20)	skip		list line: item names follow the glossary
+bk_contract_ralen	Maza de Hierro (10)	skip		list line: item names follow the glossary
+bk_contract_ralen	Lanza de Hierro (15)	skip		list line: item names follow the glossary
+bk_contract_ralen	Hacha de Acero (10)	skip		list line: item names follow the glossary
+bk_contract_ralen	Daga de Acero (15)	skip		list line: item names follow the glossary
+bk_contract_ralen	Bastón de Acero (10)	skip		list line: item names follow the glossary
+bk_contract_ralen	Alabarda de Acero (15)	skip		list line: item names follow the glossary
+bk_contract_ralen	Espada Larga de Acero (10)	skip		list line: item names follow the glossary
+bk_firmament	El Guerrero	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	El Mago	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	El Ladrón	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	La Serpiente	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	La Doncella	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	El Corcel	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	El Lord	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	El Aprendiz	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	El Atronach	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	El Ritual	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	El Amante	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	La Sombra	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_firmament	La Torre	name		Birthsign name, kept capitalized (GUIDELINES, Names)
+bk_hospitality_papers	maestro Muthsera Angaredhel Lord-mago	skip		signature; "Lord-mago" keeps its capital (DECISIONS 46)
+bk_istunondescosmology	La Bahía Iliac	verse		a line of the song
+bk_istunondescosmology	Con la poco entusiasmada sociedad Occidental	verse		a line of the song
+bk_landdeed_hhrd	Rovone Arvel	name		a personal name
+bk_landdeedfake_hhrd	Rovone Arvel	name		a personal name
+bk_letterfromllaalam	Mercancías Duraderas - +15%	skip		list line: item names follow the glossary
+bk_letterfromllaalam	Productos de Papel - +6%	skip		list line: item names follow the glossary
+bk_letterfromllaalam2	Mercancías Duraderas - +15%	skip		list line: item names follow the glossary
+bk_letterfromllaalam2	Productos de Papel - +6%	skip		list line: item names follow the glossary
+bk_manyfacesmissinggod	El Dios Dragón y el Dios Ausente	skip		god epithets the whole record capitalizes (DECISIONS 46); a books-batch question
+bk_notefrombildren	Liquen Verde	skip		list line: item names follow the glossary
+bk_notefromferele	Liquen Verde	skip		list line: item names follow the glossary
+bk_pillowinvoice	Enviado: día 8 del Lucero del Alba, 426 3E	skip		dateline (DECISIONS 44)
+bk_redbook426	Año 426 de la Era imperial	skip		dateline (DECISIONS 44)
+bk_redbookofriddles	Los poetas conocen las almas de los Hombres	verse		a line of the riddle (hand: spell-nofix)
+bk_stronghold_c_hlaalu	Firma de Su Excelencia, duque de Vvardenfell	skip		"Su Excelencia" is a fixed treatment formula (DECISIONS 46)
+bk_stronghold_ld_hlaalu	Baren Alen, Tesorero de la Gran Casa Hlaalu	skip		byline
+bk_uleni's_papers	La maestra Muthsera dunmer-de-Muy-Lejos Lord mago	skip		signature; "Lord" keeps its capital (DECISIONS 46)
+bk_wherewereyoudragonbroke	Mehra Nabisi, dunmer, maestra Triuna del Nuevo Templo:	skip		speaker attribution; "Nuevo Templo" is an organization
+bk_wherewereyoudragonbroke	R'leyt-harhr, khajiita, Compasivo con el Crines:	skip		speaker attribution with a personal epithet
+bk_wherewereyoudragonbroke	Mannimarco, Dios de los Gusanos, los Nigromantes:	skip		speaker attribution; "Dios de los Gusanos" is a god epithet (DECISIONS 46)
+bk_ynglingletter	Canónigo Supremo Saryoni	skip		a letter's salutation, not a heading
+bookskill_conjuration5	Y el Corcel enviado, se une al acto	verse		a line of the poem
+bookskill_destruction1	ANARA:  Gracias, no, no tengo frío --	verse		a line of the play
+bookskill_destruction3	Un Fantasma	name		a dramatis personae entry
+bookskill_hand to hand4	Anterior Administrador de la Hacienda	skip		byline
+bookskill_light armor3	El primer hombre en la Sala	verse		a line of the song
+bookskill_light armor3	Había dejado al Lord de Gaer	verse		a line of the song; "Lord" keeps its capital (DECISIONS 46)
+bookskill_mercantile5	Lugar: Silvenar, Bosque de Valen	skip		dateline (DECISIONS 44)
+bookskill_mercantile5	Fecha: Día 13 del Ocaso del Sol, 397 3E	skip		dateline (DECISIONS 44)
+bk_playscript	ANARA:  No, gracias, no tengo frío --	verse		a line of the play (hand: spell-nofix)
+bk_a1_4_sharnsnotes	El Extraño	title		cited title of bk_a2_1_thestranger
+bk_a1_4_sharnsnotes	Profecías Perdidas	heading		section heading
+bk_a1_7_huleeyainformant	Estrella Cúspide y otros Encarnados en el Pasado	heading	Estrella Cúspide y otros Encarnados en el pasado	"Estrella Cúspide" is an Npc name
+bk_a1_7_huleeyainformant	La Historia de los ashlanders y el Culto Nerevarine	heading		section heading
+bk_alchemistsformulary	Recetas de Sanadores	heading		section heading
+bk_ancestorsandthedunmer	Los Fantasmas Caminan Entre Ellos	heading		section heading
+bk_artifacts_tamriel	El Azote Daedric	skip		"Daedric" is untranslated English; a books-batch fix
+bk_artifacts_tamriel	La Máscara de Vil Clávicus	heading	La máscara de Vil Clávicus	"Vil Clávicus" is the Daedric Prince's name
+bk_artifacts_tamriel	Malla Dragonbone	skip		"Dragonbone" is untranslated English; a books-batch fix
+bk_artifacts_tamriel	Medialuna Daedric	skip		"Daedric" is untranslated English; a books-batch fix
+bk_artifacts_tamriel	la Cota de malla del señor	heading	La cota de malla del señor	the heading opens with a lower-case article
+bk_bookoflifeandservice	El voto del Esqueleto	heading		section heading
+bk_bookoflifeandservice	La Voz del maestro	heading		section heading
+bk_briefhistoryofwood	La Madera es bonita	heading		section heading
+bk_briefhistoryofwood_01	La Madera es bonita	heading		section heading
+bk_clientlist	Pedidos Actuales	heading		section heading
+bk_fellowshiptemple	Vidas de los Santos	title		cited title of bk_LivesOfTheSaints
+bk_fivesongsofkingwulfharth	La Oda Secreta de Wulfharth Rey de las Cenizas	heading		song heading
+bk_fivesongsofkingwulfharth	La Verdad en la Montaña Roja	heading		song heading
+bk_guide_to_ald_ruhn	Distritos Principales de Ald'ruhn	heading		section heading
+bk_homiliesofblessedalmalexia	Sotha Sil y los Scribs	heading	Sotha Sil y los scribs	section heading; Sotha Sil is a god name
+bk_landdeed_hhrd	Firma del Comprador	heading		form label
+bk_landdeed_hhrd	Firma del Vendedor	heading		form label
+bk_landdeedfake_hhrd	Firma del Vendedor	heading		form label
+bk_overviewofgodsandworship	Nota del Editor:	heading		section heading
+bk_pilgrimspath	El Canal Puzle: El Santuario de la Cortesía	heading	El Canal Puzle: el santuario de la cortesía	"Canal Puzle" is a cell name
+bk_pillowinvoice	Suministro imperial de Ropa de Cama	heading		invoice heading
+bk_postingofthehunt	Artículo sobre la Caza	title		the book's own name
+bk_realnerevar	El Auténtico Nerevar	title		the book's own name
+bk_redorancookingsecrets	Carne de Cangrejo y Scuttle	heading		recipe heading
+bk_redorancookingsecrets	El Sabueso y la Rata	heading		recipe heading
+bk_saryonisermonsmanuscript	La Gracia del Valor	heading		section heading
+bk_saryonissermons	La Gracia del Valor	heading		section heading
+bk_seydaneentaxrecord	Registro de Impuestos	title		the book's own name
+bk_stronghold_c_hlaalu	Firma del Vasallo	heading		form label
+bk_v_hlaaluprison	Prisioneros actualmente encerrados en las Prisiones Hlaalu:	heading		section heading
+bookskill_alchemy1	Nota del Editor:	heading		section heading
+bookskill_armorer4	La Sagrada Escritura de la Ciudad:	heading		scripture heading opening the sermon
+bookskill_armorer5	La Sagrada Escritura de los Números:	heading		scripture heading opening the sermon
+bookskill_athletics1	Nota del Editor:	heading		section heading (hand: skip list)
+bookskill_block5	La Escritura Sagrada de la Maza, Primero:	heading		scripture heading opening the sermon
+bookskill_destruction1	Personajes del Drama	heading		section heading
+bookskill_destruction3	Escenario: Bosque élfico	heading		stage direction heading
+bookskill_destruction3	Personajes del Drama	heading		section heading
+bookskill_hand to hand3	Las Cartas de Charwich y Koniinge, Libro II	heading		volume heading
+bookskill_light armor3	Estribillo de las Mujeres:	heading		structural label of the song
+bookskill_light armor3	Estribillo de los Hombres	heading		structural label of the song
+bookskill_light armor3	Estribillo de los Hombres:	heading		structural label of the song
+bookskill_light armor3	Estrofa de las Mujeres I:	heading		structural label of the song
+bookskill_light armor3	Estrofa de las Mujeres II:	heading		structural label of the song
+bookskill_light armor3	Estrofa de las Mujeres III:	heading		structural label of the song
+bookskill_light armor3	Estrofa de las Mujeres IV	heading		structural label of the song
+bookskill_light armor3	Estrofa de los Hombres I:	heading		structural label of the song
+bookskill_light armor3	Estrofa de los Hombres II:	heading		structural label of the song
+bookskill_light armor3	Estrofa de los Hombres III:	heading		structural label of the song
+bookskill_light armor4	La Sagrada Escritura de la Rueda, Primero:	heading		scripture heading opening the sermon
+bookskill_long blade5	La Sagrada Escritura de la Espada, Primero:	heading		scripture heading opening the sermon
+bookskill_mysticism5	Las Cartas de Charwich y Koniinge, Libro III	heading		volume heading (hand: spell-nofix)
+bookskill_speechcraft5	La Sagrada Escritura de la Palabra, Primero:	heading		scripture heading opening the sermon
+sc_unclesweetshare	La canción de Tío Repartedulces	title	La canción del Tío Repartedulces	the scroll's own name, whose name field was corrected in the same commit

@@ -162,8 +162,12 @@ def name_protect(name):
     ms=list(WORD.finditer(name))
     return {m.group(0) for m in ms[1:] if m.group(0)[:1].isupper()}
 
-def convert(line,protect,attested):
-    spans=[]
+def convert(line,protect,attested,extra_spans=()):
+    """Sentence-case one heading line.
+
+    `extra_spans` are (start,end) ranges of `line` that must not be touched,
+    which lets a caller pass a raw segment with its inline tags marked."""
+    spans=list(extra_spans)
     for p in PHRASES:
         st=0
         while True:
@@ -172,6 +176,8 @@ def convert(line,protect,attested):
             spans.append((i,i+len(p))); st=i+1
     out=[];last=0;first=True
     for m in WORD.finditer(line):
+        if any(s<=m.start() and m.end()<=e for s,e in extra_spans):
+            continue                       # inside a tag: not text at all
         out.append(line[last:m.start()]); last=m.end(); w=m.group(0); lw=w.lower()
         inphrase=any(s<=m.start() and m.end()<=e for s,e in spans)
         if first or w.isupper() or any(c.isupper() for c in w[1:]) or inphrase:
