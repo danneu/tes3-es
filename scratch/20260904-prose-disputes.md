@@ -396,3 +396,31 @@ Decided by the orchestrator. Verifier taken in six, writer kept in three.
 
 Rules learned: English one-off misspellings of an NPC name follow the NPC
 record; optative formulas are exclaimed; agentless passives stay impersonal.
+
+## Run 10 (mw-quest-043..056): 384 accepted, 13 corrected, 8 disputed
+
+Decided by the orchestrator. Verifier taken in six, writer kept in two.
+
+- 7984216862523425252, 16394263252537418400 "las órdenes": the topic id
+  "Ordenes" lacked its accent, which forced the misspelling on ~245 lines.
+  Topics renamed "Órdenes" and "órdenes selladas"; the noun swept corpus-wide
+  (verb forms "me ordenes", "lo ordenes" kept). DECISIONS 54.
+- 2010118207227512960 and its stronghold siblings: "etapa", the word the
+  HR_Stronghold journal already uses; "fase" swept in the four batch lines.
+- 100193709154894506 "guarnecerla": "guarnecer" is the common verb;
+  "guarnicionar" (16 forms) swept to it corpus-wide. The noun "guarnición"
+  is untouched.
+- 1138929022218922964 "Encárgate del joven noble": the usual homicidal
+  euphemism; "prescinde de" reads as doing without him.
+- 17669191692911415784 "lo estoy buscando": andar+gerundio is too colloquial
+  for Dratha; a true progressive keeps estar.
+- 16221100422236614099 "Consulta con los demás vocales": "prueba suerte" adds
+  chance the English lacks; the "prueba" and "suerte" links were incidental
+  (applied with --force). Three sibling "Check with" lines in the recados
+  topic fixed the same way.
+- Writer kept: 573921062895019982 (the Mouth/mouth pun is lost; "voz" would
+  invent one), and the Ordenes pair until the rename, above.
+
+Rules learned: a misspelled topic id is fixed with rename_topic.py, never
+propagated; an accidental topic link never outranks fidelity (apply with
+--force and note it); quest-internal terms follow the journal entry.
