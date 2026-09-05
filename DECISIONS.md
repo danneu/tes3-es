@@ -454,3 +454,9 @@ Context: the run 17 review found that the Spanish journal FG_AlofsFarm has four 
 Decision: the id chain is restored to the English one. The index-10 record takes its true id 33331678365682641; a new record 53567799791415 at index 15 is inserted with a fresh translation and the prev/next links of the English; the index-30 record's prev_id follows. This is a structural fix, kept in its own commit so it is easy to audit.
 Consequences: one file, `31_Dialogue/0413_FG_AlofsFarm.json`; `just typecheck` and `just build` confirm the chain.
 Status: applied.
+
+## 62. Greeting sweeps: "se ha alzado", "sentencia", the caravaners' "O si" (2026-09-05)
+Context: pass 6 run 18 rewrote the 54 greeting units of Morrowind (1357 accepted, 98 corrected, 49 disputed; the review is in `scratch/20260904-prose-disputes.md`). Three of its decisions reach identical twins outside the batch.
+Decision: (1) The Dagoth greeting "The Sixth House has risen" is "La Sexta Casa se ha alzado" (47 twins; "ha emergido" was a calque of the surface sense). (2) In the same twin set "the verdict is death" is "su sentencia es la muerte" (15 twins); a verdict that kills is a sentence in Spanish. (3) The caravaners' greetings list alternatives with a repeated English "Or"; that is content, so the Spanish repeats "O si", not "Y si" (3 occurrences in two records). (4) Three greetings drop an accidental topic link to keep fidelity: "oportunidades" (Vistha-Kai, "take your chances with me" is "arriesgarte conmigo"), and the feminine "esclava" and "patrona" where the speaker is a woman, applied with `--force` under entry 54.
+Consequences: one sweep script in the run 18 commit; no glossary change.
+Status: applied.

@@ -673,3 +673,156 @@ Rules learned: a cited item name follows its Clothing/Misc record's name field
 the way a cell or book name does; a journal entry is never hyperlinked, so a
 singular topic id does not force ungrammatical number in one; where the English
 says "gold" the Spanish says "de oro" and "draques" is reserved for "drake".
+
+## Run 18 (mw-greeting-01..54): 1357 accepted, 98 corrected, 49 disputed
+
+Decided by the orchestrator. Verifier taken in thirty-one, writer kept in
+eighteen. Chunks 49 and 52 lost their dispute reports; their notes were
+scanned and record no unresolved disagreement. Chunk 53 is reviewed
+separately.
+
+- 12153204811192127890 "arriesgarte conmigo": run 2 (disputes 10-11) already
+  settled this line's two twins that way; "oportunidades" is an incidental
+  link ("chances", not "opportunities"), so apply with --force.
+- 2803715265865726842 "Ay, qué lástima.": "Oh, dear" is mock pity, and
+  "Vaya, vaya" doubles a word the English does not.
+- 24782174232583331520 "No eres interesante.": "Nada interesante" reads as
+  "nothing interesting here"; the English aims the verdict at the player, and
+  it repeats the clause itself.
+- 2526318491142119756, 545325463627930906 "¿Dónde está este lugar?": the ash
+  zombie's question is as disoriented in English as in Spanish (deliberate
+  flavor); the writer also swapped a comma for an ellipsis with no warrant.
+- 53842651108524245 "contraer una enfermedad común de algún tipo": a generic
+  disease notice; "agarrar" drops the register and the brief asks for the word
+  every dialect knows first.
+- 2946213762062124311 "Parece sentir afinidad": brief 5, and Sirilonwe is
+  named in the sentence before.
+- 234062858210319067 "Déjame salir de aquí.": the collocation for "let me
+  outta here".
+- 1346231224140344550 "Lo cual ocurre casi siempre.": a sentence-initial "Que"
+  with no antecedent is not the Hlaalu steward's register.
+- 10575313451653717284 "¡Muévete!": "¡Andando!" leans peninsular and the
+  writer used "¡Muévete!" for the twin "Get going!".
+- 3129422684258721217 "su hospitalidad siempre está a disposición de los
+  viajeros": "hospitalidad abierta" is not a Spanish collocation, and the
+  echo of "abierta" reads as a slip, not as the English open-handed pun.
+- 28163300022327818228 "Parece que hoy hace algo de frío, ¿verdad?": "Seems"
+  is a second hedge the English carries and Spanish keeps naturally.
+- 1341589332622117393 "Es un hechicero temible, pero además lleva una espada
+  mortífera.": the English "but he also carries" only adds to a danger
+  already named, and Llaren Terano is in fact a high-level sorcerer.
+- 30469265751936423198 "Lárgate. Ahora mismo.": "Ya te lo dije ... Ya." is a
+  reading stumble and the same speaker's other line already says "Ahora
+  mismo.".
+- 2647830024823227260, 93911819622916161 and the five other twins
+  (8849190131515611309, 1337032320136417008, 440925581111718415,
+  2638925987740827613, 709011187276459990): the seven records were unified on
+  "Hola de nuevo, %PCRank %PCName. ¿Se trata de mi oficio? ¿O vienes por un
+  pequeño consejo? ¿O por las tradiciones de Morrowind? ¿O por los últimos
+  rumores?". Two chunks had written them differently (run 11 rule); the
+  English distinguishes "Is this about" from "are you here for" and repeats
+  "Or" on every item of the menu.
+- 1329724492313056520 and its six twins "Oh, está bien. Si insistes...": one
+  "Oh," in a paragraph is inside the quota, it carries the grudging tone of
+  "Oh, all right", and an earlier verified batch made the same call.
+- 2990557852009014252 "Si necesitas ayuda, pídela.": the English is a parallel
+  conditional and the upstream had no calque to fix.
+- 472524071665228597 "Concédeme el favor de tu pregunta, peregrino.": the
+  English is courtly and "hazme el favor de" carries exasperation in Mexican
+  usage; the topic "favor" survives either way.
+- 203662833221211623 "capital mundial de la malaria": a common noun in
+  Spanish, and the topic link is case-insensitive, so nothing is lost.
+- 93157056201147893 "[La esclava mira al suelo...]": Falura Llervu is a woman
+  and a gender slip is a mechanical error GUIDELINES fixes wherever it sits;
+  the topic "esclavo" is reachable from dozens of other lines. Apply with
+  --force.
+- 213551242822833462 "es nuestra patrona": Dratha is female, and the writer's
+  own sibling greeting 2430081702165419991 already says "patrona", so the
+  "patrón" link is lost in the parallel line anyway. Apply with --force.
+- 2029221758321562073 "Si buscas a alguien en particular": "andar tras
+  alguien" adds a pursuit the English does not carry, and the other six
+  caravaner and shipmaster greetings all use "Si buscas a alguien en
+  particular".
+- 31677139081450730413 "O, si acabas de llegar a Gnisis": the caravaner is
+  listing alternatives and the English opens each with "Or"; "Y" flattens
+  the menu.
+- 103253162175263760 "tienes que hacerme un favor": the five sibling lines of
+  the same template (Gnisis, Balmora, Ald'ruhn) already read that way and read
+  well (run 11 rule).
+- 20099115652559013257 "estás por zarpar": "outward bound" is rendered
+  "zarpar" in the Ebonheart greeting of the same family.
+- 291593461020615455 "donde están el Castillo Ebonheart ... y sede del
+  gobierno imperial aquí en Vvardenfell": the English separates "home of"
+  from "seat of", a castle and a fort are not a "sede", and "here on
+  Vvardenfell" was being dropped.
+- 840531570213545191 "Bueno, extranjero": brief 8 maps an opening "Well," to
+  "Bueno,"; the surprise reading belongs to the content, not to the marker.
+- 2101930122317927511 "¿Te ofrecí contarte...?": the English asks a plain
+  question; the negative interrogative presupposes the offer was made.
+- 20190297191792715473 "quizá pueda decírtelo": the writer invented "dónde
+  encontrarlo", which the English does not say.
+- 218651465893214764 "¿Tienes alguna pregunta para mí?": the English is
+  present and the filter is a first encounter.
+
+Writer kept: 8324199972553515186 and 2143621465335213335 (Bugdul's orc pidgin
+is deliberate flavor and survives in shape); 1597649523088514567 and its twin
+17177102673117730664 ("¿Te echas un baile conmigo?" keeps the dance/brawl
+euphemism the neighbouring Ald Daedroth greeting sets up with "the dance");
+18401181952688331057 ("el sin vida" in the third person, run 13 rule);
+1733929112492813003 ("sobrecargo", the corpus term in some fifteen records;
+owner call below); 16827207742654928769 (writer and verifier agreed on "se ha
+alzado"; see the sweep); 6404234940546818 ("saqueador" keeps the raider sense
+of "reaver" that "lobo de mar" throws away, and the speaker's other line is
+not a twin); 444517209231358950 ("tú mataste a mi padre": the fronted pronoun
+is the accusation's stress, run 1 rule); 2446115673121142750 ("consultar tu
+ascenso"); 21032743266676044 ("amigo" reads with an edge in context;
+"amiguito" is more marked than "mister"); 5192583458296353 ("rico" is the
+mining term for ore grade and matches the twins about the richest deposits);
+14314110052492824030 and 219413552320024900 (the article in the appositive,
+as the other shipmaster greetings of the batch have it); 32016195263103932021
+("házmelo saber": "saber" is a topic id, the same call chunk 49 made for
+3014915226272654529, and the verifier's paraphrase drifts from "if I can be
+of help"); 1783263721252911143, 13791202141587431247, 52608667322866
+("forastero"; owner call below).
+
+Owner calls:
+
+1. The vocative "stranger". The run rendered it "forastero" in about a dozen
+   greetings (chunks 36, 39, 43, 49 and 52 all did it independently), and
+   "forastero" keeps "stranger" apart from the protected topic "extranjero"
+   (Outlander), which is the reason it reads better. But the corpus is 98
+   vocative "extraño" against 41 "forastero" and glossary.tsv has no row.
+   Recommendation: adopt "forastero" for the vocative "stranger", add the
+   glossary row and a DECISIONS entry, and sweep the remaining "extraño"
+   vocatives in a pass of their own. Rejected: reverting the batch to
+   "extraño", which is the calque and collides with "extranjero".
+2. "steward" (1733929112492813003 and some fifteen more). The corpus says
+   "sobrecargo", which for a Mexican reader is a flight attendant or a ship's
+   purser, not a household or faction officer; the corpus already splits
+   (Almalexia's Chief Steward is "Administrador") and glossary.tsv has no row.
+   Recommendation: glossary row Steward -> "administrador/administradora",
+   swept over the fifteen records at once. Rejected: keeping "sobrecargo",
+   which is what the corpus has but misreads outside a ship.
+
+Sweeps to run with this run's commit:
+
+- "La Sexta Casa ha emergido" -> "La Sexta Casa se ha alzado" in the 47
+  records the batches did not touch (56 of the 58 occurrences are in
+  `31_Dialogue/2859_Greeting_1.json`), and "su veredicto es la muerte" ->
+  "su sentencia es la muerte" in the 15 remaining occurrences, so the
+  Dagoth twin set stays one text.
+- 240685064921014667 (the Gnisis caravaner's other greeting): "Y si acabas de
+  llegar a Gnisis" -> "O si acabas de llegar a Gnisis" and "Y si quieres dar
+  con alguien en particular" -> "O si quieres dar con alguien en particular",
+  the same "Or" ruling as 31677139081450730413.
+- 2029221758321562073 (Molag Mar caravaner): "Y si acabas de llegar a Molag
+  Mar" -> "O si acabas de llegar a Molag Mar", same ruling.
+- Two decisions need `--force` on the link check: 12153204811192127890
+  ("oportunidades"), 93157056201147893 ("esclavo") and 213551242822833462
+  ("patrón").
+
+Rules learned: broken-grammar NPC speech (orc pidgin) is deliberate flavor and
+is mirrored in shape, like the Khajiit and Argonian tics; when an English
+sentence lists alternatives with a repeated "Or", the disjunction is content
+and survives in Spanish; a gender slip beats a topic link, the same way an
+accidental link never outranks fidelity.
