@@ -108,3 +108,26 @@ Totals: 342 accepted, 37 corrected, 11 disputed. Writer 2, verifier 9.
     avoiding the "holy crusade" garden path.
 
 Rules learned: Opus writes from now on (DECISIONS 51).
+
+## Run 4: Morrowind main quest, units mw-mq-43 to mw-mq-56
+
+Totals: 322 accepted, 14 corrected, 10 disputed. Writer 4, verifier 5,
+one unified across chunks.
+
+1. 1488119611215042111 Sinnammu "Or is there something else you want?": V
+   present tense; the wise woman does not use the shop-counter imperfect.
+2. 71415390368517676 "It is the Madstone.": V, literal; W invented a
+   causal explanation.
+3. 267775512220712783 "you're all heretics": W "todos ustedes son unos
+   herejes", a real plural, the player among the believers.
+4. 2835389051537227090 "here in Tel Aruhn": V "aquí en Tel Aruhn".
+5. 1821411532332019224 "esclavo" protected: W keeps the apposition.
+6. 139611649037347607 "then I shall name you": V, no emphatic "sí".
+7, 9. The six twins "The four tribes have named you Nerevarine": one
+   wording across the four chunks, "Has cumplido" and "todos" (the tribes
+   as peoples, as the corpus treats them).
+8. 23585283422667725 "this fine young woman": W "buena muchacha".
+10. 975823041267726206 "Corazón de fuego de Sanit-Kil": W, prose follows
+    the name field (DECISIONS 49); the nine prose occurrences that still
+    read "Corazón de Fuego" are swept (the table only lists Sanit-Kil). The
+    Tribunal cell "Salón de Corazón de Fuego" is a different name and stays.
