@@ -274,7 +274,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "El culto se encuentra allí. Sólo sé que Ihinipalit está en algún sitio bajo el Cantón de San Delyn. Ve allí con fuego en tus ojos y tu corazón. Lleva la justicia del Templo al líder de este culto, Bjadmund. Desearía poder acompañarte, %PCRank %PCName, pero no puedo. No obstante, puedo ofrecerte estos pergaminos.",
+    "text": "El culto se encuentra allí. Solo sé que Ihinipalit está en algún sitio bajo el Cantón de San Delyn. Ve allí con fuego en tus ojos y tu corazón. Lleva la justicia del Templo al líder de este culto, Bjadmund. Desearía poder acompañarte, %PCRank %PCName, pero no puedo. No obstante, puedo ofrecerte estos pergaminos.",
     "filters": [
       {
         "index": 0,
@@ -310,7 +310,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "El culto se encuentra allí. Sólo sé que Ihinipalit está en algún sitio bajo el Cantón de San Delyn. Ve allí con fuego en tus ojos y tu corazón. Lleva la justicia del Templo al líder de este culto, Bjadmund. Desearía poder acompañarte, %PCRank %PCName, pero no puedo. No obstante, puedo ofrecerte estos pergaminos. Este lugar alberga tanto peligro como Ald Sotha. No creía que estuvieses preparado, pero estaba equivocado. Espero que me sorprendas y vuelvas ileso de Ihinipalit también.",
+    "text": "El culto se encuentra allí. Solo sé que Ihinipalit está en algún sitio bajo el Cantón de San Delyn. Ve allí con fuego en tus ojos y tu corazón. Lleva la justicia del Templo al líder de este culto, Bjadmund. Desearía poder acompañarte, %PCRank %PCName, pero no puedo. No obstante, puedo ofrecerte estos pergaminos. Este lugar alberga tanto peligro como Ald Sotha. No creía que estuvieses preparado, pero estaba equivocado. Espero que me sorprendas y vuelvas ileso de Ihinipalit también.",
     "filters": [],
     "script_text": "Journal TT_StAralor 10\r\nPlayer->AddItem \"sc_hellfire\" 2\r\nPlayer->AddItem \"sc_elementalburstfire\" 2\r\nPlayer->AddItem \"sc_fifthbarrier\" 2"
   }
