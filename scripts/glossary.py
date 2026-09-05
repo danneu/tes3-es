@@ -8,12 +8,22 @@ Usage:
         Only the `name` and `rank_names` fields are considered.
 
     glossary.py check <glossary.tsv> <aligned.tsv> [<prose-ok.tsv>]
+                      [--reserved <reserved.tsv>]
         Report fields whose English text contains a glossary term (whole
         words, case-insensitive) but whose Spanish text contains neither the
         canonical form nor an allowed variant. Output is TSV:
         type, id, field, term, expected, en, es.
 
-        Rows listed in <prose-ok.tsv> are not reported. The default is
+        Also report the other direction, for the words <reserved.tsv> keeps
+        for one English term: fields whose Spanish text contains a reserved
+        word (any listed inflection, whole words, case-insensitive) while the
+        English text names neither the reserving term nor a variant of it.
+        Those rows have the same shape, with the reserved Spanish word in the
+        `term` column and the English term it requires in `expected`. The
+        default file is `reserved.tsv` beside <glossary.tsv>; it is optional.
+
+        Rows listed in <prose-ok.tsv> are not reported, reserved rows too (by
+        the reserved Spanish word in the term column). The default is
         `prose-ok.tsv` beside <glossary.tsv>; it is optional. Exceptions that
         matched nothing are counted on stderr, so a stale one shows up.
 
@@ -52,6 +62,14 @@ glossary does not cover, so the Spanish is right without the decided word:
 required and says which sense it is. Only `check` reads this file; the name
 side of the glossary is untouched, so an exception can never let a wrong item
 name through. Term matching folds case and accents, like the glossary itself.
+
+Reserved-word table for `check` (TSV, `#` comments allowed):
+    es<TAB>es variants<TAB>en<TAB>en variants<TAB>notes
+One row per Spanish word the translation spends on a single English term, so
+using it for anything else is an error: "forastero" is reserved for
+"outlander", and a line calling a plain stranger a forastero is reported. Both
+variant columns are `|`-separated; matching folds case and accents on both
+sides, like the glossary itself.
 
 Retired-word table for `fix` (TSV, `#` comments allowed):
     en term<TAB>retired Spanish<TAB>replacement<TAB>notes
@@ -159,27 +177,68 @@ def read_prose_ok(path):
     return allowed
 
 
-def check(glossary, aligned, prose_ok=None):
+def split_forms(head, variants):
+    """[head] plus the `|`-separated variants, blanks dropped."""
+    return [head] + [v.strip() for v in variants.split("|") if v.strip()]
+
+
+def read_reserved(path):
+    """[(es, en, [es regex], [en regex])] of Spanish words kept for one term."""
+    rows = []
+    if not path or not os.path.exists(path):
+        return rows
+    with open(path, encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            line = line.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            while len(parts) < 5:
+                parts.append("")
+            es, es_variants, en, en_variants, _ = (p.strip() for p in parts[:5])
+            if not es or not en:
+                sys.exit(f"{path}:{lineno}: need es<TAB>es variants<TAB>en"
+                         "<TAB>en variants<TAB>notes")
+            rows.append((es, en,
+                         [word_re(x) for x in split_forms(es, es_variants)],
+                         [word_re(x) for x in split_forms(en, en_variants)]))
+    return rows
+
+
+def check(glossary, aligned, prose_ok=None, reserved=None):
+    beside = os.path.dirname(glossary) or "."
     if prose_ok is None:
-        prose_ok = os.path.join(os.path.dirname(glossary) or ".", "prose-ok.tsv")
+        prose_ok = os.path.join(beside, "prose-ok.tsv")
+    if reserved is None:
+        reserved = os.path.join(beside, "reserved.tsv")
     entries = read_glossary(glossary)
     allowed = read_prose_ok(prose_ok)
     used = set()
     compiled = [(en, es, word_re(en), res) for en, es, _, res, _ in entries]
-    n = 0
+    kept = read_reserved(reserved)
+    n = r = 0
+
+    def report(row, term, expected):
+        key = (row["type"], row["id"], row["field"], fold(term))
+        if key in allowed:
+            used.add(key)
+            return False
+        print("\t".join([row["type"], row["id"], row["field"], term, expected,
+                         row["en"][:80], row["es"][:80]]))
+        return True
+
     for row in read_aligned(aligned):
         en_f, es_f = fold(unescape(row["en"])), fold(unescape(row["es"]))
         for en, es, en_re, forms in compiled:
             if en_re.search(en_f) and not any(f.search(es_f) for f in forms):
-                key = (row["type"], row["id"], row["field"], fold(en))
-                if key in allowed:
-                    used.add(key)
-                    continue
-                print("\t".join([row["type"], row["id"], row["field"], en, es,
-                                 row["en"][:80], row["es"][:80]]))
-                n += 1
+                n += report(row, en, es)
+        for es, en, es_forms, en_forms in kept:
+            if (any(f.search(es_f) for f in es_forms)
+                    and not any(f.search(en_f) for f in en_forms)):
+                r += report(row, es, en)
     stale = len(allowed) - len(used)
-    print(f"check: {n} divergences, {len(used)} allowed by {prose_ok}"
+    print(f"check: {n} divergences, {r} reserved-word misuses, "
+          f"{len(used)} allowed by {prose_ok}"
           + (f", {stale} stale" if stale else ""), file=sys.stderr)
 
 
@@ -306,8 +365,16 @@ def fix(glossary, aligned, src_dirs, map_path=None, dry=False):
 def main(argv):
     if len(argv) >= 3 and argv[1] == "candidates":
         candidates(argv[2], int(argv[3]) if len(argv) > 3 else 2)
-    elif len(argv) in (4, 5) and argv[1] == "check":
-        check(argv[2], argv[3], argv[4] if len(argv) == 5 else None)
+    elif len(argv) >= 4 and argv[1] == "check":
+        argv = list(argv)
+        res_path = None
+        if "--reserved" in argv:
+            i = argv.index("--reserved")
+            res_path = argv[i + 1]
+            del argv[i:i + 2]
+        if len(argv) not in (4, 5):
+            sys.exit(__doc__)
+        check(argv[2], argv[3], argv[4] if len(argv) == 5 else None, res_path)
     elif len(argv) >= 5 and argv[1] == "fix":
         argv = list(argv)
         dry = "--dry-run" in argv

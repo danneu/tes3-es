@@ -1,0 +1,29 @@
+# Spanish words reserved for one English term.
+#
+# The glossary is checked one way: when the English says X, the Spanish must
+# say Y. This file checks the other way: when the Spanish says Y, the English
+# must say X. A reserved word is one the translation has spent on a single
+# English term, so using it for anything else steals it -- "forastero" is the
+# Dunmer word for an outlander, and a line that calls a plain stranger a
+# forastero blunts it.
+#
+# Format: TSV, five columns, one entry per line. Lines starting with `#` are
+# comments. Consumed by `scripts/glossary.py check` (see its docstring).
+#
+#   1. es          The reserved Spanish word, in its base form.
+#   2. es_variants `|`-separated list of its other inflections (gender and
+#                  number). All of them, base included, are matched whole-word
+#                  and case-insensitively, folding accents, against the
+#                  Spanish side of the aligned table.
+#   3. en          The English term the word is reserved for. A row is
+#                  reported unless the English side contains it.
+#   4. en_variants `|`-separated list of other English forms that satisfy the
+#                  requirement (plurals, spelling variants).
+#   5. notes       Short English note saying why the word is reserved.
+#
+# The check runs over every field of the aligned table, prose as well as
+# names. A reviewed exception goes in `prose-ok.tsv` with the reserved Spanish
+# word in its term column, and is suppressed like any other.
+#
+# es	es_variants	en	en_variants	notes
+forastero	forastera|forasteros|forasteras	outlander	outlanders	Reserved for the Dunmer word for a non-Dunmer; a plain stranger is a desconocido or an extraño.

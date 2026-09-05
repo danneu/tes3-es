@@ -63,6 +63,12 @@ is free-form text for people, not something the scripts read. Notes live only in
     python3 scripts/sentence_case.py --demonyms src/*/   # names: Title Case -> sentence case
     python3 scripts/demonyms.py src/*/                   # prose: demonyms to lower case
 
+`reserved.tsv` runs the glossary check the other way: it lists Spanish words
+spent on a single English term, and `just lint` reports any field whose Spanish
+uses one (any listed inflection, whole-word) while its English does not name
+that term. "forastero" is reserved for "outlander"; accepted cases go in
+`prose-ok.tsv` with the Spanish word in the term column.
+
 `nix develop -c just topic-collisions` reports dialogue lines that
 accidentally hyperlink a topic: the engine links a topic id wherever it
 occurs whole-word, case-insensitively, in a line whose speaker answers that
