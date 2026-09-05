@@ -72,7 +72,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Incluso si consigues que los consejeros estén de tu parte, los vetaré. Preferiría morir que ver deshonrada  la Casa Redoran por un forastero.",
+    "text": "Aunque pongas a los consejeros de tu parte, los vetaré. Antes muerto que ver a un forastero deshonrar la Casa Redoran.",
     "filters": [],
     "script_text": ""
   },
@@ -132,7 +132,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Los consejeros Redoran están entre los más distinguidos y honorables dunmer de Morrowind. Aquí. Quizás te gustaría revisar una edición reciente del Libro Rojo de la Gran Casa Redoran. Enumera a los actuales consejeros Redoran y sus residencias.",
+    "text": "Los consejeros Redoran están entre los dunmer más distinguidos y honorables de Morrowind. Toma. Quizá quieras hojear una edición reciente del Libro Rojo de la Gran Casa Redoran. Enumera a los consejeros Redoran actuales y sus residencias.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
   },
@@ -156,7 +156,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has asesinado a uno de los consejeros Redoran. No te prestaré ayuda alguna.",
+    "text": "Has asesinado a uno de los consejeros Redoran. No pienso darte ninguna ayuda.",
     "filters": [
       {
         "index": 0,
@@ -228,7 +228,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Actualmente los consejeros Redoran somos yo mismo, Athyn Sarethi, el maestro supremo Bolvyn Venim, Garisa Llethri, Hlaren Ramoran, Brara Morvayn y Miner Arobar. Por favor toma esta copia del Libro Rojo. Enumera cada uno de los consejeros y dónde residen actualmente.",
+    "text": "Ahora mismo los consejeros Redoran somos yo, Athyn Sarethi, el maestro supremo Bolvyn Venim, Garisa Llethri, Hlaren Ramoran, Brara Morvayn y Miner Arobar. Por favor, toma esta copia del Libro Rojo. En ella figuran todos los consejeros y dónde residen ahora.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
   },
@@ -288,7 +288,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una edición reciente del Libro Rojo de la Gran Casa Redoran. Enumera a los actuales consejeros Redoran y sus residencias.",
+    "text": "Aquí tienes una edición reciente del Libro Rojo de la Gran Casa Redoran. Enumera a los consejeros Redoran actuales y sus residencias.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
   }

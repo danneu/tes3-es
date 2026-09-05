@@ -288,7 +288,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Elethus Tobor debía dinero a la Camonna Tong por deudas de juego. Es muy pobre y probablemente no puede pagar el dinero. Si quieres completar este contrato tendrás que matarlo o pagar tú mismo la deuda.",
+    "text": "Elethus Tobor le debía dinero a la Camonna Tong por deudas de juego. Es muy pobre y seguramente no puede pagar. Si quieres cumplir este contrato, tendrás que matarlo o pagar tú la deuda.",
     "filters": [],
     "script_text": ""
   },
@@ -467,7 +467,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado y no tengo que hablar contigo.",
+    "text": "Te expulsaron y no tengo por qué hablar contigo.",
     "filters": [
       {
         "index": 0,
@@ -539,7 +539,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Parece que está todo. Buen trabajo, %PCName. Toma, quédate la mitad.",
+    "text": "Parece que está todo. Buen trabajo, %PCName. Toma, quédate con la mitad.",
     "filters": [
       {
         "index": 0,
@@ -575,7 +575,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Entonces ve a conseguirlos, %PCRank o nunca serás %NextPCRank.",
+    "text": "Entonces ve por el dinero, %PCRank, o nunca llegarás a %NextPCRank.",
     "filters": [
       {
         "index": 0,
@@ -896,7 +896,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "De acuerdo, me has convencido. Aquí tienes 200 de oro. Tómalos y dile a esos matones que me dejen en paz.",
+    "text": "De acuerdo, me convenciste. Aquí tienes los 200 de oro. Tómalos y diles a esos matones que me dejen en paz.",
     "filters": [],
     "script_text": "Journal FG_DeseleDebt 70\r\nPlayer->AddItem Gold_001 200"
   },
@@ -920,7 +920,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Trato de llevar un negocio respetable y la Camonna Tong sigue pidiéndome este dinero \"para mi seguridad.\" ¿Para qué es realmente? Para mantenerme a salvo de los secuaces de Orvas Dren, para eso es, y no voy a pagar.",
+    "text": "Trato de llevar un negocio respetable y la Camonna Tong no deja de pedirme este dinero \"para mi seguridad\". ¿Para qué es en realidad? Para protegerme de los matones de Orvas Dren, para eso, y no pienso pagarlo.",
     "filters": [],
     "script_text": ""
   },
@@ -944,7 +944,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No veo por qué es asunto tuyo. No me gusta conversar de estas cosas con mi amigos, mucho menos con alguien que apenas conozco.",
+    "text": "No veo por qué es asunto tuyo. No me gusta hablar de estas cosas ni con mis amigos, mucho menos con alguien a quien apenas conozco.",
     "filters": [],
     "script_text": ""
   },
@@ -968,7 +968,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado del Gremio de Luchadores. Hasta que logres expiar tus culpas no puedo discutir contratos contigo.",
+    "text": "Te expulsaron del Gremio de Luchadores. Hasta que logres expiar tus culpas, no puedo discutir contratos contigo.",
     "filters": [
       {
         "index": 0,
@@ -1040,7 +1040,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Mataste a Helviane Desele? Bien, a veces hay que actuar así. Algunos no pagan sus deudas de otra manera.",
+    "text": "¿Mataste a Helviane Desele? Bueno, a veces las cosas son así. Hay quien no paga sus deudas.",
     "filters": [
       {
         "index": 0,
@@ -1112,7 +1112,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Entonces ve a cobrarlos.",
+    "text": "Entonces ve por el dinero.",
     "filters": [
       {
         "index": 0,
@@ -1195,7 +1195,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Helviane Desele regenta un club en Suran. Ella debe a Manos Othreleth, uno de nuestros clientes, 200 septims. Tráeme este dinero y dejaré que te quedes la mitad.",
+    "text": "Helviane Desele regenta un club en Suran. Le debe 200 septims a Manos Othreleth, uno de nuestros clientes. Tráeme ese dinero y te dejo quedarte con la mitad.",
     "filters": [],
     "script_text": "Journal FG_DeseleDebt 10"
   }

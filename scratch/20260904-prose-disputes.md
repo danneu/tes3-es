@@ -953,3 +953,159 @@ follows the English's own case, so the table and the brief's "never uppercase
 one" stop contradicting each other; where a rebuilt sentence was already settled
 by an earlier run (the "házmelo saber" topic id), the settled wording wins over
 both agents.
+
+## Run 20 (mw-topic-051..100): 1519 accepted, 137 corrected, 50 disputed
+
+Decided by the reviewer. Verifier taken in thirty-five, writer kept in fifteen.
+
+- 536523139115938165 (Davina) "Los guardias rojos son excelentes sirvientes": a
+  plural article on an unflexed noun is a grammar defect, the corpus majority is
+  "los guardias rojos" (21 against 10), and the topic id "Guardia Rojo" survives
+  in "las mujeres guardia rojo", where the unflexed form is the right apposition.
+- 310192794675484196 "Soy una orca.": Bulfim gra-Shugarz is a woman and a gender
+  slip beats a topic link (run 18 rule, "esclava" and "patrona"). The upstream
+  "una orco" was a hybrid. The topic "Orco" is lost here; apply with --force.
+- 2899616276292195302 "¿Es por mi cuenco de plata perdido?": run 18 settled that
+  the English distinguishes "Is this about" from "are you here for"; "¿Vienes
+  por...?" adds a movement the English does not assert.
+- 51864883781213184 "no puedo tener a alguien con tu reputación en la Bal
+  Molagmer": four of the five twins put the object before the locative, and a
+  twin set that reads well is matched (run 11).
+- 138615532154354579 "Modérate un poco": "Tone down your act" is moderating
+  conduct, not calming down. The English settles it against the seven twins,
+  which are swept below.
+- 214430190641312935 and its three twins (1144928575323056655,
+  27964835942223609, 995868782238031149) "los santuarios imperiales de las
+  poblaciones": the English says "Imperial shrines", "fe" is invented, and the
+  four sibling records the writer left alone already read "santuarios
+  imperiales". The bare topic "imperial" is lost to the longer "culto imperial";
+  apply with --force.
+- 229924319105306354 in all four sanguine topics "Así vuelven a nosotros los
+  Hilos de Mephala, uno a uno.": the English inversion "Thus do ... return" is
+  solemn, the VS order is native Spanish and not a calque, and the writer's "Así
+  es como..." flattens Eno Hlaalu's register. It is also what mw-topic-023
+  already wrote for this line.
+- 763350323131824126 and its twin 10405300302424723975 "no hay más cura para el
+  vampirismo que destruir al vampiro": the English denies that a cure exists;
+  the positive "la única cura es" moves the emphasis off the denial.
+- 21538143052067225098 and its six twins (6472288652477128840,
+  23895263252073118517, 904628996815513762, 512261082634622336,
+  29255107962182718759, 28108211933125125330): the eight-spell list, with "rayo
+  de chispa", "rayo de esquirla" and "rayo de veneno" on the settled corpus
+  pattern (Rayo de hielo, Rayo electrico, Rayo de fuerza). The English names
+  eight effects and then explains the "-bolt" naming, which only lands if the
+  names are there; the English has the same missing-Spell-record problem and
+  says them anyway.
+- 293982934125031571 "la belleza de la figura desnuda": "la forma desnuda"
+  tracks the English word for word where "figura" is the Spanish phrase.
+- 1864929507199005132 "Su dije...": a cited item name follows its record's name
+  field (run 15 and 17 rule), and the object the script hands the player is
+  "Dije de Delyna". The glossary row is for the Hlervu Locket, a different item.
+- 259167841963830948 "en mucho tiempo": the neutral collocation after a negated
+  verb; "en un buen tiempo" is regionally marked and the brief asks for the word
+  every dialect knows first.
+- 2541711780999925546 and its twins 15345307451513614460, 338511016186313421
+  "puede inclinar el juicio y las emociones": "sway" is neutral and the sentence
+  covers a diplomat as well as a con man; "torcer el juicio" is perverting it.
+- 915531942587830122 "%Name la ve muchas veces.": the Khajiit present is a
+  deliberate tic and survives in shape (brief, Register).
+- 2010214589176655611 "Nunca había oído hablar de un pez carnicero...": "oír de"
+  is the anglicism; "oír hablar de" is the Spanish collocation.
+- 5346265441967722612 "Tú eres el Profetizado.": the English capitalizes the
+  standalone epithet, and casing follows the English's own case (DECISIONS 63).
+  The epithet joins the proper-noun table (sweep below).
+- 21555197272276730297 and its four twins (63112098949915328,
+  1888110103233583886, 5489153242238223035, 2197315804952815701) "No podemos
+  curarla.": "We can't cure it" is inability; "No sabemos" reads as lack of
+  know-how, and the upstream was neither a calque nor unnatural.
+- 1748611858264948105 "Oh, ¿has visto las lámparas gemelas?": one "Oh," in a
+  paragraph is inside the quota (run 18, "Oh, está bien"), the English has it,
+  and the twin 5028108573169626757 outside the batch keeps it.
+- 3104294602319818203 "Valoramos tu membresía": the current Americanism for
+  "membership"; bare "pertenencia" needs a complement to mean it.
+- 115163031731528582 "Creía que ella odiaba a los Telvanni": the English marks
+  the subject switch ("I thought she hated") and without the pronoun the clause
+  garden-paths to a first-person reading. Brief 5 licenses a contrastive pronoun.
+- 3222036221572711362 "Lo mejor es expiar tus culpas": the five twins outside the
+  batch read it and read well (run 11 rule); the warning force of "Better make
+  amends" is carried by the "o nadie va a hablar contigo" that follows.
+- 463323875590729410 "¿Y cómo va a ser la Nerevarine si está muerta?": the
+  referent is Peakstar and the English says "she". GUIDELINES makes a gendered
+  name follow the sex; the brief's "el Nerevarine" fixes the article, not the
+  gender of a female referent, and the corpus already has two such lines.
+- 1627714415913516768 (both topics) "rompiste nuestro acuerdo ... contigo
+  ahora.": the English says "agreement" and puts "now" last, and four of the five
+  twins read it that way. The one twin already rewritten in this pass moves with
+  it (sweep below).
+- 831921881612830529 "El mismo. ¿Qué necesitas?": "That is I" answering to one's
+  own name is the fixed Spanish formula "El mismo"; "Yo mismo" drags in "I did it
+  myself". Fevyn Ralen is a man.
+- 1459212808479224743 "Primero ve a expiar tus culpas": the English is the bare
+  imperative "First make amends", which DECISIONS 63(2) rules to "Ve a expiar tus
+  culpas"; this record kept "consigue expiar" only because that sweep matched the
+  capitalized form. The three twins with the same English move with it.
+
+Writer kept: 536523139115938165 (Jadier Mannick: "un Breton" keeps the capital,
+because the topic id is the unaccented "Breton" and a bare lower-case "breton"
+next to "los bretones" reads as a typo; the real fix is the rename below);
+2082310230136691931 ("Si necesitas curarte más que eso" restores the dropped
+"than that" with a verb where "más curación que eso" is noun-heavy);
+23066325801462131675 ("demoniacas": both accentuations are valid and no glossary
+row settles which spelling prose copies from the Weapon records);
+6348107772987417634 and its twin 23983626138753395 ("contra toda lógica":
+"perversely" is the savant's judgment of unreason, and "por pura terquedad"
+attributes a motive the English does not name); 1285313042877624077 ("¿Sí? ¿Qué
+pasa?" is the faithful reading of "What is it?"; the twin is swept to it below);
+367930613178823695 ("los espectros del Corazón": wight is espectro and the
+project prefers its own coinage to a vague "criaturas"; the term needs a
+glossary row); 1615697381450326313 and its three twins (17749156981068711093,
+118278111503127637, 28374665720854718: "tres niveles: leve, serio y agudo"
+agrees with the head noun, and the feminine anaphor that follows is about the
+diseases); 177882818415072153 ("galante" is invariable and does not gender-mark
+a female player, run 11 and 19 rule); 269463199827123017 and its eight twins ("a
+igualdad de peso y de precio" says what "pound for pound and drake for drake"
+says; "de moneda" keeps the coin at the cost of the idiom); 1086934712893522055
+("los Arvel viven del trabajo esclavo": the "esclavo" link here is topical, not
+accidental, and the added economic shade is mild on a plantation);
+208273422225957411 ("buena amistad de Ajira": no Npc record for Bribanne Erien,
+so the sex is undecidable, and the phrase keeps the Khajiit third-person tic).
+
+Owner calls:
+
+1. The topic id "Breton" (536523139115938165, Jadier Mannick). The id is the
+   unaccented English spelling, so prose that names the race either writes a
+   Spanish misspelling or loses the link; run 10 already ruled that a misspelled
+   topic id is fixed with rename_topic.py and never propagated.
+   Recommendation: rename the topic to "bretón" with scripts/rename_topic.py and
+   then lower-case the prose to "un bretón", the demonym rule. Rejected: leaving
+   "Breton" capitalized in prose forever, which is what this run ships.
+2. "Heartwight" (367930613178823695). A fresh coinage with no glossary row; the
+   only other corpus occurrence paraphrases it and the upstream "Criaturas
+   Sobrenaturales" is a one-off. Recommendation: glossary row Heartwight ->
+   "espectro del Corazón", the wight word, applied to both records. Rejected:
+   "criatura del Corazón", which loses the undead sense the English coined.
+
+Sweeps to run with this run's commit:
+
+- "Cálmate un poco, salda tus deudas" -> "Modérate un poco, salda tus deudas" in
+  the seven twins of 138615532154354579 outside the batch.
+- "¿Sí? ¿Qué quieres?" -> "¿Sí? ¿Qué pasa?" in 1506729542428621866, the twin of
+  1285313042877624077 with the same English.
+- 2928961812277113889 (Habasi, rewritten earlier in this pass) back to "Habasi ha
+  oído que rompiste nuestro acuerdo. Habasi no quiere hablar contigo ahora.".
+- "tienes que expiar tus culpas" -> "ve a expiar tus culpas" in the three twins
+  of 1459212808479224743 whose English is "First make amends", completing the
+  DECISIONS 63(2) sweep.
+- "el Profetizado" added to scratch/20260904-proper-nouns.tsv.
+- Two records need `--force` on the link check: 310192794675484196 ("Orco", a
+  gender slip beats the link) and the four "santuarios imperiales" records
+  214430190641312935, 1144928575323056655, 27964835942223609, 995868782238031149
+  ("imperial").
+
+Rules learned: a demonym that doubles as a topic id is still flexed for number
+where Spanish grammar requires it, as long as one unflexed occurrence carries the
+link; a topical link (one whose topic is what the sentence is actually about) is
+not the "accidental link" the --force rule is for, and it does outweigh a small
+shade of added meaning; an in-game list of spell or effect names follows the
+English even when some names have no record of their own, because the English has
+the same gap.

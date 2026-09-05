@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Qué? No. ¿Dónde...? ¡Maldita sea!",
+    "text": "¿Qué? No. ¿De dónde...? ¡Maldición!",
     "filters": [],
     "script_text": "Journal HR_SixthHouseBase 80\r\nSetFight 100\r\nStartCombat Player\r\nSetDisposition 0\r\nGoodbye"
   },
@@ -49,7 +49,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Se suponía que no las verías, %PCRace. No puedo dejarte salir de aquí si las has visto.",
+    "text": "No debías verlas, %PCRace. Si ya las viste, no puedo dejarte salir de aquí.",
     "filters": [
       {
         "index": 0,
@@ -85,7 +85,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Encontraste varias estatua de ceniza a bordo del barco, descargando? Sabía que Velfred era un contrabandista, pero no tenía ni idea de en qué estaba involucrado... cosas sombrías. Un consejo, evita esas estatua de ceniza. Pueden ser peligrosas y tienen poco valor.",
+    "text": "¿Encontraste alguna estatua de ceniza a bordo del barco, pastelito? Sabía que Velfred era contrabandista, pero no tenía idea de que anduviera metido en... cosas más oscuras. Un consejo, dulzura: evita esas estatuas de ceniza. Pueden ser peligrosas y valen poco.",
     "filters": [
       {
         "index": 0,
@@ -157,7 +157,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Puedes decirle a la señora Morvayn que destruiré la estatua de ceniza. Quizás las extrañas criaturas que plagan el Feudo Morvayn se vayan ahora que la estatua no está.",
+    "text": "Puedes decirle a la señora Morvayn que destruiré la estatua de ceniza. Tal vez las criaturas extrañas que infestan el Feudo Morvayn se marchen ahora que la estatua ya no está.",
     "filters": [
       {
         "index": 0,
@@ -193,7 +193,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "No comprendo por qué no querrías esta estatua destruida. ¿Estás seguro de que no estás bajo la corrompedora influencia de la estatua de ceniza?",
+    "text": "No entiendo por qué no quieres que se destruya esta estatua. ¿Estás seguro de que no te domina la influencia corruptora de la estatua de ceniza?",
     "filters": [
       {
         "index": 0,
@@ -702,7 +702,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Las estatuas son inquietantes, pero seguramente no son de la incumbencia de un forastero.",
+    "text": "Las estatuas inquietan, pero desde luego no son asunto de un forastero.",
     "filters": [],
     "script_text": ""
   },
@@ -834,7 +834,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Tuve pesadillas incluso antes de que muriese Bralen Carvaren... Parece ser que empezaron cuando conseguí la estatua de ceniza. Quizás si te llevas la estatua los sueños dejen de atormentarme. Quizás debiera hablar con uno de los sacerdotes del Templo.",
+    "text": "Ya tenía pesadillas antes de que muriera Bralen Carvaren... Parece que empezaron cuando conseguí esa estatua de ceniza. Tal vez, si te llevas la estatua, los sueños se acaben. Quizá debería hablar con uno de los sacerdotes del Templo.",
     "filters": [
       {
         "index": 0,
@@ -1025,7 +1025,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Estas estatua de ceniza me preocupan, pero eso a ti no te importa.",
+    "text": "Todo esto de la estatua de ceniza me inquieta, pero no es asunto tuyo.",
     "filters": [],
     "script_text": ""
   },
@@ -1096,7 +1096,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es peculiar. Nunca había visto algo así. Deja que pregunte por ahí y vea si alguien ha visto algo así antes.",
+    "text": "Qué cosa más rara. Nunca vi nada igual. Déjame preguntar por ahí, a ver si alguien ha visto algo parecido.",
     "filters": [
       {
         "index": 0,
@@ -1132,7 +1132,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Cómo pudiste... No, no importa. Solo tengo que ocuparme de este ahora mismo.",
+    "text": "¿Cómo pudiste...? No, olvídalo. Tendré que encargarme de esto ahora mismo.",
     "filters": [
       {
         "index": 0,
@@ -1168,7 +1168,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Cómo pudiste... No, no importa. Solo tengo que ocuparme de este ahora mismo.",
+    "text": "¿Cómo pudiste...? No, olvídalo. Tendré que encargarme de esto ahora mismo.",
     "filters": [
       {
         "index": 0,
@@ -1240,7 +1240,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No sé de lo que estás hablando. No sé nada sobre ninguna estatua.",
+    "text": "No sé de qué hablas. No sé nada de ninguna estatua.",
     "filters": [],
     "script_text": ""
   }

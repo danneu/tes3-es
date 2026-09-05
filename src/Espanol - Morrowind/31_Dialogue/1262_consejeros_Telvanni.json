@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No, los Telvanni son los peores consejeros. Yo no escucharía sus consejos si fuese tú.",
+    "text": "No, los Telvanni son los peores consejeros. Yo que tú no seguiría sus consejos.",
     "filters": [],
     "script_text": ""
   },
@@ -168,7 +168,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los actuales consejeros Telvanni y sus residencias. Deja que marque las localizaciones de las torres de los consejeros en tu mapa: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga está justo en el centro de Sadrith Mora.",
+    "text": "Aquí tienes una edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los consejeros Telvanni actuales y sus residencias. Déjame marcar en tu mapa dónde están las torres de los consejeros: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga queda justo en el centro de Sadrith Mora.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_BrownBook426\" 1\r\nJournal B7_TelvanniBook 1\r\nShowMap \"Tel Aruhn\"\r\nShowMap \"Tel Vos\"\r\nShowMap \"Tel Mora\"\r\nShowMap \"Tel Branora\""
   },
@@ -228,7 +228,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los actuales consejeros Telvanni y sus residencias. Deja que marque las localizaciones de las torres de los consejeros en tu mapa: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga está justo en el centro de Sadrith Mora.",
+    "text": "Aquí tienes una edición reciente del Libro Marrón de la Gran Casa Telvanni. Enumera a los consejeros Telvanni actuales y sus residencias. Déjame marcar en tu mapa dónde están las torres de los consejeros: Tel Aruhn, Tel Vos, Tel Mora, Tel Branora. Y Tel Naga queda justo en el centro de Sadrith Mora.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_BrownBook426\" 1\r\nJournal B7_TelvanniBook 1\r\nShowMap \"Tel Aruhn\"\r\nShowMap \"Tel Vos\"\r\nShowMap \"Tel Mora\"\r\nShowMap \"Tel Branora\""
   }

@@ -25,7 +25,7 @@
     "speaker_cell": "Torre de Tel Fyr, Salón de Fyr",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, me fui de la Ciudad de Vivec como me pediste. Me han tratado bien. Divayth Fyr me ha estado estudiando y he intentado enseñarle los caminos del Templo. Si es la voluntad del Tribunal, quizás encuentre una cura... O quizás pueda convencerlo de la verdad de las enseñanzas del Tribunal.",
+    "text": "Sí, me fui de la Ciudad de Vivec como me pediste. Me han tratado bien. Divayth Fyr lleva tiempo estudiándome, y yo he tratado de enseñarle los caminos del Templo. Si tal es la voluntad del Tribunal, quizá encuentre una cura... O quizá logre convencerlo de la verdad de las enseñanzas del Tribunal.",
     "filters": [],
     "script_text": ""
   },
@@ -85,7 +85,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Suficiente. No tienes que leerme tu copia de \"Sermones de Saryoni\". Haré lo que me pides e iré al Corprusarium.",
+    "text": "Basta. No hace falta que me cites tu ejemplar de \"Sermones de Saryoni\". Haré lo que me pides e iré al Corprusarium.",
     "filters": [
       {
         "index": 0,
@@ -132,7 +132,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He oído a otros hacer estas afirmaciones. ¿Por qué debería creerte? ¿Estoy desfigurada? ¿Aparento tener Corprus? Si fueses más devoto quizás te escucharía. Dudo que siquiera hayas leído \"Sermones de Saryoni\".",
+    "text": "Ya he oído a otros decir lo mismo. ¿Y por qué voy a creerte? ¿Acaso estoy desfigurada? ¿Tengo aspecto de haber contraído Corprus? Si fueras más piadoso, quizá te escucharía. Dudo que hayas leído siquiera los \"Sermones de Saryoni\".",
     "filters": [
       {
         "index": 0,
@@ -168,7 +168,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Creo de corazón que eres un %PCRace decente. Iré al Corprusarium porque me lo has pedido muy amablemente.",
+    "text": "Creo que en el fondo eres un %PCRace decente. Iré al Corprusarium porque me lo has pedido con mucha amabilidad.",
     "filters": [
       {
         "index": 0,
@@ -204,7 +204,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Creo que mi lugar está aquí en la Ciudad de Vivec. Por lo demás, todavía no me has persuadido.",
+    "text": "Creo que mi lugar está aquí, en la Ciudad de Vivec. Todavía no me has convencido de lo contrario.",
     "filters": [
       {
         "index": 0,
@@ -240,7 +240,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Creo que mi lugar está aquí en la Ciudad de Vivec. No me iré solo porque un extraño con malos modales me lo pida.",
+    "text": "Creo que mi lugar está aquí, en la Ciudad de Vivec. No pienso irme solo porque me lo pida un desconocido con malos modales.",
     "filters": [
       {
         "index": 0,
@@ -276,7 +276,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Por qué debería irme?",
+    "text": "¿Y por qué tendría que irme?",
     "filters": [
       {
         "index": 0,
@@ -312,7 +312,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Por qué debería irme?",
+    "text": "¿Y por qué tendría que irme?",
     "filters": [],
     "script_text": "Choice \"Tienes la enfermedad Divina.\" 1 \"Haz esto como un favor hacia mí.\" 2"
   },
@@ -383,7 +383,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado del Templo.",
+    "text": "Te han expulsado del Templo.",
     "filters": [
       {
         "index": 0,
@@ -527,7 +527,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Espero que me traigas mejores noticias. Si Tanusea Veloth está muerta, no extenderá la enfermedad más. Pero con ella muerta, hemos perdido a una de las mejores fieles del Templo. Por favor guarda conmigo un momento de silencio.",
+    "text": "Ojalá me hubieras traído mejores noticias. Si Tanusea Veloth ha muerto, ya no seguirá propagando la enfermedad. Pero con su muerte hemos perdido a una de las más fieles del Templo. Por favor, guarda conmigo un momento de silencio.",
     "filters": [
       {
         "index": 0,
@@ -563,7 +563,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tanusea Veloth es una peregrina sacra y bien amada por la gente. No la mates a menos que no tengas otra opción. Trata de convencerla para que vaya al Corprusarium antes de que contagie la enfermedad Divina a otros. Es muy devota y le impresionaría fácilmente alguna muestra de devoción a las enseñanzas del Templo.",
+    "text": "Tanusea Veloth es una peregrina santa a la que el pueblo quiere mucho. No la mates a menos que no quede otro remedio. Trata de convencerla de ir al Corprusarium antes de que contagie la enfermedad divina a los demás. Es muy devota, y nada la impresionaría tanto como una muestra de tu devoción por las enseñanzas del Templo.",
     "filters": [],
     "script_text": "Journal TT_DiseaseCarrier 10"
   }

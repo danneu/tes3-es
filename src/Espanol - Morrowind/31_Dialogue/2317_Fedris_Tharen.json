@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Oí que Fedris Tharen está muerto. Me has fallado, %PCName.",
+    "text": "Me enteré de que Fedris Tharen está muerto. Me has fallado, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -169,7 +169,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Fedris Tharen salió de Gnisis hace varios días. Se suponía que se dirigía a la Cueva Koal, justo al sur de Gnisis, pero nunca llegó. Ve a Gnisis, pregunta y averigua que le ocurrió.",
+    "text": "Fedris Tharen salió de Gnisis hace varios días. Debía dirigirse a la Cueva Koal, justo al sur de Gnisis, pero nunca llegó. Ve a Gnisis, pregunta por ahí y averigua qué le pasó.",
     "filters": [],
     "script_text": "Journal HR_FindTharen 10\r\n\"fedris tharen\"->Enable"
   },
@@ -217,7 +217,7 @@
     "speaker_cell": "Gnisis",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Fedris Tharen el peregrino? Lo vi salir de Gnisis hace unos días. No lo he visto desde entonces. Partió hacia el sur, a la Cueva Koal.",
+    "text": "¿Fedris Tharen, el peregrino? Lo vi salir de Gnisis hace unos días y no lo he vuelto a ver. Se fue al sur, a la Cueva Koal.",
     "filters": [
       {
         "index": 0,
@@ -253,7 +253,7 @@
     "speaker_cell": "Gnisis",
     "player_faction": "",
     "sound_path": "",
-    "text": "Puede que se haya perdido. Yo me encaminaría hacia la Cueva Koal y echaría un ojo por el camino.",
+    "text": "Puede que se haya perdido. Yo iría al sur, hacia la Cueva Koal, y estaría atento por si lo veo.",
     "filters": [
       {
         "index": 0,

@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Si buscas una lucha, ve a hablar con Cunius. Es un enclenque. No llegarás a ningún sitio intentando sobornarme o amenazarme.",
+    "text": "Si buscas pelea, ve a hablar con Cunius. Ese es un blando. Conmigo no vas a llegar a ningún lado, ni con sobornos ni con amenazas.",
     "filters": [],
     "script_text": ""
   },
@@ -49,7 +49,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vete a otro sitio con tus acusaciones.",
+    "text": "Llévate tus acusaciones a otra parte.",
     "filters": [],
     "script_text": ""
   },
@@ -73,7 +73,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te dí la llave. Estoy arriesgando mi trabajo por esto, si no mi vida. ¿Qué más quieres?",
+    "text": "Ya te di la llave. Me estoy jugando el trabajo, si no la vida. ¿Qué más quieres?",
     "filters": [
       {
         "index": 0,
@@ -109,7 +109,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "De acuerdo, de acuerdo. Te lo diré porque confío en ti. Toma esta llave. Hay un libro de registros en el cofre de Odral Helvi, en el segundo piso. ¡Que Stendar tenga piedad de mí si alguien se entera de esto.",
+    "text": "Está bien, está bien. Te lo cuento porque confío en ti. Toma esta llave. Hay un libro de registros en el cofre de Odral Helvi, en el segundo piso. Que Stendar se apiade de mí si alguien se entera de esto.",
     "filters": [],
     "script_text": "Player->AddItem key_odral_helvi 1\r\nSet givenKey to 1\r\nJournal HR_CalderaCorrupt 30"
   },
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Qué estás sugiriendo?",
+    "text": "¿Qué insinúas?",
     "filters": [],
     "script_text": ""
   },
@@ -193,7 +193,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Quieres evidencias? Dahleena te dice dónde conseguirlas. Odral Helvi tiene un cofre en el segundo piso del Pabellón del Gobernador. Abre el cofre y encontrarás un libro. Un libro de registros. Trae de vuelta este libro a tu amigo y mira sus ojos cuando sonría.",
+    "text": "¿Quieres pruebas? Dahleena te dice dónde conseguirlas. Odral Helvi tiene un cofre en el segundo piso del Pabellón del Gobernador. Abre el cofre y encontrarás un libro. Un libro de registros. Llévaselo a tu amigo y mírale los ojos cuando sonría.",
     "filters": [],
     "script_text": "Journal HR_CalderaCorrupt 70"
   },
@@ -253,7 +253,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Busca diarios o libros de registro. Interroga a los mineros. Estoy seguro de que allí hay corrupción y tengo fe en que tú la encontrarás.",
+    "text": "Busca diarios o libros de registro. Interroga a los mineros. Estoy seguro de que ahí hay corrupción, y tengo fe en que la encontrarás.",
     "filters": [],
     "script_text": ""
   },
@@ -277,7 +277,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te respeto, %PCName, pero no me sentaré aquí a escuchar tus acusaciones.",
+    "text": "Te respeto, %PCName, pero no pienso quedarme aquí sentado a escuchar tus acusaciones.",
     "filters": [],
     "script_text": "Goodbye"
   },
@@ -301,7 +301,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vete a otro sitio con tus acusaciones. No tengo tiempo para esto. Buen día, %PCRace.",
+    "text": "Llévate tus acusaciones a otra parte. No tengo tiempo para esto. Que tengas buen día, %PCRace.",
     "filters": [],
     "script_text": "Goodbye"
   },
@@ -325,7 +325,7 @@
     "speaker_cell": "Caldera, Pabellón del Gobernador",
     "player_faction": "",
     "sound_path": "",
-    "text": "Cunius Pelelius y Odral Helvi manejan el cotarro aquí. Si yo fuera tú no me metería en problemas con ellos.",
+    "text": "Aquí mandan Cunius Pelelius y Odral Helvi. Yo que tú no me metería con ellos.",
     "filters": [],
     "script_text": ""
   },
@@ -349,7 +349,7 @@
     "speaker_cell": "Caldera",
     "player_faction": "",
     "sound_path": "",
-    "text": "Díselo al jefe.",
+    "text": "Eso cuéntaselo al jefe.",
     "filters": [],
     "script_text": ""
   },
@@ -373,7 +373,7 @@
     "speaker_cell": "Caldera",
     "player_faction": "",
     "sound_path": "",
-    "text": "Díselo al jefe.",
+    "text": "Eso cuéntaselo al jefe.",
     "filters": [],
     "script_text": ""
   },
@@ -397,7 +397,7 @@
     "speaker_cell": "Caldera",
     "player_faction": "",
     "sound_path": "",
-    "text": "Consigo mis draques todas las semanas y mantengo mis ojos cerrados. ¿Quieres ver lo que está pasando? Ve a molestar a esos tipos en el Pabellón del Gobernador.",
+    "text": "Cobro mis draques cada semana y cierro los ojos. ¿Quieres saber qué pasa aquí? Ve a molestar a los del Pabellón del Gobernador.",
     "filters": [
       {
         "index": 0,

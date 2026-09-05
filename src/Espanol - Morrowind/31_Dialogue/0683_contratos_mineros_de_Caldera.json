@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has quebrantado las reglas de la Casa Hlaalu, dulzura. Brotan lágrimas de mis ojos cuando pienso en tu deslealtad. Quizás puedas expiar tus culpas y hacerlo todo mejor.",
+    "text": "Has quebrantado las reglas de la Casa Hlaalu, dulzura. Se me saltan las lágrimas cuando pienso en tu deslealtad. Quizá puedas expiar tus culpas y arreglarlo todo.",
     "filters": [
       {
         "index": 0,
@@ -180,7 +180,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Hm. Intentaré contactar con ella. ¡Oh, no, bomboncito! ¡No hay por qué ser envidiosos! Simplemente no le digas a Odral quién es el ladrón en realidad. Dile que encontraste los documentos en una caja de madera o algo así. Por favor toma este pequeño incentivo de 500 draques por mantenerme informado.",
+    "text": "Hm. Intentaré ponerme en contacto con ella. ¡Oh, no, bomboncito! ¡No hay por qué tener celos! Eso sí, no le digas a Odral quién es el ladrón en realidad. Dile que encontraste los documentos en una caja o algo así. Toma, por favor, este regalito de 500 draques por mantenerme informado.",
     "filters": [
       {
         "index": 0,
@@ -216,7 +216,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Esperaba que fueses más leal. Después de todo lo que hemos pasado juntos...",
+    "text": "Esperaba más lealtad de ti. Después de todo lo que hemos pasado juntos...",
     "filters": [
       {
         "index": 0,
@@ -456,7 +456,7 @@
     "speaker_cell": "",
     "player_faction": "Thieves Guild",
     "sound_path": "",
-    "text": "Sí, los robé, %PCRank. Negocios del Gremio. Si me entregas, perderás tu estatus en el Gremio. Los documentos están en ese cofre junto a la ventana. Aquí está la llave. Dile a Odral que encontraste los documentos tirados por ahí. Ese bobo se creerá cualquier cosa si le adulas lo suficiente.",
+    "text": "Sí, los robé, %PCRank. Cosas del Gremio. Si me delatas, perderás reputación en el Gremio. Los documentos están en ese cofre, en el alféizar de mi ventana. Aquí tienes la llave. Dile a Odral que te encontraste los documentos por ahí tirados. Ese tonto se cree cualquier cosa si lo halagas lo suficiente.",
     "filters": [],
     "script_text": "Journal HH_CaptureSpy 41\r\nPlayer->AddItem key_elmussadamori 1\r\nSet OwnershipHHCS to 1"
   },
@@ -480,7 +480,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Veo que los encontraste. Muy bien, lo admito. Los robé bajo contrato con el Gremio de Ladrones. Odral Helvi ha abusado de su poder y ha hecho muchos enemigos. Halágale un poco, inventa alguna historia de dónde encontraste los contratos, y  hablaré bien de ti en mi Gremio y en la Casa Hlaalu.",
+    "text": "Veo que los encontraste. Muy bien, lo admito. Los robé por contrato con el Gremio de Ladrones. Odral Helvi ha abusado de su poder y se ha ganado muchos enemigos. Halágalo un poco, invéntate alguna historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la Casa Hlaalu.",
     "filters": [
       {
         "index": 0,
@@ -516,7 +516,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Está bien, confieso. Los robé bajo contrato con el Gremio de Ladrones. Están en el cofre del alféizar de mi ventana. Aquí tienes la llave. Odral Helvi ha abusado de su poder y ha hecho muchos enemigos. Halágale un poco, inventa una historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la Casa Hlaalu.",
+    "text": "Está bien, lo confieso. Los robé por contrato con el Gremio de Ladrones. Están en el cofre del alféizar de mi ventana. Aquí tienes la llave. Odral Helvi ha abusado de su poder y se ha ganado muchos enemigos. Halágalo un poco, invéntate una historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la Casa Hlaalu.",
     "filters": [],
     "script_text": "Journal HH_CaptureSpy 40\r\nPlayer->AddItem key_elmussadamori 1\r\nSet OwnershipHHCS to 1"
   },
@@ -540,7 +540,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Por qué me preguntas? No tienes pruebas.",
+    "text": "¿Por qué me lo preguntas a mí? No tienes pruebas.",
     "filters": [],
     "script_text": ""
   },
@@ -564,7 +564,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No lo creo. Has sido expulsado. Hasta que consigas expiar tus culpas, no tengo que discutir de negocios contigo.",
+    "text": "Creo que no. Te han expulsado. Hasta que logres expiar tus culpas, no tengo por qué discutir negocios contigo.",
     "filters": [
       {
         "index": 0,
@@ -694,7 +694,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, estos son los contratos. Parece ser que Elmussa Damori era la ladrona y tú ya has negociado con ella. Buen trabajo, %PCName. Toma estos 1000 draques y estos pergaminos con mi gratitud.",
+    "text": "Sí, estos son los contratos. Por lo visto la ladrona era Elmussa Damori, y ya te encargaste de ella. Buen trabajo, %PCName. Toma estos 1000 draques y estos pergaminos, con mi gratitud.",
     "filters": [
       {
         "index": 0,
@@ -741,7 +741,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Buen trabajo. Haré que la arresten si aún no ha huido. Toma estos 1000 draques con mi gratitud.",
+    "text": "Buen trabajo. Haré que la arresten, si es que no ha huido ya. Toma estos 1000 draques, con mi gratitud.",
     "filters": [
       {
         "index": 0,
@@ -777,7 +777,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eso es muy decepcionante. Supongo que el ladrón debe estar fuera de Caldera, entonces. Bien, toma estos 500 draques por tus esfuerzos.",
+    "text": "¡Qué decepción! Entonces supongo que el ladrón anda fuera de Caldera. En fin, toma estos 500 draques por tus esfuerzos.",
     "filters": [
       {
         "index": 0,
@@ -813,7 +813,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eso no me convence. Dime dónde encontraste realmente los contratos mineros de Caldera o no tenemos nada que discutir.",
+    "text": "Eso no me convence. Dime dónde encontraste de verdad los contratos mineros de Caldera o no tenemos nada que discutir.",
     "filters": [
       {
         "index": 0,
@@ -849,7 +849,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Veo que encontraste los contratos desaparecidos. ¿Dónde los encontraste?",
+    "text": "Veo que diste con los contratos desaparecidos. ¿Dónde los encontraste?",
     "filters": [
       {
         "index": 0,

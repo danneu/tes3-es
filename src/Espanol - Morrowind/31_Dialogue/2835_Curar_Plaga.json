@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Me gustas, %PCName. Te dejaré tener estas pociones por el bien de la Casa Telvanni. Pero solo esta vez. No conseguirás más pociones gratis de mí.",
+    "text": "Me caes bien, %PCName. Te daré estas pociones por el bien de la Casa Telvanni. Pero solo por esta vez. No volverás a recibir pociones gratis de mi parte.",
     "filters": [],
     "script_text": "Player->AddItem p_cure_blight_s 3\r\nJournal HT_CureBlight 40"
   },
@@ -85,7 +85,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, normalmente tengo pociones de Curar plaga en el almacén...",
+    "text": "Sí, casi siempre tengo pociones de Curar plaga en existencia...",
     "filters": [],
     "script_text": ""
   },
@@ -181,7 +181,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien. Gracias. Esto servirá de ayuda. Puedo prescindir de unas cuantas pociones más. ¿Por qué no te llevas estas?",
+    "text": "Bien. Gracias. Esto ayudará. Me sobran unas cuantas pociones más. ¿Por qué no te llevas estas?",
     "filters": [
       {
         "index": 0,
@@ -217,7 +217,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "La gente de Tel Vos depende de ti. No seas tan ineficaz como el maestro Aryon.",
+    "text": "La gente de Tel Vos cuenta contigo. No es propio del maestro Aryon ser tan ineficiente.",
     "filters": [
       {
         "index": 0,
@@ -300,7 +300,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tuvimos problemas con la plaga aquí en Tel Vos, y casi no me quedan pociones de curar plaga.",
+    "text": "Aquí en Tel Vos tuvimos problemas con la plaga, y casi no me quedan pociones de curar plaga.",
     "filters": [],
     "script_text": ""
   },
@@ -432,7 +432,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No soy un mago. No sé dónde podrías aprender el hechizo de curar plaga. Pero he conseguido pergaminos de curar plaga de cacique Abelmawia antes. Quizás tenga alguno o sepa dónde puedes encontrarlos. Los pergaminos son más fiables de todas formas.",
+    "text": "No soy mago. No sé dónde podrías aprender el hechizo de curar plaga. Pero otras veces he conseguido pergaminos de curar plaga con el cacique Abelmawia. Quizá tenga alguno o sepa dónde conseguirlos. De todos modos, los pergaminos son más confiables.",
     "filters": [],
     "script_text": ""
   },
@@ -456,7 +456,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tengo pergaminos de curación de plaga si prefieres comerciar.",
+    "text": "Tengo pergaminos de curar plaga, si quieres comerciar.",
     "filters": [],
     "script_text": ""
   },

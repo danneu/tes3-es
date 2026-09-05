@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado. Vuelve a unirte a la Legión Imperial. Entonces podrás devolver la Chrysamere con honor.",
+    "text": "Te expulsaron. Vuelve a unirte a la Legión Imperial. Después podrás devolver la Chrysamere con honor.",
     "filters": [
       {
         "index": 0,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien hecho, %PCName. Te aplaudo. Por lo que has logrado te haré %NextPCRank.",
+    "text": "Bien hecho, %PCName. Te aplaudo. Por lo que has logrado, te nombraré %NextPCRank.",
     "filters": [
       {
         "index": 0,
@@ -169,7 +169,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te lo pediré una vez más: Dame la Chrysamere o serás culpable de traición y morirás a mis manos.",
+    "text": "Te lo pediré una vez más: dame la Chrysamere o serás culpable de traición y morirás a mis manos.",
     "filters": [
       {
         "index": 0,
@@ -288,7 +288,7 @@
     "speaker_cell": "",
     "player_faction": "Imperial Legion",
     "sound_path": "",
-    "text": "La Chrysamere, a veces llamada la espada del paladín, es una espada de leyenda. Estuvo en posesión de la Legión durante muchos años, pero fue robada por un traicionero caballero. Nuestros espías han oído rumores de que ahora la tiene Draramu Hloran, una poderosa hechicera cerca de Sadrith Mora, no amiga de la Legión. Mátala y recupera la Chrysamere para mí.",
+    "text": "La Chrysamere, a la que a veces llaman la espada del paladín, es una espada de leyenda. La Legión la tuvo en su poder muchos años, hasta que se la robó un caballero traidor. Nuestros espías han oído rumores de que ahora la tiene Draramu Hloran, una hechicera poderosa de los alrededores de Sadrith Mora, nada amiga de la Legión. Mátala y tráeme la Chrysamere.",
     "filters": [],
     "script_text": "Journal \"IL_KnightShield\" 60"
   },
@@ -312,7 +312,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es una poderosa arma, %PCRace. Diseñada, dicen, para matar a lanzadores de hechizos. Ahora vete de aquí.",
+    "text": "Es un arma poderosa, %PCRace. Dicen que la diseñaron para matar lanzadores de hechizos. Ahora vete de aquí.",
     "filters": [],
     "script_text": ""
   },
@@ -336,7 +336,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Buscas la espada de los paladines? ¿Y qué te hace pensar que eres digno de ella? ¿Debido a que llevas el penacho imperial? ¡Bah! Quítamela entonces, si te atreves.",
+    "text": "¿Buscas la espada de los paladines? ¿Y qué te hace pensar que la mereces? ¿Porque llevas el emblema imperial? ¡Bah! Pues quítamela, si te atreves.",
     "filters": [],
     "script_text": "SetFight 100\r\nGoodbye"
   }

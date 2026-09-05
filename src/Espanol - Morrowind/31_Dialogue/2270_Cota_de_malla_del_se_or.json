@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado. Vuelve a unirte a la Legión Imperial. Entonces podrás devolver la cota de malla del señor con honor.",
+    "text": "Te han expulsado. Vuelve a unirte a la Legión Imperial. Entonces podrás devolver la cota de malla del señor con honor.",
     "filters": [
       {
         "index": 0,
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, esta es la legendaria cota de malla del señor, %PCRank. Como gratificación eres bienvenido a nuestra Orden aquí. Toma esta armadura reservada para la Orden de Ebonheart. Tengo otro cometido para ti. Quiero que encuentres la Chrysamere.",
+    "text": "Sí, esta es la legendaria cota de malla del señor, %PCRank. Como gratificación, te damos la bienvenida a nuestra Orden. Toma esta armadura, reservada a la Orden de Ebonheart. Tengo otro encargo para ti: quiero que encuentres la Chrysamere.",
     "filters": [
       {
         "index": 0,
@@ -205,7 +205,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Qué? Estás peligrosamente cerca de la traición, %PCName. Te lo preguntaré una vez más: ¿Me darás la cota de malla del señor?",
+    "text": "¿Qué? Estás rozando la traición, %PCName. Te lo preguntaré una vez más: ¿me entregas la cota de malla del señor?",
     "filters": [
       {
         "index": 0,
@@ -241,7 +241,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Has encontrado la cota de malla del señor! Bien hecho, %PCRank. Dámela y me aseguraré de que esté a buen recaudo.",
+    "text": "¡Has encontrado la cota de malla del señor! Bien hecho, %PCRank. Dámela y me encargaré de que la cuiden bien.",
     "filters": [
       {
         "index": 0,
@@ -313,7 +313,7 @@
     "speaker_cell": "",
     "player_faction": "Imperial Legion",
     "sound_path": "",
-    "text": "La cota de malla del señor es una coraza, a veces denominada Armadura de Morihaus. Estaba guardada en un Santuario en el nivel inferior de la Comisión Imperial aquí, pero fue robada recientemente. Toma esta llave. Te permitirá entrar en el Santuario.",
+    "text": "La cota de malla del señor es una coraza, a veces llamada Armadura de Morihaus. Se guardaba en un santuario del nivel inferior de la Comisión Imperial de aquí, pero hace poco la robaron. Toma esta llave: con ella podrás entrar en el santuario.",
     "filters": [],
     "script_text": "Journal \"IL_KnightShield\" 10\r\nPlayer->AddItem \"key_ebon_tomb\" 1\r\nRemoveItem \"key_ebon_tomb\" 1"
   },
@@ -337,7 +337,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿La cota de malla del señor? Ves que la llevo, ¿verdad? Y ahora es mía. Esos bastardos me echaron fuera de la Legión... ¿y por qué? Idiotas, todos ellos. Me sorprende que esos bobos siquiera la echasen en falta. Pero ahora es mía. Y así seguirá siendo. ¡MÍA!",
+    "text": "¿La cota de malla del señor? Ya ves que la llevo puesta, ¿no? Y ahora es mía. Esos bastardos me echaron de la Legión... ¿y todo para qué? Idiotas, todos ellos. Me sorprende que esos bobos se dieran cuenta siquiera de que había desaparecido. Pero ahora es mía. Y así va a seguir.",
     "filters": [],
     "script_text": "Journal \"IL_KnightShield\" 30\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
   },
@@ -361,7 +361,7 @@
     "speaker_cell": "Ebonheart",
     "player_faction": "Imperial Legion",
     "sound_path": "",
-    "text": "Es bueno ver la cota de malla del señor en buenas manos de nuevo.",
+    "text": "Da gusto ver la cota de malla del señor de nuevo en buenas manos.",
     "filters": [
       {
         "index": 0,
@@ -469,7 +469,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, se ha perdido. Puedo asegurarte que nadie pasó junto a nosotros. Hemos estado justo aquí. Sospecho de una jugada sucia o de magia maligna. Quienquiera que la tenga, la consiguió de alguna otra manera.",
+    "text": "Sí, se ha perdido. Te aseguro que nadie pasó por delante de nosotros. Hemos estado aquí todo el tiempo. Sospecho que hubo juego sucio, o magia maligna. Quienquiera que la tenga, entró por otro lado.",
     "filters": [],
     "script_text": ""
   },
@@ -493,7 +493,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, se ha perdido. Puedo asegurarte que nadie pasó junto a nosotros. Hemos estado justo aquí. Sospecho de una jugada sucia o de magia maligna. Quienquiera que la tenga, la consiguió de alguna otra manera.",
+    "text": "Sí, se ha perdido. Te aseguro que nadie pasó por delante de nosotros. Hemos estado aquí todo el tiempo. Sospecho que hubo juego sucio, o magia maligna. Quienquiera que la tenga, entró por otro lado.",
     "filters": [],
     "script_text": ""
   },
@@ -517,7 +517,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tengo sospechas, sí. Furius Acilius, que fue desterrado de la Legión hace algún tiempo. Habló de la armadura antes de irse, y de cuevas secretas bajo el castillo. Motivo y oportunidad; parecía tener ambos. Pregunta por él en la Guarnición de la Guardia Imperial, solía estar allí.",
+    "text": "Tengo una corazonada, sí. Furius Acilius, al que expulsaron de la Legión hace algún tiempo. Antes de marcharse hablaba de la armadura y de unas cuevas secretas bajo el castillo. Motivo y oportunidad: parecía tener los dos. Pregunta por él en la Guarnición de la Guardia Imperial; antes se quedaba allí.",
     "filters": [],
     "script_text": ""
   },
@@ -541,7 +541,7 @@
     "speaker_cell": "Ebonheart",
     "player_faction": "",
     "sound_path": "",
-    "text": "Se la llevaron de la Comisión Imperial aquí, ¿verdad? Eres un amigo, así que si yo fuera tú, hablaría con Rufinus allí. Él lo oye todo.",
+    "text": "Se la llevaron de la Comisión Imperial de aquí, ¿verdad? Eres amigo, así que yo en tu lugar hablaría con Rufinus. Se entera de todo.",
     "filters": [
       {
         "index": 0,
@@ -577,7 +577,7 @@
     "speaker_cell": "Ebonheart",
     "player_faction": "Imperial Legion",
     "sound_path": "",
-    "text": "Sí, la cota de malla del señor. Menuda maravilla de armadura. Es una tragedia que fuese robada.",
+    "text": "Sí, la cota de malla del señor. Menuda maravilla de armadura. Es una tragedia que se la llevaran.",
     "filters": [],
     "script_text": ""
   }
