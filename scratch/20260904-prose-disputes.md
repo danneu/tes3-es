@@ -514,3 +514,26 @@ Decided by the orchestrator. Verifier taken in two, writer kept in four.
 
 Note for the books pass: the verifier caught "Vas a hablar" linking the topic
 "Vas" (the island); a future tense avoids it. Watch for that island in prose.
+
+## Run 15 (mw-quest-113..126): 405 accepted, 34 corrected, 15 disputed
+
+Decided by the orchestrator. Verifier taken in seven, writer kept in eight.
+
+- 2670011907176102675 "fórmula de la poción": the quest's topic is "fórmula
+  de poción"; the four remaining "receta" lines of the quest swept to match.
+- 214594804292603296 "mi vieja familia": "la vieja familia" reads as an
+  institution.
+- 3686119311093521117 "Ese es el cáliz.": no relative clause in the English.
+- 277844851300323792 "muy reservado": "ir a lo suyo" is peninsular-flavored.
+- 2437228437217865212 "Entonces Ahnassi te dirá": consecutive "So".
+- 2070312325241575312 "Salyn Sarethi": NPC record over the one-line English
+  "Saryn" (DECISIONS 58).
+- 36152103399286957 "compartir un querer así": the old Spanish "compartir un
+  regalo" was a mistranslation of "share such a care" that happened to link
+  the unrelated topic "compartir un regalo"; the line's own topic is
+  "compartir un querer". False link dropped (applied --force), no invented
+  contrast.
+- Writer kept: "de una pieza" (corpus idiom, 7 records), "por mí",
+  "enredos", "Copa Amarga" capitalized (topic id form, artifact pattern),
+  "Oí" for the rumours, "amable" for Ahnassi's "gentle thief", "Estás
+  poniendo a prueba mi paciencia" (twins kept identical).
