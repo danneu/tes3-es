@@ -118,6 +118,14 @@ lint-fix *args: align
     python3 scripts/glossary.py fix glossary.tsv "{{tmp}}/aligned.tsv" src/*/ \
         --map glossary-fix.tsv {{args}}
 
+# Report dialogue lines that accidentally hyperlink a Spanish topic id
+# (run inside `nix develop`; needs hunspell es_ES)
+topic-collisions: align
+    python3 scripts/topic_collisions.py "{{tmp}}/aligned.tsv" src/*/ \
+        --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" \
+             "{{tmp}}/en/Bloodmoon.json" \
+        --out "{{tmp}}/topic-collisions.tsv"
+
 clean:
     rm -rf "{{tmp}}" out
 

@@ -49,6 +49,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     just glossary-candidates  # English names with more than one Spanish rendering
     just lint                 # records that disagree with glossary.tsv
     just lint-fix --dry-run   # rewrite those records' name fields to the glossary form
+    nix develop -c just topic-collisions   # dialogue lines that accidentally hyperlink a topic
     just typecheck            # names whose Spanish names another item kind
     just spell                # hunspell es_ES report -> tmp/spell.tsv (needs nix develop)
     just variety              # peninsular usages report -> tmp/variety.tsv
@@ -61,6 +62,16 @@ is free-form text for people, not something the scripts read. Notes live only in
     python3 scripts/rename_cell.py "old cell" "new cell" src/*/   # or --map <tsv>
     python3 scripts/sentence_case.py --demonyms src/*/   # names: Title Case -> sentence case
     python3 scripts/demonyms.py src/*/                   # prose: demonyms to lower case
+
+`nix develop -c just topic-collisions` reports dialogue lines that
+accidentally hyperlink a topic: the engine links a topic id wherever it
+occurs whole-word, case-insensitively, in a line whose speaker answers that
+topic, and a translated id can be an ordinary Spanish word ("Vas", a Dwemer
+ruin, is also the verb). Only single-word ids hunspell es_ES knows are
+checked, and only lines whose English does not already use the English topic
+id, so deliberate links stay quiet. Rows the owner accepts go in
+`topic-collisions-ok.tsv` (topic_es, id, note); the report is
+`tmp/topic-collisions.tsv`.
 
 `en` reads `tmp/aligned.tsv` and runs `just align` first if it is missing;
 type and id are matched case-insensitively, and with the type left out every
