@@ -448,3 +448,9 @@ Context: pass 6 run 17 rewrote the 41 side-quest journal units of Morrowind (124
 Decision: (1) English "gold" as a sum is "N de oro" (corpus 289 to 111 against "N monedas de oro"); "draques" stays reserved for English "drake"; "septims" stays "septims". (2) "northeast" is "noreste", the Mexican tie-break (84 prose lines and the cell "Tel Vos, Torre del Noreste" swept; "nordeste" is gone). (3) Councilman of a Great House is "consejero" in prose and in the Faction rank label alike: prose already said "consejero" 38 times, only the two rank labels and 21 prose lines said "concejal"; glossary row added. (4) Golden Saint takes the feminine "Santa dorada" for named Aureals such as Staada; glossary variants added. (5) The cornerclub is "Las Flores de Oro", after its cell name.
 Consequences: sweeps ride in the run 17 commit; `04_Faction.json` rank labels renamed; glossary rows Councilman and Golden Saint.
 Status: applied.
+
+## 61. FG_AlofsFarm: the missing index-15 journal entry (2026-09-05)
+Context: the run 17 review found that the Spanish journal FG_AlofsFarm has four entries where the English has five. The Spanish record with id 53567799791415 sits at index 10 and carries the text of the English index-10 entry (id 33331678365682641); the English index-15 entry ("Alof was our source of information on this, and he's dead", the id 53567799791415 proper) is missing, so a player who finds Alof dead never gets that entry.
+Decision: the id chain is restored to the English one. The index-10 record takes its true id 33331678365682641; a new record 53567799791415 at index 15 is inserted with a fresh translation and the prev/next links of the English; the index-30 record's prev_id follows. This is a structural fix, kept in its own commit so it is easy to audit.
+Consequences: one file, `31_Dialogue/0413_FG_AlofsFarm.json`; `just typecheck` and `just build` confirm the chain.
+Status: applied.
