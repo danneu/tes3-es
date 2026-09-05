@@ -220,3 +220,155 @@ occurrences (4 in `28_Book.json`, 2 in `1162_derrotar_a_Dagoth_Ur.json`);
 1 lower-case occurrence (`1479_Vallado_Espiritual.json`) capitalized;
 "¿Ese viejo diente de azúcar?" -> "¿Ese viejo goloso del azúcar?" in the
 1 remaining record (`2303_Caius_Cosades.json`).
+
+## Run 7: Morrowind side quests, units mw-quest-001 to 014
+
+Totals: 14 disputed. Writer 4 (two of them forced by the topic-link
+check), verifier 9, third 1.
+
+1. 213878862155329909 "a bounty contracted worth 500 gold": V "500 de
+   oro". The corpus renders the three currencies apart, following the
+   English: "de oro" for gold (293), "septims" (129), "draques" (293);
+   this quest's own sibling line says "2000 septims". "Monedas de oro"
+   would be a fourth form for the same word.
+2. 1934719307322713043 "northeast of Gnaar Mok": V "nordeste". Both forms
+   are standard; the FG_DebtStoine journal entry repeats this sentence
+   with "nordeste", and a variety swap belongs to a corpus sweep, not to
+   one line of a pair.
+3. 2542131431752713556 Big Head's forks: T "Al maestro le encantan sus
+   tenedores. ¡Tenedores para todos!". The cutlery sense is "tenedor" in
+   his two sibling lines ("Tenedor, tenedor, tenedor", "Cucharas,
+   cuchillos y tenedores"); "horcas" would read as pitchforks. The
+   writer's exclamation is kept: the speaker is manic.
+4. 2244531533295620046 "Our time is almost upon us": V "Nuestro momento
+   está por llegar". Sjoring is boasting, and "llegarle a alguien su
+   hora" is the death formula in Spanish.
+5. 1257214170202691606 "I'm sure I don't know what you're talking
+   about": W kept, forced. V "Te aseguro que no sé de qué me hablas" is
+   the right sense (feigned ignorance, not inability to know), but it
+   drops the protected topic "saber", an incidental match here (the bare
+   verb, against the topic's "lore" sense) that `batch.py` refuses to
+   lose. Owner call, as in run 6.
+6. 12474147772691111755 the cited "En Morrowind, la Provincia Imperial":
+   W. The book's `name` is only "En Morrowind", but the subtitle line
+   inside its own text reads "la Provincia Imperial" and all 8 prose
+   citations agree; a cited title follows the book, so no sweep follows.
+   (If the owner wants the subtitle sentence-cased, the book heading and
+   the 8 citations move together, 9 edits.)
+7. 21438159911183310319 "I'm sure ... I'm sure": V, both sentences kept.
+   A repeated emphatic the English repeats on purpose is parallelism, not
+   filler (DECISIONS 52, run 5 dispute 8).
+8. 2224711222298521084 "aren't subject to the same scrutiny": V "no los
+   revisan con el mismo rigor". "Pasar por el escrutinio" is the English
+   noun carried over; the active verb is what a Spanish speaker says.
+9. 13414303251953815124 "Bolryn": V "Bolrin". The Npc, his cells, his
+   dialogue and the rest of the quest journal all say "Bolrin"; "Bolryn"
+   is an upstream typo in the English and the player has to find the man.
+   The 2 remaining "Bolryn" in the EB_Shipment journal are swept with it.
+10. 2492730217118499073 "Double damn....": V "Maldita sea, y mil veces
+   maldita...". The doubling is kept, the padding of a second full
+   "maldita sea" is not.
+11. 306351896729163759 "You might want to check with the Guild
+   Stewards": V "Puedes probar con". The English hedges the suggestion;
+   the writer's bare imperative drops the hedge, and V avoids the calque
+   "Puede que quieras" the upstream had.
+12. 1684411597677626113 "save the Fighters Guild from corruption": W
+   "salvar el Gremio". Both takes are grammatical; the writer's matches
+   the sibling entry 28588310542639430523. (His reason was wrong: "al
+   Gremio de Luchadores" would not break the topic link, which matches on
+   the string.)
+13. 14862105102587224443 "before the Fighters Guild can free itself": V
+   "antes de que". The English states a precondition; "para que" turns it
+   into a purpose.
+14. 2355541851345424085 "the first job is a bust": W kept, forced. V "se
+   echó a perder" is the meaning (the client is dead: the filter is one
+   kill of Drarayne Thelas); the writer's "regalo envenenado" only exists
+   to keep "regalo", a topic id that landed here through the upstream
+   mistranslation "el primer trabajo es un regalo" and is incidental.
+   Owner call.
+
+Rules learned: the English currency words stay apart in Spanish, "gold"
+-> "de oro", "septims" -> "septims", "drakes" -> "draques"; the 107
+"N monedas de oro" are the divergence, not the 293 "N de oro". A topic id
+that only occurs in a line because the upstream mistranslated the line
+(dispute 14) is the strongest case yet for letting a decision drop an
+incidental match; two of this run's three forced keeps are of that kind.
+
+Sweeps to run with this run's commit: "Bolryn" -> "Bolrin", the 2
+remaining occurrences of the EB_Shipment journal entry (`src/Espanol -
+Morrowind/31_Dialogue/0540_EB_Shipment.json` and the Correccion Quests
+copy `0478_EB_Shipment.json`). Deferred, owner's call: "nordeste" ->
+"noreste" (100 occurrences against 65) and "N monedas de oro" -> "N de
+oro" (107 occurrences), both corpus-wide normalizations rather than this
+pass's work.
+
+## Run 8: Morrowind side quests, units mw-quest-015 to 028
+
+Totals: 8 disputed. Writer 4, verifier 4, third 0.
+
+1. 2032820648136712722 and 2893930856184510827, Crassius Curio's
+   "pudding" / "dumpling" as "bola de carne": W kept in both, as
+   instructed. The term is a glossary decision for the owner, not a
+   batch's; the counts and the proposal are below.
+2. 12738288473276418800 "no more sealed orders for you to deliver": W
+   "para que las entregues". The clitic is not a duplication: a Spanish
+   purpose relative needs its object ("cartas para que las lleves"), and
+   the verifier's version leaves the verb bare. The unaccented "ordenes"
+   in both is forced by the topic id "ordenes selladas", not a choice.
+3. 230681252619217573 "was disfigured in battle": V "Felsen Sethandus
+   quedó desfigurado en combate". The resultative keeps one subject
+   across the "y" ("y era conocido por..."), which the impersonal third
+   plural silently changes. The feminine twin 135542457879147 was
+   brought along in the same file ("Relmerea Saram quedó desfigurada").
+4. 2105736252422423303 "Just as long as Tongue-Toad keeps his mouth
+   shut.": V "Con tal de que...". The English is a conditional fragment
+   and Spanish has the same fragment; the writer turned it into an
+   assertion.
+5. 2043112900154498985 "help secure Odirniran": W "asegurar". The
+   military sense of "asegurar (una posición)" is the English one;
+   "proteger" is the vaguer upstream word.
+6. 1267665832530216695 "go to the Fighters Guild or the Imperial
+   Legion": W "pásate por el Gremio de Luchadores o por la Legión
+   Imperial", and for a reason neither agent had. "Ve al Gremio de
+   Luchadores" does not link the topic "Gremio de Luchadores": there is
+   a longer topic id "al Gremio de Luchadores" (the Spanish rename of
+   "join Fighters Guild"), and the engine matches the longest phrase, so
+   "al" hijacks the link. The verifier's version fails the check for
+   exactly that reason. See the sweep below.
+7. 12496151502546800 "You brought justice to his murderer": V "Llevaste
+   a su asesino ante la justicia". "Hacer justicia con alguien" reads in
+   Spanish as treating him fairly, the opposite move; the protected
+   topic "justicia" survives either way.
+
+Crassius Curio's pet names, for the owner. Counts over the corpus, by
+English word: "dumpling" -> "bola de carne" 26, "masa de carne" 2,
+"dulzura" 1; "pudding" -> "bola de carne" 8, "pastelito" 2, "dulzura" 1
+(so 34 records read "bola de carne", 2 "masa de carne"). The other pet
+names are already sane and are not in question: sweetie -> dulzura 19 /
+cariño 4, darling -> cariño 7, love -> cariño 14 / mi amor 13 / tesoro 9.
+Proposal: "dumpling" -> "bomboncito" and "pudding" -> "pastelito", one
+Spanish word per English word, swept over the 36 records together;
+"pastelito" is already the batch's rendering of "pudding pie" and
+"bomboncito" is the food endearment every dialect knows. Rejected: keeping
+"bola de carne" as a deliberately grotesque tic of his, because Spanish
+reads it as "meatball", an insult, where the English is an ordinary
+lecherous endearment, and the two Spanish forms for one English word split
+his voice besides. "honey" -> "miel" (11) is the same kind of calque and
+should be looked at in the same ruling.
+
+Rules learned: seven "join X" topics are ids that begin with a
+preposition and a determiner -- "al Templo", "a la Morag Tong", "al Culto
+Imperial", "al Gremio de Magos", "al Consejo", "a la Casa Redoran", "al
+Gremio de Luchadores" -- and because the link check and the engine match
+the longest phrase, any prose that writes "al Templo" links the join
+topic instead of the topic "Templo". It also blocks the natural "ve al
+Gremio de Luchadores" (dispute 6). This is the "el Imperio" problem of
+run 2, seven times over.
+
+Sweeps to run: none inside src/ for this run's decisions. Owner's call,
+and the reason to make it soon: rename the seven join topics with
+`rename_topic.py` to a form that starts with a verb ("unirme al Templo",
+"unirme a la Morag Tong", ...), which frees the hijacked links in the
+lines that mention the organizations -- 93 records contain "al Templo",
+50 "a la Morag Tong", 28 "al Culto Imperial", 26 "al Gremio de Magos", 25
+"al Consejo", 19 "a la Casa Redoran", 15 "al Gremio de Luchadores".
