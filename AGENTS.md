@@ -7,7 +7,8 @@
 
 A Morrowind English->Spanish translation kept as tes3conv JSON under `src/`,
 rebuilt with `just build` for OpenMW. Read, in this order, before touching
-anything: `ROADMAP.md` (the current pass and its done test), `GUIDELINES.md`
+anything: `STATUS.md` (the working board: position, run log, queue,
+deferred items), `ROADMAP.md` (the current pass and its done test), `GUIDELINES.md`
 (standing rules; "No calques" and "Variety" first), `DECISIONS.md` (why;
 append-only, never edit an old entry), `README.md` (tools).
 
@@ -21,6 +22,8 @@ append-only, never edit an old entry), `README.md` (tools).
     just en <type> <id>             # the English of a record
     just ctx <type> <id>            # all the context for one record
     just batch-extract / batch-apply    # reviewed-batch round trip
+    sh scripts/pass6/make_units.sh <prefix> <from> <to> [width]   # pass 6: extract a run's units
+    sh scripts/pass6/checks.sh          # the pre-commit check set in one go
 
 Topic ids only through `scripts/rename_topic.py`, cell names through
 `scripts/rename_cell.py`. Records in `spell-nofix.txt` and `variety-keep.txt`
@@ -48,6 +51,9 @@ are never edited by a script.
 - Every decision that affects more than one record gets a DECISIONS.md
   entry; terms go in `glossary.tsv`; the ROADMAP item is checked off with
   the commit.
+- `STATUS.md` is updated in the same commit as the work: run log row,
+  queue, deferred items. Subagents may edit it; they never edit ROADMAP.md,
+  DECISIONS.md, GUIDELINES.md, README.md or justfile.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
 - Before a commit: `just lint` name rows 0, `just typecheck` 0, `just

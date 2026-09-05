@@ -63,6 +63,12 @@ is free-form text for people, not something the scripts read. Notes live only in
     python3 scripts/sentence_case.py --demonyms src/*/   # names: Title Case -> sentence case
     python3 scripts/demonyms.py src/*/                   # prose: demonyms to lower case
 
+`scripts/pass6/` holds the pass 6 loop helpers: `make_units.sh` re-extracts
+a range of plan units (plan frozen in `scratch/20260904-prose-plan.tsv`) and
+dedupes cross-unit twins, `apply_run.sh` dry-runs then applies a run's
+verified chunks, `checks.sh` runs the pre-commit check set. `STATUS.md` is
+the working board that says which units are done and what is queued.
+
 `reserved.tsv` runs the glossary check the other way: it lists Spanish words
 spent on a single English term, and `just lint` reports any field whose Spanish
 uses one (any listed inflection, whole-word) while its English does not name

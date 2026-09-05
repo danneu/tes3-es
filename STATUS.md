@@ -1,0 +1,123 @@
+# STATUS.md
+
+The working board of the project: what is in flight, what is done, what is
+queued and what was deferred. ROADMAP.md keeps the pass-level view and the
+done tests; DECISIONS.md keeps the why. This file is the one place any agent
+reads first to know where things stand, and the one file subagents are
+expected to edit when they finish or defer something. Update it in the same
+commit as the work. Plain ASCII except Spanish text.
+
+## Current position (2026-09-05)
+
+Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is being
+rewritten unit by unit against `scratch/20260904-prose-brief.md`. The next
+unit range is `mw-topic-151` to `mw-topic-255`, then the 16 `mw-persuasion`
+units; after those the ROADMAP item "Generic topics, greetings and
+persuasion (Morrowind)" is ticked.
+
+The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
+at most two):
+
+    sh scripts/pass6/make_units.sh mw-topic 151 200 3   # re-extract fresh units, dedupe twins, print the chunk list
+    # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
+    # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
+    # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
+    # dry-run every chunk; apply; --force only for the records the reviewer listed (accidental links)
+    # sweeps the reviewer recommends, glossary rows, prose-ok rows, spell-allow rows
+    sh scripts/pass6/checks.sh                            # lint 0, typecheck 0, build, spell 0, variety 0
+    # DECISIONS entry for anything reaching more than one record; update this file; commit "fix(prose): ... (pass 6 run NN)"
+
+If a workflow dies with "You've hit your session limit", resume it with the
+same script path, run id and args after the reset: finished chunks replay
+from cache. Verified files written before the failure are complete and
+usable; only their dispute report is lost, so scan their "note" fields.
+
+## Run log
+
+| run | scope | units | accepted | corrected | disputed | commit |
+|---|---|---|---|---|---|---|
+| 1 | main quest mw-mq-01..14 | 14 | | | | beb71769 |
+| 2 | main quest mw-mq-15..28 | 14 | | | | 973ec294 |
+| 3 | main quest mw-mq-29..42 (first Opus writer) | 14 | | | | a8ecb80a |
+| 4 | main quest mw-mq-43..56 | 14 | | | | 0b49768d |
+| 5 | main quest mw-mq-57..70 | 14 | | | | cb612efa |
+| 6 | main quest mw-mq-71..74, journal 01..07 | 11 | | | | 89675549 |
+| 7 | side quests mw-quest-001..014 | 14 | | | | b10f264c |
+| 8 | side quests mw-quest-015..028 | 14 | | | | 9bb5bbbf |
+| 9 | side quests mw-quest-029..042 | 14 | 448 | 18 | 9 | 46315575 |
+| 10 | side quests mw-quest-043..056 | 14 | 384 | 13 | 8 | bb284e38 |
+| 11 | side quests mw-quest-057..070 | 14 | 407 | 24 | 14 | f680c8a6 |
+| 12 | side quests mw-quest-071..084 | 14 | 442 | 30 | 6 | 9cf91748 |
+| 13 | side quests mw-quest-085..098 | 14 | 439 | 22 | 18 | 008848ab |
+| 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
+| 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
+| 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
+| 17 | side-quest journals mw-quest-journal-01..41 | 41 | 1242 | 119 | 34 | 04134b81 |
+| 18 | greetings mw-greeting-01..54 | 54 | 1357 | 98 | 49 | c4ba7e6e |
+| 19 | generic topics mw-topic-001..050 | 49 | 1394 | 119 | 40 | abdb4894 |
+| 20 | generic topics mw-topic-051..100 | 50 | 1519 | 137 | 50 | d653ec68 |
+| 21 | generic topics mw-topic-101..150 | 50 | 1489 | 126 | 42 | c0127376 |
+
+Runs 1-8 predate the counts in the run headers; their details are in
+`scratch/20260904-prose-disputes.md`. The unit partition is frozen in
+`scratch/20260904-prose-plan.tsv` (written once by `just prose-report
+--write-plan`); do not regenerate it mid-pass, unit membership would shift.
+
+## Queue (in order)
+
+1. `mw-topic-151..200` and `mw-topic-201..255` (two runs), Morrowind.
+2. `mw-persuasion-01..16`, Morrowind. Then tick the ROADMAP item.
+3. Tribunal dialogue and journals (units in the plan under `tb-`).
+4. Bloodmoon dialogue and journals (`bm-`).
+5. Correccion Quests journals.
+6. Books, one book per unit, Opus writer (see the book items below).
+7. Voice lines, optional.
+
+## Deferred items
+
+Each has an owning DECISIONS entry; close it by doing the work, updating the
+entry's status with a new entry (never edit an old one) and removing the row.
+
+- Topic-collision triage (DECISIONS 64): `nix develop -c just
+  topic-collisions` lists lines that hyperlink a common-word topic id. Policy:
+  a proper name or item that is a Spanish word gets a qualified id ("ruinas
+  de Vas" done; "tanto" the Akaviri dagger is the next candidate), a verb or
+  function-word topic takes a noun form when the English allows ("servir",
+  "encanta"), content words that link their own concept are accepted in
+  `topic-collisions-ok.tsv`. "Fondo" for Background is also a poor rendering
+  and should become "Antecedentes" or similar in the same triage. About 175
+  topics to look at; an Opus agent pass.
+- "mujer sabia" casing (DECISIONS 63): follow the English's own case; the
+  corpus has 91 lowercase to 41 capitalized to reconcile.
+- "killing" versus "asesinato" in the law and honor lines (run 21): the
+  seven Redoran/Hlaalu/Temple lines now say "asesinato vil" for "foul
+  murder" but still render "killing" as "asesinato"; "homicidio" or "matar"
+  is the distinction the English draws. Revisit when `mw-topic-151..255`
+  reaches the murder topics, or as a small sweep.
+- Cell casing "Vivec, Oficinas del Canónigo" versus "Oficinas del canónigo"
+  in prose (run 21 note): pending the casing pass.
+- Books: the two heartwight books (DECISIONS 66, prose-ok rows), the
+  Helseth dinner address, "glorifica" versus "honra", epithets, month
+  names, truncated books (earlier book-pass notes in
+  `scratch/20260904-book-disputes.md` and `scratch/20260904-book-oneoffs.md`).
+- Voice units: optional, not planned.
+
+## Open owner calls
+
+None. The last ones (Vas, steward, Outlander, stranger, Foul Murder, trade
+guild, Breton, Heartwight) are settled in DECISIONS 64-67.
+
+## Conventions worth remembering
+
+- Sweeps keyed on an English word must check the speaker and the English of
+  every hit (DECISIONS 55, the honey lesson). Replacing "el X" inside "del X"
+  needs a word-boundary aware pattern (the "dla señora" slip of run 21).
+- `--force` on a batch apply is only for links the reviewer listed as
+  accidental (DECISIONS 54, 67); a topical link is never forced away.
+- Twins: identical English and filters get identical Spanish; a single
+  out-of-batch twin is swept to the faithful reading rather than matched.
+- Two processes never write `src/` at once: a review agent patches only
+  `tmp/batches/*.verified.json`; sweeps and renames wait for the workflow.
+- Subagents never edit ROADMAP.md, DECISIONS.md, GUIDELINES.md, README.md
+  or justfile, never `git add` or commit, never run `just lint` or `just
+  align` while the orchestrator might. They may and should edit this file.
