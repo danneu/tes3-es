@@ -412,3 +412,9 @@ Context: pass 6 run 10 (Morrowind side quests, Redoran and Telvanni strongholds)
 Decision: (1) The topics are renamed "Órdenes" and "órdenes selladas" with `rename_topic.py`; 276 topic files already carry accented ids, so matching is not at risk. The noun is swept to "órdenes" everywhere, verb forms ("que me ordenes") kept. A misspelled topic id is a bug in the id, never a constraint on prose. (2) Stronghold construction "stage" is "etapa" throughout; quest-internal terms follow the journal entry, which the player rereads. (3) "garrison" as a verb is "guarnecer"; "guarnicionar" swept (16 forms). The noun "guarnición" stays. (4) An accidental topic link (a common word that happens to be a topic id, such as "prueba" or "suerte") never outranks fidelity: the line is applied with `--force` and the dispute file notes it.
 Consequences: three topic files renamed; 259 occurrences swept for the accent, 16 for the verb; the brief's protect rule is read as protecting the ids the English line actually links, not every id the old Spanish happened to contain.
 Status: applied.
+
+## 55. Correction to 53: Curio never says "honey" (2026-09-05)
+Context: entry 53 took the run 8 review's claim that Curio calls the player "honey" in 11 lines and rendered it "cariño". The 11 English hits for "honey" are literal honey: the Bloodmoon mead lines ("honey wine", "fermented honey") and the "honey jar" idle lines. The sweep matched them by the English word and changed "vino de miel" to "vino de cariño".
+Decision: those 11 lines are back to "miel". Curio's pet names are only dumpling -> "bomboncito" and pudding -> "pastelito". A sweep keyed on an English word must check the speaker, not just the word; the owner's question caught this one.
+Consequences: 11 records restored; the Curio sweep touched 39 records, not 50.
+Status: applied.
