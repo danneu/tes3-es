@@ -476,3 +476,23 @@ Decided by the orchestrator. Verifier taken in three, writer kept in three.
   622117941882424916 "recuperado" (the player recovered the item; the
   verifier itself chose "recuperado" for the Anumidium plans),
   175633062321862411 "regresa a informarme".
+
+## Run 13 (mw-quest-085..098): 439 accepted, 22 corrected, 18 disputed
+
+Decided by the orchestrator. Verifier taken in three, writer kept in fifteen
+(nine of them the same "Ya te di" clause).
+
+- 11397245391654831041 "Hmm...": corpus spelling of the thinking hum (50
+  against 5 "Mmm").
+- 13809216011372125655 "No hay forma de que te pierdas": "No te lo puedes
+  perder" reads as an invitation.
+- 21449235312183423290 "Todo eso crece": the list is mixed-gender and
+  petals do not grow.
+- Writer kept: the nine Morag Tong "Ya te di este escrito" lines, and the 24
+  remaining "Ya te he dado" lines swept to match (DECISIONS 59); "gustó"
+  (tense harmony); "mujer sabia" lower case in predicate ("a good wise
+  woman"); "el sin vida" in third person (topic id keeps its article);
+  first-person "En la Morag Tong somos asesinos honorables"; "Interesante,
+  esa nota".
+- 828715951384012138 "Tejedora de Telarañas": the proper-noun table's form
+  for Mephala's epithet; the 55 bare "Tejedora" swept to it (DECISIONS 59).

@@ -436,3 +436,9 @@ Context: the combat bark "To the death!" was "¡A morir!" in three Attack lines;
 Decision: "¡A muerte!" everywhere; the two remaining barks swept. Also restated from runs 9 and 12: an English one-line misspelling of an NPC name ("Tuveso Beloth", "Aurius Rulician") follows the NPC record, because the player has to find that NPC.
 Consequences: two records swept in the run 12 commit.
 Status: applied.
+
+## 59. "Ya te di", and Mephala is always the Tejedora de Telarañas (2026-09-05)
+Context: pass 6 run 13 (Mages Guild, Morag Tong). (1) The Morag Tong masters say "I have already given you this writ" in 32 twin lines; the writer put nine of them in the preterite, "Ya te di este escrito", and the verifier asked for a project decision rather than a split. (2) "Threads of the Webspinner" and Mephala's epithet were "Tejedora de Telarañas" in 63 prose lines and bare "Tejedora" in 57, inside the same topic files.
+Decision: (1) "Ya + present perfect" is the peninsular pattern the variety pass targets; with "ya" the preterite is the Latin American form. Every "Ya te he dado" becomes "Ya te di" (9 in the batch, 24 swept). GUIDELINES' caution against rewriting the present perfect in bulk still stands for perfects without "ya". (2) The epithet is "Tejedora de Telarañas" everywhere, as the proper-noun table already said; bare "Tejedora" swept (55 lines).
+Consequences: two replace.py sweeps in the run 13 commit.
+Status: applied.
