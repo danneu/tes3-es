@@ -1109,3 +1109,156 @@ not the "accidental link" the --force rule is for, and it does outweigh a small
 shade of added meaning; an in-game list of spell or effect names follows the
 English even when some names have no record of their own, because the English has
 the same gap.
+
+## Run 21 (mw-topic-101..150): 1489 accepted, 126 corrected, 42 disputed
+
+Decided by the reviewer. Verifier taken in twenty-eight, writer kept in fourteen.
+
+- 28493109841611815937 and its six twins (716252591567632068, 225265492192628541,
+  3085217805288172091, 16628133793159823157, 597531339322583556,
+  2909812504499725316) "Hay cuatro clases de hechizos de conjuración:": the
+  vanilla English says "four different classes of restoration spells" and then
+  lists the four conjuration classes, in the conjuration topic; the restoration
+  topic has its own four types (curativos, restauradores, fortalecedores, de
+  resistencia), so the English is a copy-paste slip. A one-off English slip is
+  repaired, like a misspelled NPC name (run 9), and the repair also drops an
+  accidental link to "hechizos de restauración". Apply with --force.
+- 840729737232129082 and its six twins (2782091362716810383, 815710329405228975,
+  3050776952842713146, 9803214401253319157, 3688255662191031689,
+  1756623776980030532) "criaturas de otro mundo desde los reinos exteriores", and
+  15682663842864130 with its six twins (3216521985792816683,
+  23662178662511613319, 5977132241682112894, 1689116672131531659,
+  15644975454601995, 13622126102273914180) "la mayoría de las criaturas de otro
+  mundo": "otherworldly" is not "etéreo", which the corpus uses for bound and
+  spectral things; in the domination line the sentence contrasts these creatures
+  with the undead named right after, so the ethereal reading is a meaning error.
+  One decision for both topics; "desde los reinos exteriores" keeps the English's
+  own redundancy without stacking two "de".
+- 20208306532946321830 "Dranas Sarathram": the English misspells the slave
+  trader once ("Sarthram"); the topic id, the NPC record and the neighbouring
+  line all spell it Sarathram, and run 9 rules that a one-line English
+  misspelling of an NPC name follows the NPC record. The link is restored.
+- 17249287041776830643 "Nos ha dejado, %PCRank.": the upstream euphemism is
+  terse, matches "She's gone" and matches the sibling 58196731251466740; "Ya no
+  está entre nosotros" is more solemn than a Thieves Guild aside, and the pass
+  does not rewrite a line that already reads well.
+- 2435795662798020478 "Soy la administradora aquí en Balmora.": the writer's own
+  "aquí en Sadrith Mora" (13288348632198840) and "aquí en Vvardenfell"
+  (259631481163321548) in this same batch settle the shape; "de aquí, de Balmora"
+  is fussier than "here in Balmora".
+- 4680305161975130 "al Gremio de Magos de Balmora, Ald'ruhn, Caldera o Sadrith
+  Mora": "tanto" is protected only because it collides with the Akaviri dagger
+  topic, which no speaker of this line answers, and holding it forces a
+  "tanto ... como" correlative over a four-item "either ... or" list, against six
+  twins. An accidental link never outranks fidelity. Apply with --force; the
+  topic "tanto" is a DECISIONS 64(3) candidate for a qualified id.
+- 82213225131910383 "el vergel de Vvardenfell": "the green garden" is exactly
+  what "vergel" means, and "jardín verde" tracks the English word for word
+  (upstream's "pulmón verde" was an invention).
+- 60848537344015698 "a menos que logres expiar tus culpas": "unless" is "a menos
+  que", and five of the seven twins already read it that way (run 11: a twin set
+  that reads well is matched); only 166732153140648023 says "hasta que".
+- 2411886402186814771 and its twin 22717167192992624705 "su gobierno ilustrado y
+  el imperio de la ley": "rule of law" is "imperio de la ley", which
+  35532057162868574 in this same batch already writes, and "ilustrado gobierno"
+  fronts a descriptive adjective (brief 4).
+- 1677911471328724909 and 18921114831866614791 "Ese es... ¡ese es el casco de
+  Felsen/Relmerea!": the English stammer repeats the whole "That's... that's",
+  deliberate flavor survives verbatim in shape, and the writer kept the full
+  repetition in his own "Tú... ¡tú no eres Felsen!".
+- 2993731638832213154 and its twin 17981307113088716827 "lo sagrado de la
+  propiedad personal": the English says personal property, the goods a person
+  owns; "propiedad privada" is the political term and shifts the sentence.
+- 24534293452671821209 "lo bendijo la señora daedra Azura": Azura is female and
+  glossary.tsv already lists "señora daedra" as the feminine of Daedra Lord. A
+  gender slip beats the upstream majority (11 corpus lines say "señor daedra
+  Azura"; they are swept below).
+- 31637151315424860 "Cuando tengas también el dinero,": "too" at the end of the
+  English clause leaves the Spanish adverb dangling before the comma; the
+  adverbial attaches to the verb (brief 6).
+- 26345902235092278 "la de ladrón de balcones": "second-story man" is English
+  slang, and a word-for-word rendering of slang is the calque the brief's first
+  rule forbids.
+- 36813067158144453 and its twins 82478706235105200 and 2187515789189713839 "que
+  un alquimista necesita para": the English is the plain "apparatus alchemists
+  need to make potions", and the topic "necesidad" is answered only by Sul-Matuul,
+  so an alchemist's line can never link it. Apply with --force.
+- 85403155738245122 "que salió de un guar por donde no era": the writer is right
+  that "wrong end" is a euphemism, but "por el extremo equivocado" is the English
+  phrase in Spanish words; the native euphemism carries the same joke.
+- 9319185523192029877 "Es bueno que haya muerto.": Berne approves of the kill
+  ("¿La mataste? ¡Asombroso!"), and "Está bien que..." reads as permission rather
+  than approval; the twin 25166277721472414893 also approves.
+- 1445032539291688358 and its masculine twin 2025920237158899747 "por juramento y
+  obra": "by oath and deed" is the fixed pair "de palabra y obra"; "deed" is the
+  act, not a document, and the topic "escrito" belongs to the Morag Tong, which a
+  Witch-class speaker never answers, so nothing links. Apply with --force.
+
+Writer kept: 3015328287626727848 ("Ya se fue, %PCRank." for the rank-9 filter:
+the three "He's gone" twins have different filters, one of them is a kill, and
+DECISIONS 65 requires identical Spanish only when the filters also match);
+1035922249219314643 and its four twins ("gremio de oficios": the English glosses
+"trade guild" as "an organization of craftsmen and professionals", so the book's
+"gremio comercial" is the error, see the owner call); 2937717341137369493
+("bastante corriente" carries Eraldil's class disdain, and the variety lexicon
+already offers "corriente" as a neutral replacement word); 2072215990178131927
+("los muelles menos concurridos": "less public" is not "apartados" either, and no
+rule separates them); 10349197382984120600 and its four twins ("que el cliente
+sienta que su dinero rindió": the paragraph is about the client, so naming him is
+as faithful as the brief's generic "uno" and much lighter); 22407198771860720419
+("Jugador"/"Jugar": DECISIONS 63(3) makes casing follow the English's own case,
+and the English capitalizes both halves of the pun on the topic "Jugador del
+Juego"); 6783262172341916499 and its seven twins ("sucio asesinato", the corpus
+majority, pending the owner call below); 21431945678929255 and its two twins
+(1750676562642721708, 61477696696217308: "y se hizo maestra" is the natural
+Spanish resultative, and the alternative stacks two purpose phrases and drops the
+plural "las mujeres ashlander"); 1832192225958397 and its four twins
+(8203180452206416885, 4550309812183129931, 1087512314133529716, 179027492269222424:
+a "--" pair bracketing an apposition takes parentheses, which is the run 6 rule,
+not the single-"--" comma/colon table); 36622168230729808 ("zanjaremos" is
+standard Spanish and is not in variety-lexicon.tsv); 24160277251405830782 and its
+five siblings ("las Oficinas del canónigo" keeps the upstream and matches the
+Danso Indules record outside the batch; see the casing note below);
+2815024382274277457 ("y aquí eso es ser forastero" glosses the reserved word,
+which cannot agree with Uleni, and the alternative breaks the "y prefiero"
+coordination); 2200024487283532241 ("Ahí es donde estás." is the deictic reading
+of "That's where you are"; a single out-of-batch twin is not a twin set);
+31665155052973218297 ("¿J'Dhannar tiene el azúcar?" keeps the English question
+mark, which is the Khajiit rising-intonation tic the brief protects).
+
+Owner calls:
+
+1. "Foul Murder" (6783262172341916499 and seven twins). The crime name is
+   rendered "sucio asesinato" 23 times and "asesinato vil" 10 times and has no
+   glossary row; "sucio" before the noun is the fronted adjective the brief
+   warns about. Recommendation: glossary row Foul Murder -> "asesinato vil",
+   with a corpus sweep of the 23 records. Rejected: keeping "sucio asesinato" as
+   the majority form, which is what this run ships.
+2. "trade guild" (1035922249219314643 and four twins). The Thieves Guild lines
+   say "gremio de oficios" after this run; the book "El honor entre ladrones"
+   (28_Book.json) renders the same English "gremio comercial". Recommendation:
+   glossary row trade guild -> "gremio de oficios" and align the book line in the
+   same commit, since the English defines it as craftsmen and professionals.
+   Rejected: following the book and writing "gremio comercial" in the dialogue,
+   which reads the phrase as commerce rather than a craft.
+
+Sweeps to run with this run's commit:
+
+- "el señor daedra Azura" -> "la señora daedra Azura" in the ten corpus records
+  outside this batch (glossary row 73 already has the feminine).
+- 929230672168016636 ("That's where you are.") "Es donde te encuentras." -> "Ahí
+  es donde estás.", matching 2200024487283532241.
+- Casing note, no edit: the cell is "Vivec, Oficinas del Canónigo", so the cited
+  place name arguably takes both capitals; the batch and the Danso Indules record
+  keep "Oficinas del canónigo" until the casing pass settles it.
+- Thirteen records need `--force` on the link check: the seven conjuration twins
+  ("hechizos de restauración"), 4680305161975130 ("tanto"), 36813067158144453,
+  82478706235105200 and 2187515789189713839 ("necesidad"), 1445032539291688358
+  and 2025920237158899747 ("escrito").
+
+Rules learned: a vanilla English slip that contradicts the record's own topic is
+repaired, not reproduced, the same way a one-line misspelling of an NPC name is;
+a protected phrase whose topic no speaker of that line can answer never links at
+all, so it is not a reason to keep stiff Spanish -- the accidental-link rule gets
+a speaker test; and a single out-of-batch twin is not the "twin set" the matching
+rule is about, so a more faithful reading wins and the twin is swept instead.

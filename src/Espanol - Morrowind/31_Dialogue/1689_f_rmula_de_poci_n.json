@@ -263,7 +263,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Normalmente no hacemos negocios con el Gremio de Magos, pero Tusamircil quiere una fórmula para una poción de disipar magia. Todos dicen que el mejor alquimista de la ciudad es Anis Seloth. Puede que quisieras empezar buscando la fórmula allí. Cuando la encuentres, entrégasela directamente a Tusamircil en el Pabellón del Carcayú.",
+    "text": "No solemos hacer negocios con el Gremio de Magos, pero Tusamircil quiere la fórmula de una poción de disipar magia. Todos dicen que la mejor alquimista de la ciudad es Anis Seloth. Yo empezaría por buscar la fórmula allí. Cuando la encuentres, llévasela directamente a Tusamircil, al Pabellón del Carcayú.",
     "filters": [],
     "script_text": "Journal TG_CookbookAlchemy 10\r\nShowMap \"Pabellón del Carcayú\"\r\n\"crate_01_anis seloth\"->AddItem \"bk_dispelrecipe_tgca\" 1"
   },
@@ -323,7 +323,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, esta fórmula servirá de maravilla. Ahora déjame con mis estudios.",
+    "text": "Sí, esta fórmula servirá a la perfección. Ahora déjame seguir con mis estudios.",
     "filters": [
       {
         "index": 0,
@@ -359,7 +359,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien, entonces ¿qué haces hablando conmigo del tema? Encuentra una fórmula para una poción de disipar magia y tráemela.",
+    "text": "¿Y entonces qué haces aquí hablándome de esto? Busca la fórmula de una poción de disipar magia y tráemela.",
     "filters": [
       {
         "index": 0,

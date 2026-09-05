@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado, %PCName. Debes expiar tus culpas antes de que podamos discutir asuntos del Gremio.",
+    "text": "Te expulsaron, %PCName. Debes expiar tus culpas antes de que pueda discutir contigo asuntos del Gremio.",
     "filters": [
       {
         "index": 0,
@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Esa información ayudará a hacer un gran trato cuando me encargue del Gremio de Ladrones y de la Camonna Tong yo mismo. ¿Quién es ahora el \"maestro ladrón,\" %PCName?",
+    "text": "Esa información me servirá de mucho cuando yo mismo me haga cargo del Gremio de Ladrones y de la Camonna Tong. ¿Y ahora quién es el \"maestro ladrón\", %PCName?",
     "filters": [
       {
         "index": 0,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eso está muy mal, %PCName. Podríamos haber trabajado juntos. En lugar de eso, morirás solo.",
+    "text": "Qué lástima, %PCName. Podríamos haber trabajado juntos. En vez de eso, vas a morir solo.",
     "filters": [
       {
         "index": 0,
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "Thieves Guild",
     "sound_path": "",
-    "text": "¿Qué? ¿Tú eres el maestro ladrón? Bien, ¿por qué no lo dijiste desde el principio? Te lo cuento, %PCName, entre tú y yo y la Camonna Tong, hemos hecho un buen trato aquí. Empecemos contándome todo lo que sabes sobre las operaciones del Gremio de Ladrones en Vvardenfell.",
+    "text": "¿Qué? ¿Tú eres el maestro ladrón? Bueno, ¿y por qué no lo dijiste desde el principio? Te propongo algo, %PCName: entre tú, yo y la Camonna Tong tenemos aquí un buen negocio. Empecemos por que me cuentes todo lo que sabes de las operaciones del Gremio de Ladrones en Vvardenfell.",
     "filters": [],
     "script_text": "Choice \"Lo cuento todo.\" 1 \"Me niego.\" 2"
   },
@@ -157,7 +157,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Oí que mataste al maestro ladrón. Gran trabajo, %PCName. Gracias por ocuparte del Gremio de Ladrones por mí. Ahora el único que puede amenazar mi posición... eres tú. Tenías potencial, pero demasiada ambición. Nadie te extrañará.",
+    "text": "Me dicen que mataste al maestro ladrón. Buen trabajo, %PCName. Gracias por encargarte del Gremio de Ladrones por mí. Ahora el único que puede amenazar mi puesto... eres tú. Prometías mucho, pero tenías demasiada ambición. Nadie te va a extrañar.",
     "filters": [
       {
         "index": 0,
@@ -193,7 +193,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "El maestro ladrón y su segundo al mando están en la tienda de libros de Simine Fralinie. Líbrate del gentilhombre Jim Stacey, el guardia rojo. Está al mando. No me importaría que te ocupases también de su lacayo. Una vez hayas mutilado al Gremio de Ladrones serás el nuevo maestro del Gremio y me retiraré.",
+    "text": "El maestro ladrón y su segundo al mando están en la librería de Simine Fralinie. Deshazte del gentilhombre Jim Stacey, el guardia rojo. Él es el que manda. Tampoco me molestaría que te encargaras de su lacayo. Cuando hayas dejado maltrecho al Gremio de Ladrones, te nombraré nuevo maestro del Gremio y me retiraré.",
     "filters": [],
     "script_text": "Journal FG_BigBosses 10"
   },
@@ -217,7 +217,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Antes tienes que ascender al rango de campeón.",
+    "text": "Primero tienes que ascender al rango de campeón.",
     "filters": [],
     "script_text": ""
   }

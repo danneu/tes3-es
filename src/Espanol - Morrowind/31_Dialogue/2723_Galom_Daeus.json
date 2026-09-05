@@ -72,7 +72,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado del Templo.",
+    "text": "Te han expulsado del Templo.",
     "filters": [
       {
         "index": 0,
@@ -274,7 +274,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Por favor toma los sagrados utensilios de los mejores cazavampiros del Templo. Cuando estés preparado, el anciano vampiro Raxle Berne se oculta de la luz en la ruina de los dwemer de Galom Daeus. Marcaré el Sepulcro de Uvirith en tu mapa. Desde allí ve al sur hasta que llegues a un rio de lava. Sigue ese rio hacia el oeste hasta que acabe. Galom Daeus se sitúa delante tuyo al otro lado de otro estanque de lava.",
+    "text": "Toma, por favor, los utensilios sagrados de los mayores cazavampiros del Templo. El anciano vampiro Raxle Berne se oculta de la luz en la ruina de los dwemer de Galom Daeus; acude cuando estés preparado. Marcaré el Sepulcro de Uvirith en tu mapa. Desde allí camina hacia el sur hasta llegar a un río de lava. Sigue ese río hacia el oeste hasta que termine. Galom Daeus queda enfrente de ti, al otro lado de otro lago de lava.",
     "filters": [
       {
         "index": 0,
@@ -310,7 +310,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Por favor toma los sagrados utensilios de los mejores cazavampiros del Templo. Podrías querer luchar contra algunos de los males menores de Vvardenfell antes de afrontar este reto, pero hasta ahora lo has hecho bien en el Templo. Cuando te sientas preparado, el anciano vampiro Raxle Berne se oculta de la luz en la ruina de los dwemer de Galom Daeus. Marcaré el Sepulcro de Uvirith en tu mapa . Desde allí ve al sur hasta un rio de lava. Síguelo hacia el oeste hasta que acabe. Galom Daeus está delante tuyo.",
+    "text": "Toma, por favor, los utensilios sagrados de los mayores cazavampiros del Templo. Quizá te convenga enfrentarte a algunos de los males menores de Vvardenfell antes de aceptar este reto, pero hasta ahora lo has hecho bien en el Templo. El anciano vampiro Raxle Berne se oculta de la luz en la ruina de los dwemer de Galom Daeus; acude cuando te sientas preparado. Marcaré el Sepulcro de Uvirith en tu mapa. Desde allí camina hacia el sur hasta llegar a un río de lava. Síguelo hacia el oeste hasta que termine. Galom Daeus queda enfrente de ti.",
     "filters": [],
     "script_text": "Journal TT_GalomDeus 10\r\nPlayer->AddItem \"Warden's Ring\" 1\r\nPlayer->AddItem \"daedric warhammer_ttgd\" 1\r\nPlayer->AddItem \"belt of balyna's soothing balm\" 1\r\nShowMap \"Sepulcro de Uvirith\""
   },
@@ -334,7 +334,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Para llegar a Galom Daeus, ve al sur desde tu fortaleza hasta que llegues a un rio de lava. Sigue ese rio hacia el oeste hasta que acabe. Verás otro estanque de lava delante tuyo. Galom Daeus está más allá de ese estanque.",
+    "text": "Para llegar a Galom Daeus, ve al sur desde tu fortaleza hasta llegar a un río de lava. Sigue ese río hacia el oeste hasta que termine. Delante de ti verás otro lago de lava. Galom Daeus está más allá de ese lago.",
     "filters": [],
     "script_text": ""
   }

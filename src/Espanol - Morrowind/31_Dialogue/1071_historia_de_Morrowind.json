@@ -155,7 +155,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No te aburriré con incoherencias sobre historia. Para eso está Caius. Pero si estás realmente interesado, lee \"En Morrowind, la Provincia Imperial\", por Erramanwe de Sunhold. Tengo una copia de sobra que te puedes quedar. Lo que un aventurero como tú REALMENTE necesita son unas nociones de los últimos acontecimientos. ¿Quién odia a quién? ¿Dónde se fraguan los problemas? Ahí es donde está la oportunidad para un forastero como tú.",
+    "text": "No te voy a aburrir con cháchara sobre historia. Para eso está Caius. Pero si de veras te interesa, lee \"En Morrowind, la Provincia Imperial\", de Erramanwe de Sunhold. Tengo un ejemplar de sobra que te puedes quedar. Lo que un aventurero como tú necesita DE VERDAD son unas nociones de los últimos acontecimientos. ¿Quién odia a quién? ¿Dónde se fraguan problemas? Ahí está la oportunidad para un forastero como tú.",
     "filters": [],
     "script_text": "player->additem bk_OnMorrowind 1\r\nJournal book_OnMorrowind 1"
   },
@@ -262,7 +262,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "\"Casi cuatro siglos después de la llegada de las Legiones imperiales, Morrowind sigue ocupada por la legión imperial, con un rey imperial como testaferro, aunque el Imperio ha reservado la mayoría de las funciones del gobierno tradicional local a los Consejos regentes de las Cinco Grandes Casas.\" Para leer un buen tratado de Morrowind desde que entró a formar parte del Imperio busca \"En Morrowind, la Provincia Imperial\", por Erramanwe de Sunhold.",
+    "text": "\"Casi cuatro siglos después de la llegada de las Legiones imperiales, Morrowind sigue ocupada por la Legión Imperial, con un rey imperial que no es más que una figura decorativa, aunque el Imperio ha reservado a los Consejos regentes de las Cinco Grandes Casas casi todas las funciones del gobierno local tradicional.\" Si quieres un buen estudio de Morrowind desde que pasó a formar parte del Imperio, busca \"En Morrowind, la Provincia Imperial\", de Erramanwe de Sunhold.",
     "filters": [
       {
         "index": 0,
@@ -298,7 +298,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "\"La antigua veneración de los antepasados de las tribus fue en su tiempo suplantada por la teocracia monolítica del Templo del Tribunal, y los dunmer se hicieron una gran nación llamada Resdayn. Resdayn fue la última de las provincias en someterse a Tiber Septim; aislada de todas las provincias, nunca fue invadida con éxito, y fue incorporada pacíficamente por tratado al Imperio como la Provincia de Morrowind\".",
+    "text": "\"Con el tiempo, la teocracia monolítica del Templo del Tribunal suplantó al antiguo culto a los antepasados de las tribus, y los dunmer se convirtieron en una gran nación llamada Resdayn. Resdayn fue la última de las provincias en someterse a Tiber Septim; la única de todas ellas a la que nunca lograron invadir, y se incorporó pacíficamente al Imperio, por tratado, como Provincia de Morrowind\".",
     "filters": [
       {
         "index": 0,
@@ -334,7 +334,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Cito de \"Breve Historia de  Morrowind\" de Jeanette Sitte. \"Liderados por el legendario profeta Veloth, los antepasados de los dunmer, exiliados de las culturas altmer a día de hoy en la Isla Summerset, llegaron a la región de Morrowind. Al principio los dunmer eran hostigados por piratas nórdicos. Cuando las dispersas tribus dunmer se consolidaron en las predecesoras de los modernos clanes de las Grandes Casas, expulsaron a los opresores nórdicos y resistieron con éxito sus ulteriores incursiones.\"",
+    "text": "Cito \"Una breve historia de Morrowind\", de Jeanette Sitte. \"Guiados por el legendario profeta Veloth, los antepasados de los dunmer, exiliados de las culturas altmer de la actual Isla Summerset, llegaron a la región de Morrowind. En los primeros tiempos, los saqueadores nórdicos del mar, más fuertes que los dunmer, unas veces los hostigaban y otras los dominaban. Cuando las tribus dunmer dispersas se unieron en las precursoras de los clanes de las Grandes Casas de hoy, expulsaron a los opresores nórdicos y resistieron con éxito las incursiones posteriores.\"",
     "filters": [],
     "script_text": "; savant; bard; mage; bookseller; merchant; \r\nChoice \"Continúa.\" 1"
   },
@@ -405,7 +405,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una copia de un pequeño trabajo de Jeanette Sitte distribuido por el culto imperial. Para un buen tratado de Morrowind desde que entró a formar parte del Imperio, busca \"En Morrowind, la Provincia Imperial\", por Erramanwe de Sunhold. Ambos son de eruditos imperiales, pero imparciales y justos.",
+    "text": "Aquí tienes una copia de un breve trabajo de Jeanette Sitte que distribuye el culto imperial. Si quieres un buen estudio de Morrowind desde que pasó a formar parte del Imperio, busca \"En Morrowind, la Provincia Imperial\", de Erramanwe de Sunhold. Los dos son obra de eruditos imperiales, pero equilibrados e imparciales.",
     "filters": [
       {
         "index": 0,

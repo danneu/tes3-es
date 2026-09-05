@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "Morag Tong",
     "sound_path": "",
-    "text": "Sí, me retiraré pronto. Tú eres el gran maestro.",
+    "text": "Sí, me retiraré pronto. El gran maestro eres tú.",
     "filters": [],
     "script_text": ""
   },
@@ -49,7 +49,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Que así sea. Yo me iré de aquí pronto. Tú eres el nuevo gran maestro de la Morag Tong. Ten siempre vigilada a la Hermandad Oscura, pues estoy seguro de que pronto intentarán recuperar lo que les has quitado aquí.",
+    "text": "Que así sea. Me iré pronto de aquí. El nuevo gran maestro de la Morag Tong eres tú. No pierdas nunca de vista a la Hermandad Oscura, porque estoy seguro de que pronto intentarán recuperar lo que les has quitado aquí.",
     "filters": [
       {
         "index": 0,
@@ -85,7 +85,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Que así sea!",
+    "text": "Que así sea.",
     "filters": [
       {
         "index": 0,
@@ -121,7 +121,7 @@
     "speaker_cell": "",
     "player_faction": "Morag Tong",
     "sound_path": "",
-    "text": "Tradicionalmente, el gran maestro de la Morag Tong es honorablemente ejecutado por el nuevo gran maestro. Ciertamente puedes luchar conmigo si crees que puedes ganar... Pero estoy cansado. Si me permites retirarme pacíficamente, te nombraré nuevo gran maestro. Nadie cuestionará nuestra palabra.",
+    "text": "Por tradición, al gran maestro de la Morag Tong lo ejecuta con honor el nuevo gran maestro. Claro que puedes pelear conmigo, si crees que puedes ganar... Pero estoy cansado. Si me dejas retirarme en paz, te nombraré nuevo gran maestro. Nadie pondrá en duda nuestra palabra.",
     "filters": [],
     "script_text": "Journal MT_Grandmaster 20\r\nChoice \"Le permites retirarse.\" 1 \"Le matas.\" 2"
   },
@@ -169,7 +169,7 @@
     "speaker_cell": "",
     "player_faction": "Morag Tong",
     "sound_path": "",
-    "text": "Para ser el gran maestro de la Morag Tong tienes que matar al actual gran maestro, Eno Hlaalu.",
+    "text": "Para convertirte en gran maestro de la Morag Tong, tienes que dar muerte al gran maestro actual, Eno Hlaalu.",
     "filters": [],
     "script_text": ""
   }
