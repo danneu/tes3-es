@@ -59,3 +59,4 @@ a\s+tomar\s+por\s+culo	strongly peninsular	al diablo, a la mierda
 (?<![^\W\d_])(?:he|has|ha|hemos|han|había|habías|habían|habré|habrás|habrá|habrán|habría|habrían)\s+de\s+(?!(?:ser|estar|haber|tener|existir)\b)(?P<w>\w+r(?:me|te|se|le|lo|la|nos|les|los|las)?)(?![^\W\d_])	"haber de + infinitive" for obligation is bookish in Spain and reads as conjecture ("ha de ser") in Mexico; FP: real conjecture, read the line	tener que, deber
 (?<![^\W\d_])llev\w+\s+raz[oó]n(?![^\W\d_])	"llevar razón" is peninsular	tener razón
 (?<![^\W\d_])por\s+libre(?![^\W\d_])	"por libre" (trabajar, ir por libre) is peninsular	por cuenta propia, independiente
+(?<![^\W\d_])enhorabuena(?![^\W\d_])	"enhorabuena" is peninsular; "dar la enhorabuena" -> felicitar	felicidades, felicitar

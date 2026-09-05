@@ -131,7 +131,9 @@ the possessive only when ownership is the point (`mi espada, no la tuya`).
 **8. Fillers and discourse moves.** The corpus tracks the English token for
 token. Quota rule: **at most one filler per paragraph, never two in a
 row**, and keep a fussy speaker's tic when the English has it (Crassius
-Curio, the Bloodmoon cultists).
+Curio, the Bloodmoon cultists). A repeated emphatic that the English
+repeats on purpose ("what really happened ... what really happened") is
+parallelism, not filler: keep both.
 
 - `realmente` (282), `ciertamente` (72), `por supuesto` (263): usually
   deletable, or `de veras`, `la verdad`, `sin duda`. "I sure hope you took

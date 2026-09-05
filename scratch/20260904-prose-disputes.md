@@ -131,3 +131,26 @@ one unified across chunks.
     the name field (DECISIONS 49); the nine prose occurrences that still
     read "Corazón de Fuego" are swept (the table only lists Sanit-Kil). The
     Tribunal cell "Salón de Corazón de Fuego" is a different name and stays.
+
+## Run 5: Morrowind main quest, units mw-mq-57 to mw-mq-70
+
+Totals: 374 accepted, 15 corrected, 8 disputed. Writer 3, verifier 5.
+
+1-2. 16689258602436323803, 13848608238057368 "Congratulations": W
+   "Felicidades". "Enhorabuena" is peninsular: it joins the lexicon and
+   the remaining occurrences are swept in the same commit.
+3. 14480262131930424578 "What do you want this time?": V "¿Qué quieres
+   ahora?", no "vez ... vez".
+4. 6003260711229824663 Archmagister: W "maestro supremo", the majority
+   form and the Faction rank; the topic "maestro mayor" is renamed to it,
+   the prose swept, and the glossary gets the row.
+5. 654326661407412646 "hope for reconciliation": W "aspirar a".
+6. 45315208240519571 "heeding the teachings": V "haciendo caso de".
+7. 170116092516092 "we have had many Writs issued": V "hemos expedido",
+   the Morag Tong's own voice.
+8. 11288457349239882 "what really happened ... what really happened": V
+   keeps the second "en realidad"; a repeated emphatic is parallelism,
+   not filler.
+
+Rules learned: "Enhorabuena" -> lexicon. Emphatic repetition in the
+English is not subject to the filler quota (brief rule 8 clarified).

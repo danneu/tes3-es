@@ -2,7 +2,7 @@
   {
     "type": "Dialogue",
     "flags": "",
-    "id": "maestro mayor",
+    "id": "maestro supremo",
     "dialogue_type": "Topic"
   },
   {
@@ -49,7 +49,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Tienes el respaldo de todos los consejeros y Gothren está muerto. Enhorabuena, maestro supremo %PCName.",
+    "text": "Tienes el respaldo de todos los consejeros y Gothren está muerto. Felicidades, maestro supremo %PCName.",
     "filters": [
       {
         "index": 0,
@@ -253,7 +253,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tómate tu tiempo.",
+    "text": "Ahora eres magíster de la Casa Telvanni. Derrota a Gothren y serás maestro supremo.",
     "filters": [
       {
         "index": 0,
@@ -289,7 +289,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ahora eres el maestro mayor de la Casa Telvanni. Derrota a Gothren y podrás ser maestro supremo.",
+    "text": "Tómate tu tiempo.",
     "filters": [
       {
         "index": 0,
@@ -325,7 +325,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Has renunciado bajo juramento al título de maestro mayor... Pero tal vez has cambiado de opinión. Lucharás con el maestro supremo Gothren y reclamar el título para ti.",
+    "text": "Has renunciado bajo juramento al título de magíster... Pero tal vez has cambiado de opinión. ¿Lucharás contra el maestro supremo Gothren y reclamarás el título para ti?",
     "filters": [],
     "script_text": "Choice \"He decidido luchar con Gothren.\" 4 \"No, aún no.\" 3"
   },
@@ -349,7 +349,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Has sido nombrado adalid de la Casa Telvanni, así que ya tienes el respaldo de los consejeros supervivientes. Nadie es más merecedor de ser el nuevo maestro supremo que tú. ¡Enhorabuena, maestro supremo!",
+    "text": "Te nombraron adalid de la Casa Telvanni, así que ya tienes el respaldo de los consejeros supervivientes. Nadie merece más que tú ser el nuevo maestro supremo. ¡Felicidades, maestro supremo!",
     "filters": [
       {
         "index": 3,
@@ -421,8 +421,8 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Puedo concederte el rango de maestro ahora. Eso te dará una posición equitativa en el Consejo Telvanni. Pero si aspiras a algo más, también puedo concederte el título de maestro mayor. Aceptando el título de maestro mayor, estás anunciando que eres más digno del título de maestro supremo que Gothren que actualmente ostenta ese rango. ¿Cuál quieres?",
+    "text": "Puedo concederte el rango de maestro ahora. Eso te dará una posición equitativa en el Consejo Telvanni. Pero si aspiras a algo más, también puedo concederte el título de magíster. Al aceptar el título de magíster, anuncias que mereces el título de maestro supremo más que Gothren que actualmente ostenta ese rango. ¿Cuál quieres?",
     "filters": [],
-    "script_text": "Choice \"Concédeme el título de maestro. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame maestro mayor.\" 2 \"Necesito pensarlo.\" 3"
+    "script_text": "Choice \"Concédeme el título de maestro. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame maestro supremo.\" 2 \"Necesito pensarlo.\" 3"
   }
 ]
