@@ -553,3 +553,123 @@ Decided by the orchestrator. Verifier taken in four, writer kept in seven.
   (consistent across seven items), "se lo está tomando bastante mal" (five
   twins), "noche de copas" (Iniel's refined voice), and "Sendus Sathis": the
   NPC record's spelling; the "Sendas" lines swept to it (DECISIONS 58 rule).
+
+## Run 17 (mw-quest-journal-01..41): 1242 accepted, 119 corrected, 34 disputed
+
+Decided by the orchestrator. Verifier taken in twenty, writer kept in fourteen.
+
+- 54921335413322871 "por miedo a otro castigo": "further retribution" is more
+  punishment, not worse punishment; the English settles it.
+- 16281373250230257 "las ratas que molestaban": the sibling entry
+  13360986156246734 already says "molestan" (twin-set rule, run 11).
+- 2926655009422767 and the four other HH_RentCollector entries
+  (25596157631761612347, 24165308132942929551, 27969239841950123411,
+  3025134692697925114) "50 de oro" / "100 de oro": the English says "50 gold"
+  and "N de oro" is the corpus convention (289 against 111 "N monedas de
+  oro"). The whole quest was put back on it inside the batch file.
+- 3141929836483929319, 174781662417075817 "25 de oro" (writer kept): same
+  ruling from the other side. "draques" is the word for "drake"; where the
+  English says "gold" the Spanish says "de oro" (run 14 rule for septims).
+- 25920287541894918808 "Rels Tenim se fue a un escondite": "left for" asserts
+  no flight; "huyó" invents the manner.
+- 20242326001173628590 "que curara ... y contratara": sequence of tenses after
+  "me dijo", and the run's own norm ("me dijo que hablara") in the sibling
+  entries.
+- 309747949112402924 "a la santa dorada Staada, la más poderosa": Staada is an
+  Aureal and GUIDELINES makes gendered names follow the sex (Vampiro/Vampiresa,
+  Devoto/Devota). Needs the feminine variant row in glossary.tsv before lint.
+- 94001707163521477 "un amuleto Maran": the Clothing record "Maran Amulet" is
+  named "Amuleto Maran"; a cited item name follows its record verbatim (run 15
+  rule). "Mara" survives inside "Maran", and a journal entry is not
+  hyperlinked anyway.
+- 16408101053003620964 "Escolté a Ragash fuera de Arvs Drelen": "out of" names
+  no destination; "hasta la salida" invents one.
+- 635752941745919133 and its two siblings 30576230862277623980,
+  3082530699186753688 "los cangrejos de fango": the English is plural in all
+  three ("Mudcrabs", "some mudcrabs", "the mudcrabs") and the upstream "los
+  cangrejo de fango" was ungrammatical. Journal entries are never
+  hyperlinked, so the singular topic id "Cangrejo de Fango" does not force the
+  singular; apply with --force.
+- 30206249381477025314 "su compañero": "his partner" is deliberately vague and
+  nothing in the tomb or in Satyana's dialogue makes him a business partner.
+- 25656191483076422948 "Carecalmo se ofendió por el ultimátum y me atacó": the
+  upstream was already de-passivized and keeps both events as main clauses;
+  promoting the ultimatum demotes the attack.
+- 25481185491349019796 "noreste": the Mexican tie-break form. The corpus is
+  split 94 nordeste / 76 noreste and wants a sweep (below).
+- 2780179541508827126 "el mundo es de lo más extraño": "bien" as an intensifier
+  is a marked regionalism; "de lo más" is on the brief's own list.
+- 2415827812272362405 "Cruzo el puente ... sigo ... Dejo": journal entries are
+  first person; the writer turned Ygfa's directions impersonal.
+- 14245230661195313569 "Puede que esto no me acote la búsqueda tanto como
+  esperaba": the English hedges with "may not". The verifier's "reducir" was
+  not taken; "acotar" is the better verb and was never the dispute.
+- 322085542137879022 and its sibling 11419279033082232635 "rechazar a los
+  sabuesos": "fight off" is repel, not scare off, and the same entry says he
+  put up a brave fight.
+- 3228528993233221090 "las sacaron de los rebaños tribales": agentless passive
+  becomes the impersonal third plural (run 9 rule); "salieron de" loses the
+  taking.
+- 22879224732716126152 "Stentus Tullius": the Npc record and the sibling entry
+  401831216120293873 spell him Tullius; the English's "Tellius" is a one-line
+  slip (DECISIONS 58).
+- 3794209071980518960 "sigue adelante con su propósito": "cejar" is bookish and
+  peninsular, and "is actively pursuing" is an active course, not a refusal to
+  give up.
+- 15229159883102313813 "pasar el tiempo y gastar su oro": "gastar el tiempo" is
+  a calque of "spend time"; the English zeugma does not survive into Spanish.
+- Writer kept: 2705967552699232619 "Elmussa Damori" (Npc record over the
+  English's one-line "Elmusa", DECISIONS 58); 5233293982173520214 (the unified
+  Iulus Truptor failure formula, with a sweep below); 1519623397228764927
+  "consejeros" (quest-internal consistency, owner call below);
+  261904701147301907 "el club Las Flores de Oro" (the cell name is "Vivec, Las
+  Flores de Oro" and a cited cell name follows its record);
+  2952619499170516060 "También me dijo" (the English repeats "Big Helende told
+  me" only because two updates are concatenated; it is not parallelism);
+  1184311350911824039 "le recupero el cinturón al mercader" (benefactive
+  dative, idiomatic); 271471936188039643 "unos centurión araña" (the corpus
+  already uses the invariable form; the verifier's "autómatas" is a noun the
+  English does not have); 2424420934616717875 "ofrendarlo ante la estatua"
+  (better Spanish for an offering; the series rule is for books, and the
+  sibling is swept below); 4333269233004025511 "Cuando lo averigüe" (the
+  anaphor loses nothing the English carries); 2974818452138025205 "vampira"
+  (glossary-sanctioned variant, 15 corpus uses against 4);
+  1957031089724829359 "donde se manifiesta" (entries 13 and 14 put the
+  haunting in that room; "cuando" would assert a coincidence nothing
+  supports); 53567799791415 (Alof, owner call below).
+
+Owner calls:
+
+1. Alof's farm (53567799791415, FG_AlofsFarm). The English of this id is index
+   15 ("Alof is dead"), but "Espanol - Morrowind" gives it index 10 and the
+   text of 33331678365682641, which exists at index 10 in "Espanol -
+   Correccion Quests". Indices 10/30/50/100 are present and 15 is missing.
+   Recommendation: leave the batch text as it is and fix the index structure
+   in its own commit (restore index 15 with the "Alof ha muerto" text).
+   Rejected: translating the English here, which would show the death entry
+   while Alof is alive.
+2. Councilman of a Great House (1519623397228764927). 04_Faction.json names
+   the Redoran and Hlaalu rank "Concejal", but prose has "consejero de la
+   Casa" 38 times and the sibling entries of this quest say "consejeros".
+   Recommendation: keep "consejero" in prose, add the glossary row and rename
+   the rank label to match, so one English name keeps one Spanish name.
+   Rejected: sweeping prose to "concejal" in 38 records.
+
+Sweeps to run:
+
+- glossary.tsv: add the feminine variant "Santa dorada" to the Golden Saint
+  row (line 107) so 309747949112402924 does not read as a lint divergence.
+- The three Iulus Truptor failure twins outside the batch
+  (22314307443216719624, 1755870511963413531, 1256918291385616038) take the
+  unified formula of 5233293982173520214.
+- 228357292870912744 (Primera Esquina): "donar cuatro corazones de daedra" ->
+  "ofrendar cuatro corazones de daedra", to match "ofrendarlo ante la estatua"
+  in 2424420934616717875.
+- "el club Flores de Oro" -> "el club Las Flores de Oro" in the sibling Morag
+  Tong entries and the Vivec guide, following the cell name.
+- Corpus-wide "nordeste" -> "noreste" (94 records), the Mexican tie-break.
+
+Rules learned: a cited item name follows its Clothing/Misc record's name field
+the way a cell or book name does; a journal entry is never hyperlinked, so a
+singular topic id does not force ungrammatical number in one; where the English
+says "gold" the Spanish says "de oro" and "draques" is reserved for "drake".

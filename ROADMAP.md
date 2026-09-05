@@ -218,7 +218,11 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Main quest dialogue (Morrowind): 81 units in six workflow runs,
       about 2200 records; disputes and the rules they taught in
       `scratch/20260904-prose-disputes.md` (DECISIONS 51, 52)
-- [ ] Faction and side quest dialogue (Morrowind)
+- [x] Faction and side quest dialogue (Morrowind): 142 dialogue units in
+      eight workflow runs and 41 journal units in one, about 5600
+      records; disputes in `scratch/20260904-prose-disputes.md`
+      (DECISIONS 53 to 60)
+- [ ] Generic topics, greetings and persuasion (Morrowind)
 - [ ] Tribunal dialogue
 - [ ] Bloodmoon dialogue
 - [ ] Books

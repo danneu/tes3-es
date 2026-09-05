@@ -442,3 +442,9 @@ Context: pass 6 run 13 (Mages Guild, Morag Tong). (1) The Morag Tong masters say
 Decision: (1) "Ya + present perfect" is the peninsular pattern the variety pass targets; with "ya" the preterite is the Latin American form. Every "Ya te he dado" becomes "Ya te di" (9 in the batch, 24 swept). GUIDELINES' caution against rewriting the present perfect in bulk still stands for perfects without "ya". (2) The epithet is "Tejedora de Telarañas" everywhere, as the proper-noun table already said; bare "Tejedora" swept (55 lines).
 Consequences: two replace.py sweeps in the run 13 commit.
 Status: applied.
+
+## 60. Journal sweeps: N de oro, noreste, consejero, Santa dorada (2026-09-05)
+Context: pass 6 run 17 rewrote the 41 side-quest journal units of Morrowind (1242 accepted, 119 corrected, 34 disputed; the review is in `scratch/20260904-prose-disputes.md`). Four of its disputes were corpus splits.
+Decision: (1) English "gold" as a sum is "N de oro" (corpus 289 to 111 against "N monedas de oro"); "draques" stays reserved for English "drake"; "septims" stays "septims". (2) "northeast" is "noreste", the Mexican tie-break (84 prose lines and the cell "Tel Vos, Torre del Noreste" swept; "nordeste" is gone). (3) Councilman of a Great House is "consejero" in prose and in the Faction rank label alike: prose already said "consejero" 38 times, only the two rank labels and 21 prose lines said "concejal"; glossary row added. (4) Golden Saint takes the feminine "Santa dorada" for named Aureals such as Staada; glossary variants added. (5) The cornerclub is "Las Flores de Oro", after its cell name.
+Consequences: sweeps ride in the run 17 commit; `04_Faction.json` rank labels renamed; glossary rows Councilman and Golden Saint.
+Status: applied.
