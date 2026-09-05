@@ -42,3 +42,43 @@ Rules learned: "por libre" joins `variety-lexicon.tsv`. The workflow's
 writer prompt still said "every flagged usage rewritten, nothing else
 changed", the pass 5 scope; 175 corrections, most of them "item left
 untouched", came from that. The prompt now defers scope to the brief.
+
+## Run 2: Morrowind main quest, units mw-mq-15 to mw-mq-28
+
+Totals: 228 accepted, 122 corrected, 14 disputed. Writer 2, verifier 12
+(two of them forced past an incidental topic match).
+
+1-2. 146927886691927287, 20602299861239310587 "You killed ...": W
+   "asesinado" (a live Bloodmoon topic id, so protected); the two twins in
+   Greeting 5 that said "matado" now say "asesinado" too.
+3. 1774027995387524122 "hurry back": V "vuelve pronto"; "aprisa" is
+   low-frequency for a Mexican ear. Not a lexicon item.
+4. 16064487324622339 and seven siblings: V "la yurta". The noun is
+   feminine; the whole corpus (33 hits) was swept to the feminine article.
+5. 17200176381474717936 sarcastic "mate": V "amigo"; "camarada" reads
+   comradely or peninsular.
+6. 24751243121729526233 "the East" as a region of Tamriel: V "del Este".
+7. 337551703025419840 "a el Imperio": V "ante el Imperio" here, and the
+   root cause fixed for good: the topic "el Imperio" is renamed "Imperio"
+   (`rename_topic.py`), so the 48 uncontracted "a el / de el Imperio" the
+   link had forced become "al / del Imperio".
+8. 15906308612994716580 "He honors blood of the tribe unmourned": W
+   "glorifica"; the same verse lives in a book, the books batch settles
+   both together.
+9. 1002819369216939465 "garrison for Redoran District": V "en el Distrito
+   Redoran".
+10-11. 838272682464818781, 916426342400422474 "take your chances with me":
+   V "arriesgarte conmigo", forced: "oportunidades" was an incidental
+   topic match and the calque meant nothing in Spanish.
+12. 6037299901675422541 "it's worth a fortune": V "vale", the artifact.
+13. 578226051004523418: V "Le pregunté a Eddie" (Mexican dative doubling)
+   and "maravilloso" for sarcastic "swell".
+14. 22194207702261424617 "recalled to the Imperial City": V "reclamado a
+   la Ciudad Imperial".
+
+Rules learned: the batch chunks must be extracted right before a run, not
+before the previous run; twins that a previous run already rewrote read
+stale otherwise (the verifier caught three). Writer choice: Sonnet's
+correction rate was 47% in run 1 (mostly untouched items, a prompt defect)
+and 35% in run 2 (false friends, peninsular idioms, meaning drift); run 3
+uses Opus as writer for comparison.
