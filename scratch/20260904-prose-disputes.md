@@ -496,3 +496,21 @@ Decided by the orchestrator. Verifier taken in three, writer kept in fifteen
   esa nota".
 - 828715951384012138 "Tejedora de Telarañas": the proper-noun table's form
   for Mephala's epithet; the 55 bare "Tejedora" swept to it (DECISIONS 59).
+
+## Run 14 (mw-quest-099..112): 383 accepted, 41 corrected, 6 disputed
+
+Decided by the orchestrator. Verifier taken in two, writer kept in four.
+
+- 6206269942324316438 "¿podrías ayudarme en algo?": Thoronor is a courteous
+  pilgrim; "echarme una mano" drops the register.
+- 45701188175111396 "Debí imaginármelo; alguien como tú no da para tanto":
+  one sentence, closer to "I should have expected as much", topic "tanto"
+  kept.
+- Writer kept: "una clienta" (accepted form, common in Mexico; the 71
+  "cliente" are mostly generic), the "ponche" pun (lands the joke in Din's
+  voice), "septims" where the English says septims (the glossary's draque is
+  for "drake", both coin words exist in the English), "Si tuvieras la
+  amabilidad... te puedo pagar" (colloquial mixed conditional).
+
+Note for the books pass: the verifier caught "Vas a hablar" linking the topic
+"Vas" (the island); a future tense avoids it. Watch for that island in prose.
