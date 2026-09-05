@@ -154,3 +154,69 @@ Totals: 374 accepted, 15 corrected, 8 disputed. Writer 3, verifier 5.
 
 Rules learned: "Enhorabuena" -> lexicon. Emphatic repetition in the
 English is not subject to the filler quota (brief rule 8 clarified).
+
+## Run 6: Morrowind main quest, units mw-mq-71 to 74 and journal 01 to 07
+
+Totals: 31 disputed. Writer 3 (two of them forced by the topic-link
+check), verifier 27, third 1.
+
+1-2. 9547279361624317538, 1642660101856927121 "the artifact hammer
+   Sunder" / "the artifact blade Keening": V "el martillo Divisor", "la
+   espada Lamento". "El artefacto martillo" is English apposition with the
+   head last (Spanish would be "martillo artefacto"), and "el artefacto
+   espada" clashes in gender; the appositive that follows already says
+   they are Kagrenac's enchanted tools, so nothing is lost.
+3. 678691301388722624 "bring them to me": V "traerme los dos". The two
+   books are the antecedent, and a masculine plural clitic hung on
+   "la Agenda de Kagrenac" reads as a slip.
+4. 1247825364176095392 "the spirit ... riding your flesh": T "montado en
+   tu carne". Keeps the possession image the English chose, in the verb
+   Spanish uses for a spirit riding a body; "cabalgando en" is the calque
+   and "adueñado de" throws the image away.
+5. 273467553811912986 "many fine sons and daughters": V "muchos y
+   hermosos hijos e hijas". "Fuertes" adds a value the English does not
+   name; the coordinated quantifier is the shape the line already had.
+6-25. The twenty "The Devil Dagoth Ur is dead": V, capital "Demonio".
+   The English capitalizes the epithet in every one of these, and
+   "Demonio Dagoth Ur" is a god epithet of the class DECISIONS 46
+   protects (Rey Sombrío, Príncipe Daedra), not a rank or an office.
+   The corpus already reads 49 capitalized against 1 lower case.
+26. 66302792225052168 "my aspect -- my birthsign -- and my uncertain
+   parentage": W, the parenthesis. The English dashes are a parenthetical
+   apposition, and the verifier's commas turn a two-item list into a
+   three-item one.
+27. 243256919665714165 "bring her the justice of his death": V "con esa
+   muerte le hago justicia". "Llevarle la justicia de su muerte" is a
+   word-for-word calque whose "su muerte" reads as the husband's; the
+   protected topic "justicia" survives either way.
+28. 129425726576717527 "an old sugar tooth": V "un viejo goloso del
+   azúcar". "Diente de azúcar" means nothing in Spanish; "goloso" is the
+   sweet-tooth word every dialect knows and carries the moon-sugar joke.
+   The nickname's other occurrence is swept with it.
+29-30. 43984739995524468, 578523949181644950 "Since I have killed a
+   Redoran counselor": W kept, forced. The right rendering is V "Como
+   maté", which restores the killed/murdered contrast the twins
+   (20243125421355232246, 9625135466674347) carry with "asesiné", but
+   "asesinado" is a Bloodmoon topic id that `batch.py` refuses to lose,
+   an incidental match in a journal entry, where nothing is hyperlinked.
+   Left to the owner: exempt the id and apply "maté", or accept the pair
+   reading the same.
+31. 261919317286443413 "Sul-Matuul's Warrior's Test": V "la Prueba del
+   guerrero". It is the name of a named trial, like the "Prueba de
+   sabiduría" the same record quotes three sentences later and the
+   "Tercera Prueba del Nerevarine" of the sibling records; sentence case
+   keeps the first word capitalized.
+
+Rules learned: a `--` pair that brackets an apposition inside a dialogue
+or journal line takes parentheses (or rayas), not commas; the brief's
+comma/colon/semicolon table is for a single `--`. A journal entry is not
+hyperlinked, so a topic id inside one is always an incidental match; the
+protect check has no way to know that today (see 29-30).
+
+Sweeps to run with this run's commit: "artefacto martillo/espada" ->
+"el martillo Divisor" / "la espada Lamento" in the 6 remaining
+occurrences (4 in `28_Book.json`, 2 in `1162_derrotar_a_Dagoth_Ur.json`);
+"Demonio Dagoth Ur" added to `scratch/20260904-proper-nouns.tsv` and the
+1 lower-case occurrence (`1479_Vallado_Espiritual.json`) capitalized;
+"¿Ese viejo diente de azúcar?" -> "¿Ese viejo goloso del azúcar?" in the
+1 remaining record (`2303_Caius_Cosades.json`).
