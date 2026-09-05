@@ -423,3 +423,18 @@ the same passives, capitals and calques as any other prose.
   scripted pass has done these; do not re-case them.
 - The passives ride along here too: `La ejecución fue declarada un crimen`
   -> `Denunciaron la ejecución como un crimen`.
+
+## Terms decided on 2026-09-05 (DECISIONS 65)
+
+- "Outlander" is `forastero/forastera`, and that word is reserved for it:
+  never use a forastero form for anything else. "foreigner/foreign" is
+  `extranjero`; "outsider(s)" is `de fuera` or `ajeno`.
+- The vocative "stranger" is never `extraño` (a dubbing calque) and never
+  `forastero`. Choose by speaker and setting: `viajero/a` by default,
+  `caminante` on roads and in the wilderness, `peregrino/a` around temples
+  and shrines, `desconocido/a` for a wary speaker, `amigo/a` for a warm one,
+  or drop the vocative when the sentence reads better without it. Twins with
+  identical English and filters get identical Spanish. The third-person noun
+  ("a stranger came asking") keeps `un extraño` or `un desconocido`.
+- "steward" (guild or House office) is `administrador/administradora`,
+  gender from the person named; `sobrecargo` is retired.
