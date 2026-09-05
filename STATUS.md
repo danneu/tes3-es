@@ -57,7 +57,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 19 | generic topics mw-topic-001..050 | 49 | 1394 | 119 | 40 | abdb4894 |
 | 20 | generic topics mw-topic-051..100 | 50 | 1519 | 137 | 50 | d653ec68 |
 | 21 | generic topics mw-topic-101..150 | 50 | 1489 | 126 | 42 | c0127376 |
-| 22 | generic topics mw-topic-151..175 (writer: Codex CLI, retired; verifier Opus) | 25 | 555 | 177 | 28 | (next commit fills) |
+| 22 | generic topics mw-topic-151..175 (writer: Codex CLI, retired; verifier Opus) | 25 | 555 | 177 | 28 | ddebc3c6 |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in

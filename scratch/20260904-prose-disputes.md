@@ -1262,3 +1262,165 @@ a protected phrase whose topic no speaker of that line can answer never links at
 all, so it is not a reason to keep stiff Spanish -- the accidental-link rule gets
 a speaker test; and a single out-of-batch twin is not the "twin set" the matching
 rule is about, so a more faithful reading wins and the twin is swept instead.
+
+## Run 22 (mw-topic-151..175): 28 disputed
+
+Decided by the reviewer. Verifier taken in twenty-one, writer kept in four, a
+third rendering in three. The writer was the Codex CLI, not Claude.
+
+- 8530279412096829840 "No confío en ti.": the variety target prefers the word
+  every dialect knows first; "no me fío de ti" is understood everywhere but is
+  the peninsular default, and the upstream was already neutral. The writer's own
+  "ni siquiera me caes bien" is kept: it is the real fix in the line.
+- 28808202713101558 "de todas las provincias conquistadas de Tamriel es la que
+  mejor ha conservado su cultura y sus tradiciones antiguas": a third rendering.
+  The writer replaced the English's own "of all the conquered provinces" with
+  "las provincias de Tamriel incorporadas al Imperio" and "because of" with
+  "gracias a", smoothing away the source's deliberate paradox with "Morrowind
+  alone was never conquered"; that is content the English does not have. The
+  verifier's fix is right but stacks "es, de todas las provincias..., la que" and
+  fronts "su antigua cultura"; the third rendering keeps "conquistadas" and the
+  causal "por ... y porque" while putting the adjective after the noun.
+- 692832221616331749 "Rolf el Uber": "the Uber" is MMO slang paired with the
+  untranslated "Im-Leet", so it is the opaque coinage the guidelines keep as it
+  is; "el Súper" reads more Spanish but drops the gag and leaves the pair
+  inconsistent. Spell-allow row below.
+- 6579323322208010346 "Esta es su tienda.": the English says "her shop" and the
+  topic (Nalcarya de Puerto Blanco) supplies the referent in play; naming her
+  adds a proper noun the English left as a pronoun.
+- 1336715068761718783 "No sé si entiendes quién manda aquí.": "I'm not sure you
+  understand" is a menacing hedge, and the Spanish hedge is idiomatic; "Creo que
+  no entiendes" turns the understatement into a flat assertion.
+- 31276280801395514726 "Entonces vengaste a Nads Tharen...": the recap "So" is
+  the whole discourse move of the line, and the upstream "Entonces" already read
+  well. Its sibling 12107131721719930511 ("So you found Nads Tharen...") is
+  patched the same way in the same file.
+- 656107832777416909 "La necromancia sagrada es justa; la filosófica, malvada.":
+  Sharn quotes the Dunmer position deadpan, and "Es absurdo" three clauses
+  earlier plus "Es superstición primitiva" right after already mark it as
+  quoted. The writer's "les parece" states an attribution the English withholds.
+- 218221251706511636 "Vincular a nuestros muertos": "binding" here is
+  spirit-binding, and "atar" can read as tying the corpses; "vincular" is the
+  corpus word (it carries the Bound spells) and is unambiguous. A clean word is
+  not churned for a synonym that adds an ambiguity.
+- 323618749958311718 "ante mi honor y el tuyo": the English repeats "before"
+  three times, and this is Vivec in the sacred register, where the brief keeps
+  deliberate parallelism. "Por mi honor" is the idiom, but the idiom breaks the
+  liturgical series the line is built on.
+- 1661063092740729706 "No sé nada de ese tipo, solo que...": the English and the
+  upstream put the denial first, and "the fellow" is dismissive; the writer
+  fronts the exception and flattens "ese tipo" to "él", which then trails the
+  verb that needs it.
+- 2312725998153272213 "No puedo hablar de negocios...": Crassius is bound by
+  House rule, the modal is in the English, and the line had no calque. The pass
+  does not shave an accurate modal off a clean line.
+- 1421115768578218533 "No. Addhiranirr no habla de esto contigo.": brief 2 turns
+  an English present progressive into the simple present, the clipped present is
+  the Khajiit voice, and one of the two twins already reads that way. Swept
+  below so the seven records of the family agree.
+- 122777976790826964 "Debe de ser nuevo en la ciudad.": "He must be new in town"
+  is an inference about status; "acaba de llegar" states an arrival the speaker
+  does not claim to know about, and adds "Al parecer" on top.
+- 36103073197229064 "Fuertes, tercos y recios": the protected topic word
+  "resistencia" is two words later, so "resistentes" makes an echo the English
+  (hardy / resistance) does not have. "Recio" is standard and known everywhere.
+  Its twin 10946311421306318991 is patched identically in the same file.
+- 30647273571651030033 "¡Entonces enseñémosle juntos a esta bruja el camino a su
+  tumba!": a third rendering. "Mandar a la tumba" is idiomatic but drops the
+  image the English builds ("show the way to her grave"), which the untouched
+  twin keeps; the third rendering restores "this witch" and "her grave", which
+  the twin had blurred to "esa" and "la". The twin is swept to match.
+- 3918256893150817794 "Sí, soy Ondres Nerano.": "Yeah" from an annoyed Hlaalu
+  noble is curt and unbothered; "Así es" is a more formal confirmation, which is
+  the opposite register.
+- 24280126882969123798 "Quien te habla.": the standard Spanish for the
+  telephone-answer "Speaking.", and it matches the twin that reads well
+  (2026931390522213661). "El mismo que te habla" blends two formulas.
+- 645431634233125478 "vengo pensando": "Since Orvas Dren died, I've been
+  thinking" is the genuine durative the brief exempts by name ("andar or seguir
+  + gerundio is often the right durative"); with "Desde que murió..." opening the
+  sentence, the simple present drops the aspect that carries the meaning.
+- 16835272701424723734 "el Gremio de Luchadores sobrevivirá aquí en Vvardenfell":
+  a third rendering. The writer dropped "here in Vvardenfell"; the verifier kept
+  the upstream's stiff comma nest. Attaching the locative to the verb keeps the
+  speaker's deixis and reads straight through.
+- 157944771029131806 and its twin 3339139551992030282 "y Pelagiad parece más un
+  pueblo del oeste del Imperio": the English coordinates with "and" and repeats
+  "Pelagiad"; "por lo que" adds a causal claim the English does not make, and
+  the same clause in 185841235121794463, 1996750781399914273 and
+  1915425977109825092 of this same batch keeps "y Pelagiad parece", so the
+  writer's version leaves the batch disagreeing with itself on one sentence.
+- 16124219811729521868 "Así que el buen oficial decidió...": Larrius Varro's
+  nursery-tale cadence repeats "the good officer" on purpose, and the writer kept
+  the long repetition ("la mala gente que sobornaba al mal magistrado") while
+  eliding the short one, which is the half that sets the rhythm. Brief 5 is about
+  subject pronouns, not repeated noun phrases.
+- 1304524464103348091 "un asunto de los altos Telvanni": the writer's "de alto
+  nivel de los Telvanni" chains three "de" in six words, which is a defect on its
+  own, and "high Telvanni" reads as the senior Telvanni, the people Estinan
+  serves. One decision for the four records that share the clause
+  (4709312971804825108, 3179556482263026859, 12476278541650717800), all patched.
+- 320962972120326784 "Hay que reconocerlo:": "Granted," is a concessive
+  connective, and "ceder" is a live topic id only because the upstream
+  mistranslated it as "Ceder,". The topic "ceder" is answered by Bolvyn Venim
+  alone, who can never speak a line filtered to cell Tel Branora with
+  disposition >= 50, so the link is dead and DECISIONS 67(4)'s speaker test
+  applies. Apply with --force.
+
+Writer kept: 3022418122005321064 and its twin 8824317432448917152 (plain "y" is
+the normal Spanish for "both ... and"; "a la vez" adds an adverbial the sentence
+does not need); 31458209292949325837 ("cuando le trajera": Ernil is dead and
+never delivered, so the reward clause is contingent and the subjunctive is right
+even though the English is a past indicative); 2038308431655529886 ("frente a la
+astucia y el engaño": "risk it to cunning and deceit" is genuinely ambiguous
+between exposing his gains to another's trickery and staking them on his own,
+and the English does not disambiguate); 2313110342475128931 ("si se perdió,
+perdió el interés o se lo comieron": the English "if he got lost interest, or
+got eaten" is a botched edit, and run 21 settled that a vanilla slip is repaired,
+not reproduced -- "got lost" is also what "a guy never comes back" is about).
+
+Sweeps recommended:
+
+- "Addhiranirr no hablará de esto contigo" -> "Addhiranirr no habla de esto
+  contigo", 7 records in 3 files (2871_Nerevarine.json 3, 2855_Contrabando.json 2,
+  0996_culto_de_la_Sexta_Casa.json 2), one of which is the batch record already
+  patched; the family covers the bare line and its two "porque..." variants.
+- In the same family, "porque a Addhiranirr le distrae mucho un molesto
+  recaudador de impuestos" -> "la distrae", 1 record
+  (0996_culto_de_la_Sexta_Casa.json); the other two already say "la distrae" and
+  Addhiranirr is female (leísmo, DECISIONS 47).
+- "¡Entonces enseñémosle juntos a esa bruja el camino a la tumba!" ->
+  "¡Entonces enseñémosle juntos a esta bruja el camino a su tumba!", 1 record
+  (1158_mentiras_sangrientas.json, id 14496281543190528927), the run 21 twin of
+  30647273571651030033.
+
+Forced links:
+
+- 320962972120326784 ("pequeño consejo", Mollimo/Therana) drops the protected
+  topic "ceder". The id exists only because the upstream read "Granted," as the
+  verb; the topic is answered by Bolvyn Venim alone and his line is filtered to
+  his own journal state in Ald'ruhn, so no speaker of a Tel Branora line can ever
+  link it. Apply mw-topic-175.000 with --force; every other touched file dry-runs
+  clean without it.
+
+Glossary / prose-ok / spell-allow rows:
+
+- spell-allow: `Uber	# M'Aiq's MMO joke, "Rolf el Uber", 1x`. It pairs with the
+  existing `Leet` row for "Im-Leet" in the same line.
+- No glossary row. "recio" and "vincular" are ordinary words, not decided terms.
+
+Owner calls:
+
+1. The topic id "ceder" (DECISIONS 64(3) triage). It is a bare verb, it exists
+   only as a mistranslation of an English topic Bolvyn Venim answers, and it
+   collides with the ordinary Spanish verb. Recommendation: rename it to a noun
+   form with `scripts/rename_topic.py` -- "rendirse" or "rendición" -- and drop
+   the accidental protection from every line that merely uses the verb.
+   Rejected: leaving it and forcing "ceder" into unrelated prose, which is what
+   produced the writer's "En algo tengo que ceder" here.
+2. "Rolf the Uber" (692832221616331749). Keeping "Uber" preserves the leet-speak
+   gag and matches the untranslated "Im-Leet", but to a 2026 Mexican reader
+   "el Uber" reads first as the rideshare app. Recommendation: keep "el Uber"
+   with the spell-allow row, on the guidelines' rule that an opaque coinage stays
+   as it is. Rejected: "el Súper", which reads as Spanish but strands "Im-Leet"
+   as the only English half of a two-part joke.

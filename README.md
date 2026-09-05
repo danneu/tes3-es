@@ -68,12 +68,6 @@ a range of plan units (plan frozen in `scratch/20260904-prose-plan.tsv`) and
 dedupes cross-unit twins, `apply_run.sh` dry-runs then applies a run's
 verified chunks, `checks.sh` runs the pre-commit check set. `STATUS.md` is
 the working board that says which units are done and what is queued.
-`codex_write.sh <brief> "<what>" <chunks...>` is an opt-in writer stage on
-the Codex CLI (OpenAI, billed separately): it writes the same `.out.json`
-files the Claude writer would, in parallel (`CODEX_JOBS`, default 4), with
-the sandbox rooted at `tmp/batches` so `src/` is read-only to it; then run
-the sibling workflow `verify-codex-batches` (same verify stage, no writer
-stage) and only Opus verification spends Claude tokens. Codex needs stdin closed (`< /dev/null`) or it waits forever.
 
 `reserved.tsv` runs the glossary check the other way: it lists Spanish words
 spent on a single English term, and `just lint` reports any field whose Spanish
