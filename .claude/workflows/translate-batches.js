@@ -1,7 +1,7 @@
 export const meta = {
   name: 'translate-batches',
   description: 'Fan out batch files to Sonnet writers, then Opus verifiers that correct, log disputes and dry-run the batch checks',
-  whenToUse: 'Any reviewed-batch pass (variety, prose): args = {chunks: [batch json paths], brief: path to the rewrite brief, what: "dialogue lines", writer: "sonnet" | "opus" (opus for books and long text)}',
+  whenToUse: 'Any reviewed-batch pass (variety, prose): args = {chunks: [batch json paths], brief: path to the rewrite brief, what: "dialogue lines", writer: "sonnet" | "opus" (opus for every prose-pass batch, DECISIONS 51; sonnet only for flag-driven passes)}',
   phases: [
     { title: 'Rewrite', detail: 'Sonnet rewrites each chunk per the brief', model: 'sonnet' },
     { title: 'Verify', detail: 'Opus reviews, corrects, runs the apply dry-run', model: 'opus' },

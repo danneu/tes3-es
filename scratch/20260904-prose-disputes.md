@@ -82,3 +82,29 @@ stale otherwise (the verifier caught three). Writer choice: Sonnet's
 correction rate was 47% in run 1 (mostly untouched items, a prompt defect)
 and 35% in run 2 (false friends, peninsular idioms, meaning drift); run 3
 uses Opus as writer for comparison.
+
+## Run 3: Morrowind main quest, units mw-mq-29 to mw-mq-42 (Opus writer)
+
+Totals: 342 accepted, 37 corrected, 11 disputed. Writer 2, verifier 9.
+
+1. 1936324461266331072 Mehra Milo's "I wonder.": V "Tengo mis dudas."
+2. 442617686294542473 "rock spires": V "rocas en punta", the quest
+   journal's term; the five "dientes del viento" lines follow it.
+3. 2113023985170697284 "his modest and loyal wise woman": V fronts the
+   adjectives; "mujer sabia" is a title and stays one phrase.
+4. 2122864052528721914 library collections: W, colon reading.
+5. 22365249941864310790 "El Heirographa": V "es el conjunto de escritos",
+   singular article kept as in the corpus.
+6. 9192286043218978 "grim armies": V "sombríos ejércitos", as the journal.
+7. 3922260952221617242 five identical lines: V, unified on the majority
+   wording ("hayan cesado", "asignarte").
+8. 2043824236701111823 "You and your prophecies may be our last hope": V
+   "Tú y tus profecías pueden ser nuestra última esperanza".
+9. 5694209881436330373 "fulfill the prophecies": V "cumplir", carried to
+   the seven twins in src by hand.
+10. 6083324482612425094 "keep my own counsel": W "seguiré mi propio
+    consejo"; in context he relies on his own judgment.
+11. 14129208691792814398 female crusader: V "Serví como cruzada sagrada",
+    avoiding the "holy crusade" garden path.
+
+Rules learned: Opus writes from now on (DECISIONS 51).
