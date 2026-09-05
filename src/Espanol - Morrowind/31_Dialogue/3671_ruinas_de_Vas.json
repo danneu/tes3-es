@@ -2,7 +2,7 @@
   {
     "type": "Dialogue",
     "flags": "",
-    "id": "Vas",
+    "id": "ruinas de Vas",
     "dialogue_type": "Topic"
   },
   {
@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Daris Adram está muerto. La amenaza aquí en Vas ha acabado.",
+    "text": "Daris Adram está muerto. La amenaza aquí en las ruinas de Vas ha acabado.",
     "filters": [
       {
         "index": 5,
@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Debemos hacer justicia con el inmundo nigromante Daris Adram, aquí en Vas.",
+    "text": "Debemos hacer justicia con el inmundo nigromante Daris Adram, aquí en las ruinas de Vas.",
     "filters": [
       {
         "index": 3,
@@ -301,7 +301,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Ve a Vas y encuéntrate con la Boyante Armiger Ulyne Henim. Ayúdale a sacar a los Nigromantes fuera de Vas. Vas está lejos al norte, en la Región de Sheogorad. Aquí, lo marcaré en tu mapa. El viaje es largo. Tu mejor opción puede ser tomar un barco a Dagon Fel desde Tel Mora. Buena suerte.",
+    "text": "Ve a las ruinas de Vas y encuéntrate con la Boyante Armiger Ulyne Henim. Ayúdale a sacar a los Nigromantes de las ruinas. Vas queda lejos al norte, en la Región de Sheogorad. Aquí, lo marcaré en tu mapa. El viaje es largo. Tu mejor opción puede ser tomar un barco a Dagon Fel desde Tel Mora. Buena suerte.",
     "filters": [],
     "script_text": "Journal FG_Vas 10\r\n\"Ulyne Henim\"->Enable\r\nShowMap Vas"
   }
