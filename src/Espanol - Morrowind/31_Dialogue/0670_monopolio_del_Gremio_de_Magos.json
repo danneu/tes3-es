@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "He accedido a ayudarte a revocar el monopolio del Gremio de Magos. Quizás puedas convencer a los demás consejeros con una apelación a la ecuanimidad.",
+    "text": "He aceptado ayudarte a acabar con el monopolio del Gremio de Magos. Quizá puedas convencer a los demás consejeros mediante una apelación a la ecuanimidad.",
     "filters": [
       {
         "index": 0,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Sí, te entiendo, el monopolio del Gremio de Magos no es equitativo. Apoyaré esta resolución para anular el monopolio del Gremio de Magos. Quizás puedas convencer a los demás consejeros con una apelación a la ecuanimidad.",
+    "text": "Sí, tienes razón: el monopolio del Gremio de Magos es injusto. Apoyaré esta resolución para acabar con el monopolio del Gremio de Magos. Quizá puedas convencer a los demás consejeros mediante una apelación a la ecuanimidad.",
     "filters": [
       {
         "index": 0,
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Sí, te entiendo, el monopolio del Gremio de Magos no es equitativo. Apoyaré esta resolución para anular el monopolio del Gremio de Magos. Quizás puedas convencer a los demás consejeros con una apelación a la ecuanimidad. El único consejero que nunca apoyaría esta resolución es el gran maestro Bolvyn Venim.",
+    "text": "Sí, tienes razón: el monopolio del Gremio de Magos es injusto. Apoyaré esta resolución para acabar con el monopolio del Gremio de Magos. Quizá puedas convencer a los demás consejeros mediante una apelación a la ecuanimidad. El único consejero que jamás apoyaría esta resolución es el gran maestro Bolvyn Venim.",
     "filters": [],
     "script_text": "set mageMonopolyVote to 1"
   },
@@ -157,7 +157,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "No confío en ti. Ni siquiera me gustas. ¿Por qué debería escucharte, Telvanni?",
+    "text": "No confío en ti. Ni siquiera me caes bien. ¿Por qué tendría que escucharte, Telvanni?",
     "filters": [],
     "script_text": "Goodbye"
   },
@@ -181,7 +181,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Nunca apoyaría tal ley.",
+    "text": "Jamás apoyaría una ley así.",
     "filters": [],
     "script_text": ""
   },
@@ -205,7 +205,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, estoy de acuerdo en que el monopolio del Gremio de Magos es injusto. Apoyaré esta resolución.",
+    "text": "Sí, coincido en que el monopolio del Gremio de Magos es injusto. Apoyaré esta resolución.",
     "filters": [
       {
         "index": 0,
@@ -241,7 +241,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No. ¿Por qué ayudaría a los Telvanni? Sal de mi feudo.",
+    "text": "No. ¿Qué motivo tendría para ayudar a los Telvanni? Lárgate de mi feudo.",
     "filters": [],
     "script_text": ""
   },
@@ -265,7 +265,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Hm. Parece ser que has matado a demasiados consejeros Redoran. No creo que podamos conseguir suficientes votos para revocar el monopolio del Gremio de Magos. Bien, no importa, habrá más consejeros que persuadir algún día.",
+    "text": "Mmm. Por lo visto, has matado a demasiados consejeros Redoran. No creo que podamos reunir suficientes votos para acabar con el monopolio del Gremio de Magos. Bueno, no importa; otro día habrá más consejeros a quienes convencer.",
     "filters": [
       {
         "index": 0,
@@ -384,7 +384,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Según una interpretación del Armisticio, solo el Gremio de Magos puede oficialmente ofrecer hechizos y entrenamiento a no-miembros. Habla con los consejeros Redoran en Ald'ruhn. Si logras convencer al menos a tres consejeros, tendremos el apoyo suficiente en el Gran Consejo. Empezaría con Athyn Sarethi. pues parece tener una mente más abierta.",
+    "text": "Según una interpretación del Armisticio, solo el Gremio de Magos puede ofrecer oficialmente hechizos y entrenamiento a quienes no sean miembros. Habla con los consejeros Redoran de Ald'ruhn. Si convences al menos a tres consejeros, tendremos suficiente apoyo en el Gran Consejo. Empezaría por Athyn Sarethi, pues parece el más abierto de mente.",
     "filters": [],
     "script_text": "Journal HT_Monopoly 10"
   }

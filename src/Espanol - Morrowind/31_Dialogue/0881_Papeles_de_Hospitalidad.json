@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias. Aquí están tus papeles. Te permiten pasear por la ciudad y hablar y hacer negocios con ciudadanos, comerciantes y cantineros en cualquier lugar de Sadrith Mora. Por supuesto, esperamos que te quedes aquí con nosotros en la Posada del Portal. Viajeros de todas las profesiones y facciones son bienvenidos y acogidos aquí de buen grado.",
+    "text": "Gracias. Aquí tienes tus papeles. Te autorizan a circular por la ciudad y a hablar y hacer negocios con ciudadanos, comerciantes y cantineros de todo Sadrith Mora. Esperamos que te hospedes con nosotros en la Posada del Portal. Aquí recibimos y alojamos cómodamente a viajeros de todas las profesiones y facciones.",
     "filters": [
       {
         "index": 0,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Entonces otra vez. Pero te advierto. No pasees por la ciudad ni hables o hagas negocios con ciudadanos, comerciantes y cantineros en cualquier lugar de Sadrith Mora hasta que tengas los papeles de Hospitalidad. La falta de respeto a las leyes del Consejo Telvanni no te hará un visitante bienvenido de la Casa Telvanni.",
+    "text": "Será en otra ocasión. Pero te lo advierto: no circules por Sadrith Mora ni hables ni hagas negocios con ciudadanos, comerciantes o cantineros hasta que tengas los Papeles de Hospitalidad. Si no respetas las leyes del Consejo Telvanni, la Casa Telvanni no te recibirá de buen grado.",
     "filters": [
       {
         "index": 0,
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Entonces otra vez. Pero te advierto. No pasees por la ciudad ni hables o hagas negocios con ciudadanos, comerciantes y cantineros en cualquier lugar de Sadrith Mora hasta que tengas los papeles de Hospitalidad. La falta de respeto a las leyes del Consejo Telvanni no te hará un visitante bienvenido de la Casa Telvanni.",
+    "text": "Será en otra ocasión. Pero te lo advierto: no circules por Sadrith Mora ni hables ni hagas negocios con ciudadanos, comerciantes o cantineros hasta que tengas los Papeles de Hospitalidad. Si no respetas las leyes del Consejo Telvanni, la Casa Telvanni no te recibirá de buen grado.",
     "filters": [
       {
         "index": 0,
@@ -252,7 +252,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "De acuerdo con los Artículos Colectivos del Consejo de la Gran Casa Telvanni, los visitantes de fuera de la casa y forasteros en Sadrith Mora no pueden pasear por la ciudad, ni hablar o hacer negocios con ciudadanos, comerciantes o cantineros a menos que tengan papeles de Hospitalidad. Esto es para el bienestar y seguridad de nuestros visitantes. Como prefecto de hospitalidad para Sadrith Mora, Puedo darte estos papeles por 25 de oro. ¿Querrías adquirir estos papeles de Hospitalidad?",
+    "text": "Según los Artículos Colectivos del Consejo de la Gran Casa Telvanni, los huéspedes ajenos a la Casa y los forasteros no pueden circular por Sadrith Mora ni hablar ni hacer negocios con ciudadanos, comerciantes o cantineros si no tienen Papeles de Hospitalidad. La medida garantiza el bienestar y la seguridad de nuestros huéspedes. Como prefecto de hospitalidad de Sadrith Mora, puedo entregarte estos papeles por 25 monedas de oro. ¿Quieres comprar los Papeles de Hospitalidad?",
     "filters": [
       {
         "index": 0,
@@ -288,7 +288,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "De acuerdo con los Artículos Colectivos del Consejo de la Gran Casa Telvanni, los visitantes de fuera de la casa y forasteros en Sadrith Mora no pueden pasear por la ciudad, ni hablar o hacer negocios con ciudadanos, comerciantes o cantineros a menos que tengan papeles de Hospitalidad. Esto es para el bienestar y seguridad de nuestros visitantes. Como prefecto de hospitalidad para Sadrith Mora, Puedo darte estos papeles por 25 de oro. ¿Querrías adquirir estos papeles de Hospitalidad?",
+    "text": "Según los Artículos Colectivos del Consejo de la Gran Casa Telvanni, los huéspedes ajenos a la Casa y los forasteros no pueden circular por Sadrith Mora ni hablar ni hacer negocios con ciudadanos, comerciantes o cantineros si no tienen Papeles de Hospitalidad. La medida garantiza el bienestar y la seguridad de nuestros huéspedes. Como prefecto de hospitalidad de Sadrith Mora, puedo entregarte estos papeles por 25 monedas de oro. ¿Quieres comprar los Papeles de Hospitalidad?",
     "filters": [],
     "script_text": ";Angaredhel; item gold_001 >= 25;\r\n Choice \"Sí, compraré los papeles.\" 1 \"No en este momento, gracias.\" 3"
   }

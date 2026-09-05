@@ -11,18 +11,15 @@ commit as the work. Plain ASCII except Spanish text.
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is being
 rewritten unit by unit against `scratch/20260904-prose-brief.md`. The next
-unit range is `mw-topic-151` to `mw-topic-255`, then the 16 `mw-persuasion`
+unit range is `mw-topic-176` to `mw-topic-255`, then the 16 `mw-persuasion`
 units; after those the ROADMAP item "Generic topics, greetings and
 persuasion (Morrowind)" is ticked.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    sh scripts/pass6/make_units.sh mw-topic 151 200 3   # re-extract fresh units, dedupe twins, print the chunk list
+    sh scripts/pass6/make_units.sh mw-topic 176 225 3   # re-extract fresh units, dedupe twins, print the chunk list
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
-    #   to save Claude tokens (opt-in, not the default): first
-    #   sh scripts/pass6/codex_write.sh scratch/20260904-prose-brief.md "dialogue lines" <chunks...>
-    #   then Workflow verify-codex-batches with the same args minus writer (verify stage only)
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
     # dry-run every chunk; apply; --force only for the records the reviewer listed (accidental links)
@@ -60,6 +57,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 19 | generic topics mw-topic-001..050 | 49 | 1394 | 119 | 40 | abdb4894 |
 | 20 | generic topics mw-topic-051..100 | 50 | 1519 | 137 | 50 | d653ec68 |
 | 21 | generic topics mw-topic-101..150 | 50 | 1489 | 126 | 42 | c0127376 |
+| 22 | generic topics mw-topic-151..175 (writer: Codex CLI, retired; verifier Opus) | 25 | 555 | 177 | 28 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -68,7 +66,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. `mw-topic-151..200` and `mw-topic-201..255` (two runs), Morrowind.
+1. `mw-topic-176..225` and `mw-topic-226..255` (two runs), Morrowind.
 2. `mw-persuasion-01..16`, Morrowind. Then tick the ROADMAP item.
 3. Tribunal dialogue and journals (units in the plan under `tb-`).
 4. Bloodmoon dialogue and journals (`bm-`).
@@ -84,7 +82,7 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - Topic-collision triage (DECISIONS 64): `nix develop -c just
   topic-collisions` lists lines that hyperlink a common-word topic id. Policy:
   a proper name or item that is a Spanish word gets a qualified id ("ruinas
-  de Vas" done; "tanto" the Akaviri dagger is the next candidate), a verb or
+  de Vas" done; "tanto" the Akaviri dagger and "ceder" (English "yield", entry 68) are the next candidates), a verb or
   function-word topic takes a noun form when the English allows ("servir",
   "encanta"), content words that link their own concept are accepted in
   `topic-collisions-ok.tsv`. "Fondo" for Background is also a poor rendering
