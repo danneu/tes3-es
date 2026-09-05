@@ -146,6 +146,10 @@ EXCLUDE = {
     "Sobrecarga", "Sobrecargas",      # the Burden effect, not the office
     "Capo", "Capos", "Coto", "Cotos", "Boto", "Botos", "Noto", "Carto",
     "Diosa", "Diosas",                # Almalexia and Mephala, named beings
+    "Dios",                           # singular: the name, as in "por el amor
+                                      # de Dios" and "la armadura de Dios";
+                                      # only the plural and the epithets below
+                                      # are the common noun
 }
 
 # Multiword forms whose other words are not common nouns of their own, so the
@@ -169,6 +173,15 @@ PHRASES = {
     "sacerdotes Disidentes": "sacerdotes disidentes",
     "sacerdote Disidente": "sacerdote disidente",
     "sacerdotisa Disidente": "sacerdotisa disidente",
+    # a deity's epithet built on the common noun: both words go down together
+    "Dios Viviente": "dios viviente",
+    "Dioses Vivientes": "dioses vivientes",
+    "Dios Dragón": "dios dragón",
+    "Dios Loco": "dios loco",
+    "Falsos Dioses": "falsos dioses",
+    "Viejos Dioses": "viejos dioses",
+    "Tres Dioses": "tres dioses",
+    "Cinta Laberíntica": "cinta laberíntica",
 }
 
 # ------------------------------------------------------------- fix `quotes`

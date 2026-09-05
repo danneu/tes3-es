@@ -133,7 +133,7 @@
         }
       }
     ],
-    "script_text": "Botrir->AddItem \"widowmaker_unique\" 1\r\nPlayer->RemoveItem \"widowmaker_unique\" 1\r\nPlayer->ModAxe 1\r\nMessageBox \"Tu habilidad de Hacha ha aumentado 1.\"\r\nAiWander 128 6 0 40 30 20 0 0 0 0 0 0\r\nJournal \"MV_RecoverWidowmaker\" 80"
+    "script_text": "Botrir->AddItem \"widowmaker_unique\" 1\r\nPlayer->RemoveItem \"widowmaker_unique\" 1\r\nPlayer->ModAxe 1\r\nMessageBox \"Tu habilidad de hacha ha aumentado 1.\"\r\nAiWander 128 6 0 40 30 20 0 0 0 0 0 0\r\nJournal \"MV_RecoverWidowmaker\" 80"
   },
   {
     "type": "DialogueInfo",
