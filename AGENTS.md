@@ -24,6 +24,7 @@ append-only, never edit an old entry), `README.md` (tools).
     just batch-extract / batch-apply    # reviewed-batch round trip
     sh scripts/pass6/make_units.sh <prefix> <from> <to> [width]   # pass 6: extract a run's units
     sh scripts/pass6/checks.sh          # the pre-commit check set in one go
+    sh scripts/pass6/codex_write.sh <brief> "<what>" <chunks...>   # opt-in: writer stage on Codex, then workflow verify-codex-batches
 
 Topic ids only through `scripts/rename_topic.py`, cell names through
 `scripts/rename_cell.py`. Records in `spell-nofix.txt` and `variety-keep.txt`

@@ -20,6 +20,9 @@ at most two):
 
     sh scripts/pass6/make_units.sh mw-topic 151 200 3   # re-extract fresh units, dedupe twins, print the chunk list
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
+    #   to save Claude tokens (opt-in, not the default): first
+    #   sh scripts/pass6/codex_write.sh scratch/20260904-prose-brief.md "dialogue lines" <chunks...>
+    #   then Workflow verify-codex-batches with the same args minus writer (verify stage only)
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
     # dry-run every chunk; apply; --force only for the records the reviewer listed (accidental links)
