@@ -418,3 +418,9 @@ Context: entry 53 took the run 8 review's claim that Curio calls the player "hon
 Decision: those 11 lines are back to "miel". Curio's pet names are only dumpling -> "bomboncito" and pudding -> "pastelito". A sweep keyed on an English word must check the speaker, not just the word; the owner's question caught this one.
 Consequences: 11 records restored; the Curio sweep touched 39 records, not 50.
 Status: applied.
+
+## 56. Run 11 twin sweeps: me hablas, Aquí te espero, Fondo de Viudas y Huérfanos (2026-09-05)
+Context: pass 6 run 11 (Imperial Cult and Fighters Guild side quests) improved lines whose identical-English twins sit outside the batch, and one twin pair was rewritten differently by two units of the same run.
+Decision: (1) "I don't know what you're talking about" is "No sé de qué me hablas" (11 lines), the fixed formula, not estar+gerundio. (2) "I'll be waiting" as a farewell is "Aquí te espero" (5 lines). (3) The Widows and Orphans Fund is "Fondo de Viudas y Huérfanos", the majority form (5 minority lines swept). (4) When a twin set outside the batch already reads well, the writer matches it even where the brief maps the English phrase differently ("Very well. Continue." stays "Muy bien. Continúa."). (5) Unit extraction now drops a record that an earlier unit of the same run already carries, so two units cannot rewrite one record two ways.
+Consequences: replace.py sweeps in the run 11 commit; `tmp/dedupe_units.py` runs inside `tmp/make_units.sh`.
+Status: applied.

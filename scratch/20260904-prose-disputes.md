@@ -424,3 +424,39 @@ Decided by the orchestrator. Verifier taken in six, writer kept in two.
 Rules learned: a misspelled topic id is fixed with rename_topic.py, never
 propagated; an accidental topic link never outranks fidelity (apply with
 --force and note it); quest-internal terms follow the journal entry.
+
+## Run 11 (mw-quest-057..070): 407 accepted, 24 corrected, 14 disputed
+
+Decided by the orchestrator. Verifier taken in six, writer kept in eight.
+
+- 17675110116214571, 2404218597351131633, 15416270653252315894 "Muy bien.
+  Continúa.": "Very well. Continue." keeps the wording its six twins already
+  have; the brief's "De acuerdo" mapping does not override a settled twin set.
+- 758216088266055737 "Ya me estás cansando": avoids gender-marking the player
+  where the English does not.
+- 30414152393112717643 and twins "Fondo de Viudas y Huérfanos": majority form;
+  the one out-of-batch twin swept with it.
+- 2837842662727127053, 101802323917633700 "¿Me trajiste...?": "Have you
+  brought me" is a completed act; the present reads as a request.
+- 247911688660056623 "Prometes con demasiada facilidad": the English has no
+  "I don't know you"; the "te conozco" link was incidental (applied --force).
+- Writer kept: 1353322716443918798 and twin ("tiendas y clubes": tradehouse
+  -> tienda is the corpus term in 101 lines; raised to the owner below),
+  8270140562882627227 (denunciar), 5954315952874931859 ("No sé de qué me
+  hablas": the 10 twins swept to it), 11333134092041922386 and twin ("Aquí
+  te espero": the 3 twins swept to it).
+- Cross-unit twins: 24327223743162511959 (units 060 and 061) and
+  6155188911816721183 (060 and 062) were rewritten differently by two units.
+  Settled by hand on the better wording; the "favor" and "el crimen" links
+  they lost were incidental ("el crimen" is one prisoner line).
+
+Owner call: "tradehouse" is "tienda" in 101 lines and the cell names follow.
+Morrowind tradehouses are inns with a counter (rooms, drink, publican), so
+"tienda" misleads in lines like "pregunta a los cantineros de las tiendas".
+Recommendation: glossary row Tradehouse -> "Casa de comercio" is a calque;
+"posada" loses the trade side; "taberna" fits the publican lines. Rejected for
+now: leaving "tienda", which is what the corpus has.
+
+Rules learned: a twin set outside the batch beats a brief mapping when both
+are natural; extraction must dedupe twins across the units of one run, or
+the later unit clobbers the earlier one.
