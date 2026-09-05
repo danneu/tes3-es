@@ -372,8 +372,10 @@ def fix_case(text, rx, lower, spans):
 def fix_title(text, spans, keepwords, attested):
     """Sentence-case one journal quest name. -> (new text, [(word, ...)])."""
     changes, out, last = [], [], 0
-    starts = {0}
-    for m in re.finditer(r":\s+", text):
+    # the first word of the title and the first word after a colon keep their
+    # capital, even behind an opening mark ("Gremio de Magos: ¡No soy...")
+    starts = set()
+    for m in re.finditer(r'(?:^|:)[\s"\'«¡¿(\[]*', text):
         starts.add(m.end())
     for m in demonyms.WORD.finditer(text):
         w = m.group(0)
