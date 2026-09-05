@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Habasi oye que rompiste nuestro acuerdo. Habasi no quiere hablar contigo ahora.",
+    "text": "Habasi ha oído que rompiste nuestro acuerdo. Habasi no quiere hablar contigo ahora.",
     "filters": [
       {
         "index": 0,
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "Thieves Guild",
     "sound_path": "",
-    "text": "Sí, este es un buen brandy. Habasi te ofrece un precio justo por él. 1000 draques.",
+    "text": "Sí, es un buen brandy. Habasi te da un precio justo. 1000 draques.",
     "filters": [
       {
         "index": 0,
@@ -169,7 +169,7 @@
     "speaker_cell": "",
     "player_faction": "Thieves Guild",
     "sound_path": "",
-    "text": "Ve al Feudo Hlaalo y hazte con el Brandy clásico para Habasi. Ralen Hlaalo ya no lo necesita más.",
+    "text": "Ve al Feudo Hlaalo y consigue el Brandy clásico para Habasi. Ralen Hlaalo ya no lo necesita.",
     "filters": [
       {
         "index": 0,
@@ -252,7 +252,7 @@
     "speaker_cell": "",
     "player_faction": "Thieves Guild",
     "sound_path": "",
-    "text": "El Brandy clásico está en el Feudo Hlaalo. Trae este brandy a Habasi.",
+    "text": "El Brandy clásico está en el Feudo Hlaalo. Tráele este brandy a Habasi.",
     "filters": [],
     "script_text": "Journal TG_VintageBrandy 10\r\n\"de_r_drawers_01_hlaalo\"->AddItem \"p_vintagecomberrybrandy1\" 1"
   }

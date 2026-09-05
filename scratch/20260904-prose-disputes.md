@@ -826,3 +826,130 @@ is mirrored in shape, like the Khajiit and Argonian tics; when an English
 sentence lists alternatives with a repeated "Or", the disjunction is content
 and survives in Spanish; a gender slip beats a topic link, the same way an
 accidental link never outranks fidelity.
+
+## Run 19 (mw-topic-001..050): 1394 accepted, 119 corrected, 40 disputed
+
+Decided by the reviewer. Verifier taken in eighteen, a third rendering in two,
+writer kept in twenty.
+
+- 84843780778111640 "de sus materiales y su manufactura": "craftsmanship" has
+  no glossary row, and GUIDELINES' match-the-majority rule points at
+  manufactura (17) / artesania (14); "de factura" is one record and a Mexican
+  reader parses "factura" as an invoice.
+- 123342378321175833 "La mujer sabia de los Ahemmusa": the English of this line
+  is lower-case "the wise woman". The casing follows the English: the
+  proper-noun table protects the office title "Mujer Sabia" where the English
+  capitalizes it, and the brief's "never uppercase one" governs the rest. The
+  batch shipping both casings inside one topic is correct, not a defect.
+- 205451407245156174 "heroes y mujeres sabias" (writer kept): the same rule from
+  the other side; the English here reads "heroes and wise women".
+- 21966260841302814236 and its six twins (1577825105654612778,
+  27807290662933425846, 2298635783175832097, 16231177372799010764,
+  27389188481818811287, 3407360897226341) "puede dirigir sus golpes": "is able
+  to target its blows" states a capability, and in a stat explanation the
+  modality is the content. The "efectividad" -> "eficacia" half stands either way.
+- 11402119741660918784 "Él debe darte la túnica del adalid.": the English has no
+  cleft; a contrastive pronoun is all the disambiguation brief 5 licenses.
+- 1005424931737131547 and its twin 209182738170817653 'la raíz "-man" o "-men"':
+  the analogy is between in-world roots, and the closing clause ("los humanos son
+  hombres") already lands it in Spanish; "-hombre" invents an in-fiction etymology.
+- 11705292952047724908 "Me has hecho... es decir, nos has hecho famosos.": the
+  English breaks off before the adjective, so the slip lands on the pronoun and
+  "famous" is said once; the writer's "famosa..." repeats the verb.
+- 2880613212296422873 "ya me entiendes": "you understand" is the idiomatic filler
+  the upstream already had. Writer kept on "empleado" for "hireling": it is the
+  word every dialect knows and "asalariado" is the technical one (see the sweep).
+- 161071963925511592 "Estoy muy decepcionado contigo, %PCName.": "estar
+  decepcionado con alguien" is not a calque and eight twins already read it
+  (run 11 twin-set rule). The writer's "a alguien con tu reputación" is kept.
+- 13529138422436327926 "Estoy decepcionado, pero...": the same formula; "I am
+  disappointed" is a state and the subjectless "Me decepciona" dangles.
+- 3032025548405327327 "No te involucres con ella.": "get involved with" is
+  associate; "meterse con alguien" is read in Mexico as provoking her.
+- 65412813424900431 "Estos escritos siguen pendientes.": anaphoric, and it keeps
+  the "currently" the English has.
+- 27050156118185519 "Ve a expiar tus culpas y quizá podamos volver a hablar." (T):
+  "Make amends" is a bare imperative; the writer's "Trata de" hedges it and the
+  verifier's "Debes" states an obligation. "Ve a expiar" is the sibling
+  161071963925511592's own formula, keeps the topic id "expiar" and the mood.
+- 3241023336851719883 "Ve a expiar tus culpas y vuelve a hablar conmigo.": same
+  ruling, and here it is the verifier's own wording.
+- 4019180222525518104 "Si cambias de parecer, házmelo saber." (T): run 18 already
+  settled this for the protected topic id "saber" (32016195263103932021,
+  3014915226272654529); both agents were rebuilding a sentence that was already
+  right. The writer's "Te iría muy bien en la Casa Hlaalu" is kept.
+- 13284187682860815979 "cuando agarres un poco más de cuerpo": "fill out a bit"
+  is Crassius being lecherous about the player's build; "engordar" is getting fat
+  and reads as a reproach.
+- 5531264002817717188 "Y tenían el pelo raro.": "traer el pelo" is regional where
+  "tener" is universal, and the Mexican tie-break only applies when no word every
+  variety knows exists.
+- 235371551978806463 "es la mejor ropera de Ald'ruhn": "the fine clothier" praises
+  the clothier, not the clothes, and the profession noun is the one the
+  RS_Shirts journal entry uses ("Bivale Teneran, la ropera de Ald'ruhn").
+- 1104969302050528718 "el viejo sindicato criminal aquí en Morrowind": run 4
+  settled "here in X" as "aquí en X" (2835389051537227090), and "de aquí, de
+  Morrowind" stutters against the next sentence's "por aquí".
+- 26222170711033919771 "Has honrado mucho al Templo": "hacerle un honor a alguien"
+  is granting someone a distinction; the English says the deed raised the
+  Temple's honor.
+
+Writer kept: 310313571241262418 ("una recompensa por matarla": bare "por ella" is
+ambiguous in Spanish and the killing is what the whole line is about);
+644392992292611115 and 1981528871510324346 (both procedural, DECISIONS 54(4):
+"contacto" for "a contact" and the dropped idiom "ring of truth" lose the
+accidental links "contrato" and "anillo", so both need --force);
+30914210303075015464 ("Lady Azura": GUIDELINES lets an English-kept "Lady" hold
+its capital, and Dratha's other line 220831367616332370 already reads it);
+3020531837167412839 in all five sanguine-armor topics ("La destreza de Mephala te
+bendecirá": brief 3 asks for the agent as subject, and the agent the English names
+is the skill); the four Imperial-cult rank lines 7489177882980625032,
+296626785382327551, 5134101771476218428, 124401521639847837 ("Ya alcanzaste": the
+"Ya + present perfect" -> preterite rule, DECISIONS 59); 11325119871413826108
+("Yo no puedo ascenderte": the line does contrast the speaker with the councilor,
+brief 5); 3276711902536930469 ("dueño y encargado del Muro Sur": the doublet is
+characterizing bluster and he does run the place; 29514217721477624569 moves with
+it); 24745743588027036 ("¿Y esperas que me crea semejante cuento?": same
+rhetorical force, and the more natural Spanish outburst before "¡GUARDIAS!");
+2269785181847612796 ("Toma, es tuyo.": run 12 rejected stacking "Ten" on "Toma");
+2768312471171738349 ("tiramos derecho": after "no somos muy corteses" it half
+carries the bosmer's frank/archer pun that "buena puntería" throws away);
+16591120921549028773 ("o al menos de nadar muy bien": the English "but be a very
+good swimmer" is the fallback for those who cannot fly or water-walk);
+312892593055916967 ("Te expulsaron": run 9's agentless-passive rule, and it does
+not gender-mark a female player; the 16 twins are swept below);
+1806026616964426083 ("Ay, ... Bueno,": Drarayne Thelas is exactly the fussy
+speaker the brief's filler quota exempts, and the English carries both markers);
+216213992263422694 ("Ald'ruhn pasa por ciudad Redoran": the English's "even
+though ... actually" licenses the appearance reading).
+
+Owner call: the corpus casing of "mujer sabia" (91 lower case against 41
+capitalized). Recommendation: adopt the English-case rule this run used --
+capitalized only where the English capitalizes the office title, as
+scratch/20260904-proper-nouns.tsv intends -- and sweep the divergences in a pass
+of their own, since the two disputes above are the same word two ways. Rejected:
+capitalizing every occurrence on the strength of the proper-noun table, which
+would uppercase the many generic "una mujer sabia" the English lower-cases.
+
+Sweeps to run with this run's commit:
+
+- "Has sido expulsado, pero quizás puedas volver a unirte a la Legión Imperial."
+  -> "Te expulsaron, pero quizá puedas volver a unirte a la Legión Imperial." in
+  the 16 twins outside the batch (312892593055916967 is the batch copy).
+- "Consigue expiar tus culpas" -> "Ve a expiar tus culpas" in the 24 occurrences
+  outside the batch (src has 26, two of them this run's own records):
+  "conseguir expiar" is not Spanish, and the two batch records now read
+  "Ve a expiar".
+- Inside the batch files, for consistency with the two rulings above:
+  2984416372124716826 (mw-topic-017.000) back to "Estoy decepcionado contigo,
+  %PCName." (its eight twins all read it), and 18015720878513639
+  (mw-topic-011.000) "asalariado" -> "empleado", so Fyr and Vistha-Kai describe
+  the same "hireling" with the same word.
+- Two records need `--force` on the link check: 644392992292611115 ("contrato")
+  and 1981528871510324346 ("anillo"), both accidental links.
+
+Rules learned: the casing of an office phrase that the proper-noun table protects
+follows the English's own case, so the table and the brief's "never uppercase
+one" stop contradicting each other; where a rebuilt sentence was already settled
+by an earlier run (the "házmelo saber" topic id), the settled wording wins over
+both agents.

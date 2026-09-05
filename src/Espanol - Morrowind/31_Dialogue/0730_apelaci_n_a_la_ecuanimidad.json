@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, he accedido a ayudar a revocar el monopolio del Gremio de Magos.",
+    "text": "Sí, acepté ayudar a revocar el monopolio del Gremio de Magos.",
     "filters": [
       {
         "index": 0,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No, esta ley es indiscutiblemente justa. Tus mentiras Telvanni no me influyen.",
+    "text": "No, esta ley es de una justicia innegable. Tus mentiras Telvanni no me harán cambiar de parecer.",
     "filters": [],
     "script_text": ""
   },
@@ -121,7 +121,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "En el curso de los acontecimientos es a veces necesario dejar a un lado las nociones infantiles de aliados y enemigos y centrarse en un debate en el que las propuestas se consideren en base a sus méritos. Este es uno de esos momentos y has defendido bien tu posición, dando respuesta a todas mis inquietudes. Por tanto, apoyaré la anulación del monopolio del Gremio de Magos para que la historia juzgue mis actos de manera aciaga y afirme que permití la viabilidad del principio de abrumamiento.",
+    "text": "A veces, en el curso de los acontecimientos, hay que dejar de lado las nociones infantiles de aliados y enemigos y atender a un debate en el que las propuestas se juzgan solo por sus méritos. Este es uno de esos momentos, y has defendido bien tu posición: respondiste a todas mis inquietudes. Por tanto, apoyaré la revocación del monopolio del Gremio de Magos, no sea que la historia mire mis actos con malos ojos y diga que dejé que la conveniencia se impusiera a los principios.",
     "filters": [],
     "script_text": "set mageMonopolyVote to 1\r\nJournal HT_Monopoly 32"
   },
@@ -145,7 +145,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Mientras hablas de ecuanimidad cuando te viene bien, hay muchos asuntos en los que los Telvanni apoyan propuestas que son injustas tanto en parte como enteras. Por tanto tienes que entender que mis preocupaciones van más allá de la parcialidad de la ley que está clara a primera vista sobre la superficie, pero cuya reflexión no puede verse desde las profundidades. Lo básico, claro, es la confianza. Sí, confianza, la elusiva meta hacia la cual todo peticionario a un consejero tiene que afanarse por lograr.",
+    "text": "Aunque hablas de ecuanimidad cuando te conviene, en muchos asuntos los Telvanni apoyan propuestas injustas, ya sea en parte o del todo. Por tanto, debes entender que mis reparos van mucho más lejos que la injusticia de esa ley, evidente a primera vista en la superficie, pero cuyo reflejo no se alcanza a ver desde las profundidades. Lo esencial, claro está, es la confianza. Sí, la confianza, esa meta esquiva que todo suplicante ante un consejero debe empeñarse en alcanzar.",
     "filters": [],
     "script_text": ""
   },
@@ -169,7 +169,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has demostrado que nos comprendes, %PCName, y respaldaré esta resolución.",
+    "text": "Has demostrado que nos entiendes, %PCName, y apoyaré esta resolución.",
     "filters": [],
     "script_text": "set mageMonopolyVote to 1\r\nJournal HT_Monopoly 33"
   },
@@ -193,7 +193,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Haces una apelación a la ecuanimidad, pero está claro que no entiendes realmente la Casa Redoran. Si eres capaz de convencerme de tu sinceridad, consideraré tu propuesta.",
+    "text": "Haces una apelación a la ecuanimidad, pero está claro que no entiendes de verdad a la Casa Redoran. Si logras convencerme de tu sinceridad, tomaré en cuenta tu propuesta.",
     "filters": [],
     "script_text": ""
   },
@@ -217,7 +217,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tus palabras me han convencido. Aunque es raro que yo esté de acuerdo con una proposición Telvanni, aceptaré esta.",
+    "text": "Tus palabras me convencieron. Aunque rara vez estoy de acuerdo con una propuesta Telvanni, en esta te doy la razón.",
     "filters": [],
     "script_text": "set mageMonopolyVote to 1\r\nJournal HT_Monopoly 34"
   },
@@ -241,7 +241,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tus palabras no son convincentes. Sí, dices que esta ley es injusta, pero ¿cómo puedo confiar en un Telvanni? Si me muestras que eres honorable y justo volveré a escuchar tus palabras.",
+    "text": "Tus palabras no me convencen. Sí, dices que esta ley es injusta, pero ¿cómo voy a confiar en un Telvanni? Si me demuestras que tú mismo eres honorable y justo, volveré a escuchar tus palabras.",
     "filters": [],
     "script_text": ""
   },
@@ -265,7 +265,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, entiendo y estoy de acuerdo. Esta ley es injusta y debe ser cambiada. Tienes mi respaldo.",
+    "text": "Sí, entiendo y estoy de acuerdo. Esta ley es injusta y hay que cambiarla. Cuentas con mi apoyo.",
     "filters": [],
     "script_text": "set mageMonopolyVote to 1\r\nJournal HT_Monopoly 31"
   },
@@ -289,7 +289,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Perdón por la interrupción, pero por lo que he oído, no eres un amigo de la Casa Redoran. Si no confío en ti, no escucharé tus palabras.",
+    "text": "Disculpa la interrupción, pero por lo que he oído, no eres amigo de la Casa Redoran. Si no confío en ti, no escucharé tus palabras.",
     "filters": [],
     "script_text": ""
   }

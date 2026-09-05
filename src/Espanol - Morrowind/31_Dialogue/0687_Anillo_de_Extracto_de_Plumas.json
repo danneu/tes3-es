@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te han expulsado y no tengo que hablar contigo de ningún contrato.",
+    "text": "Te expulsaron y no tengo por qué hablar contigo de ningún contrato.",
     "filters": [
       {
         "index": 0,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes 100 septims, %PCRank. Dinero fácil. Si quieres más órdenes, las tengo.",
+    "text": "Aquí tienes 100 septims, %PCRank. Dinero fácil. ¿Quieres más órdenes? Las tengo.",
     "filters": [
       {
         "index": 0,
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No me vuelvas loco, %PCRank. Limítate a entregar el anillo.",
+    "text": "No me hagas enojar, %PCRank. Tú solo entrégame el anillo.",
     "filters": [
       {
         "index": 0,
@@ -169,7 +169,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Nar muerto? Me gusta tu estilo, %PCRace. Dame el anillo y conseguiré tu pago.",
+    "text": "¿Nar está muerto? Me gusta tu estilo, %PCRace. Dame el anillo y te consigo la paga.",
     "filters": [
       {
         "index": 0,
@@ -263,7 +263,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Tienes el anillo? Bien. Dame el anillo y conseguiré tu pago.",
+    "text": "¿Tienes el anillo? Bien. Dame el anillo y te consigo la paga.",
     "filters": [
       {
         "index": 0,
@@ -335,7 +335,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Nar gro-Shagramph dijo que conseguiría un anillo de extracto de plumas para nuestro cliente. Nar dice que no tiene el anillo, pero es un mentiroso. Encuéntrale en la Plaza del Cantón Hlaalu y tráeme ese anillo.",
+    "text": "Nar gro-Shagramph dijo que le conseguiría un anillo de extracto de plumas a nuestro cliente. Nar dice que no tiene el anillo, pero es un mentiroso. Búscalo en la Plaza del Cantón Hlaalu y tráeme ese anillo.",
     "filters": [],
     "script_text": "Journal FG_DebtOrc 10"
   },
@@ -395,7 +395,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien. Tómalo. Nunca me gustó ese estúpido anillo de todas formas.",
+    "text": "Está bien. Tómalo. De todos modos, ese anillo estúpido nunca me gustó.",
     "filters": [],
     "script_text": "Journal FG_DebtOrc 50\r\nRemoveItem \"juicedaw ring\" 1\r\nPlayer->AddItem \"juicedaw ring\" 1"
   },
@@ -419,7 +419,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No conseguí ningún anillo. No sé de qué me hablas.",
+    "text": "No tengo ningún anillo. No sé de qué me hablas.",
     "filters": [],
     "script_text": ""
   }
