@@ -537,3 +537,19 @@ Decided by the orchestrator. Verifier taken in seven, writer kept in eight.
   "enredos", "Copa Amarga" capitalized (topic id form, artifact pattern),
   "Oí" for the rumours, "amable" for Ahnassi's "gentle thief", "Estás
   poniendo a prueba mi paciencia" (twins kept identical).
+
+## Run 16 (mw-quest-127..142): 455 accepted, 29 corrected, 11 disputed
+
+Decided by the orchestrator. Verifier taken in four, writer kept in seven.
+
+- 1136135072279312389 "Hay que devolverles los objetos": agentless passive
+  softener stays impersonal, not an order.
+- 76026875168720375 "Encontraron" (same rule) and "antiimperial" (Spanish
+  spelling; any "Imperial" link there was incidental).
+- 4789216531527029884 "Pero nuestros": a one-word "Pero." reads as a typo.
+- 183721970211230303 "Hola de nuevo": Fathasa is in her cooperative state
+  there; "Otra vez tú" adds irritation.
+- Writer kept: the Orc appositive, trailing "por favor", "Conque, ¿...?"
+  (consistent across seven items), "se lo está tomando bastante mal" (five
+  twins), "noche de copas" (Iniel's refined voice), and "Sendus Sathis": the
+  NPC record's spelling; the "Sendas" lines swept to it (DECISIONS 58 rule).
