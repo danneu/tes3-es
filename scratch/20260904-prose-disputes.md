@@ -460,3 +460,19 @@ now: leaving "tienda", which is what the corpus has.
 Rules learned: a twin set outside the batch beats a brief mapping when both
 are natural; extraction must dedupe twins across the units of one run, or
 the later unit clobbers the earlier one.
+
+## Run 12 (mw-quest-071..084): 442 accepted, 30 corrected, 6 disputed
+
+Decided by the orchestrator. Verifier taken in three, writer kept in three.
+
+- 10059168633212818068 "Arius Rulician": the English "Aurius" is a one-line
+  typo; the NPC record wins (run 9 rule).
+- 2588723565988925958 "Aquí tienes. Toma esto.": "Ten. Toma esto." stacks two
+  synonyms.
+- 216352713233929854 "Unos cuantos dwemer creían": the English "a few tones
+  of Dwemer" is a Bethesda slip; the three identical siblings already drop it.
+- Writer kept: 2056011092066616795 "¡A muerte!" (the idiom for "To the
+  death!"; the two remaining "¡A morir!" Attack barks swept to it),
+  622117941882424916 "recuperado" (the player recovered the item; the
+  verifier itself chose "recuperado" for the Anumidium plans),
+  175633062321862411 "regresa a informarme".

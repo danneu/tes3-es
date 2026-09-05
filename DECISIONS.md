@@ -430,3 +430,9 @@ Context: "tradehouse" was "tienda" in 94 dialogue lines, 8 books, 5 signs, a key
 Decision: Tradehouse -> "taberna", owner's call. The nine cells are renamed with `rename_cell.py` ("Seyda Neen, Taberna de Arrille", "Vos, Almacén de la Taberna de Varo", ...), and every record whose English says tradehouse follows: signs, the key, the tradehouse notice, prose. "Tienda" stays for shop and store, so "Houses, shops, and tradehouses" is "Casas, tiendas y tabernas"; "Mournhold, Tienda de Magia" is a shop and is untouched. Rejected: "casa de comercio" (a calque nobody says) and "posada" (loses the trade counter).
 Consequences: glossary row; 9 cells, 108 fields swept by `tmp/tradehouse.py`; the "Tienda de Arrile" misspelling went with it.
 Status: applied.
+
+## 58. "To the death!" is "¡A muerte!" (2026-09-05)
+Context: the combat bark "To the death!" was "¡A morir!" in three Attack lines; pass 6 run 12 rewrote one as "¡A muerte!", the idiom, and the verifier flagged the split.
+Decision: "¡A muerte!" everywhere; the two remaining barks swept. Also restated from runs 9 and 12: an English one-line misspelling of an NPC name ("Tuveso Beloth", "Aurius Rulician") follows the NPC record, because the player has to find that NPC.
+Consequences: two records swept in the run 12 commit.
+Status: applied.
