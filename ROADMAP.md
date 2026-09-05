@@ -86,7 +86,10 @@ Settle terms before prose passes so prose is written against them.
       `glossary-fix.tsv`; 40 more were done by hand, being the eight names
       that pass the 31-character limit, the Muñequera -> Brazal agreement
       fixes, the eleven claymores and the five Sanguine names
-- [ ] Extend `glossary.tsv` from the remaining candidates list
+- [x] Extend `glossary.tsv` from the remaining candidates list: the
+      candidates report is exhausted; 27 recurring container, plant and
+      creature names added, "Ordinator" unified on ordenanza (see git log
+      2026-09-04, DECISIONS 50)
 - [x] Correct Verminous Fabricant from "Fabricado abichado" to
       "Fabricado verminoso" (DECISIONS 43)
 - [x] Done: `just lint` reports zero name-field divergences; the 421
@@ -164,8 +167,12 @@ naturalness is judged against the target variety.
 
 Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 
-- [ ] Choose a batching unit (journal quest, dialogue topic, or book) and a
-      review workflow (subagent proposes, human approves)
+- [x] Choose a batching unit (journal quest, dialogue topic, or book) and a
+      review workflow (subagent proposes, human approves): quest units for
+      quest lines and journal text, topic units for the rest, one book per
+      unit, about 1645 units (DECISIONS 48, `scratch/20260904-batching.md`,
+      `scripts/prose_report.py`); the workflow is `translate-batches.js`
+      with the brief `scratch/20260904-prose-brief.md`
 - [x] Lowercase the demonym in the topic ids that still carry a capital
       ("cultura Imperial", "ruinas Dwemer") with `rename_topic.py`: 108
       ids renamed (commit ccf1519); the 14 DELETED English topics and the
@@ -189,9 +196,10 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       the honorific becomes the bare vocative "Alteza" (14c7975). The
       Helseth dinner book (BookSkill_Alchemy1) has guests on tú with "Su
       Alteza" to a prince; that is a books-batch question, not a one-liner
-- [ ] Leísmo: "matarle" 49x vs "matarlo" 25x; Latin American Spanish
-      uses lo/la for a direct object. Decide whether pass 6 normalizes it
-      (DECISIONS 39 left it alone as understood everywhere)
+- [x] Leísmo: "matarle" 49x vs "matarlo" 25x; Latin American Spanish
+      uses lo/la for a direct object. Decided: normalized (DECISIONS 47,
+      `scripts/leismo.py`); the unambiguous class is scripted, the rest
+      (`scratch/20260904-leismo-check.tsv`) is finished inside the batches
 - [x] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
       still capitalized while names lowercase them: decided lower case
       (DECISIONS 46, brief in `scratch/20260904-rank-words.md`), run with
@@ -200,9 +208,13 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Book title headings inside book text are still Title Case: 251 books
       sentence-cased with `scripts/book_headings.py` (DECISIONS 44, 322238c);
       titles cited inside prose are left to the prose batches
-- [ ] Inventory of calques and English word order: literal idioms,
-      progressive tenses, over-frequent "Vale", English punctuation
-- [ ] Fix the 421 prose glossary divergences
+- [x] Inventory of calques and English word order: literal idioms,
+      progressive tenses, over-frequent "Vale", English punctuation:
+      `scratch/20260904-calques-dialogue.md` and `-books.md` with regex
+      tables; the rulings they needed are DECISIONS 49
+- [x] Fix the 421 prose glossary divergences: 684 by the time the
+      checker matched across line breaks; 4 left (glass, DECISIONS 50),
+      238 sense splits recorded in `prose-ok.tsv`
 - [ ] Main quest dialogue (Morrowind)
 - [ ] Faction and side quest dialogue (Morrowind)
 - [ ] Tribunal dialogue

@@ -39,8 +39,12 @@ or missing punctuation mark. Scope limits opinions, not corrections.
 - Ustedes, not vosotros, with the verb in third person plural ("marchaos"
   -> "márchense", "vuestro" -> "su"). "Coger" -> tomar, agarrar; "vale" ->
   está bien, de acuerdo; the rest of the list is `variety-lexicon.tsv`.
-- Do not rewrite the present perfect ("he visto") or leísmo globally; both
-  are understood everywhere. Change a line only when it sounds off.
+- Do not rewrite the present perfect ("he visto") globally; it is
+  understood everywhere. Change a line only when it sounds off.
+- Direct objects take lo/la/los/las, indirect objects le/les ("matarlo",
+  "la vi", "los ayudé"; "le di", "le salvó la vida", "se le llama").
+  Verbs that admit both (ayudar, seguir, creer, escuchar, obedecer) take
+  lo/la unless the English shows an indirect object (DECISIONS 47).
 - NPCs address the player with tú. "Usted" appears only a handful of times;
   do not introduce it as a default. Usted for a particular formal speaker
   is a flavor choice for pass 7. A rank vocative ("mi señor", "mi
@@ -150,6 +154,14 @@ or missing punctuation mark. Scope limits opinions, not corrections.
   every `<BR>`, `<DIV>`, `<FONT>` tag and the `\r\n` sequences exactly.
 - Dialogue "text" fields are shown verbatim in the dialogue window. Keep
   paragraph breaks where the English has them.
+- Quoted speech inside an NPC line uses double straight quotes ("..."),
+  never single quotes. Dialogue inside a book uses the raya (U+2014) with
+  Spanish placement of the punctuation and the speech tag outside the
+  quote (DECISIONS 49).
+- "solo" and the demonstratives carry no accent (2010 orthography).
+- Fillers that track the English word for word (realmente, por supuesto,
+  a sentence-initial "Así que", "Oh,") are thinned to one per paragraph at
+  most; a speaker whose English is fussy keeps the tic.
 
 ## What never changes
 
