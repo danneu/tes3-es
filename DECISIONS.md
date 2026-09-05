@@ -424,3 +424,9 @@ Context: pass 6 run 11 (Imperial Cult and Fighters Guild side quests) improved l
 Decision: (1) "I don't know what you're talking about" is "No sé de qué me hablas" (11 lines), the fixed formula, not estar+gerundio. (2) "I'll be waiting" as a farewell is "Aquí te espero" (5 lines). (3) The Widows and Orphans Fund is "Fondo de Viudas y Huérfanos", the majority form (5 minority lines swept). (4) When a twin set outside the batch already reads well, the writer matches it even where the brief maps the English phrase differently ("Very well. Continue." stays "Muy bien. Continúa."). (5) Unit extraction now drops a record that an earlier unit of the same run already carries, so two units cannot rewrite one record two ways.
 Consequences: replace.py sweeps in the run 11 commit; `tmp/dedupe_units.py` runs inside `tmp/make_units.sh`.
 Status: applied.
+
+## 57. Tradehouse is "taberna" (2026-09-05)
+Context: "tradehouse" was "tienda" in 94 dialogue lines, 8 books, 5 signs, a key and 9 cell names ("Seyda Neen, Tienda de Arrille"). A Morrowind tradehouse rents beds, serves drink and trades a few goods over the counter; its keeper is a publican. Lines such as "recorre las tiendas y clubes y pregunta a los cantineros" made no sense with "tienda", and run 11 raised it.
+Decision: Tradehouse -> "taberna", owner's call. The nine cells are renamed with `rename_cell.py` ("Seyda Neen, Taberna de Arrille", "Vos, Almacén de la Taberna de Varo", ...), and every record whose English says tradehouse follows: signs, the key, the tradehouse notice, prose. "Tienda" stays for shop and store, so "Houses, shops, and tradehouses" is "Casas, tiendas y tabernas"; "Mournhold, Tienda de Magia" is a shop and is untouched. Rejected: "casa de comercio" (a calque nobody says) and "posada" (loses the trade counter).
+Consequences: glossary row; 9 cells, 108 fields swept by `tmp/tradehouse.py`; the "Tienda de Arrile" misspelling went with it.
+Status: applied.
