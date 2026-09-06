@@ -50,7 +50,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 12 | side quests mw-quest-071..084 | 14 | 442 | 30 | 6 | 9cf91748 |
 | 13 | side quests mw-quest-085..098 | 14 | 439 | 22 | 18 | 008848ab |
 | 23a | generic topics mw-topic-176..200 | 25 | 750 | 60 | 22 | 8758dc07 |
-| 23b | generic topics mw-topic-201..225 | 25 | 806 | 62 | 16 | (next commit fills) |
+| 23b | generic topics mw-topic-201..225 | 25 | 806 | 62 | 16 | efdc4687 |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -107,7 +107,7 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 ## Open owner calls
 
-- Great House rank "Retainer" is "Simpatizante" upstream (sympathizer). Recommendation: "Servidor" for the faction record and the ~24 prose mentions in one names commit; rejected: keeping "Simpatizante". Two run 23a lines keep the upstream word until decided (DECISIONS 69). Also open from run 22: none.
+- None. The Great House rank ladder was settled in DECISIONS 71.
 
 ## Conventions worth remembering
 

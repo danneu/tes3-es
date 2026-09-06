@@ -2,7 +2,7 @@
   {
     "type": "Dialogue",
     "flags": "",
-    "id": "maestro supremo",
+    "id": "archimagíster",
     "dialogue_type": "Topic"
   },
   {
@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Eres el nuevo maestro supremo de la Casa Telvanni.",
+    "text": "Eres el nuevo archimagíster de la Casa Telvanni.",
     "filters": [],
     "script_text": "Journal HT_Archmagister 100"
   },
@@ -49,7 +49,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Tienes el respaldo de todos los consejeros y Gothren está muerto. Felicidades, maestro supremo %PCName.",
+    "text": "Tienes el respaldo de todos los consejeros y Gothren está muerto. Felicidades, archimagíster %PCName.",
     "filters": [
       {
         "index": 0,
@@ -85,7 +85,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Una vez te hayas desecho del maestro supremo Gothren, habla conmigo de nuevo.",
+    "text": "Una vez te hayas desecho del archimagíster Gothren, habla conmigo de nuevo.",
     "filters": [],
     "script_text": ""
   },
@@ -181,7 +181,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Muy bien. Tengo que admitir que estoy sorprendido. Pensaba que seguramente reclamarías el título para ti. ¿Entiendes que si eliges el título de maestro ahora, NUNCA podrás avanzar más en la Casa Telvanni? ¿Y que no podrás volver a reclamar el título de maestro supremo?",
+    "text": "Muy bien. Tengo que admitir que estoy sorprendido. Pensaba que seguramente reclamarías el título para ti. ¿Entiendes que si eliges el título de maestro ahora, NUNCA podrás avanzar más en la Casa Telvanni? ¿Y que no podrás volver a reclamar el título de archimagíster?",
     "filters": [
       {
         "index": 0,
@@ -217,7 +217,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien. He esperado mucho tiempo para ver quién sería el siguiente maestro supremo. No puedo pensar en ningún candidato mejor cualificado. Tienes mi apoyo y el de los consejeros supervivientes. Ahora debes deshacerte del maestro supremo Gothren. Lo encontrarás en su torre en Tel Aruhn.",
+    "text": "Bien. He esperado mucho tiempo para ver quién sería el siguiente archimagíster. No puedo pensar en ningún candidato mejor cualificado. Tienes mi apoyo y el de los consejeros supervivientes. Ahora debes deshacerte del archimagíster Gothren. Lo encontrarás en su torre en Tel Aruhn.",
     "filters": [
       {
         "index": 0,
@@ -253,7 +253,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ahora eres magíster de la Casa Telvanni. Derrota a Gothren y serás maestro supremo.",
+    "text": "Ahora eres magíster de la Casa Telvanni. Derrota a Gothren y serás archimagíster.",
     "filters": [
       {
         "index": 0,
@@ -325,7 +325,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Has renunciado bajo juramento al título de magíster... Pero tal vez has cambiado de opinión. ¿Lucharás contra el maestro supremo Gothren y reclamarás el título para ti?",
+    "text": "Has renunciado bajo juramento al título de magíster... Pero tal vez has cambiado de opinión. ¿Lucharás contra el archimagíster Gothren y reclamarás el título para ti?",
     "filters": [],
     "script_text": "Choice \"He decidido luchar con Gothren.\" 4 \"No, aún no.\" 3"
   },
@@ -349,7 +349,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Te nombraron adalid de la Casa Telvanni, así que ya tienes el respaldo de los consejeros supervivientes. Nadie merece más que tú ser el nuevo maestro supremo. ¡Felicidades, maestro supremo!",
+    "text": "Te nombraron adalid de la Casa Telvanni, así que ya tienes el respaldo de los consejeros supervivientes. Nadie merece más que tú ser el nuevo archimagíster. ¡Felicidades, archimagíster!",
     "filters": [
       {
         "index": 3,
@@ -385,7 +385,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Desde la intempestiva muerte de Gothren, ninguno de los consejeros ha intentado quedarse con su título. Dudo que nadie desafíe tu reclamación de ser el nuevo maestro supremo de la Casa Telvanni. Felicidades, maestro supremo.",
+    "text": "Desde la intempestiva muerte de Gothren, ninguno de los consejeros ha intentado quedarse con su título. Dudo que nadie desafíe tu reclamación de ser el nuevo archimagíster de la Casa Telvanni. Felicidades, archimagíster.",
     "filters": [
       {
         "index": 0,
@@ -421,8 +421,8 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Puedo concederte el rango de maestro ahora. Eso te dará una posición equitativa en el Consejo Telvanni. Pero si aspiras a algo más, también puedo concederte el título de magíster. Al aceptar el título de magíster, anuncias que mereces el título de maestro supremo más que Gothren que actualmente ostenta ese rango. ¿Cuál quieres?",
+    "text": "Puedo concederte el rango de maestro ahora. Eso te dará una posición equitativa en el Consejo Telvanni. Pero si aspiras a algo más, también puedo concederte el título de magíster. Al aceptar el título de magíster, anuncias que mereces el título de archimagíster más que Gothren que actualmente ostenta ese rango. ¿Cuál quieres?",
     "filters": [],
-    "script_text": "Choice \"Concédeme el título de maestro. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame maestro supremo.\" 2 \"Necesito pensarlo.\" 3"
+    "script_text": "Choice \"Concédeme el título de maestro. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame archimagíster.\" 2 \"Necesito pensarlo.\" 3"
   }
 ]
