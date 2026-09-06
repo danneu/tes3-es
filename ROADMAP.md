@@ -222,7 +222,10 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       eight workflow runs and 41 journal units in one, about 5600
       records; disputes in `scratch/20260904-prose-disputes.md`
       (DECISIONS 53 to 60)
-- [ ] Generic topics, greetings and persuasion (Morrowind)
+- [x] Generic topics, greetings and persuasion (Morrowind): 254 topic
+      units and 16 persuasion units in nine workflow runs, about 8700
+      records; disputes in `scratch/20260904-prose-disputes.md`
+      (DECISIONS 61 to 74)
 - [ ] Tribunal dialogue
 - [ ] Bloodmoon dialogue
 - [ ] Books

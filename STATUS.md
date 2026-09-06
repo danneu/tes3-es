@@ -11,14 +11,14 @@ commit as the work. Plain ASCII except Spanish text.
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is being
 rewritten unit by unit against `scratch/20260904-prose-brief.md`. The
-generic topics are done (runs 1-24); next are the 16 `mw-persuasion`
-units, after which the ROADMAP item "Generic topics, greetings and
-persuasion (Morrowind)" is ticked.
+Morrowind dialogue is done (runs 1-25; ROADMAP item ticked). Next is
+Tribunal: the plan holds `tr-quest` 1..48, `tr-topic` 1..48, `tr-greeting`
+1..7 and `tr-journal` 1..13 (`tr-voice` is optional).
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    sh scripts/pass6/make_units.sh mw-persuasion 1 16 2   # re-extract fresh units, dedupe twins, print the chunk list
+    sh scripts/pass6/make_units.sh tr-quest 1 48 2   # re-extract fresh units, dedupe twins, print the chunk list
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -51,7 +51,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 13 | side quests mw-quest-085..098 | 14 | 439 | 22 | 18 | 008848ab |
 | 23a | generic topics mw-topic-176..200 | 25 | 750 | 60 | 22 | 8758dc07 |
 | 23b | generic topics mw-topic-201..225 | 25 | 806 | 62 | 16 | efdc4687 |
-| 24 | generic topics mw-topic-226..255 | 30 | 821 | 61 | 15 | (next commit fills) |
+| 24 | generic topics mw-topic-226..255 | 30 | 821 | 61 | 15 | 86bc334a |
+| 25 | persuasion mw-persuasion-01..16 | 16 | 445 | 11 | 3 | (next commit fills) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -69,8 +70,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. `mw-persuasion-01..16`, Morrowind. Then tick the ROADMAP item.
-2. Tribunal dialogue and journals (units in the plan under `tb-`).
+1. Tribunal dialogue and journals: `tr-quest-01..48` (two runs), `tr-topic-01..48` (two runs), `tr-greeting-01..07` and `tr-journal-01..13` (one run).
 4. Bloodmoon dialogue and journals (`bm-`).
 5. Correccion Quests journals.
 6. Books, one book per unit, Opus writer (see the book items below).
