@@ -107,7 +107,8 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 ## Open owner calls
 
-- None. The Great House rank ladder was settled in DECISIONS 71.
+- None. The Great House rank ladder was settled in DECISIONS 71, the rest of
+  the faction ranks in DECISIONS 72.
 
 ## Conventions worth remembering
 

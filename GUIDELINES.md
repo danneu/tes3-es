@@ -1,9 +1,14 @@
 # Translation guidelines
 
-These describe the conventions the upstream translation already follows, so
-that every fix stays consistent with the text around it. When in doubt,
-match the majority usage in `src/`; `just align` and `grep` on
-`tmp/aligned.tsv` show how a term is used elsewhere.
+These are the conventions of this translation. The upstream Spanish text
+was one person's forum work and is only where the project was forced to
+start: it carries no authority of its own, and no pass is anchored to it.
+Every term and every line is open to a better ideal, judged against the
+English and against what a Mexican reader would say, and settled in
+DECISIONS.md and `glossary.tsv`. Majority usage in `src/` settles nothing
+by itself; it only shows what a change has to sweep. Consistency is owed
+to the project's own decisions, not to the inherited text. `just align`
+and `grep` on `tmp/aligned.tsv` show how a term is used elsewhere.
 
 ## No calques
 
