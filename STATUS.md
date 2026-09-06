@@ -11,7 +11,7 @@ commit as the work. Plain ASCII except Spanish text.
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is being
 rewritten unit by unit against `scratch/20260904-prose-brief.md`. The next
-unit range is `mw-topic-201` to `mw-topic-255` (201-225 already extracted in tmp/batches), then the 16 `mw-persuasion`
+unit range is `mw-topic-226` to `mw-topic-255`, then the 16 `mw-persuasion`
 units; after those the ROADMAP item "Generic topics, greetings and
 persuasion (Morrowind)" is ticked.
 
@@ -49,7 +49,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 11 | side quests mw-quest-057..070 | 14 | 407 | 24 | 14 | f680c8a6 |
 | 12 | side quests mw-quest-071..084 | 14 | 442 | 30 | 6 | 9cf91748 |
 | 13 | side quests mw-quest-085..098 | 14 | 439 | 22 | 18 | 008848ab |
-| 23a | generic topics mw-topic-176..200 | 25 | 750 | 60 | 22 | (next commit fills) |
+| 23a | generic topics mw-topic-176..200 | 25 | 750 | 60 | 22 | 8758dc07 |
+| 23b | generic topics mw-topic-201..225 | 25 | 806 | 62 | 16 | (next commit fills) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -67,7 +68,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. `mw-topic-201..225` (chunks extracted, run 23b) and `mw-topic-226..255`, Morrowind.
+1. `mw-topic-226..255` (one run), Morrowind.
 2. `mw-persuasion-01..16`, Morrowind. Then tick the ROADMAP item.
 3. Tribunal dialogue and journals (units in the plan under `tb-`).
 4. Bloodmoon dialogue and journals (`bm-`).

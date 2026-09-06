@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "Thieves Guild",
     "sound_path": "",
-    "text": "No queremos tener nada que ver con el Gremio de Ladrones. Habla todo lo que quieras, pero no voy a unirme.",
+    "text": "No queremos tener nada que ver con el Gremio de Ladrones. Habla todo lo que quieras, pero no pienso unirme.",
     "filters": [],
     "script_text": ""
   },
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sal de mi casa.",
+    "text": "Fuera de mi casa.",
     "filters": [],
     "script_text": "ModDisposition -20\r\nGoodbye"
   },
@@ -284,7 +284,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Shurinbaal es una cueva al suroeste de Gnaar Mok. Marcaré esta ciudad en tu mapa. He oído que los contrabandistas están liderados por un dunmer llamado Daroder y un guardia rojo que responde al nombre de Enjine. Mata a los líderes y vuelve a informarme. Creo que los contrabandistas tienen un contacto local en algún lugar, aquí en Ald'ruhn. Puede que valga la pena que investigues un tiempo aquí también.",
+    "text": "Shurinbaal es una cueva al suroeste de Gnaar Mok. Te marcaré el pueblo en el mapa. He oído que a los contrabandistas los dirigen un dunmer llamado Daroder y el guardia rojo Enjine. Mata a los líderes y vuelve a informarme. Creo que los contrabandistas tienen un contacto local aquí, en algún lugar de Ald'ruhn. Puede que valga la pena que investigues aquí también.",
     "filters": [],
     "script_text": "Journal HR_Shurinbaal 10\r\nShowMap \"Gnaar Mok\""
   }

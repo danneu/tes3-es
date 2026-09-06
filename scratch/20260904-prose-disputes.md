@@ -1587,3 +1587,143 @@ Owner calls:
    writers stop re-litigating it per record. Rejected: lowercasing the short form,
    which would leave a record saying "El Gremio busca..." and "los miembros del
    gremio" two sentences apart.
+
+## Run 23b (mw-topic-201..225): 16 disputed
+
+Decided by the reviewer. Verifier taken in nine, writer kept in five, a third
+rendering in two. Writer and verifier were both Opus.
+
+- 25977201352954931710 "Los Hilos de la Tejedora de Telarañas vuelven a nosotros
+  uno por uno.": DECISIONS 68(2) already settled "return to us one by one" as
+  "vuelven a nosotros uno por uno", and 9 records in src/ carry it. Not reopened.
+  The lower-case-English sibling 1436670373263130998 ("The threads of the
+  Webspinner...", 5 records, 5 entries across mw-topic-201.000 and 201.002) is
+  patched to the same shape, keeping the English's own lower-case "hilos"; one
+  entry of it in 201.001 already read so, so the run had split against itself.
+- 19449303251641231983 [Negativa sanguínea] "¿Ha de volver a las manos negras de
+  Mephala?": a third rendering. "Shall it be returned" is deontic and agentless;
+  the writer's "¿Volverá...?" and the verifier's "¿Se devolverá...?" are both
+  plain futures, which read as a prediction where the English is a proposal the
+  player then answers "Sí, aquí está." / "No.". "ha de volver" keeps the modality
+  and the agentlessness, and the protected "Movis Darys" and "Manos" survive.
+- 3020531837167412839 "Mephala te bendecirá con su destreza.": the corpus is not
+  split 2-1 but 17-1 -- every other Threads record already says "con su
+  destreza", and only this one record says "habilidad". One English name, one
+  Spanish name; the twin count in the item was a partial view. Sweep below for
+  the five records of the same id that still carry the old word order.
+- 290953272132517159 "todos los Hilos llevan a sus manos negras" (four entries:
+  mw-topic-202.000 Saber Transcendente, 202.001 Hoja Veloz and Ligereza, 202.002
+  Tajo): "llevar a" is the ordinary Spanish for a path leading somewhere ("todos
+  los caminos llevan a Roma"), the upstream was already idiomatic, and the four
+  sibling records of this id are exactly the four in the batch, so "conducen a"
+  would have been a lateral change applied to all four. Reverted in all four,
+  including the two that were not listed as disputes.
+- 378148362883618147 "Mephala te bendecirá con parte de sus habilidades.": the
+  record's own result script is Player->AddSpell SkillMephala_SP, so "a portion
+  of her skills" is literally skills; "dones" adds a word the English does not
+  have. The three records of this id now all read the upstream sentence again.
+- 2176720742278083671 and its twin 22456229852861814224 "Estas hembras aladas y
+  mágicas...": writer kept. Golden Saints are Creature records ("Santo dorado"),
+  the line is a bestiary note by a sorcerer about what their hearts are worth,
+  and the English "females" is the same clinical noun. "mujeres aladas" asserts
+  a humanity the bestiary frame withholds. Both twins keep one wording.
+- 1263919471067115275 and its in-batch twin 3089380191631874 "necesitan hechizos
+  y pociones diferentes": the stiff "tienen necesidad de" existed only to keep a
+  link to the topic "necesidad", which DECISIONS 67(4) already dropped under the
+  speaker test -- Sul-Matuul alone answers it and both lines are spoken by any
+  Pauper. Both twins take the plain verb, so they stay identical. Forced link
+  below.
+- 1529690363068611610 "y en Tel Mora, la torre de la maestra Dratha, hay un
+  asentamiento mayor, con muchos comerciantes y mercaderes.": a third rendering.
+  The writer made the tower be the settlement, which the English does not say;
+  the verifier's "tiene alrededor" adds a preposition of its own. The locative
+  "en X hay" says what "X has a larger settlement" says without either. The
+  writer's restored "¿Y quién no?" for the dropped "Who wouldn't?" stands.
+- 25879152062699229239 "entrenarte por su cuenta": writer kept. "on the side"
+  here is a plantation hand's aside about trainers doing it apart from their
+  duties; "de forma extraoficial" is bureaucratic register in a spoken line, and
+  "por su cuenta" carries the same "not part of the job" sense.
+- 14070324592755230041 "como si hubiera alguien nuevo en escena": "a new player"
+  is a dead metaphor for a new participant, and "jugador" for an actor on a scene
+  is a recognizable anglicism even propped up by "en la partida". The Blades
+  agent's register is plain, not sporting.
+- 221546470299811993 "Llévate tus preguntas a otro sitio, pastor de guars.":
+  writer kept. "entrometido" is the corpus rendering of the bare expletive
+  "fetcher", but "fetcher" is a swear word, not a term, so the one-name rule does
+  not reach the compound "guar fetcher"; "entrometido de guars" is not Spanish,
+  and Drinar Varyon is a Hlaalu noble, for whom a guar-herder sneer is in
+  character and keeps the guar the English has.
+- 1673412749170796935 "Eres tan inútil como patético. Fuera de mi vista.": the
+  upstream dismissal is the blunter and more idiomatic one and was already
+  calque-free, so the rewrite bought nothing; Dhaunayne Aundae's contempt wants
+  the shorter line.
+- 65849731318017552 and its three twins "los tres dioses-reyes inmortales":
+  writer kept. Pass 6 has already applied "dioses-reyes" to the exact parallel
+  lines -- Almalexia's four records (mw-topic-015.000) and the two "política y
+  religión" records of run 23a (mw-topic-188.000) -- so taking "reyes-dioses"
+  here would split the Tribunal's three god topics three ways mid-pass. Sweep
+  below brings Vivec, Templo and the Tribunal plugin into line. The writer's
+  lower-case "pilar", "artífices" and "magos" stand (DECISIONS 46).
+- 13515282022102628297 "de sus mujeres sabias": DECISIONS 63(3) settled that
+  "wise woman" follows the English's own case, and the English here is the
+  generic lower-case "their wise women"; the proper-nouns table does not force
+  capitals on the generic use. Not reopened. The writer's restored
+  "non-Ashlander settlement" clause and the kept topic word "comida" stand.
+
+Sweeps recommended:
+
+- "God-Kings" -> "dioses-reyes", 12 records outside the batch.
+  Old "reyes-Dioses" -> new "dioses-reyes": src/Espanol - Morrowind/31_Dialogue/
+  3578_Vivec.json (rg -c 4) and src/Espanol - Morrowind/31_Dialogue/
+  3515_Templo.json (rg -c 6); the same sweep also lower-cases the stray capital
+  D. Old "reyes-dioses" -> new "dioses-reyes": src/Espanol - Morrowind/
+  31_Dialogue/3515_Templo.json (1 more occurrence, line 28), src/Espanol -
+  Tribunal/22_Dialogue/0827_Almalexia.json (rg -c 1) and src/Espanol - Tribunal/
+  22_Dialogue/0837_Sotha_Sil.json (rg -c 1). src/Espanol - Morrowind/28_Book.json
+  already reads "dioses-reyes" (rg -c 1). None of the 12 is an item of a pending
+  mw-topic unit.
+- "La destreza de Mephala te bendecirá." -> "Mephala te bendecirá con su
+  destreza.", 5 records. The batch item for 3020531837167412839 rewrites only the
+  Salto sanguíneo copy; the same id under five other topics keeps the old word
+  order. Old: ". La destreza de Mephala te bendecirá." New: ". Mephala te
+  bendecirá con su destreza." in src/Espanol - Morrowind/31_Dialogue/
+  0656_Armadura_Equilibrada_sangu_nea.json, 0690_Armadura_Impasible_sangu_nea.json,
+  0779_Armadura_Ligera_sangu_nea.json, 0953_Saber_Oculto_sangu_neo.json and
+  1041_Saber_Verde_sangu_neo.json (rg -c 1 each). The first clause of each stays
+  as it is ("Con esto has devuelto..." / "Con este anillo has devuelto...").
+- No sweep for "uno por uno": the nine records of 25977201352954931710 already
+  read it, and the five of 1436670373263130998 are all reached by the batch.
+- No sweep for "llevan a sus manos negras" or for "parte de sus habilidades": all
+  four and all three records of those ids are items of this run.
+
+Forced links:
+
+- mw-topic-208.000 (3089380191631874) drops the protected topic "necesidad".
+  DECISIONS 67(4) already dropped that link under the speaker test: the topic is
+  answered by Sul-Matuul alone, and both twins of this line are spoken by any
+  NPC of class Pauper, so the link can never fire. Apply with --force. Every
+  other touched file dry-runs clean: mw-topic-201.000, 201.001, 201.002, 202.000,
+  202.001, 202.002, 209.000, 210.000, 212.000, 213.000, 225.000.
+
+Glossary / prose-ok / spell-allow rows:
+
+- glossary: `God-King	dios-rey` (variant "dioses-reyes"; 19 records once the
+  sweep above lands, across the Almalexia, Sotha Sil, Vivec, Templo and "política
+  y religión" topics and one book). The row exists to stop the compound being
+  re-inverted per record.
+- glossary: `Mephala's skill	la destreza de Mephala` -- optional; the 23 Threads
+  records agree after the sweep, so a row only records the coinage.
+- No prose-ok row: nothing in this run's disputes needs one.
+- No spell-allow row: every word used is in the dictionary.
+
+Owner calls:
+
+1. "guar fetcher" (221546470299811993, one record). The corpus renders the bare
+   Dunmer expletive "fetcher" as "entrometido" in some fifteen lines, and this
+   run keeps "pastor de guars" for the compound, so the swear is a class sneer in
+   Spanish and the link between the two English words is lost.
+   Recommendation: leave it. "fetcher" is an expletive, not a term, the one-name
+   rule covers names, "entrometido de guars" is not Spanish, and a Hlaalu noble
+   calling the player a guar herder lands the contempt in one word. Rejected:
+   forcing "entrometido" into the compound, which would either drop the guar or
+   produce a phrase no Spanish speaker would say.

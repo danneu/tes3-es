@@ -72,7 +72,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has sido expulsado del Templo. Tienes que expiar tus culpas.",
+    "text": "Te han expulsado del Templo. Debes expiar tus culpas.",
     "filters": [
       {
         "index": 0,
@@ -252,7 +252,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quiero que jures silencio. No puedes hablar más hasta que llegues al Santuario Sagrado en Dagon Fel. El santuario está en una isla al oeste de Sheogorad. Busca una choza con un triolito al lado. Lo marcaré en tu mapa.",
+    "text": "Quedas bajo voto de silencio. No podrás volver a hablar hasta que llegues al Santuario Sagrado, en Dagon Fel. El santuario está en una isla al oeste de Sheogorad. Busca una choza con un triolito al lado. Te lo marcaré en el mapa.",
     "filters": [
       {
         "index": 0,
@@ -288,7 +288,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Puedes esperar todo el tiempo que desees.",
+    "text": "Puedes esperar todo lo que quieras.",
     "filters": [
       {
         "index": 0,
@@ -324,7 +324,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Para hacer el peregrinaje, tienes que hacer voto de silencio. Si hablas con alguien antes de llegar al santuario, habrás roto tu voto. Antes de haber jurado silencio, puede que desees comprar algunas pociones de levitación o caminar sobre el agua. No hay un camino fácil para llegar al Santuario Sagrado en Dagon Fel y las aguas pueden ser peligrosas. Dímelo cuando estés preparado para hacer el voto de Silencio.",
+    "text": "Para hacer el peregrinaje, tengo que hacerte jurar silencio. Si hablas con alguien antes de llegar al santuario, habrás roto tu voto. Antes de jurar, quizá quieras comprar unas pociones de levitación o de caminar sobre el agua. No es fácil llegar al Santuario Sagrado, en Dagon Fel, y las aguas pueden ser peligrosas. Avísame cuando estés preparado para hacer el voto de silencio.",
     "filters": [],
     "script_text": "Journal TT_SanctusShrine 10\r\nChoice \"Hago voto de silencio.\" 1 \"Espero.\" 2"
   },
@@ -348,7 +348,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, este es el Santuario Sagrado. Esta es la misma choza donde Tholer Saryoni vivió cuando escribió sus sermones. Yo simplemente soy el vigilante.",
+    "text": "Sí, este es el Santuario Sagrado. Esta es la choza misma en la que vivió Tholer Saryoni mientras escribía sus sermones. Yo no soy más que la cuidadora.",
     "filters": [],
     "script_text": ""
   }
