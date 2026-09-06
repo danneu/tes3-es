@@ -2138,3 +2138,172 @@ Owner calls:
    in the prose, which is the better Spanish for animals but would need
    scripts/rename_topic.py on the topic and a sweep of the journal and the
    seller's pitch to avoid splitting one English word two ways inside one quest.
+
+## Run 27 (tr-quest-25..48, Tribunal quest dialogue): 15 disputed
+
+Decided by the reviewer. Writer kept in five, verifier taken in eight, a third
+rendering in two. Writer and verifier were both Opus.
+
+- 438411389109127338 [unirte a la Guardia Real] "No es correcto hablar mal de los
+  muertos.": verifier. Drusus Gratus speaks in full formal syntax ("Es un honor
+  para mí servir al rey Helseth y a la reina Barenziah"), and "improper" is a
+  register-marked word; "no está bien" flattens it. The verifier's order also
+  postposes the infinitive subject, which is the ordinary Spanish shape, where
+  the writer fronted it.
+- 14295250272229523203 [Hello] "Sí, he visto mundo, te lo aseguro.": verifier.
+  GUIDELINES orders the two rules: prefer the word every dialect knows. "correr
+  mundo" is correct but literary; "ver mundo" is the plain phrase a blabbering
+  guard would use, and the record's own script comment calls Ivulen Irano a
+  "talkative, blabbering fool".
+- 1876083332230213425 [La Lengua Común] "Las falsedades vagas de ese panfleto":
+  a third rendering, decided by the quest family. The record has no English in
+  aligned.tsv, but three siblings of the same quest do ("just vague falsehoods",
+  19205145231938514262, 2272642230521385, 2502712855142395184) and this run
+  wrote them "solo falsedades vagas". So "vague" is the adjective the writer of
+  the pamphlet lines uses, which is what upstream's "ambiguas" was reaching for;
+  the writer's "solapadas" (underhanded) is a sense shift with nothing behind
+  it, and the verifier's "ambiguas" is not what the family says.
+- 30813302251143312302 [Forven Berano] "lo bien que lo has servido": verifier,
+  on DECISIONS 47 rather than on taste. The English "how well you have served
+  him" shows a direct object, and the rule is to convert by default and keep
+  "le" only where the English shows an indirect object. The corpus already leans
+  the same way (5 "lo servido" to 3 "le servido").
+- 147937304258615426 [materia oficial] "la señora Barenziah": writer kept,
+  owner call below. DECISIONS 46 lists Lord and Lady among the English loans that
+  keep their capital, so "Lady Barenziah" is licensed; but the corpus is split
+  7 to 6 in favour of "señora Barenziah", the journal of the same quest chain
+  says "la señora Almalexia" for "the Lady Almalexia", and the direction of
+  DECISIONS 72 is that no English word survives where Spanish has one. A
+  glossary ruling, not a line-level call.
+- 2624911578221222447 [investigar la alteración] "¿Los autómatas dwemer peleaban
+  contra estos... fabricados?": writer kept, and the term is settled below for
+  the whole quest. "construcciones" reads as buildings and "constructo" is
+  roleplaying jargon that means a theoretical construct in ordinary Spanish;
+  "autómata" is transparent, exact for clockwork creatures, and free (the word
+  appears nowhere in src/ and "automaton" nowhere in the English).
+- 258185517676232069 [hablar con un dwemer] "¿No has hecho eso ya?": verifier.
+  GUIDELINES Variety: "Do not rewrite the present perfect globally... Change a
+  line only when it sounds off." The upstream reading is the verifier's, it does
+  not sound off, and the preterite with a trailing "ya" buys nothing. The item
+  is now a no-op in the batch.
+- 22417115291194317728 [Daga de Symmachus] "10000 de oro": writer kept on the
+  number, owner call below; brief rule 12 converts an English comma that reached
+  the Spanish, and there is none here, while every other price in this family
+  and in the Tribunal journals is bare digits. The same edit changed "Si quieres
+  deshacerte de ella" to "Si quieres desprenderte de ella" under the ruling on
+  the next item; twin swept below.
+- 2805721993376511287 [Marca Dorada] "¿quieres desprenderte de ella?": verifier.
+  "part with it" is "desprenderse de algo"; "deshacerse de algo" is to get rid of
+  something one no longer wants, which contradicts Torasa Aram admiring the
+  weapon. Eleven other items of the museum family already say "desprenderte"
+  (686785033247018204, 1397718221718915710, 228030719869723819 and the rest),
+  so this is one term in one family, not a variant. The writer's repair of the
+  price (upstream 3000 against the English 30000) stands.
+- 2849697491236419497 [Myn Dhrur] "Mal lugar, ese.": writer kept. "Nasty place,
+  that." is a right dislocation off a bare nominal, and Spanish forms it the
+  same way without an article ("Buen tipo, ese", which this run also wrote for
+  Karrod in 160967262575420246). The verifier's "Un lugar desagradable, ese" is
+  correct but longer and flatter than a gruff dwarven ghost's line.
+- 116432384303092810 [averiguar más sobre los ataques] "autómatas de Sotha Sil":
+  verifier, under the same term ruling as 2624911578221222447. The writer had
+  split one English word two ways inside one quest, "autómatas dwemer" in
+  tr-quest-35 against "constructos" here and in 26868235901425923363; the second
+  record was aligned in the same edit and reads "autómatas de los dwemer",
+  because "los dwemer" is a topic id and "autómatas dwemer" dropped its link.
+- 810993852835025018 [Karrod] "disfrutando de un brandy cyrodílico": verifier,
+  and the batch checker's FAIL is expected here (see the note below). The drink
+  is "Brandy cyrodílico" in 29_Alchemy.json and "brandy cyrodílico" in some 50 other
+  occurrences across src/, so "brandy de Cyrodiil" splits an item name; and the link the
+  checker reports as lost never fired, because the topic "brandy" is answered by
+  Ra'Tesh alone (0860_brandy.json) and Barenziah is not Ra'Tesh -- the speaker
+  test of DECISIONS 67(4). The topic "brandy cyrodílico" is answered only by
+  Trader and Publican classes, so it does not fire for her either: both links
+  are dead in this record and only the name is real.
+- 1973305802614219175 [Greeting 1] "Hay en ti profundidades, %PCName, que
+  llegaré a sondear con el tiempo.": verifier. "honduras" is a fine word and the
+  honduras/sondear metaphor is coherent, but lower case in mid-sentence it reads
+  first as the country to a Mexican eye; "profundidades" collocates with
+  "sondear" just as well and costs nothing.
+- 940827295174779848 [Hello] "¿Crees que mataste a su líder? Yo no contaría con
+  eso.": writer kept, and on brief rule 5 rather than in spite of it. The rule
+  keeps the pronoun where the line contrasts subjects, and the English contrasts
+  them in successive clauses: "You think you killed their leader? I wouldn't
+  count on it."
+- 138498982703915596 [goblins] "Me encantaría ponerles las manos encima a esos
+  cuellos flacuchos.": a third rendering. "get my hands on" has to keep the
+  protected topic word "Manos" in the plural, which rules out the fixed
+  "echarle mano a"; the writer's "echarles las manos a" is not a Spanish form,
+  and the verifier's "apretar con mis propias manos" invents the squeezing.
+  "ponerle las manos encima a alguien" is the standard idiom, keeps the plural,
+  and says what the English says. "cuellitos" was rejected for "cuellos
+  flacuchos" only to avoid a new spell-allow row; "flacuchos" already carries
+  the "scrawny little".
+
+Sweeps recommended:
+
+- The "construct" term, 1 record outside the batch. DialogueInfo
+  222126649249644522, src/Espanol - Tribunal/22_Dialogue/0616_TR_Bamz.json
+  (journal TR_Bamz index 50). Old: "He visto las construcciones dwemer y estas
+  misteriosas nuevas criaturas fabricados batallando en las ruinas de
+  Bamz-Amschend." New: "He visto los autómatas dwemer y estas misteriosas
+  nuevas criaturas fabricados batallando en las ruinas de Bamz-Amschend."
+  (Word only. The rest of the record is untouched upstream -- the second
+  "constructs" of the English is still lost inside "de los invasores" -- and
+  belongs to whichever run extracts it.)
+- The Symmachus dagger twin, 1 record outside the batch. DialogueInfo
+  1888354693224126282, src/Espanol - Tribunal/22_Dialogue/
+  0718_Daga_de_Symmachus.json. Old: "¿La daga ceremonial del general Symmachus?
+  ¿Cómo es que la tienes? ¡Qué gran tesoro local! Si quieres venderla, puedo
+  ofrecerte 10000 monedas de oro." New: "¿La daga ceremonial del general
+  Symmachus? ¿Cómo llegó a tus manos? ¡Todo un tesoro para esta tierra! Si
+  quieres desprenderte de ella, puedo ofrecerte 10000 de oro." (Identical
+  English to the batch item 22417115291194317728; without the sweep the pair
+  splits.)
+- No sweep for "brandy cyrodílico": every other record in src/ already says it.
+- No sweep for "señora Barenziah": the split is left standing until the owner
+  rules (below).
+
+Multi-record decisions (candidate DECISIONS material):
+
+1. "construct" (Dwemer constructs, the constructs of Sotha Sil) is "autómata".
+   "construcción" reads as a building, "constructo" is roleplaying jargon whose
+   ordinary Spanish sense is a theoretical construct, and "autómata" is exact for
+   a clockwork creature and collides with nothing: neither "autómata" in src/ nor
+   "automaton" in the English appears anywhere else. Three dialogue records in
+   this run plus one journal record swept; glossary row candidate.
+2. "to part with" an object is "desprenderse de", never "deshacerse de", in
+   Torasa Aram's museum family and wherever the English weighs the object as
+   valuable: "deshacerse de" says the owner wanted rid of it. Two records corrected here; the run's
+   museum family now says "desprenderte" in thirteen items.
+3. A topic id that no possible speaker of the line can answer is not worth
+   bending a term for. Barenziah's Karrod line loses the "brandy" link either
+   way, because Ra'Tesh alone answers that topic; so the drink takes the name
+   the alchemy record gives it. This is the speaker test of DECISIONS 67(4)
+   applied to a *dropped* link rather than an accidental one, and it is the
+   first time it forces a batch-checker override on a name.
+4. "vague falsehoods" in the Common Tongue quest is "falsedades vagas" in all
+   four records that carry it, the one with no English in aligned.tsv included.
+
+Owner calls:
+
+1. "Lady Barenziah" against "la señora Barenziah". Recommendation: "la señora
+   Barenziah", with a sweep of the six "Lady Barenziah" records, because the
+   corpus already leans that way 7 to 6, the same quest chain writes "la señora
+   Almalexia" for "the Lady Almalexia", and DECISIONS 72's direction is that an
+   English word does not survive where Spanish has one. Rejected: "Lady
+   Barenziah" throughout, which DECISIONS 46 does license (Lord, Lady and
+   Armiger keep their capital as English loans) and which would need the other
+   seven records swept instead. The writer's "la señora Barenziah" stands in the
+   file either way. A glossary row settles it.
+2. Prices of five digits and more: "10000" against "10.000". Recommendation:
+   leave every price as bare digits, because that is what all of src/ does
+   (journals included) and brief rule 12 only converts an English comma that
+   reached the Spanish, which none of these have. Rejected: applying the
+   thousands separator to prices, which would be correct typography but needs a
+   scripted pass over the whole corpus to avoid splitting it, and RAE prefers a
+   thin space rather than a period for five-digit figures anyway.
+3. tr-quest-40.000 now needs a forced apply, like tr-quest-45.000. The
+   "brandy cyrodílico" decision drops a link that never fired (multi-record
+   decision 3). Recommendation: force it. Rejected: reverting the line to
+   "brandy de Cyrodiil" to keep the dry run green, which buys a clean check by
+   splitting an item name that some 50 other occurrences agree on.
