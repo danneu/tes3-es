@@ -1931,3 +1931,210 @@ Owner calls:
    Rejected: "el juramento del mago", which is the most consistent reading of
    DECISIONS 46 but makes the spoken line and the button the player clicks
    disagree, and would need a script_text edit in a later pass to be fixed.
+
+## Run 26 (tr-quest-01..24, Tribunal quest dialogue): 19 disputed
+
+Decided by the reviewer. Writer kept in eight, verifier taken in seven, a third
+rendering in four. Writer and verifier were both Opus.
+
+- 9010111481769017459 [reorganizar el Templo] "los tres buenos daedra": verifier,
+  and on a rule rather than on taste. "buenos daedra" is a live topic id
+  (2462_buenos_daedra.json), and only the verifier's order contains it, so only
+  the verifier's order links. The corpus agrees: every pass-6 record says "los
+  Buenos Daedra" / "los buenos daedra" (2462, 2652, 0970, 2988, 3483, 0824), and
+  "los daedra buenos" survives in exactly one untouched Tribunal record, swept
+  below. Lower case, because proper-nouns.tsv has no row for the pair and
+  DECISIONS 30/46 lowercase "daedra" in prose. The writer's gender and number fix
+  ("las tres daedras buenas" -> daedra invariable, masculine) stands either way.
+- 866320564325337987 [últimos rumores] "Espero que no acabe con otro atronach de
+  fuego en la biblioteca del gremio, como la última vez.": writer kept. The twin
+  180192908213401659 is outside this run's batches and already reads exactly this
+  sentence in src/, so the twins rule decides it; the verifier's "no aparezca"
+  would buy a small gain in clarity by splitting a pair and dropping "like last
+  time". The "acabar con" = destroy reading is closed by the subject (a bet
+  cannot kill an atronach) and by "en la biblioteca del gremio".
+- 1905829874436222353 and its in-batch twin 300634558165114885 [Hello]
+  "¡FUERA! ¡Ahora!": writer kept. The English shouts the word "OUT", and the
+  capital belongs on the Spanish word that means out; "¡Fuera!" is also the
+  ordinary Spanish shout of expulsion, where "¡VETE! ¡Ahora!" says "leave" twice.
+  Four records share this English and they now split three ways, so the two
+  outside the batch are swept below and all four end identical (DECISIONS 74(1)
+  is the precedent: one English bark reads one way).
+- 30196606222514925 and its in-batch twin 9015228642467718703 [visto a mi marido]
+  "¡Ese infiel chupascribs!": writer kept. Spanish forms this compound solid --
+  chupasangre, chupatintas, chupamedias, chupacabras -- so the upstream's "chupa
+  scribs" and the writer's own hyphenated "chupa-scribs" in tr-quest-16 are the
+  odd forms; both tr-quest-16 records were aligned to the solid form in the same
+  edit. spell-allow row added.
+- 1620830192986913792 [armadura de adamantio] "Tú pones el mineral de adamantio y
+  pagas por mi trabajo, y yo te hago una armadura de adamantio a medida. Ya
+  tienes mi lista de requisitos y precios de las armaduras. ¿Qué pieza de
+  armadura te interesaba?": a third rendering. The verifier is right that "of
+  armor" should not be dropped -- the item was at an es/en ratio of 0.86, the low
+  end the brief warns about, and "de armadura" costs nothing -- and right that
+  the record has to read like its ebony counterpart 163711821365414554, which the
+  writer wrote differently in every clause. "pagas por mi trabajo" is kept over
+  the verifier's dative because it matches both counterparts, including the
+  out-of-batch 2602421211997615125, and "pagar por algo" is ordinary Spanish.
+  Multi-record decision below on "requisitos" against "materiales".
+- 163711821365414554 [armadura de ébano] "Tú pones el mineral de ébano...": a
+  third rendering, and the batch checker settles it. "ebony ore" is not "el
+  ébano", but the verifier's "el ébano en bruto" fails the topic check: "ébano en
+  bruto" is itself a topic id, the longer id swallows the occurrence, and the
+  link to "ébano" is dropped (checker: "topic links dropped: ébano"). "el mineral
+  de ébano" translates "ore", keeps the "ébano" link, and parallels the
+  adamantium line's protected "mineral de adamantio". No forced apply needed.
+- 19414157371925126727 [Greeting 1] "No te voy a vender más bestias entrenadas.":
+  verifier, on a rule the dispute missed. "amaestrado" is the better word for a
+  trained animal, but "entrenadas" is locked by a topic id the player reads:
+  0639_scribs_y_ratas_entrenadas.json. A quest whose own topic says "entrenadas"
+  cannot have its greetings say "amaestradas"; the journal (MS_BadPets 10 and
+  150) and the seller's own pitch 274602822567571992 say it too.
+- 54772246425414088 and its in-batch twin 1037716254844014641 [Greeting 1]
+  "¡Dilborn de vuelta! ¡Dilborn de vuelta!": a third rendering. "Dilborn back!"
+  is verbless barbarian speech, and both the writer's "volvió" and the verifier's
+  "está de vuelta" tidy it into a finite verb. The brief protects deliberate
+  broken speech, and the copula drop is already Thrud's device in Spanish in the
+  neighbouring 25742643625771880 ("Thrud triste"). The writer's broken present
+  "nunca más va a cloacas" is kept for the same reason.
+- 228505262170518900 [últimos rumores] "¿Acabaste con la Pandilla del dardo
+  negro?": verifier. "matar a una pandilla" is the English verb carried over word
+  for word onto a collective patient; "acabar con" is the Spanish idiom for
+  wiping out a group and means killing here. GUIDELINES lists one-word-per-word
+  verbs as calques.
+- 19814279753196710524 [Plaga Carmesí] "Espero que no tengas que usarlo a
+  menudo.": verifier. GUIDELINES orders the two rules the dispute called a tie:
+  "prefer the word every dialect knows; when none exists, the Mexican one". The
+  Mexican tie-break applies when the varieties disagree, and they do not disagree
+  about "a menudo" (146 corpus hits against 2 for "muy seguido").
+- 1959828542182303448 [epidemia] "Pero eso no quiere decir que no me lo tome en
+  serio.": verifier. The interpolated "sin embargo" sits exactly where the
+  English "however" sits, which is brief rule 6 (English word order), and this is
+  speech, not written prose. Nerile's measured register survives the "Pero".
+- 196763507810317063 [conocías a mi marido] "Él ya no está": writer kept. Brief
+  rule 5 licenses the pronoun when it disambiguates, and this is the case it
+  names: the subject switches from "eso" in the previous sentence to the dead
+  husband, and without "Él" the reader carries "eso" forward.
+- 6405280792267125136 [Greeting 1] "Mientes, y seguramente también robas.":
+  writer kept. The nominal epithet would gender the player for no gain;
+  DECISIONS 74 already ruled that a line whose addressee's or speaker's sex is
+  not fixed takes no gendered adjective, and the verbal paraphrase is idiomatic
+  and just as cutting. Multi-record note below.
+- 22994285112239929504 [Ilnori Faustus] "No es gran pérdida, dirás": verifier.
+  "Ninguna gran pérdida" is a bare nominal ellipsis copied from the English
+  fragment's shape; Spanish needs the verb ("No es ninguna gran pérdida" or "No
+  es gran pérdida"). Same edit aligned "chupa-scribs" to "chupascribs" here and
+  in 600439262278919734.
+- 32902883713427491 [conocer a alguien nuevo] "Ojalá hayas acertado con él":
+  writer kept. "acertar con alguien" is the idiom for picking the right person,
+  which is exactly what a matchmaker's client hopes, and the verifier's "tener
+  razón con él" is not a Spanish collocation ("tener razón sobre él" would be).
+- 273599333127946504 [conocer a alguien nuevo] "tengo que salirme del trabajo un
+  rato": a third rendering. "faltar al trabajo" is missing a shift, which is not
+  what "leave work for a bit" says, so the writer's version is wrong; but
+  "ausentarme del trabajo" is bureaucratic for a nervous bazaar clerk. "salirme
+  del trabajo un rato" is plain, universal and exact, and keeps the protected
+  topic "trabajo". The writer's forced "¿Tienes la seguridad de que quieres hacer
+  esto?" (protecting the topic "seguridad") stands and was not in dispute.
+- 2767252842602931016 [Greeting 1] "¡Ay, no! ¿Qué está pasando?": writer kept.
+  "¡Ay, no!" is a Mexican dismay interjection, not a negation, and it is what a
+  woman says when an assassin has just attacked someone in front of her; the
+  verifier's bare "¡Ay!" reads as a cry of pain. The brief's rule-12 example is
+  this very line and only settles the opening "¿".
+- 1224445531737619852 [Diez-Lenguas Weerhat] "Ese gusano de lagarto": verifier.
+  Spanish abuse takes the qualitative binominal -- "el tonto de Juan", "el pobre
+  del niño" -- so "ese gusano de lagarto" is the insult construction, while the
+  writer's bare juxtaposition "el gusano lagarto" reads as a species name (pez
+  espada, hombre lobo). The writer's "Ahina" -> "Ahnia" typo fix and the
+  third-person Khajiit voice stand.
+- 207638360710022475 [asuntos] "para ayudar a mi... eh, a nuestra causa": a third
+  rendering. The verifier's "asistirme en mi... eh, en nuestra causa" breaks the
+  joke: the "me" contradicts the "nuestra" Dovor Oren corrects himself into. The
+  writer's "asistir a mi causa" preserves the slip but invites the "attend"
+  reading of "asistir a". "ayudar a una causa" says the same thing with neither
+  defect; "asistir" is not a protected phrase here (ctx protects only
+  "discutir", which survives).
+
+Sweeps recommended:
+
+- The "Good Daedra" order, 1 record outside the batch. DialogueInfo
+  8083235452193029753, src/Espanol - Tribunal/22_Dialogue/
+  0645_descontento_en_el_Templo.json. Old: "para volver a la antigua práctica de
+  adorar a los ancestros -- y los daedra buenos en particular." New: "para volver
+  a la antigua práctica de adorar a los ancestros -- y los buenos daedra en
+  particular." (Word order only; the rest of the record is untouched upstream and
+  belongs to a later run.)
+- "Get OUT! Now!", 2 records outside the batch, both in src/Espanol - Tribunal/
+  22_Dialogue/0876_Hello.json. DialogueInfo 18932149931286027315, old: "¡Vete de
+  aquí! ¡Ahora!" New: "¡FUERA! ¡Ahora!" DialogueInfo 30707148891832716593, old:
+  "¡VETE! ¡Ahora!" New: "¡FUERA! ¡Ahora!" Without both, the four records that
+  share this English read three different ways.
+- No sweep for "chupascribs": all four records that carry the insult
+  (30196606222514925, 9015228642467718703, 22994285112239929504,
+  600439262278919734) are items of this run and were aligned in the verified
+  files.
+- No sweep for the armor lines: the two "Here. I've had a list..." siblings
+  (305104200249264462 adamantium, 2602421211997615125 ebony) are outside this
+  run's batches and are still untouched upstream, so they belong to whichever run
+  extracts them, not to this one.
+
+Multi-record decisions (candidate DECISIONS material):
+
+1. "the three Good Daedra" is "los tres buenos daedra", lower case and adjective
+   first. The order is forced by the topic id "buenos daedra" -- only that order
+   links -- and lower case follows DECISIONS 30/46, since proper-nouns.tsv has no
+   row for the pair. One record swept.
+2. "armor requirements and prices" is "requisitos y precios de las armaduras".
+   The same English sentence was split across two units of this run: the ebony
+   family (tr-quest-07, 16 records) wrote "requisitos y precios de las armaduras"
+   and the adamantium family (tr-quest-05, 16 records) wrote "materiales y
+   precios". "requisitos" is the brief's own repair for the false friend
+   "requerimientos" and it links the topic id "Requisitos"; the adamantium family
+   was aligned to it in the verified file. Still split in the same two families
+   and left alone: "No puedo forjar una armadura sin el material necesario"
+   against "No puedo hacer una armadura sin los materiales necesarios" for one
+   English sentence -- worth a later pass.
+3. A "scrib-sucking" insult is "chupascribs", one solid word, on the chupasangre
+   / chupatintas pattern (GUIDELINES, "Coined names follow Spanish word
+   formation"). Four records; spell-allow row `chupascribs`.
+4. Where a topic id fixes a term, the term wins over the better dictionary word:
+   the MS_BadPets quest keeps "entrenadas" for "trained" because the topic the
+   player reads is "scribs y ratas entrenadas", even though "amaestradas" is the
+   better Spanish for a trained animal. Same shape as DECISIONS 64 and 68(8),
+   read the other way round.
+5. An insult or epithet aimed at the player is not gendered when a
+   gender-neutral rendering is free: "You are a liar, and most likely a thief as
+   well" is "Mientes, y seguramente también robas", not "Eres un mentiroso...".
+   This extends DECISIONS 74's ruling about lines whose speaker's sex is not
+   fixed to lines whose addressee's sex is not fixed.
+6. A topic id that is a prefix of a longer topic id can be dropped by the longer
+   one: writing "ébano en bruto" loses the link to "ébano", because the checker
+   (and the engine) takes the longest match. When both ids exist, the sentence
+   has to choose, and the batch checker's FAIL is the signal.
+
+Glossary / prose-ok / spell-allow rows:
+
+- spell-allow: `chupascribs` (added in this commit).
+- glossary: no new row. "Raw Ebony -> ébano en bruto" is unchanged; this run only
+  decided that "ebony ore" is "mineral de ébano", which parallels the existing
+  topic id "mineral de adamantio" and is not a glossary term.
+- proper-nouns.tsv: no row for "Buenos Daedra" -- multi-record decision 1 keeps
+  the phrase lower case in prose.
+
+Owner calls:
+
+1. The topic ids "ébano" and "ébano en bruto" both exist, and the longer one
+   swallows the shorter, so no sentence can link both. This run wrote "el mineral
+   de ébano" in the one disputed record to keep the "ébano" link.
+   Recommendation: leave both ids and let each sentence say what its English
+   says, accepting that a sentence naming the raw material links to "ébano en
+   bruto" and one naming the metal links to "ébano". Rejected: renaming or
+   retiring "ébano en bruto" through scripts/rename_topic.py to make the shorter
+   id always win, which would cost the player a topic that exists in the English
+   too.
+2. "trained" in MS_BadPets (multi-record decision 4). Recommendation: keep
+   "entrenadas" throughout, because the topic id "scribs y ratas entrenadas" is
+   what the player clicks and the term has to match it. Rejected: "amaestradas"
+   in the prose, which is the better Spanish for animals but would need
+   scripts/rename_topic.py on the topic and a sweep of the journal and the
+   seller's pitch to avoid splitting one English word two ways inside one quest.

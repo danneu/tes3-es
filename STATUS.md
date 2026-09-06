@@ -18,7 +18,7 @@ Tribunal: the plan holds `tr-quest` 1..48, `tr-topic` 1..48, `tr-greeting`
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    sh scripts/pass6/make_units.sh tr-quest 1 48 2   # re-extract fresh units, dedupe twins, print the chunk list
+    sh scripts/pass6/make_units.sh tr-quest 25 48 2   # re-extract fresh units, dedupe twins, print the chunk list
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -52,7 +52,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 23a | generic topics mw-topic-176..200 | 25 | 750 | 60 | 22 | 8758dc07 |
 | 23b | generic topics mw-topic-201..225 | 25 | 806 | 62 | 16 | efdc4687 |
 | 24 | generic topics mw-topic-226..255 | 30 | 821 | 61 | 15 | 86bc334a |
-| 25 | persuasion mw-persuasion-01..16 | 16 | 445 | 11 | 3 | (next commit fills) |
+| 25 | persuasion mw-persuasion-01..16 | 16 | 445 | 11 | 3 | 2667fadc |
+| 26 | Tribunal quests tr-quest-01..24 | 24 | 624 | 47 | 19 | (next commit fills) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -70,7 +71,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Tribunal dialogue and journals: `tr-quest-01..48` (two runs), `tr-topic-01..48` (two runs), `tr-greeting-01..07` and `tr-journal-01..13` (one run).
+1. Tribunal dialogue and journals: `tr-quest-25..48` (one run), `tr-topic-01..48` (two runs), `tr-greeting-01..07` and `tr-journal-01..13` (one run).
 4. Bloodmoon dialogue and journals (`bm-`).
 5. Correccion Quests journals.
 6. Books, one book per unit, Opus writer (see the book items below).
