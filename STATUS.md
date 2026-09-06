@@ -10,15 +10,15 @@ commit as the work. Plain ASCII except Spanish text.
 ## Current position (2026-09-05)
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is being
-rewritten unit by unit against `scratch/20260904-prose-brief.md`. The next
-unit range is `mw-topic-226` to `mw-topic-255`, then the 16 `mw-persuasion`
-units; after those the ROADMAP item "Generic topics, greetings and
+rewritten unit by unit against `scratch/20260904-prose-brief.md`. The
+generic topics are done (runs 1-24); next are the 16 `mw-persuasion`
+units, after which the ROADMAP item "Generic topics, greetings and
 persuasion (Morrowind)" is ticked.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    sh scripts/pass6/make_units.sh mw-topic 226 255 3   # re-extract fresh units, dedupe twins, print the chunk list
+    sh scripts/pass6/make_units.sh mw-persuasion 1 16 2   # re-extract fresh units, dedupe twins, print the chunk list
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -51,6 +51,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 13 | side quests mw-quest-085..098 | 14 | 439 | 22 | 18 | 008848ab |
 | 23a | generic topics mw-topic-176..200 | 25 | 750 | 60 | 22 | 8758dc07 |
 | 23b | generic topics mw-topic-201..225 | 25 | 806 | 62 | 16 | efdc4687 |
+| 24 | generic topics mw-topic-226..255 | 30 | 821 | 61 | 15 | (next commit fills) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -68,9 +69,8 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. `mw-topic-226..255` (one run), Morrowind.
-2. `mw-persuasion-01..16`, Morrowind. Then tick the ROADMAP item.
-3. Tribunal dialogue and journals (units in the plan under `tb-`).
+1. `mw-persuasion-01..16`, Morrowind. Then tick the ROADMAP item.
+2. Tribunal dialogue and journals (units in the plan under `tb-`).
 4. Bloodmoon dialogue and journals (`bm-`).
 5. Correccion Quests journals.
 6. Books, one book per unit, Opus writer (see the book items below).
@@ -107,8 +107,14 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 ## Open owner calls
 
-- None. The Great House rank ladder was settled in DECISIONS 71, the rest of
-  the faction ranks in DECISIONS 72.
+- Topic id "vampiro de ceniza" is singular; the English prose is always
+  plural, and the English id "ash vampire" links inside "ash vampires",
+  which Spanish cannot do. Recommendation: rename the id to "vampiros de
+  ceniza" with scripts/rename_topic.py and let the ~12 invariable plurals
+  ("los vampiro de ceniza") read naturally; the singular mentions (Dagoth
+  Uthol "el Vampiro de Ceniza", the creature descriptions) would then stop
+  linking unless reworded. Rejected: keeping the singular id and the
+  determiner-only plural, the holding position of DECISIONS 73(4).
 
 ## Conventions worth remembering
 

@@ -1727,3 +1727,207 @@ Owner calls:
    calling the player a guar herder lands the contempt in one word. Rejected:
    forcing "entrometido" into the compound, which would either drop the guar or
    produce a phrase no Spanish speaker would say.
+
+## Run 24 (mw-topic-226..255, generic topics): 15 disputed
+
+Decided by the reviewer. Verifier taken in six, writer kept in six, a third
+rendering in three. Writer and verifier were both Opus.
+
+- 29800122882732621844 [tradiciones de Morrowind] "tres tipos de ejecuciones:
+  públicas, privadas y las realizadas durante las Guerras entre Casas": writer
+  kept. The three twins with the identical English (1389883520805611,
+  19232186722628031469, 32230108502425828335) already read exactly this sentence
+  in src/, so the twins rule decides it; the verifier's version, which repeats
+  "ejecuciones" three times the way the English does, would have to sweep three
+  records to buy an English repetition Spanish does not want.
+- 14930197503042211957 [tradiciones de Morrowind] "El Templo da salud y
+  educación a los devotos": writer kept, and on a rule rather than on taste --
+  glossary.tsv:215 is `Worshipper -> Devoto`, so the verifier's "fieles" is a
+  divergence, not a variant. "muy serio" agreeing with "un pueblo serio" and
+  "el deber familiar" both read well and keep the protected topics "salud" and
+  "deber".
+- 1216320012276019002 [tradiciones de Morrowind] "La agresión verbal, el
+  carterismo y el allanamiento son delitos menores": verifier. "robar bolsillos"
+  is an infinitive clause wedged between two noun phrases and reads as a calque
+  of "picking pockets"; the corpus already has the word family, with
+  "carteristas" in 03_Class.json (los ladrones), 06_Skill.json (ocultación),
+  1515_Gremio_de_Ladrones.json and 0824 itself. The run had also split against
+  itself three ways -- 227.000 already wrote "el carterismo", 226.000 wrote "el
+  robo de carteras" twice -- so a term had to be picked. Multi-record decision
+  below; the two 226.000 items were aligned in the same edit.
+- 656711346660523715 [tradiciones de Morrowind] "Allí viven Dagoth Ur, los
+  vampiro de ceniza y su hueste inmunda.": a third rendering, which is the
+  upstream noun phrase restored inside the writer's rewritten sentences. The
+  topic id "vampiro de ceniza" is singular and the English is plural, but
+  0824_tradiciones_de_Morrowind.json already answers that four times over by
+  treating the creature name as invariable and pluralizing the determiner: "sus
+  vampiro de ceniza" (twice), "los llamados vampiro de ceniza", "llamados
+  vampiro de ceniza". The writer's "todo vampiro de ceniza" invents a fifth
+  device for one record and reads oddly in a list of named inhabitants; the
+  verifier's "los llamados" adds a "so-called" the English does not have. Owner
+  call below on renaming the topic.
+- 16744495609827900 [Tumba Redas] "¡Qué decepción, %PCName!": writer kept. The
+  brief's punctuation rule is explicit -- every exclamative clause opens its own
+  ¡ -- and "qué + sustantivo" is exclamative whatever the English period does.
+  The twin 19536233231307613985 (Edwinna Elbert, Chimarvamidium) is the one that
+  is wrong; sweep below, so the two twins end identical.
+- 1585629843039518751 [unirte al Gremio de Magos] "¿Prestarás el Juramento del
+  mago...?": a third rendering, and the record settles it by itself. Its own
+  result script reads `Choice "Sí." 1 "¿Qué es el Juramento del mago?" 2`, and
+  pass 6 does not touch a script literal from a `text` item, so the writer's
+  all-lower-case "juramento del mago" would have made one record contradict its
+  own button. DECISIONS 46 lowercases the office noun "mago", which the
+  verifier's "Juramento del Mago" re-capitalizes without warrant. Candidate
+  proper-nouns row below.
+- 2017010289150601758 [unirse a las Grandes Casas] "suele pasar por prestarle
+  antes un gran servicio": verifier. The English is "often involves", and "casi
+  siempre" is a different quantity; "suele" was right upstream and the writer
+  kept everything else worth keeping (the passive "may be adopted" made active,
+  the oath-bonded hireling folded into "atado por un juramento de lealtad
+  exclusiva"). Applied to all three records of the id -- 2946019955385822744 and
+  2513826123100831876 are items of the same unit and carried the same sentence.
+- 2809290792622916185 [unirte al Gremio de Ladrones] "Aquí en Ald'ruhn no hay
+  Gremio de Ladrones, no ser. Pero quizá quieras ir a la Rata en el Puchero y
+  verlo por tu cuenta.": a third rendering that takes one half from each. The
+  brief names sentence-initial "Oh," as a filler to move or drop, and the speaker
+  already keeps his "no ser", so the writer's deletion stands; but the writer's
+  "ir a ver por tu cuenta a la Rata en el Puchero" leaves the "a" reading as a
+  personal direct object, and the verifier's clause order removes the ambiguity
+  while keeping the protected "Rata en el Puchero" verbatim.
+- 292531804432634565 [unirte al Gremio de Luchadores] "Ponle empeño a tu
+  trabajo": verifier. "Work hard" is about effort; "Haz bien tu trabajo" is "do
+  your job well", a different instruction. Both keep the protected topic word
+  "trabajo", which is why the plain "Trabaja duro" is not available here.
+- 1487824477264811581 [vecinos imperiales] "Respetamos lo imperial, eso sí.":
+  writer kept. The English sentence is itself broken ("we respect Imperial.",
+  lower-case, truncated), and the concessive it sets up is spelled out two
+  sentences later by "But Imperials lack of honor and refinement". "eso sí" is a
+  discourse particle carrying that concession, not invented content, and it keeps
+  a corrupted fragment from reading as our own typo.
+- 15351327632079127551 [Viejo Aleta Azul] "un pez carnicero que vemos por aquí
+  cada par de años": verifier. "a Slaughterfish we see around here" is first
+  person plural and the rest of the line leans on that shared history ("Él y yo
+  nos conocemos", "mis pescadores"); "que vemos por aquí" is as natural as "que
+  aparece por aquí" and loses nothing, so there is no reason to drop the "we".
+  The writer's repair of the upstream nonsense "Yo y él hacemos el camino de
+  vuelta" for "Me and him go way back" stands.
+- 82982004913638366 [Vvardenfell] "El distrito de Vvardenfell es uno de los seis
+  distritos administrativos imperiales de Morrowind": writer kept. "District" is
+  a generic geographic head with the name in a "de" complement, exactly like "el
+  estado de Jalisco", and DECISIONS 46 keeps a capital only for a proper-nouns
+  row, which this phrase does not have. GUIDELINES is explicit that a majority in
+  src/ settles nothing, and the verifier's claim that the pass's other records
+  keep the capital is not so: 1563613919209563316 and 1464514820141361376, both
+  in mw-topic-248.000, already read "el distrito de Vvardenfell". The topic id
+  "Distrito de Vvardenfell" keeps its capital as a label and still links, because
+  topic matching is case-insensitive. Multi-record decision below.
+- 8678165813087317041 [últimos acontecimientos] "Rara vez estallan los
+  conflictos en guerra abierta. Más bien, las batallas se libran en silencio":
+  verifier. The English has an explicit "Instead" and the writer dropped it for
+  bare juxtaposition; and a fronted "Rara vez" inverts subject and verb in
+  Spanish. Two small fidelity losses against nothing gained.
+- 25729225963140232687 [últimos rumores] "Así lo ve Grey.": writer kept. The
+  English says "Herd", which is the NPC's editor id; src/Espanol - Morrowind/
+  19_Npc.json gives id "herd" the name "Grey", so "Grey" is what the player sees
+  over the bandit and what makes the rumor usable. This is an English defect, not
+  a name to be faithful to. Sweep for the twin below; multi-record note on the
+  id-versus-name collision.
+- 2979016893932230425 [últimos rumores] "La mejor armadura de todo Tamriel, lo
+  es.": verifier. Chanil-Lee's closing inversion is deliberate flavor and "lo es"
+  is both grammatical Spanish and an exact mirror of the English "it is"; the
+  writer's "eso es" flattens the tail into an ordinary confirmation. The writer's
+  colon for the upstream semicolon stands. Sweep for the twin below.
+
+Sweeps recommended:
+
+- "robar bolsillos" -> "el carterismo", 1 record outside the run's batches.
+  DialogueInfo 931645952895514436, src/Espanol - Morrowind/31_Dialogue/
+  1621_unirte_al_Culto_Imperial.json. Old: "tanto un robo flagrante como robar
+  bolsillos encubiertamente". New: "tanto el robo flagrante como el carterismo
+  encubierto". (The other three records that carried the phrase --
+  31535186231337132410 and 11743269982325728353 in mw-topic-226.000,
+  23332298272906524814 in mw-topic-227.000 -- are items of this run and are
+  already aligned in the verified files.)
+- "Qué decepción" gets its exclamation marks, 1 record outside the batch.
+  DialogueInfo 19536233231307613985, src/Espanol - Morrowind/31_Dialogue/
+  2093_Chimarvamidium.json. Old: "Qué decepción, %PCName." New: "¡Qué decepción,
+  %PCName!" This is the twin of 16744495609827900; without it the pair splits.
+- The Herd/Grey rumor, 1 record outside the batch. DialogueInfo
+  2508482492892032087, src/Espanol - Tribunal/22_Dialogue/
+  0761_ltimos_rumores.json. Old: "Esta es la manera en que Grey actúa. Tiene su
+  escondite de bandido justo entre Ald Sotha y Bal Fell, dos de los agujeros más
+  repugnantes de Vvardenfell, pero cerca en barco tanto de Ebonheart como de
+  Vivec. Los espantosos vecinos controlan el tráfico, pero siempre y cuando deje
+  tranquilos a los cultistas daedra, se sentirá suficientemente seguro." New:
+  "Así lo ve Grey. Tiene su escondite de bandido justo entre Ald Sotha y Bal
+  Fell, dos de los agujeros más asquerosos de Vvardenfell, pero a un paso en
+  barco tanto de Ebonheart como de Vivec. Con unos vecinos tan espantosos casi no
+  pasa nadie por ahí, y mientras no se meta con los cultistas daedra, se siente
+  bastante seguro."
+- The Lord's Mail rumor, 1 record outside the batch. DialogueInfo
+  20427174392187411969, src/Espanol - Tribunal/22_Dialogue/
+  0761_ltimos_rumores.json. Old: "Una oye murmullos en Ebonheart sobre la cota de
+  malla del señor; que ha desaparecido. La mejor armadura de todo Tamriel, lo
+  es." New: "Una oye murmullos en Ebonheart sobre la cota de malla del señor: que
+  ha desaparecido. La mejor armadura de todo Tamriel, lo es."
+- No sweep for the Morag Tong execution sentence: the three twins already read
+  the decided wording.
+- No sweep for "suele pasar por": all three records of the id are items of
+  mw-topic-236.000.
+
+Multi-record decisions (candidate DECISIONS material):
+
+1. "pickpocketing" is `el carterismo`, "pickpocket" (the person) is
+   `carterista`. Five records carried the calque "robar bolsillos"; four are in
+   this run and one is swept above. `carterista` was already the corpus word in
+   the Thief class description, the Sneak skill description and two Thieves Guild
+   lines, so the noun of the act follows the agent noun. Glossary row:
+   `Pickpocket	carterista` (variants "carteristas", "carterismo"). No spell-allow
+   row needed; both words are dictionary Spanish.
+2. An administrative district is `el distrito de X`, lower case. The head noun is
+   generic and the name sits in the "de" complement, so DECISIONS 46 applies and
+   no proper-nouns row is wanted. The corpus is 71 capitalized against 16 lower
+   case, so this is a scripted sweep of "Distrito de Vvardenfell" -> "distrito de
+   Vvardenfell" in prose, sentence-initial occurrences excepted; the topic id
+   itself is a label and keeps its capital, and the link survives because topic
+   matching is case-insensitive.
+3. When an English dialogue line names an NPC by editor id and the Npc record
+   gives that id a different `name`, the Spanish uses the name the player sees.
+   "Herd"/"Grey" is the case here; the rule stops a rumor from naming someone
+   who appears nowhere in the game.
+4. A creature name that is also a singular topic id is treated as invariable and
+   pluralized on the determiner ("los vampiro de ceniza"), not respelled and not
+   padded with "los llamados". This is what 0824_tradiciones_de_Morrowind.json
+   already does in four records; the run only had to stop inventing new devices.
+
+Glossary / prose-ok / spell-allow rows:
+
+- glossary: `Pickpocket	carterista` (variants "carteristas", "carterismo"), per
+  multi-record decision 1.
+- proper-nouns.tsv: no row for "Distrito de Vvardenfell" (decision 2 keeps the
+  phrase lower case in prose) and no row for "Juramento del mago" -- the capital
+  there is the rite's own name and "mago" stays lower case by DECISIONS 46; a row
+  is only worth adding if the owner wants the phrase mechanically protected.
+- No prose-ok row and no spell-allow row: every word used is dictionary Spanish.
+
+Owner calls:
+
+1. The topic id "vampiro de ceniza" is singular and the English is always plural
+   ("the ash vampires", "his ash vampires"), so six records in
+   0824_tradiciones_de_Morrowind.json write an invariable "los/sus vampiro de
+   ceniza" that a Spanish reader will read as an agreement error.
+   Recommendation: rename the topic to "vampiros de ceniza" with
+   scripts/rename_topic.py, then let the six records say "los vampiros de
+   ceniza", "sus vampiros de ceniza" -- the same move DECISIONS 64 made for
+   "Vas". Rejected: leaving the singular id and keeping the invariable
+   determiner-only plural, which is what this run does as a holding position and
+   what the file has done since upstream; it links correctly but reads broken.
+2. "The Mage's Oath" (1585629843039518751, one record plus its own Choice
+   button). The English capitalizes it as a named rite, DECISIONS 46 lowercases
+   "mago" as an office noun, and nothing in the tables covers a rite name.
+   Recommendation: "el Juramento del mago", as decided above -- the rite keeps
+   its capital, the office noun does not, and the record's script button already
+   reads exactly that, so nothing inside the record contradicts anything else.
+   Rejected: "el juramento del mago", which is the most consistent reading of
+   DECISIONS 46 but makes the spoken line and the button the player clicks
+   disagree, and would need a script_text edit in a later pass to be fixed.

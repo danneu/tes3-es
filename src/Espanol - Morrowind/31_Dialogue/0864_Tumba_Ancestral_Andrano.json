@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "La tumba está al sur de Pelagiad, justo a un lado del camino, justo antes de que llegues a la bifurcación donde el camino va al suroeste hacia Seyda Neen y al sureste hacia Vivec. Puede que necesites una espada encantada. Algunos espíritus son inmunes a las armas normales. Aquí. Toma esta vieja espada corta. Y quizás estos viejos pergaminos te sean útiles.",
+    "text": "La tumba está al sur de Pelagiad, a un lado del camino, poco antes de la bifurcación donde el camino se desvía al suroeste hacia Seyda Neen y al sureste hacia Vivec. Quizá necesites una hoja encantada: algunos espíritus son inmunes a las armas normales. Ten, toma esta vieja espada corta. Y tal vez estos pergaminos viejos te sirvan.",
     "filters": [],
     "script_text": "player->additem \"fireblade\" 1\r\nplayer->additem sc_taldamsscorcher 2\r\nplayer->additem sc_vitality 2\r\nJournal A1_4_MuzgobInformant 12"
   }
