@@ -2307,3 +2307,336 @@ Owner calls:
    decision 3). Recommendation: force it. Rejected: reverting the line to
    "brandy de Cyrodiil" to keep the dry run green, which buys a clean check by
    splitting an item name that some 50 other occurrences agree on.
+
+## Run 28 (tr-topic-01..24, Tribunal generic topics): 24 disputed
+
+Decided by the reviewer. Writer kept in ten, verifier taken in four, a third
+rendering in ten. Writer and verifier were both Opus. Three of the disputes are
+one line each of three families that this run split across many units; each
+family was settled once at run level and the whole family aligned in the
+verified files, which is where most of the "third" rulings come from.
+
+- 1629530673227419863 [Almalexia] "Almalexia es uno de los dioses que los dunmer
+  adoran en el Templo del Tribunal.": verifier. The two twins with identical
+  English (175649058167116682, 2066941002246624310) already read exactly this in
+  src/, so the twins rule decides it; the longer same-topic record
+  7665268241406314697 the writer copied is a different English sentence and
+  settles nothing. No sweep: the twins are already right.
+- 1598018667249886184 and 29443528122252649 [Anillo de Phynaster, Anillo del
+  brujo], plus 34841499984489845, 19141159862663719874, 30764295461654025021,
+  6623300232556127658, 11188308281782522820, 730823675258822381,
+  244882320109814575, 14102123132260618035, 28925121441937929265,
+  2567158851654214840, 1968023780967625722 [Torasa Aram catches the thief]:
+  a third rendering for the two disputed items, the writer's wording for the
+  rest. One English line ("What? How is it that you have this? This was part of
+  the museum's collection! GUARDS!") reaches twenty records, thirteen of them in
+  this run's units, and the run had produced four wordings. All twenty now read
+  "¿Qué? ¿Cómo es que tienes esto? ¡Eso formaba parte de la colección del museo!
+  ¡GUARDIAS!" -- "¿Cómo es que tienes esto?" is the idiomatic Spanish question,
+  not a calque of the English shape, so the writer's "¿Cómo llegó esto a tus
+  manos?" buys nothing against thirteen twins; "formar parte de" is the
+  collocation "colección" takes, over the upstream "era parte"; and "eso" is the
+  right deixis for the object now in the addressee's hands. Seven records outside
+  the run are swept below. The three near-twins whose English differs keep their
+  own wording (3620136882189759 and 100932709869082253 are plural, "these ...
+  They were"; 472811413275762790 is present tense and exclamative, "It's part
+  of").
+- 25506602952810386 [Arco de las Sombras] "¡Pertenece al museo!": writer kept.
+  Spanish does capitalize the elliptical short form of a named institution, but
+  no row in scratch/20260904-proper-nouns.tsv covers "Museo de los Artefactos",
+  the corpus short form is lower case by a wide margin (del museo 30, al museo 20
+  against al Museo 9), and every sibling line of this same family says "la
+  colección del museo". Same shape as run 26's "buenos daedra": with no
+  proper-noun row, DECISIONS 30/46 lowercase it. Whether the elliptical "el
+  Museo" earns a capital corpus-wide is a separate question, listed below.
+- 1546062261673527098 [armadura de adamantio] "Aquí tienes tu casco de adamantio
+  a medida, hecho a mano por este servidor. Seguro que quedará a tu gusto, y
+  vuelve si quieres hacer otro encargo.": a third rendering, and the whole
+  delivery family with it. "un servidor" is the right idiom for "yours truly" but
+  the Mexican form of that idiom is "este servidor"; the verifier's "por estas
+  manos" collides with "hecho a mano" two words earlier. The verifier is right
+  that the present tense is wrong for an object just handed over, and right that
+  the fourteen delivery lines have to read alike: tr-topic-07 (adamantium and
+  glass) and tr-topic-08 (ebony) had written two different second halves for one
+  English sentence, exactly the split run 26 found in Bols Indalen's other
+  family. The ebony half's "quedará a tu gusto" is the better reading of
+  "satisfactory" and takes no gendered adjective for the player, and "vuelve si
+  quieres hacer otro encargo" says what "come back if there's anything else
+  you'd like made" says while keeping the "encargo" occurrence the derived
+  protect list asks for, so no unit needs a forced apply for it.
+- 854213701994613312 [armadura de adamantio] "Tu hombrera izquierda de adamantio
+  a medida todavía no está lista. Ten paciencia.": a third rendering. The
+  verifier is right that the writer's "tu encargo:" apposition exists only to
+  save a link, and the link is dead: the topic "Encargo"
+  (src/Espanol - Morrowind/31_Dialogue/3422_Encargo.json) is answered by sharn
+  gra-muzgob alone, and Bols Indalen is not sharn gra-muzgob -- the speaker test
+  of DECISIONS 67(4) and 76(5). The thirteen "isn't ready yet" lines of the two
+  units were also split ("Todavía no está listo tu X" against "Tu X todavía no
+  está listo") and all now read subject first, which is the ordinary Spanish
+  order for a definite subject the player just asked about. tr-topic-07 needs a
+  forced apply for this one record.
+- 2095015613265423454, 28050149841869913253, 2007213018926919992 and
+  19584123791749612604 [artesanos, and three more topics] "Sí, sí, claro. Ya te
+  oí la p-p-primera vez.": writer for the first three, a third rendering for the
+  fourth. Denegor's bark ("Oh yeah, sure. Heard ya the f-f-first time.") is
+  twenty-four records, fifteen of them in this run's units, and the run had
+  produced five wordings. The filler rule wins over the twins rule here because
+  the twins are all still the untouched upstream and the twins rule is about
+  matching a twin that *reads well*: a sentence-initial "Oh," tracking the
+  English "Oh" is exactly what brief rule 8 deletes, and "Sí, sí, claro" is the
+  Spanish dismissive doubling. "Ya te oí" carries the "Heard ya ... the first
+  time" exasperation the way a Mexican says it, and the stutter stays on the
+  same word. tr-topic-23's "Ya te oí a la p-p-primera" is the same reading with
+  a shorter tail and was aligned. Ten records outside the run are swept below.
+- 19100281371165725951 and 17079155955039806 [Bastón de Hasedoki, Bastón de
+  Magnus] "Sí, gracias por permitirnos agregarlo a nuestra colección.": a third
+  rendering, and the family with it. "permitirnos" is right for Torasa Aram's
+  measured register and "agregar" is the Mexican verb, so the writer's direction
+  is right and the twenty upstream twins are not authority; but the run had
+  written the same English three ways ("permitirnos agregarlo", "permitirnos
+  sumarlo/sumarla", "dejarnos agregarlo"), and "sumar a una colección" is
+  thinner than "agregar". Sixteen records in the run now read "permitirnos
+  agregar" with the clitic agreeing with the artifact's own Spanish name
+  (agregarla for the Cota de malla de ébano, the Coraza de la piel del salvador,
+  la Cota de malla del señor, Chrysamere and la Espada de hielo del monarca).
+  Seven records outside the run are swept below.
+- 4582155261811215742 [Bedal Alen] "¿Qué?": writer kept, a no-op. "Wha?" elides a
+  consonant English can spell and Spanish cannot without writing a different
+  word; "¿Eh?" is a different interjection, not a mumbled "¿Qué?". Twenty-five
+  records carry the line and all read "¿Qué?"; respelling them would need a
+  spell-nofix row for no gain.
+- 2041828613109525817 and its twin 1350110003178052996 [Bendiciones de Almalexia]
+  "¿Ni siquiera tienes cinco monedas de oro a tu nombre? Pobre de ti. Entonces
+  recibe mi bendición, criatura, y que tu fortuna mejore.": a third rendering.
+  The verifier is right that "Pobre de ti" is the plainer form and right that the
+  writer's neutrality argument collapses on "hijo mío" in the same sentence --
+  but the answer is to fix the vocative, not to keep it. DECISIONS 74 and 75(6)
+  say a line whose addressee's sex is not fixed takes no gendered word when a
+  neutral one is free, and "criatura" is free, is what a priestess says, and
+  keeps both of the English's tender addresses. "a tu nombre" is restored: "to
+  your name" is "a tu nombre" in Spanish too and the writer had dropped it.
+- 9517257952310121711 [Botas del apóstol] "las \"alas de penumbra\" ... La
+  penumbra alada es una criatura daédrica": writer kept, and the verifier's
+  diagnosis is right. The gloss has to quote the prophecy in the words the topic
+  id uses ("penumbra alada", src/Espanol - Morrowind/31_Dialogue/
+  2215_penumbra_alada.json), and the already-applied Morrowind twin does. What is
+  wrong is the prophecy itself, which still says "bajo las alas del crepúsculo";
+  that record is swept below.
+- 730823675258822381 [Chrysamere] and 244882320109814575: writer kept, as the
+  museum-GUARDS ruling above.
+- 47522309084448926 [Chrysamere] "Vaya, vaya. La espada del paladín. Un hallazgo
+  magnífico, sin duda. ¿Quieres desprenderte de ella? Puedo ofrecerte 30000 de
+  oro.": a third rendering. DECISIONS 76(2) already settled that "to part with"
+  in this museum family is "desprenderse de", so the writer's verb stands and the
+  twin 9450231651037932278, applied in run 27 with "¿Deseas venderla?", is the
+  one that has to move (swept below). The price form follows the twin's bare
+  "30000 de oro" (DECISIONS 76(4)); the trailing "por ella" is dropped because
+  "desprenderte de ella ... por ella" repeats the pronoun for nothing and the
+  English's "for it" is recoverable. The writer's repair of the upstream 3000 to
+  30000 stands.
+- 173351213153963339 [Cota de Malla de Ébano] "Como desees.": verifier. Both are
+  neutral Spanish, so the twins rule decides: the two records with identical
+  English (Rabinna, Constans Atrius) both read "Como desees.", and the formula
+  also fits a courteous curator better than the flatter "Como quieras". No sweep.
+- 478610814206447492 and its twin 2867330323207527168 [Espada de Hielo del
+  Monarca] "Yo no creo en los rumores de que la espada elija a quien la empuña, y
+  me parece que aquí, en nuestra vitrina, estará bien segura. Gracias, %PCName.":
+  a third rendering, and the mood the dispute was about is the least of it.
+  "elija" is kept: the subjunctive under a negated verb of belief is standard and
+  carries Torasa Aram's scepticism, and the twin already had it. But the writer
+  had also rewritten "la espada" into "el sable" to match the twin, and a sable
+  is a curved cavalry sword, not a claymore: the item is the glossary's "Espada
+  de hielo del monarca" (DECISIONS 76(7)), and the "sable" link the twin's
+  protect list carries is dead anyway, because the only record answering that
+  topic belongs to garothmuk gro-muzgub (src/Espanol - Morrowind/31_Dialogue/
+  3606_sable.json). Agreement follows to "estará bien segura". tr-topic-19 needs
+  a forced apply for the twin.
+- 9667147082712717734 [Favor] "Con una espada corta de ébano me conformo. ¿Tienes
+  una por ahí que me puedas dar?": verifier, and its two siblings 184559762346714804
+  and 1821522740927813172 with it. The verifier framed this as a rule collision
+  it could not resolve; the speaker test resolves it. Gaenor is a Mournhold
+  beggar and cannot answer "sable" either, so the protected phrase is a dead
+  link, and with the link gone there is nothing left to weigh against the item's
+  own name, "Espada corta de ébano" in 14_Weapon.json. tr-topic-20 needs a forced
+  apply for the three.
+- 28050149841869913253, 2007213018926919992, 19584123791749612604: see the
+  denegor bark above.
+- 260426929143839406 [Fons Beren] "Ese soy yo.": verifier. "El mismo" is the
+  fixed formula and reads noticeably peninsular; "Ese soy yo" is the plain
+  Mexican answer to one's own name, and it sets up the next line's boast ("The
+  one and only!" / "¡El único!") instead of pre-empting it.
+- 1329533641873422492 [forjar la espada] "... Pero ahora el Mecánico se ha vuelto
+  inestable.": writer kept, with a 2-record sweep. "el Constructor" cannot serve
+  for "the Tinkerer" because the Temple shrine poem needs it for the Builder
+  ("El Templo seguro por la gracia del Constructor", four MessageBox literals in
+  08_Script.json). "el Mecánico" is exact for a god of clockwork, and it does not
+  collide with "Rey Mecánico": that is Sotha Sil's own 36-Lessons epithet
+  (scratch/20260904-proper-nouns.tsv line 940), so the short form and the full
+  one name the same god. The writer's other two calls stand and were not in
+  dispute ("the Magician" is "el Mago", "herramientas de Kagrenac" is the corpus
+  term).
+
+Workflow corrections with cross-record consequences:
+
+- 1888354693224126282 [Daga de Symmachus] was written "10.000" and "Si estás
+  dispuesto a desprenderte de ella", regressing two rulings at once: prices are
+  bare digits (DECISIONS 76(4)) and a line whose addressee's sex is not fixed
+  takes no gendered adjective (DECISIONS 74). Its twin 22417115291194317728 was
+  applied in run 27 and is already in src/; the record now reads exactly what the
+  twin reads: "¿La daga ceremonial del general Symmachus? ¿Cómo llegó a tus
+  manos? ¡Todo un tesoro para esta tierra! Si quieres desprenderte de ella,
+  puedo ofrecerte 10000 de oro."
+- The museum thank-you rewording is kept, in the "permitirnos agregarlo" form
+  (see 19100281371165725951 above). Seven src/ twins still say "dejar que lo
+  agreguemos" and are swept below.
+- 17718692774919325 [armadura de adamantio] reads "brazal derecho" although its
+  English says "Left Bracer": the filter is adamantiumRightBracer == 1, so the
+  English is the record with the bug and the Spanish follows the filter. Same
+  shape as 854213701994613312, whose filter is adamantiumLeftPauldron. Both
+  stand as the writer wrote them.
+
+Sweeps recommended:
+
+1. The museum-GUARDS line, 7 records outside the run, all in
+   src/Espanol - Tribunal/22_Dialogue/. Old (spacing varies): "¿Qué?  ¿Cómo es
+   que tienes esto?  ¡Esto era parte de la colección del museo!  ¡GUARDIAS!"
+   New: "¿Qué? ¿Cómo es que tienes esto? ¡Eso formaba parte de la colección del
+   museo! ¡GUARDIAS!" DialogueInfo 13813191112050213029
+   (0637_Lanza_de_la_Piedad_Amarga.json), 23711238492898712307
+   (0723_Maza_de_Molag_Bal.json), 1198798293234727404
+   (0725_Protecci_n_de_Eleidon.json), 2757548503075611873
+   (0742_Juicio_de_Veloth.json), 14278153283070221063 (0763_Rompecr_neos.json),
+   10759292952041024403 (0787_Rompehechizos.json), 2162820130855810994
+   (0798_Marca_Dorada.json).
+2. Denegor's bark, 10 records outside the run, all in
+   src/Espanol - Tribunal/22_Dialogue/. Old: "Oh, sí, claro. Te oí la
+   p-p-primera vez." New: "Sí, sí, claro. Ya te oí la p-p-primera vez."
+   DialogueInfo 16440122661785522715 (0664_muerte_del_rey_Llethan.json),
+   864323029117094930 (0671_Hloggar_el_Sangriento.json), 839824082904619962
+   (0740_Hermandad_Oscura.json), 31585513874484596 (0757_peque_o_consejo.json),
+   985139613166923472 (0758_peque_o_secreto.json), 172677592208865434
+   (0761__ltimos_rumores.json), 1242915931485020324 (0801_Talen_Vandas.json),
+   172346824200022327 (0815_Trels_Varis.json), 2408513183138574886
+   (0825_Nerevarine.json), 25732251861713321213 (0836_Servicios.json; no row in
+   tmp/aligned.tsv, matched by its Spanish, same speaker and same bark).
+3. The museum thank-you, 7 records outside the run, all in
+   src/Espanol - Tribunal/22_Dialogue/. Old: "Sí, gracias por dejar que
+   lo/la agreguemos a nuestra colección." New: "Sí, gracias por permitirnos
+   agregarlo/la a nuestra colección.", the clitic agreeing with the artifact's
+   Spanish name. DialogueInfo 2530430639123873526
+   (0637_Lanza_de_la_Piedad_Amarga.json, agregarla), 2674215475105315007
+   (0725_Protecci_n_de_Eleidon.json, agregarla), 65654712937522774
+   (0747_T_nica_del_Liche.json, agregarla), 2492728387733712981
+   (0675_Maza_de_la_Difamaci_n.json, agregarla), 230221293125730591
+   (0723_Maza_de_Molag_Bal.json, agregarla), 11582231001813332355
+   (0763_Rompecr_neos.json, agregarlo), 27210299513451163
+   (0742_Juicio_de_Veloth.json, agregarlo). Six of the seven carry an upstream
+   gender slip ("lo" for a feminine artifact) that the sweep repairs.
+4. The Chrysamere twin, 1 record outside the run. DialogueInfo
+   9450231651037932278, src/Espanol - Tribunal/22_Dialogue/0818_Chrysamere.json.
+   Old: "Vaya, vaya. La espada del paladín. Un hallazgo magnífico, sin duda.
+   ¿Deseas venderla? Puedo ofrecerte 30000 de oro por ella." New: "Vaya, vaya. La
+   espada del paladín. Un hallazgo magnífico, sin duda. ¿Quieres desprenderte de
+   ella? Puedo ofrecerte 30000 de oro." (DECISIONS 76(2); without it the pair
+   splits.)
+5. "the Tinkerer", 2 records outside the run, both in
+   src/Espanol - Tribunal/22_Dialogue/0837_Sotha_Sil.json. DialogueInfo
+   672016509845110433, old: "Me has contado tu historia. El Constructor ya no
+   existe." New: "... El Mecánico ya no existe." DialogueInfo 720826542329712224,
+   old: "Uno del Tribunal. Nadie ha visto al Constructor en siglos, por lo que
+   tengo entendido. ..." New: "... Nadie ha visto al Mecánico en siglos, ..."
+   (Word only; the rest of both records is untouched upstream and belongs to
+   whichever run extracts them.)
+6. The twilight-wings prophecy, 1 record outside the run. DialogueInfo
+   1146100011578214580, src/Espanol - Morrowind/31_Dialogue/2863_Greeting_5.json.
+   Old: "... bajo las alas del crepúsculo, el polvo duerme en los zapatos que
+   calzó Talos." New: "... bajo las alas de penumbra, el polvo duerme en los
+   zapatos que calzó Talos." (Quoted phrase only. Without it the sage's gloss
+   quotes a phrase the oracle never said.) Deferred, not swept: the Bloodmoon
+   copy of the sage's gloss (src/Espanol - Bloodmoon/24_Dialogue/
+   0708_Botas_del_ap_stol.json) is still untouched upstream and says both "alas
+   del crepúsculo" and "crepúsculos alados"; it belongs to whichever run extracts
+   it.
+7. No sweep for "Como desees.", for the Almalexia worship line or for the topic
+   "Encargo": the twins in the first two are already right, and the third is a
+   dead link nobody links to.
+
+Forced applies needed:
+
+- tr-topic-07.000: 1 record (854213701994613312), the dead "Encargo" link on a
+  line whose twelve siblings never had it.
+- tr-topic-19.000: 1 record (2867330323207527168), the dead "sable" link on the
+  Ice Blade of the Monarch.
+- tr-topic-20.000: 3 records (9667147082712717734, 184559762346714804,
+  1821522740927813172), the dead "sable" link on the ebony shortsword.
+
+Every other unit of the run dry-runs clean.
+
+Multi-record decisions (candidate DECISIONS material):
+
+1. Torasa Aram catches the thief: one English line, twenty records, one Spanish.
+   "¿Qué? ¿Cómo es que tienes esto? ¡Eso formaba parte de la colección del museo!
+   ¡GUARDIAS!" "¿Cómo es que tienes esto?" is Spanish, not a calque of the
+   English shape; "formar parte de" is the collocation a collection takes; "eso"
+   points at the object in the addressee's hands. Thirteen records in the run,
+   seven swept.
+2. The museum donation thanks is "Sí, gracias por permitirnos agregarlo a nuestra
+   colección.", with the clitic agreeing with the artifact's Spanish name. Sixteen
+   records in the run, seven swept, six of the seven carrying an upstream gender
+   slip.
+3. Denegor's bark is "Sí, sí, claro. Ya te oí la p-p-primera vez." in all
+   twenty-four records: brief rule 8 deletes the sentence-initial "Oh," even when
+   the twins outside the batch still carry it, because the twins rule is about
+   matching a twin that reads well and this one is untouched upstream. Fifteen in
+   the run, ten swept. This is the first time in the pass that the filler rule was
+   ruled to beat the twins rule outright; it beat it because the twins had not
+   been through the pass.
+4. Bols Indalen's made-to-order armor: one delivery sentence and one
+   "isn't ready yet" sentence for all twenty-seven records of the adamantium,
+   glass and ebony families. "hand-crafted by yours truly" is "hecho a mano por
+   este servidor" (the Mexican form of the idiom); "I'm sure you'll find it
+   satisfactory" is "Seguro que quedará a tu gusto", the item as subject, so no
+   adjective genders the player; "come back if there's anything else you'd like
+   made" is "y vuelve si quieres hacer otro encargo", which keeps the "encargo"
+   occurrence the protect list wants; "Your Custom X isn't ready yet" is "Tu X
+   todavía no está listo/lista", subject first. Same shape as DECISIONS 75(4).
+5. "to part with" stays "desprenderse de" against a run-27 record that says
+   "venderla" (DECISIONS 76(2), one sweep), and the museum prices stay bare digits
+   (DECISIONS 76(4), one regression repaired).
+6. "the Tinkerer" is "el Mecánico": "el Constructor" is needed for the Builder of
+   the Temple shrine poem, and "Rey Mecánico" is Sotha Sil's own epithet, so the
+   short form names the same god. Three records (one in the run, two swept);
+   glossary row and a proper-nouns row for "el Mecánico".
+7. The speaker test (DECISIONS 67(4), 76(5)) settled three separate disputes in
+   this run and is now the routine tool for them: "Encargo" is answered only by
+   sharn gra-muzgob and "sable" only by garothmuk gro-muzgub, both Vvardenfell
+   NPCs, so neither link can fire for Bols Indalen, Torasa Aram or Gaenor, and
+   both words lose to the item's own name and to the sentence that reads better.
+   Five records forced.
+8. A vocative that genders the player is replaced when a neutral one is free:
+   "my child" from a priestess is "criatura", not "hijo mío". Extends DECISIONS
+   74 and 75(6) from adjectives and epithets to vocatives. Two records.
+
+Glossary / prose-ok / spell-allow rows:
+
+- glossary: "Tinkerer -> el Mecánico" (decision 6). No row for "museum": the
+  short form stays the common noun.
+- proper-nouns.tsv: "Mecánico" as the epithet, alongside the existing "Rey
+  Mecánico". No row for "Museo de los Artefactos" beyond what is already there.
+- spell-allow: no new rows. Nothing this run introduced is outside the ordinary
+  lexicon ("criatura", "empuña", "conformo", "servidor", "agregarla").
+
+Owner calls:
+
+1. "el Mecánico" for "the Tinkerer" (multi-record decision 6). Recommendation:
+   take it, with the 2-record sweep and a glossary row. Rejected: reverting to
+   "el Constructor", which is correct Spanish but is already the Builder's word
+   in four shrine MessageBox literals and would put one Spanish name on two
+   English ones.
+2. The elliptical "el Museo" for the Museum of Artifacts. Recommendation: leave
+   it lower case for now, as this run wrote it, because no proper-noun row covers
+   it and the corpus short form is lower case roughly 5 to 1. Rejected:
+   capitalizing the short form wherever it stands for the institution, which is
+   the better orthography but needs a scripted pass over some sixty occurrences
+   and a proper-nouns row, and would sit oddly beside "la colección del museo",
+   where the English is lower case too.
