@@ -994,3 +994,32 @@ JSON-to-ESP-to-JSON probe unchanged. All 156 tests and the required project
 checks pass; the live build matches the pre-migration ESP bytes for each plugin.
 Historical path-bound run evidence remains historical; fresh preparation and
 alignment use the renamed paths. No terminology decision changes.
+
+## 95. Carius disappearance dialogue in full quest context (2026-09-08)
+
+Context: run 35 reviews all 36 targets in bm-quest-05 after the filename
+migration. Fresh alignment and preparation use current Spanish filenames;
+all 640 migrated files were byte-identical renames, and all 4611 aligned
+source paths exist. Record IDs and game references are unchanged.
+
+Decision: preserve the different accounts in the full BM_CariusGone journal
+and associated unfiltered NPC dialogue. Gaea suspects the skaal; Saenus
+denies they instigated the attack but believes they know more. Their orders
+to earn trust and remain in the village keep that distinction. In
+13282156451364528343, the clear course is the next action, not a clear road.
+Gaea's Npc record establishes female agreement in 49481578831127375.
+
+Tharsten's disclosure refusal means all he is willing to say, not all he can
+say. His twin descriptions of Imperial toil mean poor results and slow
+self-destruction; unfiltered English632432633395725344 and1557527166286930339
+support that reading, without inventing mutual killing. The returned gift
+is ancestral remains: journal20/25 and the misc_Skull_Skaal transfer identify
+the skull. Korst asks what winds brought the visitor, not what news they
+bring. Repeated English lines remain consistent across alternate gates.
+
+Tharsten's greeting5994255621904029621 speaks for the skaal: we do not know
+you. Correct no te conozco to no te conocemos. Dropping exactly te conozco
+is allowed only for this reviewed final text: that unrelated topic has one
+Blatta Hateria response1729619450435728325, gated by A2_4_MiloGone>=20.
+Tharsten has no response to it. The exact-link amendment handles the correction
+without a general force flag, topic rename or manual source edit.

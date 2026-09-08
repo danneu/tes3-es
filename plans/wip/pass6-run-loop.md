@@ -365,3 +365,17 @@ the review and applied/check basis. Evidence: tmp/runs/run34-final/; source
 findings and inventory: scratch/20260908-run34-review.md. Earlier preparations
 remain intact and must not be reapplied. Result registration and automatic
 launch/bookkeeping remain the unfinished infrastructure work.
+
+## Current-path translation trial: run 35 (2026-09-08)
+
+After the Spanish filename migration, fresh preparation and alignment selected
+36 bm-quest-05 targets with no missing source paths. Independent review accepted
+all 36; an exact-link amendment corrected Tharsten's plural voice. Application
+changed 30 text fields in six current-path files; checks and completion passed.
+No infrastructure fix or companion expansion was necessary. Evidence:
+tmp/runs/run35/ and scratch/20260908-run35-review.md.
+
+Direct result registration still uses a per-run typed Python wrapper for output
+hashes, parent IDs and report binding. A supported registration helper is the
+next recommended infrastructure increment; launch and editorial bookkeeping
+remain separate unfinished work.

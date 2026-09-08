@@ -21,7 +21,17 @@ sandbox-blocked Nix cache access, followed by a successful standalone
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
-Bloodmoon has started: runs 31-34 complete `bm-quest-01..04`; voice units remain optional.
+Bloodmoon has started: runs 31-35 complete `bm-quest-01..05`; voice units remain optional.
+
+Run 35 is applied and validated: `bm-quest-05`, 36 independently accepted
+and no corrections/disputes. It changes 30 fields across six files and keeps
+six unchanged. Full Carius disappearance and unfiltered NPC context restores
+meaning while preserving Gaea's and Saenus's differing suspicions. One exact
+link amendment corrects Tharsten's collective voice (DECISIONS 95).
+Fresh alignment/application use the renamed Spanish source paths; the filename
+audit found no missing aligned paths or obsolete full paths in live tooling.
+All required checks and complete-run pass. Evidence: `tmp/runs/run35/`;
+audit: `scratch/20260908-run35-review.md`. Do not reapply this run.
 
 Run 34 is applied and validated: `bm-quest-04` plus four explicit dialogue
 twins, 27 accepted and no corrections/disputes. It changes 25 fields across
@@ -97,14 +107,14 @@ required checks pass (`tmp/checks/companion-preparation2/`).
 Run 34 then used this companion path for four related records in fresh
 translation work, with matching review/application/check evidence.
 Result registration and launch/bookkeeping automation remain pending. Next translation:
-`bm-quest-05`. Older source/rule-bound receipts retain their original snapshots;
+`bm-quest-06`. Older source/rule-bound receipts retain their original snapshots;
 the tooling change does not authorize reapplying completed runs.
 The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    just prepare-run run35 bm-quest:05:05  # fresh units, deduplication, saved manifest
+    just prepare-run run36 bm-quest:06:06  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -122,7 +132,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | (this commit) |
+| filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
 | infra-9 | explicit source-extracted companions during fresh preparation; 150 tests and all checks pass; run33 preparation-only replay | | | | | bf0327ef |
 | infra-8 | preserve quoted ctx IDs and source paths; 139 tests and real NPC lookups pass; all checks pass (`tmp/checks/ctx-quoting1/`) | | | | | 5dd926fd |
 | infra-7 | completion evidence join and read-only STATUS draft; 138 tests and live checks pass (`tmp/checks/completion-runner1/`) | | | | | adeeea0f |
@@ -158,7 +168,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 31 | Bloodmoon bm-quest-01; direct Codex trial, DECISIONS 86; all checks clean | 1 | 25 | 0 | 0 | (this commit) |
 | 32 | Bloodmoon bm-quest-02; full-path trial, DECISIONS 90; all checks clean | 1 | 28 | 0 | 0 | 613f1f5c |
 | 33 | Bloodmoon bm-quest-03 plus one Ristaag invitation twin; DECISIONS 91; all checks clean | 1 | 29 | 0 | 0 | 5de79cbf |
-| 34 | Bloodmoon bm-quest-04 plus four dialogue twins; DECISIONS 93; all checks clean | 1 | 27 | 0 | 0 | (this commit) |
+| 34 | Bloodmoon bm-quest-04 plus four dialogue twins; DECISIONS 93; all checks clean | 1 | 27 | 0 | 0 | 11c3afc1 |
+| 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -176,7 +187,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Bloodmoon dialogue and journals: `bm-quest-05..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+1. Bloodmoon dialogue and journals: `bm-quest-06..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
 2. Correccion Quests journals.
 3. Books, one book per unit, Opus writer (see the book items below).
 4. Voice lines, optional.
