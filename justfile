@@ -157,6 +157,14 @@ prose-report *args:
     mkdir -p "{{tmp}}/prose"
     python3 scripts/prose_report.py "{{tmp}}/prose.tsv" src/*/ {{args}}
 
+# Prepare isolated pass 6 chunks and workflow arguments; stop before translation.
+prepare-run +args:
+    python3 scripts/pass6/prepare_run.py {{args}}
+
+# Snapshot saved verifier results, including missing chunks and disputes.
+collect-run +args:
+    python3 scripts/pass6/collect_run.py {{args}}
+
 # Pull the records a variety report flags into a JSON batch for translation
 batch-extract report out *args:
     mkdir -p "$(dirname "{{out}}")"

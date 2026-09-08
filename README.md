@@ -75,6 +75,36 @@ dedupes cross-unit twins, `apply_run.sh` dry-runs then applies a run's
 verified chunks, `checks.sh` runs the pre-commit check set. `STATUS.md` is
 the working board that says which units are done and what is queued.
 
+For isolated preparation across one or more unit families, use:
+
+    just prepare-run run30 tr-greeting:01:07 tr-journal:01:13
+
+The numeric bounds use the frozen plan's padding. This refreshes alignment,
+extracts current source text, and deduplicates target fields across the entire
+run. Inspect `tmp/runs/run30/inventory.md`; `workflow-args.json` contains the
+exact nonempty chunks and Opus writer setting for `translate-batches.js`.
+Source inputs are fingerprinted in `inputs.json`, and raw extractions and logs
+remain beside the chunks. Only a successful preparation publishes workflow
+arguments. Existing run directories are refused, including failed attempts;
+choose a new run name to retry. Preparation does not launch translation work,
+apply text, or update STATUS. Review the inventory before launching; prepare
+again under a new name if translation inputs change before launch.
+
+To collect an existing Claude Workflow run without launching or applying it:
+
+    just collect-run --workflow /path/to/workflows/RUN_ID.json \
+      --journal /path/to/subagents/workflows/RUN_ID/journal.jsonl \
+      --out tmp/runs/run30-results1
+
+The new snapshot directory contains `report.md`, `summary.json`, per-chunk
+`results.json`, `corrections.json` and `disputes.json`. The saved workflow's
+chunk list determines what is missing; a verified file alone is not a verifier
+result. Corrections and disputes retain their chunk and journal line. Repeated
+events are counted once, incomplete journal tails are flagged, and malformed
+events or results outside the chunk list fail collection. Use a new snapshot
+directory after resumption. Reported counts and dry-run outcomes describe the
+saved reports; they do not prove the current files are approved or applied.
+
 `terms/` is the single authority for current terminology. Each stable concept
 ID carries English forms and sense, preferred and accepted Spanish, rationale,
 rejections, decision references, and an explicit matching policy. Use `just
