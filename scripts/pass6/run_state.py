@@ -390,8 +390,15 @@ def main() -> None:
     imp.add_argument('collection', type=Path)
     status = sub.add_parser('status')
     status.add_argument('--json', action='store_true')
+    next_work = sub.add_parser('next', help='describe the next review work without launching it')
+    next_work.add_argument('--json', action='store_true')
     args = parser.parse_args()
     try:
+        if args.command == 'next':
+            from next_action import inspect, render as render_next
+            result = inspect(args.state)
+            print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else render_next(result))
+            return
         if args.command == 'status':
             result = report(load(args.state))
             print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else render(result))

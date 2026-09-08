@@ -237,6 +237,13 @@ For project-owned run state shared between Claude and direct agent work:
 
 Registration records exact content bindings and preserves attempts; status
 reports missing work, conflicts, unresolved decisions and stale evidence.
+`run-state next [--json]` turns that evidence into a read-only guide: write,
+verify an exact writer event, resolve named decisions, blocked, or ready per
+chunk. Only an entirely ready run recommends application preflight. It checks
+all active output hashes and suppresses work for stale/historical runs. It
+never launches agents, selects providers, reserves work or approves application;
+existing application/check receipts remain separate. See docs/run-state.md
+for the output and exit-code contract.
 For ordinary direct results, `run-state record --role writer|verifier --chunk
 PATH --output PATH --origin TEXT --evidence REFERENCE` derives hashes and the
 run identity without a handwritten spec. Verifiers additionally require

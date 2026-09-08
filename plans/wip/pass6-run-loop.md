@@ -506,3 +506,27 @@ snapshots while 45,352 fields are republished; main bytes remain identical,
 461 candidate topics are bound and all 8,850 source files remain unchanged.
 Injected failures and differing generations are exercised in isolated tests.
 Required checks pass in tmp/checks/atomic-alignment1/; no translation changes.
+
+## Read-only next-work recommendations (2026-09-08)
+
+Add run-state next, with human and JSON output, as the next step toward launch
+automation. Derive actions from existing review evidence: write, verify an
+explicit writer event, resolve exact outstanding decisions, blocked, or ready.
+Recommend preflight only for a wholly ready run. Global historical/stale inputs
+or any active stale output block scheduling; local conflicts retain independent
+work elsewhere. Include saved input/brief hashes and exact parents, never an
+implicit newest attempt. Recheck observed state/evidence drift before output.
+
+No writes, launch/provider choice, work reservation, approval inference,
+application or receipt discovery. Applied runs retain their original stale
+review basis. Test interrupted and mixed states, conflicts/superseding attempts,
+dispute amendments, stale lone writers, drift and read-only CLI behavior.
+
+Checkpoint: 219 tests pass, including 18 new behavioral tests. Independent
+review found no blockers. Required checks pass in tmp/checks/next-action1/.
+The fresh next-action-trial1 preparation reports write for 22 bm-quest-08
+targets, then verify after a mechanical unchanged writer result is registered.
+Its exact parent/hash is retained and next leaves state bytes unchanged. No
+independent verification, source application or queue credit is claimed.
+Completed run37 remains blocked from its original stale basis. Next increment:
+use these recommendations to supply explicit writer/verifier launch tasks.

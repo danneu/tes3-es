@@ -52,6 +52,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       through reviewed application. Its preparation overlap exposed a partial
       alignment-table read. Atomic publication, snapshot-bound candidates and
       content-bound twin caches now address that failure (DECISIONS 100).
+      `run-state next` provides read-only work recommendations with exact
+      writer parents, unresolved targets and stale/conflict handling (DECISIONS
+      101). It does not launch or reserve work; that integration remains next.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

@@ -9,6 +9,18 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Read-only next-work recommendations are implemented as `run-state next`
+(DECISIONS 101). Each chunk reports write, verify with an exact writer parent,
+resolve named outstanding decisions, blocked, or ready. Only an entirely ready
+run recommends preflight. Historical/stale evidence blocks work; the command
+does not launch agents, infer approvals or inspect application receipts.
+The structural trial in `tmp/runs/next-action-trial1/` progresses from write
+to verify against a mechanical unchanged writer and preserves state bytes.
+It applies nothing and earns no unit credit. All 219 tests pass, including
+18 new behavioral tests (`tmp/next-action-tests.log`); all required checks pass
+in `tmp/checks/next-action1/`. Launch integration remains next; translation
+queue stays at `bm-quest-08`.
+
 Atomic alignment publication is implemented (DECISIONS 100). Table and candidate
 outputs are staged and replaced individually; ctx binds candidate suggestions
 to the exact table snapshot and warns/omits mismatches. Twin caches use actual
@@ -195,7 +207,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-12 | atomic alignment files, snapshot-bound candidates and content-bound atomic twin caches; 201 tests and all checks pass (DECISIONS 100) | | | | | (this commit) |
+| infra-13 | read-only next-work recommendations with exact parents, unresolved targets and stale/conflict handling; 219 tests and all checks pass (DECISIONS 101) | | | | | (this commit) |
+| infra-12 | atomic alignment files, snapshot-bound candidates and content-bound atomic twin caches; 201 tests and all checks pass (DECISIONS 100) | | | | | adccec31 |
 | infra-11 | exact-link decisions for unchanged reviewed dialogue; fresh parent, exact drops, authority and idempotent retries; 188 tests and all checks pass | | | | | d1177b43 |
 | infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | bc26ab5f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |

@@ -19,6 +19,44 @@ stale after application; application status accounts for that transition.
     just run-state --state tmp/runs/run31/state.json status
     just run-state --state tmp/runs/run31/state.json status --json
 
+For a read-only guide to the next work:
+
+    just run-state --state tmp/runs/RUN/state.json next
+    just run-state --state tmp/runs/RUN/state.json next --json
+
+The version 1 recommendation reports run identity and one action per chunk:
+
+| Action | Meaning |
+|---|---|
+| write | No result is registered; use the saved input and brief. |
+| verify | Independently review the named writer event and exact output hash. |
+| resolve | Research/adjudicate the listed unresolved targets, starting from the named current review/amendment. |
+| blocked | Inspect the stated conflict, historical status or stale evidence; no parent is selected. |
+| ready | This chunk's review is complete; wait for the whole run before preflight. |
+
+The run-level action is preflight only when every chunk is ready. Otherwise it
+is review, or blocked when historical/stale evidence prevents work across the
+run. Review names the phase, not schedulable work: inspect each chunk's action,
+since all chunks can have local conflicts. Local conflicts do not hide
+independent work on other chunks. Missing verification alone never makes a
+changed writer output safe: all active outputs
+are checked, including results outside the current review chain. Superseded
+results are ignored unless an active chain still relies on them.
+
+JSON includes exact chunk paths, input path/hash, brief path/hash, parent event,
+active writer/verifier IDs, blockers and unresolved target identities/reasons.
+Recommendations do not choose a model, infer approvals, write files, reserve
+work or launch agents. They are not commands to execute automatically. Results
+are rechecked for observed state/input drift before printing. Exit zero means
+inspection succeeded, including a blocked result; malformed/missing evidence
+that prevents inspection and observed concurrent drift exit nonzero.
+
+Application/check receipts are not inspected. A completed translation normally
+has a stale original review basis; consult its existing application/completion
+receipts instead of treating next as a request to reapply it. Even preflight
+is only a recommendation to inspect application guards. A snapshot is not a
+reservation or a guarantee that inputs will remain unchanged after printing.
+
 Use a successful `just prepare-run` directory. Initialization refuses changed
 preparation inputs, duplicate targets and existing state files. The printed
 run identity binds the exact brief, input basis and chunk contents. It is not

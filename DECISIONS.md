@@ -1240,3 +1240,48 @@ old/new generations and injected failures are covered by the isolated fixtures.
 Required checks pass in tmp/checks/atomic-alignment1/: lint name/prose,
 typecheck, spell and variety report zero; all four plugins build. No source
 translation or frozen-unit credit changes.
+
+## 101. Read-only next-work recommendations (2026-09-08)
+
+Context: preparation, result registration, reviewed application and checks are
+available, but deciding which writer/verifier work to launch after interruption
+still requires manual interpretation. The owner authorized run-state next as
+the next bounded step toward launch automation.
+
+Decision: derive a read-only guide from the existing report and immutable event
+bindings. Each chunk is write, verify, resolve, blocked or ready. Writing names
+the prepared chunk/hash and brief; verification names one unambiguous active
+writer event and its output/hash; resolution names the current review/amendment
+and the exact remaining disputed targets/reasons. Superseding work never
+silently selects a conflicting or mismatched parent. Ready chunks wait for the
+whole run; only all-ready recommends preflight, never direct application.
+
+Historical runs/events and stale inputs suppress work globally. Check every
+active result output, including a lone writer or an unreachable amendment;
+the report's chain checks alone cannot establish their freshness. Superseded
+outputs can be ignored only when an active review no longer depends on them.
+Local conflicts block their own chunks while retaining independent work
+elsewhere. Run-level review is an umbrella phase, not a scheduling instruction.
+
+Return human output or version 1 JSON. Read one state snapshot, repeat evidence
+inspection and compare state bytes before printing; reject observed drift.
+No lock file, directory, state mutation, provider selection, launch, reservation
+or approval inference is performed. A printed result is only a snapshot, not a
+guarantee about later inputs. Exit zero includes successfully inspected blocked
+states; unreadable/invalid state or observed drift exits nonzero.
+
+Do not discover application or check receipts. Applied translation runs retain
+their stale preparation basis, so direct the operator to existing receipts
+instead of recommending reapplication. Application preflight still checks its
+own supported operations and every protection guard.
+
+The fresh structural trial in tmp/runs/next-action-trial1/ uses bm-quest-08,
+22 targets. Initial next recommends writing; a mechanically unchanged writer
+result makes it recommend independent verification of that exact event.
+Inspection preserves state bytes. This is fixture evidence, not translation
+review: no verifier, application or queue credit is claimed. Existing completed
+run37 correctly reports blocked from its stale original basis.
+
+Validation: all 219 tests pass, including 18 new behavioral tests. Independent
+review found no blockers. Required lint name/prose, typecheck, spell and variety
+checks report zero; all four plugins build (tmp/checks/next-action1/).
