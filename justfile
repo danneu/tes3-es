@@ -81,8 +81,7 @@ align:
         "{{tes3conv}}" --overwrite "$MW_DATA/$esm.esm" "{{tmp}}/en/$esm.json"; \
     done
     python3 scripts/align.py "{{tmp}}/aligned.tsv" \
-        --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \
-        --es src/*/
+        --terms terms
 
 # Show the English and Spanish text of one record: `just en [<type>] <id>`.
 # Builds tmp/aligned.tsv first if it is not there yet.
@@ -109,14 +108,24 @@ glossary-candidates: align
 typecheck: align
     python3 scripts/typecheck.py "{{tmp}}/aligned.tsv"
 
-# Report Spanish text that diverges from glossary.tsv
-lint: align
-    python3 scripts/glossary.py check glossary.tsv "{{tmp}}/aligned.tsv"
+# Look up settled terminology by ID or English/Spanish form (supports --layer and --json)
+[positional-arguments]
+term *args:
+    @python3 scripts/term.py "$@"
+
+# Refresh the disposable term-to-decision index; DECISIONS.md remains append-only
+term-index:
+    @python3 scripts/term.py --index > terms/decisions.md
+
+# Report Spanish text that diverges from its field's term scope
+[positional-arguments]
+lint *args: align
+    python3 scripts/glossary.py check terms "{{tmp}}/aligned.tsv" "$@"
 
 # Rewrite the name fields `lint` reports to the glossary form (pass --dry-run first)
+[positional-arguments]
 lint-fix *args: align
-    python3 scripts/glossary.py fix glossary.tsv "{{tmp}}/aligned.tsv" src/*/ \
-        --map glossary-fix.tsv {{args}}
+    python3 scripts/glossary.py fix terms "{{tmp}}/aligned.tsv" src/*/ "$@"
 
 # Report dialogue lines that accidentally hyperlink a Spanish topic id
 # (run inside `nix develop`; needs hunspell es_ES)

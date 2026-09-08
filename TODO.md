@@ -3,19 +3,23 @@
 Infrastructure to build before Tamriel Rebuilt, in the order it should be
 done. Each item names the pain point it removes. Written after pass 6 run 27.
 
-- [ ] **Structured term store with scopes.** One record per term: English
+- [x] **Structured term store with scopes.** One record per term: English
       key, Spanish form, inflections, match rule, rationale, rejected
       alternatives, scope (core Morrowind or a mod layer), link to the
       decision. Mod layers may only add or override with a recorded reason;
-      lint runs against the merged view. Replaces the four-way split across
-      `glossary.tsv`, column-3 variants, DECISIONS prose and `prose-ok.tsv`,
-      which is why verifiers keep disputing settled terms. DECISIONS.md
-      becomes generated or indexed from the store.
+      lint runs against the merged view. Replaces the former TSV authorities
+      with `terms/` and `just term` lookup. DECISIONS.md stays append-only
+      history; `terms/decisions.md` is the generated term-to-decision index.
+      Migration and limitations are recorded in `terms/migration-report.md`
+      (DECISIONS 80).
 - [ ] **Explicit matching rules in the glossary checker.** Per term: whole
       word, case sensitivity, plurals via the inflection list, and an
-      optional context regex for "this English sense only". Removes the
-      substring bug ("Construct" matching "constructed") and most of
-      `prose-ok.tsv`.
+      optional context regex for "this English sense only". Removes remaining
+      sense ambiguity and most record exceptions. Whole-word, case/accent
+      folding and escaped-whitespace normalization are already implemented
+      and tested: Construct does not match constructed. Current `legacy-v1`
+      enforces only its listed forms; contextual qualifications and linguistic
+      inflections alone are not selectors or match expansion.
 - [ ] **One-command run loop.** A script that owns extract, workflow launch,
       dispute extraction from `journal.jsonl`, apply with a per-file force
       list, sweeps, checks, spell-allow prompts and the STATUS run-log row.

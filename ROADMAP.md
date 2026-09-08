@@ -243,4 +243,4 @@ Names where 1:1 is flat and a bolder rendering fits the world.
 - [ ] Raise the other 15 volumes of the 36 Lessons to the sermon register
       (vosotros / vos reverencial) so all 37 read in one voice; hand-raise
       the quoted blessing and incantation in The Real Barenziah 1 and 4
-- [ ] Each change recorded in `glossary.tsv`; `just lint` clean after
+- [ ] Each change recorded in `terms/` with decision references; `just lint` clean after

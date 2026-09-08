@@ -298,7 +298,7 @@ scoped aligned inputs, provided I3 and existing core workflows hold.
 ## Commit progress
 
 - [x] 1. refactor(alignment): preserve field provenance and scoped record identity across consumers
-- [ ] 2. feat(terms): migrate terminology data and tools to scoped JSON collections
+- [x] 2. feat(terms): migrate terminology data and tools to scoped JSON collections
 
 ## Implementation notes
 
@@ -316,6 +316,20 @@ scoped aligned inputs, provided I3 and existing core workflows hold.
   copy disagreements and retains the existing core copy-unification policy.
   The additional rows expose nine forward-lint findings in eight Bloodmoon
   journal copies; name divergences and reverse findings remain zero.
+- Commit 2 preserves the original Spanish input order (Bloodmoon,
+  Correccion Quests, Morrowind, Tribunal) in the core collection; legacy
+  fallback pairing depends on that declared order. The collection-driven
+  alignment reproduces the frozen 45,360-field table byte-for-byte. Term
+  inheritance remains independent of collection file order.
+- The migration consolidates four explicitly equivalent spelling aliases
+  into 306 stable concepts, accounts for every legacy line in the archived
+  inputs and migration ledger, and preserves 288 precise exceptions. Two
+  Belt exceptions are narrowed using their recorded ring/boots rationale;
+  the superseded Tower Shield mapping and the already-accepted Resist Fire
+  form remain inactive historical instructions. Typed store, lookup, lint,
+  name fixes and casing use one validated definition; linguistic knowledge
+  and unresolved legacy acceptance are explicitly distinct. The frozen
+  semantic lint results are unchanged; only metadata and ordering differ.
 
 ## Follow Up
 

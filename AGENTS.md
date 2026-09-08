@@ -49,7 +49,8 @@ are never edited by a script.
   the option rejected. When the English settles a question, fix it; do not
   defer to the upstream majority or to a later pass.
 - Every decision that affects more than one record gets a DECISIONS.md
-  entry; terms go in `glossary.tsv`; the ROADMAP item is checked off with
+  entry; terms go in `terms/` (use `just term` before disputing a settled
+  rendering); the ROADMAP item is checked off with
   the commit.
 - `STATUS.md` is updated in the same commit as the work: run log row,
   queue, deferred items. Subagents may edit it; they never edit ROADMAP.md,

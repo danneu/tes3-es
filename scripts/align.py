@@ -545,15 +545,22 @@ def main(argv: list[str]) -> None:
     parser.add_argument("--en", nargs="+")
     parser.add_argument("--es", nargs="+")
     parser.add_argument("--layers", help="version 1 source-layer manifest")
+    parser.add_argument("--terms", help="term-store directory with source-layer declarations")
     args = parser.parse_args(argv[1:])
-    if args.layers and (args.en or args.es):
-        parser.error("--layers cannot be combined with --en or --es")
-    if not args.layers and not (args.en and args.es):
-        parser.error("provide --layers or both --en and --es (core inputs)")
+    if args.layers and args.terms:
+        parser.error("choose --layers or --terms")
+    if (args.layers or args.terms) and (args.en or args.es):
+        parser.error("--layers/--terms cannot be combined with --en or --es")
+    if not (args.layers or args.terms) and not (args.en and args.es):
+        parser.error("provide --terms, --layers or both --en and --es (core inputs)")
     try:
-        layers = (provenance.layers_from_manifest(args.layers) if args.layers else
-                  provenance.ordered_layers([dict(id="core", parent=None,
-                                                  en=args.en, es=args.es)]))
+        if args.terms:
+            from term_store import Store
+            layers = provenance.ordered_layers(list(Store.load(args.terms).layers.values()))
+        else:
+            layers = (provenance.layers_from_manifest(args.layers) if args.layers else
+                      provenance.ordered_layers([dict(id="core", parent=None,
+                                                      en=args.en, es=args.es)]))
         views: dict[str, FieldView] = {}
         english_files: dict[str, list[SourceFile]] = {}
         rows: list[AlignedRow] = []

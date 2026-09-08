@@ -13,7 +13,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import aligned
 import ctx
 import en
-import glossary
 import leismo
 import topic_collisions
 import typecheck
@@ -53,8 +52,8 @@ class ConsumersTest(unittest.TestCase):
 
     def test_legacy_checkers_refuse_mod_rows(self) -> None:
         self.table([{"layer": "mod", "scope": "core"}])
-        for reader in (glossary.read_aligned, typecheck.read_aligned,
-                       leismo.read_aligned, topic_collisions.read_english):
+        for reader in (typecheck.read_aligned, leismo.read_aligned,
+                       topic_collisions.read_english):
             with self.subTest(reader=reader.__module__):
                 with self.assertRaisesRegex(ValueError, "non-core"):
                     list(reader(self.tsv))
@@ -167,39 +166,6 @@ class ConsumersTest(unittest.TestCase):
         self.assertIn("accidental", text)
         self.assertNotIn("\tfirst\t", text)
         self.assertNotIn("\tsecond\t", text)
-
-    def test_glossary_fix_conflicts_fail_before_writes(self) -> None:
-        terms = self.root / "glossary.tsv"
-        terms.write_text("Ring\tAnillo\t\tdecision\n")
-        plugin = self.root / "plugin"
-        plugin.mkdir()
-        source = plugin / "names.json"
-        original = '[{"type":"Clothing","id":"same","name":"Wrong"}]'
-        source.write_text(original)
-        self.table([{"type": "Clothing", "field": "name", "en": "Ring", "es": "Wrong"},
-                    {"type": "Clothing", "field": "name", "en": "Ring", "es": "Other"}])
-        with self.assertRaisesRegex(ValueError, "ambiguous"):
-            glossary.fix(str(terms), str(self.tsv), [str(plugin)])
-        self.assertEqual(source.read_text(), original)
-
-    def test_glossary_fix_reaches_identical_copies_only_in_named_sources(self) -> None:
-        terms = self.root / "glossary.tsv"
-        terms.write_text("Ring\tAnillo\t\tdecision\n")
-        plugin = self.root / "plugin"
-        plugin.mkdir()
-        paths = [plugin / f"{name}.json" for name in ("one", "two", "other")]
-        for path in paths:
-            path.write_text('[{"type":"Clothing","id":"same","name":"Wrong","_note":"keep"}]')
-        self.table([{"type": "Clothing", "field": "name", "en": "Ring", "es": "Wrong",
-                     "es_sources": json.dumps([str(path)])} for path in paths[:2]])
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            glossary.fix(str(terms), str(self.tsv), [str(plugin)], dry=True)
-            self.assertEqual(json.loads(paths[0].read_text())[0]["name"], "Wrong")
-            glossary.fix(str(terms), str(self.tsv), [str(plugin)])
-        self.assertEqual([json.loads(path.read_text())[0]["name"] for path in paths],
-                         ["Anillo", "Anillo", "Wrong"])
-        self.assertEqual(json.loads(paths[0].read_text())[0]["_note"], "keep")
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,367 @@
+"""Behavioral matching, identity and editing guarantees of the term consumer."""
+
+import contextlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from typing import Any
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from aligned import AlignedRow
+import glossary
+from term_store import Collection, ExceptionRule, Store, Term
+
+
+def term(identifier: str = "ring", english: str = "Ring", spanish: str = "Anillo") -> Term:
+    return {
+        "id": identifier,
+        "english": {"canonical": english, "aliases": [], "inflections": [], "sense": "A fixture concept."},
+        "spanish": {"preferred": spanish, "inflections": [], "alternatives": [], "unclassified": []},
+        "matching": {"policy": "legacy-v1", "forward_english_forms": [english],
+                     "forward_spanish_forms": [spanish]},
+        "rationale": "An explicit fixture choice.", "provenance": "documented",
+        "rejected": [], "decision_refs": [18], "historical_decision_refs": [],
+        "reservations": [], "replacements": [], "retired_replacements": [],
+        "exceptions": [], "legacy_notes": [], "limitations": [],
+    }
+
+
+class TermsCheckerTest(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.terms = self.root / "terms"
+        self.tsv = self.root / "aligned.tsv"
+        self.sources: dict[str, Path] = {}
+        for layer in ("core", "mod", "sibling"):
+            path = self.root / layer
+            path.mkdir()
+            self.sources[layer] = path
+        self.documents: dict[str, Collection] = {}
+
+    def collection(self, layer: str, terms: list[Term], parent: str | None = None) -> None:
+        document: Collection = {
+            "version": 1, "id": layer, "parent": parent,
+            "en": [str(self.root / (layer + "-en.json"))],
+            "es": [str(self.sources[layer])], "terms": terms, "legacy_notes": [],
+        }
+        self.documents[layer] = document
+        path = self.terms / layer / "collection.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(document), encoding="utf-8")
+
+    def row(self, english: str = "Ring", spanish: str = "Wrong", *,
+            layer: str = "core", scope: str | None = None, identifier: str = "same",
+            kind: str = "DialogueInfo", field: str = "text", topic: str = "one",
+            source: Path | None = None) -> AlignedRow:
+        return {
+            "type": kind, "id": identifier, "field": field,
+            "en": english, "es": spanish, "match": "id", "topic": topic if kind == "DialogueInfo" else "",
+            "layer": layer, "scope": scope or layer,
+            "en_sources": [str(self.root / (layer + "-en.json"))],
+            "es_sources": [str(source or self.sources[layer] / "records.json")],
+        }
+
+    def report(self, rows: list[AlignedRow]) -> glossary.CheckReport:
+        return glossary.analyze(Store.load(self.terms), rows)
+
+    def table(self, rows: list[AlignedRow]) -> None:
+        keys = list(AlignedRow.__annotations__)
+        lines = ["\t".join(keys)]
+        for row in rows:
+            values = dict(row)
+            lines.append("\t".join(json.dumps(values[key]) if key.endswith("_sources")
+                                   else str(values[key]) for key in keys))
+        self.tsv.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def source(self, records: list[dict[str, Any]], layer: str = "core",
+               name: str = "records.json") -> Path:
+        path = self.sources[layer] / name
+        path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    def fix(self, *, dry: bool = False, protected: list[Path] | None = None) -> None:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            glossary.fix(str(self.terms), str(self.tsv), [str(path) for path in self.sources.values()],
+                         dry=dry, protected_paths=protected or [])
+
+    def test_whole_words_case_accents_and_escaped_whitespace(self) -> None:
+        self.collection("core", [term("ebony", "Ebony", "Ébano")])
+        for english, spanish, divergent in (
+                ("EBONY", "ebano", 0), (r"text\nEbony", r"texto\r\tÉBANO", 0),
+                ("preEbony", "wrong", 0), ("Ebony_suffix", "wrong", 0),
+                ("Ebony", "preÉbano", 1), ("Ebony", "Ébanos", 1),
+                ("(Ebony)", "wrong", 1)):
+            with self.subTest(english=english, spanish=spanish):
+                self.assertEqual(self.report([self.row(english, spanish)]).count("divergence"), divergent)
+
+    def test_recorded_inflections_do_not_expand_forward_or_reverse(self) -> None:
+        outlander = term("outlander", "Outlander", "Forastero")
+        outlander["english"]["inflections"] = ["Outlanders"]
+        outlander["spanish"]["inflections"] = ["Forasteros"]
+        outlander["reservations"] = [{"spanish_forms": ["forastero", "forasteros"],
+                                      "required_english_forms": ["outlander", "outlanders", "outland"],
+                                      "reason": "Reserved for the local social distinction."}]
+        self.collection("core", [outlander])
+        self.assertEqual(self.report([self.row("Outlanders", "wrong")]).findings, [])
+        self.assertEqual(self.report([self.row("outland", "Forasteros")]).findings, [])
+        self.assertEqual(self.report([self.row("Outlander", "Forasteros")]).count("divergence", "forward"), 1)
+        self.assertEqual(self.report([self.row("stranger", "Forasteros")]).count("divergence", "reverse"), 1)
+
+    def test_construct_is_a_whole_word_not_a_stem(self) -> None:
+        self.collection("core", [term("construct", "Construct", "Autómata")])
+        self.assertEqual(self.report([self.row("A Construct", "incorrecto")]).count("divergence"), 1)
+        self.assertEqual(self.report([self.row("A Construct", "Un autómata")]).findings, [])
+        for english in ("constructed", "reconstruct", "constructs", "construct_thing"):
+            with self.subTest(english=english):
+                self.assertEqual(self.report([self.row(english, "incorrecto")]).findings, [])
+
+    def test_enabled_alias_enforces_the_same_definition(self) -> None:
+        helmet = term("helmet", "Helm", "Casco")
+        helmet["english"]["aliases"] = ["Helmet"]
+        helmet["matching"]["forward_english_forms"].append("Helmet")
+        self.collection("core", [helmet])
+        findings = self.report([self.row("Helmet", "wrong"), self.row("Helm", "wrong")]).findings
+        self.assertEqual([(hit.term_id, hit.expected) for hit in findings], [("helmet", "Casco")] * 2)
+        self.assertEqual(self.report([self.row("Helmet", "Casco")]).findings, [])
+
+    def test_same_spelling_senses_are_explicitly_not_enforced_or_unioned(self) -> None:
+        self.collection("core", [term("ring.jewelry", "Ring", "Anillo"),
+                                 term("ring.sound", "Ring", "Sonido")])
+        for spanish in ("Anillo", "Sonido", "Wrong"):
+            report = self.report([self.row(spanish=spanish)])
+            self.assertEqual(report.count("non-enforcement"), 2)
+            self.assertEqual(report.count("divergence"), 0)
+
+    def test_unique_alias_can_enforce_without_selecting_the_other_shared_sense(self) -> None:
+        jewelry = term("ring.jewelry", "Ring", "Anillo")
+        jewelry["english"]["aliases"] = ["Signet"]
+        jewelry["matching"]["forward_english_forms"].append("Signet")
+        self.collection("core", [jewelry, term("ring.sound", "Ring", "Sonido")])
+        report = self.report([self.row("Signet and Ring", "Sonido")])
+        self.assertEqual({(hit.term_id, hit.status) for hit in report.findings},
+                         {("ring.jewelry", "divergence"), ("ring.sound", "non-enforcement")})
+        self.assertEqual(self.report([self.row("Signet", "Anillo")]).findings, [])
+
+    def test_ambiguous_concepts_cannot_make_reverse_semantic_claims(self) -> None:
+        jewelry = term("ring.jewelry", "Ring", "Anillo")
+        jewelry["reservations"] = [{"spanish_forms": ["Anillo"], "required_english_forms": ["Ring"],
+                                    "reason": "Only the jewelry concept."}]
+        self.collection("core", [jewelry, term("ring.sound", "Ring", "Sonido")])
+        for english in ("Ring", "Bell"):
+            report = self.report([self.row(english, "Anillo")])
+            self.assertEqual(report.count("non-enforcement", "reverse"), 1)
+            self.assertEqual(report.count("divergence", "reverse"), 0)
+
+    def test_field_scope_not_plugin_owner_selects_definition(self) -> None:
+        core, child = term(), term(spanish="Sortija")
+        child["override"] = {"reason": "A different local term.", "decision_refs": [18]}
+        self.collection("core", [core])
+        self.collection("mod", [child], "core")
+        self.collection("sibling", [], "core")
+        report = self.report([
+            self.row(layer="mod", scope="core", spanish="Sortija"),
+            self.row(layer="mod", spanish="Anillo"),
+            self.row(layer="sibling", spanish="Sortija"),
+            self.row(spanish="Sortija"),
+        ])
+        self.assertEqual([(hit.expected, hit.origin, hit.row["scope"]) for hit in report.findings],
+                         [("Anillo", "core", "core"), ("Sortija", "mod", "mod"),
+                          ("Anillo", "core", "sibling"), ("Anillo", "core", "core")])
+
+    def test_exact_exception_does_not_leak_topic_term_direction_or_scope(self) -> None:
+        ring = term()
+        exception: ExceptionRule = {"term_id": "ring", "direction": "forward", "status": "deferred",
+                                   "scope": "core", "type": "DialogueInfo", "id": "same",
+                                   "field": "text", "topic": "one", "reason": "Sound sense; revisit later."}
+        ring["exceptions"] = [exception]
+        ring["reservations"] = [{"spanish_forms": ["Forastero"], "required_english_forms": ["Outlander"],
+                                 "reason": "Independent reverse fixture."}]
+        second = term("other", "Ring", "Otro")
+        # A separate trigger tests term identity without introducing ambiguous senses.
+        second["english"]["canonical"] = "Bell"
+        second["matching"]["forward_english_forms"] = ["Bell"]
+        self.collection("core", [ring, second])
+        self.collection("mod", [], "core")
+        report = self.report([self.row("Ring Bell", "Forastero"), self.row(topic="two"),
+                              self.row(layer="mod"), self.row(identifier="other"),
+                              self.row(field="script_text")])
+        self.assertEqual(report.count("allowed"), 1)
+        self.assertEqual(report.used_exceptions, 1)
+        self.assertEqual(report.count("divergence"), 6)
+        self.assertEqual(next(hit.explanation for hit in report.findings if hit.status == "allowed"),
+                         exception["reason"])
+        self.assertEqual(next(hit.exception for hit in report.findings if hit.status == "allowed"), exception)
+        self.assertEqual(self.report([self.row(spanish="Anillo")]).stale_exceptions, [exception])
+
+    def test_missing_or_forged_provenance_fails_closed(self) -> None:
+        self.collection("core", [term()])
+        self.collection("mod", [], "core")
+        self.collection("sibling", [], "core")
+        invalid = [self.row(layer="core", scope="mod"), self.row(layer="mod", scope="sibling"),
+                   self.row(layer="mod", source=self.sources["core"] / "records.json")]
+        missing = self.row(layer="mod")
+        missing["es_sources"] = []
+        invalid.append(missing)
+        core_without_provenance = self.row(layer="core")
+        core_without_provenance["es_sources"] = []
+        core_without_provenance["en_sources"] = []
+        invalid.append(core_without_provenance)
+        wrong_english = self.row(layer="mod")
+        wrong_english["en_sources"] = [str(self.root / "sibling-en.json")]
+        invalid.append(wrong_english)
+        for row in invalid:
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                self.report([row])
+
+    def test_prose_exceptions_cannot_exempt_names_or_indexed_ranks(self) -> None:
+        for field_name in ("name", "rank_names[0]"):
+            ring = term()
+            ring["exceptions"] = [{"term_id": "ring", "direction": "forward", "status": "accepted",
+                                   "scope": "core", "type": "Faction", "id": "same",
+                                   "field": field_name, "topic": "", "reason": "Not a valid allowance."}]
+            self.collection("core", [ring])
+            with self.subTest(field=field_name), self.assertRaisesRegex(ValueError, "names"):
+                Store.load(self.terms)
+
+    def test_machine_report_contains_exact_identity_and_explanation(self) -> None:
+        self.collection("core", [term()])
+        row = self.row()
+        self.table([row])
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+            glossary.check(str(self.terms), str(self.tsv), machine=True)
+        finding = json.loads(output.getvalue())["findings"][0]
+        self.assertEqual(finding["row"], row)
+        self.assertEqual(finding["term_id"], "ring")
+        self.assertEqual(finding["decision_refs"], [18])
+        self.assertEqual(finding["expected_forms"], ["Anillo"])
+        self.assertEqual(finding["rationale"], "An explicit fixture choice.")
+
+    def test_fix_identical_exact_copies_dry_run_and_notes(self) -> None:
+        self.collection("core", [term()])
+        paths = [self.source([{"type": "Clothing", "id": "Same", "name": "Wrong", "_note": "keep",
+                               "other": 123}], name=name + ".json") for name in ("one", "two", "other")]
+        self.table([self.row(kind="Clothing", field="name", source=path) for path in paths[:2]])
+        originals = [path.read_bytes() for path in paths]
+        self.fix(dry=True)
+        self.assertEqual([path.read_bytes() for path in paths], originals)
+        self.fix()
+        self.assertEqual([json.loads(path.read_text())[0]["name"] for path in paths],
+                         ["Anillo", "Anillo", "Wrong"])
+        self.assertEqual(json.loads(paths[0].read_text())[0],
+                         {"type": "Clothing", "id": "Same", "name": "Anillo", "_note": "keep", "other": 123})
+
+    def test_fix_uses_scoped_definition_for_same_id_in_different_layers(self) -> None:
+        child = term(spanish="Sortija")
+        child["override"] = {"reason": "A child term.", "decision_refs": [18]}
+        self.collection("core", [term()])
+        self.collection("mod", [child], "core")
+        core = self.source([{"type": "Clothing", "id": "same", "name": "Wrong"}])
+        inherited = self.source([{"type": "Clothing", "id": "same", "name": "Wrong"}], "mod", "inherited.json")
+        changed = self.source([{"type": "Clothing", "id": "changed", "name": "Different"}], "mod", "changed.json")
+        self.table([self.row(kind="Clothing", field="name", source=core),
+                    self.row(kind="Clothing", field="name", layer="mod", scope="core", source=inherited),
+                    self.row(kind="Clothing", field="name", layer="mod", identifier="changed",
+                             spanish="Different", source=changed)])
+        self.fix()
+        self.assertEqual([json.loads(path.read_text())[0]["name"] for path in (core, inherited, changed)],
+                         ["Anillo", "Anillo", "Sortija"])
+
+    def test_one_store_edit_changes_lookup_lint_and_fix_together(self) -> None:
+        self.collection("core", [term()])
+        child = term(spanish="Sortija")
+        child["override"] = {"reason": "A local choice.", "decision_refs": [18]}
+        self.collection("mod", [child], "core")
+        store = Store.load(self.terms)
+        self.assertEqual(store.lookup("Ring", "mod")[0].definition["spanish"]["preferred"], "Sortija")
+        row = self.row(kind="Clothing", field="name", layer="mod")
+        self.assertEqual(glossary.analyze(store, [row]).findings[0].expected, "Sortija")
+        child["spanish"]["preferred"] = "Aro"
+        child["matching"]["forward_spanish_forms"] = ["Aro"]
+        self.collection("mod", [child], "core")
+        changed = Store.load(self.terms)
+        self.assertEqual(changed.lookup("Ring", "mod")[0].definition["spanish"]["preferred"], "Aro")
+        self.assertEqual(changed.lookup("Ring")[0].definition["spanish"]["preferred"], "Anillo")
+        self.assertEqual(glossary.analyze(changed, [row]).findings[0].expected, "Aro")
+        path = self.source([{"type": "Clothing", "id": "same", "name": "Wrong"}], "mod")
+        self.table([row])
+        self.fix()
+        self.assertEqual(json.loads(path.read_text())[0]["name"], "Aro")
+
+    def test_fix_refuses_stale_missing_conflicting_and_ambiguous_before_any_write(self) -> None:
+        self.collection("core", [term()])
+        first = self.source([{"type": "Clothing", "id": "same", "name": "Wrong"}], name="a.json")
+        second = self.source([{"type": "Clothing", "id": "other", "name": "Changed"}], name="b.json")
+        original = first.read_bytes()
+        scenarios = [
+            [self.row(kind="Clothing", field="name", source=first),
+             self.row(kind="Clothing", field="name", identifier="other", source=second)],
+            [self.row(kind="Clothing", field="name", source=first),
+             self.row(kind="Clothing", field="name", identifier="absent", source=second)],
+            [self.row(kind="Clothing", field="name", source=first),
+             self.row(kind="Clothing", field="name", spanish="Conflict", source=second)],
+        ]
+        for rows in scenarios:
+            self.table(rows)
+            with self.assertRaises(ValueError):
+                self.fix()
+            self.assertEqual(first.read_bytes(), original)
+        self.collection("core", [term(), term("ring.sound", spanish="Sonido")])
+        self.table([self.row(kind="Clothing", field="name", source=first)])
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            self.fix()
+        self.assertEqual(first.read_bytes(), original)
+
+    def test_fix_only_approved_mappings_and_never_protected_identifiers_or_long_names(self) -> None:
+        ring = term()
+        ring["replacements"] = [{"old": "Aro", "new": "Anillo", "reason": "Approved name correction.", "decision_refs": [18]}]
+        ring["retired_replacements"] = [{"old": "Viejo", "new": "Anillo", "reason": "Superseded.", "decision_refs": [18]}]
+        self.collection("core", [ring])
+        records = [{"type": "Clothing", "id": key, "name": name} for key, name in
+                   (("active", "Aro azul"), ("retired", "Viejo azul"), ("spell", "Aro azul"),
+                    ("variety", "Aro azul"), ("long", "Aro " + "x" * 26))]
+        records += [{"type": "Cell", "id": "id-name", "name": "Aro azul"}]
+        path = self.source(records)
+        self.table([self.row("Blue Ring", str(record["name"]), kind=str(record["type"]),
+                             field="name", identifier=str(record["id"]), source=path) for record in records])
+        protected = [self.root / name for name in ("spell-nofix.txt", "variety-keep.txt")]
+        protected[0].write_text("Clothing:spell\t# deliberate\n")
+        protected[1].write_text("Clothing:variety\t# deliberate\n")
+        self.fix(protected=protected)
+        names = {record["id"]: record["name"] for record in json.loads(path.read_text())}
+        self.assertEqual(names["active"], "Anillo azul")
+        self.assertEqual({key: value for key, value in names.items() if key != "active"},
+                         {record["id"]: record["name"] for record in records if record["id"] != "active"})
+
+    def test_conflicting_active_mappings_fail_before_writes(self) -> None:
+        ring, blue = term(), term("blue", "Blue", "Azul")
+        for definition, replacement in ((ring, "Anillo"), (blue, "Azul")):
+            definition["replacements"] = [{"old": "Aro", "new": replacement,
+                                           "reason": "Contradictory fixture rules.", "decision_refs": [18]}]
+        self.collection("core", [ring, blue])
+        path = self.source([{"type": "Clothing", "id": "same", "name": "Aro"}])
+        original = path.read_bytes()
+        self.table([self.row("Blue Ring", "Aro", kind="Clothing", field="name", source=path)])
+        with self.assertRaisesRegex(ValueError, "conflicting replacement"):
+            self.fix()
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_name_fix_requires_exact_provenance_even_for_legacy_core(self) -> None:
+        self.collection("core", [term()])
+        path = self.source([{"type": "Clothing", "id": "same", "name": "Wrong"}])
+        original = path.read_bytes()
+        row = self.row(kind="Clothing", field="name", source=path)
+        row["es_sources"] = []
+        self.table([row])
+        with self.assertRaisesRegex(ValueError, "missing exact Spanish source"):
+            self.fix()
+        self.assertEqual(path.read_bytes(), original)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -21,6 +21,8 @@ untouched upstream plugins live in `original/`.
     out/                 built .esp files (ignored by git)
     tools/bin/tes3conv   esp <-> JSON converter (ignored by git, see `just setup`)
     scripts/split.py     splits a tes3conv JSON dump into src/ and joins it back
+    terms/<layer>/      versioned JSON terminology collections and source inputs
+    terms/legacy/       frozen migration inputs, not editable terminology
     justfile             the workflow
 
 The `NN_` and `SSSS_` prefixes preserve record order. Do not rename files.
@@ -47,7 +49,11 @@ is free-form text for people, not something the scripts read. Notes live only in
     just ctx [<type>] <id>    # all the context for one record: speaker, topic, filters,
                               # journal, neighbours, twins, phrases to keep verbatim
     just glossary-candidates  # English names with more than one Spanish rendering
-    just lint                 # records that disagree with glossary.tsv
+    just term Outlander       # settled forms, rationale, limitations and decisions
+    just term Outlander --json # equivalent machine-readable knowledge
+    just term Outlander --layer mod  # explicit resolved terminology layer
+    just lint                 # records that disagree with their field's term scope
+    just lint --explain       # include supporting decisions and exception reasons
     just lint-fix --dry-run   # rewrite those records' name fields to the glossary form
     nix develop -c just topic-collisions   # dialogue lines that accidentally hyperlink a topic
     just typecheck            # names whose Spanish names another item kind
@@ -69,11 +75,40 @@ dedupes cross-unit twins, `apply_run.sh` dry-runs then applies a run's
 verified chunks, `checks.sh` runs the pre-commit check set. `STATUS.md` is
 the working board that says which units are done and what is queued.
 
-`reserved.tsv` runs the glossary check the other way: it lists Spanish words
-spent on a single English term, and `just lint` reports any field whose Spanish
-uses one (any listed inflection, whole-word) while its English does not name
-that term. "forastero" is reserved for "outlander"; accepted cases go in
-`prose-ok.tsv` with the Spanish word in the term column.
+`terms/` is the single authority for current terminology. Each stable concept
+ID carries English forms and sense, preferred and accepted Spanish, rationale,
+rejections, decision references, and an explicit matching policy. Use `just
+term` before disputing a settled rendering. Search finds IDs and English or
+Spanish forms and returns all relevant senses; `--layer` shows the effective
+definition and override ancestry. Missing provenance and unclassified legacy
+variants are visible limitations, not invented linguistic rules.
+
+Reservations run lint in reverse: a listed Spanish form requires one of the
+reservation's English forms. For example, forastero is reserved for outlander,
+outlanders or outland; only Outlander currently triggers the forward rule.
+Exceptions belong to a term and specify direction, content scope, record
+type, ID, field and DialogueInfo topic, with a reason and accepted/deferred
+status. They cannot exempt name or rank fields. Unused exceptions are reported.
+
+The `legacy-v1` matching policy preserves whole-word, case- and accent-folded
+matching and escaped-whitespace normalization. Recorded inflections do not
+expand enforcement unless listed in the matching forms. Contextual
+qualifications are human-only; no context regex or automatic sense selector
+is implemented. Overlapping concepts produce explicit non-enforcement instead
+of an arbitrary choice or a union of translations. TODO item 2 owns that work.
+
+Edit a concept in `terms/<layer>/collection.json`, keeping its ID stable when
+the Spanish changes. Append the supporting history to `DECISIONS.md` in the
+same change. Each child collection names one parent; additions need rationale,
+and an inherited override needs a full definition, override reason and decision
+reference. Omitted lists are never implicitly inherited. Parent and sibling
+views are unchanged. Unsupported policies, malformed definitions, duplicate
+IDs, missing parents, cycles and invalid active replacements are rejected.
+The legacy TSVs are frozen under `terms/legacy/` for migration auditing only;
+editing them has no effect on lookup, lint or fixes.
+Run `just term-index` after a term change to refresh `terms/decisions.md`;
+it links current and historical support without regenerating DECISIONS.md.
+Collection `en` and `es` source paths are relative to their collection file.
 
 `nix develop -c just topic-collisions` reports dialogue lines that
 accidentally hyperlink a topic: the engine links a topic id wherever it
@@ -110,7 +145,10 @@ filter signature instead (`scripts/align.py` documents the fallback), and
 what stays unmatched is listed in `tmp/aligned.candidates.tsv`, which `ctx`
 offers as candidates. `lint-fix` only touches `name`, never prose, and skips a name that would pass
 the 31 characters the engine shows, listing it for a hand edit;
-`glossary-fix.tsv` names the Spanish words each term retired.
+only the store's approved replacement rules authorize partial name edits.
+Documenting a rejected or retired form alone never authorizes a replacement.
+Both protected-record lists are respected, and stale or conflicting source
+copies are rejected before writing. Run with `--dry-run` first.
 
 Alignment also records `layer` (the owner of a plugin copy), `scope` (the
 terminology scope of that particular field), and `en_sources` / `es_sources`
@@ -119,8 +157,11 @@ separate rows; identical fields share a row listing every source. English
 masters retain their explicitly declared load order. Existing `just align`
 inputs all belong to `core`, including the expansions and Correccion Quests.
 
-For a mixed corpus, run `python3 scripts/align.py <out.tsv> --layers
-<manifest.json>`. The manifest declares `version: 1` and a `layers` list;
+`just align` reads source declarations from the term collections. For a mixed
+corpus, run `python3 scripts/align.py <out.tsv> --terms <terms-directory>`.
+The standalone `--layers <manifest.json>` interface also remains available;
+its declarations must agree with the store used by lint. The manifest declares
+`version: 1` and a `layers` list;
 each layer has `id`, `parent`, `en` (ordered English JSON files), and `es`
 (Spanish plugin directories). Paths are relative to the manifest. Core must
 declare `parent: null`; every other layer names one parent. Source ownership
@@ -141,21 +182,24 @@ including topic identity for DialogueInfo. An unchanged field keeps its
 parent's scope; a changed or new field takes its owning layer's scope.
 Changing another field does not affect this choice. Conflicting parent
 values are errors. Alignment resolves all layers before replacing its output
-and never edits source files. `en` and `ctx` display field provenance;
-legacy terminology checkers and batch tools reject non-core inputs until the
-structured term-store cutover adds scoped enforcement. Core batch items still
+and never edits source files. `en` and `ctx` display field provenance; term
+lint and fixes resolve each field's scope. Other legacy checkers and batch
+tools remain core-only until a separate mod-workflow extension. Core batch items still
 update every plugin copy of their selected topic, retaining disagreements in
-extraction metadata. Name fixes use exact source paths when present and reject
+extraction metadata. Name fixes require exact source paths and reject
 conflicting names before writing. Run the behavioral fixtures with
 `python3 -m unittest discover -s tests -v`.
 
 `sentence_case.py` and `demonyms.py` are the two halves of the casing pass
-(ROADMAP pass 4): the first rewrites `name`, `rank_names` and `glossary.tsv`,
+(ROADMAP pass 4): the first rewrites `name`, `rank_names` and, with `--terms
+terms`, current Spanish forms in the store,
 the second the running text. Both read
 `scratch/20260904-proper-nouns.tsv` (words and phrases that keep their capital)
 and are dry-run by default, printing a before/after TSV; add `--apply` to write.
-`glossary.tsv` holds the decided terms (format documented in `scripts/glossary.py`), and
-`GUIDELINES.md` the style conventions. `spell-allow.txt` lists words the
+The casing path validates all term definitions before writing; matching forms
+and active replacement targets change together, while notes, rejections and
+history stay intact. `GUIDELINES.md` holds the style conventions.
+`spell-allow.txt` lists words the
 spellchecker accepts and `spell-nofix.txt` records with deliberate
 misspellings that no scripted pass may edit; both carry a reason per line.
 `variety` flags peninsular Spanish for the neutral Latin American pass:

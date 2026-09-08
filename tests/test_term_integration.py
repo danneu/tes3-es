@@ -1,0 +1,179 @@
+"""Public command integration: one store drives alignment and casing."""
+
+import contextlib
+import copy
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import align
+import sentence_case
+from term_store import Store
+
+
+class TermIntegrationTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        self.terms = self.root / "terms"
+        self.collection = self.terms / "core" / "collection.json"
+        self.collection.parent.mkdir(parents=True)
+        self.source = self.root / "spanish"
+        self.source.mkdir()
+        self.spanish = self.source / "items.json"
+        self.english = self.root / "english.json"
+        self.spanish.write_text(json.dumps([
+            {"type": "Weapon", "id": "same", "name": "Espada Dorada", "_note": "keep"}
+        ]), encoding="utf-8")
+        self.english.write_text(json.dumps([
+            {"type": "Weapon", "id": "same", "name": "Golden Sword"}
+        ]), encoding="utf-8")
+        # Raw JSON fixtures deliberately exercise the public validation boundary.
+        term: dict[str, Any] = {
+            "id": "golden-sword", "english": {"canonical": "Golden Sword",
+                "aliases": [], "inflections": [], "sense": "An item."},
+            "spanish": {"preferred": "Espada Dorada", "inflections": [],
+                "alternatives": [], "unclassified": []},
+            "matching": {"policy": "legacy-v1", "forward_english_forms": ["Golden Sword"],
+                "forward_spanish_forms": ["Espada Dorada"]},
+            "rationale": "Fixture choice.", "rejected": [{"form": "Hoja Dorada", "reason": "Fixture rejection."}],
+            "decision_refs": [], "historical_decision_refs": [], "provenance": "missing",
+            "reservations": [], "replacements": [{"old": "Sable", "new": "Espada Dorada",
+                "reason": "Fixture rule.", "decision_refs": []}],
+            "retired_replacements": [], "exceptions": [], "legacy_notes": ["Historical Casing"],
+            "limitations": ["Fixture has no supporting historical decision."],
+        }
+        self.document: dict[str, Any] = {"version": 1, "id": "core", "parent": None,
+            "en": [str(self.english)], "es": [str(self.source)], "terms": [term],
+            "legacy_notes": []}
+        self.write_store()
+
+    def write_store(self) -> None:
+        self.collection.write_text(json.dumps(self.document, ensure_ascii=False), encoding="utf-8")
+
+    def test_alignment_reads_the_collection_source_declarations(self) -> None:
+        output = self.root / "aligned.tsv"
+        before = self.spanish.read_bytes()
+        with contextlib.redirect_stderr(io.StringIO()):
+            align.main(["align", str(output), "--terms", str(self.terms)])
+        from aligned import read_aligned
+        rows = list(read_aligned(output))
+        self.assertEqual([(row["en"], row["es"], row["scope"]) for row in rows],
+                         [("Golden Sword", "Espada Dorada", "core")])
+        self.assertEqual(rows[0]["es_sources"], [str(self.spanish)])
+        self.assertEqual(before, self.spanish.read_bytes())
+
+    def test_casing_updates_current_forms_without_rewriting_history(self) -> None:
+        before = self.collection.read_bytes()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(sentence_case.fix_terms(self.terms, set(), set(), [], False, False), 1)
+        self.assertEqual(before, self.collection.read_bytes())
+        with contextlib.redirect_stdout(io.StringIO()):
+            sentence_case.fix_terms(self.terms, set(), set(), [], False, True)
+        result = Store.load(self.terms).resolve()["golden-sword"].definition
+        self.assertEqual(result["spanish"]["preferred"], "Espada dorada")
+        self.assertEqual(result["matching"]["forward_spanish_forms"], ["Espada dorada"])
+        self.assertEqual(result["replacements"][0]["new"], "Espada dorada")
+        self.assertEqual(result["legacy_notes"], ["Historical Casing"])
+        self.assertEqual(result["rejected"][0]["form"], "Hoja Dorada")
+        self.assertEqual(json.loads(self.spanish.read_text())[0]["name"], "Espada Dorada")
+
+    def test_mixed_corpus_alignment_and_lint_agree_on_field_scope(self) -> None:
+        self.spanish.write_text(json.dumps([
+            {"type": "Book", "id": "same", "name": "Wrong", "text": "Wrong"}
+        ]), encoding="utf-8")
+        self.english.write_text(json.dumps([
+            {"type": "Book", "id": "same", "name": "Golden Sword", "text": "Golden Sword"},
+            {"type": "Book", "id": "new", "name": "Golden Sword"}
+        ]), encoding="utf-8")
+        child_sources = self.root / "child-spanish"
+        child_sources.mkdir()
+        child_source = child_sources / "books.json"
+        child_source.write_text(json.dumps([
+            {"type": "Book", "id": "same", "name": "Wrong", "text": "Different", "weight": 20},
+            {"type": "Book", "id": "new", "name": "Different"}
+        ]), encoding="utf-8")
+        child = copy.deepcopy(self.document)
+        child.update(id="mod", parent="core", en=[], es=[str(child_sources)])
+        definition = child["terms"][0]
+        definition["spanish"]["preferred"] = "Hoja"
+        definition["matching"]["forward_spanish_forms"] = ["Hoja"]
+        definition["replacements"] = []
+        definition["override"] = {"reason": "Fixture local choice.", "decision_refs": [18]}
+        path = self.terms / "mod" / "collection.json"
+        path.parent.mkdir()
+        path.write_text(json.dumps(child), encoding="utf-8")
+        before = (self.spanish.read_bytes(), child_source.read_bytes())
+        output = self.root / "aligned.tsv"
+        with contextlib.redirect_stderr(io.StringIO()):
+            align.main(["align", str(output), "--terms", str(self.terms)])
+        from aligned import read_aligned
+        import glossary
+        report = glossary.analyze(Store.load(self.terms), read_aligned(output))
+        choices = {(item.row["layer"], item.row["id"], item.row["field"]):
+                   (item.row["scope"], item.expected) for item in report.findings}
+        self.assertEqual(choices, {
+            ("core", "same", "name"): ("core", "Espada Dorada"),
+            ("core", "same", "text"): ("core", "Espada Dorada"),
+            ("mod", "same", "name"): ("core", "Espada Dorada"),
+            ("mod", "same", "text"): ("mod", "Hoja"),
+            ("mod", "new", "name"): ("mod", "Hoja"),
+        })
+        self.assertEqual(before, (self.spanish.read_bytes(), child_source.read_bytes()))
+
+    def test_invalid_store_does_not_write_casing_or_alignment(self) -> None:
+        self.document["terms"][0]["matching"]["policy"] = "context-regex"
+        self.write_store()
+        before = self.collection.read_bytes()
+        with self.assertRaises(ValueError):
+            sentence_case.fix_terms(self.terms, set(), set(), [], False, True)
+        self.assertEqual(before, self.collection.read_bytes())
+        output = self.root / "aligned.tsv"
+        output.write_text("keep previous output", encoding="utf-8")
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            align.main(["align", str(output), "--terms", str(self.terms)])
+        self.assertEqual(output.read_text(), "keep previous output")
+
+    def test_casing_cli_respects_both_protected_record_lists(self) -> None:
+        protected = ["BookSkill_Athletics2", "bk_36lessons1"]
+        # Use an actual identity from each list, independent of display text.
+        repo = Path(__file__).resolve().parents[1]
+        for index, filename in enumerate(("spell-nofix.txt", "variety-keep.txt")):
+            for line in (repo / filename).read_text().splitlines():
+                identity = line.split("#", 1)[0].strip()
+                if identity.startswith("Book:"):
+                    protected[index] = identity.split(":", 1)[1]
+                    break
+        data = [{"type": "Book", "id": identity, "name": "Espada Dorada", "_note": "keep"}
+                for identity in protected]
+        self.spanish.write_text(json.dumps(data), encoding="utf-8")
+        before = self.spanish.read_bytes()
+        result = subprocess.run([sys.executable, str(repo / "scripts/sentence_case.py"),
+                                 "--apply", str(self.source)], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(before, self.spanish.read_bytes())
+
+    @unittest.skipUnless(shutil.which("just"), "just is required for the recipe integration test")
+    def test_just_term_preserves_multiword_and_literal_shell_characters(self) -> None:
+        repo = Path(__file__).resolve().parents[1]
+        for query, expected_status in (("Dwemer table set", 0), ("literal; false", 1)):
+            result = subprocess.run(["just", "term", query, "--json"], cwd=repo,
+                                    text=True, capture_output=True)
+            self.assertEqual(result.returncode, expected_status, result.stderr)
+            payload = json.loads(result.stdout)
+            if expected_status == 0:
+                self.assertEqual(payload[0]["definition"]["english"]["canonical"], query)
+            else:
+                self.assertEqual(payload, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

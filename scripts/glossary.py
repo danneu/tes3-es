@@ -1,420 +1,419 @@
 #!/usr/bin/env python3
-"""Glossary tools over the aligned English/Spanish table from align.py.
+"""Check and safely fix names using the resolved structured terminology store.
 
-Usage:
-    glossary.py candidates <aligned.tsv> [min_count]
-        List English names that have more than one Spanish rendering, most
-        variants first. Output is TSV: count, en, renderings "es (n) | es (n)".
-        Only the `name` and `rank_names` fields are considered.
+Usage: glossary.py check <terms-dir> <aligned.tsv> [--explain] [--json]
+       glossary.py fix <terms-dir> <aligned.tsv> <src-dir>... [--dry-run]
+       glossary.py candidates <aligned.tsv> [min-count]
 
-    glossary.py check <glossary.tsv> <aligned.tsv> [<prose-ok.tsv>]
-                      [--reserved <reserved.tsv>]
-        Report fields whose English text contains a glossary term (whole
-        words, case-insensitive) but whose Spanish text contains neither the
-        canonical form nor an allowed variant. Output is TSV:
-        type, id, field, term, expected, en, es.
-
-        Also report the other direction, for the words <reserved.tsv> keeps
-        for one English term: fields whose Spanish text contains a reserved
-        word (any listed inflection, whole words, case-insensitive) while the
-        English text names neither the reserving term nor a variant of it.
-        Those rows have the same shape, with the reserved Spanish word in the
-        `term` column and the English term it requires in `expected`. The
-        default file is `reserved.tsv` beside <glossary.tsv>; it is optional.
-
-        Rows listed in <prose-ok.tsv> are not reported, reserved rows too (by
-        the reserved Spanish word in the term column). The default is
-        `prose-ok.tsv` beside <glossary.tsv>; it is optional. Exceptions that
-        matched nothing are counted on stderr, so a stale one shows up.
-
-    glossary.py fix <glossary.tsv> <aligned.tsv> <src_dir>...
-                    [--map <retired.tsv>] [--dry-run]
-        Rewrite the `name` field of the records `check` reports, so they say
-        what the glossary decided. Two rules produce the new name:
-
-          * the English name IS a glossary term ("Wooden Chest"): the whole
-            name becomes that term's canonical Spanish;
-          * a retired Spanish word is named in <retired.tsv>: it is replaced
-            whole-word by the decided one, keeping the capitalization the
-            record had.
-
-        Only `name` is touched, never prose, and never a Cell or Dialogue
-        record, whose names are ids (see rename_cell.py / rename_topic.py).
-        Every plugin copy of a record id is rewritten, so the copies agree
-        (DECISIONS 11). A name that would pass the 31 characters the engine
-        shows is skipped and listed; shorten it by hand. Files are rewritten
-        in split.py's format, so an untouched record produces no diff, and
-        editor-only "_" keys are kept.
-
-Glossary format (TSV, `#` comments allowed):
-    en<TAB>es<TAB>variants<TAB>notes
-`variants` is a `|`-separated list of other accepted Spanish forms (for
-example gendered forms). Matching on the Spanish side is also whole-word and
-case-insensitive, so capitalization differences are reported by a separate
-check, not by the glossary.
-
-Prose exception table for `check` (TSV, `#` comments allowed):
-    type<TAB>id<TAB>field<TAB>en term<TAB>reason
-One row per reviewed record whose English uses a glossary term in a sense the
-glossary does not cover, so the Spanish is right without the decided word:
-"master" as the amo of a slave, "hide" the verb against the Hide spell,
-"staff" as personnel, "master files" in a GameSetting. The reason column is
-required and says which sense it is. Only `check` reads this file; the name
-side of the glossary is untouched, so an exception can never let a wrong item
-name through. Term matching folds case and accents, like the glossary itself.
-
-Reserved-word table for `check` (TSV, `#` comments allowed):
-    es<TAB>es variants<TAB>en<TAB>en variants<TAB>notes
-One row per Spanish word the translation spends on a single English term, so
-using it for anything else is an error: "forastero" is reserved for
-"outlander", and a line calling a plain stranger a forastero is reported. Both
-variant columns are `|`-separated; matching folds case and accents on both
-sides, like the glossary itself.
-
-Retired-word table for `fix` (TSV, `#` comments allowed):
-    en term<TAB>retired Spanish<TAB>replacement<TAB>notes
-The replacement happens only inside records that `check` flags for that very
-term, and the replacement must itself be a form the term accepts, so a
-mapping can never introduce a word the glossary does not know.
+Only explicit legacy-v1 form lists enforce terms; linguistic knowledge is
+not an implicit matching rule. Ambiguous senses are reported, never combined.
 """
 
+import argparse
 import collections
+from collections.abc import Iterable, Iterator
+from dataclasses import asdict, dataclass, field
 import json
-import os
+from pathlib import Path
 import re
 import sys
+from typing import Any
 import unicodedata
-from collections.abc import Iterator
-from typing import TypedDict
 
-from aligned import AlignedRow, read_aligned as aligned_rows, require_unique
+from aligned import AlignedRow, read_aligned, require_unique
+from term_store import Store, ResolvedTerm, ExceptionRule
 
-GlossaryEntry = tuple[str, str, list[str], list[re.Pattern[str]], str]
-RecordKey = tuple[str, str]
-
-
-class Divergence(TypedDict):
-    en: str
-    es: str
-    terms: list[GlossaryEntry]
-    sources: list[str]
-
-# Records whose `name` is an identifier the engine matches on, so a rename
-# has to go through rename_cell.py / rename_topic.py instead.
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
-
-# What the engine shows of an item name before it is cut off.
 NAME_LIMIT = 31
-
-
-def fold(s):
-    """Lowercase and strip accents, for matching only."""
-    s = unicodedata.normalize("NFD", s.lower())
-    return "".join(c for c in s if unicodedata.category(c) != "Mn")
-
-
-# align.py escapes the newlines and tabs inside a field as the two characters
-# \n, \r, \t so that a row stays a row. Left alone, the `n` of a `\n` counts as
-# a word character, so a term at the start of a line ("...<BR>\r\nCoraza de
-# ebano") never matches. Turn the escapes back into whitespace before matching.
+HERE = Path(__file__).resolve().parents[1]
 UNESCAPE = re.compile(r"\\[nrt]")
+ExceptionKey = tuple[str, str, str, str, str, str, str]
 
 
-def unescape(s):
-    return UNESCAPE.sub(" ", s)
+def fold(text: str) -> str:
+    """The legacy matching fold, intentionally not the identifier fold."""
+    return "".join(char for char in unicodedata.normalize("NFD", text.lower())
+                   if unicodedata.category(char) != "Mn")
 
 
-def word_re(term):
+def unescape(text: str) -> str:
+    return UNESCAPE.sub(" ", text)
+
+
+def word_re(term: str) -> re.Pattern[str]:
     return re.compile(r"(?<![\w])" + re.escape(fold(term)) + r"(?![\w])")
 
 
-def read_aligned(path: str | os.PathLike[str]) -> Iterator[AlignedRow]:
-    return aligned_rows(path, core_only=True)
+def is_name(field_name: str) -> bool:
+    return field_name == "name" or field_name.startswith("rank_names")
 
 
-def read_glossary(path):
-    entries = []
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.rstrip("\n")
-            if not line or line.startswith("#"):
-                continue
-            parts = line.split("\t")
-            while len(parts) < 4:
-                parts.append("")
-            en, es, variants, notes = parts[:4]
-            forms = [es] + [v.strip() for v in variants.split("|") if v.strip()]
-            entries.append((en, es, forms, [word_re(x) for x in forms], notes))
-    return entries
+def exception_key(term_id: str, direction: str, scope: str, record_type: str,
+                  record_id: str, field_name: str, topic: str) -> ExceptionKey:
+    return (term_id, direction, scope, record_type, record_id.lower(),
+            field_name, topic.lower())
 
 
-def candidates(aligned, min_count):
-    seen = collections.defaultdict(collections.Counter)
-    for row in read_aligned(aligned):
-        if row["field"] != "name" and not row["field"].startswith("rank_names"):
-            continue
-        if row["en"] == row["es"] or not row["en"].strip():
-            continue
-        seen[row["en"]][(row["es"], row["type"])] += 1
-    rows = []
-    for en, c in seen.items():
-        distinct = {es for es, _ in c}
-        if len(distinct) >= min_count:
-            rend = " | ".join(f"{es} ({n} {t})" for (es, t), n in c.most_common())
-            rows.append((len(distinct), sum(c.values()), en, rend))
-    rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
-    for nvar, _, en, rend in rows:
-        print(f"{nvar}\t{en}\t{rend}")
+def key_for_exception(exception: ExceptionRule) -> ExceptionKey:
+    return exception_key(exception["term_id"], exception["direction"],
+                         exception["scope"], exception["type"], exception["id"],
+                         exception["field"], exception["topic"])
 
 
-def read_prose_ok(path):
-    """{(type, id, field, folded term)} of reviewed sense splits in prose."""
-    allowed = set()
-    if not path or not os.path.exists(path):
-        return allowed
-    with open(path, encoding="utf-8") as f:
-        for lineno, line in enumerate(f, 1):
-            line = line.rstrip("\n")
-            if not line or line.startswith("#"):
-                continue
-            parts = line.split("\t")
-            if len(parts) < 5 or not parts[4].strip():
-                sys.exit(f"{path}:{lineno}: need type<TAB>id<TAB>field<TAB>"
-                         "term<TAB>reason")
-            t, i, field, term = (p.strip() for p in parts[:4])
-            allowed.add((t, i, field, fold(term)))
-    return allowed
+def validate_provenance(store: Store, row: AlignedRow) -> None:
+    """Validate ownership and lineage before trusting a field's scope."""
+    lineage = store.lineage(row["layer"])
+    if row["scope"] not in lineage:
+        raise ValueError(f"scope {row['scope']!r} is not an ancestor of layer {row['layer']!r}")
+    if row["type"] == "DialogueInfo" and not row["topic"]:
+        raise ValueError(f"missing topic for DialogueInfo:{row['id']}")
+    if len(store.collections) > 1 and (not row["es_sources"] or not row["en_sources"]):
+        raise ValueError(f"missing source provenance for mixed-layer input ({row['layer']!r})")
+    for source in row["es_sources"]:
+        path = Path(source).resolve()
+        owners = {layer for layer, collection in store.collections.items()
+                  if any(path.is_relative_to(Path(root)) for root in collection["es"])}
+        if owners != {row["layer"]}:
+            raise ValueError(f"Spanish source {source!r} has ambiguous or wrong layer ownership")
+    for source in row["en_sources"]:
+        path = Path(source).resolve()
+        owners = {layer for layer, collection in store.collections.items()
+                  if any(path == Path(root) for root in collection["en"])}
+        if len(owners) != 1 or not owners.issubset(lineage):
+            raise ValueError(f"English source {source!r} has ambiguous or wrong layer ownership")
 
 
-def split_forms(head, variants):
-    """[head] plus the `|`-separated variants, blanks dropped."""
-    return [head] + [v.strip() for v in variants.split("|") if v.strip()]
+@dataclass
+class Diagnostic:
+    status: str
+    direction: str
+    term_id: str
+    term: str
+    expected: str
+    row: AlignedRow
+    origin: str
+    rationale: str
+    decision_refs: list[int]
+    explanation: str = ""
+    expected_forms: list[str] = field(default_factory=list)
+    exception: ExceptionRule | None = None
 
 
-def read_reserved(path):
-    """[(es, en, [es regex], [en regex])] of Spanish words kept for one term."""
-    rows = []
-    if not path or not os.path.exists(path):
-        return rows
-    with open(path, encoding="utf-8") as f:
-        for lineno, line in enumerate(f, 1):
-            line = line.rstrip("\n")
-            if not line or line.startswith("#"):
-                continue
-            parts = line.split("\t")
-            while len(parts) < 5:
-                parts.append("")
-            es, es_variants, en, en_variants, _ = (p.strip() for p in parts[:5])
-            if not es or not en:
-                sys.exit(f"{path}:{lineno}: need es<TAB>es variants<TAB>en"
-                         "<TAB>en variants<TAB>notes")
-            rows.append((es, en,
-                         [word_re(x) for x in split_forms(es, es_variants)],
-                         [word_re(x) for x in split_forms(en, en_variants)]))
-    return rows
+@dataclass
+class CheckReport:
+    findings: list[Diagnostic] = field(default_factory=list)
+    stale_exceptions: list[ExceptionRule] = field(default_factory=list)
+    used_exceptions: int = 0
+
+    def count(self, status: str, direction: str | None = None) -> int:
+        return sum(item.status == status and (direction is None or item.direction == direction)
+                   for item in self.findings)
 
 
-def check(glossary: str, aligned: str, prose_ok: str | None = None,
-          reserved: str | None = None) -> None:
-    beside = os.path.dirname(glossary) or "."
-    if prose_ok is None:
-        prose_ok = os.path.join(beside, "prose-ok.tsv")
-    if reserved is None:
-        reserved = os.path.join(beside, "reserved.tsv")
-    entries = read_glossary(glossary)
-    allowed = read_prose_ok(prose_ok)
-    used = set()
-    compiled = [(en, es, word_re(en), res) for en, es, _, res, _ in entries]
-    kept = read_reserved(reserved)
-    n = r = 0
-
-    def report(row: AlignedRow, term: str, expected: str) -> bool:
-        key = (row["type"], row["id"], row["field"], fold(term))
-        if key in allowed:
-            used.add(key)
-            return False
-        print("\t".join([row["type"], row["id"], row["field"], term, expected,
-                         row["en"][:80], row["es"][:80], row["topic"],
-                         row["layer"], row["scope"], ",".join(row["es_sources"])]))
-        return True
-
-    for row in read_aligned(aligned):
-        en_f, es_f = fold(unescape(row["en"])), fold(unescape(row["es"]))
-        for en, es, en_re, forms in compiled:
-            if en_re.search(en_f) and not any(f.search(es_f) for f in forms):
-                n += report(row, en, es)
-        for es, en, es_forms, en_forms in kept:
-            if (any(f.search(es_f) for f in es_forms)
-                    and not any(f.search(en_f) for f in en_forms)):
-                r += report(row, es, en)
-    stale = len(allowed) - len(used)
-    print(f"check: {n} divergences, {r} reserved-word misuses, "
-          f"{len(used)} allowed by {prose_ok}"
-          + (f", {stale} stale" if stale else ""), file=sys.stderr)
+@dataclass
+class CompiledTerm:
+    resolved: ResolvedTerm
+    english: list[tuple[str, re.Pattern[str]]]
+    spanish: list[re.Pattern[str]]
+    reservations: list[tuple[list[re.Pattern[str]], list[re.Pattern[str]]]]
 
 
-def read_retired(path):
-    """[(en term, retired Spanish, replacement)] from a `fix` mapping table."""
-    rows = []
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.rstrip("\n")
-            if not line or line.startswith("#"):
-                continue
-            parts = line.split("\t")
-            if len(parts) < 3:
-                sys.exit(f"fix: {path}: need en<TAB>retired<TAB>replacement")
-            rows.append(tuple(p.strip() for p in parts[:3]))
-    return rows
+def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
+    return [CompiledTerm(
+        resolved,
+        [(fold(form), word_re(form)) for form in
+         resolved.definition["matching"]["forward_english_forms"]],
+        [word_re(form) for form in resolved.definition["matching"]["forward_spanish_forms"]],
+        [([word_re(form) for form in reservation["spanish_forms"]],
+          [word_re(form) for form in reservation["required_english_forms"]])
+         for reservation in resolved.definition["reservations"]])
+        for resolved in store.resolve(scope).values()]
 
 
-def match_case(src, dst):
-    """dst, capitalized the way src is."""
-    if src.isupper() and len(src) > 1:
-        return dst.upper()
-    if src[:1].isupper():
-        return dst[:1].upper() + dst[1:]
-    return dst[:1].lower() + dst[1:]
-
-
-def substitute(text, retired, replacement):
-    """Replace `retired` whole-word in text, keeping the case it was written in."""
-    rx = re.compile(r"(?<!\w)" + re.escape(retired) + r"(?!\w)", re.IGNORECASE)
-    return rx.sub(lambda m: match_case(m.group(0), replacement), text)
-
-
-def divergences(entries: list[GlossaryEntry], aligned: str) -> dict[RecordKey, Divergence]:
-    """(type, id) -> {name: es, terms: [entry], en: en} for divergent names."""
-    compiled = [(e, word_re(e[0])) for e in entries]
-    out: dict[RecordKey, Divergence] = {}
-    rows = list(read_aligned(aligned))
-    # Legacy replacement instructions name only a record, not a plugin copy.
-    # Refuse conflicting names before planning any write.
-    require_unique([row for row in rows if row["field"] == "name"])
+def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
+    """Pure check result, including allowances and unresolved enforcement."""
+    rows = list(rows)
+    checked_provenance: set[tuple[str, str, bool, bool, tuple[str, ...], tuple[str, ...]]] = set()
     for row in rows:
-        if row["field"] != "name" or row["type"] in ID_NAMED:
-            continue
-        en_f, es_f = fold(row["en"]), fold(row["es"])
-        bad = [e for e, en_re in compiled
-               if en_re.search(en_f) and not any(r.search(es_f) for r in e[3])]
-        if bad:
-            info = out.setdefault((row["type"], row["id"]),
-                                  {"en": row["en"], "es": row["es"],
-                                   "terms": bad, "sources": []})
-            info["sources"] = sorted(set(info["sources"] + row["es_sources"]))
-    return out
+        provenance = (row["layer"], row["scope"], row["type"] == "DialogueInfo", bool(row["topic"]),
+                      tuple(row["en_sources"]), tuple(row["es_sources"]))
+        if provenance not in checked_provenance:
+            validate_provenance(store, row)
+            checked_provenance.add(provenance)
+    scopes = {row["scope"] for row in rows} | {"core"}
+    compiled = {scope: compile_terms(store, scope) for scope in sorted(scopes)}
+    ambiguities = {scope: store.ambiguities(scope) for scope in scopes}
+    allowed: dict[ExceptionKey, ExceptionRule] = {}
+    # Include exceptions whose scope is absent from this input, so they remain
+    # visibly stale, but never leak an inherited core exception into a child.
+    for scope in store.collections:
+        for resolved in store.resolve(scope).values():
+            for exception in resolved.definition["exceptions"]:
+                if exception["scope"] == scope:
+                    allowed[key_for_exception(exception)] = exception
+    used: set[ExceptionKey] = set()
+    report = CheckReport()
+
+    def emit(row: AlignedRow, term: CompiledTerm, direction: str,
+             trigger: str, expected: str, expected_forms: list[str], ambiguous: bool = False) -> None:
+        definition = term.resolved.definition
+        key = exception_key(definition["id"], direction, row["scope"], row["type"],
+                            row["id"], row["field"], row["topic"])
+        status, explanation = "divergence", ""
+        applied_exception: ExceptionRule | None = None
+        if ambiguous:
+            status = "non-enforcement"
+            explanation = "overlapping senses; legacy-v1 cannot select a concept"
+        elif key in allowed and not is_name(row["field"]):
+            status = "allowed"
+            explanation = allowed[key]["reason"]
+            applied_exception = allowed[key]
+            used.add(key)
+        report.findings.append(Diagnostic(
+            status, direction, definition["id"], trigger, expected, row,
+            term.resolved.origin, definition["rationale"], definition["decision_refs"],
+            explanation, expected_forms, applied_exception))
+
+    for row in rows:
+        english, spanish = fold(unescape(row["en"])), fold(unescape(row["es"]))
+        ambiguous_forms = ambiguities[row["scope"]]
+        for term in compiled[row["scope"]]:
+            definition = term.resolved.definition
+            matched = [form for form, pattern in term.english if pattern.search(english)]
+            if matched:
+                ambiguous = all(form in ambiguous_forms for form in matched)
+                if ambiguous or not any(pattern.search(spanish) for pattern in term.spanish):
+                    emit(row, term, "forward", definition["english"]["canonical"],
+                         definition["spanish"]["preferred"],
+                         definition["matching"]["forward_spanish_forms"], ambiguous)
+            for reservation, (es_patterns, en_patterns) in zip(
+                    definition["reservations"], term.reservations):
+                if any(pattern.search(spanish) for pattern in es_patterns):
+                    # An English spelling shared by senses cannot authorize a
+                    # reverse semantic claim either. Unique aliases can select.
+                    ambiguous = (any(form in ambiguous_forms for form, _ in term.english)
+                                 and not any(form not in ambiguous_forms for form in matched))
+                    if ambiguous or not any(pattern.search(english) for pattern in en_patterns):
+                        emit(row, term, "reverse", reservation["spanish_forms"][0],
+                             reservation["required_english_forms"][0],
+                             reservation["required_english_forms"], ambiguous)
+    report.used_exceptions = len(used)
+    report.stale_exceptions = [allowed[key] for key in sorted(allowed.keys() - used)]
+    return report
 
 
-def new_name(info, retired):
-    """The glossary form of a divergent name, or the name unchanged."""
-    name = info["es"]
-    en_f = fold(info["en"]).strip()
-    # Shortest term first, so the longest whole-name term has the last word.
-    for en, es, forms, _, _ in sorted(info["terms"], key=lambda e: len(e[0])):
-        if fold(en).strip() == en_f:
-            name = es
+def check(terms: str, aligned: str, explain: bool = False,
+          machine: bool = False) -> CheckReport:
+    report = analyze(Store.load(terms), read_aligned(aligned))
+    if machine:
+        print(json.dumps(asdict(report), ensure_ascii=False, indent=2))
+    else:
+        for item in report.findings:
+            if item.status == "allowed" and not explain:
+                continue
+            row = item.row
+            columns = [row["type"], row["id"], row["field"], item.term, item.expected,
+                       row["en"][:80], row["es"][:80], row["topic"], row["layer"],
+                       row["scope"], ",".join(row["es_sources"]), item.term_id,
+                       item.direction, item.status, item.origin]
+            if explain:
+                columns += [item.explanation, item.rationale,
+                            ",".join(map(str, item.decision_refs)),
+                            json.dumps(item.expected_forms, ensure_ascii=False),
+                            json.dumps(item.exception, ensure_ascii=False)]
+            print("\t".join(columns))
+        if explain:
+            for exception in report.stale_exceptions:
+                print("stale exception: " + json.dumps(exception, ensure_ascii=False),
+                      file=sys.stderr)
+    print(f"check: {report.count('divergence', 'forward')} divergences, "
+          f"{report.count('divergence', 'reverse')} reserved-word misuses, "
+          f"{report.used_exceptions} allowed by term exceptions, "
+          f"{len(report.stale_exceptions)} stale, "
+          f"{report.count('non-enforcement')} non-enforcement", file=sys.stderr)
+    return report
+
+
+def candidates(aligned: str, min_count: int) -> None:
+    seen: dict[tuple[str, str], collections.Counter[tuple[str, str]]] = collections.defaultdict(
+        collections.Counter)
+    for row in read_aligned(aligned):
+        if not is_name(row["field"]) or row["en"] == row["es"] or not row["en"].strip():
             continue
-        for term, old, new in retired:
-            if fold(term) == fold(en) and new in forms:
-                name = substitute(name, old, new)
+        seen[(row["scope"], row["en"])][(row["es"], row["type"])] += 1
+    output = []
+    for (scope, english), variants in seen.items():
+        distinct = len({spanish for spanish, _ in variants})
+        if distinct >= min_count:
+            rendering = " | ".join(f"{spanish} ({count} {kind})"
+                                   for (spanish, kind), count in variants.most_common())
+            output.append((distinct, sum(variants.values()), scope, english, rendering))
+    for count, _, scope, english, rendering in sorted(output,
+            key=lambda item: (-item[0], -item[1], item[2], item[3])):
+        print(f"{count}\t{english}\t{rendering}\t{scope}")
+
+
+def match_case(source: str, target: str) -> str:
+    if source.isupper() and len(source) > 1:
+        return target.upper()
+    if source[:1].isupper():
+        return target[:1].upper() + target[1:]
+    return target[:1].lower() + target[1:]
+
+
+def substitute(text: str, retired: str, replacement: str) -> str:
+    # Keep legacy replacement semantics (case-insensitive, accent-sensitive),
+    # even though the checker itself folds accents.
+    pattern = re.compile(r"(?<!\w)" + re.escape(retired) + r"(?!\w)", re.IGNORECASE)
+    return pattern.sub(lambda match: match_case(match.group(0), replacement), text)
+
+
+def proposed_name(row: AlignedRow, terms: list[ResolvedTerm]) -> str:
+    name = row["es"]
+    english = fold(row["en"]).strip()
+    replacements: dict[tuple[int, int], str] = {}
+    for resolved in terms:
+        for replacement in resolved.definition["replacements"]:
+            pattern = re.compile(r"(?<!\w)" + re.escape(replacement["old"]) + r"(?!\w)", re.IGNORECASE)
+            for match in pattern.finditer(name):
+                span = match.span()
+                target = match_case(match.group(), replacement["new"])
+                if any(span[0] < prior[1] and prior[0] < span[1]
+                       and (span != prior or target != prior_target)
+                       for prior, prior_target in replacements.items()):
+                    raise ValueError(f"fix: conflicting replacement instructions for {row['type']}:{row['id']}")
+                replacements[span] = target
+    for resolved in sorted(terms, key=lambda item: len(item.definition["english"]["canonical"])):
+        term = resolved.definition
+        if any(fold(form).strip() == english for form in term["matching"]["forward_english_forms"]):
+            name = term["spanish"]["preferred"]
+        else:
+            for replacement in term["replacements"]:
+                name = substitute(name, replacement["old"], replacement["new"])
     return name
 
 
-def json_files(dirs):
-    for d in dirs:
-        for root, _, files in os.walk(d):
-            for f in sorted(files):
-                if f.endswith(".json"):
-                    yield os.path.join(root, f)
+def protected_records(paths: Iterable[Path]) -> set[tuple[str, str]]:
+    protected: set[tuple[str, str]] = set()
+    for path in paths:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            record = line.split("#", 1)[0].strip().split("\t", 1)[0]
+            if not record:
+                continue
+            kind, separator, identifier = record.partition(":")
+            if not separator or not identifier:
+                raise ValueError(f"invalid protected record in {path}: {line!r}")
+            protected.add((kind, identifier.lower()))
+    return protected
 
 
-def fix(glossary: str, aligned: str, src_dirs: list[str], map_path: str | None = None,
-        dry: bool = False) -> None:
-    entries = read_glossary(glossary)
-    retired = read_retired(map_path) if map_path else []
-    known = {fold(e[0]): e[2] for e in entries}
-    for term, old, new in retired:
-        if fold(term) not in known:
-            sys.exit(f"fix: no glossary term {term!r} for {old!r}")
-        if new not in known[fold(term)]:
-            sys.exit(f"fix: {term!r} does not accept {new!r}")
+def json_files(dirs: Iterable[str]) -> Iterator[Path]:
+    paths = {path.resolve() for root in dirs for path in Path(root).rglob("*.json")}
+    yield from sorted(paths)
 
-    plan, unresolved, toolong = {}, [], []
-    for key, info in sorted(divergences(entries, aligned).items()):
-        want = new_name(info, retired)
-        if want == info["es"]:
-            unresolved.append((key, info))
-        elif len(want) > NAME_LIMIT:
-            toolong.append((key, info, want))
+
+def fix(terms: str, aligned: str, src_dirs: list[str], dry: bool = False,
+        protected_paths: Iterable[Path] | None = None) -> None:
+    store = Store.load(terms)
+    rows = list(read_aligned(aligned))
+    report = analyze(store, rows)
+    names = require_unique(row for row in rows if row["field"] == "name")
+    if any(item.status == "non-enforcement" and item.row["field"] == "name"
+           for item in report.findings):
+        raise ValueError("fix: ambiguous term senses in names; no files written")
+    protected = protected_records(protected_paths if protected_paths is not None else
+                                  [HERE / "spell-nofix.txt", HERE / "variety-keep.txt"])
+    plan: dict[tuple[Path, str, str], tuple[str, str]] = {}
+    available = set(json_files(src_dirs))
+    unresolved = too_long = skipped = 0
+    resolved_scopes = {scope: store.resolve(scope) for scope in {row["scope"] for row in names}}
+    bad_by_row: dict[int, list[str]] = collections.defaultdict(list)
+    for item in report.findings:
+        if item.direction == "forward" and item.status == "divergence":
+            bad_by_row[id(item.row)].append(item.term_id)
+    for row in names:
+        if row["type"] in ID_NAMED:
+            continue
+        if (row["type"], row["id"].lower()) in protected:
+            skipped += 1
+            continue
+        resolved = resolved_scopes[row["scope"]]
+        bad = [resolved[term_id] for term_id in bad_by_row[id(row)]]
+        if not bad:
+            continue
+        want = proposed_name(row, bad)
+        if want == row["es"]:
+            unresolved += 1
+            print(f"fix: {row['type']}:{row['id']}: no approved rule", file=sys.stderr)
+            continue
+        if len(want) > NAME_LIMIT:
+            too_long += 1
+            print(f"fix: {row['type']}:{row['id']}: {len(want)} characters, over {NAME_LIMIT}",
+                  file=sys.stderr)
+            continue
+        if not row["es_sources"]:
+            raise ValueError("fix: missing exact Spanish source provenance; regenerate alignment")
+        for source in row["es_sources"]:
+            path = Path(source).resolve()
+            if path not in available:
+                raise ValueError(f"fix: source {source!r} missing from requested source directories")
+            key = (path, row["type"], row["id"].lower())
+            proposed = (row["es"], want)
+            if key in plan and plan[key] != proposed:
+                raise ValueError(f"fix: conflicting proposed names for {key}")
+            plan[key] = proposed
+    pending: list[tuple[Path, list[dict[str, Any]]]] = []
+    found: set[tuple[Path, str, str]] = set()
+    for path in sorted({key[0] for key in plan}):
+        data: list[dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
+        for record in data:
+            key = (path, str(record.get("type", "")), str(record.get("id", "")).lower())
+            if key not in plan:
+                continue
+            if key in found:
+                raise ValueError(f"fix: ambiguous duplicate source record {key}")
+            old, want = plan[key]
+            if record.get("name") != old or "DELETED" in str(record.get("flags", "")):
+                raise ValueError(f"fix: stale or conflicting name in {path}: {key[1:]}")
+            found.add(key)
+            record["name"] = want
+        pending.append((path, data))
+    if found != plan.keys():
+        raise ValueError("fix: stale alignment: a selected record is missing; no files written")
+    for (path, kind, identifier), (old, want) in sorted(plan.items()):
+        print("\t".join([kind, identifier, old, want, str(path)]))
+    if not dry:
+        for path, data in pending:
+            path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"fix: {len(plan)} names in {len(pending)} files{' (dry run)' if dry else ''}; "
+          f"{too_long} too long, {unresolved} with no rule, {skipped} protected", file=sys.stderr)
+
+
+def main(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    candidate = commands.add_parser("candidates")
+    candidate.add_argument("aligned")
+    candidate.add_argument("min_count", type=int, nargs="?", default=2)
+    checker = commands.add_parser("check")
+    fixer = commands.add_parser("fix")
+    for command in (checker, fixer):
+        command.add_argument("terms")
+        command.add_argument("aligned")
+    checker.add_argument("--explain", action="store_true")
+    checker.add_argument("--json", action="store_true", dest="machine")
+    fixer.add_argument("src_dirs", nargs="+")
+    fixer.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv[1:])
+    try:
+        if args.command == "candidates":
+            candidates(args.aligned, args.min_count)
+        elif args.command == "check":
+            check(args.terms, args.aligned, args.explain, args.machine)
         else:
-            plan[key] = (want, info)
-
-    changed = renamed = 0
-    pending = []
-    for path in json_files(src_dirs):
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-        dirty = False
-        for rec in data:
-            key = (rec.get("type"), str(rec.get("id", "")).lower())
-            proposed = plan.get(key)
-            if proposed is None:
-                continue
-            want, info = proposed
-            if info["sources"] and not any(os.path.realpath(p) ==
-                    os.path.realpath(path) for p in info["sources"]):
-                continue
-            if rec.get("name") == want:
-                continue
-            if rec.get("name") != info["es"]:
-                sys.exit(f"fix: stale or conflicting name in {path}: {key}")
-            print("\t".join([key[0], key[1], rec["name"], want]))
-            rec["name"] = want
-            dirty, renamed = True, renamed + 1
-        if dirty:
-            changed += 1
-            pending.append((path, data))
-    for path, data in pending if not dry else []:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-            f.write("\n")
-
-    for (t, i), info in unresolved:
-        print(f"fix: {t}:{i} {info['en']!r} -> {info['es']!r}: no rule for "
-              + ", ".join(repr(e[0]) for e in info["terms"]), file=sys.stderr)
-    for (t, i), info, want in toolong:
-        print(f"fix: {t}:{i} {want!r} is {len(want)} characters, over "
-              f"{NAME_LIMIT}; left as {info['es']!r}", file=sys.stderr)
-    print(f"fix: {renamed} names in {changed} files"
-          f"{' (dry run)' if dry else ''}; {len(toolong)} too long, "
-          f"{len(unresolved)} with no rule", file=sys.stderr)
-
-
-def main(argv):
-    if len(argv) >= 3 and argv[1] == "candidates":
-        candidates(argv[2], int(argv[3]) if len(argv) > 3 else 2)
-    elif len(argv) >= 4 and argv[1] == "check":
-        argv = list(argv)
-        res_path = None
-        if "--reserved" in argv:
-            i = argv.index("--reserved")
-            res_path = argv[i + 1]
-            del argv[i:i + 2]
-        if len(argv) not in (4, 5):
-            sys.exit(__doc__)
-        check(argv[2], argv[3], argv[4] if len(argv) == 5 else None, res_path)
-    elif len(argv) >= 5 and argv[1] == "fix":
-        argv = list(argv)
-        dry = "--dry-run" in argv
-        argv = [a for a in argv if a != "--dry-run"]
-        map_path = None
-        if "--map" in argv:
-            i = argv.index("--map")
-            map_path = argv[i + 1]
-            del argv[i:i + 2]
-        fix(argv[2], argv[3], argv[4:], map_path, dry)
-    else:
-        sys.exit(__doc__)
+            fix(args.terms, args.aligned, args.src_dirs, args.dry_run)
+    except (ValueError, OSError) as error:
+        parser.exit(1, f"glossary: {error}\n")
 
 
 if __name__ == "__main__":

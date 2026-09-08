@@ -5,7 +5,9 @@ was one person's forum work and is only where the project was forced to
 start: it carries no authority of its own, and no pass is anchored to it.
 Every term and every line is open to a better ideal, judged against the
 English and against what a Mexican reader would say, and settled in
-DECISIONS.md and `glossary.tsv`. Majority usage in `src/` settles nothing
+DECISIONS.md and `terms/`. Use `just term <English or Spanish form>` before
+disputing a settled rendering; it shows qualifications and missing provenance
+as well as the preferred form. Majority usage in `src/` settles nothing
 by itself; it only shows what a change has to sweep. Consistency is owed
 to the project's own decisions, not to the inherited text. `just align`
 and `grep` on `tmp/aligned.tsv` show how a term is used elsewhere.
@@ -119,8 +121,11 @@ or missing punctuation mark. Scope limits opinions, not corrections.
   label diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
   Dren" in what people say about him. `scripts/ranks.py` runs the prose side
   (ROADMAP pass 6, `scratch/20260904-rank-words.md`).
-- One English name gets one Spanish name. `glossary.tsv` is the list of
-  decided terms; `just lint` reports records that disagree with it.
+- One English name gets one Spanish name within its terminology scope.
+  `terms/` is the authoritative store of decided concepts; `just term`
+  retrieves them and `just lint` reports fields that disagree. Different
+  senses can share an English spelling; unresolved senses are labeled, not
+  silently combined into one new rule.
 - Coined names follow Spanish word formation, not English compounding.
   In order: a real English word gets the real Spanish word (Wolfsbane ->
   Matalobos, Heartwood -> Corazón de madera); a transparent coinage gets a
@@ -154,7 +159,7 @@ or missing punctuation mark. Scope limits opinions, not corrections.
   for "vale" and "okay" never apply to a button.
 - A pass's target overrides a decided glossary term when they conflict
   (melocotón was decided before the variety target; it became durazno).
-  The glossary line changes in the same commit, never later.
+  The term definition changes in the same commit, never later.
 - Book text is HTML-ish markup from the original. Edit only the words; keep
   every `<BR>`, `<DIV>`, `<FONT>` tag and the `\r\n` sequences exactly.
 - Dialogue "text" fields are shown verbatim in the dialogue window. Keep
@@ -200,7 +205,10 @@ or missing punctuation mark. Scope limits opinions, not corrections.
    choice is not obvious from the text; `just build` strips it. If the choice
    affects more than one record or will come up again, add an entry to
    `DECISIONS.md` instead.
-4. If the change is a term choice, add or update the line in `glossary.tsv`
-   and run `just lint` to find the other records that use the old form.
+4. If the change is a term choice, update its stable concept in `terms/`,
+   append the supporting decision, and run `just lint` to find the other
+   records that use the old form. Keep contextual qualifications distinct
+   from the forms the current matching policy actually enforces. Mod term
+   overrides require a complete definition, reason, and decision reference.
 5. `just build`, relaunch OpenMW, verify.
 6. Commit with a message naming the record type and id or topic.

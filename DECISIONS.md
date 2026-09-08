@@ -573,3 +573,39 @@ Core readers and batch application preserve topic and copy identity. Legacy
 terminology consumers reject non-core input until the JSON store cutover;
 the four terminology TSV files remain authoritative for that next commit.
 Status: applied.
+
+## 80. Current terminology lives in scoped JSON collections (2026-09-08)
+
+Context: current forms, rationale, prose allowances, reverse reservations and
+name-fix instructions were spread across four TSVs and this history. The
+TSVs also mixed inflections with sense alternatives and retained superseded
+instructions. A verifier needs one inspectable answer before disputing a term.
+Decision: `terms/<layer>/collection.json` is authoritative. Stable concept IDs
+survive rendering changes; identical-policy spelling aliases share a concept.
+Collections declare their source inputs and one parent. A child addition needs
+a rationale, and an override replaces the complete definition with a reason
+and decision reference. Lookup, lint, the generated decision index, name fixes
+and glossary casing use the same validated definitions. This log remains
+append-only history; its old TSV paths describe the workflow of their time.
+
+The initial migration preserves explicit legacy matching lists: whole words,
+case/accent folding and escaped-whitespace normalization. Inflections and
+human qualifications do not silently add matching behavior. Overlapping senses
+report non-enforcement until a supported selection rule exists. Unclassified
+legacy variants, missing provenance and deferred work remain visible. Exact
+term/direction/scope/type/ID/field/topic exceptions cannot exempt names.
+
+Consequences: 310 glossary rows become 306 concepts, with 288 exact exceptions
+and the separate Outlander reservation. The archived TSV bytes and the
+line-by-line migration report preserve every row and note. Tower Shield's old
+hyphen instruction stays inactive under entry 50; Resist Fire's instruction
+stays inactive because its old form is already accepted by the current choice.
+Two reused-ID Belt allowances are narrowed to the ring/boots topics identified
+by their existing reasons, not expanded to every copy. The frozen comparison
+preserves all nine existing prose findings, zero name/reverse findings, 255
+used allowances and 33 stale allowances. No translation changes in this step.
+`just term` is the writers' and verifiers' first stop for a settled rendering;
+`just term-index` refreshes its decision links. TODO 1 closes; TODO 2 remains
+open for sense selection and broader explicit matching, not the disproved
+claim that Construct currently matches inside constructed.
+Status: applied.

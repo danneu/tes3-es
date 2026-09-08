@@ -15,8 +15,8 @@ Usage:
     --demonyms          also lowercase the `demonym` rows of the proper-noun
                         table ("espada dwemer", "casco nordico"). Off by
                         default: GUIDELINES leaves that to its own decision.
-    --glossary <tsv>    also convert the Spanish column and the variants of
-                        glossary.tsv, in place, with the same rules
+    --terms <directory> also convert current Spanish forms in the term store,
+                        validating the complete result before writing
     --limit <n>         stop after n changed names (for sampling)
 
 Output is a TSV on stdout, one row per name the pass would change:
@@ -44,8 +44,10 @@ trailing newline), so an untouched record produces no diff and editor-only
 """
 
 import collections
+import copy
 import json
 import os
+from pathlib import Path
 import re
 import sys
 
@@ -151,7 +153,8 @@ def protected_spans(name, phrases):
     return spans
 
 
-def convert(name, words, demonyms, phrases, lower_demonyms):
+def convert(name: str, words: set[str], demonyms: set[str], phrases: list[str],
+            lower_demonyms: bool) -> tuple[str, list[str]]:
     """-> (new name, [words lowercased])."""
     spans = protected_spans(name, phrases)
     out, changed, last, first = [], [], 0, True
@@ -185,35 +188,46 @@ def load_records(paths):
             yield path, json.load(f)
 
 
-def fix_glossary(path, words, demonyms, phrases, lower_demonyms, apply):
-    """Convert the es column and the variants of glossary.tsv in place."""
-    lines, n = [], 0
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            raw = line.rstrip("\n")
-            if not raw or raw.startswith("#") or "\t" not in raw:
-                lines.append(raw)
-                continue
-            col = raw.split("\t")
-            before = list(col)
-            if len(col) > 1 and col[1]:
-                col[1] = convert(col[1], words, demonyms, phrases,
-                                 lower_demonyms)[0]
-            if len(col) > 2 and col[2]:
-                col[2] = "|".join(
-                    convert(v, words, demonyms, phrases, lower_demonyms)[0]
-                    for v in col[2].split("|"))
-            if col != before:
-                n += 1
-                for j, name in ((1, "es"), (2, "variants")):
-                    if len(col) > j and col[j] != before[j]:
-                        print("\t".join(["glossary", col[0], name,
-                                         before[j], col[j], ""]))
-            lines.append("\t".join(col))
+def fix_terms(path: str | Path, words: set[str], demonyms: set[str],
+              phrases: list[str], lower_demonyms: bool, apply: bool) -> int:
+    """Case current forms together; leave history and rejected words intact."""
+    from term_store import Store
+
+    original = Store.load(path)
+    documents = copy.deepcopy(original.documents)
+    changed = 0
+
+    def case(value: str) -> str:
+        return convert(value, words, demonyms, phrases, lower_demonyms)[0]
+
+    for document in documents.values():
+        for term in document["terms"]:
+            before = copy.deepcopy(term)
+            spanish = term["spanish"]
+            spanish["preferred"] = case(spanish["preferred"])
+            spanish["inflections"] = [case(v) for v in spanish["inflections"]]
+            spanish["unclassified"] = [case(v) for v in spanish["unclassified"]]
+            for alternative in spanish["alternatives"]:
+                alternative["form"] = case(alternative["form"])
+            matching = term["matching"]
+            matching["forward_spanish_forms"] = [case(v) for v in matching["forward_spanish_forms"]]
+            for reservation in term["reservations"]:
+                reservation["spanish_forms"] = [case(v) for v in reservation["spanish_forms"]]
+            for replacement in term["replacements"]:
+                replacement["new"] = case(replacement["new"])
+            if term != before:
+                changed += 1
+                print("\t".join(["term", term["id"], document["id"],
+                                 before["spanish"]["preferred"], spanish["preferred"], ""]))
+    # A casing transformation is never permission to weaken validation or to
+    # update only one of the store's linked matching/replacement fields.
+    Store.from_documents(documents)
     if apply:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
-    return n
+        for filename, document in documents.items():
+            if document != original.documents[filename]:
+                filename.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n",
+                                    encoding="utf-8")
+    return changed
 
 
 def main(argv):
@@ -232,7 +246,9 @@ def main(argv):
 
     proper_path = opt("--proper", DEF_PROPER)
     except_path = opt("--exceptions", DEF_EXCEPT)
-    glossary_path = opt("--glossary")
+    if "--glossary" in argv:
+        sys.exit("--glossary is retired; use --terms <directory>")
+    terms_path = opt("--terms")
     limit = int(opt("--limit", "0"))
     src_dirs = [a for a in argv if not a.startswith("-")]
     if not src_dirs:
@@ -240,6 +256,13 @@ def main(argv):
 
     words, demonyms, phrases = read_proper(proper_path)
     skip_types, skip_names, skip_res = read_exceptions(except_path)
+    from variety import read_skip
+    protected_records = read_skip([os.path.join(HERE, "spell-nofix.txt"),
+                                   os.path.join(HERE, "variety-keep.txt")])
+    # Reject an invalid store before any source-file writes in a combined run.
+    if terms_path:
+        from term_store import Store
+        Store.load(terms_path)
 
     files = list(json_files(src_dirs))
     loaded = list(load_records(files))
@@ -253,6 +276,9 @@ def main(argv):
         dirty = False
         for rec in data:
             rtype = rec.get("type")
+            if f"{rtype}:{rec.get('id', '')}".lower() in protected_records:
+                stats["exempt"] += 1
+                continue
             if rtype in SKIP_TYPES:
                 continue
             fields = []
@@ -295,15 +321,15 @@ def main(argv):
                 json.dump(data, f, indent=2, ensure_ascii=False)
                 f.write("\n")
 
-    if glossary_path:
-        stats["glossary rows changed"] = fix_glossary(
-            glossary_path, words, demonyms, phrases, lower_demonyms, apply)
+    if terms_path:
+        stats["terms changed"] = fix_terms(
+            terms_path, words, demonyms, phrases, lower_demonyms, apply)
 
     print(f"sentence_case: {stats['changed']} names changed, "
           f"{stats['untouched']} untouched, {stats['exempt']} exempt, "
           f"{stats['with unknown word']} with a word the table does not know"
-          + (f", {stats['glossary rows changed']} glossary rows"
-             if glossary_path else "")
+          + (f", {stats['terms changed']} terms"
+             if terms_path else "")
           + ("" if apply else " (dry run)"), file=sys.stderr)
     if unknown_words:
         print("sentence_case: unknown words, most frequent first:",
