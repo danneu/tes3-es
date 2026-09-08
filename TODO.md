@@ -54,7 +54,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       content-bound twin caches now address that failure (DECISIONS 100).
       `run-state next` provides read-only work recommendations with exact
       writer parents, unresolved targets and stale/conflict handling (DECISIONS
-      101). It does not launch or reserve work; that integration remains next.
+      101). `run-state task --chunk PATH` now generates explicit writer/verifier
+      handoffs with bound inputs and full-context instructions (DECISIONS 102).
+      Agent dispatch and reservation remain with the orchestrator.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

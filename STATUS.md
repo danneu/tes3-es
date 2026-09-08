@@ -9,6 +9,18 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Explicit direct-agent handoffs are implemented as `run-state task --chunk PATH`
+(DECISIONS 102). Eligible write/verify chunks receive complete instructions,
+original/current input hashes, a brief and state binding, and the exact writer
+parent. Full English context and independent verification are required. Agent
+assignment, new output paths and result registration remain with the orchestrator.
+All 232 tests pass, including 13 new behavioral tests (`tmp/task-packet-tests.log`).
+Required checks pass in `tmp/checks/task-packet1/`.
+The live handoff in `tmp/runs/next-action-trial1/verifier-task.json` binds the
+22-target mechanical writer; all artifact hashes and unchanged state bytes were
+checked. No agent was dispatched and no translation approval or credit is claimed.
+Next: use the generated handoffs for fresh translation run 38, `bm-quest-08`.
+
 Read-only next-work recommendations are implemented as `run-state next`
 (DECISIONS 101). Each chunk reports write, verify with an exact writer parent,
 resolve named outstanding decisions, blocked, or ready. Only an entirely ready
@@ -207,7 +219,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-13 | read-only next-work recommendations with exact parents, unresolved targets and stale/conflict handling; 219 tests and all checks pass (DECISIONS 101) | | | | | (this commit) |
+| infra-14 | explicit writer/verifier task handoffs with bound artifacts and full-context instructions; 232 tests and all checks pass (DECISIONS 102) | | | | | (this commit) |
+| infra-13 | read-only next-work recommendations with exact parents, unresolved targets and stale/conflict handling; 219 tests and all checks pass (DECISIONS 101) | | | | | dda1226b |
 | infra-12 | atomic alignment files, snapshot-bound candidates and content-bound atomic twin caches; 201 tests and all checks pass (DECISIONS 100) | | | | | adccec31 |
 | infra-11 | exact-link decisions for unchanged reviewed dialogue; fresh parent, exact drops, authority and idempotent retries; 188 tests and all checks pass | | | | | d1177b43 |
 | infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | bc26ab5f |

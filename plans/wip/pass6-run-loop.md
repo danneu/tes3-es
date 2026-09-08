@@ -530,3 +530,24 @@ Its exact parent/hash is retained and next leaves state bytes unchanged. No
 independent verification, source application or queue credit is claimed.
 Completed run37 remains blocked from its original stale basis. Next increment:
 use these recommendations to supply explicit writer/verifier launch tasks.
+
+## Explicit direct-agent handoffs (2026-09-08)
+
+Generate a read-only task for one explicitly selected write/verify chunk.
+Bind run identity, state snapshot, original chunk, current input, brief and
+exact writer parent. Carry the full-context research and independent verification
+rules plus complete result/report requirements. Reject stale, historical,
+conflicted, unresolved or ready selections and observed drift. The orchestrator
+assigns agents and new output paths, rechecks freshness and registers results.
+No provider choice, launch, reservation, approval or application is introduced.
+
+Validate actual CLI read-only behavior, exact writer-parent selection, original
+batch availability for reviewers, reused topic identities, ineligible selections
+and snapshot drift. Exercise a live prepared handoff without granting review
+approval or unit credit. The next translation remains bm-quest-08.
+
+Checkpoint: 232 tests pass, including 13 handoff tests and an exact-topic
+registration round trip. The live mechanical 22-target verifier handoff has
+matching parent/artifact bindings and unchanged state. Required checks pass
+in tmp/checks/task-packet1/. Use fresh run 38 to exercise these handoffs in
+actual translation next.

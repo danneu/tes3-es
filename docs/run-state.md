@@ -74,6 +74,34 @@ Paths in specs resolve from the repository root. Relocating a run to another
 checkout is not supported in version 1. Keep separate files for each output
 version; editing a prior output in place makes its evidence stale.
 
+## Generate a direct agent task
+
+    just run-state --state tmp/runs/RUN/state.json task --chunk tmp/runs/RUN/batches/CHUNK.json
+    just run-state --state tmp/runs/RUN/state.json task --chunk tmp/runs/RUN/batches/CHUNK.json --json
+
+Select one exact chunk, relative to the saved repository root or absolute.
+Only write and verify recommendations produce a task. Unknown chunks, stale or
+historical evidence, conflicts, unresolved decisions and already-ready chunks
+exit nonzero without a task. Independent eligible chunks remain available when
+another chunk has a local conflict. No automatic first-chunk selection occurs.
+
+Version 1 JSON contains run_id, identity, root, role, items, parent, prompt and
+path/sha256 references for state, chunk, input and brief. A verifier receives
+both the original chunk and the exact writer output, with its writer event as
+parent. Human output is the self-contained prompt. State bytes and current
+recommendations are rechecked before output; generating a task changes no files.
+
+The prompt requires full relevant English context and independent source checks,
+preserved target identity including dialogue topic, complete result batches,
+and a verifier report with accepted counts and exact corrected/disputed targets.
+It directs unresolved context and owner choices back to the orchestrator.
+The orchestrator supplies new result/report/evidence paths, assigns independent
+agents, rechecks freshness before dispatch and registers completed evidence with
+record. The task does not choose providers, launch or reserve work, register
+results, adjudicate decisions or apply translations. Saving a task does not keep
+its inputs fresh. Current GUIDELINES.md is required reading; its bytes are not
+part of the preparation binding, and the prompt is not proof research occurred.
+
 ## Record direct work
 
 For ordinary direct writer and verifier results, use `record` after the work

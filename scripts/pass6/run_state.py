@@ -392,8 +392,16 @@ def main() -> None:
     status.add_argument('--json', action='store_true')
     next_work = sub.add_parser('next', help='describe the next review work without launching it')
     next_work.add_argument('--json', action='store_true')
+    task = sub.add_parser('task', help='generate a bound writer/verifier task without launching it')
+    task.add_argument('--chunk', type=Path, required=True)
+    task.add_argument('--json', action='store_true')
     args = parser.parse_args()
     try:
+        if args.command == 'task':
+            from task_packet import inspect as inspect_task, render as render_task
+            result = inspect_task(args.state, args.chunk)
+            print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else render_task(result))
+            return
         if args.command == 'next':
             from next_action import inspect, render as render_next
             result = inspect(args.state)

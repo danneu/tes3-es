@@ -1285,3 +1285,40 @@ run37 correctly reports blocked from its stale original basis.
 Validation: all 219 tests pass, including 18 new behavioral tests. Independent
 review found no blockers. Required lint name/prose, typecheck, spell and variety
 checks report zero; all four plugins build (tmp/checks/next-action1/).
+
+## 102. Explicit direct-agent task handoffs (2026-09-08)
+
+Context: next-work recommendations identify exact eligible inputs, but direct
+agent assignments still require manually rebuilding writer/verifier instructions.
+Preserve full-context translation standards across execution tools without
+coupling the project state to a model provider.
+
+Decision: run-state task requires an explicit chunk and emits a read-only
+writer or verifier handoff from the current next recommendation. Include the
+run identity, repository root, state snapshot hash, original chunk, current
+input and brief hashes, exact writer parent and complete task instructions.
+Verification needs the original batch as well as the writer output. Refuse
+noneligible chunks, historical/stale evidence and observed concurrent drift.
+Keep independent eligible chunks available despite unrelated local conflicts.
+
+Require complete relevant English journals, alternate outcomes, unfiltered
+speaker dialogue, whole books and gameplay evidence when interpretation needs
+them. Both roles consult settled terms; the verifier independently checks the
+sources. Preserve exact target identity, including reused INFO IDs' topics,
+and return complete batches plus exact verifier classifications. Missing
+context stays unresolved; owner choices return to the orchestrator after
+research. Instructions alone do not prove the work was performed.
+
+No provider choice, launch, reservation, result registration, adjudication or
+application is added. The orchestrator assigns independent agents and new
+artifact paths, checks freshness before dispatch and records completed results.
+The packet is a snapshot; existing registration/application validators remain
+authoritative. Current GUIDELINES.md remains required reading, not a newly
+fingerprinted preparation input. Translation queue and unit credit do not change.
+
+Validation: all 232 tests pass, including 13 new handoff tests. An exact-topic
+writer/verifier registration round trip retains a dispute for only the intended
+reused INFO ID. The live mechanical trial generates a 22-target verifier task,
+checks its exact parent and all artifact hashes, and preserves state bytes;
+it dispatches no agent and grants no approval or credit. Required lint,
+typecheck, build, spell and variety checks pass in tmp/checks/task-packet1/.

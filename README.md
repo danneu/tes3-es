@@ -244,6 +244,13 @@ all active output hashes and suppresses work for stale/historical runs. It
 never launches agents, selects providers, reserves work or approves application;
 existing application/check receipts remain separate. See docs/run-state.md
 for the output and exit-code contract.
+`run-state task --chunk PATH [--json]` generates a writer or independent
+verifier handoff for one explicitly selected eligible chunk. It includes the
+original batch, current input, brief and state hashes, exact writer parent,
+full-context research instructions and result/report requirements. It prints
+instructions only; the orchestrator assigns an agent and new output paths,
+then registers the result with `record`. Recheck before dispatching a saved
+task; it does not reserve work. See docs/run-state.md for the handoff contract.
 For ordinary direct results, `run-state record --role writer|verifier --chunk
 PATH --output PATH --origin TEXT --evidence REFERENCE` derives hashes and the
 run identity without a handwritten spec. Verifiers additionally require
