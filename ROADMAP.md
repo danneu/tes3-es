@@ -229,7 +229,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       units and 16 persuasion units in nine workflow runs, about 8700
       records; disputes in `scratch/20260904-prose-disputes.md`
       (DECISIONS 61 to 74)
-- [ ] Tribunal dialogue
+- [x] Tribunal dialogue and journals (runs 26-30; DECISIONS 75-78, 82-84)
 - [ ] Bloodmoon dialogue
 - [ ] Books
 - [ ] Done: every batch reviewed once

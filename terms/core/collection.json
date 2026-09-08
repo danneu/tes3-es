@@ -2316,6 +2316,48 @@
       ]
     },
     {
+      "id": "champion-of-clutter.title",
+      "english": {
+        "canonical": "Champion of Clutter",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The title Detritus Caria gives the player for collecting household objects in MS_ClutterCollector."
+      },
+      "spanish": {
+        "preferred": "Campeón de los cacharros",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Champion of Clutter"
+        ],
+        "forward_spanish_forms": [
+          "Campeón de los cacharros"
+        ]
+      },
+      "rationale": "The quest collects fabric, pots and tableware, not scrap metal. Cacharros matches its journal title and recurring collection vocabulary; chatarra split the same title across dialogue and journals.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Campeón de la chatarra",
+          "reason": "The quest collects fabric, pots and tableware, not scrap metal. Cacharros matches its journal title and recurring collection vocabulary; chatarra split the same title across dialogue and journals."
+        }
+      ],
+      "decision_refs": [
+        83
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "chaplain.legacy",
       "english": {
         "canonical": "Chaplain",
@@ -4545,7 +4587,9 @@
       "rationale": "Veta de Diamantes is the mineable rock Container.",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        84
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -4571,6 +4615,17 @@
           "field": "text",
           "topic": "mi colección",
           "reason": "\"diamond pattern\" is the rhombus print, \"estampado de rombos\", not the gem (run 29)",
+          "status": "accepted"
+        },
+        {
+          "term_id": "diamond.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "21811258015411882",
+          "field": "text",
+          "topic": "MS_ClutterCollector",
+          "reason": "Diamond pattern describes geometric rhombi on the fabric, not the gemstone (DECISIONS 78 and 84).",
           "status": "accepted"
         }
       ],
@@ -15865,6 +15920,48 @@
       "limitations": [
         "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
       ]
+    },
+    {
+      "id": "trueflame.artifact",
+      "english": {
+        "canonical": "Trueflame",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Nerevar's sword, twin of Hopesfire; shattered at Red Mountain and reforged during Tribunal."
+      },
+      "spanish": {
+        "preferred": "Llama Verdadera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trueflame"
+        ],
+        "forward_spanish_forms": [
+          "Llama Verdadera"
+        ]
+      },
+      "rationale": "Owner approved Llama Verdadera, already the name of both weapon records. Trueflame dialogue and history support the true/genuine sense; Llama Real introduces an avoidable royal ambiguity and split the topic/prose from the item names.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Llama Real",
+          "reason": "Owner approved Llama Verdadera, already the name of both weapon records. Trueflame dialogue and history support the true/genuine sense; Llama Real introduces an avoidable royal ambiguity and split the topic/prose from the item names."
+        }
+      ],
+      "decision_refs": [
+        83
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     },
     {
       "id": "tube.legacy",

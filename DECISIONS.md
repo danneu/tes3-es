@@ -628,3 +628,98 @@ old Correccion Quests records are DELETED and remain untouched. No record,
 topic or cell identifiers change. This applies the existing term definitions;
 it does not change matching rules or add exceptions.
 Status: applied.
+
+## 82. Gather full context before title and sense decisions (2026-09-08)
+
+Context: run 30's Gaenor quest title, "The Natural", was recommended as
+"El prodigio" after reading the five journal entries but not the complete
+character dialogue. The owner asked for the full quest context. Reading all
+31 associated dialogue/journal records, scripts, NPCs and abilities showed a
+consistent luck motif: Gaenor calls his bad luck unusual (1225621782201019766),
+claims excellent luck when promising repayment (2076874752574127188), and
+credits his riches and undefeated streak to fortune (13514253082346028041).
+The gaenor_abilities Spell record also grants Fortify Luck 500.
+
+Decision: the owner approved "El afortunado", retaining the writer's title
+for DialogueInfo 2639234031414822333 in MS_Natural. "El prodigio" emphasizes
+innate talent without the same support from the quest. No external allusion
+is asserted. More generally, title and context-dependent sense decisions
+require the full relevant English quest dialogue/journal or book, with
+mechanics checked when they distinguish the readings. Notes and dispute
+reasons cite decisive evidence and record IDs; reviewers independently check
+those sources. Missing context is unresolved research, not a taste call.
+Routine spelling, punctuation and unambiguous grammar fixes remain local.
+
+Consequences: GUIDELINES defines the research rule, AGENTS points to it
+(CLAUDE imports AGENTS), and the prose brief and both workflow prompts
+reinforce it. The rule applies to retaining a rendering as well as changing
+one. Existing saved Claude workflow scripts and journals are not rewritten.
+Status: instructions applied; Gaenor title approved in the verified batch,
+pending run 30 application to src/.
+
+## 83. Run 30: Tribunal greetings and journals, Trueflame (2026-09-08)
+
+Context: the final Tribunal run covers tr-greeting-01..07 and
+tr-journal-01..13 (20 chunks, 582 entries). Claude completed all rewrites and
+17 verifiers before its weekly credit limit; the owner authorized direct
+Codex verification of the last three and subsequent dispute adjudication.
+The full run's verifier accounting is 519 accepted, 47 corrected and 16
+disputed. Accepted counts in three original Claude reports were too high;
+519 is derived from input counts minus distinct corrected/disputed IDs.
+
+Decision: (1) Trueflame is "Llama Verdadera", approved by the owner after
+reviewing the weapon names and its dialogue/history. Both weapon records
+already use that name; "Llama Real" can mean genuine but also suggests
+royalty, unsupported by the source. Rename its topic with rename_topic.py
+and reconcile all nine prose references, including three in this run.
+(2) Detritus Caria's "Champion of Clutter" is "campeón de los cacharros".
+The complete collection quest concerns household objects, fabric and
+silverware, not scrap metal. Keep the journal family and reconcile the eight
+"chatarra" dialogue variants. Both recurring names enter the term store.
+(3) The owner-approved Gaenor title is "El afortunado" (entry 82).
+(4) False links introduced by mistranslation yield to the English under
+entry 78(2): "report to" the plaza is "presentarse", date outcomes do not
+invent "trabajo", and "reported as a crime" does not invent a written
+"informe". Five records across three chunks need these reviewed overrides.
+(5) Almalexia's praise and Gaenor's sarcastic affection are recast without
+male player agreement; Fons Beren's greeting drops the male vocative.
+(6) "Entrar a" follows entry 76(7) in both Holmar outcomes. "Arena robot"
+retains the established sentence-case journal title. "Avisarle" alongside
+"ayudarlo" is grammatical; each verb takes its own construction. Defensible
+writer choices for Calvus's service, Vivec's servant and the Imperial
+silverware wording remain.
+(7) TR_Bamz journal 2364417248242112556 sends the player back to Fedris Hler,
+not Drin. English dialogue 670117236176892167 and 848132832549217153
+explicitly orders a return to Hler, and 2473522454227912742 receives that
+report. This is a source journal mistake settled by the actual quest.
+(8) Salas Valor's death removes the threat he posed, not every threat to
+Mournhold; three journal outcomes preserve that limitation. Shrine
+corruption is spiritual corruption; Azura's final journal names Almalexia
+explicitly to avoid attributing her madness to Azura.
+
+Consequences: the adjudicated run and 14 out-of-run terminology records
+complete the Tribunal dialogue/journal block. The two term definitions
+record current names; rejected wording does not authorize unrelated fixes.
+No gameplay filters, quest stages or result scripts change. Detailed review,
+application and validation records are linked from STATUS.md and
+scratch/20260908-run30-adjudication.md.
+
+## 84. Run 30 preflight and validation follow-ups (2026-09-08)
+
+Context: the complete preflight found two additional overrides explicitly
+identified in the saved verifier notes but omitted from the initial dispute
+list. Entry 83(4)'s five records are therefore not the entire override set.
+Decision: also accept 21811258015411882 dropping "diamante" for the fabric's
+"estampado de rombos", and 168302404413426767 replacing "juego de mesa ...
+enano" with "vajilla dwemer", consistent with Detritus's dialogue and entry
+78. The final set is seven exact records in four chunks, each checked before
+any forced application. Add one exact Diamond forward exception for the
+fabric-pattern journal entry; do not weaken the gemstone rule elsewhere.
+
+Consequences: the build exposed a decomposed accent in 1624416215278124343;
+normalize "Insulté" to composed Unicode so the Windows-1252 ESP encoder can
+write it. No spell allowances are added. The migration test now freezes the
+migration report's inventory and verifies each legacy rule in the live store,
+while allowing post-migration terms and reviewed exceptions. Current store
+sizes are not historical migration invariants.
+Status: applied; final checks and run status are recorded in STATUS.md.

@@ -7,25 +7,36 @@ reads first to know where things stand, and the one file subagents are
 expected to edit when they finish or defer something. Update it in the same
 commit as the work. Plain ASCII except Spanish text.
 
-## Current position (2026-09-05)
+## Current position (2026-09-08)
 
-Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is being
-rewritten unit by unit against `scratch/20260904-prose-brief.md`. The
-Morrowind dialogue is done (runs 1-25; ROADMAP item ticked). Next is
-Tribunal: `tr-quest` 1..48 and `tr-topic` 1..48 are done (runs 26-29); left are
-`tr-greeting` 1..7 and `tr-journal` 1..13 in one run (`tr-voice` is optional).
+Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
+(runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
+Bloodmoon dialogue and journals are next; voice units remain optional.
+
+Run 30 is applied: 20 greeting/journal chunks (582 entries), all 16 disputes
+resolved, and 14 related terminology records swept. The owner approved
+"El afortunado" for Gaenor's quest and "Llama Verdadera" for Trueflame
+(DECISIONS 82-84). Codex completed the last three verifiers directly after
+Claude credits ran out. Lint, typecheck, spell and variety report 0; build
+passes, and all 89 tests pass. The final review is
+`scratch/20260908-run30-adjudication.md`; application receipts and final
+batches are under `tmp/runs/run30-final/`. Do not resume the old workflow.
+
+Run preparation and result collection helpers are implemented and tested;
+the remaining general run-loop automation is tracked in
+`plans/wip/pass6-run-loop.md`.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    sh scripts/pass6/make_units.sh tr-greeting 1 7 2  # re-extract fresh units, dedupe twins, print the chunk list
-    sh scripts/pass6/make_units.sh tr-journal 1 13 2  # second family of the same run
+    just prepare-run run31 bm-quest:01:24  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
     # dry-run every chunk; apply; --force only for the records the reviewer listed (accidental links)
     # sweeps the reviewer recommends, glossary rows, prose-ok rows, spell-allow rows
-    sh scripts/pass6/checks.sh                            # lint 0, typecheck 0, build, spell 0, variety 0
+    # Run lint, typecheck, build, spell and variety individually; verify every exit status.
+    # checks.sh can mask an earlier command failure.
     # DECISIONS entry for anything reaching more than one record; update this file; commit "fix(prose): ... (pass 6 run NN)"
 
 If a workflow dies with "You've hit your session limit", resume it with the
@@ -37,6 +48,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-3 | isolated pass 6 preparation and saved verifier-result collection; launch/apply automation remains pending | | | | | adbeba63 |
 | terms-follow-up | reconcile eight Bloodmoon journal titles with approved terms and live Tribunal copies (DECISIONS 81); lint/typecheck/spell 0, build clean | | | 8 | 0 | (this commit) |
 | infra-2 | structured term store: scoped JSON authority, lookup, exact exceptions, audited migration and safe name fixes; no translation edits | | | | | 04dcc4ee |
 | infra-1 | structured term store: field provenance and scoped identity | | | | | e1093d1b |
@@ -61,6 +73,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 27 | Tribunal quests tr-quest-25..48 | 24 | 539 | 29 | 15 | 1eab773b |
 | 28 | Tribunal topics tr-topic-01..24 | 24 | 677 | 48 | 24 | 19883e51 |
 | 29 | Tribunal topics tr-topic-25..48 | 24 | 687 | 47 | 23 | (next commit fills) |
+| 30 | Tribunal greetings tr-greeting-01..07 and journals tr-journal-01..13; DECISIONS 82-84 | 20 | 519 | 47 | 16 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -78,11 +91,10 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Tribunal greetings and journals: `tr-greeting-01..07` and `tr-journal-01..13` (one run); then tick the ROADMAP Tribunal item.
-4. Bloodmoon dialogue and journals (`bm-`).
-5. Correccion Quests journals.
-6. Books, one book per unit, Opus writer (see the book items below).
-7. Voice lines, optional.
+1. Bloodmoon dialogue and journals: `bm-quest-01..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+2. Correccion Quests journals.
+3. Books, one book per unit, Opus writer (see the book items below).
+4. Voice lines, optional.
 
 ## Deferred items
 

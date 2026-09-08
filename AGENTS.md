@@ -45,6 +45,11 @@ are never edited by a script.
   the topic, the decoded filters, the journal of any quest they name, the
   neighbouring lines, the entries with identical English, and the topic ids
   and cell names the Spanish must keep verbatim.
+- For a title or disputed word sense, follow GUIDELINES.md "Context before
+  interpretation": `just ctx` is a starting point, not proof of full context.
+  Read the complete relevant quest or book before recommending a rendering;
+  include the decisive English evidence and record IDs in the recommendation.
+  Missing research is not a taste dispute to pass to the owner.
 - Judgment calls go to the owner one at a time, with a recommendation and
   the option rejected. When the English settles a question, fix it; do not
   defer to the upstream majority or to a later pass.

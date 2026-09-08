@@ -277,6 +277,12 @@ book.
   cannot tell who is speaking to whom. It prints the speaker, topic,
   decoded filters, the journal of any quest they name, the neighbouring
   lines, the twins and the protected phrases.
+- For titles and context-dependent senses, follow GUIDELINES "Context before
+  interpretation" beyond `just ctx`: read the complete quest journal and
+  associated dialogue, or the whole book, and inspect gameplay evidence when
+  it distinguishes the readings. Cite the decisive English and record IDs
+  in the note or review reason, even when retaining the writer's title.
+  Missing context is unresolved research, not a taste dispute.
 - Do not invent content. If the Spanish is visibly shorter than the English
   (the corpus median ratio is 1.09; under about 0.85 text has been lost),
   translate what is missing only if the English is right there in `en`;

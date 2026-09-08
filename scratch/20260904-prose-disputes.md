@@ -2908,3 +2908,19 @@ Owner calls:
    form corpus-wide, which is the better orthography but needs a scripted pass
    over some sixty occurrences and a proper-nouns row, and reads oddly beside "la
    colección del museo", where the English is lower case too.
+
+
+## Run 30 (tr-greeting-01..07, tr-journal-01..13): 16 disputed
+
+Completed and applied after Codex directly finished the last three verifiers
+of the interrupted Claude workflow. All 16 disputes are resolved; the owner
+approved "El afortunado" and "Llama Verdadera" after full-context review.
+See [the final adjudication](20260908-run30-adjudication.md) for every ruling,
+source evidence, seven reviewed link overrides and validation details.
+
+The 20 chunks contain 582 entries: 519 accepted, 47 corrected, 16 disputed
+before adjudication. A further 14 terminology records were swept. Added two
+terms and one exact glossary exception; normalized one accent to NFC; no
+spell allowlist additions. DECISIONS 82-84 explain the cross-record changes.
+Lint, typecheck, spell and variety are clean, all four plugins build, and
+89 tests pass. Tribunal dialogue and journals are complete; Bloodmoon is next.

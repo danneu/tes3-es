@@ -35,6 +35,39 @@ sentences of the record are noted, not fixed, so the pass stays reviewable
 it is: a typo ("cn" for "con"), a missing accent, a doubled word, a stray
 or missing punctuation mark. Scope limits opinions, not corrections.
 
+## Context before interpretation
+
+Before choosing or recommending a title, an ambiguous sense, a recurring
+epithet or a thematic translation, establish what the complete source is
+doing. A dictionary meaning, neighboring lines or the current batch alone
+cannot settle a choice whose meaning depends on the story.
+
+- For a quest title or quest-dependent sense, read the full English journal
+  and the associated dialogue, including alternate outcomes and the relevant
+  characters' lines that have no quest filter. Start with `just ctx`, then
+  follow its quest and speaker references into the English masters. Its
+  neighbors and filter-selected journal are not the complete quest.
+- For a book title or literary allusion, read the whole book. For an object
+  name or epithet, inspect the named record and its relevant descriptions and
+  uses. Consult `just term` for an existing decision before reopening it.
+- When a reading depends on what happens in the game, check the relevant
+  filters, result scripts, item effects or NPC abilities. If the English
+  journal contradicts the quest dialogue, investigate the actual branch
+  before either preserving the error or proposing a correction.
+- Record the decisive English evidence, source record IDs and fields in the
+  translation note or review reason. Distinguish observed evidence from an
+  inferred pun or allusion. A verifier checks those sources independently;
+  an unsupported claim that context was checked is not evidence.
+- Present an owner choice only after that research: explain what supports
+  the recommendation and why the other reading is weaker. If evidence is
+  unavailable, state exactly what is missing and keep the interpretation
+  unresolved; do not label incomplete research a matter of taste.
+
+This applies equally when keeping an inherited title or accepting a writer's
+choice. Routine spelling, punctuation and unambiguous grammar fixes do not
+require rereading a whole quest. Research may leave the batch; edits still
+respect the batch's scope.
+
 ## Variety
 
 - Neutral Latin American Spanish ("español latino neutro"), with Mexican
