@@ -29,14 +29,15 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       work supplying evidence through the same format. Preparation, Claude
       collection, and shared review registration/reporting are implemented;
       reliable checks are implemented as `just run-checks`; launch,
-      bookkeeping and special application operations remain. `just
+      automatic bookkeeping and special application operations remain. `just
       apply-reviewed` preflights and applies reviewed dialogue/book text
       with exact link decisions and resumable, source-bound receipts.
       Live trial run 31 completed one Bloodmoon chunk with direct Codex
       writing/review; application and check receipts were still manual.
       Application status now owns the explicit applied-source transition;
-      original review status retains its preparation basis. Next: completion
-      bookkeeping from application and validation evidence.
+      original review status retains its preparation basis. `just complete-run`
+      joins application and validation evidence into a read-only summary and
+      STATUS row draft. Automatic queue/commit bookkeeping remains pending.
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker
       test (DECISIONS 67, 76), the prefix-id rule (DECISIONS 75) and

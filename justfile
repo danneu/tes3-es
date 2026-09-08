@@ -175,6 +175,11 @@ run-checks *args:
 apply-reviewed *args:
     python3 scripts/pass6/apply_reviewed.py "$@"
 
+# Join current review, application and validation evidence into a read-only draft.
+[positional-arguments]
+complete-run *args:
+    python3 scripts/pass6/complete_run.py "$@"
+
 # Snapshot saved verifier results, including missing chunks and disputes.
 collect-run +args:
     python3 scripts/pass6/collect_run.py {{args}}

@@ -143,6 +143,27 @@ does not imply checks passed, and a checks receipt does not prove review.
 The legacy `apply_run.sh` accepts arbitrary file lists and does not provide
 these guarantees; use `apply-reviewed` for new shared-state runs.
 
+After application and checks, generate the completion summary and STATUS draft:
+
+    just complete-run --application tmp/runs/run32/application1 --checks tmp/runs/run32/checks1 --scope "Bloodmoon bm-quest-02..24"
+    # Add --json to include the exact evidence hashes.
+
+This read-only command requires matching completed review, fully applied source
+snapshots and passing checks over the same source/rule basis. It rechecks all
+required logs and their thresholds, and refuses missing or changed evidence.
+It uses the saved pre-apply review; intentional source changes do not require
+rewriting the original review state. Original verifier counts remain intact;
+resolved disputes are reported separately from unresolved decisions.
+
+The STATUS row is a draft: scope is supplied by the caller, units are left
+blank for checking against the frozen plan, and the commit is explicitly
+pending. Review warnings are retained. Nothing updates STATUS, the queue,
+source files or review state. Redirect output to save a snapshot, and rerun
+before using it if evidence or inputs change. This shares the application/check
+lock; external English masters, dictionaries and environment versions retain
+the check runner's documented limitations. Manual application receipts such
+as run 31's original receipt are not accepted by this command.
+
 For isolated preparation across one or more unit families, use:
 
     just prepare-run run30 tr-greeting:01:07 tr-journal:01:13

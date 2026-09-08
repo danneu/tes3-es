@@ -827,3 +827,22 @@ The application receipt does not imply validation succeeded, and the original
 review state remains intact. Checks and application share a local lock.
 No automatic rollback overwrites an intervening edit. Validation evidence and
 the isolated real-data replay are recorded in STATUS and the run-loop plan.
+
+## 89. Completion from matching evidence (2026-09-08)
+
+Context: review, application and checks each establish a different part of a
+run's outcome. The owner authorized the next bookkeeping increment.
+
+Decision: a read-only completion command joins the saved completed review,
+verified applied snapshots and passing checks over exactly the final source
+and rule basis. It validates required logs and metrics again, retains warnings
+and original verifier counts, and reports resolved disputes separately from
+remaining decisions. It never makes the original review basis artificially
+fresh after application.
+
+Consequences: the result includes a STATUS row draft and optional evidence
+hashes, not an automatic STATUS/queue edit or commit claim. Scope is editorial
+input; chunk count cannot substitute for frozen-plan unit coverage. Changed
+inputs or evidence require another inspection; changed external environment
+requires fresh checks. Historical/manual receipts need their existing audit
+path and cannot silently become current completion evidence.

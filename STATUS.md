@@ -47,8 +47,10 @@ the saved pre-apply report and readback receipt establish this run's outcome.
 Reliable checks and reviewed prose application are implemented as
 `just run-checks` and `just apply-reviewed`; validation checkpoints are below.
 The application receipt now distinguishes expected source transitions from
-unrelated drift. Bookkeeping is next; renames, scripts and placeholder repairs
-remain explicit separate operations. No new translation run has launched.
+unrelated drift. `just complete-run` now joins matching review, application
+and check evidence into a summary and STATUS row draft. Automatic bookkeeping
+remains pending; renames, scripts and placeholder repairs remain explicit
+separate operations. No new translation run has launched.
 The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
@@ -72,6 +74,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-7 | completion evidence join and read-only STATUS draft; 138 tests and live checks pass (`tmp/checks/completion-runner1/`) | | | | | (this commit) |
 | infra-6 | reviewed dialogue/book application, exact link decisions, atomic files and resumable receipts; isolated run31 fixture passed; 129 tests and live checks pass (`tmp/checks/application-runner1/`) | | | | | (this commit) |
 | infra-5 | sequential checks runner with logs, thresholds, source binding and read-only status; 114 tests pass; live checks pass (`tmp/checks/run31-runner1/`) | | | | | (this commit) |
 | infra-4 | shared run review evidence across Claude and direct agent work; mixed run 30 replay; 102 tests pass | | | | | (this commit) |

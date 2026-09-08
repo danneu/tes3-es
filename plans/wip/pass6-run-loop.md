@@ -267,3 +267,24 @@ translation changes were made. New Python helpers and tests have explicit
 annotations, and AGENTS records the owner's typed-Python preference.
 Bookkeeping remains the next increment: join application and validation
 evidence into a completion draft without treating either alone as approval.
+
+## Completion draft checkpoint (2026-09-08)
+
+Join the saved pre-apply review, complete applied source transition and passing
+validation over exactly the same source/rule basis. Refuse partial application,
+missing or altered evidence, failed checks and changes during inspection.
+Preserve review counts, resolved-decision accounting and application warnings.
+Do not mutate review state or infer frozen-plan unit coverage from chunk count.
+
+`just complete-run` prints a summary and STATUS row draft; JSON includes exact
+evidence hashes. Scope is editorial input, units remain blank, and commit is
+pending. Automatic STATUS/queue updates and launch remain later increments.
+Tests cover the full join, stale pre-apply checks, partial/no-op applications,
+resolved disputes, missing/foreign/failed checks, evidence corruption, missing
+log inventories, metric disagreement, concurrent mutation and the shared lock.
+
+Checkpoint: all 138 tests pass, including nine completion fixtures. Live
+repository checks pass in `tmp/checks/completion-runner1/`: lint name/prose,
+typecheck, spell and variety are zero; all four plugins build. No translation
+source changes were made. The next operational proof should be a small fresh
+translation run through this path before expanding automatic bookkeeping.

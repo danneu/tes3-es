@@ -151,3 +151,21 @@ plus three direct Codex reviews, 582 targets, derived counts 519/47/16, and
 16 disputes resolved in separately recorded historical amendments. Its report
 keeps unavailable original content bindings visible. The separate
 `run30-prep1` trial does not share its identity or results.
+
+## Completion draft
+
+`just complete-run --application DIR --checks DIR --scope "..."` joins the
+saved pre-apply review with current application readback and check evidence.
+The checks must cover exactly the application's final source/rule basis;
+required logs must exist, match their hashes and reproduce passing metrics.
+Missing evidence, incomplete application, changed inputs or unresolved review
+cannot produce a completion draft. Inspection shares the runner lock and
+rechecks bindings before returning. Use `--json` for the evidence hashes.
+
+The result is a current snapshot, not a persistent completion flag. It leaves
+original review state intact and never updates STATUS or the queue. The draft
+preserves original verifier counts even when amendments resolved disputes;
+unresolved decisions must be zero. Caller-supplied scope, frozen-plan unit
+coverage and the eventual commit still need editorial bookkeeping. Legacy
+manual receipts are not upgraded implicitly. External environment dependencies
+retain the check runner's limitations.
