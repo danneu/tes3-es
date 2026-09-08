@@ -71,7 +71,8 @@ runs, stale inputs/evidence, and foreign or superseded writer parents. It
 rechecks freshness and output content before saving under the existing state
 lock. Identical retries return the same event ID. Different results remain
 visible conflicts; use explicit `register` specs for superseding attempts,
-amendments, link decisions and historical evidence. No source, queue, model
+text amendments and historical evidence. `amend-links` handles exact link
+decisions for unchanged reviewed dialogue, as described below. No source, queue, model
 launch or application work occurs. The explicit interface remains available:
 
 Before doing a task, read status and the applicable brief and guidelines.
@@ -123,6 +124,49 @@ entries retain the writer's text until adjudicated. Evidence fields document
 research; structural validation does not judge translation quality.
 
 ## Adjudication, amendments and retries
+
+For a reviewed dialogue result that needs an exact dropped-topic decision:
+
+```sh
+just run-state --state tmp/runs/RUN/state.json amend-links \
+  --parent VERIFIER_OR_AMENDMENT_EVENT_ID \
+  --type DialogueInfo --id RECORD_ID --topic 'Exact dialogue topic' \
+  --link 'exact dropped topic' --reason 'Why this match is accidental' \
+  --origin 'Codex orchestrator' --evidence path/to/source-audit.md \
+  --source-settled
+```
+
+This command records one target per invocation. It fixes the field to `text`
+and derives the chunk, complete final text and output hash from the explicit
+parent. The amendment references the unchanged parent output file; it does
+not copy or edit that file. Repeat `--link` for every actual dropped topic and
+`--evidence` for additional references. Links must be nonempty and distinct,
+and exactly match the complete dropped-topic set according to the same live
+vocabulary and matching rules used by application. Case-insensitive matching
+does not relax accents or word boundaries. Books are excluded because their
+text does not use dialogue hyperlinks.
+
+Supply exactly one authority declaration: `--source-settled` asserts the
+source evidence settles the decision; `--owner-authorization 'recorded approval'`
+records a decision that required and received owner approval. Neither option
+establishes the truth of the supplied evidence. The caller must inspect the
+source and speaker/quest context; the tool does not infer that a match is
+accidental. Evidence references retain their narrative-only limitation.
+
+The selected chunk must have a fresh, conflict-free completed review with no
+unresolved disputes. Other chunks may still be unfinished. New decisions must
+name its current verifier/amendment event; multiple targets are recorded in
+sequence using each newly printed event ID. An identical request for an event
+already in the active chain is an idempotent retry. Changed requests against
+an older parent are refused rather than creating a competing branch. Historical,
+stale, superseded or foreign evidence and topic-reconciliation chains are refused.
+
+Registration shares the normal lock, validator and atomic state save, and
+rechecks freshness before publication. Application still checks the exact final
+text and dropped-link set, source copies, placeholders and all other guards.
+This command neither applies text nor resolves a translation dispute. Use the
+explicit format below when changing text, adjudicating disputes, superseding
+attempts or recording more advanced operations.
 
 An `amendment` event names a verifier or previous amendment as parent and
 binds its input/output hashes like a verifier. Its output is a complete batch.

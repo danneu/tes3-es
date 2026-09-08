@@ -1107,3 +1107,43 @@ frozen-unit credit, and later journal units remain queued. Both ordinary
 writer/verifier pairs use run-state record with explicit writer parents;
 the link amendment still uses an explicit spec. Operative preparation and
 receipts: tmp/runs/run36-expanded/. Audit: scratch/20260908-run36-review.md.
+
+## 98. Exact-link amendments without handwritten specs (2026-09-08)
+
+Context: run 36 used run-state record for ordinary writer/verifier results,
+but the reviewed robado exception still needed a per-run Python spec wrapper.
+The owner authorized the next infrastructure increment.
+
+Decision: add run-state amend-links for one exact DialogueInfo.text target at
+a time. Require an explicit verifier/amendment parent, topic and record ID,
+complete dropped-link set, reason, origin and evidence. The field is text;
+the parent supplies the chunk, complete final text and unchanged output
+artifact. No new translation text, output copy or source write is involved.
+Books are excluded: they do not use dialogue hyperlinks, and application does
+not produce the topic-link failure that this exception handles.
+
+Require either source-settled or recorded owner authorization. These declare
+the caller's judgment; the tool cannot prove the research or approval. Inspect
+the English and the relevant speaker/quest before declaring an accidental
+match. Check the exact dropped set with the application's existing live
+vocabulary and matching rules, preserving case-insensitive, accent-sensitive
+whole-word behavior. Narrative evidence references retain their limitations.
+
+The selected chunk must be fresh and review-complete, without disputes or
+conflicts. New decisions extend its current event; exact retries of active
+chain events remain idempotent. Refuse historical, stale, superseded or foreign
+parents, topic reconciliations and new branches from older parents. Share the
+existing registration validator, state lock and atomic save, rechecking inputs
+before publication. Other chunks may remain unfinished; application still
+requires the whole run and checks every existing guard.
+
+The fresh structural trial in tmp/runs/link-amendment-trial1/ uses current
+completed run36 text, with one deliberate companion paraphrase dropping
+superviviente. All three responses to that topic belong to Falco Galenus and
+CO_3b, not the journal's Geilir. Preflight refused the drop, then passed after
+the exact amendment. Retry returned the same event and preserved state bytes.
+Trial writer/verifier records are mechanically checked fixture evidence, not
+new independent translation review. Nothing is applied and no unit is credited.
+
+Explicit register remains for changed text, disputes, superseding attempts and
+advanced operations. Launch and automatic bookkeeping remain unfinished.

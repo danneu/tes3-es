@@ -374,6 +374,18 @@ def main() -> None:
     direct.add_argument('--evidence', action='append', required=True)
     direct.add_argument('--parent', help='exact writer event reviewed (verifier only)')
     direct.add_argument('--report', type=Path, help='verifier report JSON')
+    links = sub.add_parser('amend-links', help='record exact link decisions for reviewed text')
+    links.add_argument('--parent', required=True, help='exact verifier or amendment event')
+    links.add_argument('--type', choices=('DialogueInfo',), required=True)
+    links.add_argument('--id', required=True)
+    links.add_argument('--topic', required=True)
+    links.add_argument('--link', action='append', required=True)
+    links.add_argument('--reason', required=True)
+    links.add_argument('--origin', required=True)
+    links.add_argument('--evidence', action='append', required=True)
+    authority = links.add_mutually_exclusive_group(required=True)
+    authority.add_argument('--source-settled', action='store_true')
+    authority.add_argument('--owner-authorization')
     imp = sub.add_parser('import-claude')
     imp.add_argument('collection', type=Path)
     status = sub.add_parser('status')
@@ -414,6 +426,15 @@ def main() -> None:
                     require_fresh(state)
                     require(not changed(next(e for e in state['events'] if e['id'] == result)['output']),
                             'output changed during registration')
+                elif args.command == 'amend-links':
+                    from amend_links import record
+                    from record_result import require_fresh
+                    result = record(state, parent=args.parent, kind=args.type,
+                                    identifier=args.id, topic=args.topic, links=args.link,
+                                    reason=args.reason, origin=args.origin, evidence=args.evidence,
+                                    source_settled=args.source_settled,
+                                    owner_authorization=args.owner_authorization)
+                    require_fresh(state)
                 else:
                     import_claude(state, args.collection)
                     result = 'imported historical Claude evidence'

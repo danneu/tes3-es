@@ -427,3 +427,32 @@ Validation: lint name/prose, typecheck, spell and variety all report zero;
 all four plugins build. checks1/ and complete-run confirm matching reviewed,
 applied and checked evidence. No implementation changed, so the previously
 passing 171-test suite was not rerun for this translation-only change.
+
+## Exact-link amendment helper (2026-09-08)
+
+run-state amend-links records one explicit link decision for unchanged reviewed
+DialogueInfo.text. Parent evidence supplies the complete text and output;
+caller supplies target, actual dropped links, reason, origin, research and an
+explicit source-settled/owner-authorized declaration. Use the existing vocabulary,
+registration validator, lock and atomic save. Require a fresh completed review,
+refuse new branches from an old parent, and preserve exact retries. Book text
+has no dialogue hyperlinks and is excluded. Do not infer accidental matches,
+resolve disputes, change output text or apply sources.
+
+The structural trial in tmp/runs/link-amendment-trial1/ reproduces a dropped
+superviviente match on current completed run36 text. Preflight refuses before
+amendment and passes after; exact retry preserves state bytes. The trial is
+mechanical fixture evidence only, with no source writes or queue credit.
+Tests cover target identity, exact drops, explicit authority, stale evidence,
+conflicts, chained decisions, retry/failure persistence, concurrent drift and
+application. Required checks pass in tmp/checks/amend-links1/.
+
+Next practical use: prepare run37 (bm-quest-07), using the helper if research
+requires an exact-link exception. Explicit registration remains for text
+amendments and other advanced evidence; launch and bookkeeping remain pending.
+
+Checkpoint: all 188 tests pass, including 17 behavioral amendment tests.
+The application integration test exposed an unsupported Book exception;
+narrowing the helper to dialogue resolved it without changing application.
+Tests also confirm live vocabulary, accents and word boundaries. Required
+checks pass with no stale inputs; no translations changed.

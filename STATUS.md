@@ -9,6 +9,17 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Exact-link registration is implemented as `run-state amend-links` (DECISIONS 98).
+It records an explicit target/link decision against unchanged reviewed text,
+checks the actual dropped-topic set and requires declared source evidence or
+owner authorization. Fresh review, current-parent and atomic-save checks retain
+exact retries. Books are excluded because they do not use dialogue hyperlinks.
+All 188 tests and required checks pass (`tmp/amend-links-tests.log`,
+`tmp/checks/amend-links1/`). The fresh structural trial
+in `tmp/runs/link-amendment-trial1/` fails preflight before its amendment, passes
+afterward and retries without changing state bytes. It applies nothing and earns
+no unit credit. Next practical trial: run37, `bm-quest-07`.
+
 Direct-result registration is implemented as `run-state record` (DECISIONS96).
 Ordinary writer/verifier results no longer need handwritten specs; verification
 names the exact writer event reviewed. Existing validation, conflicts and
@@ -128,12 +139,12 @@ requires fresh writing and verification for both chunks. All 150 tests and
 required checks pass (`tmp/checks/companion-preparation2/`).
 Run 34 then used this companion path for four related records in fresh
 translation work, with matching review/application/check evidence.
-Ordinary direct result registration now uses `run-state record`; explicit
-specs remain for amendments and superseding attempts (DECISIONS 96).
+Ordinary direct result registration uses `run-state record` (DECISIONS 96).
+Exact-link decisions for unchanged reviewed dialogue use `run-state amend-links`
+(DECISIONS 98); explicit specs remain for text amendments and superseding attempts.
 Launch/bookkeeping automation remains pending. Next translation:
-`bm-quest-07`. Run 36 completed actual direct-result registration; the next
-recommended infrastructure increment is an exact-link amendment helper,
-replacing the remaining per-run spec wrapper while preserving explicit evidence.
+`bm-quest-07`. Run 36 completed actual direct-result registration, and the
+remaining exact-link spec wrapper now has a supported command.
 Older source/rule-bound receipts retain their original snapshots;
 the tooling change does not authorize reapplying completed runs.
 The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
@@ -159,6 +170,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-11 | exact-link decisions for unchanged reviewed dialogue; fresh parent, exact drops, authority and idempotent retries; 188 tests and all checks pass | | | | | (this commit) |
 | infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | bc26ab5f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
 | infra-9 | explicit source-extracted companions during fresh preparation; 150 tests and all checks pass; run33 preparation-only replay | | | | | bf0327ef |
@@ -198,7 +210,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 33 | Bloodmoon bm-quest-03 plus one Ristaag invitation twin; DECISIONS 91; all checks clean | 1 | 29 | 0 | 0 | 5de79cbf |
 | 34 | Bloodmoon bm-quest-04 plus four dialogue twins; DECISIONS 93; all checks clean | 1 | 27 | 0 | 0 | 11c3afc1 |
 | 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | 0db1721a |
-| 36 | Bloodmoon bm-quest-06 plus one curse journal companion; DECISIONS 97; all checks clean | 1 | 30 | 4 | 0 | (this commit) |
+| 36 | Bloodmoon bm-quest-06 plus one curse journal companion; DECISIONS 97; all checks clean | 1 | 30 | 4 | 0 | 764a0f9b |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |

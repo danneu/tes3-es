@@ -243,7 +243,13 @@ run identity without a handwritten spec. Verifiers additionally require
 `--parent WRITER_EVENT_ID --report REPORT_JSON`, naming the actual writer
 event reviewed. It refuses stale/historical runs and superseded parents, uses
 the existing validator and atomic save, and preserves identical retries.
-Explicit `register` remains the path for amendments and superseding attempts.
+`run-state amend-links --parent EVENT --type DialogueInfo --id ID --topic TOPIC
+--link LINK --reason TEXT --origin TEXT --evidence REFERENCE --source-settled`
+records an exact link decision for unchanged reviewed text. Use
+`--owner-authorization TEXT` instead of `--source-settled` when the decision
+required owner approval. It checks the complete actual dropped-topic set and
+requires a fresh completed review; it does not infer that a link is accidental.
+Explicit `register` remains the path for text amendments and superseding attempts.
 Claude collection snapshots can also be imported into explicitly historical
 runs. Neither registration nor a review-complete report applies translations.
 See [the version 1 format and examples](docs/run-state.md) for direct result
