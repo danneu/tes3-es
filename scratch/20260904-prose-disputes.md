@@ -2640,3 +2640,271 @@ Owner calls:
    the better orthography but needs a scripted pass over some sixty occurrences
    and a proper-nouns row, and would sit oddly beside "la colección del museo",
    where the English is lower case too.
+
+## Run 29 (tr-topic-25..48, Tribunal generic topics): 23 disputed
+
+Decided by the reviewer. Writer kept in three, verifier taken in seventeen, a
+third rendering in three. Writer and verifier were both Opus. Five of the
+disputes are the same question -- a topic id that only entered the Spanish
+through an upstream mistranslation, or a topic whose Dialogue record is
+DELETED -- and they are settled once, below, by the speaker test of
+DECISIONS 67(4), 76(5) and 77(6) extended one step.
+
+- 8796260511779828169 [Hermandad Oscura] "Su brazo llega lejos y sus métodos son
+  de lo más depurados.": verifier. Both readings fix the upstream's wrong
+  "sutiles", but "método depurado" is the collocation Spanish gives a method
+  ("técnica depurada"), where "afinar" belongs to instruments; Barenziah's
+  register carries the intensifier without strain.
+- 15323271032745521561 [Helseth] "busca transformar ... muchos dunmer prefieren
+  el viejo sistema": verifier, twice on fidelity. "is trying to transform" is an
+  attempt, which "busca" keeps and "quiere" turns into a wish; and "many Dunmer
+  prefer" is a plain present, where the writer's "siguen prefiriendo" adds a
+  durative and a "still" the English does not say (brief, Fidelity).
+- 2008260602080810844 and its twin 407016172065431206 [juego de conchas] "Uy,
+  qué lástima, %PCRace. No es esa. Lo siento, más suerte para la próxima.
+  Avísame si quieres echar otra partida al juego de conchas.": a third rendering.
+  The protected "eres el Elegido" is in the Spanish only because upstream read
+  "That's not the one" (the shell the player picked) as "Tú no eres el elegido",
+  and the speaker test kills the link anyway: the topic is answered by almalexia
+  alone (src/Espanol - Tribunal/22_Dialogue/0751_eres_el_Elegido.json), and Galms
+  Seles is a street hustler. With the link gone there is nothing to pay for the
+  writer's invented "el elegido de la suerte", which the brief forbids outright
+  ("Do not invent content"). The tail follows the "saber" ruling below.
+- 10270813736784515 [Hloggar el Sangriento] "Como tantos patanes nórdicos":
+  verifier. "nords" is an anglicism, GUIDELINES lowercase and Spanish-ize race
+  demonyms, and the batch itself says "nórdico" in 16707243391960429068. The
+  protected topic "Nords" is marked DELETED in
+  src/Espanol - Morrowind/31_Dialogue/3585_Nords.json, so there is no link to
+  lose: a deleted topic is the limit case of the speaker test, since no speaker
+  at all answers it.
+- 32218323421982720748 [juego de conchas] "... Si quieres probar suerte en otro
+  juego de conchas, avísame.": verifier, and the whole shell-game family with it.
+  The topic "saber" is DELETED too
+  (src/Espanol - Morrowind/31_Dialogue/3565_saber.json), so brief rule 9
+  ("hazme/déjame saber" -> "avísame") applies with nothing on the other side. Six
+  records of Galms Seles now read one way: the three "you got lucky" twins
+  (32218323421982720748, 14892142301498921342, 8086198031651720636), the two "too
+  bad" twins above, and 4032322352203425689, whose tail becomes "solo tienes que
+  avisarme".
+- 282024324343912643 [Marena Gilnith] "¿A las mujeres les gusta este tipo de
+  cosas?": verifier. Same shape as the shell game: the protected "trabajos" is in
+  the Spanish only because upstream turned "And... this works, you say?" into
+  "¿de qué trabajos, hablas?". Here the speaker test does not kill the link (the
+  topic has a generic unfiltered info, so Fons Beren does answer it), but the
+  link is still spurious -- it points a Mournhold matchmaking line at the
+  Vvardenfell Thieves Guild job board -- and keeping it costs invented content
+  ("que uno se tome esos trabajos"). A protected phrase born of a mistranslation
+  does not outrank the English.
+- 14267272072359516930 [Maza de la Difamación] "¿Qué? ¿Cómo es que tienes esto?
+  ¡Eso forma parte de la colección del museo! ¡GUARDIAS!": writer, a no-op
+  against DECISIONS 77(1). That entry fixed "tienes esto" for the first deictic
+  and "Eso" for the second, and this is the present-tense sibling 77 set aside,
+  so it takes the same shape with "forma".
+- 20977231672435519695 [mensaje] "Su escondite está en Viejo Mournhold,
+  Alcantarillado del Templo Oeste.": writer. Variner is giving directions, and the
+  English gives the cell name as the player will read it on the banner ("Old
+  Mournhold, Temple Sewers West"); the comma is the English's own, not a
+  mispunctuated colon. The journal's naturalized "al oeste de las alcantarillas
+  del Templo" is prose about the place, which is a different job.
+- 1942810023178430634 [Mournhold] "Almalexia, uno de los tres dioses vivientes de
+  Morrowind": verifier. Run 28 settled the parallel line 1629530673227419863 as
+  "Almalexia es uno de los dioses que los dunmer adoran"; one Almalexia, one
+  agreement. The partitive takes the gender of the group noun here because the
+  group noun is what the sentence is counting.
+- 87468655999529636 and its twin 28972463572782604 [muerte del rey Llethan] "No
+  sé si dirían lo mismo en la Mansión Llethan.": verifier. "I'm not sure that's
+  what they'd say" is a hedge in the conditional and the whole point of the line
+  is that the speaker will not say it out loud; "Dudo que digan" makes the
+  accusation the English refuses to make. Both records are in the run and were
+  aligned.
+- 9448276451597316088 [mujeres] "Creo que ya demostré que tenía razón.":
+  verifier. "I think I've proved I'm right" has a first-person agent claiming the
+  credit, and Sunel Hlas has just been told to rethink his opinions; the writer's
+  impersonal "quedó demostrado" deletes the agent, which is the brief's rule 3
+  read backwards.
+- 1745721982054324559 [nos estamos preparando] "una multitud de daedra andará
+  libre por este mundo": verifier. No English exists for this record in
+  aligned.tsv or tmp/en, so fidelity is owed to the Spanish that is there, and
+  "hordas" adds a violence the source may not have. The writer's other change,
+  invariable masculine "los daedra", is verified in the corpus and stands.
+- 28565200813134318309 [pequeño secreto] "la Pandilla del dardo negro": writer.
+  Same shape as run 24's "distrito de Vvardenfell": no row in
+  scratch/20260904-proper-nouns.tsv covers the gang, the corpus writes it lower
+  case in 31 of 32 occurrences, the dart it is named after is the common noun
+  "dardo negro" in 09_Weapon.json, and the topic label keeps its capitals because
+  linking is case-insensitive. DECISIONS 30/46 lowercase it until a proper-noun
+  row says otherwise.
+- 27939291683171218575 [poción de curar enfermedad] "... Solo avísame cuando la
+  hayas entregado.": a third rendering. The verifier is right that "quiero saber
+  cuando" is left without an object, but the repair is not a clitic: "saber" is a
+  DELETED topic, so brief rule 9 applies and "Just let me know when you've
+  delivered it" is "Solo avísame cuando la hayas entregado". The protected "tarea"
+  survives. The twin 28679164531935031508 is already in src with the old wording
+  and is swept below.
+- 2143116411106828903 [reina madre] "Una mujer admirable, nuestra madre.":
+  verifier, and the English settles it. aligned.tsv has no row, but
+  tmp/en/Tribunal.json INFO 1341234317010034 (topic "Queen Mother", King Hlaalu
+  Helseth) reads "An amazing woman, our mother." -- Helseth's majestic plural,
+  the same one that closes the line with "a valuable asset to us".
+- 14278153283070221063 and 10759292952041024403 [Rompecráneos, Rompehechizos]
+  "¿Qué? ¿Cómo es que tienes esto? ¡Eso formaba parte de la colección del museo!
+  ¡GUARDIAS!": verifier, both. DECISIONS 77(1) fixed this line for all twenty
+  records with "tienes esto"; a marginal deictic improvement in two of them would
+  split a family that was settled one run ago.
+- 220725735686512751 [transporte a Mournhold] "Eso es de lo más irregular. ...
+  Les preocupa un poco la plaga. ¿Qué motivo tienes para ir a la ciudad?":
+  verifier. The sibling 3257112214972510846 is the same English plus one sentence,
+  is already in src from an earlier run, and reads exactly this; one speaker, one
+  scene, one wording.
+- 17132252272294027848 [vuelves por otra ronda] "Ah... eso sí que sssssienta
+  bien..... *hipo*": a third rendering, and it costs nothing. The dispute was
+  whether Holmar's drawl or the sense of "that hits the ssssspot" survives;
+  "sentar bien" is the Spanish idiom for it and puts the drawn-out s on the same
+  consonant the English draws out, so both survive. One spell-allow row.
+- 44150071766112894 [Trels Varis] "Ese soy yo.": verifier. Run 28 already ruled
+  this exact English for 260426929143839406 (Fons Beren): "Ese soy yo." is the
+  plain Mexican answer when someone has just said your name. Two of the eight
+  twins already read it, and the family is swept below.
+- 3845237052044931338 [plaga] "uno que otro santuario": verifier. The varieties
+  disagree and GUIDELINES make Mexican usage the tie-breaker; "algún que otro" is
+  peninsular, and its 12 corpus occurrences are all inherited text, which
+  GUIDELINES say settle nothing.
+- 1678179142409630915 [últimos rumores] "Estos forasteros llegan aquí": verifier,
+  and it improves the linking rather than damaging it. The English (candidate
+  362626263324774509) says "These outlanders come in here", so DECISIONS 65 gives
+  "forasteros"; the protected "extranjeros" is the topic for English "foreigners"
+  and is a link the upstream created by using the wrong term. "forasteros"
+  contains the live topic id "forastero"
+  (src/Espanol - Morrowind/31_Dialogue/3021_forastero.json), so the line trades a
+  wrong link for the right one.
+- 40712078102226411 [últimos rumores] "Suena como si alguien estuviera moviendo
+  muebles.": verifier. The twin 2066032727891817393 has already been through the
+  pass and reads this; "suena como si" is ordinary Spanish, not a calque worth
+  splitting an identical-English rumor pair over. (Contrast run 28's Denegor
+  ruling, where the twins were untouched upstream.)
+
+Workflow corrections with cross-record consequences:
+
+- 14464590144121358 [Rompehechizos] was corrected back to "vendido al Museo",
+  which reverses DECISIONS 77(10): the elliptical "el Museo" stays lower case for
+  now, and run 28 ruled the same way on 25506602952810386. The record now reads
+  "Sí, y te agradecemos mucho que lo hayas vendido al museo." Two more records of
+  this run carried the capital and were harmonized: 6202160021480926108
+  (tr-topic-35, "que al museo le pueda interesar"; the sentence-initial "El
+  Museo" keeps its capital as the first word) and 272955106252622729
+  (tr-topic-42, "robarle al museo"; "Museo de los Artefactos" keeps its capitals,
+  it is the full name and a cell name).
+- 149038239734821271 [Túnica del Liche] was corrected from "lich" to the
+  project's "liche". Its twin 69985521534928261 was applied in run 27 and still
+  says "un lich" twice; swept below.
+- 926025994817011098 [Marena Gilnith] "Soy yo." was a no-op in tr-topic-30 and is
+  a twin of the "That's me." family settled above; it is female, so the record now
+  reads "Esa soy yo."
+- 40071989683323455 [Dwemer table set] was corrected to "la vajilla de los
+  dwemer", matching 26345184372301521199. Self-contained, but it fixes a term;
+  a glossary row is listed below.
+
+Sweeps recommended:
+
+1. The "let me know when you've delivered it" twin, 1 record outside the run.
+   DialogueInfo 28679164531935031508,
+   src/Espanol - Tribunal/22_Dialogue/0631_poci_n_de_curar_enfermedad.json. Old
+   tail: "Solo quiero saber cuando la hayas entregado." New tail: "Solo avísame
+   cuando la hayas entregado." (Rest of the record is already identical to the
+   ruled text.)
+2. "That's me.", 5 records outside the run, all applied in earlier mw-topic runs.
+   Old: "Soy yo." New: "Ese soy yo." for DialogueInfo 12747321832750413845
+   (src/Espanol - Morrowind/31_Dialogue/1779_Cassius_Olcinius.json),
+   1938012754189574957 (3219_Reeh-Jah.json), 454720291152571840
+   (2515_Ralen_Tilvur.json), 8468424990031315 (1903_Rufinus_Alleius.json); "Esa
+   soy yo." for 141361074765764245 (1645_Helende_la_Grande.json, female). The
+   Bloodmoon pair 214809897483119958 and 25361599782926936 already read the ruled
+   text.
+3. "liche", 1 record outside the run. DialogueInfo 69985521534928261,
+   src/Espanol - Tribunal/22_Dialogue/0747_T_nica_del_Liche.json: "se la
+   arrancaron a un lich al derrotarlo" -> "a un liche", "el poder de un lich" ->
+   "de un liche". (The other record in that file is untouched upstream and belongs
+   to whichever run extracts it.)
+4. No sweep for the elliptical "museo": DECISIONS 77(10) holds it lower case and
+   the corpus already is, roughly five to one. No sweep for "Pandilla del dardo
+   negro": the corpus is already lower case in 31 of 32 occurrences. No sweep for
+   "algún que otro": a variety-lexicon row (below) will surface its 12 occurrences
+   in `just variety` when their own runs reach them.
+
+Forced applies needed (every FAIL below is a deliberate dead-link drop):
+
+- tr-topic-26.000: 7 records. "saber" is DELETED (32218323421982720748,
+  14892142301498921342, 8086198031651720636, 2008260602080810844,
+  407016172065431206, 4032322352203425689); "eres el Elegido" fails the speaker
+  test and "saber" is deleted (2008260602080810844, 407016172065431206); "Nords"
+  is DELETED (10270813736784515).
+- tr-topic-30.000: 1 record (282024324343912643), the "trabajos" link the upstream
+  mistranslation created.
+- tr-topic-37.000: 1 record (27939291683171218575), the DELETED "saber".
+- tr-topic-45.000: 1 record (1678179142409630915), "extranjeros" traded for the
+  correct "forastero" link.
+
+Every other unit of the run dry-runs clean.
+
+Multi-record decisions (candidate DECISIONS material):
+
+1. A topic whose Dialogue record is marked DELETED carries no link, and the
+   protect check's failure on it is noise. "saber"
+   (src/Espanol - Morrowind/31_Dialogue/3565_saber.json) and "Nords"
+   (3585_Nords.json) are both DELETED, so brief rule 9's "avísame" and the
+   demonym "nórdicos" apply with nothing on the other side. This is the limit
+   case of the speaker test of DECISIONS 67(4), 76(5) and 77(6): no speaker
+   answers a topic that does not exist. Eight records in the run, one swept.
+2. A protected phrase that entered the Spanish only through an upstream
+   mistranslation does not outrank the English, even when the topic is live and
+   the speaker can answer it. Keeping such a phrase costs invented content, which
+   the brief forbids. Three cases, four records: "eres el Elegido" in Galms Seles'
+   shell game (also dead by the speaker test), "trabajos" in Fons Beren's line,
+   "extranjeros" for "outlanders" in the Balmora rumor -- the last one trading a
+   wrong link for the right one, since "forasteros" contains the topic id
+   "forastero".
+3. Galms Seles' shell game is one family: "Let me know if you want to..." is
+   "Avísame si quieres..." / "..., avísame" in all six records.
+4. "That's me." is "Ese soy yo." / "Esa soy yo.", gender from the speaker, in all
+   nine records. Extends run 28's ruling on 260426929143839406 to the family; five
+   swept.
+5. The elliptical "el Museo" stays lower case (DECISIONS 77(10)); three records of
+   this run were harmonized, one of them against a correction that had restored
+   the capital. "Museo de los Artefactos" keeps its capitals: it is the full name
+   and a cell name.
+6. "algún que otro" is peninsular; the Mexican and neutral form is "uno que otro"
+   (GUIDELINES tie-break). One record here, a variety-lexicon row for the other
+   twelve.
+7. The museum-GUARDS line keeps the deictics DECISIONS 77(1) fixed ("¿Cómo es que
+   tienes esto? ... ¡Eso formaba parte...") in the past-tense family and in the
+   present-tense sibling ("¡Eso forma parte..."). Three records here.
+8. "Pandilla del dardo negro" stays lower case: no proper-nouns row, the weapon it
+   is named after is a common noun, and the topic label keeps its own capitals
+   because linking is case-insensitive (run 24's "distrito de Vvardenfell" shape).
+
+Glossary / prose-ok / spell-allow rows:
+
+- spell-allow: "sssssienta" (Holmar's drunk drawl, 17132252272294027848).
+- variety-lexicon.tsv: "algún que otro" -> "uno que otro" (12 occurrences left in
+  src, all inherited).
+- glossary: "Dwemer table set -> vajilla de los dwemer" (from the run's own
+  correction to 40071989683323455; the corpus already says "vajilla dwemer" in
+  26345184372301521199). No other new terms: "forastero", "liche" and "el museo"
+  are all already decided.
+- prose-ok: no rows.
+
+Owner calls:
+
+1. Should scripts/protect.py skip topics whose Dialogue record is DELETED?
+   Recommendation: yes. Nine of this run's eleven forced records are only forced
+   because "saber" and "Nords" are dead topics the checker still guards, and every
+   future run that meets "hazme saber" will pay the same toll. Rejected:
+   leaving protect.py alone and forcing each unit by hand, which works but hides
+   the real dead-link drops (the speaker-test ones) among the noise.
+2. The elliptical "el Museo" for the Museum of Artifacts, re-raised from
+   DECISIONS 77(10) because this run's own agents split three ways on it.
+   Recommendation: keep it lower case, as ruled, and close the question with a
+   line in DECISIONS so it stops coming back. Rejected: capitalizing the short
+   form corpus-wide, which is the better orthography but needs a scripted pass
+   over some sixty occurrences and a proper-nouns row, and reads oddly beside "la
+   colección del museo", where the English is lower case too.

@@ -12,13 +12,14 @@ commit as the work. Plain ASCII except Spanish text.
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is being
 rewritten unit by unit against `scratch/20260904-prose-brief.md`. The
 Morrowind dialogue is done (runs 1-25; ROADMAP item ticked). Next is
-Tribunal: `tr-quest` 1..48 and `tr-topic` 1..24 are done (runs 26-28); left are
-`tr-topic` 25..48, `tr-greeting` 1..7 and `tr-journal` 1..13 (`tr-voice` is optional).
+Tribunal: `tr-quest` 1..48 and `tr-topic` 1..48 are done (runs 26-29); left are
+`tr-greeting` 1..7 and `tr-journal` 1..13 in one run (`tr-voice` is optional).
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    sh scripts/pass6/make_units.sh tr-topic 25 48 2  # re-extract fresh units, dedupe twins, print the chunk list
+    sh scripts/pass6/make_units.sh tr-greeting 1 7 2  # re-extract fresh units, dedupe twins, print the chunk list
+    sh scripts/pass6/make_units.sh tr-journal 1 13 2  # second family of the same run
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -55,7 +56,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 25 | persuasion mw-persuasion-01..16 | 16 | 445 | 11 | 3 | 2667fadc |
 | 26 | Tribunal quests tr-quest-01..24 | 24 | 624 | 47 | 19 | ff27c3e7 |
 | 27 | Tribunal quests tr-quest-25..48 | 24 | 539 | 29 | 15 | 1eab773b |
-| 28 | Tribunal topics tr-topic-01..24 | 24 | 677 | 48 | 24 | (next commit fills) |
+| 28 | Tribunal topics tr-topic-01..24 | 24 | 677 | 48 | 24 | 19883e51 |
+| 29 | Tribunal topics tr-topic-25..48 | 24 | 687 | 47 | 23 | (next commit fills) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -73,7 +75,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Tribunal dialogue and journals: `tr-topic-25..48` (one run), `tr-greeting-01..07` and `tr-journal-01..13` (one run).
+1. Tribunal greetings and journals: `tr-greeting-01..07` and `tr-journal-01..13` (one run); then tick the ROADMAP Tribunal item.
 4. Bloodmoon dialogue and journals (`bm-`).
 5. Correccion Quests journals.
 6. Books, one book per unit, Opus writer (see the book items below).
@@ -110,11 +112,12 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 ## Open owner calls
 
-- The elliptical "el Museo" (Museum of Artifacts) is lower case in the
-  corpus about five to one. Recommendation: leave it lower case (DECISIONS
-  77(10)). Rejected: capitalizing the short form wherever it stands for the
-  institution, which needs a scripted pass over some sixty records and a
-  proper-nouns row, and sits oddly beside "la colección del museo".
+- Should `scripts/protect.py` skip topics whose Dialogue record is DELETED
+  ("saber", "Nords")? Recommendation: yes; nine of run 29's eleven forced
+  records were forced only by dead topics, and every future "hazme saber"
+  pays the same toll (DECISIONS 78(1)). Rejected: forcing each unit by
+  hand, which hides the real speaker-test drops among the noise.
+
 
 - Topic id "vampiro de ceniza" is singular; the English prose is always
   plural, and the English id "ash vampire" links inside "ash vampires",
