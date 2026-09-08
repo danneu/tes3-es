@@ -333,7 +333,7 @@ scoped aligned inputs, provided I3 and existing core workflows hold.
 
 ## Follow Up
 
-- Reconcile the eight Bloodmoon journal copies newly exposed by alignment:
+- [x] Reconcile the eight Bloodmoon journal copies newly exposed by alignment:
   `IC1_marshmerrow` (2195331325174726805), `IC1_marshmerrow_not`
   (7891530923761633), `TG_SS_Generosity1` (22149270561687231907),
   `FG_CorprusStalker` (2316957401654018674), `town_Sadrith`
@@ -341,3 +341,6 @@ scoped aligned inputs, provided I3 and existing core workflows hold.
   `TG_EbonyStaff` (28910141323145632302), and `MG_StaffMagnus`
   (43052027399275971). `just lint` identifies their exact files and nine
   term divergences; use `just ctx DialogueInfo <id>` before changing them.
+  Completed 2026-09-08 after owner approval: the eight Bloodmoon titles now
+  match their live Tribunal copies. Deleted Correccion Quests copies remain
+  untouched; term definitions and matching rules are unchanged (DECISIONS 81).

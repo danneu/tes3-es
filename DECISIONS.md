@@ -609,3 +609,22 @@ used allowances and 33 stale allowances. No translation changes in this step.
 open for sense selection and broader explicit matching, not the disproved
 claim that Construct currently matches inside constructed.
 Status: applied.
+
+## 81. Reconcile the exposed Bloodmoon journal-title copies (2026-09-08)
+
+Context: provenance-aware alignment exposed nine term findings in eight live
+Bloodmoon journal titles that previously disappeared behind other plugin
+copies. The owner approved the established Spanish terms after reviewing
+the English, old wording and recommended forms.
+Decision: apply pantanera, Medallón de Hlervu, acechador, portal, ladrón
+maestro, bastón and bastón de Magnus to these titles. Each Bloodmoon title
+now agrees with its live Tribunal counterpart, following entry 11.
+"Gateway Ghost" is "El fantasma del portal", not a ghostly entrance.
+The two Marshmerrow titles share "Culto Imperial: Recogiendo pantanera".
+Consequences: one text field in each of IC1_marshmerrow,
+IC1_marshmerrow_not, TG_SS_Generosity1, FG_CorprusStalker, town_Sadrith,
+FG_BigBosses, TG_EbonyStaff and MG_StaffMagnus is corrected. The corresponding
+old Correccion Quests records are DELETED and remain untouched. No record,
+topic or cell identifiers change. This applies the existing term definitions;
+it does not change matching rules or add exceptions.
+Status: applied.

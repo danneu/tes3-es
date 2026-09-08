@@ -215,6 +215,9 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Fix the 421 prose glossary divergences: 684 by the time the
       checker matched across line breaks; 4 left (glass, DECISIONS 50),
       238 sense splits recorded in `prose-ok.tsv`
+- [x] Reconcile the eight Bloodmoon journal-title copies exposed by
+      provenance-aware alignment: nine term findings resolved using the
+      approved terms and live Tribunal copies (DECISIONS 81)
 - [x] Main quest dialogue (Morrowind): 81 units in six workflow runs,
       about 2200 records; disputes and the rules they taught in
       `scratch/20260904-prose-disputes.md` (DECISIONS 51, 52)

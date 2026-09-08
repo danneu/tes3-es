@@ -37,7 +37,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-2 | structured term store: scoped JSON authority, lookup, exact exceptions, audited migration and safe name fixes; no translation edits | | | | | (this commit) |
+| terms-follow-up | reconcile eight Bloodmoon journal titles with approved terms and live Tribunal copies (DECISIONS 81); lint/typecheck/spell 0, build clean | | | 8 | 0 | (this commit) |
+| infra-2 | structured term store: scoped JSON authority, lookup, exact exceptions, audited migration and safe name fixes; no translation edits | | | | | 04dcc4ee |
 | infra-1 | structured term store: field provenance and scoped identity | | | | | e1093d1b |
 | 1 | main quest mw-mq-01..14 | 14 | | | | beb71769 |
 | 2 | main quest mw-mq-15..28 | 14 | | | | 973ec294 |
@@ -77,11 +78,6 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-0. Reconcile nine prose term findings in eight Bloodmoon journal copies
-   (listed in the structured term-store plan's Follow Up). The infrastructure
-   migration is complete and left translations unchanged; name divergences
-   remain 0. Use `just term` for the settled choice and `just ctx` for each
-   record before editing. Broader sense matching stays in TODO item 2.
 1. Tribunal greetings and journals: `tr-greeting-01..07` and `tr-journal-01..13` (one run); then tick the ROADMAP Tribunal item.
 4. Bloodmoon dialogue and journals (`bm-`).
 5. Correccion Quests journals.
