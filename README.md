@@ -237,6 +237,13 @@ For project-owned run state shared between Claude and direct agent work:
 
 Registration records exact content bindings and preserves attempts; status
 reports missing work, conflicts, unresolved decisions and stale evidence.
+For ordinary direct results, `run-state record --role writer|verifier --chunk
+PATH --output PATH --origin TEXT --evidence REFERENCE` derives hashes and the
+run identity without a handwritten spec. Verifiers additionally require
+`--parent WRITER_EVENT_ID --report REPORT_JSON`, naming the actual writer
+event reviewed. It refuses stale/historical runs and superseded parents, uses
+the existing validator and atomic save, and preserves identical retries.
+Explicit `register` remains the path for amendments and superseding attempts.
 Claude collection snapshots can also be imported into explicitly historical
 runs. Neither registration nor a review-complete report applies translations.
 See [the version 1 format and examples](docs/run-state.md) for direct result

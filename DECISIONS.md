@@ -1023,3 +1023,30 @@ is allowed only for this reviewed final text: that unrelated topic has one
 Blatta Hateria response1729619450435728325, gated by A2_4_MiloGone>=20.
 Tharsten has no response to it. The exact-link amendment handles the correction
 without a general force flag, topic rename or manual source edit.
+
+## 96. Ordinary direct-result registration without handwritten specs (2026-09-08)
+
+Context: runs 31-35 used per-run Python to assemble run identities, input/output
+hashes and verifier parent IDs. The owner authorized the next infrastructure
+increment after run 35. Existing shared state remains the evidence authority.
+
+Decision: add run-state record for ordinary writer/verifier results. Derive
+identity and input hashes from saved state, hash the actual output, and pass
+through the existing validator and atomic state save. A verifier must explicitly
+name the writer event it reviewed and supply its classification report. Never
+infer the newest writer or invent a review. Origin and research references are
+required; these references remain narrative evidence, while the report content
+is embedded in the event. The caller asserts the work covered the bound inputs.
+
+Reject stale inputs and active outputs, historical runs, foreign or superseded
+parents, and invalid role arguments. Recheck freshness before publishing under
+the existing lock. Identical retries retain the same event; distinct results
+remain conflicts. Explicit register specs remain available for amendments,
+exact links, historical work and superseding attempts. No format change,
+source application, model launch or automatic bookkeeping is introduced.
+
+The live preparation-only trial registered an unchanged mechanical writer
+output for the already-completed bm-quest-05, then correctly reported missing
+verification. It gives no unit credit or application authorization. This trial
+also exposed run-state's old just argument interpolation: the recipe now passes
+positional arguments intact, including spaces, apostrophes and punctuation.

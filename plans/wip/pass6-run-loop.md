@@ -379,3 +379,25 @@ Direct result registration still uses a per-run typed Python wrapper for output
 hashes, parent IDs and report binding. A supported registration helper is the
 next recommended infrastructure increment; launch and editorial bookkeeping
 remain separate unfinished work.
+
+## Direct result registration helper (2026-09-08)
+
+Add run-state record for ordinary writer/verifier results, sharing existing
+validation and atomic persistence. Derive hashes from saved inputs and current
+output; require an explicit writer event for verification, plus origin,
+research references and classification report. Do not infer review, resolve
+conflicts or extend scope. Refuse stale/historical evidence and superseded or
+foreign parents; keep explicit specs for amendments and superseding attempts.
+Research references retain their existing narrative-evidence limitations.
+
+The actual just recipe must preserve argument boundaries. A fresh mechanical
+trial of already-completed bm-quest-05 registers writer evidence and correctly
+stops at missing verification, with no application or queue credit. Tests cover
+ordinary handoff, retries, stale inputs/outputs, concurrent source drift,
+conflicts, report/target validation and real just forwarding. Required project
+checks complete the stopping point. Launch and automatic bookkeeping remain.
+
+Checkpoint: all 171 tests pass, including 15 direct-registration fixtures.
+Required lint/typecheck/build/spell/variety checks pass in
+tmp/checks/direct-record1/. The live trial retains one writer event after retry
+and reports missing verification. No source or queue unit changed.

@@ -38,6 +38,42 @@ version; editing a prior output in place makes its evidence stale.
 
 ## Record direct work
 
+For ordinary direct writer and verifier results, use `record` after the work
+is complete. It derives the run identity and input hash from saved state,
+hashes the actual output, and uses the same registration validator and atomic
+save as an explicit spec:
+
+```sh
+just run-state --state tmp/runs/run36/state.json record --role writer \
+  --chunk tmp/runs/run36/batches/bm-quest-06.000.json \
+  --output tmp/runs/run36/batches/bm-quest-06.000.out.json \
+  --origin 'Direct Codex writer' --evidence tmp/runs/run36/writer-research.md
+# Keep the printed writer event ID for the verifier's assignment.
+just run-state --state tmp/runs/run36/state.json record --role verifier \
+  --chunk tmp/runs/run36/batches/bm-quest-06.000.json \
+  --parent WRITER_EVENT_ID \
+  --output tmp/runs/run36/batches/bm-quest-06.000.verified.json \
+  --report tmp/runs/run36/bm-quest-06.000.verifier-report.json \
+  --origin 'Independent Codex verifier' --evidence tmp/runs/run36/verifier-research.md
+```
+
+The verifier must name the exact writer event it actually reviewed. The helper
+does not select the latest writer, infer approval, or prove that an agent read
+the bound content. Assign work against the saved chunk or writer event first;
+registration records the caller's assertion that this is the completed work.
+Writer results forbid parent/report arguments; verifier results require both.
+The report has the accepted/corrected/disputed shape below. The evidence option
+is required and repeatable; references are narrative evidence, not independently
+hashed research attachments. Report content is embedded in the saved event.
+
+Paths resolve from the state's repository root. The helper refuses historical
+runs, stale inputs/evidence, and foreign or superseded writer parents. It
+rechecks freshness and output content before saving under the existing state
+lock. Identical retries return the same event ID. Different results remain
+visible conflicts; use explicit `register` specs for superseding attempts,
+amendments, link decisions and historical evidence. No source, queue, model
+launch or application work occurs. The explicit interface remains available:
+
 Before doing a task, read status and the applicable brief and guidelines.
 Use the input hash recorded in state; record the hash of the exact output
 after writing it. A writer specification looks like this:

@@ -355,7 +355,7 @@ def save(path, state):
             os.unlink(temporary)
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--state', type=Path, required=True)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -366,6 +366,14 @@ def main():
     init.add_argument('--run-id', required=True)
     reg = sub.add_parser('register')
     reg.add_argument('spec', type=Path)
+    direct = sub.add_parser('record', help='record ordinary direct writer/verifier work')
+    direct.add_argument('--role', choices=('writer', 'verifier'), required=True)
+    direct.add_argument('--chunk', type=Path, required=True)
+    direct.add_argument('--output', type=Path, required=True)
+    direct.add_argument('--origin', required=True)
+    direct.add_argument('--evidence', action='append', required=True)
+    direct.add_argument('--parent', help='exact writer event reviewed (verifier only)')
+    direct.add_argument('--report', type=Path, help='verifier report JSON')
     imp = sub.add_parser('import-claude')
     imp.add_argument('collection', type=Path)
     status = sub.add_parser('status')
@@ -396,6 +404,16 @@ def main():
                 state = load(args.state)
                 if args.command == 'register':
                     result = register(state, read(args.spec))
+                elif args.command == 'record':
+                    from record_result import build_spec, require_fresh
+                    spec = build_spec(state, chunk=args.chunk, role=args.role,
+                                      output=args.output, origin=args.origin,
+                                      evidence=args.evidence, parent=args.parent,
+                                      report_path=args.report)
+                    result = register(state, spec)
+                    require_fresh(state)
+                    require(not changed(next(e for e in state['events'] if e['id'] == result)['output']),
+                            'output changed during registration')
                 else:
                     import_claude(state, args.collection)
                     result = 'imported historical Claude evidence'

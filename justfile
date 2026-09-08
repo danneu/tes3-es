@@ -164,8 +164,9 @@ prepare-run +args:
     python3 scripts/pass6/prepare_run.py "$@"
 
 # Register and inspect shared review evidence without applying translations.
+[positional-arguments]
 run-state +args:
-    python3 scripts/pass6/run_state.py {{args}}
+    python3 scripts/pass6/run_state.py "$@"
 
 # Retain sequential check logs and validate required thresholds against a source basis.
 [positional-arguments]

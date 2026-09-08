@@ -28,6 +28,8 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Run state belongs to the project, with Claude Workflow and direct agent
       work supplying evidence through the same format. Preparation, Claude
       collection, and shared review registration/reporting are implemented;
+      `run-state record` now registers ordinary direct results without handwritten
+      specs, retaining explicit verifier parents and the same validator;
       reliable checks are implemented as `just run-checks`; launch,
       automatic bookkeeping and special application operations remain. `just
       apply-reviewed` preflights and applies reviewed dialogue/book text

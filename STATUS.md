@@ -9,6 +9,17 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Direct-result registration is implemented as `run-state record` (DECISIONS96).
+Ordinary writer/verifier results no longer need handwritten specs; verification
+names the exact writer event reviewed. Existing validation, conflicts and
+atomic persistence remain intact. The just recipe now preserves quoted
+arguments. All 171 tests and required checks pass (`tmp/record-result-tests.log`,
+`tmp/checks/direct-record1/`). The fresh mechanical trial in
+`tmp/runs/registration-trial1/` registers one unchanged writer result, retries
+idempotently and correctly reports missing verification. It applies nothing
+and earns no unit credit. Next practical trial: run36, `bm-quest-06`, using
+this helper for actual writing and independent review.
+
 Filename maintenance: 640 source filenames now preserve Spanish letters
 (DECISIONS 94). File contents and all four built plugins are byte-identical
 to the pre-rename versions; full ESP decode/split/join/rebuild also passed.
@@ -106,7 +117,9 @@ requires fresh writing and verification for both chunks. All 150 tests and
 required checks pass (`tmp/checks/companion-preparation2/`).
 Run 34 then used this companion path for four related records in fresh
 translation work, with matching review/application/check evidence.
-Result registration and launch/bookkeeping automation remain pending. Next translation:
+Ordinary direct result registration now uses `run-state record`; explicit
+specs remain for amendments and superseding attempts (DECISIONS 96).
+Launch/bookkeeping automation remains pending. Next translation:
 `bm-quest-06`. Older source/rule-bound receipts retain their original snapshots;
 the tooling change does not authorize reapplying completed runs.
 The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
@@ -132,6 +145,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | (this commit) |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
 | infra-9 | explicit source-extracted companions during fresh preparation; 150 tests and all checks pass; run33 preparation-only replay | | | | | bf0327ef |
 | infra-8 | preserve quoted ctx IDs and source paths; 139 tests and real NPC lookups pass; all checks pass (`tmp/checks/ctx-quoting1/`) | | | | | 5dd926fd |
@@ -169,7 +183,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 32 | Bloodmoon bm-quest-02; full-path trial, DECISIONS 90; all checks clean | 1 | 28 | 0 | 0 | 613f1f5c |
 | 33 | Bloodmoon bm-quest-03 plus one Ristaag invitation twin; DECISIONS 91; all checks clean | 1 | 29 | 0 | 0 | 5de79cbf |
 | 34 | Bloodmoon bm-quest-04 plus four dialogue twins; DECISIONS 93; all checks clean | 1 | 27 | 0 | 0 | 11c3afc1 |
-| 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | (this commit) |
+| 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | 0db1721a |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
