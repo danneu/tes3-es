@@ -4,6 +4,8 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -67,6 +69,30 @@ class ConsumersTest(unittest.TestCase):
         self.assertEqual(lookup("same", "second"), "Two")
         self.assertEqual(lookup("same", "missing"), "")
         self.assertIn("ambiguous", lookup("same", "first"))
+
+    @unittest.skipUnless(shutil.which('just'), 'just is required for the ctx recipe fixture')
+    def test_ctx_recipe_preserves_quoted_ids_and_source_paths(self) -> None:
+        repo = Path(__file__).resolve().parents[1]
+        plugin = self.root / 'plugin with spaces'
+        plugin.mkdir()
+        identifiers: list[str] = ['a spaced id', "reader's copy"]
+        records: list[dict[str, str]] = [
+            {'type': 'Book', 'id': identifier, 'name': 'Libro'} for identifier in identifiers]
+        source = plugin / 'books.json'
+        source.write_text(json.dumps(records))
+        self.table([{'type': 'Book', 'id': identifier, 'field': 'name', 'topic': '',
+                     'en': 'Book', 'es': 'Libro', 'es_sources': json.dumps([str(source)])}
+                    for identifier in identifiers])
+        for identifier in identifiers:
+            with self.subTest(identifier=identifier):
+                result = subprocess.run(
+                    ['just', '--justfile', str(repo / 'justfile'), '--set', 'tmp', str(self.root),
+                     'ctx', 'Book', identifier, '--full', '--no-twins', '--src', str(plugin)],
+                    cwd=repo, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn('== Book:' + identifier, result.stdout)
+                self.assertIn('en: Book', result.stdout)
+                self.assertIn('es: Libro', result.stdout)
 
     def test_ctx_prints_each_copy_with_its_own_english(self) -> None:
         plugin = self.root / "plugin"

@@ -96,9 +96,10 @@ en a b="":
 # Everything needed to judge one record: `just ctx [<type>] <id> [--full]`.
 # English, Spanish, speaker, topic, filters, journal, neighbours, twins and
 # the phrases a rewrite must keep. Builds tmp/aligned.tsv if it is missing.
+[positional-arguments]
 ctx *args:
     @[ -f "{{tmp}}/aligned.tsv" ] || just align
-    @python3 scripts/ctx.py "{{tmp}}/aligned.tsv" {{args}}
+    @python3 scripts/ctx.py "{{tmp}}/aligned.tsv" "$@"
 
 # List English names with more than one Spanish rendering (glossary candidates)
 glossary-candidates: align
