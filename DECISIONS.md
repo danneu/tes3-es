@@ -1199,3 +1199,44 @@ Consequences: all 25 targets independently accepted, no corrections or disputes;
 25 fields changed across 12 files. Both exact-link amendments use the supported
 helper on unchanged verified output, after preflight refused each drop in turn.
 All required checks and completion pass, with no other exceptions or warnings.
+
+## 100. Atomic alignment publication and context snapshots (2026-09-08)
+
+Context: run 37's expanded preparation overlapped an existing context reader.
+align.py truncated the live table and rewrote it in place; ctx encountered an
+incomplete row. The owner authorized atomic publication. Investigation also
+found that candidate sidecars were unbound and the twin cache used current path
+metadata even when its rows came from an earlier read.
+
+Decision: stage both UTF-8 outputs as temporary siblings, flush complete data
+and replace paths atomically, sidecar first and main table last. Preserve the
+mode of existing files and remove temporary files on handled failure. Parsing
+or staged-write failure preserves prior outputs. Main replacement failure
+preserves the prior table; the sidecar can already be newer. This is atomic
+per-file publication, not a two-file transaction or a power-loss durability
+guarantee. Concurrent source writes and alignment producers still need coordination.
+
+Each candidate row records its main table's SHA-256. ctx hashes and parses the
+same open-file snapshot, passes that identity to candidate lookup and omits the
+whole sidecar with a diagnostic if any binding differs. Empty sidecars contain
+no suggestions. Legacy unbound sidecars remain readable with an explicit warning.
+After interruption or competing publication, rerun alignment to restore matching
+candidates. No stale candidate is silently offered as belonging to a new table.
+
+Twin-cache identity includes the actual supplied context rows, including text,
+topics and provenance, rather than the current file path's timestamp/size.
+Cache publication is atomic too; a late old reader can replace the cache but
+cannot make its contents appear valid for different rows. Existing public row
+parsing behavior is retained through a shared stream parser. Remove the unused
+legacy candidate writer rather than leaving another direct-write path.
+
+Tests exercise visible complete snapshots, failure preservation, mismatched
+candidate omission, held old snapshots, legacy input and cache correctness.
+The live full-corpus publication trial is under tmp/atomic-publication/.
+All 201 tests pass, including 13 new behavioral tests. The live trial observes
+five complete snapshots across publication, with identical main-table bytes,
+45,352 fields, 461 candidate topics and 8,850 unchanged source files. Distinct
+old/new generations and injected failures are covered by the isolated fixtures.
+Required checks pass in tmp/checks/atomic-alignment1/: lint name/prose,
+typecheck, spell and variety report zero; all four plugins build. No source
+translation or frozen-unit credit changes.

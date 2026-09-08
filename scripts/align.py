@@ -61,12 +61,14 @@ from __future__ import annotations
 
 import collections
 import argparse
+import hashlib
 import json
 import os
 import sys
 from typing import TYPE_CHECKING, TypedDict
 
 from aligned import AlignedRow
+from atomic import atomic_text
 
 if TYPE_CHECKING:
     from provenance import FieldView, RecordIdentity, SourceFile
@@ -583,54 +585,44 @@ def main(argv: list[str]) -> None:
     except (ValueError, OSError, KeyError) as exc:
         parser.error(str(exc))
 
-    # Resolve everything before opening either output, so invalid provenance
-    # cannot leave a partly valid table for another command to consume.
+    # Stage both files before publishing either. The main table commits last;
+    # its hash lets readers reject a sidecar from an interrupted publication.
     columns = ["type", "id", "field", "en", "es", "match", "topic",
                "layer", "scope", "en_sources", "es_sources"]
-    with open(args.out, "w", encoding="utf-8") as f:
-        f.write("\t".join(columns) + "\n")
+    table_hash = hashlib.sha256()
+    with atomic_text(args.out) as f, atomic_text(candidates_path(args.out)) as sidecar:
+        header = "\t".join(columns) + "\n"
+        f.write(header)
+        table_hash.update(header.encode('utf-8'))
         for row in rows:
             values = [row["type"], row["id"], row["field"], row["en"], row["es"],
                       row["match"], row["topic"], row["layer"], row["scope"]]
-            f.write("\t".join([esc(v) for v in values] + [
+            line = "\t".join([esc(v) for v in values] + [
                 json.dumps(sorted(row["en_sources"]), ensure_ascii=False),
-                json.dumps(sorted(row["es_sources"]), ensure_ascii=False)]) + "\n")
-    with open(candidates_path(args.out), "w", encoding="utf-8") as f:
-        f.write("topic\tid\tspeaker\ten\tlayer\ten_sources\n")
+                json.dumps(sorted(row["es_sources"]), ensure_ascii=False)]) + "\n"
+            f.write(line)
+            table_hash.update(line.encode('utf-8'))
+        # Flush both staged files before either context manager replaces a path.
+        f.flush()
+        os.fsync(f.fileno())
+        sidecar.write("topic\tid\tspeaker\ten\tlayer\ten_sources\taligned_sha256\n")
         for candidate in candidates:
             values = [candidate["topic"], candidate["id"], candidate["speaker"],
                       candidate["en"], candidate["layer"]]
-            f.write("\t".join([esc(v) for v in values] + [
-                json.dumps(candidate["en_sources"], ensure_ascii=False)]) + "\n")
+            sidecar.write("\t".join([esc(v) for v in values] + [
+                json.dumps(candidate["en_sources"], ensure_ascii=False),
+                table_hash.hexdigest()]) + "\n")
     fell = sum(r["match"] == MATCH_FALLBACK for r in rows)
     print(f"align: {len(rows)} fields written to {args.out} "
           f"({fell} matched by {MATCH_FALLBACK}, "
           f"{len(candidates)} unclaimed English lines listed for review)", file=sys.stderr)
 
 
-def candidates_path(out_path):
+def candidates_path(out_path: str) -> str:
     """The sidecar next to <out.tsv> holding the unclaimed English lines."""
     stem = out_path[:-4] if out_path.endswith(".tsv") else out_path
     return stem + ".candidates.tsv"
 
-
-def write_candidates(path, spare, en):
-    """The English of a paired topic that no Spanish entry claimed.
-
-    Columns: topic (the Spanish topic id), id, speaker, en. ctx.py reads it
-    to offer a reviewer something to pick from when an entry got no English.
-    """
-    n = 0
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("topic\tid\tspeaker\ten\n")
-        for topic in sorted(spare):
-            for en_id, speaker in spare[topic]:
-                text = (en.get(("DialogueInfo", en_id)) or {}).get("text")
-                if not text:
-                    continue
-                f.write("\t".join([topic, en_id, speaker, esc(text)]) + "\n")
-                n += 1
-    return n
 
 
 if __name__ == "__main__":

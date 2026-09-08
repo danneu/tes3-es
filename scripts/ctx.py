@@ -46,6 +46,7 @@ from aligned.tsv, which `just align` writes.
 import argparse
 import glob
 import hashlib
+import io
 import json
 import os
 import sys
@@ -54,12 +55,13 @@ from typing import Any, NamedTuple, Protocol
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import protect  # noqa: E402
-from aligned import read_aligned as aligned_rows  # noqa: E402
+from aligned import parse_aligned  # noqa: E402
+from atomic import atomic_text  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_SRC = os.path.join(HERE, "src", "*", "")
 TWIN_CACHE = os.path.join(HERE, "tmp", "ctx-twins.json")
-TWIN_CACHE_VERSION = 2
+TWIN_CACHE_VERSION = 3
 TRUNC = 600      # long fields are cut here unless --full
 SNIPPET = 120    # neighbours and twins show this much
 ContextRow = tuple[str, str, str, str, str, str, str, str, str, list[str], list[str]]
@@ -114,14 +116,22 @@ GLOSS = {
 
 def read_aligned(path: str | os.PathLike[str]) -> list[ContextRow]:
     """Read text, topic, layer, field scope, and source paths; undo text escapes."""
-    if not os.path.exists(path):
+    return read_snapshot(path)[0]
+
+
+def read_snapshot(path: str | os.PathLike[str]) -> tuple[list[ContextRow], str]:
+    """Parse and identify the same open-file snapshot, even across replacement."""
+    try:
+        with open(path, 'rb') as stream:
+            data = stream.read()
+    except FileNotFoundError:
         sys.exit(f"ctx: {path} is missing; run `just align` first")
-    rows = []
-    for row in aligned_rows(path):
+    rows: list[ContextRow] = []
+    for row in parse_aligned(io.StringIO(data.decode('utf-8')), str(path)):
         rows.append((row["type"], row["id"], row["field"], unesc(row["en"]),
                      unesc(row["es"]), row["match"], row["topic"],
                      row["layer"], row["scope"], row["en_sources"], row["es_sources"]))
-    return rows
+    return rows, hashlib.sha256(data).hexdigest()
 
 
 def unesc(s):
@@ -140,7 +150,8 @@ def unesc(s):
 
 def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
     """md5 of an English dialogue line -> the ids that share it (>= 2)."""
-    stamp = [TWIN_CACHE_VERSION, os.path.getmtime(tsv), os.path.getsize(tsv)]
+    stamp = [TWIN_CACHE_VERSION, hashlib.sha256(
+        json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest()]
     try:
         with open(TWIN_CACHE, encoding="utf-8") as f:
             cached = json.load(f)
@@ -158,7 +169,7 @@ def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
     groups = {k: v for k, v in groups.items() if len(v) > 1}
     try:
         os.makedirs(os.path.dirname(TWIN_CACHE), exist_ok=True)
-        with open(TWIN_CACHE, "w", encoding="utf-8") as f:
+        with atomic_text(TWIN_CACHE) as f:
             json.dump({"stamp": stamp, "groups": groups}, f)
     except OSError:
         pass
@@ -316,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     if not dirs:
         sys.exit("ctx: no plugin directories under src/")
 
-    rows = read_aligned(args.aligned)
+    rows, args.aligned_sha256 = read_snapshot(args.aligned)
     src = Src(dirs, (want_type, want_id.lower()))
     if not src.hits:
         sys.exit(f"ctx: no record matching {' '.join(args.what)} in src/")
@@ -446,23 +457,34 @@ def dialogue_sections(rec: dict[str, Any], rid: str, topic: str | None, en_text:
                 print(f"    es: {snippet(other['text'])}")
 
     if info and not en_text.strip():
-        candidates(info, args.aligned)
+        candidates(info, args.aligned, args.aligned_sha256)
 
     if args.twins:
         show_twins(rid, en_text, info["text"] if info else "",
                    rows, src, args.aligned, topic, source)
 
 
-def read_candidates(tsv: str) -> dict[str, list[Candidate]]:
+def read_candidates(tsv: str, expected_sha256: str | None = None) -> dict[str, list[Candidate]]:
     """Index candidates by Spanish topic without dropping layer or source paths."""
     path = align.candidates_path(tsv)
     out: dict[str, list[Candidate]] = {}
     if not os.path.exists(path):
         return out
     with open(path, encoding="utf-8") as f:
-        next(f, None)
+        header = next(f, '').rstrip('\n').split('\t')
+        bound = 'aligned_sha256' in header
+        if bound and expected_sha256 is None:
+            with open(tsv, 'rb') as table:
+                expected_sha256 = hashlib.sha256(table.read()).hexdigest()
+        if not bound:
+            print('ctx: legacy candidates are unbound; rerun alignment to bind them.', file=sys.stderr)
         for line in f:
             row = line.rstrip("\n").split("\t")
+            if bound and (len(row) != len(header) or
+                          row[header.index('aligned_sha256')] != expected_sha256):
+                print('ctx: candidates omitted: alignment snapshot mismatch; rerun alignment.',
+                      file=sys.stderr)
+                return {}
             if len(row) < 4:
                 continue
             layer = row[4] if len(row) > 4 else "core"
@@ -501,7 +523,7 @@ def english_lookup(rows: list[ContextRow]) -> EnglishLookup:
     return look
 
 
-def candidates(info: dict[str, Any], tsv: str) -> None:
+def candidates(info: dict[str, Any], tsv: str, expected_sha256: str | None = None) -> None:
     """When no English matched, the English lines a reviewer can pick from.
 
     align.py cannot always pair a regenerated id with its English (see the
@@ -510,7 +532,7 @@ def candidates(info: dict[str, Any], tsv: str) -> None:
     to the same speaker where that narrows anything, are the candidates.
     """
     topic = (info["topic"] or "").lower()
-    rows = read_candidates(tsv).get(topic, [])
+    rows = read_candidates(tsv, expected_sha256).get(topic, [])
     mine = [r for r in rows if r[1].lower() == info["speaker"].lower()]
     rows = mine or rows
     if not rows:

@@ -330,6 +330,18 @@ Documenting a rejected or retired form alone never authorizes a replacement.
 Both protected-record lists are respected, and stale or conflicting source
 copies are rejected before writing. Run with `--dry-run` first.
 
+Alignment stages complete UTF-8 output files beside their destinations, then
+replaces each path atomically, publishing the candidate sidecar before the main
+table. Existing file permissions are preserved. A failed write before publication
+leaves the prior files intact; a failed main replacement keeps the prior table.
+The two replacements are not a transaction. Candidate rows carry the SHA-256 of
+their table; `ctx` parses and hashes one table snapshot and omits mismatched
+candidates with a diagnostic. Legacy sidecars remain readable with an unbound
+warning. Interrupted or competing publishers may require rerunning alignment to
+restore candidate suggestions. Twin caches are atomically replaced and keyed by
+the actual context rows, so an older reader cannot poison a newer table's cache.
+Source writes and alignment producers still require coordination.
+
 Alignment also records `layer` (the owner of a plugin copy), `scope` (the
 terminology scope of that particular field), and `en_sources` / `es_sources`
 (JSON lists of absolute source paths). Conflicting Spanish copies remain

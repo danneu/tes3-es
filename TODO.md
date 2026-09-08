@@ -50,8 +50,8 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       (DECISIONS 98). Text amendments and advanced operations still use specs.
       Run 37 used the helper for two independently researched accidental links
       through reviewed application. Its preparation overlap exposed a partial
-      alignment-table read; atomic publication is the next recommended
-      infrastructure fix, with candidate/cache consistency considered together.
+      alignment-table read. Atomic publication, snapshot-bound candidates and
+      content-bound twin caches now address that failure (DECISIONS 100).
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

@@ -9,6 +9,18 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Atomic alignment publication is implemented (DECISIONS 100). Table and candidate
+outputs are staged and replaced individually; ctx binds candidate suggestions
+to the exact table snapshot and warns/omits mismatches. Twin caches use actual
+row content and atomic replacement. Interrupted publication retains complete
+files, with candidate recovery by rerunning alignment. All 201 tests pass,
+including 13 new behavioral tests (`tmp/atomic-publication/tests-final.log`).
+The full-corpus trial read five complete snapshots during publication of 45,352
+fields, retained identical table bytes and left all 8,850 source files unchanged
+(`tmp/atomic-publication/result.json`). All required checks pass in
+`tmp/checks/atomic-alignment1/`. No translations changed. Next: `bm-quest-08`;
+launch and automatic bookkeeping remain pending.
+
 Run 37 is applied and validated: `bm-quest-07` plus three explicit BM_Draugr journal
 companions, 25 independently accepted, no corrections or disputes. All 25
 fields change across 12 files. Full quest context restores Aesliip's story,
@@ -18,9 +30,9 @@ recorded two source-supported exceptions after preflight refused each drop.
 Evidence: `tmp/runs/run37-expanded/`; audit: `scratch/20260908-run37-review.md`;
 DECISIONS 99. All required checks and complete-run pass. Do not reapply this
 completed run or use the initial run37 preparation.
-Next translation: `bm-quest-08`. Recommended infrastructure follow-up: atomic
-alignment publication, after an overlapping ctx lookup saw a partial table
-during expanded preparation. The lookup was retried successfully before review.
+Next translation: `bm-quest-08`. The overlapping ctx lookup that saw a partial
+table during expanded preparation motivated the atomic publication fix above.
+The lookup was retried successfully before review.
 
 Exact-link registration is implemented as `run-state amend-links` (DECISIONS 98).
 It records an explicit target/link decision against unchanged reviewed text,
@@ -183,6 +195,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-12 | atomic alignment files, snapshot-bound candidates and content-bound atomic twin caches; 201 tests and all checks pass (DECISIONS 100) | | | | | (this commit) |
 | infra-11 | exact-link decisions for unchanged reviewed dialogue; fresh parent, exact drops, authority and idempotent retries; 188 tests and all checks pass | | | | | d1177b43 |
 | infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | bc26ab5f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
@@ -224,7 +237,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 34 | Bloodmoon bm-quest-04 plus four dialogue twins; DECISIONS 93; all checks clean | 1 | 27 | 0 | 0 | 11c3afc1 |
 | 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | 0db1721a |
 | 36 | Bloodmoon bm-quest-06 plus one curse journal companion; DECISIONS 97; all checks clean | 1 | 30 | 4 | 0 | 764a0f9b |
-| 37 | Bloodmoon bm-quest-07 plus three strength-test journal companions; DECISIONS 99; all checks clean | 1 | 25 | 0 | 0 | (this commit) |
+| 37 | Bloodmoon bm-quest-07 plus three strength-test journal companions; DECISIONS 99; all checks clean | 1 | 25 | 0 | 0 | 1d3f925f |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |

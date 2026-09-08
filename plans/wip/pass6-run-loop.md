@@ -483,3 +483,26 @@ succeeded. Coordinate preparation with readers, then make alignment publication
 atomic, considering candidate/cache consistency and preservation of old data
 on failure. Launch and automatic bookkeeping remain pending. Next translation
 unit: bm-quest-08.
+
+## Atomic alignment publication (2026-09-08)
+
+Address run 37's partial-table read by staging complete files and replacing
+paths atomically. Publish the candidate sidecar first and main table last;
+bind candidates to the main bytes and have ctx parse/hash the same snapshot.
+Mismatches omit suggestions with a warning; legacy sidecars warn that they
+are unbound. The pair is not a transaction, and producers/source writers still
+need coordination. Failed main replacement retains the previous table.
+
+Key twin caches by supplied row content and replace cache files atomically.
+Retain existing alignment schema and consumer parsing through a shared stream
+parser; add only the sidecar binding column. No translation or queue change.
+Behavioral validation covers old/new complete reads, staging/replacement
+failures, candidate consistency and cache correctness under stale path metadata.
+Live trial and checks are recorded in STATUS. Launch/bookkeeping remain pending.
+
+Checkpoint: independent code review found no blockers. All 201 tests pass,
+including 13 new behavioral tests. Full-corpus trial reads five complete
+snapshots while 45,352 fields are republished; main bytes remain identical,
+461 candidate topics are bound and all 8,850 source files remain unchanged.
+Injected failures and differing generations are exercised in isolated tests.
+Required checks pass in tmp/checks/atomic-alignment1/; no translation changes.
