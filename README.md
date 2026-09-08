@@ -26,6 +26,10 @@ untouched upstream plugins live in `original/`.
     justfile             the workflow
 
 The `NN_` and `SSSS_` prefixes preserve record order. Do not rename files.
+Generated filename labels preserve ASCII letters, digits, `._-`, and Spanish
+letters `áéíóúüñÁÉÍÓÚÜÑ`. Labels are normalized to NFC, other character runs
+become `_`, and labels are capped at 60 characters. This affects filenames
+only; record IDs and text inside JSON retain their original spelling.
 
 Any record may carry a `"_note"` key holding a translator's rationale -- why a
 term was chosen, or that a misspelling is deliberate. `just build` strips every

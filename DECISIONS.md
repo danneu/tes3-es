@@ -968,3 +968,29 @@ two companions retain Hircine as the player's master and require finishing
 his current orders before the cure ritual continues. Full BearHunt2,
 Ceremony2, FrostGiant2 and cure branches support the same text at all gates.
 No new term, title, topic rename or link waiver is introduced.
+
+## 94. Preserve Spanish letters in source filenames (2026-09-08)
+
+Context: the ASCII-only filename filter rendered búsqueda as b_squeda.
+The owner requested Spanish characters specifically, after proving round-trip
+correctness.
+
+Decision: split.safe_name preserves áéíóúüñ and their uppercase forms in
+addition to its existing ASCII set. Normalize labels to NFC before filtering
+so composed and decomposed accents produce the same label. Other character
+runs still become underscores; the 60-character cap and order prefixes stay.
+rename_topic already shares this helper. Rename the 640 existing source
+files with Spanish letters in their labels without changing any file bytes,
+record IDs, translations or editor notes.
+
+Before migration, all four plugins were tested in disposable trees: joined
+JSON and built ESP bytes were identical before/after filename changes.
+ESP decode, split using the proposed rule, join and rebuild also reproduced
+identical ESP bytes. Evidence: tmp/spanish-filenames/, including moves.json
+with before/after paths and content hashes. Behavioral tests cover the
+Spanish whitelist, Unicode normalization, unsafe characters and split/join.
+All 14 allowed lowercase/uppercase Spanish letters also survived a dedicated
+JSON-to-ESP-to-JSON probe unchanged. All 156 tests and the required project
+checks pass; the live build matches the pre-migration ESP bytes for each plugin.
+Historical path-bound run evidence remains historical; fresh preparation and
+alignment use the renamed paths. No terminology decision changes.

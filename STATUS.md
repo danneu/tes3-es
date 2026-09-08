@@ -9,6 +9,16 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Filename maintenance: 640 source filenames now preserve Spanish letters
+(DECISIONS 94). File contents and all four built plugins are byte-identical
+to the pre-rename versions; full ESP decode/split/join/rebuild also passed.
+Evidence: `tmp/spanish-filenames/`. Earlier path-bound receipts retain their
+original paths; prepare future runs from the current tree.
+All 156 tests pass; lint, typecheck, build, spell and variety pass. Logs are
+under `tmp/checks/spanish-filenames/`; its combined receipt records the
+sandbox-blocked Nix cache access, followed by a successful standalone
+`nix develop -c just spell` rerun (0 unknown words).
+
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
 Bloodmoon has started: runs 31-34 complete `bm-quest-01..04`; voice units remain optional.
@@ -112,6 +122,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | (this commit) |
 | infra-9 | explicit source-extracted companions during fresh preparation; 150 tests and all checks pass; run33 preparation-only replay | | | | | bf0327ef |
 | infra-8 | preserve quoted ctx IDs and source paths; 139 tests and real NPC lookups pass; all checks pass (`tmp/checks/ctx-quoting1/`) | | | | | 5dd926fd |
 | infra-7 | completion evidence join and read-only STATUS draft; 138 tests and live checks pass (`tmp/checks/completion-runner1/`) | | | | | adeeea0f |

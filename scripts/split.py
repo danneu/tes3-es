@@ -26,6 +26,7 @@ import os
 import re
 import shutil
 import sys
+import unicodedata
 from collections.abc import Iterator
 from typing import Any
 
@@ -41,10 +42,12 @@ FOLLOWS: dict[str, str] = {
 # Runs written as a directory of one file per group instead of one big array.
 AS_DIRECTORY: frozenset[str] = frozenset({"Cell", "Dialogue"})
 
-_UNSAFE = re.compile(r"[^A-Za-z0-9._-]+")
+_UNSAFE = re.compile(r"[^A-Za-z0-9áéíóúüñÁÉÍÓÚÜÑ._-]+")
 
 
 def safe_name(s: str) -> str:
+    # Compose Spanish accents before filtering, including decomposed input.
+    s = unicodedata.normalize("NFC", s)
     s = _UNSAFE.sub("_", s).strip("_")
     return s[:60] or "_"
 
