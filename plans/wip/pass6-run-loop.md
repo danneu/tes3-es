@@ -456,3 +456,30 @@ The application integration test exposed an unsupported Book exception;
 narrowing the helper to dialogue resolved it without changing application.
 Tests also confirm live vocabulary, accents and word boundaries. Required
 checks pass with no stale inputs; no translations changed.
+
+## Exact-link translation trial: run 37 (2026-09-08)
+
+bm-quest-07 plus three explicit BM_Draugr journal companions completed the
+project-owned path: 25 independently accepted, no corrections or disputes,
+25 changed text fields across 12 files. Full source context supports the
+Aesliip chronology, the lake-fire omen and one recovered English line whose
+cell filter was translated. One frozen unit is credited; journal units remain
+queued. Research, application1/, checks1/ and completion.md are under
+tmp/runs/run37-expanded/; the tracked audit is scratch/20260908-run37-review.md.
+
+Two successive preflight refusals identified trabajo and matarme drops.
+Independent speaker audits prove those topics have no responses for Korst and
+Aesliip respectively. run-state amend-links records each exact decision on the
+unchanged verified output, without specs or copies. The final preflight and
+application pass. Lint name/prose, typecheck, spell and variety all report zero;
+all four plugins build. No implementation changed; the previously passing
+188-test suite was not rerun.
+
+The next concrete infrastructure recommendation comes from a failed ctx read
+during expanded preparation: align.py writes the live table in place, exposing
+an incomplete row to an overlapping reader. The context lookup was successfully
+retried before writer finalization; the independent verifier's 25 reads all
+succeeded. Coordinate preparation with readers, then make alignment publication
+atomic, considering candidate/cache consistency and preservation of old data
+on failure. Launch and automatic bookkeeping remain pending. Next translation
+unit: bm-quest-08.

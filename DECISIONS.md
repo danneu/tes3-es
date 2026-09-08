@@ -1147,3 +1147,55 @@ new independent translation review. Nothing is applied and no unit is credited.
 
 Explicit register remains for changed text, disputes, superseding attempts and
 advanced operations. Launch and automatic bookkeeping remain unfinished.
+
+## 99. Aesliip and the test of strength (2026-09-08)
+
+Context: run 37 reviews bm-quest-07 and three explicit BM_Draugr journal
+companions. Full English quest journals, unfiltered Aesliip/Korst/Tharsten
+dialogue and the barrier, frost-daedra and Aesliip scripts establish the
+sequence, alternate outcomes and prophetic meaning of the lake fire.
+
+Decision: restore the forces involved in Korst's lake explanation
+(ES70118945228974565 / EN12900302982468010011), not additional work to do.
+EN261332120581947192 identifies the fire as a prophecy sign. Aesliip's account
+(ES19720256761346027373 / EN1484314981653727885) says the daedra would destroy
+island life and his people; remove the invented personal victim and restore
+the certainty of their plans. EN31723277251434822930 describes living flesh,
+not fresh flesh. EN17076290772015220859 preserves possible victory and an
+unholy plane, not guaranteed victory and pagan religion. Mortal in
+EN9090145591785413729 addresses the player, corroborated by the unfiltered
+greeting 25975301582375416567; retain the vocative.
+
+The farewell 14708102491166918715 allows Aesliip to rest, rather than imposing
+an obligation. BMFrostDaedraScript reaches journal 80 after ten deaths;
+aeslipScript forces the farewell, whose result grants the ring, sets stage 85
+and kills him. Refusal and earlier death remain separate branches.
+
+Companion journal 62/1650197381186913157 restores the Skaal's actual refusal
+to listen and figurative exclusion, before his self-transformation. Journal 65/
+85037611666131569 restores eventual death anticipated in the past, not
+imminent present death. Journal 100/9873180303193814842 reports what happened,
+not a plot. Aesliip 1984363691010128667 and 3258053912282825504 independently
+corroborate the sequence. Remaining journal prose stays in its queued unit.
+
+Missing ES 16151297751687713013 is recovered as EN 41071852046625801 under
+lago Fjalding/Lake Fjalding. All nontext fields except adjacency/record IDs
+and the translated speaker_cell match; normalize only Skaal Village to
+Poblado Skaal. Both require BM_Draugr >=100. The question asks what the lake
+events mean, not what other speakers mean by their words.
+
+Exact-link review covers trabajo on Korst's explanation and matarme on
+Aesliip's account. Every live trabajo response is restricted to other named
+Morrowind NPCs (79 responses). The only matarme responses are seven for
+Tongue-Toad and two for Carnius Magius. Neither topic has a response for the
+relevant speaker. Source-grounded amendments must bind the exact unchanged
+verified text and actual dropped links; no broader protection waiver applies.
+
+Operative research and receipts: tmp/runs/run37-expanded/. Tracked audit:
+scratch/20260908-run37-review.md. The three companions earn no additional
+frozen-unit credit, and the initial preparation remains preserved.
+
+Consequences: all 25 targets independently accepted, no corrections or disputes;
+25 fields changed across 12 files. Both exact-link amendments use the supported
+helper on unchanged verified output, after preflight refused each drop in turn.
+All required checks and completion pass, with no other exceptions or warnings.

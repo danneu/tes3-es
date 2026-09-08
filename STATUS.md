@@ -9,6 +9,19 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Run 37 is applied and validated: `bm-quest-07` plus three explicit BM_Draugr journal
+companions, 25 independently accepted, no corrections or disputes. All 25
+fields change across 12 files. Full quest context restores Aesliip's story,
+the lake-fire omen and the journal chronology; one missing English line was
+recovered with the translated cell filter accounted for. The exact-link helper
+recorded two source-supported exceptions after preflight refused each drop.
+Evidence: `tmp/runs/run37-expanded/`; audit: `scratch/20260908-run37-review.md`;
+DECISIONS 99. All required checks and complete-run pass. Do not reapply this
+completed run or use the initial run37 preparation.
+Next translation: `bm-quest-08`. Recommended infrastructure follow-up: atomic
+alignment publication, after an overlapping ctx lookup saw a partial table
+during expanded preparation. The lookup was retried successfully before review.
+
 Exact-link registration is implemented as `run-state amend-links` (DECISIONS 98).
 It records an explicit target/link decision against unchanged reviewed text,
 checks the actual dropped-topic set and requires declared source evidence or
@@ -18,7 +31,7 @@ All 188 tests and required checks pass (`tmp/amend-links-tests.log`,
 `tmp/checks/amend-links1/`). The fresh structural trial
 in `tmp/runs/link-amendment-trial1/` fails preflight before its amendment, passes
 afterward and retries without changing state bytes. It applies nothing and earns
-no unit credit. Next practical trial: run37, `bm-quest-07`.
+no unit credit. Run 37 has now used the helper for two actual reviewed drops.
 
 Direct-result registration is implemented as `run-state record` (DECISIONS96).
 Ordinary writer/verifier results no longer need handwritten specs; verification
@@ -42,7 +55,7 @@ sandbox-blocked Nix cache access, followed by a successful standalone
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
-Bloodmoon has started: runs 31-36 complete `bm-quest-01..06`; voice units remain optional.
+Bloodmoon has started: runs 31-37 complete `bm-quest-01..07`; voice units remain optional.
 
 Run 36 is applied and validated: `bm-quest-06` plus one explicit journal companion,
 30 accepted, four verifier corrections and no disputes. It changes 30 fields
@@ -143,7 +156,7 @@ Ordinary direct result registration uses `run-state record` (DECISIONS 96).
 Exact-link decisions for unchanged reviewed dialogue use `run-state amend-links`
 (DECISIONS 98); explicit specs remain for text amendments and superseding attempts.
 Launch/bookkeeping automation remains pending. Next translation:
-`bm-quest-07`. Run 36 completed actual direct-result registration, and the
+`bm-quest-08`. Run 36 completed actual direct-result registration, and the
 remaining exact-link spec wrapper now has a supported command.
 Older source/rule-bound receipts retain their original snapshots;
 the tooling change does not authorize reapplying completed runs.
@@ -152,7 +165,7 @@ The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    just prepare-run run37 bm-quest:07:07  # fresh units, deduplication, saved manifest
+    just prepare-run run38 bm-quest:08:08  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -170,7 +183,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-11 | exact-link decisions for unchanged reviewed dialogue; fresh parent, exact drops, authority and idempotent retries; 188 tests and all checks pass | | | | | (this commit) |
+| infra-11 | exact-link decisions for unchanged reviewed dialogue; fresh parent, exact drops, authority and idempotent retries; 188 tests and all checks pass | | | | | d1177b43 |
 | infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | bc26ab5f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
 | infra-9 | explicit source-extracted companions during fresh preparation; 150 tests and all checks pass; run33 preparation-only replay | | | | | bf0327ef |
@@ -211,6 +224,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 34 | Bloodmoon bm-quest-04 plus four dialogue twins; DECISIONS 93; all checks clean | 1 | 27 | 0 | 0 | 11c3afc1 |
 | 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | 0db1721a |
 | 36 | Bloodmoon bm-quest-06 plus one curse journal companion; DECISIONS 97; all checks clean | 1 | 30 | 4 | 0 | 764a0f9b |
+| 37 | Bloodmoon bm-quest-07 plus three strength-test journal companions; DECISIONS 99; all checks clean | 1 | 25 | 0 | 0 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -228,7 +242,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Bloodmoon dialogue and journals: `bm-quest-07..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+1. Bloodmoon dialogue and journals: `bm-quest-08..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
 2. Correccion Quests journals.
 3. Books, one book per unit, Opus writer (see the book items below).
 4. Voice lines, optional.

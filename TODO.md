@@ -48,6 +48,10 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       records exact link decisions for unchanged reviewed dialogue without a
       spec wrapper, retaining explicit authority and exact dropped-link checks
       (DECISIONS 98). Text amendments and advanced operations still use specs.
+      Run 37 used the helper for two independently researched accidental links
+      through reviewed application. Its preparation overlap exposed a partial
+      alignment-table read; atomic publication is the next recommended
+      infrastructure fix, with candidate/cache consistency considered together.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and
