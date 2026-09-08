@@ -932,3 +932,39 @@ or construct a parallel state-expansion mechanism. The prepared output enters
 the existing writer/verifier/application path. The live run 33 replay prepares
 29 targets in two chunks with one frozen unit and no source writes; new review
 state correctly requires both chunks to be written and verified.
+
+## 93. Ulfgar's quest context and cured-werewolf dialogue (2026-09-08)
+
+Context: run 34 reviews bm-quest-04 (23 targets) with four explicit companions
+prepared by --companions. Full Brodir Grove journals, Ulfgar's living/ghost
+dialogue, bk_Sovngarde and the stone scripts establish the story; the Hircine
+mission and cure journals establish Korst's and the witch's alternate gates.
+Two missing English lines were recovered by matching the corresponding topic,
+speaker, data, quest filters and result script: Spanish22205205841615211722
+to English191342994444195886, and Spanish1942945082700022113 to
+English1302623000259477530. Prepared English fields remain untouched; research
+records the exact original sources.
+
+Decision: preserve Ulfgar's mistaken search for a physical entrance before
+bk_Sovngarde and journal1178610488487319471 reveal honorable death as the
+entrance. Keep his five-hundred-year and Ysgramor claims as the English gives
+them. Fix the elf greetings' hewn/oak image to talado/roble and the blood's
+owner to the addressed player. Keep repeated greetings identical. Distinct
+ghost greetings retain their triggers and the first greeting's additional
+thanks for willingness to help. Each stone grants its own attribute, as the
+four stone scripts establish; do not promise all attributes from one stone.
+
+Keep the coughs, gasps and interruption in death speech1680795301035110486.
+Its final "Ya vooo..." renders the source's interrupted "I'm cccooo...";
+vooo is an explicit spell allowance for this utterance. Pronoun las refers
+to the gates Ulfgar sees before mentioning his brothers. No broad exclusion
+or protected-record change is needed.
+
+Korst's cured-curse response first restores friendship with the skaal, then
+names the player Blodskaal. It does not say that tribal membership has already
+been restored. The primary and two companions receive identical wording,
+retaining Rigmor Mediamano and camarada de sangre. The witch's primary and
+two companions retain Hircine as the player's master and require finishing
+his current orders before the cure ritual continues. Full BearHunt2,
+Ceremony2, FrostGiant2 and cure branches support the same text at all gates.
+No new term, title, topic rename or link waiver is introduced.

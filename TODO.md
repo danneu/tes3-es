@@ -39,6 +39,8 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       invitation twin in the same application. `prepare-run --companions FILE`
       now extracts explicit related targets with reasons into a fresh run,
       deduplicates them and preserves frozen-unit credit (DECISIONS 92).
+      Run 34 used it for four companions through verified application and
+      completion, with 27 accepted targets and one frozen unit credited.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

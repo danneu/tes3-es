@@ -348,3 +348,20 @@ unit; its state reports both writing and verification missing. The quoted
 manifest path also passes through the just recipe intact.
 Required checks pass in tmp/checks/companion-preparation2/: zero lint name/prose,
 type, spell and variety findings; all four plugins build. No translation changed.
+
+## Companion translation trial: run 34 (2026-09-08)
+
+The next fresh unit, bm-quest-04, needed four external twins. --companions
+prepared these explicitly from source, retaining reasons, separate chunks and
+one frozen-unit credit. The writer and independent verifier accepted all 27
+targets. Two missing English lines were recovered by exact source signatures;
+one deliberate spelling allowance preserves Ulfgar's interrupted death speech.
+Final preparation retained identical chunk bytes, and fresh registrations
+recorded the verifier's explicit approval with that allowance.
+
+Application changed 25 text fields across seven files with no warnings, link
+waivers or manual source edits. All required checks passed; complete-run joined
+the review and applied/check basis. Evidence: tmp/runs/run34-final/; source
+findings and inventory: scratch/20260908-run34-review.md. Earlier preparations
+remain intact and must not be reapplied. Result registration and automatic
+launch/bookkeeping remain the unfinished infrastructure work.
