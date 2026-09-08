@@ -49,7 +49,6 @@ Exit code is always 0; the count is the report.
 """
 
 import argparse
-import csv
 import os
 import re
 import sys
@@ -58,6 +57,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import spell  # noqa: E402
 import variety  # noqa: E402
+from aligned import read_aligned  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -139,45 +139,48 @@ def scan_src(dirs):
 
 # --- English --------------------------------------------------------------
 
-def english_ids(en_paths, es_topics):
-    """Spanish topic id (lower) -> English topic id.
+def english_ids(en_paths: list[str], es_topics: list[tuple]) -> dict[str, list[str]]:
+    """Spanish topic id (lower) -> all paired English topic names.
 
     align.py already pairs the two dialogue trees -- by shared entry id, by
     topic id, then by structural signature -- because the Spanish plugins
     regenerated ~4000 entry ids. Reusing it keeps one answer in the project
-    for "which English topic is this". A topic it cannot pair falls back to
+    for "which English topics share this translated name". A topic it cannot pair falls back to
     an identical id, which is what a topic named after a place has ("Vas").
     """
     _en, en_topics, _in = align.scan(align.json_files(en_paths))
-    names = {}
+    names: dict[str, str] = {}
     for tid, dtype, _infos in en_topics:
         if dtype == "Topic" and tid.strip():
             names.setdefault(tid.lower(), tid)
-    out = {}
+    origins: dict[str, dict[str, str]] = {}
     paired = align.dialogue_fallback(en_topics, es_topics)[2]
     for i, j in paired.items():
         es_id, en_id = es_topics[i][0].lower(), en_topics[j][0]
-        if es_id and en_id and out.get(es_id) in (None, ""):
-            out[es_id] = en_id
+        if es_id and en_id:
+            origins.setdefault(es_id, {}).setdefault(en_id.lower(), en_id)
     for tid, dtype, _infos in es_topics:
-        if not out.get(tid.lower()):
-            out[tid.lower()] = names.get(tid.lower(), "")
-    return out
+        if not origins.get(tid.lower()) and tid.lower() in names:
+            origins[tid.lower()] = {tid.lower(): names[tid.lower()]}
+    return {topic: sorted(labels.values(), key=str.lower)
+            for topic, labels in origins.items()}
 
 
-def read_english(aligned):
+def read_english(aligned: str | os.PathLike[str]) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
     """(id (lower), topic (lower)) -> English text, plus an id-only index."""
-    by_key, by_id = {}, {}
-    with open(aligned, encoding="utf-8", newline="") as f:
-        r = csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
-        header = next(r)
-        for row in r:
-            d = dict(zip(header, row))
-            if d.get("type") != "DialogueInfo" or d.get("field") != "text":
-                continue
-            i, topic = d["id"].lower(), d.get("topic", "").lower()
-            by_key[(i, topic)] = d["en"]
-            by_id.setdefault(i, d["en"])
+    by_key: dict[tuple[str, str], str] = {}
+    by_id: dict[str, str] = {}
+    rows = list(read_aligned(aligned, core_only=True))
+    for d in rows:
+        if d.get("type") != "DialogueInfo" or d.get("field") != "text":
+            continue
+        i, topic = d["id"].lower(), d.get("topic", "").lower()
+        if (i, topic) in by_key and by_key[(i, topic)] != d["en"]:
+            raise ValueError(f"topic-collisions: ambiguous English for {i} topic {topic}")
+        by_key[(i, topic)] = d["en"]
+        # Only genuinely topic-less legacy rows allow an id-only lookup.
+        if not topic:
+            by_id[i] = d["en"]
     return by_key, by_id
 
 
@@ -221,7 +224,9 @@ def snippet(text, start, end):
     return ("..." if a else "") + esc(s) + ("..." if b < len(text) else "")
 
 
-def check(aligned, src_dirs, en_paths, out, ok_path):
+def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
+          ok_path: str) -> tuple[int, int]:
+    en_by_key, en_by_id = read_english(aligned)
     topics, lines, es_topics = scan_src(src_dirs)
     en_of = english_ids(en_paths, es_topics)
 
@@ -231,8 +236,9 @@ def check(aligned, src_dirs, en_paths, out, ok_path):
 
     cands = {}
     for t in words:
-        e = en_of.get(t.lower(), "")
-        cands[t.lower()] = (t, e, word_re(e) if e else None, topics[t])
+        origins = en_of.get(t.lower(), [])
+        cands[t.lower()] = (t, "; ".join(origins),
+                            [word_re(origin) for origin in origins], topics[t])
     if not cands:
         return 0, 0
     rx = re.compile(variety.BEG + "(?:"
@@ -240,7 +246,6 @@ def check(aligned, src_dirs, en_paths, out, ok_path):
                                sorted(cands, key=lambda s: (-len(s), s)))
                     + ")" + variety.END, re.I)
 
-    en_by_key, en_by_id = read_english(aligned)
     allowed, used = read_ok(ok_path), set()
     rows, seen = [], set()
     for iid, topic, who, es in lines:
@@ -249,29 +254,31 @@ def check(aligned, src_dirs, en_paths, out, ok_path):
             hit = cands.get(key)
             if hit is None:
                 continue
-            t_es, t_en, en_rx, responses = hit
+            t_es, t_en, en_patterns, responses = hit
             if (t_es.lower(), iid.lower()) in allowed:
                 used.add((t_es.lower(), iid.lower()))
                 continue
-            if (t_es.lower(), iid.lower(), topic.lower()) in seen:
+            copy_key = (t_es.lower(), iid.lower(), topic.lower(), es,
+                        tuple(who[f] for f in SPEAKER_FIELDS))
+            if copy_key in seen:
                 continue
             en = en_by_key.get((iid.lower(), topic.lower()))
             if en is None:
                 en = en_by_id.get(iid.lower(), "")
-            if en_rx is not None and en_rx.search(en.replace("\\n", " ")):
+            if any(pattern.search(en.replace("\\n", " ")) for pattern in en_patterns):
                 continue
             if not any(compatible(who, r) for r in responses):
                 continue
-            seen.add((t_es.lower(), iid.lower(), topic.lower()))
+            seen.add(copy_key)
             rows.append((t_es, t_en, "DialogueInfo", iid, "text",
                          ";".join(v for v in
                                   (who[f] for f in SPEAKER_FIELDS) if v),
-                         snippet(es, m.start(), m.end())))
+                         snippet(es, m.start(), m.end()), topic))
 
     rows.sort(key=lambda r: (r[0].lower(), r[3]))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
-        f.write("topic_es\ttopic_en\ttype\tid\tfield\tspeaker\tsnippet\n")
+        f.write("topic_es\ttopic_en\ttype\tid\tfield\tspeaker\tsnippet\ttopic\n")
         for row in rows:
             f.write("\t".join(row) + "\n")
 

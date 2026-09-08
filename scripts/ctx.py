@@ -49,17 +49,35 @@ import hashlib
 import json
 import os
 import sys
+from typing import Any, NamedTuple, Protocol
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import protect  # noqa: E402
+from aligned import read_aligned as aligned_rows  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_SRC = os.path.join(HERE, "src", "*", "")
 TWIN_CACHE = os.path.join(HERE, "tmp", "ctx-twins.json")
-TWIN_CACHE_VERSION = 1
+TWIN_CACHE_VERSION = 2
 TRUNC = 600      # long fields are cut here unless --full
 SNIPPET = 120    # neighbours and twins show this much
+ContextRow = tuple[str, str, str, str, str, str, str, str, str, list[str], list[str]]
+TwinEntry = tuple[str, str, str, str, list[str], str]
+SourceCopy = tuple[str, str | None, dict[str, Any]]
+
+
+class Candidate(NamedTuple):
+    id: str
+    speaker: str
+    english: str
+    layer: str
+    en_sources: list[str]
+
+
+class EnglishLookup(Protocol):
+    def __call__(self, rid: str, topic: str | None = None,
+                 source: str | None = None) -> str: ...
 
 CMP = {"Equal": "==", "NotEqual": "!=", "Greater": ">", "GreaterEqual": ">=",
        "Less": "<", "LessEqual": "<="}
@@ -94,20 +112,15 @@ GLOSS = {
 
 # --- aligned.tsv ----------------------------------------------------------
 
-def read_aligned(path):
-    """[(type, id, field, en, es, match, topic)] with the escapes undone."""
+def read_aligned(path: str | os.PathLike[str]) -> list[ContextRow]:
+    """Read text, topic, layer, field scope, and source paths; undo text escapes."""
     if not os.path.exists(path):
         sys.exit(f"ctx: {path} is missing; run `just align` first")
     rows = []
-    with open(path, encoding="utf-8") as f:
-        next(f, None)
-        for line in f:
-            p = line.rstrip("\n").split("\t")
-            if len(p) < 5:
-                continue
-            rows.append((p[0], p[1], p[2], unesc(p[3]), unesc(p[4]),
-                         p[5] if len(p) > 5 else "",
-                         p[6] if len(p) > 6 else ""))
+    for row in aligned_rows(path):
+        rows.append((row["type"], row["id"], row["field"], unesc(row["en"]),
+                     unesc(row["es"]), row["match"], row["topic"],
+                     row["layer"], row["scope"], row["en_sources"], row["es_sources"]))
     return rows
 
 
@@ -125,7 +138,7 @@ def unesc(s):
     return "".join(out)
 
 
-def twin_index(tsv, rows):
+def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
     """md5 of an English dialogue line -> the ids that share it (>= 2)."""
     stamp = [TWIN_CACHE_VERSION, os.path.getmtime(tsv), os.path.getsize(tsv)]
     try:
@@ -135,11 +148,13 @@ def twin_index(tsv, rows):
             return cached["groups"]
     except (OSError, ValueError, KeyError):
         pass
-    groups = {}
-    for rtype, rid, field, en, _es, _how, _topic in rows:
-        if rtype != "DialogueInfo" or not en.strip():
+    groups: dict[str, list[TwinEntry]] = {}
+    for row in rows:
+        rtype, rid, field, en, es, _how, topic = row[:7]
+        if rtype != "DialogueInfo" or field != "text" or not en.strip():
             continue
-        groups.setdefault(digest(en), []).append(rid)
+        groups.setdefault(digest(en), []).append(
+            (rid, topic, row[7], row[8], row[10], es))
     groups = {k: v for k, v in groups.items() if len(v) > 1}
     try:
         os.makedirs(os.path.dirname(TWIN_CACHE), exist_ok=True)
@@ -277,7 +292,7 @@ def body(text, full, dialogue):
     return text[:TRUNC] + f"... [{len(text)} chars, --full for all]"
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         description=__doc__.split("\n\n")[0],
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -308,36 +323,47 @@ def main(argv=None):
 
     # A DialogueInfo id is unique only inside its topic: Bethesda reused a
     # few INFO ids, so an id can name two records and both are reported.
-    by_key = {}
+    by_key: dict[tuple[str, str | None], list[SourceCopy]] = {}
     for path, topic, rec in src.hits:
         rtype = str(rec.get("type"))
         group = topic if rtype == "DialogueInfo" else None
         by_key.setdefault((rtype, group), []).append((path, topic, rec))
     for (rtype, topic), copies in by_key.items():
-        report(rtype, topic, copies, rows, src, args)
+        # Each file can have its own English counterpart and field scopes.
+        for copy in copies:
+            report(rtype, topic, [copy], rows, src, args)
     return 0
 
 
-def report(rtype, topic, copies, rows, src, args):
+def report(rtype: str, topic: str | None, copies: list[SourceCopy],
+           rows: list[ContextRow], src: Src, args: argparse.Namespace) -> None:
     rec = copies[0][2]
     rid = str(rec.get("id") or rec.get("effect_id") or rec.get("skill_id"))
     print(f"== {rtype}:{rid}" + (f"  topic: {topic}" if topic else ""))
     for path, _topic, _rec in copies:
         print(f"file: {short(path)}")
 
-    aligned = {r[2]: r for r in rows
-               if r[0] == rtype and r[1].lower() == rid.lower()
-               and (not topic or not r[6] or r[6] == topic)}
+    aligned: dict[str, list[ContextRow]] = {}
+    for row in rows:
+        if (row[0] != rtype or row[1].lower() != rid.lower()
+                or (topic and row[6] and row[6].lower() != topic.lower())
+                or (row[10] and not any(os.path.realpath(p) ==
+                    os.path.realpath(copies[0][0]) for p in row[10]))):
+            continue
+        aligned.setdefault(row[2], []).append(row)
     dialogue = rtype == "DialogueInfo"
     es_parts = []
     for field, text in align.texts(rec):
-        row = aligned.get(field)
-        note = "" if not row or row[5] in ("", "id") \
-            else f"  [English matched by {row[5]}]"
-        print(f"{field}:{note}")
-        if row:
+        matches = aligned.get(field, [])
+        print(f"{field}:")
+        for row in matches:
+            print(f"  layer: {row[7]}  scope: {row[8]}")
+            if row[9]:
+                print("  en sources: " + ", ".join(row[9]))
+            if row[5] not in ("", "id"):
+                print(f"  [English matched by {row[5]}]")
             print(f"  en: {body(row[3], args.full, dialogue)}")
-        else:
+        if not matches:
             print("  en: (no English in aligned.tsv for this field)")
         print(f"  es: {body(text, args.full, dialogue)}")
         es_parts.append(text)
@@ -350,9 +376,10 @@ def report(rtype, topic, copies, rows, src, args):
                 print(f"    {short(path)}: {text2}")
 
     if dialogue:
-        row = aligned.get("text")
-        dialogue_sections(rec, rid, topic, row[3] if row else "",
-                          rows, src, args)
+        matches = aligned.get("text", [])
+        for english in dict.fromkeys(row[3] for row in matches) or [""]:
+            dialogue_sections(rec, rid, topic, english,
+                              rows, src, args, copies[0][0])
 
     found = src.vocab.found("\n".join(es_parts))
     if found:
@@ -362,7 +389,9 @@ def report(rtype, topic, copies, rows, src, args):
     print()
 
 
-def dialogue_sections(rec, rid, topic, en_text, rows, src, args):
+def dialogue_sections(rec: dict[str, Any], rid: str, topic: str | None, en_text: str,
+                      rows: list[ContextRow], src: Src, args: argparse.Namespace,
+                      source: str | None = None) -> None:
     bits = [f"{k}={rec[s]!r}" for k, s in
             (("race", "speaker_race"), ("class", "speaker_class"),
              ("faction", "speaker_faction"), ("cell", "speaker_cell"),
@@ -382,7 +411,8 @@ def dialogue_sections(rec, rid, topic, en_text, rows, src, args):
           + ("  " + " ".join(bits) if bits else ""))
 
     here = [i for i in src.by_id.get(rid.lower(), [])
-            if not topic or src.infos[i]["topic"] == topic]
+            if (not topic or src.infos[i]["topic"] == topic)
+            and (not source or src.infos[i]["path"] == source)]
     # The entry can sit in several plugins; show the copy with the most
     # neighbours, which is the plugin that carries the whole topic.
     here.sort(key=lambda i: -sum(1 for n in src.neighbours(i) if n))
@@ -412,7 +442,7 @@ def dialogue_sections(rec, rid, topic, en_text, rows, src, args):
                     continue
                 print(f"  {label} {other['id']} "
                       f"({other['speaker'] or 'anyone'})")
-                print(f"    en: {snippet(en_of(other['id'], other['topic']))}")
+                print(f"    en: {snippet(en_of(other['id'], other['topic'], other['path']))}")
                 print(f"    es: {snippet(other['text'])}")
 
     if info and not en_text.strip():
@@ -420,13 +450,13 @@ def dialogue_sections(rec, rid, topic, en_text, rows, src, args):
 
     if args.twins:
         show_twins(rid, en_text, info["text"] if info else "",
-                   rows, src, args.aligned)
+                   rows, src, args.aligned, topic, source)
 
 
-def read_candidates(tsv):
-    """Spanish topic id -> [(entry id, speaker, English)] from the sidecar."""
+def read_candidates(tsv: str) -> dict[str, list[Candidate]]:
+    """Index candidates by Spanish topic without dropping layer or source paths."""
     path = align.candidates_path(tsv)
-    out = {}
+    out: dict[str, list[Candidate]] = {}
     if not os.path.exists(path):
         return out
     with open(path, encoding="utf-8") as f:
@@ -435,28 +465,43 @@ def read_candidates(tsv):
             row = line.rstrip("\n").split("\t")
             if len(row) < 4:
                 continue
-            out.setdefault(row[0], []).append((row[1], row[2], unesc(row[3])))
+            layer = row[4] if len(row) > 4 else "core"
+            sources = json.loads(row[5]) if len(row) > 5 else []
+            if not layer or not isinstance(sources, list) or any(
+                    not isinstance(source, str) for source in sources):
+                raise ValueError(f"ctx: invalid candidate provenance in {path}")
+            out.setdefault(row[0].lower(), []).append(
+                Candidate(row[1], row[2], unesc(row[3]), layer, sources))
     return out
 
 
-def english_lookup(rows):
-    """(entry id, topic) -> English, falling back to the id on its own.
+def english_lookup(rows: list[ContextRow]) -> EnglishLookup:
+    """Look up text by entry id, optional topic, and optional exact source.
 
     A DialogueInfo id is unique only inside its topic (align.py gives a
     reused id one row per topic), so the topic picks the right row where
     there is more than one.
     """
-    by_id = {r[1].lower(): r[3] for r in rows if r[0] == "DialogueInfo"}
-    by_topic = {(r[1].lower(), r[6]): r[3] for r in rows
-                if r[0] == "DialogueInfo" and r[6]}
+    by_id: dict[str, list[ContextRow]] = {}
+    for row in rows:
+        if row[0] == "DialogueInfo" and row[2] == "text":
+            by_id.setdefault(row[1].lower(), []).append(row)
 
-    def look(rid, topic=None):
-        return (by_topic.get((str(rid).lower(), topic))
-                or by_id.get(str(rid).lower(), ""))
+    def look(rid: str, topic: str | None = None, source: str | None = None) -> str:
+        matches = by_id.get(str(rid).lower(), [])
+        if topic:
+            matches = [r for r in matches if not r[6] or r[6].lower() == topic.lower()]
+        if source:
+            matches = [r for r in matches if not r[10] or any(
+                os.path.realpath(p) == os.path.realpath(source) for p in r[10])]
+        values = list(dict.fromkeys(r[3] for r in matches))
+        if len(values) > 1:
+            return "[ambiguous English copies] " + " | ".join(values)
+        return values[0] if values else ""
     return look
 
 
-def candidates(info, tsv):
+def candidates(info: dict[str, Any], tsv: str) -> None:
     """When no English matched, the English lines a reviewer can pick from.
 
     align.py cannot always pair a regenerated id with its English (see the
@@ -472,26 +517,30 @@ def candidates(info, tsv):
         return
     print(f"candidates: {len(rows)} English lines of this topic that no "
           "Spanish entry claimed")
-    for en_id, speaker, en in rows[:12]:
-        print(f"  {en_id} ({speaker or 'anyone'})")
-        print(f"    en: {snippet(en, 240)}")
+    for candidate in rows[:12]:
+        print(f"  {candidate.id} ({candidate.speaker or 'anyone'})"
+              f" layer: {candidate.layer}")
+        if candidate.en_sources:
+            print("    en sources: " + ", ".join(candidate.en_sources))
+        print(f"    en: {snippet(candidate.english, 240)}")
     if len(rows) > 12:
         print(f"  ... and {len(rows) - 12} more in "
               f"{short(align.candidates_path(tsv))}")
 
 
-def journal(name, src, en_of):
+def journal(name: str, src: Src,
+            en_of: EnglishLookup) -> None:
     """The whole of one journal topic, so the quest situation is visible."""
     entries = src.by_topic.get(name.lower(), [])
     print(f"journal: {name}" + ("" if entries else "  (not in src)"))
     # A journal can live in more than one plugin. Merge the copies by index,
     # and name the file only where two copies of an index disagree.
-    by_index = {}
+    by_index: dict[int, dict[tuple[str, str], list[str]]] = {}
     for i in entries:
         e = src.infos[i]
         idx = e["index"] if e["index"] is not None else -1
         variants = by_index.setdefault(idx, {})
-        variants.setdefault((en_of(e["id"], e["topic"]), e["text"]),
+        variants.setdefault((en_of(e["id"], e["topic"], e["path"]), e["text"]),
                             []).append(e["path"])
     for idx in sorted(by_index):
         for (en, es), paths in by_index[idx].items():
@@ -501,24 +550,25 @@ def journal(name, src, en_of):
             print(f"    es: {es}")
 
 
-def show_twins(rid, en, mine, rows, src, tsv):
+def show_twins(rid: str, en: str, mine: str, rows: list[ContextRow], src: Src | None,
+               tsv: str, topic: str | None = None, source: str | None = None) -> None:
     if not en or not en.strip():
         return
     groups = twin_index(tsv, rows)
-    ids = [i for i in groups.get(digest(en), []) if i.lower() != rid.lower()]
+    ids = [entry for entry in groups.get(digest(en), [])
+           if not (entry[0].lower() == rid.lower() and entry[1] == (topic or "")
+                   and (not source or not entry[4] or any(os.path.realpath(p) ==
+                        os.path.realpath(source) for p in entry[4])))]
     if not ids:
         return
     print(f"twins: {len(ids)} other entries with the same English")
-    for other in ids:
-        idxs = src.by_id.get(other.lower(), [])
-        if not idxs:
-            print(f"  {other}  (not in src)")
-            continue
-        e = src.infos[idxs[0]]
-        same = "  SAME" if e["text"] == mine else ""
-        print(f"  {other} ({e['speaker'] or 'anyone'}){same}")
+    for other, other_topic, layer, scope, sources, text in ids:
+        same = "  SAME" if text == mine else ""
+        print(f"  {other} topic: {other_topic} layer: {layer} scope: {scope}{same}")
+        if sources:
+            print("    sources: " + ", ".join(sources))
         if not same:
-            print(f"    es: {snippet(e['text'], 240)}")
+            print(f"    es: {snippet(text, 240)}")
 
 
 if __name__ == "__main__":

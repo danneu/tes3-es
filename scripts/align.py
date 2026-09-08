@@ -7,7 +7,8 @@ Usage:
 <english.json> are tes3conv dumps of the Bethesda masters. <src_dir> are the
 unpacked plugin directories under src/. Records are matched by type and id.
 
-Output columns: type, id, field, en, es, match, topic. Newlines and tabs inside
+Output columns: type, id, field, en, es, match, topic, layer, scope,
+en_sources, es_sources. Source columns are JSON path lists. Newlines and tabs inside
 text are escaped as \\n, \\r, \\t so the file stays one row per field.
 
 `match` says how the English was found: "id" when the two languages use the
@@ -56,10 +57,31 @@ Spanish entry claimed. ctx.py offers them to a reviewer when an entry ended
 up with no English of its own.
 """
 
+from __future__ import annotations
+
 import collections
+import argparse
 import json
 import os
 import sys
+from typing import TYPE_CHECKING, TypedDict
+
+from aligned import AlignedRow
+
+if TYPE_CHECKING:
+    from provenance import FieldView, RecordIdentity, SourceFile
+
+Topic = tuple[str, str, list[tuple[str, str, str, str]]]
+Spare = dict[str, list[tuple[str, str]]]
+
+
+class CandidateRow(TypedDict):
+    topic: str
+    id: str
+    speaker: str
+    en: str
+    layer: str
+    en_sources: list[str]
 
 # type -> (id field, [text fields])
 FIELDS = {
@@ -342,7 +364,9 @@ def pair_topics(en_topics, es_topics):
     return pairs
 
 
-def dialogue_fallback(en_topics, es_topics):
+def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
+                      scoped: bool = False) -> tuple[
+                          dict[str | tuple[int, str], str], Spare, dict[int, int]]:
     """({Spanish entry id: English entry id}, {Spanish topic: [(id, speaker)]},
     {Spanish topic index: English topic index}).
 
@@ -352,7 +376,9 @@ def dialogue_fallback(en_topics, es_topics):
     pairing itself, which is what places a reused entry id (see
     `reused_ids`) on the right side of the table.
     """
-    out, clash, spare = {}, set(), {}
+    out: dict[str | tuple[int, str], str] = {}
+    clash: set[str | tuple[int, str]] = set()
+    spare: Spare = {}
     pairs = pair_topics(en_topics, es_topics)
     for n, i in pairs:
         topic = es_topics[n]
@@ -374,8 +400,9 @@ def dialogue_fallback(en_topics, es_topics):
                 continue  # not a clean one-to-one group: leave it unmatched
             taken.update(cand)
             for es_id, en_id in zip(ids, cand):
-                if out.setdefault(es_id, en_id) != en_id:
-                    clash.add(es_id)
+                key = (n, es_id) if scoped else es_id
+                if out.setdefault(key, en_id) != en_id:
+                    clash.add(key)
         if want:  # entries left over: what a reviewer can choose from
             left = [(iid, sp) for iid, _s, sp, _st in en_infos
                     if iid not in used and iid not in taken]
@@ -420,55 +447,158 @@ def reused_rows(en, en_in, es_in, es_topics, paired, fallback):
     return out
 
 
-def main(argv):
-    if len(argv) < 2:
-        sys.exit(__doc__)
-    out_path = argv[1]
-    en_paths, es_dirs, cur = [], [], None
-    for a in argv[2:]:
-        if a == "--en":
-            cur = en_paths
-        elif a == "--es":
-            cur = es_dirs
-        elif cur is None:
-            sys.exit(__doc__)
+def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFile],
+                parent_fields: FieldView) -> tuple[list[AlignedRow], FieldView, list[CandidateRow]]:
+    """Align one content layer without collapsing Spanish plugin copies."""
+    import provenance
+
+    en, en_topics, en_in = scan(items for _, items in en_files)
+    _es, es_topics, _es_in = scan(items for _, items in es_files)
+    fallback, spare, paired = dialogue_fallback(en_topics, es_topics, scoped=True)
+    copies = list(provenance.records(es_files))
+    fields, effective = provenance.resolve_fields(copies, layer, parent_fields)
+
+    # English masters have an explicit load order, as in the legacy scanner.
+    # Keep the winning record's location and unpaired candidates for checks.
+    en_sources: dict[tuple[str, str], str] = {}
+    en_effective: dict[RecordIdentity, tuple[dict[str, str], str]] = {}
+    en_copies: dict[tuple[str, str], list[tuple[dict[str, str], str]]] = collections.defaultdict(list)
+    for identity, source, _ti, rec in provenance.records(en_files):
+        values = dict(texts(rec))
+        if not values:
+            continue
+        en_sources[identity[:2]] = source
+        en_effective[identity] = (values, source)
+        en_copies[identity[:2]].append((values, source))
+
+    rows: dict[tuple[str, ...], AlignedRow] = {}
+    for identity, source, ti, rec in copies:
+        k = identity[:2]
+        how = MATCH_ID
+        en_fields: dict[str, str] | None = None
+        sources: list[str] = []
+        if k[0] == "DialogueInfo":
+            j = paired.get(ti)
+            en_fields = en_in.get((j, k[1]))
+            en_id = k[1]
+            if en_fields is None and (ti, k[1]) in fallback:
+                en_id = fallback[(ti, k[1])]
+                en_fields = en_in.get((j, en_id))
+                how = MATCH_FALLBACK
+            if en_fields is not None and j is not None:
+                # Multiple masters may carry the same English topic. Use its
+                # last declared copy, regardless of which copy paired first.
+                en_fields, en_source = en_effective[(k[0], en_id, en_topics[j][0].lower())]
+                sources = [en_source]
+            elif k in en:
+                # Without a topic pairing only a unique English value is safe.
+                unpaired_copies = en_copies[k]
+                if len({json.dumps(v, sort_keys=True) for v, _ in unpaired_copies}) == 1:
+                    en_fields = unpaired_copies[0][0]
+                    sources = sorted({s for _, s in unpaired_copies})
         else:
-            cur.append(a)
+            en_fields = en.get(k)
+            if en_fields is not None:
+                sources = [en_sources[k]]
+        if en_fields is None:
+            continue
+        topic = es_topics[ti][0] if k[0] == "DialogueInfo" else ""
+        for field, es_text in texts(rec):
+            if field not in en_fields:
+                continue
+            resolved = next(v for v in fields[(*identity, field)] if v["value"] == es_text)
+            en_text = en_fields[field]
+            row_key = (*identity, field, en_text, es_text, how, resolved["scope"])
+            if row_key not in rows:
+                rows[row_key] = AlignedRow(type=k[0], id=k[1], field=field, en=en_text,
+                                          es=es_text, match=how, topic=topic, layer=layer,
+                                          scope=resolved["scope"], en_sources=[], es_sources=[])
+            row = rows[row_key]
+            for s in sources:
+                if s not in row["en_sources"]:
+                    row["en_sources"].append(s)
+            if source not in row["es_sources"]:
+                row["es_sources"].append(source)
+    candidates: list[CandidateRow] = []
+    seen_candidates: set[tuple[str, str, str, str]] = set()
+    for ti, j in sorted(paired.items()):
+        topic = es_topics[ti][0].lower()
+        for iid, speaker in spare.get(topic, []):
+            candidate = en_effective.get(("DialogueInfo", iid, en_topics[j][0].lower()))
+            if candidate is None:
+                continue
+            values, source = candidate
+            text = values.get("text", "")
+            key = (topic, iid, text, source)
+            if text and key not in seen_candidates:
+                seen_candidates.add(key)
+                candidates.append(CandidateRow(topic=topic, id=iid, speaker=speaker,
+                                               en=text, layer=layer, en_sources=[source]))
+    return [rows[k] for k in sorted(rows)], effective, candidates
 
-    en, en_topics, en_in = scan(json_files(en_paths))
-    es, es_topics, es_in = scan(src_files(es_dirs))
-    fallback, spare, paired = dialogue_fallback(en_topics, es_topics)
-    reused = reused_rows(en, en_in, es_in, es_topics, paired, fallback)
-    topic_of = topic_names(es_topics)
 
-    n = fell = 0
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write("type\tid\tfield\ten\tes\tmatch\ttopic\n")
-        for k in sorted(es):
-            copies = reused.get(k)
-            if copies is None:
-                how, src = MATCH_ID, k
-                if k not in en:
-                    if k[0] != "DialogueInfo" or k[1] not in fallback:
-                        continue
-                    how, src = MATCH_FALLBACK, (k[0], fallback[k[1]])
-                    if src not in en:
-                        continue
-                topic = topic_of.get(k[1], "") if k[0] == "DialogueInfo" else ""
-                copies = [(topic, es[k], en[src], how)]
-            for topic, es_fields, en_fields, how in copies:
-                for field, es_text in es_fields.items():
-                    en_text = en_fields.get(field)
-                    if en_text is None:
-                        continue
-                    f.write("\t".join([k[0], k[1], field, esc(en_text),
-                                       esc(es_text), how, topic]) + "\n")
-                    n += 1
-                    fell += how == MATCH_FALLBACK
-    left = write_candidates(candidates_path(out_path), spare, en)
-    print(f"align: {n} fields written to {out_path} "
+def main(argv: list[str]) -> None:
+    import provenance
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out")
+    parser.add_argument("--en", nargs="+")
+    parser.add_argument("--es", nargs="+")
+    parser.add_argument("--layers", help="version 1 source-layer manifest")
+    args = parser.parse_args(argv[1:])
+    if args.layers and (args.en or args.es):
+        parser.error("--layers cannot be combined with --en or --es")
+    if not args.layers and not (args.en and args.es):
+        parser.error("provide --layers or both --en and --es (core inputs)")
+    try:
+        layers = (provenance.layers_from_manifest(args.layers) if args.layers else
+                  provenance.ordered_layers([dict(id="core", parent=None,
+                                                  en=args.en, es=args.es)]))
+        views: dict[str, FieldView] = {}
+        english_files: dict[str, list[SourceFile]] = {}
+        rows: list[AlignedRow] = []
+        candidates: list[CandidateRow] = []
+        owned_sources: dict[str, str] = {}
+        for layer in layers:
+            name, parent = layer["id"], layer["parent"]
+            en_files = list(english_files[parent] if parent else []) + [
+                (os.path.realpath(p), read_json(p)) for p in layer["en"]]
+            es_files = list(provenance.source_files(layer["es"]))
+            for path, _ in es_files:
+                if path in owned_sources:
+                    raise ValueError(f"ambiguous source {path}: {owned_sources[path]} and {name}")
+                owned_sources[path] = name
+            aligned, effective, spare = align_layer(
+                name, en_files, es_files, views[parent] if parent else {})
+            views[name], english_files[name] = effective, en_files
+            rows.extend(aligned)
+            candidates.extend(spare)
+    except (ValueError, OSError, KeyError) as exc:
+        parser.error(str(exc))
+
+    # Resolve everything before opening either output, so invalid provenance
+    # cannot leave a partly valid table for another command to consume.
+    columns = ["type", "id", "field", "en", "es", "match", "topic",
+               "layer", "scope", "en_sources", "es_sources"]
+    with open(args.out, "w", encoding="utf-8") as f:
+        f.write("\t".join(columns) + "\n")
+        for row in rows:
+            values = [row["type"], row["id"], row["field"], row["en"], row["es"],
+                      row["match"], row["topic"], row["layer"], row["scope"]]
+            f.write("\t".join([esc(v) for v in values] + [
+                json.dumps(sorted(row["en_sources"]), ensure_ascii=False),
+                json.dumps(sorted(row["es_sources"]), ensure_ascii=False)]) + "\n")
+    with open(candidates_path(args.out), "w", encoding="utf-8") as f:
+        f.write("topic\tid\tspeaker\ten\tlayer\ten_sources\n")
+        for candidate in candidates:
+            values = [candidate["topic"], candidate["id"], candidate["speaker"],
+                      candidate["en"], candidate["layer"]]
+            f.write("\t".join([esc(v) for v in values] + [
+                json.dumps(candidate["en_sources"], ensure_ascii=False)]) + "\n")
+    fell = sum(r["match"] == MATCH_FALLBACK for r in rows)
+    print(f"align: {len(rows)} fields written to {args.out} "
           f"({fell} matched by {MATCH_FALLBACK}, "
-          f"{left} unclaimed English lines listed for review)", file=sys.stderr)
+          f"{len(candidates)} unclaimed English lines listed for review)", file=sys.stderr)
 
 
 def candidates_path(out_path):

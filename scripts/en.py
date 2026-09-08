@@ -20,6 +20,8 @@ topic. Exits non-zero if nothing matches.
 
 import sys
 
+from aligned import read_aligned
+
 
 def unesc(s):
     """Reverse align.py's esc(): \\n \\r \\t \\\\ back to the real characters."""
@@ -37,7 +39,7 @@ def unesc(s):
     return "".join(out)
 
 
-def main(argv):
+def main(argv: list[str]) -> None:
     if len(argv) == 3:
         tsv, want_type, want_id = argv[1], None, argv[2]
     elif len(argv) == 4:
@@ -46,44 +48,39 @@ def main(argv):
         sys.exit(__doc__)
     want_id = want_id.lower()
 
-    try:
-        f = open(tsv, encoding="utf-8")
-    except OSError as e:
-        sys.exit(f"en: {e}\nen: run `just align` first")
-
     rows = []
-    with f:
-        next(f, None)  # header
-        for line in f:
-            parts = line.rstrip("\n").split("\t")
-            if len(parts) < 5:
-                continue
-            rtype, rid, field, en, es = parts[:5]
-            how = parts[5] if len(parts) > 5 else ""
-            topic = parts[6] if len(parts) > 6 else ""
+    try:
+        for row in read_aligned(tsv):
+            rtype, rid = row["type"], row["id"]
             if rid.lower() != want_id:
                 continue
             if want_type is not None and rtype.lower() != want_type:
                 continue
-            rows.append((rtype, rid, field, en, es, how, topic))
+            rows.append(row)
+    except (OSError, ValueError) as e:
+        sys.exit(f"en: {e}\nen: run `just align` first")
 
     if not rows:
         what = f"{want_type} {want_id}" if want_type else want_id
         sys.exit(f"en: no record matching {what} in {tsv}")
 
-    # A reused id names one record per topic: head each with its topic.
-    reused = len({(r[0], r[1], r[6]) for r in rows}) > len({(r[0], r[1])
-                                                            for r in rows})
     last = None
-    for rtype, rid, field, en, es, how, topic in rows:
-        if (rtype, rid, topic if reused else "") != last:
+    for row in rows:
+        rtype, rid, field, en, es, how, topic = (
+            row["type"], row["id"], row["field"], row["en"], row["es"],
+            row["match"], row["topic"])
+        key = (rtype, rid, topic, row["layer"], row["scope"], tuple(row["es_sources"]))
+        if key != last:
             if last is not None:
                 print()
-            print(f"{rtype} {rid}" + (f"  topic: {topic}" if reused and topic
-                                      else ""))
-            last = (rtype, rid, topic if reused else "")
+            print(f"{rtype} {rid}" + (f"  topic: {topic}" if topic else "")
+                  + f"  layer: {row['layer']}  scope: {row['scope']}")
+            last = key
         print(field + (f"  [English matched by {how}]"
                        if how and how != "id" else ""))
+        for side, sources in (("en", row["en_sources"]), ("es", row["es_sources"])):
+            if sources:
+                print(f"  {side} sources: " + ", ".join(sources))
         print(f"  en: {unesc(en)}")
         print(f"  es: {unesc(es)}")
 

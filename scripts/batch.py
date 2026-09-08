@@ -11,11 +11,12 @@ Usage:
         a JSON list, one object per group:
 
             {"type", "id", "field", "en", "es", "flags": ["category:match"],
-             "protect": [...], "twins": [{"id", "es"}], "meta": {...}}
+             "protect": [...], "twins": [{"id", "topic", "es"}], "meta": {...}}
 
         "es" is the field's current Spanish text in src/. `meta.copies` says
         how many plugin files hold the id when more than one does, and
-        `meta.copies_disagree` that their text differs -- the copy carrying
+        `meta.copies_disagree` that their text differs; `meta.copy_texts`
+        retains each distinct value. The copy carrying
         the reported hits is the one shown, and `apply` overwrites them all
         (DECISIONS 11). "en" is the English of the same field from
         tmp/aligned.tsv (`just align` writes it), empty when the aligner
@@ -37,6 +38,10 @@ Usage:
         under and its dialogue_type; for Book the item name. "meta.topic"
         is also part of the record's identity -- see `apply` -- so an item
         keeps it.
+
+        Batches currently support core only. Extraction refuses non-core
+        alignment rows and marks items with core layer and scope. Apply
+        refuses non-core item metadata; legacy items default to core.
 
         Script literals are reported by variety.py as "<field>:script"
         (DialogueInfo result scripts as "script_text:script", Script records
@@ -61,6 +66,7 @@ Usage:
         keys an INFO inside its DIAL group, so the id alone names two
         different records. Without a meta.topic the id is looked up on its
         own, which is refused when it is one of the reused ones.
+        Identity and scope errors refuse the whole batch even with --force.
 
         The whole batch is checked before anything is written, and refused
         (exit 1) if any item fails, unless --force:
@@ -90,11 +96,14 @@ import json
 import os
 import re
 import sys
+from collections.abc import Mapping, Sequence
+from typing import Any, TypeAlias, TypedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import protect  # noqa: E402
 import spell  # noqa: E402
 import variety  # noqa: E402
+from aligned import read_aligned as aligned_rows  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_ALIGNED = os.path.join(HERE, "tmp", "aligned.tsv")
@@ -115,6 +124,17 @@ FIELD_RE = re.compile(r"^([A-Za-z_]+)(?:\[(\d+)\])?$")
 # Fields whose value is an identifier the engine matches on: a rename has to
 # go through rename_topic.py / rename_cell.py, never through a batch.
 ID_FIELDS = {"id"}
+
+FieldIdentity: TypeAlias = tuple[str, str, str, str]
+DialogueIdentity: TypeAlias = tuple[str, str]
+EnglishIndex: TypeAlias = dict[FieldIdentity, str]
+TwinGroups: TypeAlias = dict[str, list[DialogueIdentity]]
+
+
+class Twin(TypedDict):
+    id: str
+    topic: str
+    es: str
 
 
 # --- src ------------------------------------------------------------------
@@ -247,50 +267,59 @@ def unesc(s):
     return "".join(out)
 
 
-def read_aligned(path):
-    """(type, id, field, topic) -> English text.
-
-    align.py gives a DialogueInfo id that occurs under two topics one row
-    per topic, so the topic is part of the key; the entry under topic ""
-    is the id-only fallback, for a caller that does not know the topic.
-    """
+def read_aligned(path: str | os.PathLike[str]) -> EnglishIndex:
+    """(type, id, field, topic) -> unambiguous core English text."""
     if not os.path.exists(path):
         sys.exit(f"batch: {path} is missing; run `just align` first")
-    out = {}
-    with open(path, encoding="utf-8") as f:
-        next(f, None)
-        for line in f:
-            row = line.rstrip("\n").split("\t")
-            if len(row) < 5:
-                continue
-            en = unesc(row[3])
-            topic = row[6] if len(row) > 6 else ""
-            out[(row[0], row[1].lower(), row[2], topic)] = en
-            out.setdefault((row[0], row[1].lower(), row[2], ""), en)
+    out: EnglishIndex = {}
+    for row in aligned_rows(path, core_only=True):
+        key = (row["type"], row["id"].lower(), row["field"],
+               row["topic"].lower())
+        en = unesc(row["en"])
+        if key in out and out[key] != en:
+            raise ValueError(f"batch: conflicting English copies for {key}")
+        out[key] = en
     return out
 
 
-def english(aligned, rtype, rid, field, topic):
+def english(aligned: Mapping[FieldIdentity, str], rtype: str, rid: str,
+            field: str, topic: str | None) -> str:
     """The English of one field, by topic where the table knows it."""
-    return (aligned.get((rtype, rid, field, topic or ""))
-            or aligned.get((rtype, rid, field, ""), ""))
+    key = (rtype, rid.lower(), field, str(topic or "").lower())
+    if key in aligned:
+        return aligned[key]
+    candidates = {k: en for k, en in aligned.items() if k[:3] == key[:3]}
+    if topic:
+        # A legacy table with no topics can serve a single record; a table
+        # with explicit topics must never lend another topic's English.
+        return candidates.get((*key[:3], ""), "") if len(candidates) == 1 else ""
+    if len(candidates) > 1:
+        raise ValueError(f"batch: ambiguous English topic for {rtype}:{rid} {field}")
+    return next(iter(candidates.values()), "")
 
 
-def english_twins(aligned):
-    """English dialogue line -> the entry ids that share it (two or more)."""
-    groups = {}
+def english_twins(aligned: Mapping[FieldIdentity, str]) -> TwinGroups:
+    """English dialogue line -> (id, topic) identities that share it."""
+    groups: TwinGroups = {}
     for (rtype, rid, field, topic), en in aligned.items():
         if rtype == "DialogueInfo" and field == "text" and topic and en.strip():
-            groups.setdefault(en, []).append(rid)
+            groups.setdefault(en, []).append((rid, topic))
     return {k: v for k, v in groups.items() if len(v) > 1}
 
 
-def twins_of(rtype, rid, en, groups, said):
-    """[{"id", "es"}] for the other entries that say the same in English."""
+def twins_of(rtype: str, rid: str, topic: str | None, en: str,
+             groups: Mapping[str, Sequence[DialogueIdentity]],
+             said: Mapping[DialogueIdentity, Sequence[str]]) -> list[Twin]:
+    """Other entries with the same English, keeping topic and copy identity."""
     if rtype != "DialogueInfo" or not en.strip():
         return []
-    return [{"id": other, "es": said.get(other, "")}
-            for other in groups.get(en, ()) if other != rid]
+    out: list[Twin] = []
+    for other, other_topic in groups.get(en, ()):
+        if (other, other_topic) == (rid.lower(), str(topic or "").lower()):
+            continue
+        for es in said.get((other, other_topic), [""]):
+            out.append({"id": other, "topic": other_topic, "es": es})
+    return out
 
 
 def read_ids(path):
@@ -363,7 +392,7 @@ def meta_for(rec, topic, topic_type, copies):
     return meta
 
 
-def extract(args):
+def extract(args: argparse.Namespace) -> int:
     groups = read_report(args.report)
     skip = variety.read_skip(args.skip if args.skip else variety.DEF_SKIP)
     lexicon = variety.read_lexicon(args.lexicon)
@@ -372,24 +401,33 @@ def extract(args):
     types = set(args.types.split(",")) if args.types else None
     only = read_ids(args.ids) if args.ids else None
 
-    by_record = collections.OrderedDict()
+    by_record: collections.OrderedDict[
+        tuple[str, str], list[tuple[str, list[tuple[str, str]]]]
+    ] = collections.OrderedDict()
     for (t, i, field), pairs in groups.items():
         by_record.setdefault((t, i), []).append((field, pairs))
 
     # Keyed by (type, id, topic): a reused DialogueInfo id names one record
     # per topic, and each gets its own group.
-    found = collections.OrderedDict()  # full key -> [record, ...]
+    # Raw tes3conv record fields differ across record types.
+    found: collections.OrderedDict[
+        tuple[str, str, str], list[dict[str, Any]]
+    ] = collections.OrderedDict()
     topics = {}                        # full key -> (topic id, topic type)
     vocab = protect.Vocabulary()       # what a rewrite must keep verbatim
-    said = {}                          # DialogueInfo id -> current Spanish
+    said: dict[DialogueIdentity, list[str]] = {}
     topic_type = None
     for path, topic_id, rec in load_src(args.src_dirs):
         vocab.add(rec)
         if rec.get("type") == "Dialogue":
             topic_type = rec.get("dialogue_type")
         elif rec.get("type") == "DialogueInfo":
-            said.setdefault(str(rec.get("id") or "").lower(),
-                            rec.get("text") or "")
+            said_key = (str(rec.get("id") or "").lower(),
+                        str(topic_id or "").lower())
+            texts = said.setdefault(said_key, [])
+            text = rec.get("text") or ""
+            if text not in texts:
+                texts.append(text)
         key = full_key(rec, topic_id)
         if key[:2] not in by_record or "DELETED" in str(rec.get("flags", "")):
             continue
@@ -421,8 +459,10 @@ def extract(args):
                       next(t for t in texts if t is not None))
             rec = recs[texts.index(es)]
             meta = meta_for(rec, *topics[key], len(recs))
+            meta.update(layer="core", scope="core")
             if len({t for t in texts if t is not None}) > 1:
                 meta["copies_disagree"] = True
+                meta["copy_texts"] = list(dict.fromkeys(t for t in texts if t is not None))
             en = english(aligned, rtype, rid, field, topics[key][0])
             out.append({
                 "type": rtype,
@@ -432,7 +472,7 @@ def extract(args):
                 "es": es,
                 "flags": order_flags(pairs, es, rtype, field, lexicon),
                 "protect": [] if rtype == "Book" else [name for name, _kind in vocab.found(es)],
-                "twins": twins_of(rtype, rid, en, same_en, said),
+                "twins": twins_of(rtype, rid, topics[key][0], en, same_en, said),
                 "meta": meta,
             })
 
@@ -565,7 +605,7 @@ def copies_of(index, rtype, rid, topic):
     return index[keys[0]], ""
 
 
-def apply(args):
+def apply(args: argparse.Namespace) -> int:
     with open(args.batch, encoding="utf-8") as f:
         items = json.load(f)
     if not isinstance(items, list):
@@ -585,15 +625,23 @@ def apply(args):
             index[full_key(rec, topic)].append((path, rec))
 
     fails, warns, noops, plan = [], [], [], []
+    identity_failed = False
     for item in items:
         rtype = str(item.get("type", ""))
         rid = str(item.get("id", ""))
         field = str(item.get("field", ""))
         topic = str((item.get("meta") or {}).get("topic") or "")
         where = f"{rtype}:{rid} {field}" + (f" [{topic}]" if topic else "")
+        meta = item.get("meta") or {}
+        if any(meta.get(key, "core") != "core" for key in ("layer", "scope")):
+            fails.append((where, "only core batches are supported; "
+                          "non-core layer or scope cannot identify safe targets"))
+            identity_failed = True
+            continue
         copies, why = copies_of(index, rtype, rid, topic)
         if why:
             fails.append((where, why))
+            identity_failed = True
             continue
         texts = [t for t in (get_field(rec, field) for _, rec in copies)
                  if t is not None]
@@ -604,6 +652,10 @@ def apply(args):
         # peninsular -- the copy `extract` showed the translator.
         es = next((t for t in texts if has_hits(rtype, field, t, lexicon)),
                   texts[0])
+        if es == item.get("es_new"):
+            # One copy already matching does not make the remaining copies
+            # a no-op. Validate against a copy that would actually change.
+            es = next((t for t in texts if t != es), es)
         if len(set(texts)) > 1:
             warns.append((where, f"the {len(copies)} plugin copies disagree; "
                                  "all are overwritten"))
@@ -624,9 +676,11 @@ def apply(args):
             print(f"FAIL: {where}: {msg}", file=sys.stderr)
         print(f"batch apply: {len(fails)} checks failed on "
               f"{len({w for w, _ in fails})} items"
-              + ("" if args.force else "; nothing written (--force overrides)"),
+              + ("; nothing written (identity errors cannot be forced)"
+                 if identity_failed else
+                 "" if args.force else "; nothing written (--force overrides)"),
               file=sys.stderr)
-        if not args.force:
+        if identity_failed or not args.force:
             return 1
 
     if args.dry_run:
@@ -643,20 +697,26 @@ def apply(args):
               f"{len(noops)} no-ops, {len(warns)} warnings (dry run)")
         return 0
 
-    by_path = collections.defaultdict(list)  # path -> [item]
+    by_path = collections.defaultdict(list)  # path -> [(item, full record key)]
     for item, _, copies in plan:
-        for path, _rec in copies:
-            by_path[path].append(item)
-    index = None  # the records loaded above go stale as the files are rewritten
+        # Resolve an omitted topic before writing, while the index still
+        # establishes that the id has exactly one topic.
+        resolved = next(key for key in index
+                        if index[key] is copies)
+        for path in dict.fromkeys(path for path, _rec in copies):
+            by_path[path].append((item, resolved))
+    del index  # the records loaded above go stale as the files are rewritten
     changed_records = changed_files = 0
     for path in sorted(by_path):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         dirty = False
-        for item in by_path[path]:
-            key = (str(item.get("type", "")), str(item.get("id", "")).lower())
+        for item, key in by_path[path]:
+            topic = None
             for rec in data:
-                if rec_key(rec) != key:
+                if rec.get("type") == "Dialogue":
+                    topic = rec.get("id")
+                if full_key(rec, topic) != key:
                     continue
                 if get_field(rec, item["field"]) == item["es_new"]:
                     continue
@@ -675,7 +735,7 @@ def apply(args):
 
 # --- cli ------------------------------------------------------------------
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         description=__doc__.split("\n\n")[0],
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -706,7 +766,11 @@ def main(argv=None):
     a.add_argument("--lexicon", default=variety.DEF_LEXICON)
 
     args = p.parse_args(argv)
-    return extract(args) if args.mode == "extract" else apply(args)
+    try:
+        return extract(args) if args.mode == "extract" else apply(args)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

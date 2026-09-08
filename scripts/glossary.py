@@ -79,12 +79,25 @@ mapping can never introduce a word the glossary does not know.
 """
 
 import collections
-import csv
 import json
 import os
 import re
 import sys
 import unicodedata
+from collections.abc import Iterator
+from typing import TypedDict
+
+from aligned import AlignedRow, read_aligned as aligned_rows, require_unique
+
+GlossaryEntry = tuple[str, str, list[str], list[re.Pattern[str]], str]
+RecordKey = tuple[str, str]
+
+
+class Divergence(TypedDict):
+    en: str
+    es: str
+    terms: list[GlossaryEntry]
+    sources: list[str]
 
 # Records whose `name` is an identifier the engine matches on, so a rename
 # has to go through rename_cell.py / rename_topic.py instead.
@@ -115,12 +128,8 @@ def word_re(term):
     return re.compile(r"(?<![\w])" + re.escape(fold(term)) + r"(?![\w])")
 
 
-def read_aligned(path):
-    with open(path, encoding="utf-8", newline="") as f:
-        r = csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
-        header = next(r)
-        for row in r:
-            yield dict(zip(header, row))
+def read_aligned(path: str | os.PathLike[str]) -> Iterator[AlignedRow]:
+    return aligned_rows(path, core_only=True)
 
 
 def read_glossary(path):
@@ -205,7 +214,8 @@ def read_reserved(path):
     return rows
 
 
-def check(glossary, aligned, prose_ok=None, reserved=None):
+def check(glossary: str, aligned: str, prose_ok: str | None = None,
+          reserved: str | None = None) -> None:
     beside = os.path.dirname(glossary) or "."
     if prose_ok is None:
         prose_ok = os.path.join(beside, "prose-ok.tsv")
@@ -218,13 +228,14 @@ def check(glossary, aligned, prose_ok=None, reserved=None):
     kept = read_reserved(reserved)
     n = r = 0
 
-    def report(row, term, expected):
+    def report(row: AlignedRow, term: str, expected: str) -> bool:
         key = (row["type"], row["id"], row["field"], fold(term))
         if key in allowed:
             used.add(key)
             return False
         print("\t".join([row["type"], row["id"], row["field"], term, expected,
-                         row["en"][:80], row["es"][:80]]))
+                         row["en"][:80], row["es"][:80], row["topic"],
+                         row["layer"], row["scope"], ",".join(row["es_sources"])]))
         return True
 
     for row in read_aligned(aligned):
@@ -272,19 +283,25 @@ def substitute(text, retired, replacement):
     return rx.sub(lambda m: match_case(m.group(0), replacement), text)
 
 
-def divergences(entries, aligned):
+def divergences(entries: list[GlossaryEntry], aligned: str) -> dict[RecordKey, Divergence]:
     """(type, id) -> {name: es, terms: [entry], en: en} for divergent names."""
     compiled = [(e, word_re(e[0])) for e in entries]
-    out = {}
-    for row in read_aligned(aligned):
+    out: dict[RecordKey, Divergence] = {}
+    rows = list(read_aligned(aligned))
+    # Legacy replacement instructions name only a record, not a plugin copy.
+    # Refuse conflicting names before planning any write.
+    require_unique([row for row in rows if row["field"] == "name"])
+    for row in rows:
         if row["field"] != "name" or row["type"] in ID_NAMED:
             continue
         en_f, es_f = fold(row["en"]), fold(row["es"])
         bad = [e for e, en_re in compiled
                if en_re.search(en_f) and not any(r.search(es_f) for r in e[3])]
         if bad:
-            out[(row["type"], row["id"])] = {"en": row["en"], "es": row["es"],
-                                             "terms": bad}
+            info = out.setdefault((row["type"], row["id"]),
+                                  {"en": row["en"], "es": row["es"],
+                                   "terms": bad, "sources": []})
+            info["sources"] = sorted(set(info["sources"] + row["es_sources"]))
     return out
 
 
@@ -311,7 +328,8 @@ def json_files(dirs):
                     yield os.path.join(root, f)
 
 
-def fix(glossary, aligned, src_dirs, map_path=None, dry=False):
+def fix(glossary: str, aligned: str, src_dirs: list[str], map_path: str | None = None,
+        dry: bool = False) -> None:
     entries = read_glossary(glossary)
     retired = read_retired(map_path) if map_path else []
     known = {fold(e[0]): e[2] for e in entries}
@@ -329,27 +347,37 @@ def fix(glossary, aligned, src_dirs, map_path=None, dry=False):
         elif len(want) > NAME_LIMIT:
             toolong.append((key, info, want))
         else:
-            plan[key] = want
+            plan[key] = (want, info)
 
     changed = renamed = 0
+    pending = []
     for path in json_files(src_dirs):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         dirty = False
         for rec in data:
             key = (rec.get("type"), str(rec.get("id", "")).lower())
-            want = plan.get(key)
-            if want is None or rec.get("name") == want:
+            proposed = plan.get(key)
+            if proposed is None:
                 continue
+            want, info = proposed
+            if info["sources"] and not any(os.path.realpath(p) ==
+                    os.path.realpath(path) for p in info["sources"]):
+                continue
+            if rec.get("name") == want:
+                continue
+            if rec.get("name") != info["es"]:
+                sys.exit(f"fix: stale or conflicting name in {path}: {key}")
             print("\t".join([key[0], key[1], rec["name"], want]))
             rec["name"] = want
             dirty, renamed = True, renamed + 1
         if dirty:
             changed += 1
-            if not dry:
-                with open(path, "w", encoding="utf-8") as f:
-                    json.dump(data, f, indent=2, ensure_ascii=False)
-                    f.write("\n")
+            pending.append((path, data))
+    for path, data in pending if not dry else []:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
 
     for (t, i), info in unresolved:
         print(f"fix: {t}:{i} {info['en']!r} -> {info['es']!r}: no rule for "

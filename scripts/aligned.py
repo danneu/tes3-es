@@ -1,0 +1,77 @@
+"""Read alignment rows without losing topic, layer, or source identity."""
+
+import csv
+import json
+from collections.abc import Iterable, Iterator
+from os import PathLike
+from typing import TypedDict
+
+
+class AlignedRow(TypedDict):
+    type: str
+    id: str
+    field: str
+    en: str
+    es: str
+    match: str
+    topic: str
+    layer: str
+    scope: str
+    en_sources: list[str]
+    es_sources: list[str]
+
+
+FieldIdentity = tuple[str, str, str, str, str, str]
+
+
+def read_aligned(path: str | PathLike[str], core_only: bool = False) -> Iterator[AlignedRow]:
+    with open(path, encoding="utf-8", newline="") as stream:
+        for number, raw in enumerate(csv.DictReader(
+                stream, delimiter="\t", quoting=csv.QUOTE_NONE), 2):
+            if any(not isinstance(raw.get(key), str) for key in
+                   ("type", "id", "field", "en", "es")):
+                raise ValueError(f"{path}:{number}: missing aligned columns")
+            scoped = "layer" in raw or "scope" in raw
+            if scoped and (not raw.get("layer") or not raw.get("scope")):
+                raise ValueError(f"{path}:{number}: missing layer or scope")
+            row: AlignedRow = {
+                "type": raw["type"], "id": raw["id"], "field": raw["field"],
+                "en": raw["en"], "es": raw["es"], "match": raw.get("match", ""),
+                "topic": raw.get("topic", ""), "layer": raw.get("layer", "core"),
+                "scope": raw.get("scope", "core"), "en_sources": [], "es_sources": [],
+            }
+            if core_only and (row["layer"] != "core" or row["scope"] != "core"):
+                raise ValueError(f"{path}:{number}: non-core layer/scope requires "
+                                 "a scoped consumer")
+            def sources_for(field: str) -> list[str]:
+                try:
+                    sources = json.loads(raw[field]) if raw.get(field) else []
+                except (TypeError, ValueError) as error:
+                    raise ValueError(f"{path}:{number}: invalid {field}") from error
+                if not isinstance(sources, list) or any(
+                        not isinstance(source, str) or not source for source in sources):
+                    raise ValueError(f"{path}:{number}: invalid {field}")
+                return sources
+
+            row["en_sources"] = sources_for("en_sources")
+            row["es_sources"] = sources_for("es_sources")
+            yield row
+
+
+def identity(row: AlignedRow) -> FieldIdentity:
+    return (row["type"], row["id"].lower(), row["field"],
+            row.get("topic", "").lower(), row.get("layer", "core"),
+            row.get("scope", "core"))
+
+
+def require_unique(rows: Iterable[AlignedRow]) -> list[AlignedRow]:
+    """Reject conflicting field values; identical plugin copies are safe."""
+    rows = list(rows)
+    seen: dict[FieldIdentity, tuple[str, str]] = {}
+    for row in rows:
+        key = identity(row)
+        value = (row["en"], row["es"])
+        if key in seen and seen[key] != value:
+            raise ValueError(f"ambiguous aligned field {key}: conflicting copies")
+        seen[key] = value
+    return rows

@@ -15,10 +15,13 @@ see DECISIONS 10).
 Output is TSV: type, id, en, es, expected.
 """
 
-import csv
 import re
 import sys
 import unicodedata
+from collections.abc import Iterator
+from os import PathLike
+
+from aligned import AlignedRow, read_aligned as aligned_rows
 
 
 def fold(s):
@@ -103,12 +106,8 @@ def head_words(en):
     return heads
 
 
-def read_aligned(path):
-    with open(path, encoding="utf-8", newline="") as f:
-        r = csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
-        header = next(r)
-        for row in r:
-            yield dict(zip(header, row))
+def read_aligned(path: str | PathLike[str]) -> Iterator[AlignedRow]:
+    return aligned_rows(path, core_only=True)
 
 
 def exempt(kind, row):
@@ -121,15 +120,15 @@ def exempt(kind, row):
     return False
 
 
-def main(argv):
+def main(argv: list[str]) -> None:
     if len(argv) != 2:
         sys.exit(__doc__)
     kinds = []
-    for keywords, forms in KINDS:
+    for keywords, spellings in KINDS:
         for kw in keywords.split():
-            kinds.append((kw, forms.split(),
+            kinds.append((kw, spellings.split(),
                           [re.compile(r"(?<![\w])" + f + r"(?![\w])")
-                           for f in forms.split()]))
+                           for f in spellings.split()]))
     n = 0
     for row in read_aligned(argv[1]):
         if row["field"] != "name" or not row["es"].strip():
@@ -141,7 +140,8 @@ def main(argv):
                 continue
             if not any(p.search(es) for p in res):
                 print("\t".join([row["type"], row["id"], row["en"], row["es"],
-                                 "/".join(forms)]))
+                                 "/".join(forms), row["topic"], row["layer"],
+                                 row["scope"], ",".join(row["es_sources"])]))
                 n += 1
                 break
     print(f"typecheck: {n} kind mismatches", file=sys.stderr)

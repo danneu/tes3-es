@@ -75,11 +75,15 @@ import os
 import re
 import sys
 import unicodedata
+from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import demonyms  # noqa: E402
 import spell  # noqa: E402
+from aligned import AlignedRow, read_aligned as aligned_rows  # noqa: E402
+
+EnglishIndex = dict[tuple[str, str, str, str], list[AlignedRow]]
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_REPORT = os.path.join(HERE, "tmp", "leismo.tsv")
@@ -712,32 +716,30 @@ def occurrences(text):
 
 # --- the report ----------------------------------------------------------
 
-def read_aligned(path):
-    """-> {(type, id, field): english}, ambiguous keys mapped to None."""
-    out = {}
+def read_aligned(path: str | os.PathLike[str]) -> EnglishIndex:
+    """Index all core copies by type, id, field, and dialogue topic."""
+    out: EnglishIndex = {}
     if not os.path.exists(path):
         return out
-    with open(path, encoding="utf-8") as f:
-        next(f, None)
-        for line in f:
-            row = line.rstrip("\n").split("\t")
-            if len(row) < 5:
-                continue
-            key = (row[0], row[1].lower(), row[2])
-            en = row[3].replace("\\n", " ").replace("\\r", " ")
-            if key in out and out[key] != en:
-                out[key] = None
-            else:
-                out.setdefault(key, en)
+    for row in aligned_rows(path, core_only=True):
+        key = (row["type"], row["id"].lower(), row["field"], row["topic"].lower())
+        out.setdefault(key, []).append(row)
     return out
 
 
-def english_for(aligned, rtype, rid, field):
+def english_for(aligned: EnglishIndex, rtype: str, rid: str, field: str,
+                topic: str = "", source: str | None = None) -> str:
     base = field.split(":")[0]
     for f in (field, base, "text", "description", "value"):
-        v = aligned.get((rtype, rid.lower(), f))
-        if v:
-            return v
+        rows = aligned.get((rtype, rid.lower(), f, topic.lower()), [])
+        if source:
+            rows = [r for r in rows if not r["es_sources"] or any(
+                os.path.realpath(p) == os.path.realpath(source) for p in r["es_sources"])]
+        values = {r["en"] for r in rows}
+        if len(values) > 1:
+            raise ValueError(f"leismo: ambiguous English for {rtype}:{rid} {f} topic {topic}")
+        if values:
+            return values.pop().replace("\\n", " ").replace("\\r", " ")
     return ""
 
 
@@ -764,15 +766,17 @@ def classify(clitic, lemma, en, window):
     return klass, proposal, "check", g or ""
 
 
-def fix_record(rec, aligned, rows, counts, want_all):
-    rtype = rec.get("type")
+def fix_record(rec: dict[str, Any], aligned: EnglishIndex, rows: list[list[str]],
+               counts: collections.Counter[tuple[str, str, str]], want_all: bool,
+               topic: str = "", source: str | None = None) -> bool:
+    rtype = str(rec.get("type") or "")
     spec = align.FIELDS.get(rtype)
     rid = str(rec.get(spec[0] if spec else "id", ""))
     dirty = False
 
-    def run(text, field):
+    def run(text: str, field: str) -> str:
         nonlocal dirty
-        en = english_for(aligned, rtype, rid, field)
+        en = english_for(aligned, rtype, rid, field, topic, source)
         edits = []
         for a, b, clitic, verb, lemma, kind, reason in occurrences(text):
             window = text[max(0, a - 120):b + 120]
@@ -823,11 +827,11 @@ def fix_record(rec, aligned, rows, counts, want_all):
                     v["data"] = run(v["data"], field)
             elif isinstance(v, str):
                 rec[field] = run(v, field)
-    field = "text" if rtype == "Script" else \
+    script_field = "text" if rtype == "Script" else \
         "script_text" if rtype == "DialogueInfo" else None
-    if field and isinstance(rec.get(field), str):
-        rec[field] = spell.sub_script_literals(
-            rec[field], lambda text: run(text, field))
+    if script_field and isinstance(rec.get(script_field), str):
+        rec[script_field] = spell.sub_script_literals(
+            rec[script_field], lambda text: run(text, script_field))
     return dirty
 
 
@@ -836,7 +840,7 @@ HEADER = ["type", "id", "field", "position", "clitic", "verb", "lemma",
           "after", "english"]
 
 
-def main(argv):
+def main(argv: list[str]) -> None:
     argv = list(argv[1:])
     apply = "--apply" in argv
     want_all = "--all" in argv
@@ -874,20 +878,28 @@ def main(argv):
     files = list(demonyms.json_files(dirs))
     loaded = [(p, json.load(open(p, encoding="utf-8"))) for p in files]
 
-    rows, counts = [], collections.Counter()
+    rows: list[list[str]] = []
+    counts: collections.Counter[tuple[str, str, str]] = collections.Counter()
     skipped = 0
+    pending = []
     for path, data in loaded:
         dirty = False
+        topic = ""
         for rec in data:
+            if rec.get("type") == "Dialogue":
+                topic = str(rec.get("id") or "")
             if spell.location(rec).lower() in skip:
                 skipped += 1
                 continue
-            if fix_record(rec, aligned, rows, counts, want_all):
+            if fix_record(rec, aligned, rows, counts, want_all,
+                          topic if rec.get("type") == "DialogueInfo" else "", path):
                 dirty = True
         if dirty and apply:
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=2, ensure_ascii=False)
-                f.write("\n")
+            pending.append((path, data))
+    for path, data in pending:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
 
     def write(path, selected):
         if path == "-":
@@ -920,9 +932,9 @@ def main(argv):
         n = counts[("*", klass, "*")]
         print(f"  {n:6d}  {klass}", file=sys.stderr)
     conf = collections.Counter(r[10] for r in rows)
-    for k, n in conf.most_common():
-        print(f"  {n:6d}  {k}", file=sys.stderr)
-    per_type = collections.Counter()
+    for confidence, n in conf.most_common():
+        print(f"  {n:6d}  {confidence}", file=sys.stderr)
+    per_type: collections.Counter[tuple[str, str]] = collections.Counter()
     for (t, klass, _), n in counts.items():
         if t != "*" and klass in ("trans", "ambig"):
             per_type[(t, klass)] += n

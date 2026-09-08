@@ -111,6 +111,44 @@ what stays unmatched is listed in `tmp/aligned.candidates.tsv`, which `ctx`
 offers as candidates. `lint-fix` only touches `name`, never prose, and skips a name that would pass
 the 31 characters the engine shows, listing it for a hand edit;
 `glossary-fix.tsv` names the Spanish words each term retired.
+
+Alignment also records `layer` (the owner of a plugin copy), `scope` (the
+terminology scope of that particular field), and `en_sources` / `es_sources`
+(JSON lists of absolute source paths). Conflicting Spanish copies remain
+separate rows; identical fields share a row listing every source. English
+masters retain their explicitly declared load order. Existing `just align`
+inputs all belong to `core`, including the expansions and Correccion Quests.
+
+For a mixed corpus, run `python3 scripts/align.py <out.tsv> --layers
+<manifest.json>`. The manifest declares `version: 1` and a `layers` list;
+each layer has `id`, `parent`, `en` (ordered English JSON files), and `es`
+(Spanish plugin directories). Paths are relative to the manifest. Core must
+declare `parent: null`; every other layer names one parent. Source ownership
+must be unique. A minimal fixture manifest is:
+
+```json
+{
+  "version": 1,
+  "layers": [
+    {"id": "core", "parent": null, "en": ["core.json"], "es": ["core-es"]},
+    {"id": "mod", "parent": "core", "en": ["mod.json"], "es": ["mod-es"]}
+  ]
+}
+```
+
+Each Spanish field is compared exactly with its resolved parent counterpart,
+including topic identity for DialogueInfo. An unchanged field keeps its
+parent's scope; a changed or new field takes its owning layer's scope.
+Changing another field does not affect this choice. Conflicting parent
+values are errors. Alignment resolves all layers before replacing its output
+and never edits source files. `en` and `ctx` display field provenance;
+legacy terminology checkers and batch tools reject non-core inputs until the
+structured term-store cutover adds scoped enforcement. Core batch items still
+update every plugin copy of their selected topic, retaining disagreements in
+extraction metadata. Name fixes use exact source paths when present and reject
+conflicting names before writing. Run the behavioral fixtures with
+`python3 -m unittest discover -s tests -v`.
+
 `sentence_case.py` and `demonyms.py` are the two halves of the casing pass
 (ROADMAP pass 4): the first rewrites `name`, `rank_names` and `glossary.tsv`,
 the second the running text. Both read
