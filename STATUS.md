@@ -11,7 +11,16 @@ commit as the work. Plain ASCII except Spanish text.
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
-Bloodmoon has started: runs 31-32 complete `bm-quest-01..02`; voice units remain optional.
+Bloodmoon has started: runs 31-33 complete `bm-quest-01..03`; voice units remain optional.
+
+Run 33 is applied and validated: `bm-quest-03` plus one explicitly reviewed
+Ristaag invitation twin, 29 accepted and zero corrections/disputes. It changes
+22 fields across three files and keeps seven unchanged. The existing exact-link
+amendment handles the accidental asesinado link without a manual source edit
+(DECISIONS 91). Evidence: `tmp/runs/run33/review-state.json`, application/check
+receipts and completion report; audit: `scratch/20260908-run33-review.md`.
+One frozen unit is complete; the companion earns no extra unit credit.
+All required checks pass. Do not reapply either chunk.
 
 Run 32 is applied, validated and recognized by `just complete-run`: one
 28-target chunk (`bm-quest-02`), 28 accepted by an independent Codex verifier,
@@ -56,15 +65,19 @@ review status retains its preparation basis. STATUS and queue bookkeeping
 remain editorial; the draft's unit count was checked against the frozen plan.
 Launch automation and special application operations remain pending. The
 quoted-NPC-ID `just ctx` issue found in run 32 is fixed: arguments containing
-spaces or apostrophes now reach the context tool intact. Next: resume with
-`bm-quest-03`. Older source/rule-bound receipts retain their original snapshots;
+spaces or apostrophes now reach the context tool intact. Run 33 also exercised
+the exact-link exception and a separately reviewed companion through combined
+application and completion. Companion manifest construction and result
+registration still needed one-off typed Python; a supported companion
+preparation path is a concrete infrastructure follow-up. Next translation:
+`bm-quest-04`. Older source/rule-bound receipts retain their original snapshots;
 the tooling change does not authorize reapplying completed runs.
 The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    just prepare-run run33 bm-quest:03:03  # fresh units, deduplication, saved manifest
+    just prepare-run run34 bm-quest:04:04  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -82,7 +95,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-8 | preserve quoted ctx IDs and source paths; 139 tests and real NPC lookups pass; all checks pass (`tmp/checks/ctx-quoting1/`) | | | | | (this commit) |
+| infra-8 | preserve quoted ctx IDs and source paths; 139 tests and real NPC lookups pass; all checks pass (`tmp/checks/ctx-quoting1/`) | | | | | 5dd926fd |
 | infra-7 | completion evidence join and read-only STATUS draft; 138 tests and live checks pass (`tmp/checks/completion-runner1/`) | | | | | adeeea0f |
 | infra-6 | reviewed dialogue/book application, exact link decisions, atomic files and resumable receipts; isolated run31 fixture passed; 129 tests and live checks pass (`tmp/checks/application-runner1/`) | | | | | (this commit) |
 | infra-5 | sequential checks runner with logs, thresholds, source binding and read-only status; 114 tests pass; live checks pass (`tmp/checks/run31-runner1/`) | | | | | (this commit) |
@@ -115,6 +128,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 30 | Tribunal greetings tr-greeting-01..07 and journals tr-journal-01..13; DECISIONS 82-84 | 20 | 519 | 47 | 16 | (this commit) |
 | 31 | Bloodmoon bm-quest-01; direct Codex trial, DECISIONS 86; all checks clean | 1 | 25 | 0 | 0 | (this commit) |
 | 32 | Bloodmoon bm-quest-02; full-path trial, DECISIONS 90; all checks clean | 1 | 28 | 0 | 0 | 613f1f5c |
+| 33 | Bloodmoon bm-quest-03 plus one Ristaag invitation twin; DECISIONS 91; all checks clean | 1 | 29 | 0 | 0 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -132,7 +146,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Bloodmoon dialogue and journals: `bm-quest-03..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+1. Bloodmoon dialogue and journals: `bm-quest-04..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
 2. Correccion Quests journals.
 3. Books, one book per unit, Opus writer (see the book items below).
 4. Voice lines, optional.

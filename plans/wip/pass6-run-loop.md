@@ -307,3 +307,21 @@ This proves the ordinary prose path on live data. Launch and automatic
 queue/commit bookkeeping remain incomplete. The only new friction was quoted
 NPC IDs lost by the existing `just ctx` recipe; the direct Python entry point
 worked. Fix that small issue separately before adding more run automation.
+
+## Exact-link and companion live trial: run 33 (2026-09-08)
+
+After the separate quoted-ctx fix, bm-quest-03 completed with 28 accepted
+targets and one separately reviewed invitation twin, all accepted. The
+asesinado mistranslation triggered preflight refusal; an exact link amendment
+then permitted the reviewed correction while preserving the remaining guards.
+Combined application changed 22 fields in three files; seven were no-ops.
+All required checks passed and complete-run recognized the same transition.
+
+One frozen unit receives credit despite two chunks and 29 targets. The
+companion's original English, Spanish and branch context were checked before
+registration. A derived manifest retained the original preparation basis and
+left the original artifacts intact. This still required one-off typed Python:
+a supported companion preparation operation is the next concrete way to reduce
+manual work without hiding added scope or altering unit coverage. Launch and
+automatic queue/commit bookkeeping remain pending. Audit and decisive English
+IDs: scratch/20260908-run33-review.md; receipts: tmp/runs/run33/.

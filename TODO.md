@@ -35,6 +35,10 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Live trial run 32 completed one Bloodmoon chunk through preparation,
       direct writing/review, reviewed application, checks and completion
       reporting without manual application exceptions.
+      Run 33 also completed an exact-link amendment and a separately reviewed
+      invitation twin in the same application. Preparing that companion still
+      required a hand-built manifest; make scope expansion a supported,
+      explicit preparation operation without changing frozen-unit credit.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

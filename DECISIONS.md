@@ -872,3 +872,41 @@ seven reviewed records remain unchanged. No link waiver, placeholder repair,
 source recovery, renaming operation or out-of-batch sweep is required.
 This completes one frozen unit, not the whole Ristaag quest or its journals.
 Evidence and infrastructure inventory: `scratch/20260908-run32-review.md`.
+
+## 91. Ristaag completion, hunt language and invitation twins (2026-09-08)
+
+Context: run 33 covers frozen unit bm-quest-03 (28 targets) and one explicit
+companion, the identical-English invitation 7585277012213828179. The writer
+and independent verifier read the complete BearHunt1/2 and Ceremony1 journals
+and relevant NPC dialogue, including unfiltered lines. All 29 targets were
+accepted, with no corrections or disputes.
+
+Decision: preserve the hunt's completion deadline and conditional failure
+warning. English journal 17474207751222521222 requires slaying the Spirit
+Bear and returning its heart by daybreak; dialogue 26117263882304727628 and
+314634311347826444 describe the deadline and possible divine displeasure.
+Assisting means helping the hunters, not merely attending the ceremony
+(33121380253777860 and journal 5851227881731623173); both affected lines
+retain asistir with the hunters as its explicit object. Praise in
+88162600726978799 becomes Alabado sea el Creador.
+
+Dialogue 3178757569999592 describes a ritual kill, not murder. Its final
+text is "Hemos abatido al Espíritu Oso. Debemos llevarle el corazón a
+Ojo-de-Viento." Drop only the accidental asesinado topic link for that
+exact text. All ten responses to that topic belong to Carnius or Falco's
+unrelated assassination branches; none belongs to Rolf. Preflight refused
+the drop before the exact amendment, then passed with all other guards
+intact. This requires no broad force flag or topic rename.
+
+Invitation twins 303272634939816501 and 7585277012213828179 use identical
+Spanish, including the existing NPC name Rolf Diente-Largo. Their separate
+BearHunt1 and Ceremony1 gates lead into the same hunt; both result scripts
+set BearHunt1 to 15. Correct the other in-batch Diente-largo references to
+that name's casing, without renaming an NPC or changing terminology.
+
+Consequences: 22 fields change across three files; seven stay unchanged.
+The companion is separately registered and verified before the combined
+application, with the original preparation basis preserved. Completion
+counts 29 targets and two chunks, but only one frozen unit is credited;
+bm-quest-06 and the quest journals remain queued. Evidence and infrastructure
+inventory: scratch/20260908-run33-review.md.
