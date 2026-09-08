@@ -161,6 +161,10 @@ prose-report *args:
 prepare-run +args:
     python3 scripts/pass6/prepare_run.py {{args}}
 
+# Register and inspect shared review evidence without applying translations.
+run-state +args:
+    python3 scripts/pass6/run_state.py {{args}}
+
 # Snapshot saved verifier results, including missing chunks and disputes.
 collect-run +args:
     python3 scripts/pass6/collect_run.py {{args}}

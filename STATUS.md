@@ -11,7 +11,16 @@ commit as the work. Plain ASCII except Spanish text.
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
-Bloodmoon dialogue and journals are next; voice units remain optional.
+Bloodmoon has started: run 31 completes `bm-quest-01`; voice units remain optional.
+
+Run 31 is applied and validated: one 25-target chunk, 25 accepted by an
+independent Codex verifier, no corrections or disputes. It changes 21 text
+fields and keeps four greetings unchanged. Six missing English sources were
+recovered and checked; two narrow application exceptions are in DECISIONS 86.
+Lint, typecheck, spell and variety report 0, and all four plugins build.
+Review and infrastructure inventory: `scratch/20260908-run31-review.md`.
+Shared evidence, pre-apply report and application/check receipts:
+`tmp/runs/run31/`. This run is complete; do not reapply it from live status.
 
 Run 30 is applied: 20 greeting/journal chunks (582 entries), all 16 disputes
 resolved, and 14 related terminology records swept. The owner approved
@@ -22,14 +31,26 @@ passes, and all 89 tests pass. The final review is
 `scratch/20260908-run30-adjudication.md`; application receipts and final
 batches are under `tmp/runs/run30-final/`. Do not resume the old workflow.
 
-Run preparation and result collection helpers are implemented and tested;
-the remaining general run-loop automation is tracked in
-`plans/wip/pass6-run-loop.md`.
+Run preparation, result collection and shared review-state registration/reporting
+are implemented and tested. `just run-state` accepts historical Claude reports
+and direct agent results, tracks exact content bindings and adjudications, and
+reports unfinished work. The mixed run 30 replay is in
+`tmp/runs/run30-shared1/`: all 20 reviews and 582 targets, reconciled counts,
+and zero unresolved disputes after importing the recorded decisions. It remains
+historical evidence, not authorization to reapply the run (DECISIONS 85).
+
+Infrastructure stopping point: the small live trial now covers preparation,
+writing, independent verification, recorded decisions, application and checks.
+Registration worked; application/check receipts and source recovery remained
+manual. Live status marks the intentionally changed source basis as stale;
+the saved pre-apply report and readback receipt establish this run's outcome.
+Reliable checks are next, followed by reviewed application and bookkeeping.
+The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    just prepare-run run31 bm-quest:01:24  # fresh units, deduplication, saved manifest
+    just prepare-run run32 bm-quest:02:24  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -48,6 +69,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-4 | shared run review evidence across Claude and direct agent work; mixed run 30 replay; 102 tests pass | | | | | (this commit) |
 | infra-3 | isolated pass 6 preparation and saved verifier-result collection; launch/apply automation remains pending | | | | | adbeba63 |
 | terms-follow-up | reconcile eight Bloodmoon journal titles with approved terms and live Tribunal copies (DECISIONS 81); lint/typecheck/spell 0, build clean | | | 8 | 0 | (this commit) |
 | infra-2 | structured term store: scoped JSON authority, lookup, exact exceptions, audited migration and safe name fixes; no translation edits | | | | | 04dcc4ee |
@@ -74,6 +96,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 28 | Tribunal topics tr-topic-01..24 | 24 | 677 | 48 | 24 | 19883e51 |
 | 29 | Tribunal topics tr-topic-25..48 | 24 | 687 | 47 | 23 | (next commit fills) |
 | 30 | Tribunal greetings tr-greeting-01..07 and journals tr-journal-01..13; DECISIONS 82-84 | 20 | 519 | 47 | 16 | (this commit) |
+| 31 | Bloodmoon bm-quest-01; direct Codex trial, DECISIONS 86; all checks clean | 1 | 25 | 0 | 0 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -91,7 +114,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Bloodmoon dialogue and journals: `bm-quest-01..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+1. Bloodmoon dialogue and journals: `bm-quest-02..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
 2. Correccion Quests journals.
 3. Books, one book per unit, Opus writer (see the book items below).
 4. Voice lines, optional.

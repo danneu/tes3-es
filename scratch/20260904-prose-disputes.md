@@ -2924,3 +2924,14 @@ terms and one exact glossary exception; normalized one accent to NFC; no
 spell allowlist additions. DECISIONS 82-84 explain the cross-record changes.
 Lint, typecheck, spell and variety are clean, all four plugins build, and
 89 tests pass. Tribunal dialogue and journals are complete; Bloodmoon is next.
+
+## Run 31 (bm-quest-01): 0 disputed
+
+Small direct-Codex trial: 25 accepted, 0 corrected, 0 disputed. Independent
+verification checked all six recovered English sources and full quest context.
+Applied 21 changed fields; four greetings remain unchanged. DECISIONS 86
+records Louis's characterization and two source-supported application
+exceptions: restore an omitted %PCName by direct edit, and drop only the
+accidental Avance link in Caius's corrected book citation. All checks pass.
+See [review and workflow inventory](20260908-run31-review.md) for evidence,
+application receipts and the next infrastructure stopping point.

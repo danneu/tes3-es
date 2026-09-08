@@ -723,3 +723,64 @@ migration report's inventory and verifies each legacy rule in the live store,
 while allowing post-migration terms and reviewed exceptions. Current store
 sizes are not historical migration invariants.
 Status: applied; final checks and run status are recorded in STATUS.md.
+
+
+## 85. Project-owned review evidence across execution tools (2026-09-08)
+
+Context: run 30 crossed from Claude Workflow to direct Codex verification
+when Claude credits ran out. The owner approved continuing TODO 3 with shared
+run state independent of the execution tool. Provider journals and output
+filenames alone cannot establish which exact content a review covered.
+
+Decision: record versioned run inputs, writer/verifier attempts and targeted
+adjudications in a project-owned format. Bind direct work to exact input and
+output hashes; preserve conflicting attempts until explicitly superseded.
+Derive counts from validated target membership, retaining discrepant original
+reports. A registered review does not apply translations or authorize force.
+Research and owner-choice requirements continue to come from GUIDELINES.
+
+Consequences: historical Claude collections and direct work use the same
+registration/accounting contract. Missing original bindings remain explicit,
+so historical imports cannot become fresh application candidates. The mixed
+run 30 replay accounts for 17 Claude plus three Codex reviews, 582 targets and
+519/47/16 derived counts; separate amendments record the resolved disputes.
+Its original workflow, translations and preparation trial remain untouched.
+No new blanket model authorization or model-launch interface is introduced.
+Status: registration/reporting implemented; application, reliable checks and
+completion bookkeeping remain later increments.
+
+## 86. Run 31: Louis Beauchamp context and narrow application exceptions (2026-09-08)
+
+Context: the owner authorized a small Bloodmoon batch through the shared
+run state in Codex. Frozen unit bm-quest-01 contains 25 targets, including
+six without aligned English. Original Bloodmoon records were recovered by
+matching speaker, corresponding topic, quest filters and result script.
+The complete airship journals, all Louis dialogue, captain's journal, door
+script and amulet effects establish the context; exact IDs are recorded in
+scratch/20260908-run31-review.md.
+
+Decision: preserve Louis's explicit hesitations and repeated false starts
+across the batch, while correcting omissions, calques and broken grammar.
+The full English supports his offer to hire the player, salvaged Dwemer
+parts, self-praise and the final seduction/fever payoff. Use barco volador
+consistently within these lines, retaining the existing mi barco volador
+topic; this is not a global airship terminology change or a quest-title
+decision. Correct Horthmund to Hrothmund in the recovered line, as identified
+by the quest, tomb and related dialogue.
+
+Two application exceptions follow directly from source evidence and require
+no owner taste choice. (1) Restore the omitted introduction and single
+%PCName in 2535126652162589477 by a separately checked direct edit; never
+force the placeholder guard. (2) Caius 7182300462392120168 matches reviewed
+twin 13405161733617114, including future copying, the cover-story clause
+and Book bk_progressoftruth's current name, El progreso de la verdad.
+Only its accidental Avance topic link may be forced away. No other link
+or token override is authorized by this entry.
+
+Consequences: independent Codex verification accepts all 25 writer results,
+with zero corrections or disputes; 21 fields change and four greetings stay
+unchanged. Writer, verifier and exception decisions retain separate hashed
+events. A pre-apply report establishes review completion; source readback
+establishes application. Version 1 reports the intentionally changed source
+basis as stale afterward, so that report alone cannot represent completion.
+Validation and the remaining infrastructure work are recorded in STATUS.md.

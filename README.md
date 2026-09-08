@@ -105,6 +105,20 @@ events or results outside the chunk list fail collection. Use a new snapshot
 directory after resumption. Reported counts and dry-run outcomes describe the
 saved reports; they do not prove the current files are approved or applied.
 
+For project-owned run state shared between Claude and direct agent work:
+
+    just run-state --state tmp/runs/run31/state.json init \
+      --prepared tmp/runs/run31 --run-id run31
+    just run-state --state tmp/runs/run31/state.json register /path/to/result.json
+    just run-state --state tmp/runs/run31/state.json status
+
+Registration records exact content bindings and preserves attempts; status
+reports missing work, conflicts, unresolved decisions and stale evidence.
+Claude collection snapshots can also be imported into explicitly historical
+runs. Neither registration nor a review-complete report applies translations.
+See [the version 1 format and examples](docs/run-state.md) for direct result
+specifications, historical import and adjudication records.
+
 `terms/` is the single authority for current terminology. Each stable concept
 ID carries English forms and sense, preferred and accepted Spanish, rationale,
 rejections, decision references, and an explicit matching policy. Use `just

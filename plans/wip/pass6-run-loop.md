@@ -1,175 +1,198 @@
 # Incremental pass 6 run automation
 
-## Problem and evidence
+## Problem, outcome and evidence
 
-TODO item 3 aims to remove repeated run orchestration while retaining the
-translation review loop. Start with preparation, vet its artifacts, then
-extend through a real run before designing the rest.
+TODO item 3 removes repeated run administration while preserving translation
+judgment and review stops. The run must survive a switch between Claude Code
+and Codex without losing completed work or treating missing review as approval.
+The project owns run state; an execution tool supplies work to that state.
 
-Inventory (2026-09-08):
+Current position (2026-09-08):
 
-- `scripts/pass6/make_units.sh` selects frozen-plan units, extracts chunks,
-  deduplicates them and prints a chunk list. It uses shared scratch paths,
-  deletes existing batch outputs for selected units, and silently tolerates
-  missing unit rows. Separate invocations deduplicate each family separately.
-- `scripts/prose_report.py` and `scripts/batch.py` provide the selection and
-  extraction machinery. Batch extraction has behavioral tests for topic
-  identity, source-copy disagreements and rejection of non-core input in
-  `tests/test_batch.py`; the run helpers have no dedicated tests.
-- `.claude/workflows/translate-batches.js` accepts chunks, a brief, a scope
-  description and a writer. Pass 6 requires `writer: "opus"` (DECISIONS 51).
-  The workflow produces verified files and structured review results without
-  applying translations. Its launch/resume interface and actual journal event
-  format still need inspection before automating that stage.
-- Run 27 is the worked example: 24 chunks, 583 items, 15 disputes, two forced
-  applies and three sweeps (DECISIONS 76). Its saved dispute JSON, apply log,
-  check log and prose-disputes section demonstrate separate manual artifacts.
-- `apply_run.sh` dry-runs all supplied chunks before applying sequentially,
-  but has no per-file force list or recovery record for partial application.
-  `checks.sh` filters command output through pipelines without reliably
-  preserving failures; it is not yet a dependable completion gate.
-- The next queued run combines `tr-greeting-01..07` and `tr-journal-01..13`:
-  20 units and 582 lines in the frozen plan. Those are historical selection
-  counts, not a promise of current extracted item counts after reused-ID expansion
-  and deduplication.
+- Isolated preparation and Claude journal collection are implemented in
+  `scripts/pass6/prepare_run.py` and `scripts/pass6/collect_run.py`, with nine
+  behavioral tests. Preparation records input fingerprints, frozen-plan
+  selection and deduplicated chunks. Collection preserves report provenance
+  and exposes missing results, retries and interrupted journals.
+- The preparation trial `tmp/runs/run30-prep1/` contains 20 chunks and 582
+  items. It is separate from the actual run 30 and must not acquire that
+  run's results merely because its unit names or counts match.
+- Actual run 30 used Claude Workflow for every rewrite and 17 verifiers.
+  After Claude credits ran out, the owner authorized Codex to finish the
+  three missing verifiers directly. All disputes were adjudicated and the
+  run is applied and validated; Tribunal dialogue and journals are complete.
+- Run 30 required custom scripts to join reviews and apply 20 chunks plus
+  a 14-record sweep. Three original accepted counts were overstated by five
+  in total. Seven exact link overrides needed approval, and post-review
+  edits included a topic rename and accent normalization. Evidence is in
+  `scratch/20260908-run30-adjudication.md` and DECISIONS 82-84.
+- `checks.sh` and the application pipeline can hide command failures.
+  Existing collector reports describe saved results, not approval of current
+  file contents. Neither helper is a reliable run-completion gate.
 
-## Decision and first increment
+## Decision and next increment
 
-Provide one preparation command taking a run identity and one or more unit
-ranges from the frozen pass 6 plan. Reuse the existing selection/extraction
-machinery and produce isolated run artifacts plus ready-to-use arguments for
-the existing workflow. Include a readable inventory of selected units,
-emitted chunks, item counts and duplicate removals.
+Use a project-owned, versioned run format that both imported Claude results
+and directly recorded agent work can populate. Preserve source artifacts and
+execution provenance; normalize their meaning at the project boundary.
+A Claude journal is an input to this format, not the authority for whether
+all work is complete. Tool or model identity does not confer approval.
 
-The first increment ends with inspection of the prepared Tribunal greeting
-and journal run. Workflow launch follows that review boundary.
+The next increment provides registration/import and a read-only status report.
+It accepts an existing prepared run or an explicitly identified legacy run,
+imports saved Claude review results, and records direct writer/reviewer work
+against the same contract. It reports unfinished or blocked work without
+launching models, editing translations, or claiming application completion.
+Existing Claude workflow arguments and collection commands remain usable.
 
-## Preparation contract
+The observable status distinguishes missing writing, missing verification,
+unresolved decisions, stale evidence and a review-complete candidate. A
+review-complete candidate still needs fresh application checks. An agent can
+use the report to select the next eligible task; it is not a scheduler.
 
-- Every requested unit is accounted for. Invalid or missing units fail;
-  units yielding no work are explicit in the inventory. Only emitted,
-  nonempty chunks enter workflow arguments.
-- Preparation reads current translation inputs and records the input revision
-  or fingerprints, selected units and brief used. It preserves the frozen
-  partition and existing protected-record exclusions.
-- Each target field appears once across the entire run, including across
-  families. Identity includes record type, ID, field and DialogueInfo topic;
-  different targets sharing English text remain distinct. Conflicting copies
-  remain inspectable through the existing batch metadata.
-- Existing run artifacts survive another preparation attempt. An incomplete
-  or failed preparation cannot be mistaken for a ready run, and unrelated
-  files in shared scratch directories cannot enter the chunk list.
-- Preparation does not edit translations or project tracking documents and
-  does not launch model work. Its workflow arguments use the selected brief,
-  exact emitted chunks and the established Opus prose writer.
+## Shared run contract
 
-## Proof obligations
+- **Run inputs.** A run identifies its brief, source basis, exact chunks and
+  target membership. Target identity includes scope, record type, ID, field
+  and DialogueInfo topic. Preserve the existing batch metadata and protected
+  exclusions. Paths and matching counts alone do not establish identity.
+- **Work evidence.** Each writer or verifier result identifies the exact
+  input and output content it covers, its role, execution origin and available
+  source evidence. A verifier records the writer output it reviewed. Imported
+  history retains its original reports, including inaccurate claimed totals.
+- **Coverage and accounting.** Validate output membership against each chunk:
+  missing, extra and duplicate targets prevent completion. Accepted, corrected
+  and disputed membership must be disjoint and account for every target;
+  accepted entries may be derived from the validated remainder. Display any
+  disagreement with provider counts. Do not silently discard foreign results.
+- **Decisions.** A review dispute remains unresolved until a recorded decision
+  identifies the target, chosen text, rationale and supporting context. Record
+  owner authorization when project policy requires it. Reviewed link overrides
+  identify exact targets, links and reasons; a chunk-wide force flag is not
+  evidence that every failure is approved. Shared state records judgment;
+  it does not perform it or relax GUIDELINES.
+- **Changes after review.** Changed inputs or outputs cannot silently inherit
+  prior verification. A later adjudication or explicit reviewed amendment may
+  supersede a result while preserving its provenance. Topic renames need an
+  explicit identity reconciliation; do not equate records by ID alone.
+- **Retry and handoff.** Importing the same evidence again is harmless. Distinct
+  conflicting results remain visible until explicitly superseded. Interrupted
+  registration preserves prior usable state and cannot publish partial success.
+  A tool switch preserves completed work and exposes the same unfinished tasks.
+- **Historical limits.** Missing original artifacts or fingerprints are reported
+  as unavailable evidence, never invented. Such records may document historical
+  work but cannot authorize fresh application. Importing an applied legacy run
+  does not schedule it for reapplication.
+- **Separation of stages.** Registration and reporting do not change `src/`,
+  original workflow files or project tracking documents. Verification, decision,
+  application and check evidence stay distinguishable. No saved dry-run result
+  alone proves current source safety or run completion.
 
-- Demonstrate complete selection accounting, including missing and empty
-  selections, and that the inventory agrees with actual emitted contents.
-- Demonstrate extraction reflects changed source text while preserving the
-  frozen plan and protected exclusions; record the inputs behind the result.
-- Demonstrate cross-family duplicate removal preserves distinct topics and
-  distinct records with identical English. Retain existing batch identity and
-  conflicting-copy tests as evidence for the reused extraction behavior.
-- Demonstrate repeated and failed preparation preserves prior artifacts and
-  cannot expose a partial or contaminated run as ready.
-- Demonstrate preparation leaves source/tracking files unchanged and emits
-  workflow-compatible arguments without launching agents.
-- Inspect the 20-unit Tribunal preparation as the first operational trial;
-  reconcile its counts and omissions before launching the translation run.
+## Next stopping point and proof obligations
 
-## Later increments and review boundaries
+The first implementation ends with an inspectable shared run report and
+behavioral tests. Demonstrate:
 
-1. Launch/resume and dispute collection: inspect the actual workflow runner
-   and journal first. Vet complete and interrupted runs, preserving each
-   result's originating chunk and distinguishing missing results from zero
-   disputes. Stop for translation judgment and reviewed overrides.
-2. Apply and checks: preserve reviewed override reasons and make partial
-   progress recoverable. Establish reliable check outcomes before claiming
-   completion. Sweeps and spell allowances remain explicit reviewed work.
-3. Bookkeeping: draft STATUS counts and outstanding work from observed
-   outcomes. Resolve commit-reference bookkeeping when this stage is designed.
+1. Existing preparation guarantees remain intact: fresh source extraction,
+   frozen selection, protected exclusions, cross-family deduplication and
+   topic-aware identity. Reuse `tests/test_prepare_run.py` and
+   `tests/test_batch.py` for the behavior already covered there.
+2. Claude import and direct registration yield equivalent coverage/status for
+   equivalent evidence. Preserve provenance and reconcile incorrect provider
+   totals against actual target membership; distinguish records sharing IDs.
+3. Missing or conflicting work, changed artifacts and unavailable historical
+   evidence cannot appear review-complete. Recorded decisions and amendments
+   resolve only the work they explicitly cover.
+4. Retry, interruption and switching the supplying tool preserve prior evidence
+   and expose unfinished work without mutating source or upstream artifacts.
+   Retain existing journal-tail and missing-result tests as importer evidence.
+5. Replay run 30's saved mixed-tool artifacts in a new isolated import: show
+   the 17-plus-three reviewer coverage, all 582 input targets, corrected
+   accounting and the distinction between review and later adjudication.
+   Report gaps in historical evidence honestly; do not rerun models or apply
+   text to make this demonstration pass. Keep the preparation trial separate.
 
-These are provisional behavioral boundaries, not prescribed commits or a
-complete design for later stages.
+Inspect this report before extending the format to control source writes.
+Bloodmoon remains the next translation run, not part of this increment.
 
-## Non-goals and accepted risks
+## Later increments
 
-- The first increment does not automate application, sweeps, term decisions,
-  spell allowances, STATUS edits or commits. It does not implement TODO 2, 4
-  or 5, change translation policy, or extend the batch tools to mod layers.
-- Existing extraction can expand a unit through reused IDs in other topics;
-  twins with different IDs are context metadata, not extra rewrite targets.
-  Final chunk counts
-  may differ from frozen-plan line counts. Inspection reconciles this rather
-  than requiring numerical equality.
-- Existing workflow and checker limitations remain until their corresponding
-  increments; successful preparation alone does not establish a safe full run.
+1. Reliable checks: preserve full logs and command exit statuses, verify the
+   required result thresholds, and tie outcomes to the checked source state.
+   Any required failure prevents a successful completion report.
+2. Reviewed application: consume explicit approved artifacts and exact override
+   reasons; preflight the full selection, apply serially, and record enough
+   evidence to reconcile partial progress before resuming. Sweeps and topic
+   renames remain explicit reviewed operations using existing project tools.
+3. Bookkeeping: derive a completion draft and STATUS counts from validated
+   evidence, with an unambiguous committed-run reference convention.
+4. Optional execution adapters: automate launch/resume only through a verified
+   interface. The shared format must remain useful with manual task execution.
+
+These are review boundaries, not a commitment to implement all stages before
+using the next increment.
+
+## Non-goals, accepted risks and rejected ideas
+
+- No replacement for Claude Workflow, automatic provider selection, concurrent
+  task scheduler, model API integration or automatic translation in this slice.
+- No change to translation-quality rules or blanket model authorization. The
+  existing Claude writer setting remains compatible; direct work records the
+  actual provider/model where known and follows session authorization.
+- No application, checks runner, STATUS generation, spell allowances or commits
+  in the first slice. No glossary matching, topic graph or mod-layer expansion.
+- Legacy evidence may remain incomplete. Keeping that limitation visible is
+  preferable to fabricating provenance or repeating completed translation work.
+- Full quests/books remain research obligations under GUIDELINES; storing a
+  review note is not proof that its linguistic judgment is correct.
+- Reject coupling the run lifecycle to Claude cache keys or local conversation
+  paths: a credit limit or tool switch must not strand the project's work.
 
 ## Implementation discretion
 
-Command spelling, run artifact layout and internal decomposition are left to
-implementation, subject to the preparation contract above.
+Command names, file layout and internal organization are implementation choices.
+The versioned external format and its documented example belong with the first
+implementation; later-stage fields need not be designed in advance.
 
-## Preparation checkpoint (2026-09-08)
 
-Implemented `just prepare-run RUN PREFIX:FIRST:LAST ...`. The isolated trial
-is `tmp/runs/run30-prep1/`, prepared from fresh alignment. Its inventory has
-20 units, 20 nonempty chunks and 582 items: 158 greetings and 424 journals.
-All selected counts match the frozen plan, with no duplicate removals or
-conflicting Spanish copies. Workflow arguments specify the prose brief and
-Opus writer. No translation work has launched and no source text has changed.
+## Shared evidence checkpoint (2026-09-08)
 
-Two journal items have no aligned English and require context lookup when
-translation starts: `224225473348612427` in `HH_BuriedTreaClaro`, and
-`1339315885322008490` in `HH_SunkenTreaClaro`. Missing English is already
-handled by the existing workflow's `just ctx` instruction.
+Implemented `just run-state` with prepared or legacy registration, historical
+Claude collection import, direct writer/verifier events, targeted amendments
+and read-only JSON/Markdown status. The version 1 contract and examples are
+in `docs/run-state.md`. Atomic publication preserves prior state on failure;
+input/output changes, conflicts and incomplete evidence block readiness.
 
-Verification: the full 84-test suite passed; an additional multiple-chunk and
-empty-selection test was then added and all five preparation tests passed.
-Fixtures cover cross-family deduplication, reused topic IDs, identical-English
-records, both protected lists, fresh text and input fingerprints, missing and
-duplicate selections, existing artifacts, failed preparation and input changes.
-The real trial also exposed book IDs outside the original name validator;
-validation now accepts the frozen plan's filenames, covered by the fixtures.
+The isolated `tmp/runs/run30-shared1/` replay imports 17 Claude and three Codex
+reviews: 582 targets, derived counts 519/47/16, and 16 unresolved disputes
+before importing adjudications, zero afterward. Historical content bindings
+remain unavailable, so the report deliberately does not mark it fresh review
+completion or schedule reapplication. Original artifacts and src/ are intact.
 
-Stopping point: inspect preparation and its artifacts before extending into
-workflow launch/resume. The later increments remain unimplemented.
+Thirteen new behavioral tests cover handoff, membership and topic identity,
+count reconciliation, decisions, explicit rename mappings, stale evidence,
+retry conflicts, interrupted publication and read-only reporting. The full
+102-test suite passes. This is the planned report-inspection stopping point;
+reliable checks, application and bookkeeping remain unimplemented.
 
-## Collection checkpoint (2026-09-08)
+## Live trial checkpoint (2026-09-08)
 
-The existing Claude history contains the actual run 30, `wf_0dcc3571-b15`,
-using the original `tmp/batches/` paths. The owner confirmed it paused because
-weekly Claude credits ran out until tomorrow; its completed results are good.
-Preserve that run's identity and arguments for resumption. The separate
-`run30-prep1` preparation is an infrastructure trial, not its replacement.
+After report inspection, the owner authorized a small direct-Codex trial.
+Run 31 completed frozen unit bm-quest-01: one chunk, 25 independently accepted
+targets, no corrections or disputes, 21 changed fields and four unchanged.
+Source readback matches all 25 final fields; lint, typecheck, spell and
+variety report zero and all four plugins build. DECISIONS 86 and
+scratch/20260908-run31-review.md record context and exact exceptions.
 
-Inspection found saved workflow metadata with the original arguments and a
-journal of `started`, `result` and `failed` events keyed by agent cache key.
-Verifier results carry the verified path and counts; writer results carry
-`out`. Existing launches use Claude's `Workflow` tool. This session has no
-callable equivalent, and the installed CLI help exposes no direct workflow
-subcommand. Launch/resume automation remains unimplemented pending a verified
-runner interface; do not replace it with a new translation execution system.
+Shared state correctly progressed from missing verification to a complete
+review candidate with separately recorded decisions. After application, it
+marks the original source basis stale as designed. Keep the pre-apply report
+and separate application receipt; version 1 cannot report an applied run.
 
-Result collection moved ahead of launch automation because a real interrupted
-run is already available. `just collect-run` snapshots per-chunk results,
-corrections, disputes and missing work from explicit workflow and journal
-paths. It preserves original chunk identity, counts repeated journal events
-once, flags interrupted tails and unresolved attempts, and refuses malformed
-or foreign results. Snapshot output never modifies the workflow or batches.
-File presence and saved dry-run outcomes are reported, not treated as approval
-or proof of current file contents. Later collection uses a new directory.
-
-Operational checks:
-
-- `tmp/runs/run27-results1/`: all 24 verifier results; 539 accepted,
-  29 corrected, 15 disputed, matching DECISIONS 76. The saved unit-45 dry-run
-  failure remains visible even though the historical run was later applied.
-- `tmp/runs/run30-results1/`: 17 of 20 results; 439 accepted, 36 corrected,
-  15 disputed. The missing results are `tr-journal-11.000` through
-  `tr-journal-13.000`; no completed verifier reports a dry-run failure.
-
-The next review boundary is this collection snapshot and the launch/resume
-interface decision. No models were launched and no translations were applied.
+The trial needed six manual English-source recoveries, per-record context
+commands, handwritten registration specs and separate application/check
+receipts. Do not grow a launcher yet. The next increment is reliable checks
+with logs, statuses and thresholds; reviewed application then needs to
+distinguish its intended source transition from unrelated drift and record
+exact exceptions. Empty-English visibility and batch context remain concrete
+follow-ups. Stop here to take inventory before implementing those increments.
