@@ -288,3 +288,22 @@ repository checks pass in `tmp/checks/completion-runner1/`: lint name/prose,
 typecheck, spell and variety are zero; all four plugins build. No translation
 source changes were made. The next operational proof should be a small fresh
 translation run through this path before expanding automatic bookkeeping.
+
+## Full-path live trial: run 32 (2026-09-08)
+
+The fresh `bm-quest-02` unit completed with direct Codex writing and independent
+verification: 28 accepted, zero corrected/disputed; 21 changed fields across
+five files, seven no-ops. The writer and verifier read complete quest context.
+No manual exception, out-of-batch sweep or code change was needed.
+
+Prepared input, registered review, application snapshots/readback, passing
+checks and the completion summary are all under `tmp/runs/run32/`.
+`just complete-run` returned complete against the live source and check basis;
+its draft supplied the correct verifier counts. Editorial bookkeeping filled
+one frozen-plan unit and advanced the queue to `bm-quest-03`. The original
+review basis remained intact after application.
+
+This proves the ordinary prose path on live data. Launch and automatic
+queue/commit bookkeeping remain incomplete. The only new friction was quoted
+NPC IDs lost by the existing `just ctx` recipe; the direct Python entry point
+worked. Fix that small issue separately before adding more run automation.

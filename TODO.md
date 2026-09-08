@@ -32,8 +32,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       automatic bookkeeping and special application operations remain. `just
       apply-reviewed` preflights and applies reviewed dialogue/book text
       with exact link decisions and resumable, source-bound receipts.
-      Live trial run 31 completed one Bloodmoon chunk with direct Codex
-      writing/review; application and check receipts were still manual.
+      Live trial run 32 completed one Bloodmoon chunk through preparation,
+      direct writing/review, reviewed application, checks and completion
+      reporting without manual application exceptions.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

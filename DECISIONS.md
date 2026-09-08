@@ -846,3 +846,29 @@ input; chunk count cannot substitute for frozen-plan unit coverage. Changed
 inputs or evidence require another inspection; changed external environment
 requires fresh checks. Historical/manual receipts need their existing audit
 path and cannot silently become current completion evidence.
+
+## 90. Ristaag dialogue context and name references (2026-09-08)
+
+Context: run 32 reviews the 28 records in `bm-quest-02`, the first dialogue
+unit for BM_BearHunt1. Complete BearHunt1, BearHunt2 and FrostGiant1 journals,
+associated character dialogue and the alternate branches were checked by the
+writer and independently by the verifier (28 accepted, no disputes).
+
+Decision: preserve Rolf's third-person self-reference and the change from
+player as helper to player as leader. Match in-batch references to the NPC
+name fields `grerid axe-wife` (Grerid Esposa-Hacha) and `sattir the bold`
+(Sattir el Osado); this changes no NPC name or established term. Both ritual
+purpose twins receive identical Spanish. The Hello twins remain consistent.
+
+Korst's castle directions restore the omitted underwater entrance. English
+DialogueInfo 28183214392602821366 locates it in the waters north of the castle;
+BM_FrostGiant1 29424225121377211373 explicitly specifies under the water.
+The previous Spanish omitted a fact the player needs to find the entrance.
+Keep Korst's suspicion of mortal involvement uncertain, as the full quest
+later clears the rieklings. The protected `trabajo` links fit both rewrites.
+
+Consequences: 21 text fields change across five Bloodmoon dialogue files;
+seven reviewed records remain unchanged. No link waiver, placeholder repair,
+source recovery, renaming operation or out-of-batch sweep is required.
+This completes one frozen unit, not the whole Ristaag quest or its journals.
+Evidence and infrastructure inventory: `scratch/20260908-run32-review.md`.
