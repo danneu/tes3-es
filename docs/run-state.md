@@ -5,6 +5,13 @@ execution tool. It does not launch models, apply batches, run checks or edit
 STATUS. A review-complete candidate still needs fresh application checks and
 project-required validation. Run state files are local artifacts under `tmp/`.
 
+`just apply-reviewed` now consumes a fresh review-complete run for core
+dialogue/book text. It has its own preflight plan, exact link exceptions,
+application receipt and read-only status. `just run-checks` produces separate
+validation evidence. See README for commands and supported operations. The
+review-state version stays unchanged: its source basis intentionally becomes
+stale after application; application status accounts for that transition.
+
 ## Start and inspect a prepared run
 
     just run-state --state tmp/runs/run31/state.json init \

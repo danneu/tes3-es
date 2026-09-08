@@ -784,3 +784,46 @@ events. A pre-apply report establishes review completion; source readback
 establishes application. Version 1 reports the intentionally changed source
 basis as stale afterward, so that report alone cannot represent completion.
 Validation and the remaining infrastructure work are recorded in STATUS.md.
+
+## 87. Required check evidence and thresholds (2026-09-08)
+
+Context: the owner authorized the reliable-checks increment after the run 31
+trial. The shell wrapper could hide command failures behind filtered output;
+individual reporting tools can also exit zero with findings.
+
+Decision: preserve each command's logs and exit code, and separately enforce
+the required result thresholds. Lint consumes structured findings; name/rank
+issues block completion while prose findings remain visible under the existing
+commit rule. Type mismatches, unknown words and variety hits must be zero.
+Missing/malformed summaries fail. A later success cannot erase an earlier
+failure. The existing strict just build recipe already propagates failures.
+
+Consequences: each attempt has a new directory, atomic versioned receipt and
+source/rule fingerprints; changed inputs or incomplete execution cannot pass.
+Read-only status checks current inputs and preserved logs. External English
+masters and installed dictionaries remain environment dependencies; recheck
+after environment changes. Check evidence neither approves translations nor
+proves application, and does not update allowlists or shared review state.
+
+## 88. Reviewed prose application and interruption recovery (2026-09-08)
+
+Context: the owner authorized the application increment after reliable checks.
+Run 31 showed that intended source changes need application evidence distinct
+from review-state freshness, and that broad force flags mix unrelated risks.
+
+Decision: preflight the complete fresh reviewed run into immutable file
+snapshots and exact source/review bindings, then apply explicitly and serially.
+Only core dialogue/book text is supported in this increment. Every plugin
+copy must agree with the prepared text. Protected exclusions, exact topic
+identity, placeholders and book markup remain enforced. A recorded amendment
+may waive only the exact dropped links for its exact final text; other
+failures cannot inherit that waiver. Renames, scripts and source-restored
+placeholders remain separate reviewed operations.
+
+Consequences: each source file is replaced atomically and checked by readback.
+After interruption, source bytes determine whether it is original, applied,
+or unexpected; retries skip applied files and refuse unexpected versions.
+The application receipt does not imply validation succeeded, and the original
+review state remains intact. Checks and application share a local lock.
+No automatic rollback overwrites an intervening edit. Validation evidence and
+the isolated real-data replay are recorded in STATUS and the run-loop plan.

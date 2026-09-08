@@ -1,0 +1,201 @@
+"""Failure visibility and source binding for the sequential check runner."""
+import contextlib
+import fcntl
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from typing import Any, TypeAlias
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/pass6'))
+import checks
+
+JsonObject: TypeAlias = dict[str, Any]
+
+
+class ChecksTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / 'src/core').mkdir(parents=True)
+        self.source = self.root / 'src/core/dialogue.json'
+        self.source.write_text('[]')
+        self.out = self.root / 'receipt'
+        self.outputs = {
+            'lint': json.dumps({'findings': []}),
+            'typecheck': 'typecheck: 0 kind mismatches',
+            'build': 'built successfully',
+            'spell': 'spell: 0 unknown words, 0 occurrences, 0 accent-only -> report.tsv',
+            'variety': 'variety: 0 hits in 0 records (0 records skipped) -> report.tsv',
+        }
+
+    def commands(self, exit_codes: dict[str, int] | None = None,
+                 extra: dict[str, str] | None = None) -> dict[str, list[str]]:
+        return {name: [sys.executable, '-c',
+                       f'import sys; print({text!r}); print("full diagnostic", file=sys.stderr); '
+                       + (extra or {}).get(name, '')
+                       + f'sys.exit({(exit_codes or {}).get(name, 0)})']
+                for name, text in self.outputs.items()}
+
+    def run_checks(self, exit_codes: dict[str, int] | None = None,
+                   extra: dict[str, str] | None = None) -> tuple[JsonObject, JsonObject]:
+        commands = self.commands(exit_codes=exit_codes, extra=extra)
+        with patch.object(checks, 'COMMANDS', commands), contextlib.redirect_stdout(io.StringIO()):
+            receipt = checks.execute(self.root, self.out)
+            status = checks.inspect(self.root, self.out)
+        return receipt, status
+
+    def test_success_retains_full_logs_and_readonly_status(self) -> None:
+        receipt, status = self.run_checks()
+        self.assertTrue(receipt['passed'])
+        self.assertTrue(status['passed'])
+        self.assertEqual(len(receipt['checks']), 5)
+        self.assertIn('full diagnostic', (self.out / 'lint.stderr.log').read_text())
+        before = (self.out / 'receipt.json').read_bytes()
+        with patch.object(checks, 'COMMANDS', self.commands()):
+            checks.inspect(self.root, self.out)
+        self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
+
+    def test_command_failure_cannot_be_hidden_by_later_success(self) -> None:
+        receipt, status = self.run_checks(exit_codes={'lint': 7})
+        self.assertFalse(status['passed'])
+        self.assertEqual(receipt['checks'][0]['exit_code'], 7)
+        self.assertTrue(receipt['checks'][-1]['passed'])
+
+    def test_zero_exit_with_findings_fails_thresholds(self) -> None:
+        failures = {
+            'lint': json.dumps({'findings': [{'status': 'divergence', 'row': {'field': 'name'}}]}),
+            'typecheck': 'typecheck: 2 kind mismatches',
+            'spell': 'spell: 1 unknown words, 3 occurrences, 0 accent-only -> report.tsv',
+            'variety': 'variety: 1 hits in 1 records (0 records skipped) -> report.tsv',
+        }
+        for name, text in failures.items():
+            with self.subTest(name=name):
+                self.out = self.root / name
+                original = self.outputs[name]
+                self.outputs[name] = text
+                receipt, status = self.run_checks()
+                self.outputs[name] = original
+                self.assertFalse(status['passed'])
+                row = next(r for r in receipt['checks'] if r['name'] == name)
+                self.assertEqual(row['exit_code'], 0)
+                self.assertFalse(row['passed'])
+
+    def test_prose_findings_are_visible_but_rank_issues_block(self) -> None:
+        self.outputs['lint'] = json.dumps({'findings': [
+            {'status': 'divergence', 'row': {'field': 'text'}}]})
+        receipt, status = self.run_checks()
+        self.assertTrue(status['passed'])
+        self.assertEqual(receipt['checks'][0]['metrics']['prose_issues'], 1)
+        self.out = self.root / 'rank'
+        self.outputs['lint'] = json.dumps({'findings': [
+            {'status': 'non-enforcement', 'row': {'field': 'rank_names[0]'}}]})
+        self.assertFalse(self.run_checks()[1]['passed'])
+
+    def test_missing_malformed_and_duplicate_summaries_fail(self) -> None:
+        for n, text in enumerate(['', 'typecheck: unknown',
+                                  'typecheck: 0 kind mismatches\ntypecheck: 0 kind mismatches']):
+            self.out = self.root / str(n)
+            self.outputs['typecheck'] = text
+            self.assertFalse(self.run_checks()[1]['passed'])
+        self.out = self.root / 'bad-json'
+        self.outputs['lint'] = '{}'
+        self.assertFalse(self.run_checks()[1]['passed'])
+
+    def test_source_change_during_execution_invalidates_receipt(self) -> None:
+        receipt, status = self.run_checks(extra={'build':
+            'from pathlib import Path; Path("src/core/dialogue.json").write_text("[1]"); '})
+        self.assertFalse(status['passed'])
+        self.assertEqual(receipt['changed_inputs'], ['src/core/dialogue.json'])
+
+    def test_added_deleted_and_changed_rules_invalidate_saved_pass(self) -> None:
+        self.run_checks()
+        with patch.object(checks, 'COMMANDS', self.commands()):
+            added = self.root / 'src/core/new.json'
+            added.write_text('[]')
+            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+            added.unlink()
+            self.source.unlink()
+            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+            self.source.write_text('[]')
+            (self.root / 'spell-allow.txt').write_text('new-word')
+            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+
+    def test_changed_or_missing_logs_invalidate_saved_pass(self) -> None:
+        self.run_checks()
+        with patch.object(checks, 'COMMANDS', self.commands()):
+            log = self.out / 'build.stdout.log'
+            log.write_text('different')
+            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+            log.unlink()
+            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+
+    def test_reuse_refused_and_interruption_never_passes(self) -> None:
+        self.run_checks()
+        before = (self.out / 'receipt.json').read_bytes()
+        with self.assertRaises(FileExistsError):
+            self.run_checks()
+        self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
+        self.out = self.root / 'interrupted'
+        with patch.object(checks.subprocess, 'run', side_effect=KeyboardInterrupt), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+            checks.execute(self.root, self.out)
+        self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+        self.assertEqual(json.loads((self.out / 'receipt.json').read_text())['status'], 'interrupted')
+
+    def test_missing_executable_retains_failure(self) -> None:
+        commands = self.commands()
+        commands['build'] = [str(self.root / 'missing-command')]
+        with patch.object(checks, 'COMMANDS', commands), contextlib.redirect_stdout(io.StringIO()):
+            receipt = checks.execute(self.root, self.out)
+        self.assertFalse(receipt['passed'])
+        self.assertIsNone(receipt['checks'][2]['exit_code'])
+
+    def test_cli_failure_status_and_concurrent_runner_refusal(self) -> None:
+        self.outputs['typecheck'] = 'typecheck: 1 kind mismatches'
+        with patch.object(checks, 'ROOT', self.root), \
+                patch.object(checks, 'COMMANDS', self.commands()), \
+                contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            with patch.object(sys, 'argv', ['checks', '--out', str(self.out)]):
+                self.assertEqual(checks.main(), 1)
+            before = (self.out / 'receipt.json').read_bytes()
+            with patch.object(sys, 'argv', ['checks', '--status', str(self.out)]):
+                self.assertEqual(checks.main(), 1)
+            self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
+            with (self.root / 'tmp/pass6-checks.lock').open('a') as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                other = self.root / 'other'
+                with patch.object(sys, 'argv', ['checks', '--out', str(other)]):
+                    self.assertEqual(checks.main(), 1)
+                self.assertFalse(other.exists())
+
+    @unittest.skipUnless(shutil.which('just'), 'just is required for build failure fixture')
+    def test_existing_build_recipe_stops_on_first_plugin_failure(self) -> None:
+        repo = Path(__file__).resolve().parents[1]
+        shutil.copy(repo / 'justfile', self.root / 'justfile')
+        (self.root / 'scripts').mkdir()
+        shutil.copy(repo / 'scripts/split.py', self.root / 'scripts/split.py')
+        (self.root / 'tools/bin').mkdir(parents=True)
+        converter = self.root / 'tools/bin/tes3conv'
+        converter.write_text('#!/bin/sh\nexit 17\n')
+        converter.chmod(0o755)
+        (self.root / 'src/second').mkdir()
+        (self.root / 'src/second/records.json').write_text('[]')
+        result = subprocess.run(['just', 'build'], cwd=self.root, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn('build: second', result.stdout)
+        self.source.write_text('invalid json')
+        result = subprocess.run(['just', 'build'], cwd=self.root, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn('build: second', result.stdout)
+
+
+if __name__ == '__main__':
+    unittest.main()

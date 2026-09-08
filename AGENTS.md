@@ -2,6 +2,8 @@
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`. No attribution lines.
 - Prefer `rg` (ripgrep) over `grep` when searching.
+- Use typed Python: annotate function parameters and return values, and give
+  collections explicit types where inference is insufficient.
 
 ## What this is
 

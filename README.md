@@ -75,6 +75,74 @@ dedupes cross-unit twins, `apply_run.sh` dry-runs then applies a run's
 verified chunks, `checks.sh` runs the pre-commit check set. `STATUS.md` is
 the working board that says which units are done and what is queued.
 
+Run the complete check set with preserved evidence:
+
+    just run-checks --out tmp/checks/run32-1
+    just run-checks --status tmp/checks/run32-1
+
+With no arguments, `run-checks` creates a timestamped directory under
+`tmp/checks/`. Existing destinations are refused. The old
+`sh scripts/pass6/checks.sh` entry point forwards to this runner.
+Lint, typecheck, build, Nix spellcheck and variety run sequentially, retaining
+each command, exit code, full stdout/stderr and parsed metrics in a version 1
+`receipt.json` and separate logs. Failed commands do not suppress later checks.
+Success requires every command to exit zero, name/rank glossary issues zero,
+type mismatches zero, unknown words zero and variety hits zero. Prose glossary
+findings stay visible but do not strengthen the existing name-only commit
+threshold. Missing or ambiguous summaries fail; lint uses its JSON report.
+
+The receipt fingerprints source JSON, term JSON, checker scripts, root TXT/TSV
+rules, Nix configuration, justfile and tes3conv before and after checking.
+Changed, added or removed inputs invalidate completion. `--status` is read-only
+and exits nonzero for failures, incomplete runs, changed inputs or altered logs.
+A receipt describes this checkout's inputs and command results; it does not
+pin external English master files, installed dictionaries or tool versions
+other than the fingerprinted converter. It does not verify current ESP bytes
+or prove review/application approval. Recheck after environment changes.
+
+Concurrent runner invocations are refused through a local lock. Other tools
+do not take that lock: continue to avoid concurrent source writes or alignment
+commands. Interrupted runs keep partial logs and a non-passing receipt; retry
+in a new directory. This runner neither applies translations nor updates
+shared review state, allowlists or STATUS.
+
+For application from shared review state:
+
+    just apply-reviewed --state tmp/runs/run32/state.json --out tmp/runs/run32/application1
+    # Inspect application1/plan.json: exact targets, decisions and before/after files.
+    just apply-reviewed --apply tmp/runs/run32/application1
+    just apply-reviewed --status tmp/runs/run32/application1
+    just run-checks --out tmp/runs/run32/checks1
+
+Preflight requires a fresh, complete review and validates the whole run
+before creating a new application directory. It supports core DialogueInfo
+and Book text, preserves topic-aware identity, and updates every agreeing
+plugin copy. Missing targets, conflicting copies, protected records, stale
+evidence, changed placeholders and dropped protected phrases refuse the run.
+Book markup must remain exact. A dropped topic link is allowed only when an
+amendment records the exact final text, exact dropped links and rationale;
+there is no general force switch. Renames, script changes, non-text fields
+and source-restored placeholders remain separate reviewed operations.
+
+The plan saves the review result, source/rule hashes, exact before/after
+file snapshots and review-artifact hashes. Application replaces files
+atomically and serially, checks readback, and records progress separately.
+After interruption, inspect status and repeat `--apply` on the same directory:
+files matching the saved result are skipped, originals can still be applied,
+and any unexpected version blocks further writes. No automatic rollback
+overwrites intervening edits. All writes finish only when the complete source
+basis matches the planned transition. Status is read-only; it returns zero
+only for an applied, still-matching result. It also reports missing/corrupt
+snapshots or changed review evidence. Keep all artifacts for later inspection.
+
+Application and checks share the same runner lock. Other source writers and
+alignment commands still require coordination. The application report owns
+the intentional source transition; original `run-state status` continues to
+report its preparation basis as stale after application. An applied receipt
+does not imply checks passed, and a checks receipt does not prove review.
+The legacy `apply_run.sh` accepts arbitrary file lists and does not provide
+these guarantees; use `apply-reviewed` for new shared-state runs.
+
 For isolated preparation across one or more unit families, use:
 
     just prepare-run run30 tr-greeting:01:07 tr-journal:01:13

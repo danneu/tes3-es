@@ -196,3 +196,74 @@ with logs, statuses and thresholds; reviewed application then needs to
 distinguish its intended source transition from unrelated drift and record
 exact exceptions. Empty-English visibility and batch context remain concrete
 follow-ups. Stop here to take inventory before implementing those increments.
+
+## Reliable checks increment (2026-09-08)
+
+`just run-checks` replaces the old checks wrapper's filtered pipelines with
+sequential commands and retained stdout/stderr, exit codes and metrics.
+Success requires all five commands to succeed and the existing required
+thresholds: no name/rank glossary issues, type mismatches, unknown words or
+variety hits. Prose glossary findings remain visible. Missing or malformed
+checker output cannot count as zero findings.
+
+Each attempt owns a new directory and a versioned receipt. Source and checking
+rules are fingerprinted before/after; input drift prevents success. Read-only
+status rechecks those bindings and log hashes. Interrupted attempts stay
+incomplete; retries use new directories. Runner invocations share a lock;
+independent alignment and source-writing commands must still remain serial.
+
+Proof obligations include command failures followed by success, zero-exit
+findings, malformed summaries, name versus prose thresholds, drift during
+execution, added/deleted inputs, changed rules/logs, interruption, retries,
+CLI exit status and runner exclusion. The existing strict build recipe must
+also demonstrate that an early plugin failure prevents later plugin work.
+Its shell already uses `-euo pipefail`; no build recipe rewrite is needed.
+
+This receipt is check evidence, not review approval or an applied-source
+transition. External English masters and installed dictionary/tool versions
+remain environment dependencies, not fully pinned receipt inputs. Reviewed
+application and bookkeeping remain the next increments. Stop after fixtures
+and one real repository check run pass.
+
+Checkpoint: all 114 tests pass, including 12 new runner fixtures. The live
+`tmp/checks/run31-runner1/` attempt passes every command and threshold;
+read-only status confirms unchanged input/log bindings. No translation source
+changes were needed. The old shell entry point now delegates to the runner.
+
+## Reviewed application checkpoint (2026-09-08)
+
+`just apply-reviewed` preflights an entire fresh reviewed run before creating
+an inspectable plan; explicit application then writes its files serially.
+This increment supports core DialogueInfo.text and Book.text. Renames,
+scripts, other fields, and source-restored placeholders stay separate
+reviewed operations rather than acquiring a blanket force exception.
+
+Preflight verifies target identity, complete source inventory, agreement of
+plugin copies, protected exclusions and existing batch checks. Only exact
+link drops recorded in a final-text amendment can override the link guard.
+Books retain exact markup; other protected phrases cannot disappear. A
+failure anywhere prevents the whole source application from starting.
+
+The immutable plan binds review artifacts, source/rules and complete file
+snapshots. Atomic per-file replacement and readback avoid partial JSON files.
+Read-only status distinguishes original, applied and unexpected bytes; a
+retry skips applied files and continues originals, refusing unexpected edits.
+Progress counters do not decide whether a write landed. Checks and application
+share a lock; other writers still require coordination. No automatic rollback
+or modification of the original review evidence occurs.
+
+Fifteen new fixtures exercise preflight refusal, exact exceptions, duplicate
+IDs across topics, every plugin copy, protected records, unsupported changes,
+source/rule/evidence drift, snapshot corruption, interruption after publish
+but before receipt update, harmless retry, atomic write failure and CLI/lock
+behavior. All 129 tests pass. An isolated copy of run 31 data applies 24
+previously reviewed targets (20 changed fields, eight files), checks readback
+and repeats application harmlessly. Its one direct placeholder restoration
+is intentionally excluded; this fixture is not a new translation review.
+Artifacts: `tmp/run31-application-fixture/` and `tmp/application-replay.py`.
+
+Live repository checks pass in `tmp/checks/application-runner1/`; no live
+translation changes were made. New Python helpers and tests have explicit
+annotations, and AGENTS records the owner's typed-Python preference.
+Bookkeeping remains the next increment: join application and validation
+evidence into a completion draft without treating either alone as approval.

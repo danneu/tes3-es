@@ -165,6 +165,16 @@ prepare-run +args:
 run-state +args:
     python3 scripts/pass6/run_state.py {{args}}
 
+# Retain sequential check logs and validate required thresholds against a source basis.
+[positional-arguments]
+run-checks *args:
+    python3 scripts/pass6/checks.py "$@"
+
+# Preflight approved prose, then explicitly apply/resume its source-bound plan.
+[positional-arguments]
+apply-reviewed *args:
+    python3 scripts/pass6/apply_reviewed.py "$@"
+
 # Snapshot saved verifier results, including missing chunks and disputes.
 collect-run +args:
     python3 scripts/pass6/collect_run.py {{args}}

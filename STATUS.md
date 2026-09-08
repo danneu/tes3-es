@@ -44,7 +44,11 @@ writing, independent verification, recorded decisions, application and checks.
 Registration worked; application/check receipts and source recovery remained
 manual. Live status marks the intentionally changed source basis as stale;
 the saved pre-apply report and readback receipt establish this run's outcome.
-Reliable checks are next, followed by reviewed application and bookkeeping.
+Reliable checks and reviewed prose application are implemented as
+`just run-checks` and `just apply-reviewed`; validation checkpoints are below.
+The application receipt now distinguishes expected source transitions from
+unrelated drift. Bookkeeping is next; renames, scripts and placeholder repairs
+remain explicit separate operations. No new translation run has launched.
 The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
@@ -56,8 +60,7 @@ at most two):
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
     # dry-run every chunk; apply; --force only for the records the reviewer listed (accidental links)
     # sweeps the reviewer recommends, glossary rows, prose-ok rows, spell-allow rows
-    # Run lint, typecheck, build, spell and variety individually; verify every exit status.
-    # checks.sh can mask an earlier command failure.
+    just run-checks  # sequential checks, full logs, thresholds and source-bound receipt
     # DECISIONS entry for anything reaching more than one record; update this file; commit "fix(prose): ... (pass 6 run NN)"
 
 If a workflow dies with "You've hit your session limit", resume it with the
@@ -69,6 +72,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-6 | reviewed dialogue/book application, exact link decisions, atomic files and resumable receipts; isolated run31 fixture passed; 129 tests and live checks pass (`tmp/checks/application-runner1/`) | | | | | (this commit) |
+| infra-5 | sequential checks runner with logs, thresholds, source binding and read-only status; 114 tests pass; live checks pass (`tmp/checks/run31-runner1/`) | | | | | (this commit) |
 | infra-4 | shared run review evidence across Claude and direct agent work; mixed run 30 replay; 102 tests pass | | | | | (this commit) |
 | infra-3 | isolated pass 6 preparation and saved verifier-result collection; launch/apply automation remains pending | | | | | adbeba63 |
 | terms-follow-up | reconcile eight Bloodmoon journal titles with approved terms and live Tribunal copies (DECISIONS 81); lint/typecheck/spell 0, build clean | | | 8 | 0 | (this commit) |
