@@ -17,8 +17,7 @@ arguments. All 171 tests and required checks pass (`tmp/record-result-tests.log`
 `tmp/checks/direct-record1/`). The fresh mechanical trial in
 `tmp/runs/registration-trial1/` registers one unchanged writer result, retries
 idempotently and correctly reports missing verification. It applies nothing
-and earns no unit credit. Next practical trial: run36, `bm-quest-06`, using
-this helper for actual writing and independent review.
+and earns no unit credit. Run 36 has now used this helper for actual writing and independent review (see below).
 
 Filename maintenance: 640 source filenames now preserve Spanish letters
 (DECISIONS 94). File contents and all four built plugins are byte-identical
@@ -32,7 +31,19 @@ sandbox-blocked Nix cache access, followed by a successful standalone
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
-Bloodmoon has started: runs 31-35 complete `bm-quest-01..05`; voice units remain optional.
+Bloodmoon has started: runs 31-36 complete `bm-quest-01..06`; voice units remain optional.
+
+Run 36 is applied and validated: `bm-quest-06` plus one explicit journal companion,
+30 accepted, four verifier corrections and no disputes. It changes 30 fields
+across seven files and keeps four unchanged. Full quest context restores
+Thormoor's sleeplessness and the Ristaag preparations; two missing English
+lines were recovered by exact topic/signature matches. One unmatched directions
+line stays unchanged with corroborating quest evidence. The new record helper
+registered both writer/verifier pairs; one exact-link amendment permits the
+unrelated robado match to disappear (DECISIONS 97). Operative evidence:
+`tmp/runs/run36-expanded/`; audit: `scratch/20260908-run36-review.md`.
+All required checks and complete-run pass. Do not reapply the run or use the
+initial run36 preparation.
 
 Run 35 is applied and validated: `bm-quest-05`, 36 independently accepted
 and no corrections/disputes. It changes 30 fields across six files and keeps
@@ -120,14 +131,17 @@ translation work, with matching review/application/check evidence.
 Ordinary direct result registration now uses `run-state record`; explicit
 specs remain for amendments and superseding attempts (DECISIONS 96).
 Launch/bookkeeping automation remains pending. Next translation:
-`bm-quest-06`. Older source/rule-bound receipts retain their original snapshots;
+`bm-quest-07`. Run 36 completed actual direct-result registration; the next
+recommended infrastructure increment is an exact-link amendment helper,
+replacing the remaining per-run spec wrapper while preserving explicit evidence.
+Older source/rule-bound receipts retain their original snapshots;
 the tooling change does not authorize reapplying completed runs.
 The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    just prepare-run run36 bm-quest:06:06  # fresh units, deduplication, saved manifest
+    just prepare-run run37 bm-quest:07:07  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -145,7 +159,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | (this commit) |
+| infra-10 | direct result registration with explicit verifier parent, fresh evidence and quoted arguments; 171 tests and all checks pass | | | | | bc26ab5f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
 | infra-9 | explicit source-extracted companions during fresh preparation; 150 tests and all checks pass; run33 preparation-only replay | | | | | bf0327ef |
 | infra-8 | preserve quoted ctx IDs and source paths; 139 tests and real NPC lookups pass; all checks pass (`tmp/checks/ctx-quoting1/`) | | | | | 5dd926fd |
@@ -184,6 +198,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 33 | Bloodmoon bm-quest-03 plus one Ristaag invitation twin; DECISIONS 91; all checks clean | 1 | 29 | 0 | 0 | 5de79cbf |
 | 34 | Bloodmoon bm-quest-04 plus four dialogue twins; DECISIONS 93; all checks clean | 1 | 27 | 0 | 0 | 11c3afc1 |
 | 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | 0db1721a |
+| 36 | Bloodmoon bm-quest-06 plus one curse journal companion; DECISIONS 97; all checks clean | 1 | 30 | 4 | 0 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -201,7 +216,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Bloodmoon dialogue and journals: `bm-quest-06..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+1. Bloodmoon dialogue and journals: `bm-quest-07..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
 2. Correccion Quests journals.
 3. Books, one book per unit, Opus writer (see the book items below).
 4. Voice lines, optional.
@@ -210,6 +225,11 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
+
+- Cursed captain topic labels (DECISIONS 97): eterno despertar describes
+  sleeplessness, and mi único amigo refers to female Oddfrid. Correct topic
+  labels and linked prose together through rename_topic.py; preserve their
+  functional links until that separate reviewed operation.
 
 - Topic-collision triage (DECISIONS 64): `nix develop -c just
   topic-collisions` lists lines that hyperlink a common-word topic id. Policy:

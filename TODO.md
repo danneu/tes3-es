@@ -43,6 +43,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       deduplicates them and preserves frozen-unit credit (DECISIONS 92).
       Run 34 used it for four companions through verified application and
       completion, with 27 accepted targets and one frozen unit credited.
+      Run 36 used direct result registration for two writer/verifier pairs,
+      including a companion and four corrections. Exact-link amendments still
+      need explicit specs; a supported helper is the next practical increment.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

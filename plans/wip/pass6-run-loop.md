@@ -401,3 +401,29 @@ Checkpoint: all 171 tests pass, including 15 direct-registration fixtures.
 Required lint/typecheck/build/spell/variety checks pass in
 tmp/checks/direct-record1/. The live trial retains one writer event after retry
 and reports missing verification. No source or queue unit changed.
+
+## Direct registration translation trial: run 36 (2026-09-08)
+
+bm-quest-06 plus one explicit curse-journal companion completed ordinary
+writer/verifier registration through run-state record. Both exact writer events
+were assigned before verification. Independent review accepted 30 targets and
+corrected four, with no disputes. Two missing English lines were recovered by
+topic plus exact signatures; one unmatched directions line stayed unchanged
+with corroborating English context.
+
+Application initially refused an accidental robado match, then passed with an
+explicit exact-link amendment supported by separate speaker/quest audits.
+It changed 30 fields across seven files; one frozen unit is credited. Research
+and receipts are under tmp/runs/run36-expanded/; the tracked audit is
+scratch/20260908-run36-review.md. The initial preparation remains intact.
+
+No ordinary result wrapper was needed. The remaining exact-link amendment
+still required a per-run typed Python spec wrapper; a supported narrow command
+is the next recommended increment. It must retain explicit parent, target,
+final text, dropped-link set and evidence without inferring safe exceptions.
+Launch, special application operations and editorial bookkeeping remain pending.
+
+Validation: lint name/prose, typecheck, spell and variety all report zero;
+all four plugins build. checks1/ and complete-run confirm matching reviewed,
+applied and checked evidence. No implementation changed, so the previously
+passing 171-test suite was not rerun for this translation-only change.

@@ -1050,3 +1050,60 @@ output for the already-completed bm-quest-05, then correctly reported missing
 verification. It gives no unit credit or application authorization. This trial
 also exposed run-state's old just argument interpolation: the recipe now passes
 positional arguments intact, including spaces, apostrophes and punctuation.
+
+## 97. Ristaag preparations and the cursed captain (2026-09-08)
+
+Context: run 36 reviews bm-quest-06 (33 targets) and one explicit journal
+companion. Full BM_Ceremony1/2 and BM_CursedCaptain/_a journals, Geilir's
+related BM_SadSeer branches, unfiltered NPC dialogue, the complete English
+bk_BM_Aevar and relevant scripts establish the story. Writer and independent
+verifier recovered two missing English lines by topic plus exact record
+signature: ES 31268104452642012994 -> EN 2915219787326317995 and
+ES 1397818698383126190 -> EN 22290490614177109, both under that night at sea.
+Signatures alone also match other topics, so topic identity is essential.
+
+Decision: restore the companion journal 30/12062275342203125141's missing
+negation and duration: Thormoor has not slept since the wreck, over six months
+ago. Preserve his guilt after the curse is lifted and the permanent curse if
+Geilir dies. Correct Gyldenhul reward directions to a barrow on an island off
+the northeastern coast, rather than equating the barrow with the island.
+Whitespace-only English reward variants 2467914181324123642 and 3187114073240217891
+now share identical Spanish. Preserve 71382752095631387's explicit English
+ice-dungeon variant; its common key/map scripts and actual tomb interior do
+not justify silently harmonizing a discrepancy in the original dialogue.
+
+For the Ristaag, EN 2526574592875611269 says the time has almost come;
+EN 212221359119662936 assigns retrieval to the player. The latter's divine
+breath image concerns the All-Maker's spirit/favor, not anxious breathing:
+bk_BM_Aevar identifies the Winds with his Spirit, and Korst's
+Oneness 826332363216429923 connects harmony to his grace. Preserve the image
+as the Creador's aliento not flowing freely among the Skaal. Wolf summoning
+explicitly puts the wolves at their side. Existing reviewed cure, witch and
+invitation twins stay unchanged; Hello 1327476691554731527 matches the existing
+Greeting 1/240861350657846783.
+
+Tumbas de Skaalara 1287921638283156835 has no direct English counterpart
+found. Keep it unchanged: BM_Ceremony1 journal 20/10707733998420530 and
+Korst 3617189622590827468 independently corroborate its directions. This is
+content corroboration, not a recovered English record.
+
+One exact-link amendment permits robado to disappear from
+DialogueInfo 3369166081042929178's reviewed simple-past theft wording.
+All four live robado responses belong exclusively to Athanden Girith and
+MV_OutcastAshlanders, concerning stolen guar hides; Korst has no response.
+Preflight refused the drop before the amendment and passed afterward.
+No general force switch, source bypass or protection-rule change is used.
+
+The live topics eterno despertar and mi único amigo remain unchanged in this
+text-only run. The former describes sleeplessness; the latter refers to
+Oddfrid, explicitly female in Geilir 1690423295912415616 and 20888149043190219153.
+A separate rename_topic.py operation must correct labels and linked prose
+together; these are recorded follow-ups, not permission to drop functional
+links in batches.
+
+Consequences: 30 accepted, four verifier corrections, no disputes; 30 fields
+change across seven files, four stay unchanged. One companion earns no extra
+frozen-unit credit, and later journal units remain queued. Both ordinary
+writer/verifier pairs use run-state record with explicit writer parents;
+the link amendment still uses an explicit spec. Operative preparation and
+receipts: tmp/runs/run36-expanded/. Audit: scratch/20260908-run36-review.md.
