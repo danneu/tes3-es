@@ -67,9 +67,14 @@ Launch automation and special application operations remain pending. The
 quoted-NPC-ID `just ctx` issue found in run 32 is fixed: arguments containing
 spaces or apostrophes now reach the context tool intact. Run 33 also exercised
 the exact-link exception and a separately reviewed companion through combined
-application and completion. Companion manifest construction and result
-registration still needed one-off typed Python; a supported companion
-preparation path is a concrete infrastructure follow-up. Next translation:
+application and completion. `prepare-run --companions FILE` now replaces
+manual companion extraction and manifest construction with fresh source
+extraction, explicit reasons, deduplication and separate counts. It preserves
+the original run and gives no extra frozen-unit credit (DECISIONS 92).
+The live preparation-only replay is `tmp/runs/companion-trial1/`; it correctly
+requires fresh writing and verification for both chunks. All 150 tests and
+required checks pass (`tmp/checks/companion-preparation2/`).
+Result registration and launch/bookkeeping automation remain pending. Next translation:
 `bm-quest-04`. Older source/rule-bound receipts retain their original snapshots;
 the tooling change does not authorize reapplying completed runs.
 The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
@@ -95,6 +100,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-9 | explicit source-extracted companions during fresh preparation; 150 tests and all checks pass; run33 preparation-only replay | | | | | (this commit) |
 | infra-8 | preserve quoted ctx IDs and source paths; 139 tests and real NPC lookups pass; all checks pass (`tmp/checks/ctx-quoting1/`) | | | | | 5dd926fd |
 | infra-7 | completion evidence join and read-only STATUS draft; 138 tests and live checks pass (`tmp/checks/completion-runner1/`) | | | | | adeeea0f |
 | infra-6 | reviewed dialogue/book application, exact link decisions, atomic files and resumable receipts; isolated run31 fixture passed; 129 tests and live checks pass (`tmp/checks/application-runner1/`) | | | | | (this commit) |
@@ -128,7 +134,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 30 | Tribunal greetings tr-greeting-01..07 and journals tr-journal-01..13; DECISIONS 82-84 | 20 | 519 | 47 | 16 | (this commit) |
 | 31 | Bloodmoon bm-quest-01; direct Codex trial, DECISIONS 86; all checks clean | 1 | 25 | 0 | 0 | (this commit) |
 | 32 | Bloodmoon bm-quest-02; full-path trial, DECISIONS 90; all checks clean | 1 | 28 | 0 | 0 | 613f1f5c |
-| 33 | Bloodmoon bm-quest-03 plus one Ristaag invitation twin; DECISIONS 91; all checks clean | 1 | 29 | 0 | 0 | (this commit) |
+| 33 | Bloodmoon bm-quest-03 plus one Ristaag invitation twin; DECISIONS 91; all checks clean | 1 | 29 | 0 | 0 | 5de79cbf |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |

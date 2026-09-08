@@ -36,9 +36,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       direct writing/review, reviewed application, checks and completion
       reporting without manual application exceptions.
       Run 33 also completed an exact-link amendment and a separately reviewed
-      invitation twin in the same application. Preparing that companion still
-      required a hand-built manifest; make scope expansion a supported,
-      explicit preparation operation without changing frozen-unit credit.
+      invitation twin in the same application. `prepare-run --companions FILE`
+      now extracts explicit related targets with reasons into a fresh run,
+      deduplicates them and preserves frozen-unit credit (DECISIONS 92).
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

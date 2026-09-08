@@ -159,8 +159,9 @@ prose-report *args:
     python3 scripts/prose_report.py "{{tmp}}/prose.tsv" src/*/ {{args}}
 
 # Prepare isolated pass 6 chunks and workflow arguments; stop before translation.
+[positional-arguments]
 prepare-run +args:
-    python3 scripts/pass6/prepare_run.py {{args}}
+    python3 scripts/pass6/prepare_run.py "$@"
 
 # Register and inspect shared review evidence without applying translations.
 run-state +args:

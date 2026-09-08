@@ -14,6 +14,7 @@ import re
 import shlex
 import subprocess
 import sys
+from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -22,18 +23,22 @@ import prose_report
 import variety
 
 
-def write_json(path, value):
+JsonObject = dict[str, Any]
+Target = tuple[str, str, str, str]
+
+
+def write_json(path: Path, value: Any) -> None:
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
-def fingerprints(paths, root):
+def fingerprints(paths: Iterable[Path], root: Path) -> dict[str, str]:
     return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(set(paths))}
 
 
-def select_units(plan, ranges):
+def select_units(plan: Path, ranges: list[str]) -> list[dict[str, str]]:
     with plan.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     by_name = {}
@@ -60,16 +65,83 @@ def select_units(plan, ranges):
     return [by_name[name] for name in names]
 
 
-def identity(item):
+def identity(item: JsonObject) -> Target:
     return (item["type"], str(item["id"]).lower(), item["field"],
             str(item.get("meta", {}).get("topic") or "").lower()
             if item["type"] == "DialogueInfo" else "")
 
 
-def prepare(root, run, ranges, plan, brief, aligned):
+def read_companions(path: Path | None) -> list[JsonObject]:
+    if path is None:
+        return []
+    requests = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(requests, list) or not requests:
+        raise ValueError("companions must be a nonempty JSON array")
+    seen: set[Target] = set()
+    for request in requests:
+        if not isinstance(request, dict) or set(request) - {"type", "id", "field", "topic", "reason", "scope"}:
+            raise ValueError("invalid companion fields")
+        if request.get("type") not in ("DialogueInfo", "Book") or request.get("field") != "text" or request.get("scope", "core") != "core":
+            raise ValueError("companions support only core DialogueInfo.text and Book.text")
+        for field in ("id", "reason"):
+            if not isinstance(request.get(field), str) or not request[field].strip():
+                raise ValueError(f"companion needs {field}")
+        topic = request.get("topic")
+        if request["type"] == "DialogueInfo":
+            if not isinstance(topic, str) or not topic.strip():
+                raise ValueError("DialogueInfo companion needs an exact topic")
+        elif "topic" in request:
+            raise ValueError("Book companion cannot have a topic")
+        if any(char in request["id"] + str(topic or "") for char in "\r\n\t"):
+            raise ValueError("companion identity cannot contain tabs or newlines")
+        key = identity(dict(request, meta={"topic": topic}))
+        if key in seen:
+            raise ValueError(f"duplicate companion: {key}")
+        seen.add(key)
+    return requests
+
+
+def extract_companions(destination: Path, requests: list[JsonObject], sources: list[Path],
+                       aligned: Path, lexicon: Path, skips: list[Path],
+                       seen: dict[Target, JsonObject]) -> list[JsonObject]:
+    report = destination / "reports/companions.tsv"
+    with report.open("w", encoding="utf-8", newline="") as stream:
+        # batch.read_report splits literal TSV fields, not CSV-quoted values.
+        # Identity validation above excludes tabs/newlines; quotes are literal.
+        stream.write("type\tid\tfield\tcategory\tmatch\tsnippet\n")
+        for request in requests:
+            stream.write("\t".join([request["type"], request["id"], "text", "prose", "companion", ""]) + "\n")
+    raw = destination / "batches/companions.json"
+    result = batch.main(["extract", str(report), str(raw), *map(str, sources),
+                         "--aligned", str(aligned), "--lexicon", str(lexicon),
+                         "--skip", str(skips[0]), "--skip", str(skips[1])])
+    if result:
+        raise ValueError(f"companion extraction failed: {result}")
+    extracted: list[JsonObject] = json.loads(raw.read_text(encoding="utf-8"))
+    selected: list[JsonObject] = []
+    for request in requests:
+        key = identity(dict(request, meta={"topic": request.get("topic")}))
+        matches = [item for item in extracted if identity(item) == key]
+        if len(matches) != 1:
+            raise ValueError(f"missing, deleted or protected companion: {key}")
+        item = matches[0]
+        if item.get("meta", {}).get("copies_disagree"):
+            raise ValueError(f"conflicting source copies for companion: {key}")
+        if key in seen:
+            if {k: v for k, v in seen[key].items() if k != "flags"} != {k: v for k, v in item.items() if k != "flags"}:
+                raise ValueError(f"conflicting duplicate companion: {key}")
+        else:
+            selected.append(item)
+            seen[key] = item
+    return selected
+
+
+def prepare(root: Path, run: str, ranges: list[str], plan: Path, brief: Path,
+            aligned: Path, companions: Path | None = None) -> Path:
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", run):
         raise ValueError("run name must contain only letters, digits, underscores and hyphens")
     rows = select_units(plan, ranges)
+    requests = read_companions(companions)
     sources = sorted(p for p in (root / "src").iterdir() if p.is_dir())
     if not sources:
         raise ValueError("no source directories")
@@ -77,7 +149,12 @@ def prepare(root, run, ranges, plan, brief, aligned):
     lexicon = root / "variety-lexicon.tsv"
     inputs = [plan, brief, aligned, lexicon, *skips,
               *sorted((root / "src").rglob("*.json"))]
+    if companions is not None:
+        inputs.append(companions)
     before = fingerprints(inputs, root)
+    # Read the manifest against the captured basis; a later edit fails the
+    # final fingerprint check rather than changing the advertised scope.
+    requests = read_companions(companions)
     destination = root / "tmp" / "runs" / run
     destination.mkdir(parents=True, exist_ok=False)
     (destination / "reports").mkdir()
@@ -87,7 +164,9 @@ def prepare(root, run, ranges, plan, brief, aligned):
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), delimiter="\t")
         writer.writeheader()
         writer.writerows(rows)
-    seen, inventory, chunks = {}, [], []
+    seen: dict[Target, JsonObject] = {}
+    inventory: list[JsonObject] = []
+    chunks: list[str] = []
     with (destination / "prepare.log").open("w", encoding="utf-8") as log:
         with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
             lines = prose_report.load_lines(list(map(str, sources)), variety.read_skip(list(map(str, skips))))
@@ -125,12 +204,28 @@ def prepare(root, run, ranges, plan, brief, aligned):
                 inventory.append(dict(unit=name, planned=int(row["lines"]), selected=len(selected),
                                       extracted=len(items), duplicates=len(items)-len(keep),
                                       items=len(keep), chunks=unit_chunks))
+            companion_chunks: list[str] = []
+            companion_items = extract_companions(destination, requests, sources, aligned, lexicon, skips, seen) if requests else []
+            for start in range(0, len(companion_items), 40):
+                path = destination / "batches" / f"companions.{start // 40:03d}.json"
+                write_json(path, companion_items[start:start + 40])
+                companion_chunks.append(str(path.relative_to(root)))
+            chunks.extend(companion_chunks)
     if fingerprints(inputs, root) != before or sorted((root / "src").rglob("*.json")) != sorted(p for p in inputs if p.is_relative_to(root / "src")):
         raise ValueError("inputs changed during preparation; prepare a new run")
     summary = ["# Prepared run " + run, "", "| Unit | Planned | Selected | Extracted | Duplicates | Items | Chunks |",
                "|---|---:|---:|---:|---:|---:|---:|"]
     for row in inventory:
         summary.append(f"| {row['unit']} | {row['planned']} | {row['selected']} | {row['extracted']} | {row['duplicates']} | {row['items']} | {len(row['chunks'])} |")
+    if requests:
+        write_json(destination / "companions.json", dict(requests=requests, items=len(companion_items),
+                   duplicates=len(requests)-len(companion_items), chunks=companion_chunks))
+        summary += ["", f"Companions: {len(requests)} requested, {len(companion_items)} added, "
+                    f"{len(requests)-len(companion_items)} already in selected units, {len(companion_chunks)} chunks.",
+                    "Companions earn no frozen-unit credit. Every added target needs writing and independent verification."]
+        for request in requests:
+            label = f"{request['type']}:{request['id']}" + (f" (topic {request['topic']})" if request.get('topic') else '')
+            summary.append(f"- {label}: {' '.join(request['reason'].split())}")
     summary += ["", f"Total: {len(inventory)} units, {len(chunks)} chunks, {len(seen)} items.",
                 "", "Zero-item units are explicit above and have no workflow chunks.",
                 "Raw per-unit extractions are retained for inspection; only numbered chunks enter the workflow.",
@@ -144,12 +239,13 @@ def prepare(root, run, ranges, plan, brief, aligned):
     return destination
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run")
     parser.add_argument("ranges", nargs="+", metavar="PREFIX:FIRST:LAST")
     parser.add_argument("--plan", default="scratch/20260904-prose-plan.tsv")
     parser.add_argument("--brief", default="scratch/20260904-prose-brief.md")
+    parser.add_argument("--companions", type=Path, help="explicit companion targets and reasons; prepare a new run before review")
     args = parser.parse_args()
     try:
         # Refuse reuse and invalid selection before refreshing shared alignment.
@@ -158,9 +254,11 @@ def main():
         if (ROOT / "tmp" / "runs" / args.run).exists():
             raise ValueError("run directory already exists; choose a new run name")
         select_units(ROOT / args.plan, args.ranges)
+        companions = ROOT / args.companions if args.companions else None
+        read_companions(companions)
         subprocess.run(["just", "align"], cwd=ROOT, check=True)
         destination = prepare(ROOT, args.run, args.ranges, ROOT / args.plan,
-                              ROOT / args.brief, ROOT / "tmp/aligned.tsv")
+                              ROOT / args.brief, ROOT / "tmp/aligned.tsv", companions)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"prepare: {error}\n")
     print((destination / "inventory.md").read_text(encoding="utf-8"))

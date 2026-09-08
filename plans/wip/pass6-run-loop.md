@@ -325,3 +325,26 @@ a supported companion preparation operation is the next concrete way to reduce
 manual work without hiding added scope or altering unit coverage. Launch and
 automatic queue/commit bookkeeping remain pending. Audit and decisive English
 IDs: scratch/20260908-run33-review.md; receipts: tmp/runs/run33/.
+
+## Companion preparation checkpoint (2026-09-08)
+
+Extend fresh preparation with explicit companion requests and reasons. Extract
+current source context through the normal batch path, require exact dialogue
+topics, respect exclusions and reject conflicting copies. Deduplicate against
+unit targets, chunk additions normally, fingerprint the request manifest, and
+report companions separately without increasing frozen-unit credit.
+
+Use a new run directory with the original ranges and --companions FILE; leave
+previous preparation and review evidence intact. This avoids a second mechanism
+for mutating active review state. Every resulting chunk needs the normal writer
+and independent verifier. No implicit relationship discovery or source writes.
+
+Checkpoint: 150 tests pass, including eleven companion fixtures covering exact
+identity, source context, deduplication, chunk limits, unsupported/unavailable
+requests, protected records, copy conflicts, manifest drift, existing artifacts
+and shared-state review requirements. The preparation-only run33 replay in
+tmp/runs/companion-trial1/ produces 29 targets in two chunks and one frozen
+unit; its state reports both writing and verification missing. The quoted
+manifest path also passes through the just recipe intact.
+Required checks pass in tmp/checks/companion-preparation2/: zero lint name/prose,
+type, spell and variety findings; all four plugins build. No translation changed.

@@ -179,6 +179,36 @@ choose a new run name to retry. Preparation does not launch translation work,
 apply text, or update STATUS. Review the inventory before launching; prepare
 again under a new name if translation inputs change before launch.
 
+To include related records outside the selected units, add an explicit companion
+manifest when preparing a new run:
+
+    just prepare-run run34-expanded bm-quest:04:04 --companions tmp/companions.json
+
+The manifest is a nonempty JSON array of exact targets with a reason each:
+
+```json
+[
+  {"type": "DialogueInfo", "id": "7585277012213828179", "field": "text",
+   "topic": "Ristaag", "reason": "Keep the alternate quest invitation identical to its reviewed twin."}
+]
+```
+
+Only core DialogueInfo.text and Book.text are supported; dialogue requires
+an exact topic, books omit it. Preparation extracts current English, Spanish,
+speaker, protections and twins from source using the normal batch path.
+It refuses duplicate requests, missing/deleted/protected targets and disagreeing
+source copies. A target already selected by a unit is counted as a duplicate
+and appears only once in the run. Additional targets are chunked separately,
+with requests and reasons in companions.json and inventory.md. The manifest
+is fingerprinted with the other inputs; changed inputs cannot publish ready
+workflow arguments. Keep the manifest inside the repository.
+
+Companions earn no frozen-unit credit. They need the same writing and independent
+verification as unit targets. If research finds a companion after preparation,
+prepare a new directory with the original ranges plus the manifest, then
+initialize new review state. This does not edit or reuse an earlier run's
+review approvals, apply text, infer related records or update the queue.
+
 To collect an existing Claude Workflow run without launching or applying it:
 
     just collect-run --workflow /path/to/workflows/RUN_ID.json \

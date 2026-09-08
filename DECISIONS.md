@@ -910,3 +910,25 @@ application, with the original preparation basis preserved. Completion
 counts 29 targets and two chunks, but only one frozen unit is credited;
 bm-quest-06 and the quest journals remain queued. Evidence and infrastructure
 inventory: scratch/20260908-run33-review.md.
+
+## 92. Explicit companions during fresh run preparation (2026-09-08)
+
+Context: run 33 needed one identical-English invitation outside its frozen
+unit. The companion was reviewed normally, but preparing its input and a
+combined manifest required one-off Python. The owner authorized a supported
+preparation path and the next translation unit.
+
+Decision: extend prepare-run with --companions FILE. Each request names an
+exact core dialogue/book text target and a reason; dialogue requires its
+topic. Extract current source context through the normal batch path, retain
+protections and twins, and refuse unavailable/protected targets or conflicting
+copies. Deduplicate against selected unit targets and chunk additions normally.
+Bind the manifest to the preparation basis, preserve reasons in the inventory,
+and give companions no frozen-unit credit.
+
+Use a new run directory with the original ranges when research adds scope.
+Do not edit an existing run, infer companion membership, inherit its approvals
+or construct a parallel state-expansion mechanism. The prepared output enters
+the existing writer/verifier/application path. The live run 33 replay prepares
+29 targets in two chunks with one frozen unit and no source writes; new review
+state correctly requires both chunks to be written and verified.
