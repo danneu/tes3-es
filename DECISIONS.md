@@ -1789,3 +1789,28 @@ JSON version 2 exposes actor_profiles with kind and keeps suppressions
 inspectable. Old reports are not rewritten. The diagnostic stays advisory;
 no runtime cell, quest or script evaluator and no translation edits are added.
 See scratch/20260908-missing-topic-links-review.md for the replay and validation.
+
+
+## 117. Snow-bear custom armor orders and exact snow-topic exception (2026-09-08)
+
+Pass 6 run44 reviews all 26 BM_FurArmor part2 targets independently: seventeen
+changes and nine sound run43 companion retentions. Acceptance branches restore
+pelts and a medida with exact equipment/laterality; material refusals restore
+prices and one custom piece; the menu distinguishes prices and pelt requirements.
+English acceptance IDs include 31139237591274818592, 25152127992769625724 and
+1959926876901527781; menu4354257353146619625 and full bk_fur_armor/sc_fur_armor
+settle the order/material context. The spoken timing stays intact; no scripts
+or topic IDs change. Full quest and unfiltered NPC context was independently read.
+
+An exact nieve exception on Spanish menu14142419785319565 permits correcting
+malformed Oso de las nieve to oso de las nieves while preserving the full armor
+topic. The English names the animal pelts, not weather. Both reviewers read all
+five snow responses; a generic Solstheim response exists, so this is a semantic
+exception rather than speaker ineligibility. No unrelated prose is inserted to
+preserve the accidental singular match.
+
+The advisory diagnostic lists zero paired-topic candidates but 72 unmapped topics,
+including nieve. Its clean candidate count is not a full-coverage guarantee.
+Keep this case for topic-pairing investigation; do not introduce enforcement.
+The run's review and first durable completion bookkeeping are documented in
+scratch/20260908-run44-review.md. No new allowance, companion or owner dispute.

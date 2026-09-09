@@ -93,7 +93,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       from Git (DECISIONS 112). Existing manual history remains intact; refresh
       after recording or committing a run. Agent launch integration and special
       application operations remain; no further translation trial is needed
-      just to exercise bookkeeping.
+      just to exercise bookkeeping. Run44 now uses bound coverage, the first
+      durable completion record and generated progress on a real translation
+      run: 26 accepted targets and one newly credited unit (DECISIONS 117).
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker
       test (DECISIONS 67, 76), the prefix-id rule (DECISIONS 75) and
@@ -113,6 +115,10 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       now implemented (DECISIONS 116), with NPC-only filters ignored for known
       creatures. Keep runtime eligibility advisory; review practical use before
       expanding the evaluator.
+      Run44 used the diagnostic during fresh independent review. Zero candidates
+      coexisted with 72 unmapped topics, including nieve; manual context settled
+      the exact species-wording exception (DECISIONS 117). Investigate this
+      pairing gap before relying on clean candidate counts.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,
