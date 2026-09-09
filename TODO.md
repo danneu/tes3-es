@@ -21,17 +21,17 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       list, sweeps, checks, spell-allow prompts and the STATUS run-log row.
       Removes the hand-copied Python snippets and the "(next commit fills)"
       dance, whose per-run overhead multiplies with TR's dialogue volume.
-      Status: the run-state layer exists (preparation, registration, handoffs,
-      checks, reviewed application, completion, ledger, progress); launch and
-      the bookkeeping around it are still manual, and the batch workflow loop
-      described in STATUS.md is the one in use. TOOLING.md has the manual.
+      Status: nothing exists beyond `scripts/pass6/make_units.sh`,
+      `scripts/pass6/apply_run.sh` and `scripts/pass6/checks.sh`; the run-state
+      layer built for this was removed (TOOLING "Removed"). The batch workflow
+      loop described in STATUS.md is the one in use.
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker
       test (DECISIONS 67, 76), the prefix-id rule (DECISIONS 75) and dead-topic
       links into hard failures with a reason. Needed before TR, whose topics
       overlap Morrowind's ids; it can wait until TR's topic list is in hand.
-      Status: `just missing-topic-links` exists as a read-only advisory
-      diagnostic (DECISIONS 113 to 124); nothing is enforced.
+      Status: nothing exists; the read-only advisory diagnostic built for this
+      (`just missing-topic-links`, TOOLING 113 to 124) was removed.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and verifiers
       get the English, speaker, filters, quest journal, neighbours,
       identical-English twins and the ids to keep verbatim without running

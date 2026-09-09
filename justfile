@@ -132,11 +132,6 @@ lint *args: align
 lint-fix *args: align
     python3 scripts/glossary.py fix terms "{{tmp}}/aligned.tsv" src/*/ "$@"
 
-# Advisory missing topic links; reads existing alignment, never refreshes it
-[positional-arguments]
-missing-topic-links *args:
-    python3 scripts/missing_topic_links.py "$@"
-
 # Report dialogue lines that accidentally hyperlink a Spanish topic id
 # (run inside `nix develop`; needs hunspell es_ES)
 topic-collisions: align
@@ -167,17 +162,7 @@ prose-report *args:
     mkdir -p "{{tmp}}/prose"
     python3 scripts/prose_report.py "{{tmp}}/prose.tsv" src/*/ {{args}}
 
-# Prepare isolated pass 6 chunks and workflow arguments; stop before translation.
-[positional-arguments]
-prepare-run +args:
-    python3 scripts/pass6/prepare_run.py "$@"
-
-# Register and inspect shared review evidence without applying translations.
-[positional-arguments]
-run-state +args:
-    python3 scripts/pass6/run_state.py "$@"
-
-# Check proposed text before registration/preflight (requires nix develop).
+# Check proposed text before it is applied to src/ (requires nix develop).
 [positional-arguments]
 spell-batch +args:
     python3 scripts/pass6/spell_batch.py "$@"
@@ -186,30 +171,6 @@ spell-batch +args:
 [positional-arguments]
 run-checks *args:
     python3 scripts/pass6/checks.py "$@"
-
-# Preflight approved prose, then explicitly apply/resume its source-bound plan.
-[positional-arguments]
-apply-reviewed *args:
-    python3 scripts/pass6/apply_reviewed.py "$@"
-
-# Join current review, application and validation evidence into a read-only draft.
-[positional-arguments]
-complete-run *args:
-    python3 scripts/pass6/complete_run.py "$@"
-
-# Save validated completion history or inspect unique frozen-unit credit.
-[positional-arguments]
-completion-ledger *args:
-    python3 scripts/pass6/completion_ledger.py "$@"
-
-# Project historical and ledger credit; --write updates only the marked STATUS section.
-[positional-arguments]
-progress-report *args:
-    python3 scripts/pass6/progress_report.py "$@"
-
-# Snapshot saved verifier results, including missing chunks and disputes.
-collect-run +args:
-    python3 scripts/pass6/collect_run.py {{args}}
 
 # Pull the records a variety report flags into a JSON batch for translation
 batch-extract report out *args:

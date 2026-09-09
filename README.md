@@ -80,28 +80,16 @@ is free-form text for people, not something the scripts read. Notes live only in
     sh scripts/pass6/make_units.sh <prefix> <from> <to> [width]   # re-extract a run's units
     .claude/workflows/translate-batches.js                        # Sonnet writes, Opus verifies
     sh scripts/pass6/apply_run.sh                                 # dry-run, then apply a run
+    nix develop -c just spell-batch tmp/batches/b.verified.json   # spellcheck proposed text
     sh scripts/pass6/checks.sh                                    # the pre-commit check set
-
-    # run-state tooling (manual: TOOLING.md, "Run-state tooling manual")
-    just prepare-run run30 tr-greeting:01:07   # a run's chunks and workflow arguments
-    just run-state --state S init|register|record|status|next|task|amend-links
-    nix develop -c just spell-batch tmp/runs/RUN/verified.json   # spellcheck proposed text
     just run-checks --out tmp/checks/run32-1   # the whole check set, with a receipt
-    just apply-reviewed --state S --out D      # preflight, then --apply / --status
-    just complete-run --application A --checks C --scope "..."   # completion draft
-    just completion-ledger record|status       # durable completion history
-    just progress-report --write               # refresh the marked STATUS section
-    just collect-run --workflow W --journal J --out D   # snapshot a workflow run
-    just missing-topic-links                   # advisory: English topic links absent in Spanish
+
     python3 -m unittest discover -s tests -v   # the tooling's behavioral fixtures
 
     python3 scripts/rename_topic.py "old topic" "new topic" src/*/
     python3 scripts/rename_cell.py "old cell" "new cell" src/*/   # or --map <tsv>
     python3 scripts/sentence_case.py --demonyms src/*/   # names: Title Case -> sentence case
     python3 scripts/demonyms.py src/*/                   # prose: demonyms to lower case
-
-The run-state commands are documented in full under "Run-state tooling manual"
-in `TOOLING.md`; the version 1 state format is `docs/run-state.md`.
 
 `en` reads `tmp/aligned.tsv` and runs `just align` first if it is missing; type
 and id match case-insensitively, and with the type left out every record with
@@ -192,8 +180,8 @@ brief: "scratch/20260904-variety-brief.md", what: "dialogue lines"}`.
 In `scripts/pass6/`, `make_units.sh` re-extracts a range of plan units (plan
 frozen in `scratch/20260904-prose-plan.tsv`) and dedupes cross-unit twins,
 `apply_run.sh` dry-runs then applies a run's verified chunks, and `checks.sh`
-forwards to `just run-checks`. `apply_run.sh` takes arbitrary file lists and
-gives none of `apply-reviewed`'s guarantees. The two halves of the casing pass
+forwards to `just run-checks`. `apply_run.sh` takes arbitrary file lists; the
+run's coverage is the owner's to track. The two halves of the casing pass
 (ROADMAP pass 4) both read
 `scratch/20260904-proper-nouns.tsv` (the words that keep their capital), print
 a before/after TSV and write only with `--apply`. `fetch-references` moves its
