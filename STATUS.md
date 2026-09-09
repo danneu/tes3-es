@@ -9,6 +9,21 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Creature-aware missing-link diagnostics are implemented (DECISIONS 116).
+The 123-target replay now leaves only the reviewed Korst runtime candidate;
+nine creature false positives join the two Athellor suppressions. The run39
+writer still reports the real ancestry defect. Known creatures require explicit
+speaker IDs and ignore NPC-only filters; conflicting/deleted actor kinds stay
+unknown. JSON v2 exposes actor_profiles with kind. No translations changed.
+All 293 tests pass, including four new creature behavior tests; evidence:
+tmp/missing-topic-links-creature-tests.log. All required checks pass in
+tmp/checks/missing-topic-links-creature1/: zero lint name/prose, type, spell
+and variety findings; all four plugins build. Replay reports:
+tmp/missing-links-creature-{sample,run39-writer}.json.
+Next: use the advisory diagnostic in the next translation run, reviewing runtime
+candidates manually. Do not expand into general script evaluation or enforcement
+on this sample alone. Translation remains run44, bm-quest-14.
+
 Broader missing-link review is complete (DECISIONS 115): 123 current targets
 from runs 38-43 yield nine creature-speaker false positives and one candidate
 that depends on ignored cell/quest/local conditions. No prose correction is
@@ -360,8 +375,9 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-23 | conservative Creature recognition and explicit speaker IDs in missing links; DECISIONS 116 | | | | | (this commit) |
 | infra-22 | added `just fetch-references`: ignored shallow OpenMW stable checkout; initial fetch, repeat refresh and local-change guard verified; translation queue unchanged | | | | | (this commit) |
-| infra-21 | reviewed 123-target missing-link sample; creature and runtime boundaries; DECISIONS 115 | | | | | (this commit) |
+| infra-21 | reviewed 123-target missing-link sample; creature and runtime boundaries; DECISIONS 115 | | | | | 39123af2 |
 | infra-20 | conservative named NPC attributes in advisory missing links; DECISIONS 114 | | | | | 92bfeef2 |
 | infra-19 | advisory missing topic candidates; run39 replay and false-positive review; DECISIONS 113 | | | | | e4edcf63 |
 | infra-18 | generated queue and ledger run log with exact Git commit lookup; DECISIONS 112 | | | | | 3698636f |

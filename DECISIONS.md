@@ -1771,3 +1771,21 @@ or add general script evaluation. Keep the diagnostic advisory. Full target
 inventory, primary engine references and validation are in
 scratch/20260908-missing-topic-links-review.md. No translation change follows
 from this sample, and no new implementation is included in this review.
+
+
+## 116. Known creatures require explicitly addressed topic responses (2026-09-08)
+
+The broader sample's nine creature false positives are addressed by recognizing
+Npc versus Creature only when all Spanish source copies agree and none is
+deleted. Known creatures require explicit matching speaker IDs on both dialogue
+sides. Their NPC-only race/class/faction and sex constraints are ignored, so
+valid named creature responses remain candidates. Missing or conflicting kinds
+retain the prior approximate comparison; no creature NPC attributes are invented.
+
+The rule was checked against local OpenMW stable commit
+f4bec41444214a7903bebd178389ca22ca13f646 in
+references/openmw/apps/openmw/mwdialogue/filter.cpp, Filter::testActor.
+JSON version 2 exposes actor_profiles with kind and keeps suppressions
+inspectable. Old reports are not rewritten. The diagnostic stays advisory;
+no runtime cell, quest or script evaluator and no translation edits are added.
+See scratch/20260908-missing-topic-links-review.md for the replay and validation.

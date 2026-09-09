@@ -373,8 +373,13 @@ checker, refined with named NPC race, class and faction when every Spanish
 source copy agrees. Empty faction means known non-membership. Missing attributes,
 conflicting copies or any deleted NPC copy leave the affected facts unknown;
 no load-order winner is guessed. Either the line or response can name the NPC.
-Reports retain candidates suppressed by known attributes and the profiles used.
-NPC sex is not inferred; explicit dialogue sex filters still apply. Quest state,
+JSON version 2 reports actor_profiles (replacing npc_profiles), including kind:
+Npc, Creature or unknown. Actor kind is known only when all source copies
+agree and none is deleted. Known creatures need an explicit matching speaker ID on both
+the line and response; NPC race/class/faction and sex filters are ignored for
+them. Unknown actors retain the earlier approximate filter comparison. Reports
+retain suppressed candidates and the profiles used. NPC sex is not inferred;
+explicit NPC dialogue sex filters still apply. Quest state,
 scripts, rank, cell and disposition are ignored. Deleted records are skipped
 per source copy, without resolving load-order overrides. Overlapping topic names are all tested.
 Spanish alignment must agree with each inspected source copy; supplied English

@@ -161,7 +161,7 @@ class MissingTopicLinksTests(unittest.TestCase):
                 report = self.inspect()
                 self.assertEqual(report['count'], 0)
                 self.assertEqual(len(report['suppressed']), 1)
-                self.assertEqual(report['npc_profiles']['athellor']['known']['speaker_faction'], '')
+                self.assertEqual(report['actor_profiles']['athellor']['known']['speaker_faction'], '')
                 del self.records[1][field]
         self.records[1]['speaker_race'] = 'HIGH ELF'
         self.write_source()
@@ -205,7 +205,7 @@ class MissingTopicLinksTests(unittest.TestCase):
         self.add_npc(flags='DELETED')
         report = self.inspect()
         self.assertEqual(report['count'], 1)
-        self.assertEqual(report['npc_profiles']['athellor']['known'], {})
+        self.assertEqual(report['actor_profiles']['athellor']['known'], {})
 
     def test_generic_filters_and_explicit_sex_constraints_still_apply(self) -> None:
         self.records[1]['speaker_id'] = ''
@@ -222,6 +222,68 @@ class MissingTopicLinksTests(unittest.TestCase):
         self.records[3]['data'] = {'speaker_sex': 'Any'}
         self.write_source()
         self.assertEqual(self.inspect()['count'], 1)
+
+    def add_creature(self, **attributes: Any) -> None:
+        self.records.append(dict(type='Creature', id='ATHELLOR', **attributes))
+        self.write_source()
+
+    def test_creature_requires_explicit_ids_on_both_sides(self) -> None:
+        self.add_creature()
+        self.assertEqual(self.inspect()['count'], 1)
+        self.records[1]['speaker_id'] = ''
+        self.write_source()
+        report = self.inspect()
+        self.assertEqual(report['count'], 0)
+        self.assertEqual(len(report['suppressed']), 1)
+        self.assertEqual(report['actor_profiles']['athellor']['kind'], 'Creature')
+        self.records[1]['speaker_id'] = 'Athellor'
+        self.records[3]['speaker_id'] = ''
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+        self.records[3]['speaker_id'] = 'Someone else'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+
+    def test_named_creature_ignores_npc_filters(self) -> None:
+        self.add_creature()
+        for field in ('speaker_race', 'speaker_class', 'speaker_faction'):
+            self.records[1][field] = 'one'
+            self.records[3][field] = 'two'
+        self.records[1]['data'] = {'speaker_sex': 'Female'}
+        self.records[3]['data'] = {'speaker_sex': 'Male'}
+        self.write_source()
+        report = self.inspect()
+        self.assertEqual(report['count'], 1)
+        self.assertEqual(report['actor_profiles']['athellor']['known'], {})
+
+    def test_uncertain_actor_kind_retains_generic_candidates(self) -> None:
+        self.records[1]['speaker_id'] = ''
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 1)
+        self.add_creature()
+        self.assertEqual(self.inspect()['count'], 0)
+        self.add_npc(race='Nord')
+        report = self.inspect()
+        self.assertEqual(report['count'], 1)
+        self.assertEqual(report['actor_profiles']['athellor']['kind'], 'unknown')
+        self.records.pop()
+        self.add_creature(flags='DELETED')
+        self.assertEqual(self.inspect()['count'], 1)
+
+    def test_multiple_agreeing_creature_copies_and_input_drift(self) -> None:
+        self.records[1]['speaker_id'] = ''
+        self.add_creature()
+        self.add_creature()
+        self.assertEqual(self.inspect()['count'], 0)
+        original = ml.actor_profiles
+        def change(sources: list[Path]) -> dict[str, dict[str, Any]]:
+            profiles = original(sources)
+            self.records[-1]['flags'] = 'DELETED'
+            self.write_source()
+            return profiles
+        with patch.object(ml, 'actor_profiles', side_effect=change):
+            with self.assertRaisesRegex(ValueError, 'inputs changed'):
+                self.inspect()
 
     def test_read_only_and_input_drift_refused(self) -> None:
         before = {path: path.read_bytes() for path in self.root.rglob('*') if path.is_file()}

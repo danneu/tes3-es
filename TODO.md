@@ -108,9 +108,11 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       test. Known NPC race/class/faction now resolve conservatively across source
       copies, removing both false positives while retaining the real defect
       (DECISIONS 114). The 123-target review found nine creature-speaker false
-      positives and one runtime-dependent candidate (DECISIONS 115). Next:
-      conservative actor-kind recognition and explicit creature speaker IDs;
-      keep runtime eligibility advisory.
+      positives and one runtime-dependent candidate (DECISIONS 115). Conservative
+      actor-kind recognition and explicit creature speaker IDs are
+      now implemented (DECISIONS 116), with NPC-only filters ignored for known
+      creatures. Keep runtime eligibility advisory; review practical use before
+      expanding the evaluator.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,

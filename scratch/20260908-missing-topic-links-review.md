@@ -158,3 +158,42 @@ unchanged. `just run-checks --status tmp/checks/missing-topic-links-npc1` confir
 all required checks still pass with no stale inputs or changed logs; saved
 inspection: tmp/missing-links-sample-check-status.json. No translations, review
 state or queue credit changed.
+
+## Creature recognition implementation (DECISIONS 116)
+
+The diagnostic now records actor kind only when every source copy agrees and
+none is deleted. Missing or conflicting kinds remain unknown. Known creatures
+require an explicit matching speaker ID on both the source line and the topic
+response. NPC-only race/class/faction and sex filters do not reject a known
+creature's explicitly addressed response. No NPC attributes are inferred for
+creatures. Unknown actors retain the earlier approximate filter comparison.
+
+Engine evidence was rechecked locally against OpenMW stable commit
+f4bec41444214a7903bebd178389ca22ca13f646,
+references/openmw/apps/openmw/mwdialogue/filter.cpp:82 (Filter::testActor).
+This confirms both the explicit actor-ID gate and the creature handling of
+NPC-only filters. No reference checkout was modified for this research.
+
+JSON reports now use version 2: actor_profiles replaces npc_profiles and adds
+kind (Npc, Creature or unknown). Suppressed candidates use the broader reason
+known actor eligibility conflict. Existing version 1 reports remain historical
+snapshots; no saved evidence or review state is upgraded.
+
+
+The new 123-target replay (tmp/missing-links-creature-sample.json) has one
+finding, the previously reviewed Korst runtime candidate, and 11 suppressions:
+the nine creature false positives plus the two Athellor findings. All 123 targets
+are checked with no missing-English skips. The run39 writer replay
+(tmp/missing-links-creature-run39-writer.json) still detects ancestros elfos
+on noción absurda/17893171522351311733, with two suppressions. These are
+historical proposal replays, not new review approvals or unit credit.
+
+All 293 tests pass, including four new creature tests covering explicit IDs on
+both sides, ignored NPC-only filters, unknown/conflicting/deleted actor kinds,
+consistent copies and input drift. Next: use the optional diagnostic during the
+next fresh translation run and investigate findings in full context. Keep the
+Korst runtime candidate advisory; do not grow a general evaluator on this
+sample alone.
+
+Required checks pass in tmp/checks/missing-topic-links-creature1/: zero lint
+name/prose, type, spell and variety findings; all four plugins build.
