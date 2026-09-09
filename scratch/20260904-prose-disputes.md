@@ -3288,3 +3288,16 @@ Forced applies (`--force`), with the justification for every dropped link:
 - bm-journal-28: 2839229721161495417, 17606254521846523128 drop "escolta" and 17080157391021516430 drops "talos" (subsumed by "Culto de Talos") -- Name records.
 - bm-journal-33: 23504557238297089 drops "bastón" (the relic is Weapon crosierstllothis, "Báculo de San Llothis"; the generic staff topic is Garothmuk gro-Muzgub's, speaker test); 121103144889272957 drops "san felms" (subsumed by the longer live topic "Hacha de San Felms").
 - bm-journal-34: 8127151461945432600 drops "vampiros" (subsumed by "cazavampiros"); 149022019173226331 drops "dratha" (subsumed by "maestra Dratha").
+
+## Run 51 (bm-topic-01..23, bm-greeting-01..05, bm-persuasion-01)
+
+Reviewed by the session model; DECISIONS 136.
+
+- 2625812234612818919 (bm-greeting-02.000.verified.json): verifier: "el Aquelarre" capitalized as the organization (DECISIONS 136(1)); witch's note swept.
+- 25638323432841031220 (bm-greeting-03.000.verified.json): verifier: "¡Rieklings, por favor!" (136(4)).
+- 114270181938618692 (bm-greeting-04.000.verified.json): verifier: "aquel pleito a puño limpio"; hierro link fails the speaker test, forced apply (136(3)).
+- 2035323488741631089 (bm-topic-10.000.verified.json): verifier: "Salón", the cell label; four Pabellón records swept (136(2)).
+- 11522133422461418207 (bm-topic-11.000.verified.json): writer: slur kept, spell-allow Eshtá (136(5)).
+- 12050246942638125986 (bm-topic-14.000.verified.json): writer: "feroces" (136(7)).
+- 2581126821780519499 (bm-topic-15.000.verified.json): writer: "la ley de los skaal" (136(6)).
+- Forced applies: bm-greeting-04 (hierro, 114270181938618692).

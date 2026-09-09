@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Debería ser una tarea bastante sencilla, en realidad. Sé que Aldam tiene debilidad por el whisky. Dale esto, y debería quedar fuera del camino lo suficiente para que yo pueda hacer mi trabajo. Permanece cerca de él; es importante que no nos vean juntos hasta que se haya hecho el trabajo. Me reuniré contigo en cuanto haya puesto mis manos sobre el oro. De acuerdo pues, yo me voy a acercar hasta el almacén.",
+    "text": "Debería ser una tarea bastante sencilla. Sé que Aldam tiene debilidad por el whisky. Dale esto y debería quitarse de en medio el tiempo suficiente para que yo haga mi trabajo. Quédate cerca de él; es importante que no nos vean juntos hasta que el trabajo esté hecho. Iré a buscarte en cuanto tenga el mineral en las manos. Bueno, yo me acerco al almacén.",
     "filters": [],
     "script_text": "removeitem \"potion_cyro_whiskey_01\" 1\r\nplayer->additem \"potion_cyro_whiskey_01\" 1\r\nJournal CO_6a 40\r\nGoodbye"
   }

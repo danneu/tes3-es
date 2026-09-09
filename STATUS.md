@@ -11,10 +11,11 @@ commit as the work. Plain ASCII except Spanish text.
 
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
-The game-opening unit is done (DECISIONS 135). Next is run 51: bm-topic,
-bm-greeting and bm-persuasion together (29 units). The loop is
+The game-opening unit is done (DECISIONS 135). Bloodmoon dialogue is
+complete (run 51). Next is run 52: cq-journal-01..44, the Correccion journal
+units, as one workflow run; then the books (579 units). The loop is
 
-    sh scripts/pass6/make_units.sh bm-topic 1 23 2   # extract the run's units
+    sh scripts/pass6/make_units.sh cq-journal 1 44 2   # extract the run's units
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
@@ -79,7 +80,8 @@ current counts.
 | 48 | Bloodmoon quests bm-quest-18..41; DECISIONS 128 | 24 | 593 | 54 | 22 | d2da83f9 |
 | 49 | Bloodmoon quests bm-quest-42..65; matanza topic id; DECISIONS 132 | 24 | 615 | 39 | 8 | bcff5b1a |
 | 50 | Bloodmoon journals bm-journal-01..34; quest-title conventions, ten sweeps, two topic renames; DECISIONS 133, TOOLING 134 | 34 | 1033 | 51 | 44 | d093b73d |
-| opening | The game opening: 18 CharGen scripts and 20 census-office lines, one voice; DECISIONS 135 | 1 | 35 | 3 | 0 | (next commit fills) |
+| opening | The game opening: 18 CharGen scripts and 20 census-office lines, one voice; DECISIONS 135 | 1 | 35 | 3 | 0 | 2ec9d3ea |
+| 51 | Bloodmoon topics, greetings, persuasion (bm-topic-01..23, bm-greeting-01..05, bm-persuasion-01); DECISIONS 136 | 29 | 761 | 63 | 7 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -93,14 +95,11 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `scratch/20260904-prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 652. Optional units remaining: 189.
-Next required unit: bm-topic-01.
+Required units remaining: 623. Optional units remaining: 189.
+Next required unit: cq-journal-01.
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| bm-topic | 23 | bm-topic-01 | required |
-| bm-greeting | 5 | bm-greeting-01 | required |
-| bm-persuasion | 1 | bm-persuasion-01 | required |
 | cq-journal | 44 | cq-journal-01 | required |
 | books | 579 | book-bk_bm_stockcert | required |
 | mw-voice | 143 | mw-voice-001 | optional |
