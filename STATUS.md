@@ -11,9 +11,7 @@ commit as the work. Plain ASCII except Spanish text.
 
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
-Next is the game-opening unit (owner request: the CharGen scripts and the
-census-office lines share one voice; batch tmp/batches/opening.000.json,
-brief scratch/20260909-opening-brief.md), then run 51 for bm-topic,
+The game-opening unit is done (DECISIONS 135). Next is run 51: bm-topic,
 bm-greeting and bm-persuasion together (29 units). The loop is
 
     sh scripts/pass6/make_units.sh bm-topic 1 23 2   # extract the run's units
@@ -80,7 +78,8 @@ current counts.
 | 47 | Bloodmoon bm-quest-17; DECISIONS 127 | 1 | 28 | 0 | 0 | 52f0236d |
 | 48 | Bloodmoon quests bm-quest-18..41; DECISIONS 128 | 24 | 593 | 54 | 22 | d2da83f9 |
 | 49 | Bloodmoon quests bm-quest-42..65; matanza topic id; DECISIONS 132 | 24 | 615 | 39 | 8 | bcff5b1a |
-| 50 | Bloodmoon journals bm-journal-01..34; quest-title conventions, ten sweeps, two topic renames; DECISIONS 133, TOOLING 134 | 34 | 1033 | 51 | 44 | (next commit fills) |
+| 50 | Bloodmoon journals bm-journal-01..34; quest-title conventions, ten sweeps, two topic renames; DECISIONS 133, TOOLING 134 | 34 | 1033 | 51 | 44 | d093b73d |
+| opening | The game opening: 18 CharGen scripts and 20 census-office lines, one voice; DECISIONS 135 | 1 | 35 | 3 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -95,7 +94,7 @@ Hand-kept: `scratch/20260904-prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
 Required units remaining: 652. Optional units remaining: 189.
-Next required unit: opening (hand-built), then bm-topic-01.
+Next required unit: bm-topic-01.
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
