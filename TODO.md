@@ -139,6 +139,10 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       All-copy matching leaves nieve and Imperial @ley# structurally ambiguous;
       consider input-bound reviewed correspondences for those two cases without
       weakening uniqueness or making the diagnostic block translations.
+      Source-bound contextual choices now cover those two names (DECISIONS 124).
+      Run44's 17 snow-bear references demonstrate incidental-match noise;
+      the ancestry defect remains detected. Resume translation with advisory
+      review, preserving the remaining 65 diagnostic gaps and stale-review checks.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,

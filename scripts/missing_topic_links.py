@@ -11,6 +11,7 @@ from typing import Any
 
 import align
 import cell_pairing
+import reviewed_pairing
 from aligned import AlignedRow, read_aligned
 import topic_collisions as tc
 
@@ -74,10 +75,11 @@ def compatible(line: dict[str, str], response: dict[str, str],
 
 
 def inspect(aligned: Path, sources: list[Path], english: list[Path],
-            batches: list[Path]) -> JsonObject:
+            batches: list[Path], reviewed_pairs: Path | None = None) -> JsonObject:
     """Compare live dialogue or explicit proposals with a supplied alignment snapshot."""
     def inventory() -> list[Path]:
-        return sorted({aligned.resolve(), *(p.resolve() for p in english + batches),
+        return sorted({*([reviewed_pairs.resolve()] if reviewed_pairs is not None else []),
+                       aligned.resolve(), *(p.resolve() for p in english + batches),
                        *(p.resolve() for directory in sources
                          for p in directory.rglob('*.json'))})
 
@@ -98,7 +100,11 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
     recovery = cell_pairing.recover(english,
         sorted(path for directory in sources for path in directory.rglob('*.json')),
         cell_suggestions, origins)
-    diagnostic_origins = {**origins, **{name: [value['topic_en']]
+    reviewed = (reviewed_pairing.inspect(reviewed_pairs, recovery,
+                cell_suggestions['correspondences'], ROOT) if reviewed_pairs is not None
+                else dict(accepted={}, rejected={}))
+    diagnostic_origins = {**origins,
+                          **{name: [value['topic_en']] for name, value in reviewed['accepted'].items()}, **{name: [value['topic_en']]
                           for name, value in recovery['recovered'].items()}}
     proposals: dict[tuple[str, str], str] = {}
     skipped_books = 0
@@ -190,7 +196,7 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
                                    for path, digest in hashes.items()):
         raise ValueError('diagnostic inputs changed during inspection')
     return dict(version=2, advisory=True, checked=checked, skipped=skipped,
-                cell_pairing=cell_suggestions, cell_recovery=recovery,
+                cell_pairing=cell_suggestions, cell_recovery=recovery, reviewed_pairing=reviewed,
                 diagnostic_unmapped_topics=sorted(topic for topic in topics
                     if not diagnostic_origins.get(topic.lower())),
                 suppressed=suppressed, actor_profiles={identifier: profiles.get(identifier,
@@ -218,12 +224,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--src', nargs='+', type=Path)
     parser.add_argument('--en', nargs='+', type=Path)
     parser.add_argument('--batch', nargs='+', type=Path, default=[])
+    parser.add_argument('--reviewed-pairs', type=Path, default=ROOT / 'topic-pairings.json')
     args = parser.parse_args(argv)
     try:
         result = inspect(args.aligned, args.src or sorted(p for p in (ROOT / 'src').iterdir() if p.is_dir()),
                          args.en or [ROOT / f'tmp/en/{name}.json'
                                      for name in ('Morrowind', 'Tribunal', 'Bloodmoon')],
-                         args.batch)
+                         args.batch, args.reviewed_pairs)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, ValueError, TypeError, KeyError) as error:
         print(f'missing-topic-links: {error}', file=sys.stderr)

@@ -9,6 +9,17 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-09)
 
+Source-bound contextual pairing choices are implemented (DECISIONS 124).
+The two prior full-context reviews now enable nieve/snow and Imperial @ley#/
+Imperial law in advisory detection. Full source bytes, candidate membership
+and cell evidence must still match; stale choices remain unresolved.
+Diagnostic unmapped names fall to 65 (normal alignment remains at 72).
+Run44 reports 17 species-wording candidates, reviewed as non-actionable snow-bear
+armor/pelt references; run39 retains its real ancestry-link defect. No prose
+changes. All 315 tests and required checks pass: tmp/checks/reviewed-pairing1/.
+Next: resume translation run45, bm-quest-15, with this diagnostic as a review aid.
+Keep its remaining gaps and incidental word matches explicit; no blocking rule.
+
 Conservative advisory recovery is implemented (DECISIONS 123). Five previously
 unmapped names now participate in missing-link detection, with exact copy/INFO
 provenance and unclaimed English membership retained. Normal alignment still
@@ -458,6 +469,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-25 | source-bound reviewed topic choices; two accepted, stale evidence refused; DECISIONS 124 | | | | | (this commit) |
 | infra-24 | complete unique cell-based advisory recovery; five names, preserved copy evidence and ambiguity; DECISIONS 123 | | | | | (this commit) |
 | infra-23 | conservative Creature recognition and explicit speaker IDs in missing links; DECISIONS 116 | | | | | 9cdaec4f |
 | infra-22 | added `just fetch-references`: ignored shallow OpenMW stable checkout; initial fetch, repeat refresh and local-change guard verified; translation queue unchanged | | | | | (this commit) |

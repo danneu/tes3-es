@@ -415,6 +415,27 @@ and .refused expose the separate decision and supporting copies. This does not
 change alignment, translation approval, source files or blocking checks. A clean
 report still does not prove full coverage.
 
+Context-reviewed ambiguous pairs live in `topic-pairings.json`, loaded by the CLI
+by default; `--reviewed-pairs FILE` selects another version-1 document (an empty
+entries array disables reviewed choices). Each entry names topic_es/topic_en,
+review evidence and reason, plus evidence_sha256. The digest from
+`reviewed_pairing.basis` binds all current refused candidate copies, INFO pairs,
+cell witnesses and full bytes of their source files, using repository-relative
+paths. This deliberately invalidates a choice after any edit to a participating
+master or source file, including prose/scripts outside the matched responses.
+New candidate/copy membership also changes the digest. Renew it only after
+reviewing the changed context, never by blindly copying a stale report's digest.
+The review path and reason are human evidence references, not proof of review.
+
+A reviewed choice can select only one complete candidate per live Spanish copy;
+it cannot replace an existing origin, resolve incomplete response membership,
+import English-only responses or distinguish duplicate copies with the same
+English name. reviewed_pairing.accepted/rejected exposes the decision. Stale
+or inapplicable choices remain unresolved with reasons; malformed or duplicate
+entries fail inspection. The review file is included in the diagnostic's input
+hashes and checked for mid-run changes. Accepted choices contribute to findings
+and diagnostic_unmapped_topics while normal alignment stays unchanged.
+
 This is a candidate finder, not an engine simulation or proof of lost links.
 It reuses topic pairing and approximate speaker compatibility from the collision
 checker, refined with named NPC race, class and faction when every Spanish

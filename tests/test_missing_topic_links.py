@@ -359,6 +359,43 @@ class MissingTopicLinksTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'inputs changed'):
                 self.inspect()
 
+    def test_reviewed_ambiguity_enables_findings_and_review_file_drift_is_refused(self) -> None:
+        import reviewed_pairing as rp
+        self.records.extend([
+            dict(type='Cell', name='Pueblo', data=dict(flags='', grid=[1, 2])),
+            dict(type='Dialogue', id='nieve', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='snow-es', speaker_cell='Pueblo', text='Nieve.'),
+            dict(type='Dialogue', id='Thirsk', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='claimed', speaker_cell='Town', text='Thirsk.')])
+        self.write_source()
+        english = json.loads(self.en.read_bytes())
+        english.extend([
+            dict(type='Cell', name='Town', data=dict(flags='', grid=[1, 2])),
+            dict(type='Dialogue', id='snow', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='snow-en', speaker_cell='Town', text='Snow.'),
+            *self.records[-2:]])
+        self.en.write_text(json.dumps(english))
+        self.table.write_text(self.table.read_text().replace('My Elven Ancestry.', 'Snow.'))
+        before = self.inspect()
+        self.assertEqual(before['count'], 0)
+        review = self.root / 'review.json'
+        review.write_text(json.dumps(dict(version=1, entries=[dict(topic_es='nieve', topic_en='snow',
+            evidence_sha256=rp.basis(before['cell_recovery']['refused']['nieve'],
+                                    before['cell_pairing']['correspondences'], ml.ROOT),
+            review='audit.md', reason='Snow context reviewed.')])))
+        after = ml.inspect(self.table, [self.src], [self.en], [self.batch], review)
+        self.assertEqual([f['topic_es'] for f in after['findings']], ['nieve'])
+        self.assertIn('nieve', after['unmapped_topics'])
+        self.assertNotIn('nieve', after['diagnostic_unmapped_topics'])
+        original = rp.inspect
+        def change(*args: Any, **kwargs: Any) -> dict[str, Any]:
+            result = original(*args, **kwargs)
+            review.write_text('{}')
+            return result
+        with patch.object(rp, 'inspect', side_effect=change):
+            with self.assertRaisesRegex(ValueError, 'inputs changed'):
+                ml.inspect(self.table, [self.src], [self.en], [self.batch], review)
+
 
 if __name__ == '__main__':
     unittest.main()

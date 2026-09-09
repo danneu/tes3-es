@@ -2008,3 +2008,42 @@ All required checks pass: tmp/checks/cell-recovery1/. No frozen-unit credit chan
 Next consider explicit input-bound reviewed correspondences for the two settled
 but structurally ambiguous names. The diagnostic remains nonblocking and does
 not modify alignment or authorize translation application.
+
+## 124. Bind contextual topic choices to their complete source evidence (2026-09-09)
+
+The CLI loads topic-pairings.json to choose among complete but structurally
+ambiguous candidates after contextual review. Each choice binds all refused
+candidate copies and INFO membership, cell witnesses, and full bytes of the
+participating source files using repository-relative paths. Prose, scripts,
+changed cell evidence, or changed candidate/copy inventory invalidate it.
+A stale or inapplicable choice is reported and remains unresolved; malformed or
+duplicate entries fail inspection. The review file joins the input hash/drift
+check. Review references are human evidence, not machine proof of review.
+
+A choice must select exactly one complete candidate in every Spanish copy.
+It cannot replace established origins, import unclaimed English responses,
+resolve partial matches or distinguish duplicate English copies by name.
+Normal alignment is untouched; accepted choices only feed advisory detection.
+No automatic refresh: recheck changed context before renewing the evidence hash.
+Full-file binding is deliberately conservative, even for unrelated master edits.
+
+The DECISIONS 122 review's recorded source/master hashes were rechecked unchanged.
+Its nieve/snow and Imperial @ley#/Imperial law choices are now recorded with
+reasons and the tracked context audit. Both accept on the corpus, reducing the
+diagnostic gap from 67 to 65 (normal alignment remains at 72). Run39 still finds
+the real ancestry defect. Run44 now finds 17 snow mentions in armor/pelt species
+references. All preserve oso de las nieves, where the singular nieve does not
+match. The eight equipment acceptances, eight pelt refusals and menu were already
+reviewed with complete BM_FurArmor, Brynjolfr, both price books and the snow topic.
+No weather clause or prose edit is justified; the exact menu exception remains
+valid. These are incidental word matches, not evidence of a lost intended topic.
+All show already_missing relative to today's applied source, not pre-run44 text.
+
+Evidence: tmp/reviewed-pairing-run{39,44}.json and the tracked replay audit
+scratch/20260909-reviewed-pairing-replay.md. All 315 tests pass, including stale
+source bytes/cells/copies, protected existing origins, incomplete or duplicate
+candidates, invalid manifests, newly enabled findings and review-file drift.
+All required checks pass: tmp/checks/reviewed-pairing1/. No translations or unit credit
+changed. Next resume run45, bm-quest-15, using advisory findings with context;
+retain the remaining coverage gap and avoid turning incidental matches into a
+blocking translation requirement.
