@@ -9,6 +9,17 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Full-topic review confirms all seven new cell-based correspondences and the
+peregrinaje replacement (DECISIONS 122). All 78 Spanish responses have unique
+normalized counterparts; Imperial @ley# covers only Bloodmoon's Skaal response.
+Alcohol's 43 responses were independently reviewed, including translated Choice
+labels with unchanged mechanics. Evidence: scratch/20260908-cell-pairing-context-review.md.
+Existing prose defects are recorded below for their queued quest reviews.
+No production changes; required checks remain passing and fresh. Next: bounded
+advisory recovery for unmapped names with complete, unique INFO correspondence;
+keep replacements explicit and preserve source/copy boundaries and ambiguity.
+Translation remains run45, bm-quest-15; 719/1456 required units complete.
+
 Cell-based advisory suggestions are implemented (DECISIONS 121). Reports keep
 normal findings, origins and coverage unchanged while showing source/grid
 witnesses, rejected correspondences, candidate scores and explicit replacements.
@@ -542,6 +553,15 @@ Ledger run log (older runs remain in the manual log above):
 
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
+
+- Cell-pairing review prose findings (DECISIONS 122): Glaciar de Mortrag
+  ES222958101825330773 / EN26098147251684223764 turns reported collapse news
+  into direct hearing; review with BM_WildHunt, bm-quest-37..39. Alcohol
+  ES23081155911142610798 / EN12337293053027529039 reverses "don't have any more"
+  into "tendrás un poco más"; review the Choice 3 refusal with BM_Morale,
+  bm-quest-21..24. That review should also restore the alcoholic sense of spirits
+  in ES3002219667257447001 / EN2662419136307604715; the tracked audit links
+  the repeated calques/typos. Correspondence approval did not approve this prose.
 
 - BM_Falmer100/30751120132903932323 (DECISIONS 104, queued bm-journal-07):
   restore that the identification of the Snow Prince as Falmer is Athellor's

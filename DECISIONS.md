@@ -1934,3 +1934,41 @@ promoting any recovery. No translation, queue or unit credit changed.
 Final required checks pass in tmp/checks/cell-pairing2/: zero lint name/prose,
 type, spell and variety findings; all four plugins build. The cell-pairing1
 receipt detected the parser change during execution and is invalidated.
+
+## 122. Confirm cell-based topic identity without approving its prose (2026-09-08)
+
+Full-topic review confirms Glaciar de Mortrag/Mortrag Glacier, Imperial @ley#/
+Imperial law (Bloodmoon Skaal response only), lago Fjalding/Lake Fjalding,
+hombres lobo/werewolves, alcohol/booze, nieve/snow and lobos/wolves, plus the
+peregrinaje replacement with pilgrimage. Every one of the 78 selected Spanish
+INFOs has a unique normalized-signature counterpart. Preserve English master,
+topic and INFO provenance: the Imperial law match must not import its unclaimed
+Artisa Arelas continuation or conflate it with Morrowind's whole topic.
+
+The root read the seven smaller correspondences; an independent direct agent
+read all 43 alcohol pairs. Its twelve script differences are translated Choice
+labels with unchanged branch numbers/mechanics, and one _note records the
+upstream grief/greef typo. The pilgrimage Ashlanders filter confirms the
+replacement despite the two English spellings having identical prose.
+
+This approves correspondence only. Clear existing prose findings remain
+with their queued quest reviews: glacier ES222958101825330773 /
+EN26098147251684223764 changes reported collapse news into direct hearing
+(BM_WildHunt, bm-quest-37..39); alcohol ES23081155911142610798 /
+EN12337293053027529039 reverses the no-more-alcohol negation (BM_Morale,
+bm-quest-21..24). No owner taste decision is needed; use full branch context
+and independent prose verification when applying their corrections.
+The alcohol review also records the lost alcoholic sense of spirits in
+ES3002219667257447001 / EN2662419136307604715 and repeated calques/typos;
+carry the linked audit into the same BM_Morale review.
+
+Next enable bounded advisory recovery for currently unmapped names only when
+one candidate supplies a unique counterpart for every live Spanish INFO after
+witnessed cell normalization. Keep source/copy boundaries, partial-topic
+membership and ambiguity explicit. Do not silently apply existing-origin
+replacements, merge topic names, globally rewrite alignment or enable blocking.
+
+Tracked evidence: scratch/20260908-cell-pairing-context-review.md; full snapshots,
+record pairs and unchanged source/master hashes: tmp/cell-pairing-context/.
+No production code or translations changed. Required-check status remains
+passing and fresh; the unchanged 305-test suite was not rerun. No unit credit.

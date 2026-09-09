@@ -130,7 +130,11 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       expose proposed replacements and surviving ties. These suggestions are now
       implemented with source/grid witnesses and rejected-copy evidence
       (DECISIONS 121). Next: full-context review of proposed pairs before any
-      recovery becomes part of normal matching or link detection.
+      recovery becomes part of normal matching or link detection. Full-topic
+      review now confirms all seven new names and the pilgrimage replacement,
+      with partial-topic and prose-review boundaries recorded (DECISIONS 122).
+      Next: bounded advisory recovery for unmapped names with complete unique
+      INFO correspondence; preserve source/copy evidence and surviving ties.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,
