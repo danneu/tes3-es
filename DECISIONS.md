@@ -2132,3 +2132,48 @@ Operative evidence: tmp/runs/run46-expanded/. All required checks and complete-r
 pass with application1/checks1: zero lint name/prose, type, spelling and variety
 findings; all four plugins build. Durable credit brings required progress to
 721/1456, with 735 remaining and 189 optional. Next: bm-quest-17, run47.
+
+## 127. Mirisa's disappearance and the Thirsk witnesses (2026-09-09)
+
+Run47 reviews bm-quest-17, the first BM_Missionary dialogue batch: 28 targets,
+all independently accepted, 22 changes and six retentions in three files.
+Both roles read the full quest, unfiltered character dialogue, farewell note
+and relevant rescue/death scripts. Five empty aligned English fields are
+manually matched by full topic context and conditions; the exact counterparts
+are documented in scratch/20260909-run47-review.md. No alignment change.
+
+English 119216989599615869 describes frozen wastes, not ruins, and an absence
+of over a month. Jeleen's missionary program is suspended, not permanently
+cancelled (16965120772667329718). Erich's ongoing abuse in 6391326961312014944
+is restored from the inherited past tense, and his self-righteous accusation
+in 16851108133131815789 becomes santurrona rather than honesta. His feigned
+crying in 1554930775122174012 survives as Bua, bua. Jeleen's overdue expectation
+in 919225818719726697 is no longer a claim that Mirisa probably returned.
+The branches preserve his hesitant affection, Svenja's clan loyalty and her
+uncertainty about Mirisa's destination. Brandr describes a woman, not a literal
+thing; de raza guardia rojo preserves the existing race topic naturally.
+
+Two explicit spelling allowances precede review registration and application:
+bua for Erich's mock sobbing (ES 2045531024130495343), and fulanita, the
+contemptuous diminutive of fulana, for little tramp (ES 2943756913043310634).
+The verifier accepts both against their English and character context. Final
+writer and verifier spelling checks each pass with zero unknowns. No terms
+or implementation changes, and no lost-topic exceptions or companions.
+
+The baseline advisory sacarme/get me out finding is non-actionable. All seven
+generic responses require prisonerFreed, a local absent from MirisaFollow;
+OpenMW rejects that missing local, while remaining responses name other NPCs.
+The final natural request happens to contain sacarme but does not repair a
+usable topic link. Final diagnostic: 23 checked, five manually researched
+missing-English skips, zero findings, 65 mapping gaps still explicit.
+
+The BM_Missionary journal remains queued in bm-journal-08. Its masculine title
+El misionero perdido conflicts with the female Mirisa; review it alongside
+the journal's elapsed-time and safe-return details. No journal credit here.
+Operative run evidence: tmp/runs/run47/application1/ and the tracked audit.
+
+All required checks and complete-run pass with application1/checks1: zero
+lint name/prose, type, spelling and variety findings; all four plugins build.
+Durable completion credits one frozen unit, bringing required progress to
+722/1456, with 734 remaining and 189 optional. Next: run48, bm-quest-18,
+BM_Missionary part 2 (27 targets).
