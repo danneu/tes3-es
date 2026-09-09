@@ -1867,3 +1867,32 @@ with provenance and ambiguity handling; do not assume all gaps share that cause.
 
 All required checks pass in tmp/checks/topic-pairing-diagnostics1/: zero lint
 name/prose, type, spelling and variety findings; all four plugins build.
+
+## 120. Keep cell-based pairing proposals separate from established origins (2026-09-08)
+
+Exterior-grid research identifies 93 agreed candidate label correspondences,
+38 translated, including two grid witnesses for each of Poblado Skaal,
+Fuerte Frostmoth and Roca del Cuervo. In-memory exact speaker_cell substitution
+produces seven additional structural topic pairs, including nieve/snow. Bear
+and wolf topics still tie at 5/5; custom fur armor retains six candidates.
+
+The same global normalization changes peregrinaje from pligrimage to pilgrimage.
+The shared INFO 389879302635925829 has identical English prose in both topics,
+but only pilgrimage shares Spanish's additional NotFaction Ashlanders filter.
+Accounting for Puerta Espiritual/Ghostgate settles that structural counterpart;
+no Spanish prose correction is needed. Preserve this evidence for an alignment
+fix rather than silently changing established origins in a diagnostic increment.
+
+Next implement separate advisory cell-based suggestions with grid/source
+witnesses, before/after scores and explicit existing-pair replacements. Keep
+normal origins/findings and unmapped-topic coverage unchanged until recovery
+is separately vetted. Exact exterior labels only: engine cell filters use
+prefix matching, so grid correspondence does not prove complete filter reach.
+Retain ambiguity and conflicting/deleted/missing-copy uncertainty.
+
+No production code or translations changed. The tracked review contains the
+seven proposals, snow grid witnesses, pilgrimage comparison and local stable
+OpenMW evidence: scratch/20260908-cell-pairing-review.md. Required-check status
+remains passing with no stale inputs or changed logs; the unchanged 298-test
+suite was not rerun. Research hashes all source/master inputs and confirms
+unchanged bytes. Translation queue and completed-unit count remain unchanged.

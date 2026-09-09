@@ -124,6 +124,10 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Failure reasons and candidate scores are now exposed by the existing
       matcher without changing its decisions (DECISIONS 119). Next: evaluate
       validated cell correspondence; do not lower the threshold or guess ties.
+      Exterior-grid research now supports seven structural proposals but also
+      changes an existing reused-ID pair (DECISIONS 120). Next: separate advisory
+      cell-based suggestions with provenance; preserve existing origins and
+      expose proposed replacements and surviving ties.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,

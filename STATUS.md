@@ -9,6 +9,16 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Exterior-cell correspondence evaluation is complete (DECISIONS 120). Grid
+witnesses support all three snow-topic cell labels. In-memory exact-label
+normalization gives seven previously unpaired topics structural counterparts,
+but also changes peregrinaje's reused-ID pairing; bear/wolf ties remain.
+Evidence: scratch/20260908-cell-pairing-review.md. No production changes;
+existing required checks remain passing and fresh. Next: expose separate
+cell-based suggestions with source/grid evidence and explicit replacement
+warnings, preserving normal origins and findings. No global alignment change.
+Translation remains run45, bm-quest-15; 719/1456 required units complete.
+
 Advisory pairing failure evidence is implemented (DECISIONS 119). Reports
 retain unmapped_topics and add reasons, signature counts and scored English
 candidates, including duplicate-copy indices. Matching decisions are unchanged.
