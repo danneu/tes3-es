@@ -19,6 +19,8 @@ untouched upstream plugins live in `original/`.
       NN_Dialogue/         one file per topic or journal: the Dialogue record
         SSSS_<id>.json     followed by its DialogueInfo entries
     out/                 built .esp files (ignored by git)
+    release/             `just release` output: a config directory players
+                         point openmw.cfg at, plus its zip (ignored by git)
     tools/bin/tes3conv   esp <-> JSON converter (ignored by git, see `just setup`)
     scripts/split.py     splits a tes3conv JSON dump into src/ and joins it back
     terms/<layer>/      versioned JSON terminology collections and source inputs
@@ -45,6 +47,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     # edit the JSON "text"/"name" fields in src/
     just build       # src/ -> out/*.esp, and copies to $OPENMW_DATA if set
     just check       # tes3cmd diff of out/ against a normalized original/
+    just release     # release/tes3-es/ and release/tes3-es.zip for players
 
 ## Consistency tools
 
@@ -195,8 +198,24 @@ for the scripts.
 
 ## OpenMW setup
 
-openmw.cfg (on macOS `~/Library/Preferences/openmw/openmw.cfg`) points at
-this repo directly, after the game's own data directory:
+### Players
+
+Unzip `tes3-es.zip` (from `just release`) anywhere and add one line at the
+end of openmw.cfg (on macOS `~/Library/Preferences/openmw/openmw.cfg`, on
+Linux `~/.config/openmw/openmw.cfg`, on Windows `Documents\My Games\OpenMW\openmw.cfg`):
+
+    config="/ruta/a/tes3-es"
+
+Then restart OpenMW. The folder's own `openmw.cfg` carries its `data=`,
+the four `content=` lines and the character-creation questions and level-up
+messages as `fallback=` lines, and OpenMW composes all of them with the
+user's config (OpenMW 0.48 or later). The line must come after the user's
+game `data=` so the Spanish plugins load over the English masters; the end
+of the file guarantees that. Removing the line uninstalls the translation.
+
+### Development
+
+openmw.cfg points at this repo directly, after the game's own data directory:
 
     data="/Users/dan/Code/tes3-es/data"
     data="/Users/dan/Code/tes3-es/out"
@@ -209,10 +228,13 @@ So `just build` is all that is needed; restart OpenMW or reload the save to
 pick up the new plugins. `OPENMW_DATA` is only for copying `out/` somewhere
 else instead.
 
-The character-creation questions live in Morrowind.ini, not in a plugin.
-They were imported once with `openmw-iniimporter` from `data/Morrowind.ini`,
-and only the changed `fallback=` lines were carried into openmw.cfg. Rerun
-that if the config is reset, or edit the `fallback=` lines directly.
+The character-creation questions and level-up messages live in
+`data/Morrowind.ini`, not in a plugin. `scripts/fallback.py` turns the
+text-bearing keys into the `fallback=` lines OpenMW reads, the same way
+`openmw-iniimporter` would (`just release` does this). For a development
+config, paste its output into openmw.cfg, or run the importer once:
+
+    python3 scripts/fallback.py data/Morrowind.ini >> ~/Library/Preferences/openmw/openmw.cfg
 
 ## Dependencies
 

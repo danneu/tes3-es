@@ -819,6 +819,13 @@ Decision: the batch link check (`protect.links_text`, used by `scripts/batch.py`
 Consequences: `links_text` in protect.py, `meta.quest_state` written by extract; five tests in tests/test_protect.py (134 tests pass).
 Status: applied.
 
+## 137. One-line install: a release config directory OpenMW chains (2026-09-09)
+
+Context: installing the translation meant editing openmw.cfg by hand (two `data=` lines, four `content=` lines) and running `openmw-iniimporter` over `data/Morrowind.ini` to carry the character-creation questions and level-up messages, which live in the ini and in no plugin (`apps/openmw/mwgui/charactercreation.cpp:45` reads them from `Fallback::Map`). The importer is not in the dev shell and not something a player should need.
+Decision: `just release` assembles `release/tes3-es/` (the built plugins, the tracked `data/` assets, and an `openmw.cfg` with `data="."`, the four `content=` lines and the ini text as `fallback=` lines) and zips it. A player adds one line, `config="/ruta/a/tes3-es"`, at the end of their openmw.cfg. OpenMW's `config` and `fallback` options are both composing (`components/files/configurationmanager.cpp:182`, `apps/openmw/options.cpp:84`), and a relative `data=` in a chained config resolves against that config's own directory (`processPaths(variables, path)`, configurationmanager.cpp:385), checked at references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646 (openmw-0.51.0). `scripts/fallback.py` replicates the importer's key rule (Section:Key -> Section_Key, verbatim value after the comma; `apps/mwiniimporter/importer.cpp` mergeFallback) for the 60 text keys only: the Question sounds and gameplay numbers are not a translation's to change, and a missing key fails the build rather than shipping an English question. Rejected: distributing a full Morrowind.ini for players to copy over their own (clobbers their settings, and OpenMW never rereads it).
+Consequences: `just release`, `scripts/fallback.py`, five tests in tests/test_fallback.py (139 pass), README "OpenMW setup" split into Players and Development, `release/` ignored. Not yet verified on a real OpenMW install; the first player report or a local run closes that.
+Status: applied.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -860,3 +867,4 @@ improvements in scripts/align.py.
 | infra-24 | complete unique cell-based advisory recovery; five names, preserved copy evidence and ambiguity; DECISIONS 123 | | | | | f2c45665 |
 | infra-25 | source-bound reviewed topic choices; two accepted, stale evidence refused; DECISIONS 124 | | | | | 9267c48f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
+| infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOLING 137; 139 tests pass | | | | | |

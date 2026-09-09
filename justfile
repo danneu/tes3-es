@@ -5,6 +5,7 @@
 #   just build     src/<plugin>/  -> out/*.esp (openmw.cfg reads out/ and data/
 #                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
 #   just check     compare out/*.esp against original/*.esp with tes3cmd diff
+#   just release   out/ + data/ + openmw.cfg -> release/tes3-es/ and .zip
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
@@ -184,3 +185,27 @@ batch-apply batch *args:
 # Apply whole-word replacements from a TSV (from<TAB>to) to the Spanish text
 replace fixes *args:
     python3 scripts/replace.py "{{fixes}}" src/*/ --exclude spell-nofix.txt {{args}}
+
+# release/tes3-es/ holds the built plugins, the tracked data/ assets and an
+# openmw.cfg with data=, content= and the Morrowind.ini text as fallback= lines;
+# a player adds one line, config="/path/to/tes3-es", to their own openmw.cfg.
+# Assemble a self-contained OpenMW config directory for players and zip it
+release: build
+    rm -rf release/tes3-es release/tes3-es.zip
+    mkdir -p release/tes3-es
+    cp out/*.esp release/tes3-es/
+    (cd data && git ls-files -z Bookart Sound Textures) \
+        | rsync -a --from0 --files-from=- data/ release/tes3-es/
+    { \
+        echo '# tes3-es: Morrowind en espanol para OpenMW.'; \
+        echo '# Agrega esta linea al final de tu openmw.cfg y reinicia OpenMW:'; \
+        echo '#   config="/ruta/a/tes3-es"'; \
+        echo 'data="."'; \
+        echo 'content=Espanol - Morrowind.esp'; \
+        echo 'content=Espanol - Tribunal.esp'; \
+        echo 'content=Espanol - Bloodmoon.esp'; \
+        echo 'content=Espanol - Correccion Quests.esp'; \
+        python3 scripts/fallback.py data/Morrowind.ini; \
+    } > release/tes3-es/openmw.cfg
+    (cd release && rm -f tes3-es.zip && zip -qr tes3-es.zip tes3-es)
+    ls -la release/tes3-es.zip
