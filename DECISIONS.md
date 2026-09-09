@@ -2096,3 +2096,39 @@ All required checks and complete-run pass with application4/checks1: zero lint
 name/prose, type, spell and variety findings; all four plugins build. The
 immutable completion ledger credits one bound unit, bringing required progress
 to 720/1456, with 736 remaining and 189 optional. Next: bm-quest-16, run46.
+
+## 126. Thirsk's hunting orders and species wording (2026-09-09)
+
+Run46 reviews bm-quest-16 plus its explicit unfiltered menu companion, five
+targets in asuntos del Salón del Aguamiel. Both roles independently read the
+full relevant journals, unfiltered Svenja dialogue, NPC flags and hunting/trophy
+mechanics. Four proposals are accepted; the verifier retains gender-independent
+mi señoría in the menu, which has no player-sex filter. Svenja's own role becomes
+segunda al mando, supported by both NPC records and BM_MeadHall stage 100.
+
+English 139422788656786719 says another hunt would be useless, not unnecessary:
+ES 17202201501848429139 now preserves that distinction and the elusive animals.
+The other responses clarify wilderness, obtained pelts and mounted hunting
+trophies. The completion script gives five of each unique pelt and advances
+BM_MeadHall_c to 20; meadhallhead enables the two plaque Activators then.
+The prose retains the original vague timing and omits unstated reward counts.
+The shared day counter and dispatch script do not support adding an exact
+five-day promise. Full source IDs and evidence: scratch/20260909-run46-review.md.
+
+Two exact source-settled lobos exceptions, at 17202201501848429139 and
+24230310401350118095, allow consistent lobos de la nieve species wording.
+The longer topic consumes the generic match in longest-first protection.
+The specific Thirsk response discusses Ondjage; generic Solstheim responses
+also exist, so their supposed ineligibility is not the rationale. No topic
+rename or artificial extra generic-wolf sentence is needed. These English
+lines use singular snow wolf pelts; do not call this a diagnosed lost plural
+English topic link. Baseline advisory findings are two incidental snow/nieve
+species matches. The final combined scan checks all five with zero findings,
+while retaining 65 diagnostic mapping gaps and all eligibility limitations.
+
+Application1 changes exactly five text fields in one file, with scripts and
+filters unchanged. No terms, spelling allowances or implementation changed.
+Operative evidence: tmp/runs/run46-expanded/. All required checks and complete-run
+pass with application1/checks1: zero lint name/prose, type, spelling and variety
+findings; all four plugins build. Durable credit brings required progress to
+721/1456, with 735 remaining and 189 optional. Next: bm-quest-17, run47.
