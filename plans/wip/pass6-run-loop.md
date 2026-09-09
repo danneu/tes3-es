@@ -650,3 +650,22 @@ just recipe preserves a quoted filename. No translation or queue unit changed.
 Required checks pass in tmp/checks/spell-batch1/: zero lint name/prose,
 typecheck, spell and variety findings; all four plugins build. Next: exercise
 the diagnostic in fresh translation run41 before application preflight.
+
+## Run 41: early spelling diagnosis in live translation (2026-09-08)
+
+Fresh bm-quest-11 selected 20 targets. Both roles independently identified one
+identical alternate-branch prophecy twin; expanded preparation added it with
+fresh review and no extra frozen-unit credit. Full English quest/speaker/script
+research restores Dulk's loyalty, Krish's takeover and the red moon. Review
+accepted 20 and corrected punctuation in one, with no disputes.
+
+Both proposed-spelling diagnostics found lamebotas for English suck-up. The
+orchestrator recorded the independently supported allowance before preflight;
+the final diagnostic passed. Application1 changes 21 fields across five files
+with no exceptions or warnings. It binds the settled rule from the start, with
+no restoration or replacement receipt. No implementation changed; the previously
+passing 244-test suite was not rerun. Next translation: bm-quest-12 (run42).
+The new helper handled the concrete failure it was designed for; no new
+infrastructure increment is required before the next translation unit.
+Checkpoint: all required checks and complete-run pass for application1/checks1;
+zero lint name/prose, type, spell and variety findings, all four plugins built.

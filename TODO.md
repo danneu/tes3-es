@@ -70,6 +70,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       application receipt with the new rule. `just spell-batch` now checks
       proposed text before registration/preflight, keeping allowances explicit
       and final whole-corpus checks mandatory (DECISIONS 106).
+      Run 41 caught and explicitly reviewed lamebotas before its first
+      application, exercising this diagnostic without source restoration
+      or replacement receipts (DECISIONS 107).
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

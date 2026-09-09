@@ -1497,3 +1497,53 @@ dictionary. A diagnostic does not grant review or application approval, enforce
 batch membership against a prepared run, or replace final whole-corpus checks.
 It writes no state or source and introduces no automatic rollback. Rerun after
 text/rule changes; dictionary and environment versions remain unbound.
+
+## 107. Castle Karstaag loyalty, takeover and red moon (2026-09-08)
+
+Run 41 completes bm-quest-11 with 20 dialogue/voice targets and one explicitly
+prepared alternate-branch prophecy twin. Both roles independently read all
+BM_FrostGiant1, BM_FrostGiant2 and BM_WildHunt stages, unfiltered Korst/Krish/Dulk
+dialogue and relevant scripts. Original run41 is research/preparation only;
+run41-expanded has fresh writing and review, with unchanged original chunk and
+English master hashes across expansion. The companion earns no extra unit.
+
+The prophecy twins ES 414417936117181931 and 99782237120907437 / Tres Señales
+map to EN 141306367236213831 and 261332120581947192. Both explicitly describe
+the young moon turning red with the Hunter's prey's blood. Restore that missing
+color identically in both branches; BM_WildHunt10 / 19182247651731523235 and
+bloodmoonScript's TurnMoonRed corroborate it. Keep the prior hope that the
+draugr lord caused the fire and the third sign's present arrival. Idle
+8809874424693950 names the same Luna Sangrienta; no new astronomical identity,
+term coinage or topic rename is introduced.
+
+Krish's 1284297682371223285 "run this place" means future rule, not fleeing;
+EN 31669231022017628961 (ES 30593824254287529) means eliminate the grahl,
+not care for them. His coup account, complete journals and krishScript's eight
+dead trolls support both. Greeting 112977253163236084 likewise says all the
+grahl are dead. EN 1941822209192246392 (ES 2368196122782210820) interrupts
+"master", not a mast: preserve am... from amo, supported by the same
+self-correction in EN 30933148762572015263. Journal75/81 and door2Script
+confirm that Krish escorts the player through his own blessing, rather than
+granting the player an independent blessing.
+
+EN 234220305213779147 (ES 48272379267125847) excludes loyal Dulk from the
+rebels; inherited Spanish denies his loyalty. Restore his loyalty, anxious
+self-naming and repeated plea. Master means amo, not teacher, in this line
+and EN 24212372218910167 (ES 30793180538807175). Krish's revolt is ongoing
+in EN 996297451117310186, and greeting 1007553131631515279 resumes prior
+speech rather than promising to begin it.
+
+The new proposed-spelling diagnostic found one unknown before application:
+lamebotas in ES 18048280613025428051 / ir arriba. Both roles and orchestrator
+support the familiar verb+noun insult for EN 1550211948009970 "What a suck-up",
+reinforced by EN 30933148762572015263 "Toady. Master's pet." Add the explicit
+allowance before preflight; do not weaken accurate prose to satisfy a dictionary.
+The intentional am... fragment is already accepted. No exclusion changes or
+application exceptions are needed. Independent verification corrects the
+exclamation punctuation in 493623105902821679; 20 targets accepted, one
+corrected, none disputed. Research/audit: scratch/20260908-run41-review.md.
+
+Validation: application1/checks1 pass complete-run with 21 changed fields in
+five files. Lint name/prose, typecheck, spell and variety report zero, and all
+four plugins build. No implementation changed; the previously passing 244-test
+suite was not rerun. Next: bm-quest-12 (run42).
