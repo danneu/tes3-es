@@ -684,3 +684,19 @@ automatic bookkeeping remain separate infrastructure increments.
 Checkpoint: application1/checks1 pass complete-run; lint name/prose, type,
 spell and variety report zero, and all four plugins build. No implementation
 changed; the previously passing 244-test suite was not rerun.
+
+## Run 43: keep repeated armor responses consistent (2026-09-08)
+
+Both roles independently identified nine identical-English bear-armor twins
+alongside the 26 selected wolf-armor targets. They paused before fresh expanded
+preparation; original chunk and English master hashes stayed identical, with
+no reused review approvals. Generated handoffs covered both new chunks.
+Full quest, NPC, price-list and script research supports all 35 accepted
+rewrites, with no corrections or disputes. Matching response families remain
+identical. Early spelling and dry-runs pass without allowances or exceptions.
+Application1 changes 35 text fields in two files; typed audit/readback confirm
+the reviewed changes. No infrastructure workaround is needed. Next translation:
+bm-quest-14 (run44); launch and automatic bookkeeping remain pending.
+Checkpoint: application1/checks1 pass complete-run; lint name/prose, type,
+spell and variety report zero, and all four plugins build. No implementation
+changed; the previously passing 244-test suite was not rerun.

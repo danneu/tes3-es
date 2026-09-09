@@ -76,6 +76,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Run 42 completed ten reviews with five changes, using the same handoffs,
       early spelling diagnostics and exact-link amendment without another
       infrastructure workaround (DECISIONS 108).
+      Run 43 used fresh companion preparation for nine shared armor responses:
+      35 accepted targets, no application exceptions or spelling allowances
+      (DECISIONS 109).
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

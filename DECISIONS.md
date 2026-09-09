@@ -1589,3 +1589,53 @@ Validation: all ten accepted, five fields changed across three files.
 Application1/checks1 pass complete-run; lint name/prose, typecheck, spell and
 variety report zero, and all four plugins build. No implementation changed;
 the previously passing 244-test suite was not rerun. Next: bm-quest-13 (run43).
+
+## 109. Brynjolfr's custom armor orders and shared refusals (2026-09-08)
+
+Run 43 covers bm-quest-13, BM_FurArmor part 1/2, plus nine explicitly
+prepared identical-English bear-armor companions. Both roles independently
+found the eight insufficient-gold twins and one work-in-progress twin before
+writing. Fresh run43-expanded preparation includes all 35 targets; the initial
+run43 is research only. Its original chunk and English masters stayed identical.
+
+The full English journal (138282586133313863, 2776324218122586917,
+2087519112815410551), all unfiltered Brynjolfr dialogue, both complete price
+lists (Book bk_fur_armor and sc_fur_armor), order filters/result scripts and
+BrynjolfrScript establish the following readings:
+
+- Come through in the eight successful order responses means supplying the
+  required materials and money, not merely returning. EN2137324268882516639
+  (ES134117710257325065, helmet) and its seven equipment variants remove
+  snow wolf pelts and gold and set the specific crafting flag. Restore pieles
+  and the missing custom-made sense. Preserve each item, grammatical number,
+  left/right distinction and the promise to return tomorrow at the same time.
+- All sixteen insufficient-gold twins refer to requirements AND prices;
+  making fine armor takes work AND skill, and that quality costs money.
+  EN840455041025321946 and bear EN1244467361973820396 exemplify the
+  identical source. Restore prices and remove the unsupported perfection
+  claim consistently across both armor topics.
+- The eight insufficient-pelt responses likewise mention prices and a single
+  custom piece, with suitable materials and enough snow wolf pelts. English
+  453030616165777395 and its seven variants are all in the main selection.
+- Busy responses EN17064242641141122709 and EN189122828877515431 mean
+  one custom piece is already underway: be patient; quality cannot be rushed.
+  Preserve armadura a medida and use the same Spanish in both branches.
+- The ordering menu EN29386163853098932001 specifies one custom piece,
+  pelts and gold, prices and pelt requirements, and twenty-four hours.
+  BrynjolfrScript counts calendar day changes; it does not substantiate a
+  literal elapsed-hour timer. Preserve the stated English promise rather
+  than changing dialogue to describe that implementation detail.
+
+The delivered price list is sc_fur_armor (granted by EN2721026021117127366
+and EN19687285231110129998); it distinguishes both pauldrons correctly.
+No book, script, item name or topic rename is needed for these dialogue fixes.
+Related bear-specific orders, journals and books remain in their queued units.
+The nine companions earn no additional frozen-unit credit. Research and
+review artifacts: tmp/runs/run43-expanded/ and original research in run43;
+tracked audit: scratch/20260908-run43-review.md.
+
+Validation: all 35 accepted, no corrections or disputes; all 35 fields change
+across two files. Application1/checks1 pass complete-run with no exceptions
+or spelling allowances. Lint name/prose, typecheck, spell and variety report
+zero, and all four plugins build. No implementation changed; the previously
+passing 244-test suite was not rerun. Next: bm-quest-14 (run44).
