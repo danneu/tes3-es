@@ -1814,3 +1814,27 @@ including nieve. Its clean candidate count is not a full-coverage guarantee.
 Keep this case for topic-pairing investigation; do not introduce enforcement.
 The run's review and first durable completion bookkeeping are documented in
 scratch/20260908-run44-review.md. No new allowance, companion or owner dispute.
+
+## 118. Investigate topic-pairing gaps before expanding recovery (2026-09-08)
+
+The run44 coverage gap contains 72 unpaired names among 2102 live Spanish
+topics. Structural fallback first refuses 68 ties, two below-threshold cases
+and two without overlap. The frozen pre-structural candidate pool matters:
+new structural matches do not remove competitors. Names and paths are separate;
+the filename sanitizer is not responsible.
+
+Full snow/nieve response comparison finds five regenerated INFO IDs and three
+translated cell filters. Only two signatures match, tied with Captain Carius
+and below the 50% threshold. Substituting the three independently observed cell
+names in a research-only comparison gives snow a unique 5/5 match. This is
+support for exploring validated cell correspondence, not permission to weaken
+matching or infer translations from a dictionary. Other gaps remain ambiguous,
+including snow bears/snow wolves and custom fur armor with five competitors.
+
+Next expose pairing failure reasons and candidate scores in advisory output;
+then evaluate recovery with explicit provenance and ambiguity handling. Preserve
+existing pairing behavior and no-enforcement status in this increment. The
+tracked audit includes all 72 topics, candidates and decisive snow INFO IDs:
+scratch/20260908-topic-pairing-review.md. No code or translations changed;
+run44 required-check status remains passing and fresh. The unchanged 293-test
+suite was not rerun. Translation queue and completion credit are unchanged.

@@ -118,7 +118,11 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Run44 used the diagnostic during fresh independent review. Zero candidates
       coexisted with 72 unmapped topics, including nieve; manual context settled
       the exact species-wording exception (DECISIONS 117). Investigate this
-      pairing gap before relying on clean candidate counts.
+      pairing gap before relying on clean candidate counts. The audit now identifies
+      68 structural ties, two below-threshold cases and two without overlap;
+      translated cell filters explain the nieve/snow mismatch (DECISIONS 118).
+      Next: expose failure reasons and candidate scores before implementing
+      validated cell correspondence; do not lower the threshold or guess ties.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,

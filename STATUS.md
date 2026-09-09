@@ -9,6 +9,17 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Missing-topic pairing audit is complete (DECISIONS 118). Of 2102 live topic
+names, 72 are unpaired: 68 tied best candidates, two below threshold and two
+without remaining signature overlap. nieve has regenerated INFO IDs and three
+translated cell filters; accounting for those cells makes snow the unique 5/5
+candidate in a research-only comparison. Filename changes are not the cause.
+Evidence: scratch/20260908-topic-pairing-review.md. No implementation or prose
+changed; run44 required checks remain passing with no stale inputs/changed logs.
+Next: expose pairing failure reasons and candidate scores in the advisory
+report, then evaluate validated cell correspondence without guessing ties.
+Translation remains run45, bm-quest-15; 719/1456 required units complete.
+
 Run44 is applied: bm-quest-14, 26 independently accepted targets, 17 text
 changes and nine retentions in one file. Full custom-armor context restores
 pelts, prices and made-to-order wording. One exact source-settled nieve
