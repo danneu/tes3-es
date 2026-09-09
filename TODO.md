@@ -57,6 +57,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       101). `run-state task --chunk PATH` now generates explicit writer/verifier
       handoffs with bound inputs and full-context instructions (DECISIONS 102).
       Agent dispatch and reservation remain with the orchestrator.
+      Run 38 used generated handoffs through actual writing, independent review
+      and application: 22 targets, three verifier corrections, no disputes or
+      application exceptions (DECISIONS 103).
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

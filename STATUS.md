@@ -9,6 +9,18 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Run 38 is applied and validated: bm-quest-08, 22 targets, 19 accepted, three verifier
+corrections and no disputes. It changes 18 text fields across four files and
+keeps four unchanged. Full Aesliip quest context restores self-reference,
+life-extension chronology and Korst's knowledge. The first live generated
+writer/verifier handoffs retained exact inputs and parent events. Independent
+verification corrected three agreement errors in a late writer revision.
+No companions or application exceptions were needed. Evidence: tmp/runs/run38/;
+audit: scratch/20260908-run38-review.md; DECISIONS 103.
+All required checks and complete-run pass. No implementation changed;
+the previously passing 232-test suite was not rerun for this translation run.
+Next translation: bm-quest-09. Do not reapply this completed application.
+
 Explicit direct-agent handoffs are implemented as `run-state task --chunk PATH`
 (DECISIONS 102). Eligible write/verify chunks receive complete instructions,
 original/current input hashes, a brief and state binding, and the exact writer
@@ -91,7 +103,7 @@ sandbox-blocked Nix cache access, followed by a successful standalone
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
-Bloodmoon has started: runs 31-37 complete `bm-quest-01..07`; voice units remain optional.
+Bloodmoon has started: runs 31-38 complete `bm-quest-01..08`; voice units remain optional.
 
 Run 36 is applied and validated: `bm-quest-06` plus one explicit journal companion,
 30 accepted, four verifier corrections and no disputes. It changes 30 fields
@@ -201,7 +213,7 @@ The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    just prepare-run run38 bm-quest:08:08  # fresh units, deduplication, saved manifest
+    just prepare-run run39 bm-quest:09:09  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -219,7 +231,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-14 | explicit writer/verifier task handoffs with bound artifacts and full-context instructions; 232 tests and all checks pass (DECISIONS 102) | | | | | (this commit) |
+| infra-14 | explicit writer/verifier task handoffs with bound artifacts and full-context instructions; 232 tests and all checks pass (DECISIONS 102) | | | | | 2b7f4667 |
 | infra-13 | read-only next-work recommendations with exact parents, unresolved targets and stale/conflict handling; 219 tests and all checks pass (DECISIONS 101) | | | | | dda1226b |
 | infra-12 | atomic alignment files, snapshot-bound candidates and content-bound atomic twin caches; 201 tests and all checks pass (DECISIONS 100) | | | | | adccec31 |
 | infra-11 | exact-link decisions for unchanged reviewed dialogue; fresh parent, exact drops, authority and idempotent retries; 188 tests and all checks pass | | | | | d1177b43 |
@@ -264,6 +276,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | 0db1721a |
 | 36 | Bloodmoon bm-quest-06 plus one curse journal companion; DECISIONS 97; all checks clean | 1 | 30 | 4 | 0 | 764a0f9b |
 | 37 | Bloodmoon bm-quest-07 plus three strength-test journal companions; DECISIONS 99; all checks clean | 1 | 25 | 0 | 0 | 1d3f925f |
+| 38 | Bloodmoon bm-quest-08; generated writer/verifier handoffs; DECISIONS 103; all checks clean | 1 | 19 | 3 | 0 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -281,7 +294,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Bloodmoon dialogue and journals: `bm-quest-08..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+1. Bloodmoon dialogue and journals: `bm-quest-09..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
 2. Correccion Quests journals.
 3. Books, one book per unit, Opus writer (see the book items below).
 4. Voice lines, optional.

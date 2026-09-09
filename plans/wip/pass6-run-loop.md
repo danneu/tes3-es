@@ -551,3 +551,22 @@ registration round trip. The live mechanical 22-target verifier handoff has
 matching parent/artifact bindings and unchanged state. Required checks pass
 in tmp/checks/task-packet1/. Use fresh run 38 to exercise these handoffs in
 actual translation next.
+
+## Run 38: generated handoffs in live translation (2026-09-08)
+
+Fresh bm-quest-08 preparation produced one 22-target chunk. Generated writer
+and verifier tasks bound the original batch, brief and exact current writer
+event. Both roles independently researched the full BM_Draugr context. Final
+review accepted 19 and corrected three agreement errors, with no disputes.
+Application changes 18 text fields across four files; four remain unchanged.
+No companions or exceptions are needed; the original source metadata is intact.
+
+The dry-run exposed overlapping cell/topic protection when poblado skaal hid
+the separate Skaal match. Equally accurate aldea skaal preserves the link;
+independent review corrected the writer's late agreement regression. Generate
+both human and JSON task files for future handoffs to simplify hash inspection.
+No new infrastructure increment is required before bm-quest-09 (run 39).
+
+Checkpoint: application readback and complete-run pass with matching checks1
+evidence. All required checks report zero findings and four plugins build.
+No implementation changed; the previously passing 232-test suite was not rerun.

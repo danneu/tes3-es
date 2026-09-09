@@ -1322,3 +1322,49 @@ reused INFO ID. The live mechanical trial generates a 22-target verifier task,
 checks its exact parent and all artifact hashes, and preserves state bytes;
 it dispatches no agent and grants no approval or credit. Required lint,
 typecheck, build, spell and variety checks pass in tmp/checks/task-packet1/.
+
+## 103. Aesliip's account and strength-test completion (2026-09-08)
+
+Context: run 38 reviews bm-quest-08, 22 dialogue fields continuing the
+BM_Draugr strength test. Both roles independently read all target contexts,
+the complete 16-stage journal, unfiltered Aesliip/Korst/Tharsten dialogue and
+four quest scripts. Each retained 267 complete English source records.
+
+Decision: Greeting 1/9350210202355119218's "this poor soul" refers to Aesliip,
+not the player's soul. His full account identifies stronger frost daedra and
+his own miserable existence. Preserve the conditional threat if interrupted.
+English grew old/3258053912282825504 (Spanish envejecí/1344831305125161186)
+describes an Eater of Flesh, not viscera. Restore the voluntary extension of
+his life and past ability to maintain the barrier for his people's survival.
+The journal and scripts distinguish immortal life from invulnerability and
+support both hostile death and voluntary release after the daedra die.
+
+Korst's Aesliip/2661814100341231315 says he read historical accounts, not heard
+stories. Preserve his early incomplete knowledge rather than inserting the
+later revelation. Greeting 1/271356762257920696 asks for news about Aesliip;
+match the meaning of Hello/5732240791013118403. The completion branches
+313774185293056124 and 1914988672101923 distinguish discovering more creatures
+from recognizing Aesliip's unexpected nature. Korst's "would be proud" remains
+conditional personal endorsement, not formal admission or a future promise.
+
+Retain aldea skaal in the parallel return instructions. Replacing it with
+poblado skaal caused the longer cell match to hide the separate Skaal topic
+match in two lines. Both phrases express village accurately; no protection
+exception is necessary. Retain the Vas cell string naturally in the existing
+directive "Vas a probar tu fuerza". No topic/cell renames or term changes.
+
+The generated writer and verifier tasks were used for actual work for the
+first time. The verifier independently corrected three "al aldea" agreement
+errors introduced by the writer's late phrase substitution. Final review:
+19 accepted, three corrected, zero disputed; 18 changed fields across four
+files and four unchanged. No companions, owner choices or application
+exceptions. The exact parent/output bindings and full research are retained
+in tmp/runs/run38/; scratch/20260908-run38-review.md records the audit.
+
+Validation: all required checks pass, including zero lint name/prose findings,
+type mismatches, unknown words and variety hits; all four plugins build.
+complete-run confirms matching review, application and checks. Snapshot audit
+confirms only the 18 reviewed text fields changed. No implementation changed;
+the previously passing 232-test suite was not rerun. One frozen unit is credited;
+next is bm-quest-09. Generate both human and JSON handoffs next time so agents
+can inspect hashes without parsing the human prompt's embedded JSON.
