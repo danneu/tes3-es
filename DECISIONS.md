@@ -1733,3 +1733,22 @@ scratch/20260908-missing-topic-links-review.md. The next useful refinement is
 resolving known NPC attributes, followed by more findings review. Do not turn
 this approximate search into enforcement. Launch adapters remain optional and
 are deferred while this demonstrated translation-quality gap is investigated.
+
+
+## 114. Conservative NPC attributes in missing-link diagnostics (2026-09-08)
+
+The first run 39 replay found the real ancestry defect plus two false positives:
+blank response/line filters hid Athellor's known race, class and faction. The
+advisory diagnostic now rejects a candidate response when a named actor's known
+attributes contradict either side's explicit filters. The NPC may be named by
+the line or the response. Race/class/faction are known only when all Spanish
+source copies agree; absent fields or disagreement remain unknown. Any deleted
+NPC copy makes its attributes unknown rather than guessing a load-order winner.
+Empty faction means no membership, unlike an unrestricted dialogue filter.
+
+The writer replay now reports only ancestros elfos; the corrected verifier has
+zero findings. Both retain the two suppressed candidates and Athellor's profile
+for review. Evidence is appended to the existing diagnostic review. This is
+still optional, read-only and approximate: quest/script eligibility and engine
+matching semantics are not implemented, and NPC sex is not inferred. Broader
+sample review is the next step before considering further rules or enforcement.

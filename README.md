@@ -362,9 +362,14 @@ compatible response filters, missing-English skips, unmapped topics and hashes.
 
 This is a candidate finder, not an engine simulation or proof of lost links.
 It reuses topic pairing and approximate speaker compatibility from the collision
-checker. Named NPC attributes are not resolved; quest state, scripts, rank,
-cell and disposition are ignored. Deleted records are skipped per source copy,
-without resolving load-order overrides. Overlapping topic names are all tested.
+checker, refined with named NPC race, class and faction when every Spanish
+source copy agrees. Empty faction means known non-membership. Missing attributes,
+conflicting copies or any deleted NPC copy leave the affected facts unknown;
+no load-order winner is guessed. Either the line or response can name the NPC.
+Reports retain candidates suppressed by known attributes and the profiles used.
+NPC sex is not inferred; explicit dialogue sex filters still apply. Quest state,
+scripts, rank, cell and disposition are ignored. Deleted records are skipped
+per source copy, without resolving load-order overrides. Overlapping topic names are all tested.
 Spanish alignment must agree with each inspected source copy; supplied English
 alignment freshness is not certified by the report. Read full context before
 editing. The run 39 replay and reviewed false positives are documented in

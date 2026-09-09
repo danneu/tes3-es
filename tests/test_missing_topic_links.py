@@ -146,6 +146,83 @@ class MissingTopicLinksTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(stream.getvalue())['count'], 1)
 
+    def add_npc(self, **attributes: Any) -> None:
+        self.records.append(dict(type='Npc', id='ATHELLOR', **attributes))
+        self.write_source()
+
+    def test_known_actor_rejects_generic_filters_including_empty_faction(self) -> None:
+        self.add_npc(race='High Elf', **{'class': 'Noble', 'faction': ''})
+        self.records[1]['speaker_id'] = ''
+        for field, value in [('speaker_race', 'Nord'), ('speaker_class', 'Savant'),
+                             ('speaker_faction', 'Temple')]:
+            with self.subTest(field=field):
+                self.records[1][field] = value
+                self.write_source()
+                report = self.inspect()
+                self.assertEqual(report['count'], 0)
+                self.assertEqual(len(report['suppressed']), 1)
+                self.assertEqual(report['npc_profiles']['athellor']['known']['speaker_faction'], '')
+                del self.records[1][field]
+        self.records[1]['speaker_race'] = 'HIGH ELF'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 1)
+
+    def test_named_response_restricts_generic_line_and_checks_both_sides(self) -> None:
+        self.add_npc(race='High Elf')
+        self.records[3]['speaker_id'] = ''
+        self.records[3]['speaker_race'] = 'Nord'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+        self.records[3]['speaker_race'] = ''
+        self.records[1]['speaker_race'] = 'Nord'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+        self.records[1]['speaker_race'] = 'High Elf'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 1)
+
+    def test_missing_partial_and_conflicting_profiles_retain_uncertainty(self) -> None:
+        self.records[1]['speaker_id'] = ''
+        self.records[1]['speaker_race'] = 'Nord'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 1)
+        self.add_npc(faction='')
+        self.assertEqual(self.inspect()['count'], 1)
+        self.add_npc(race='High Elf')
+        self.assertEqual(self.inspect()['count'], 1)  # other copy lacks race
+        self.records[-2]['race'] = 'Nord'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 1)  # disagreement is not load order
+        self.records[-2]['race'] = 'High Elf'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+
+    def test_deleted_npc_copy_does_not_assert_attributes(self) -> None:
+        self.records[1]['speaker_id'] = ''
+        self.records[1]['speaker_race'] = 'Nord'
+        self.add_npc(race='High Elf')
+        self.assertEqual(self.inspect()['count'], 0)
+        self.add_npc(flags='DELETED')
+        report = self.inspect()
+        self.assertEqual(report['count'], 1)
+        self.assertEqual(report['npc_profiles']['athellor']['known'], {})
+
+    def test_generic_filters_and_explicit_sex_constraints_still_apply(self) -> None:
+        self.records[1]['speaker_id'] = ''
+        self.records[3]['speaker_id'] = ''
+        self.records[1]['speaker_class'] = 'Savant'
+        self.records[3]['speaker_class'] = 'Noble'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+        self.records[3]['speaker_class'] = ''
+        self.records[1]['data'] = {'speaker_sex': 'Female'}
+        self.records[3]['data'] = {'speaker_sex': 'Male'}
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+        self.records[3]['data'] = {'speaker_sex': 'Any'}
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 1)
+
     def test_read_only_and_input_drift_refused(self) -> None:
         before = {path: path.read_bytes() for path in self.root.rglob('*') if path.is_file()}
         self.inspect()

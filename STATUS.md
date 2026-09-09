@@ -9,6 +9,18 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Missing-topic diagnostics now use agreed NPC race/class/faction (DECISIONS 114).
+The run 39 writer replay retains only the real ancestry defect; its corrected
+verifier has zero findings. Both retain the two suppressed false positives and
+Athellor's known attributes for inspection. Missing/conflicting attributes stay
+unknown; no load-order or quest/script eligibility is inferred. No translations
+changed and no blocking rule was added. All 289 tests pass, including five new
+NPC behavior tests (tmp/missing-topic-links-npc-tests.log). All required checks
+pass in tmp/checks/missing-topic-links-npc1/: zero lint name/prose, type, spell
+and variety findings; all four plugins build.
+Next: review a broader diagnostic sample before deciding on more rules or
+any enforcement. Translation remains run44, bm-quest-14; launch is deferred.
+
 Read-only missing topic candidates are implemented as `just missing-topic-links`
 (DECISIONS 113). The run 39 writer replay reports three candidates; its corrected
 verifier reports two. Review confirms the ancestry defect and identifies both
@@ -337,7 +349,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-19 | advisory missing topic candidates; run39 replay and false-positive review; DECISIONS 113 | | | | | (this commit) |
+| infra-20 | conservative named NPC attributes in advisory missing links; DECISIONS 114 | | | | | (this commit) |
+| infra-19 | advisory missing topic candidates; run39 replay and false-positive review; DECISIONS 113 | | | | | e4edcf63 |
 | infra-18 | generated queue and ledger run log with exact Git commit lookup; DECISIONS 112 | | | | | 3698636f |
 | infra-17 | durable completion history and unique frozen-unit credit; DECISIONS 111 | | | | | 479cfbd0 |
 | infra-16 | bound frozen-unit extraction coverage through completion; DECISIONS 110 | | | | | ff36c186 |

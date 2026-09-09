@@ -17,6 +17,48 @@ ROOT = Path(__file__).resolve().parents[1]
 JsonObject = dict[str, Any]
 
 
+
+NPC_FIELDS = {'speaker_race': 'race', 'speaker_class': 'class',
+              'speaker_faction': 'faction'}
+
+
+def npc_profiles(sources: list[Path]) -> dict[str, JsonObject]:
+    """Use only attributes agreed by every source copy; no load-order guesses."""
+    copies: dict[str, list[JsonObject]] = {}
+    for records in align.src_files([str(path) for path in sources]):
+        for record in records:
+            if record.get('type') == 'Npc' and isinstance(record.get('id'), str):
+                copies.setdefault(record['id'].lower(), []).append(record)
+    result: dict[str, JsonObject] = {}
+    for identifier, records in copies.items():
+        known: dict[str, str] = {}
+        if not any(align.deleted(record) for record in records):
+            for field, source_field in NPC_FIELDS.items():
+                values = [record.get(source_field) for record in records]
+                if all(isinstance(value, str) for value in values):
+                    normalized = {value.strip().lower() for value in values}
+                    if len(normalized) == 1:
+                        value = normalized.pop()
+                        # Empty faction is known non-membership; empty race/class is unknown.
+                        if value or field == 'speaker_faction':
+                            known[field] = value
+        result[identifier] = dict(known=known,
+            unknown=[field for field in NPC_FIELDS if field not in known],
+            copies=len(records))
+    return result
+
+
+def compatible(line: dict[str, str], response: dict[str, str],
+               profiles: dict[str, JsonObject]) -> bool:
+    """Retain uncertain matches; reject only explicit or known actor conflicts."""
+    if not tc.compatible(line, response):
+        return False
+    identifier = line['speaker_id'] or response['speaker_id']
+    known = profiles.get(identifier, {}).get('known', {})
+    return all(not filters[field] or field not in known or filters[field] == known[field]
+               for filters in (line, response) for field in NPC_FIELDS)
+
+
 def inspect(aligned: Path, sources: list[Path], english: list[Path],
             batches: list[Path]) -> JsonObject:
     """Compare live dialogue or explicit proposals with a supplied alignment snapshot."""
@@ -33,6 +75,7 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
         if row['type'] == 'DialogueInfo' and row['field'] == 'text':
             by_key.setdefault((row['id'].lower(), row['topic'].lower()), []).append(row)
     topics, lines, signatures = tc.scan_src([str(path) for path in sources])
+    profiles = npc_profiles(sources)
     origins = tc.english_ids([str(path) for path in english], signatures)
     proposals: dict[tuple[str, str], str] = {}
     skipped_books = 0
@@ -69,6 +112,8 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
                   for name in origins.get(topic.lower(), [])]
     findings: list[JsonObject] = []
     skipped: list[JsonObject] = []
+    suppressed: list[JsonObject] = []
+    considered_npcs: set[str] = set()
     seen: set[tuple[str, str, str, tuple[str, ...]]] = set()
     located: set[tuple[str, str]] = set()
     checked = 0
@@ -100,13 +145,19 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
                 continue
             if es_pattern.search(text):
                 continue
-            compatible = [response for response in responses if tc.compatible(who, response)]
-            if not compatible:
+            approximate = [response for response in responses if tc.compatible(who, response)]
+            considered_npcs.update(filters['speaker_id'] for filters in [who, *approximate]
+                                   if filters['speaker_id'])
+            eligible = [response for response in approximate if compatible(who, response, profiles)]
+            if not eligible:
+                if approximate:
+                    suppressed.append(dict(target=target, topic_en=topic_en, topic_es=topic_es,
+                        speaker=who, response_filters=approximate, reason='known NPC attribute conflict'))
                 continue
             findings.append(dict(
                 target=target, topic_en=topic_en, topic_es=topic_es,
                 en=row['en'], es=text, speaker=who,
-                compatible_response_filters=compatible,
+                compatible_response_filters=eligible,
                 already_missing=not bool(es_pattern.search(current)),
                 alignment_match=row['match'], en_sources=row['en_sources'],
                 es_sources=row['es_sources']))
@@ -116,12 +167,17 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
                                    for path, digest in hashes.items()):
         raise ValueError('diagnostic inputs changed during inspection')
     return dict(version=1, advisory=True, checked=checked, skipped=skipped,
+                suppressed=suppressed, npc_profiles={identifier: profiles.get(identifier,
+                    dict(known={}, unknown=list(NPC_FIELDS), copies=0))
+                    for identifier in sorted(considered_npcs)},
                 skipped_books=skipped_books, count=len(findings), findings=findings,
                 unmapped_topics=sorted(topic for topic in topics if not origins.get(topic.lower())),
                 inputs={str(path): digest for path, digest in hashes.items()},
                 limitations=[
                     'Supplied alignment is a snapshot; English master freshness is not certified.',
                     'Speaker compatibility ignores quest state, cell, rank, disposition and scripts.',
+                    'NPC race/class/faction require source-copy agreement; missing/conflicting attributes remain unknown.',
+                    'NPC sex is not inferred; explicit dialogue sex filters are still compared.',
                     'All overlapping topic names are reported; engine link selection is not simulated.',
                     'Deleted records are skipped per source copy; plugin overrides are not resolved.',
                     'A mention does not prove an intended link. Review full context before editing.'])

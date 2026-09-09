@@ -40,3 +40,24 @@ Broader findings review should precede a proposal to block translations.
 
 Validation: 284 tests pass (eight new diagnostic tests); all required checks
 pass in tmp/checks/missing-topic-links1/, including all four plugin builds.
+
+
+## NPC attribute refinement (DECISIONS 114)
+
+Replay evidence: tmp/missing-links-npc-run39-writer.json and
+tmp/missing-links-npc-run39-verified.json. Each still checks all 14 targets.
+The writer now has one finding, ancestros elfos on
+noción absurda/17893171522351311733; the verifier has zero findings. Both retain
+Nórdico/310417952296614819 and antepasados/2292227551441223020 in the suppressed
+list. The reported profile is High Elf, Noble, empty faction, from one source
+copy of Athellor. This agrees with the manual review above.
+
+Only attributes agreed across all Spanish copies are usable. Conflicting or
+missing fields stay unknown; a deleted NPC copy prevents attribute assertions.
+Generic lines still use approximate filter compatibility. Named response NPCs
+also constrain generic lines. No sex, quest state or script inference is added.
+The diagnostic remains advisory; broader sample review is the next stopping
+point before considering additional rules or enforcement. No translations change.
+
+Validation: 289 tests pass, including five new NPC behavior tests. All required
+checks pass in tmp/checks/missing-topic-links-npc1/; all four plugins build.
