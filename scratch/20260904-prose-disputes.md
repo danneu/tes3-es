@@ -2935,3 +2935,273 @@ exceptions: restore an omitted %PCName by direct edit, and drop only the
 accidental Avance link in Caius's corrected book citation. All checks pass.
 See [review and workflow inventory](20260908-run31-review.md) for evidence,
 application receipts and the next infrastructure stopping point.
+
+## Run 48 (bm-quest-18..41, Bloodmoon quests): 22 disputed
+
+Decided by the reviewer. Writer kept in fourteen, verifier taken in five, a
+third rendering in three. Thirteen of the twenty-two are one question --
+bm-quest-28's dead topic links, where writer and verifier had written the same
+text and only the link drop was in dispute -- and they are settled once, below,
+by the speaker test of DECISIONS 67(4), 76(5), 77(6) and 78(1-2). Two more
+("Imperial Cult Shrine", "chieftain") are run-level terminology that the run had
+already settled everywhere except in the disputed records.
+
+- 10757180762847917646 [Greeting 1, Jeleen] "Si necesitas los servicios del
+  santuario, solo pídelos, pero rápido...": writer. "Templo" is a live topic id
+  (src/Espanol - Morrowind/31_Dialogue/3515_Templo.json) and it is the Tribunal
+  Temple, the Imperial Cult's rival faith, so the verifier's word would open a
+  wrong link inside a line that is not about a place at all. "servicios del
+  santuario" is the corpus's own phrase for exactly these Imperial Cult shrine
+  services (3173_Servicios, "Los servicios del santuario del culto imperial
+  incluyen sacerdote, sanador, monje..."). The protected "Servicios" and
+  "importante asunto de Culto" both survive; nothing is lost.
+- 5785324155371234 [Greeting 1, Fort Frostmoth guard] "¿Qué quieres? Ve a ver al
+  capitán Carius. Está en sus aposentos, en el fuerte. ... Está en el Templo del
+  Culto Imperial.": a third rendering, and the twins rule decides it. The twin
+  14424134471853613220 has byte-identical English, is in this run's bm-quest-23
+  and has already been reviewed there; its wording is taken verbatim, which also
+  settles the place name. See the next entry for the name itself.
+- 149479153259528429 [Greeting 1, the boat captain] "... Búscalo en el Templo del
+  Culto Imperial.": verifier, and with it the whole "Imperial Cult Shrine"
+  family. Decisive English: the capitalized "Imperial Cult Shrine" is the Cell
+  "Fort Frostmoth, Imperial Cult Shrine", whose Spanish name is "Fuerte
+  Frostmoth, Templo del Culto Imperial" (src/Espanol - Bloodmoon/23_Cell/0150).
+  Directions name the label the player reads on the door without renaming the
+  cell -- that is DECISIONS 108's ruling for "Salón del Banquete", the same
+  shape. "Altar del Culto Imperial" is not an alternative name for the room: it
+  is the Activator Furn_imp_altar_cure_01, English "Imperial cult altar"
+  (src/Espanol - Morrowind/23_Activator.json), and the corpus already spends that
+  phrase on the healing altar twenty-four times in 2862_Greeting_4.json. Keeping
+  it here would name the object instead of the room. The run had also already
+  decided this everywhere else: thirteen records in bm-quest-18, -19, -21 and -23
+  say "Templo del Culto Imperial", two of them as this run's own corrections; only
+  these two said "Altar". Nine records outside the run are swept below.
+- 21227179221687319207 [Greeting 1, any Skaal] "Los hombres lobo están derrotados
+  y Ojo-de-Viento ha regresado.": verifier. "The werewolves have been defeated"
+  is an agentless passive and the player did the killing, so the writer's "Ya
+  acabamos con los hombres lobo" supplies a first-person-plural agent the English
+  withholds, which the brief forbids ("Do not invent content"). Brief rule 3
+  allows the resultant-state estar + participio precisely here, and the state
+  after the siege is what the line reports.
+- 1200770842332031278, 53474358823514750, 170841579251113684, 26640193681108026745,
+  28246109382546832099, 3239716874248323902 [armas de contrabando, Falx Carius and
+  Saenus Lusius]: writer, all six, and the dropped "anillo" link goes with them.
+  Writer and verifier had written the same text; only the link was in dispute.
+  The English is "smuggling ring", a network, and the Spanish "anillo de
+  contrabando" is an upstream mistranslation that linked Fargoth's engraved
+  healing ring by accident. The speaker test kills it outright: every one of the
+  five infos under the topic "anillo"
+  (src/Espanol - Morrowind/31_Dialogue/3535_anillo.json) has speaker_id
+  "fargoth", so no Fort Frostmoth speaker answers it. This is DECISIONS 78(2),
+  a mistranslation-born link, with the speaker test on top of it. The protected
+  "Contrabando" survives in every record.
+- 20787187962280019074, 22699314181541018544, 418139723164210166,
+  1979674162303717812, 14184102932148614970 [armas de contrabando]: writer, and
+  the "trabajo", "trabajos", "esta materia" and "asistir" links drop. Verified
+  the same way: 3435_trabajo.json has 79 infos and every one carries a
+  speaker_id (angaredhel, daynes redothril, tiras sadus, bevene releth, llether
+  vari, bivale teneran, elam andas, larrius varro, turedus talanian -- all
+  Vvardenfell); 3291_trabajos.json is Thieves Guild faction or stacey/habasi/
+  aengoth/big helende; 0793_esta_materia.json is King Hlaalu Helseth alone;
+  0847_asistir.json is Dovor Oren alone. None can be answered at Fort Frostmoth.
+  On the English side the drops are also corrections: "you're working with
+  Lusius" and "if we work together" are not an assignment, and "esta materia" is
+  the brief's own false friend (rule 9).
+- 209366974953024142 and 28312320492676028621 [armas de contrabando]: writer, and
+  the "otros problemas" and "ocupado" links drop. 0756_otros_problemas.json has
+  one info, speaker barenziah, about Mournhold politics; 0857_ocupado.json has
+  two, speaker Marena Gilnith. "other matters" is "asuntos", not "problemas", and
+  "All taken care of." has no agent to restore.
+- 166618177168766844 [mucho que compensar, Tharsten Corazón-Colmillo] "Quizá tú
+  puedas ayudarlos a compensarlo.": verifier. "atone" takes the verb of the live
+  topic id the player just clicked: this record answers the topic "mucho que
+  compensar", and the same speaker's two greetings in this same run
+  (1929830229122142844 and 12109247951228018206, both bm-quest-31) read
+  "tienes mucho que compensar". DECISIONS 75(5) -- a topic id fixes the term over
+  the better dictionary word -- settles it, and "expiar" would have left one
+  English verb with two Spanish verbs inside one quest. The BM_Stones journal
+  twin is swept below.
+- 22161214682595730752 [la bestia debe morir, Svenja Canción-de-Nieve] "...fue el
+  último líder de Thirsk... Thirsk no tiene líder.": verifier, and the whole
+  Thirsk "chieftain" family with it. Both agents are right that "cabecilla" must
+  go: it means ringleader and is pejorative, and the corpus spends it on bandit
+  and gang bosses (FG_VerethiGang, HR_Shurinbaal, Pandilla del dardo negro). The
+  replacement is "líder", for three reasons the corpus majority does not supply:
+  the records already reviewed and applied by runs 45 and 46 read "líder",
+  including 17202201501848429139, which DECISIONS 126 names, and the vocatives
+  15452262863272822623, 20915275291313010050, 2274431484114577910 and
+  11010316351626518049 ("mi líder", "gran líder", "Como líder de Thirsk");
+  this run had already unified on it in bm-quest-34's 125496956243006655
+  ("nuevo líder de Thirsk ... dignos de un líder"); and the vocatives are where
+  "jefe" fails outright, since "mi jefe" is what you call the man who pays you
+  and "gran jefe" is a Western-film cliché. bm-quest-35's 6787158202142225603
+  was aligned in the verified file ("digna de un líder"). Sixteen untouched
+  upstream records are listed below.
+- 1803920886702419691 [Hello, Engar Melena-Helada] "Tú, que vas a ser mi juez,
+  ¿qué quieres de mí?": a third rendering. Both agents fix the upstream's
+  reversal ("¿quién eres para juzgarme?"), which is the important part. On the
+  remaining question the English is genuinely two-way: "what would you ask of me"
+  is idiomatically a request, but BM_Trial 20 makes the player the investigator
+  who questions Engar. "¿qué quieres de mí?" is neutral between the readings,
+  which is what a translation of an ambiguous line owes, and it matches Engar's
+  other two Hellos in the same batch ("No tengo nada que decir. Ha llegado mi
+  hora.", "Ya conoces mi crimen. Sigue con tu trabajo.") -- curt and resigned.
+  The twin 30556102651615731232 is untouched upstream (run 35's application
+  snapshots show it byte-identical before and after) and misses the accent on
+  "qué", so DECISIONS 77(3) applies: the twins rule is about matching a twin that
+  has been through the pass. It is swept to this text.
+- 3331732220498998 [abrirnos paso, Tharsten Corazón-Colmillo] "¡Esta cacería se
+  hizo para Corazón-Colmillo y solo para Corazón-Colmillo!": a third rendering,
+  and it costs nothing. The verifier is right about the verb: this record's
+  English is "This Hunt WAS MADE for Heart-Fang", where the two greetings
+  1233013037240165527 and 12211297551019628342 say "This Hunt IS FOR Heart-Fang",
+  and those two are not this record's twins (the rest of the speech differs
+  entirely), so there is no twins rule to flatten it under; the se-passive is the
+  brief's own rule 3 remedy and keeps the fashioned-for-him sense that the
+  record's own "This Hunt is Heart-Fang's destiny!" leans on. The writer is right
+  about the tail: "and Heart-Fang alone" is the English repeating the name on
+  purpose in an incantatory speech, so the verifier's "y para nadie más" loses
+  it. Both halves survive.
+- 1220329963337525991 [Greeting 1, Falco Galenus] "Dirigiré el sitio desde aquí y
+  solo le rendiré cuentas a Carnius.": verifier. "I'll be managing the site from
+  here, and answering only to Carnius" carries both verbs on the same subject and
+  no contrastive marker -- no "I myself", no clause with a different subject -- so
+  brief rule 5 drops the pronoun by default. The scene establishing who is boss is
+  an inference about the situation, not something the English sentence marks.
+
+Forced applies needed (every FAIL below is a deliberate dead-link drop):
+
+- bm-quest-28.000: 13 records. "anillo", Fargoth's topic, for the mistranslated
+  "smuggling ring" (1200770842332031278, 53474358823514750, 170841579251113684,
+  26640193681108026745, 28246109382546832099, 3239716874248323902); "trabajo",
+  answered only by nine named Vvardenfell speakers (418139723164210166,
+  1979674162303717812, 14184102932148614970, and inside 22699314181541018544);
+  "trabajos", Thieves Guild only (20787187962280019074); "esta materia", Helseth
+  only (20787187962280019074, 22699314181541018544); "asistir", Dovor Oren only
+  (22699314181541018544); "otros problemas", Barenziah only (209366974953024142);
+  "ocupado", Marena Gilnith only (28312320492676028621).
+- bm-quest-30.000: 2 records (267842343004024640, 26099952346724900), the same
+  "anillo" link, dropped by the same "smuggling ring" correction. Both were
+  checked in full: Gaea Artoria's offer of help and Saenus Lusius' "let us ferret
+  out that ring" are about the network, not a piece of jewellery, and no Fort
+  Frostmoth speaker answers Fargoth's topic.
+
+Every other unit of the run dry-runs clean, before and after the reviewer's
+edits (bm-quest-25, -27, -31, -32, -35, -38 and -41 were re-run and report no
+FAIL).
+
+Sweeps recommended:
+
+1. "Imperial Cult Shrine" as the room, 9 records outside the run. Old "altar del
+   Culto Imperial" / "Altar del Culto Imperial" -> "Templo del Culto Imperial":
+   DialogueInfo 333883791233716664, 15318142402528229235, 13211448822979885 and
+   2193022658217121382 (src/Espanol - Bloodmoon/24_Dialogue/0374_BM_Missionary.json,
+   journal; queued in bm-journal-08 per DECISIONS 127), 6305191315298950
+   (0450_BM_MoonSugar.json), 221727903209618856 (0573_BM_Rumors.json),
+   32327291001612046 (0574_BM_Morale.json), and 341223662226951209 and
+   19233114416421259 (0660_alguien_en_particular.json, dialogue: "Si tienes una
+   enfermedad, dirígete al Altar del Culto Imperial." -> "...al Templo del Culto
+   Imperial."). The English of all nine is the capitalized cell name.
+2. "atone", 1 journal record outside the run. DialogueInfo 2537699911400731238,
+   src/Espanol - Bloodmoon/24_Dialogue/0577_BM_Stones.json, stage 30. Old:
+   "Corazón-Colmillo dice que tendré que pagar por las culpas de los imperiales."
+   New: "Corazón-Colmillo dice que tendré que compensar los errores de los
+   imperiales." (English "I will need to atone for the mistakes of the
+   Imperials.")
+3. Engar's judge line, 1 record outside the run. DialogueInfo
+   30556102651615731232,
+   src/Espanol - Bloodmoon/24_Dialogue/0779_Greeting_1.json. Old: "Tú, que vas a
+   ser mi juez, ¿que podrías necesitar de mí?" New: "Tú, que vas a ser mi juez,
+   ¿qué quieres de mí?"
+4. "chieftain" -> "líder". Two of these are urgent, because the run's own
+   applied text would otherwise contradict them inside one record and one file:
+   - DialogueInfo 22161214682595730752, field script_text,
+     src/Espanol - Bloodmoon/24_Dialogue/0672_la_bestia_debe_morir.json. The
+     Choice button is player-visible and still reads
+     `Choice "Sí, mataré el Udyrfrykte y reclamaré el puesto de cabecilla de
+     Thirsk." 1 ...` -> "...el puesto de líder de Thirsk." (only the quoted
+     literal changes).
+   - DialogueInfo 13268112681566924138, same file, text: "Tráeme ese trofeo y te
+     nombraré cabecilla de Thirsk." -> "...y te nombraré líder de Thirsk."
+   The remaining fourteen are untouched upstream and all sit in queued Thirsk
+   units, so the terms row below is enough to surface them for `just lint`:
+   1256984149712316, 193547054475829552, 157609341293655531 (twice),
+   1387564322687427266, 14351134701680925257, 206783326936721890,
+   2213950292322026833, 2337610402436211198, 2389612666516621037,
+   2702516852078819276 (which says "líder" and "jefe" in the same record),
+   30434158302448722872, 310941559979747883, 5936917927707931, 881312111785426982.
+   The Book bk_snowprince's "escriba del jefe Ingjaldr Ojo-Blanco" is a Nord
+   war-chief, not Thirsk, and belongs to its own book unit.
+5. No sweep for "servicios del santuario": the phrase is already the corpus's for
+   Imperial Cult shrine services and the two other renderings ("servicios del
+   culto", "servicios del Templo") answer different English.
+
+Workflow corrections with cross-record consequences: only one. bm-quest-18's
+29025124961365432441 and 12929163652040127428 were corrected to "Templo del
+Culto Imperial", which is the family settled above and pulls sweep 1 with it.
+Everything else in tmp/run48-corrected.txt is self-contained: the "poisoner has
+been brought to justice" family is three records and all three are in bm-quest-20;
+"Padre de Todos" occurs once in src and it is the corrected record itself
+(130751982963781455); "pero igual te hablo" never reached src; and the twins
+the corrections restored (15741292702017321430, 1638111468175893831,
+256771030330877297, 165751315957781722) were already right in src.
+
+Multi-record decisions (candidate DECISIONS material):
+
+1. The Fort Frostmoth "Imperial Cult Shrine" is the cell, and dialogue names the
+   cell label: "Templo del Culto Imperial", not "Altar del Culto Imperial",
+   which is the Activator "Imperial cult altar". This is DECISIONS 108's rule
+   (match the current Cell suffix without renaming the cell) applied to a second
+   Bloodmoon cell. Fifteen records in the run, nine swept. Whether the cell
+   itself should keep the word "Templo" for English "Shrine" is a separate owner
+   call, below.
+2. A "smuggling ring" is "una red de contrabando", and the upstream "anillo de
+   contrabando" is a mistranslation whose only merit was an accidental link to
+   Fargoth's ring. DECISIONS 78(2) plus the speaker test; fifteen records forced
+   across bm-quest-28 and -30.
+3. The Thirsk "chieftain" is "el líder": "cabecilla" is pejorative and belongs to
+   bandit chiefs, and the vocatives ("mi líder", "gran líder") are where "jefe"
+   fails. Extends the wording runs 45 and 46 applied. Two records aligned in the
+   verified files, sixteen listed for sweep.
+4. "atone" in the Skaal loyalty quest is "compensar", the verb of the live topic
+   id "mucho que compensar" (DECISIONS 75(5)). Three records in the run, one
+   journal swept.
+5. "Templo" is a live topic id naming the Tribunal Temple, so it must not be
+   introduced into Imperial Cult prose that is not naming the Fort Frostmoth
+   cell; "servicios del santuario" is the corpus's phrase for shrine services.
+6. A topic whose every info carries a speaker_id, a faction or a cell that the
+   record's own speaker cannot satisfy carries no link for that speaker. Seven
+   distinct topics were cleared this way in this run ("anillo", "trabajo",
+   "trabajos", "esta materia", "asistir", "ocupado", "otros problemas"), all of
+   them Vvardenfell or Mournhold topics reached from Solstheim only by accident.
+
+Terms / spell-allow rows:
+
+- terms: "chieftain" (head of Thirsk / a Nord mead-hall or clan) -> "líder".
+  Provenance: this entry; runs 45 and 46 (DECISIONS 125, 126) already applied it.
+  Qualification: "cabecilla" is reserved for a bandit or gang ringleader and is
+  never this word; the Book bk_snowprince's "chieftain Ingjaldr White-Eye" is a
+  Nord war-chief outside this scope and waits for its own unit.
+- terms: "Imperial Cult Shrine" (the Fort Frostmoth cell) -> "Templo del Culto
+  Imperial"; "Imperial cult altar" (the Activator) -> "altar del culto
+  imperial". Two English names, two Spanish names; the note should say the pair
+  is what keeps them apart.
+- terms: "atone" (Skaal loyalty quest) -> "compensar", pinned by the topic id
+  "mucho que compensar".
+- spell-allow: none. The reviewer introduced no unusual word: "líder",
+  "compensar", "derrotados", "se hizo", "quieres" are all ordinary.
+- prose-ok: no rows. variety-lexicon: no rows.
+
+Owner calls:
+
+1. Should the cell "Fuerte Frostmoth, Templo del Culto Imperial" keep the word
+   "Templo"? Recommendation: yes for now, and close the question. "Templo"
+   mistranslates "Shrine" and, being a live topic id for the Tribunal Temple,
+   opens a wrong link in every line that names the room -- but that link is
+   already in src today, the rename would need scripts/rename_cell.py plus a
+   sweep of some twenty-five records, and nothing in the game reads worse for it.
+   Rejected: renaming the cell to "Fuerte Frostmoth, Santuario del Culto
+   Imperial" and sweeping the dialogue and journals to match, which is the better
+   word (3173_Servicios already says "los servicios del santuario del culto
+   imperial") and would retire the spurious "Templo" link, but is a cell rename
+   and a corpus-wide sweep for a gain no player will notice.

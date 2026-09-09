@@ -11,10 +11,10 @@ commit as the work. Plain ASCII except Spanish text.
 
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quests bm-quest-01..17 are done, one unit per run,
-in runs 31-47. Next is run 48: bm-quest-18..41 as a single 24-unit workflow
-run. The loop is
+in runs 31-47. Run 48 (bm-quest-18..41) is applied. Next is run 49: bm-quest-42..65
+as a single 24-unit workflow run. The loop is
 
-    sh scripts/pass6/make_units.sh bm-quest 18 41 2   # extract the run's units
+    sh scripts/pass6/make_units.sh bm-quest 42 65 2   # extract the run's units
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
@@ -72,6 +72,11 @@ current counts.
 | 41 | Bloodmoon bm-quest-11 plus prophecy twin; early spelling allowance; DECISIONS 107 | 1 | 20 | 1 | 0 | aff54ae2 |
 | 42 | Bloodmoon bm-quest-12; Castle Karstaag siege, dead horkers and exact topic exception; DECISIONS 108 | 1 | 10 | 0 | 0 | 53d79176 |
 | 43 | Bloodmoon bm-quest-13 plus nine armor-response twins; DECISIONS 109 | 1 | 35 | 0 | 0 | 43517357 |
+| 44 | Bloodmoon bm-quest-14; DECISIONS 117 | 1 | 26 | 0 | 0 | e3fd3092 |
+| 45 | Bloodmoon bm-quest-15 plus three companions; DECISIONS 125 | 1 | 36 | 4 | 0 | ac1a9137 |
+| 46 | Bloodmoon bm-quest-16 plus one companion; DECISIONS 126 | 1 | 4 | 1 | 0 | e61f83f7 |
+| 47 | Bloodmoon bm-quest-17; DECISIONS 127 | 1 | 28 | 0 | 0 | 52f0236d |
+| 48 | Bloodmoon quests bm-quest-18..41; DECISIONS 128 | 24 | 593 | 54 | 22 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -164,6 +169,15 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - Voice units: optional, not planned.
 
 ## Open owner calls
+
+- The cell "Fuerte Frostmoth, Templo del Culto Imperial" says "Templo" for
+  English "Shrine", and "Templo" is the live topic id of the Tribunal Temple,
+  so every line naming the room links the wrong topic. Recommendation: rename
+  the cell to "Fuerte Frostmoth, Santuario del Culto Imperial" with
+  scripts/rename_cell.py and sweep the ~25 dialogue and journal records (the
+  corpus already says "servicios del santuario"); the English settles it.
+  Rejected: keeping "Templo" because the wrong link is already in src and no
+  player will notice (the reviewer's position, DECISIONS 128(3)).
 
 - Should `scripts/protect.py` skip topics whose Dialogue record is DELETED
   ("saber", "Nords")? Recommendation: yes; nine of run 29's eleven forced

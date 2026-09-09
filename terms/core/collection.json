@@ -17114,6 +17114,53 @@
       "limitations": [
         "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
+    },
+    {
+      "id": "chieftain.thirsk",
+      "english": {
+        "canonical": "chieftain of Thirsk",
+        "aliases": [],
+        "inflections": [
+          "Chieftain of Thirsk"
+        ],
+        "sense": "The head of the Thirsk mead hall, keyed on the full phrase because bare \"chieftain\" also names Nord war-chiefs in the books. \"cabecilla\" is a bandit ringleader. DECISIONS 128."
+      },
+      "spanish": {
+        "preferred": "líder de Thirsk",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "chieftain of Thirsk",
+          "Chieftain of Thirsk"
+        ],
+        "forward_spanish_forms": [
+          "líder de Thirsk"
+        ]
+      },
+      "rationale": "The head of the Thirsk mead hall, keyed on the full phrase because bare \"chieftain\" also names Nord war-chiefs in the books. \"cabecilla\" is a bandit ringleader. DECISIONS 128.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "cabecilla",
+          "reason": "DECISIONS 128: bandit ringleader, not a clan head."
+        }
+      ],
+      "decision_refs": [
+        128
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
+      ]
     }
   ]
 }
