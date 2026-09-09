@@ -9,6 +9,17 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Run 42 is applied and validated: bm-quest-12, ten independently accepted targets, no
+corrections or disputes. Five text fields change across three files; five
+already sound passages remain unchanged. Full context clarifies dead horkers,
+Dulk's completed mission and the descent through Salón del Banquete. One exact
+Almalexia-only topic exception is recorded; no companions or spelling allowance.
+Operative evidence: tmp/runs/run42/; audit: scratch/20260908-run42-review.md;
+DECISIONS 108. Do not reapply. Next translation: bm-quest-13 (run43).
+All required checks and complete-run pass with application1/checks1: zero
+lint name/prose, type, spell and variety findings; all four plugins build.
+No implementation changed; the previously passing 244-test suite was not rerun.
+
 Run 41 is applied and validated: bm-quest-11 plus one explicit alternate-branch prophecy twin,
 21 targets, 20 accepted, one punctuation correction and no disputes. Exactly
 21 fields change across five files. Full quest context restores Dulk's loyalty,
@@ -133,7 +144,7 @@ sandbox-blocked Nix cache access, followed by a successful standalone
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
-Bloodmoon has started: runs 31-41 complete `bm-quest-01..11`; voice units remain optional.
+Bloodmoon has started: runs 31-42 complete `bm-quest-01..12`; voice units remain optional.
 
 Run 36 is applied and validated: `bm-quest-06` plus one explicit journal companion,
 30 accepted, four verifier corrections and no disputes. It changes 30 fields
@@ -243,7 +254,7 @@ The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    just prepare-run run42 bm-quest:12:12  # fresh units, deduplication, saved manifest
+    just prepare-run run43 bm-quest:13:13  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -310,7 +321,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 38 | Bloodmoon bm-quest-08; generated writer/verifier handoffs; DECISIONS 103; all checks clean | 1 | 19 | 3 | 0 | 13ce7d72 |
 | 39 | Bloodmoon bm-quest-09 plus refusal companion; DECISIONS 104; all checks clean | 1 | 14 | 1 | 0 | ddc60095 |
 | 40 | Bloodmoon bm-quest-10 plus prophecy twin; DECISIONS 105; all checks clean | 1 | 20 | 2 | 0 | 237d7e6d |
-| 41 | Bloodmoon bm-quest-11 plus prophecy twin; early spelling allowance; DECISIONS 107 | 1 | 20 | 1 | 0 | (this commit) |
+| 41 | Bloodmoon bm-quest-11 plus prophecy twin; early spelling allowance; DECISIONS 107 | 1 | 20 | 1 | 0 | aff54ae2 |
+| 42 | Bloodmoon bm-quest-12; Castle Karstaag siege, dead horkers and exact topic exception; DECISIONS 108 | 1 | 10 | 0 | 0 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -328,7 +340,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Bloodmoon dialogue and journals: `bm-quest-12..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+1. Bloodmoon dialogue and journals: `bm-quest-13..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
 2. Correccion Quests journals.
 3. Books, one book per unit, Opus writer (see the book items below).
 4. Voice lines, optional.

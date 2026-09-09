@@ -1547,3 +1547,45 @@ Validation: application1/checks1 pass complete-run with 21 changed fields in
 five files. Lint name/prose, typecheck, spell and variety report zero, and all
 four plugins build. No implementation changed; the previously passing 244-test
 suite was not rerun. Next: bm-quest-12 (run42).
+
+## 108. Castle Karstaag siege and dead horkers (2026-09-08)
+
+Run 42 reviews the ten bm-quest-12 targets against the complete English
+Castle Karstaag, prophecy and cure quests, unfiltered relevant NPC dialogue,
+filters and scripts. Five already sound passages remain unchanged, including
+the prophecy, three signs, cure reward and ritual gate that match their
+previously reviewed twins. No companion or terminology change is needed.
+
+- Dulk's ES272823837225008341 / muerte de los Horkers maps to English
+  215385512496216291: Krish must be stopped. The natural active expression
+  of necessity is "Hay que detener a Krish". The dropped debe ser detenido
+  match belongs to the Tribunal topic whose four responses are restricted
+  to Almalexia: 10595234251110012617, 1990240971700628651,
+  2522624425119794794 and 94831432515119503. Their Choice/TR_SothaSil
+  filters and Sotha Sil dialogue cannot answer Dulk. Record one exact
+  source-settled link exception; retain preguntas. No topic is renamed.
+- Dulk's success greeting ES/EN11397230202253620097 runs at
+  BM_FrostGiant2 == 70. English journal70/11705287801755628000 explicitly
+  says all grahl and Krish were killed; karstaagtrollScript and krishScript
+  count those deaths. Gone therefore becomes muertos/muerto, not se han ido.
+  Preserve Dulk's repetition, contempt, self-reference and distinction
+  between his master Karstaag and the player's master Hircine.
+- ES/EN2747519102473220701 sends the player through the Banquet Hall to
+  the caverns below. Restore the downward direction and match the current
+  Cell suffix Salón del Banquete, without renaming the cell. Journal50/
+  375711667127031229 confirms the objective includes both grahl and Krish.
+- In the horkers topic, ES/EN30362299842846721458's dead ones are dead
+  horkers seen across the island, not unspecified dead people or undead.
+  Name the animals explicitly and preserve hearsay and the uncertain cause.
+  Korst's ES/EN1565326552349613025 welcomes the player now that the curse
+  is lifted: "Me alegra volver a hablar contigo" replaces an abstract calque.
+  Its PCWerewolf == -1 filter and the complete cure journal settle the timing.
+
+Both roles independently researched these readings before final verification.
+Research and diagnostic artifacts: tmp/runs/run42/; tracked audit:
+scratch/20260908-run42-review.md. No spelling allowance is needed.
+
+Validation: all ten accepted, five fields changed across three files.
+Application1/checks1 pass complete-run; lint name/prose, typecheck, spell and
+variety report zero, and all four plugins build. No implementation changed;
+the previously passing 244-test suite was not rerun. Next: bm-quest-13 (run43).

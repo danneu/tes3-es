@@ -669,3 +669,18 @@ The new helper handled the concrete failure it was designed for; no new
 infrastructure increment is required before the next translation unit.
 Checkpoint: all required checks and complete-run pass for application1/checks1;
 zero lint name/prose, type, spell and variety findings, all four plugins built.
+
+## Run 42: repeat the supported translation path (2026-09-08)
+
+Fresh bm-quest-12 selected ten targets. Both roles used generated handoffs and
+independent full-context research; all ten were accepted, with five changed
+and five retained. No companions were needed. One exact-link amendment removes
+an Almalexia-only topic match from Dulk's instruction to stop Krish.
+Proposed-spelling diagnostics pass without an allowance. Application1 changes
+five fields across three files; its typed audit confirms only reviewed text
+changes and unchanged English masters. No implementation changed or new
+workaround was needed. Next translation: bm-quest-13 (run43); launch and
+automatic bookkeeping remain separate infrastructure increments.
+Checkpoint: application1/checks1 pass complete-run; lint name/prose, type,
+spell and variety report zero, and all four plugins build. No implementation
+changed; the previously passing 244-test suite was not rerun.
