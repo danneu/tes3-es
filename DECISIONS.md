@@ -1752,3 +1752,22 @@ for review. Evidence is appended to the existing diagnostic review. This is
 still optional, read-only and approximate: quest/script eligibility and engine
 matching semantics are not implemented, and NPC sex is not inferred. Broader
 sample review is the next step before considering further rules or enforcement.
+
+
+## 115. Broader missing-link review: actor kinds before runtime rules (2026-09-08)
+
+A 123-target sample from completed runs 38-43 produced ten candidates. All
+sampled final text still equals current Spanish. Nine candidates concern Dulk
+or Krish, who are Creature records absent from the NPC profile index. OpenMW's
+explicit creature speaker-ID rule settles these as false positives. The tenth,
+Korst's necromancy mention, leads only to a generic Tashpi response restricted
+to Maar Gan and unrelated quest/local conditions. It does not establish a
+missing link in Korst's normal quest context.
+
+The next bounded refinement is conservative actor-kind recognition and the
+explicit creature speaker-ID rule, followed by the same replay. Do not infer
+race/class/faction for creatures, compare static spawn cells as runtime proof,
+or add general script evaluation. Keep the diagnostic advisory. Full target
+inventory, primary engine references and validation are in
+scratch/20260908-missing-topic-links-review.md. No translation change follows
+from this sample, and no new implementation is included in this review.

@@ -9,6 +9,17 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Broader missing-link review is complete (DECISIONS 115): 123 current targets
+from runs 38-43 yield nine creature-speaker false positives and one candidate
+that depends on ignored cell/quest/local conditions. No prose correction is
+warranted. The tracked review lists all findings and primary engine evidence:
+scratch/20260908-missing-topic-links-review.md. Documentation only; the existing
+289-test suite is unchanged and the required-check receipt remains passing,
+with no stale inputs or changed logs (tmp/missing-links-sample-check-status.json).
+Next: recognize known Creature actors conservatively and require an explicit
+speaker ID on their topic responses; replay this sample and the run39 writer defect.
+Keep runtime eligibility advisory. Translation remains run44, bm-quest-14.
+
 Missing-topic diagnostics now use agreed NPC race/class/faction (DECISIONS 114).
 The run 39 writer replay retains only the real ancestry defect; its corrected
 verifier has zero findings. Both retain the two suppressed false positives and
@@ -349,7 +360,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-20 | conservative named NPC attributes in advisory missing links; DECISIONS 114 | | | | | (this commit) |
+| infra-21 | reviewed 123-target missing-link sample; creature and runtime boundaries; DECISIONS 115 | | | | | (this commit) |
+| infra-20 | conservative named NPC attributes in advisory missing links; DECISIONS 114 | | | | | 92bfeef2 |
 | infra-19 | advisory missing topic candidates; run39 replay and false-positive review; DECISIONS 113 | | | | | e4edcf63 |
 | infra-18 | generated queue and ledger run log with exact Git commit lookup; DECISIONS 112 | | | | | 3698636f |
 | infra-17 | durable completion history and unique frozen-unit credit; DECISIONS 111 | | | | | 479cfbd0 |
