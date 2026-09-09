@@ -2047,3 +2047,52 @@ All required checks pass: tmp/checks/reviewed-pairing1/. No translations or unit
 changed. Next resume run45, bm-quest-15, using advisory findings with context;
 retain the remaining coverage gap and avoid turning incidental matches into a
 blocking translation requirement.
+
+## 125. Ingmar's rite and Thirsk's restored dialogue (2026-09-09)
+
+Run 45 covers bm-quest-15 plus three explicitly prepared companions: two Ingmar
+journal entries repeating the same mistranslation and Svenja's exact victory
+twin. Both roles independently read full quest journals, unfiltered character
+dialogue, all three Thirsk histories and the relevant NPC/script mechanics.
+The original preparation is research only; run45-expanded binds all 40 targets.
+
+Single-handedly means without help, not with one hand. English Valbrandr draugr
+627514773120215849 / 28754201552050312126, BM_Ingmar's alternate branches and
+ValbrandrDraugr establish that Ingmar attacks while the player only distracts.
+Correct dialogue 85462554531125202 and journals 292571872914728085 and
+258263071952125877 together. Restore the player as the target of his accusation,
+the player as decoy, and helping yourself as taking the offered treasure.
+Untested in 15915104702809517947 means he never proved his valor in the rite,
+not merely that he lacks experience. Svenja's gender, lone defense of Thirsk,
+advisory role, hope for the hall and seven-day shipment timing follow the full
+source. Jastal's works are books and his revised-history gifts are first copies.
+
+The advisory diagnostic identifies three existing exact-topic gaps: English
+heart mentions in Greetings 45853406240032362, 129751035215718132 and
+332313450127732401 include the Udyrfrykte; Spanish del Udyrfrykte loses the
+article-bearing topic el Udyrfrykte. Same-speaker post-kill responses are
+available in these quest branches. Both roles confirm the real counterpart
+access. The verifier restores the exact name with a local question/apposition;
+descriptive heart wording does not rename the Ingredient or change mechanics.
+The final spoken diagnostic reports zero findings across 38 targets, with
+65 diagnostic mapping gaps still explicit. Journal companions are excluded
+from this spoken-only command, which rejects them if supplied directly.
+
+Two exact exceptions remove unrelated protections: reclamado from Svenja's
+trophy request 22619176112669910646 (the topic is Caius's recall to the capital),
+and trabajos from Jastal's book offer 9924196552157422842 (the topic requires
+Thieves Guild quest givers/faction). Both are source-settled, with live response
+filters and full context reviewed. A separate journal text amendment retains
+the standalone draugr mention after the longer draugr de Valbrandr phrase;
+the original English repeats it, avoiding another exception.
+
+Review: 36 accepted, four corrected, zero disputes, followed by that one exact
+text amendment and two link decisions. Application 4 changes 38 text fields in
+six files and keeps two barks. Earlier preflight failures wrote no source.
+No spelling allowances, terms or implementation changes. Evidence:
+scratch/20260909-run45-review.md and tmp/runs/run45-expanded/.
+
+All required checks and complete-run pass with application4/checks1: zero lint
+name/prose, type, spell and variety findings; all four plugins build. The
+immutable completion ledger credits one bound unit, bringing required progress
+to 720/1456, with 736 remaining and 189 optional. Next: bm-quest-16, run46.
