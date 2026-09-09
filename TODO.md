@@ -60,6 +60,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Run 38 used generated handoffs through actual writing, independent review
       and application: 22 targets, three verifier corrections, no disputes or
       application exceptions (DECISIONS 103).
+      Run 39 combined generated handoffs with fresh companion preparation and
+      an exact-link amendment: 15 reviewed targets and one restored missing
+      ancestry link (DECISIONS 104).
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and
@@ -68,8 +71,11 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       answer each topic, prefix relations, deleted topics. Turns the speaker
       test (DECISIONS 67, 76), the prefix-id rule (DECISIONS 75) and
       dead-topic links into hard failures with a reason. Needed before TR,
-      whose topics overlap Morrowind's ids. Can wait until TR's topic list is
-      in hand.
+      whose topics overlap Morrowind's ids. Run 39 found a concrete existing
+      gap: the guard preserves existing matches but does not detect a link
+      already absent from Spanish. Verification restored ancestros elfos
+      from English Elven Ancestry (DECISIONS 104). Can wait until TR's topic
+      list is in hand.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,
       identical-English twins and the ids to keep verbatim without running

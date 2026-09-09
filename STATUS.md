@@ -9,17 +9,19 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
-Run 38 is applied and validated: bm-quest-08, 22 targets, 19 accepted, three verifier
-corrections and no disputes. It changes 18 text fields across four files and
-keeps four unchanged. Full Aesliip quest context restores self-reference,
-life-extension chronology and Korst's knowledge. The first live generated
-writer/verifier handoffs retained exact inputs and parent events. Independent
-verification corrected three agreement errors in a late writer revision.
-No companions or application exceptions were needed. Evidence: tmp/runs/run38/;
-audit: scratch/20260908-run38-review.md; DECISIONS 103.
+Run 39 is applied and validated: bm-quest-09 plus one explicit refusal companion, 15 targets,
+14 accepted, one verifier correction and no disputes. It changes 14 text fields
+across five files and keeps one greeting unchanged. Full Athellor/Falmer context
+restores hiring, self-knowledge and omitted meaning; verification restores the
+functional ancestros elfos link that was already missing in the inherited text.
+One source-settled descubrimiento exception removes an unrelated Falco link.
+Operative evidence: tmp/runs/run39-expanded/; audit:
+scratch/20260908-run39-review.md; DECISIONS 104. Initial run39 is preparation
+and research only; no old approvals were reused. Do not reapply this run.
+Next translation: bm-quest-10. BM_Falmer100 attribution stays queued in
+bm-journal-07, with the exact finding recorded below.
 All required checks and complete-run pass. No implementation changed;
-the previously passing 232-test suite was not rerun for this translation run.
-Next translation: bm-quest-09. Do not reapply this completed application.
+the previously passing 232-test suite was not rerun for this prose-only run.
 
 Explicit direct-agent handoffs are implemented as `run-state task --chunk PATH`
 (DECISIONS 102). Eligible write/verify chunks receive complete instructions,
@@ -103,7 +105,7 @@ sandbox-blocked Nix cache access, followed by a successful standalone
 
 Pass 6, "Naturalness in prose" (ROADMAP). Morrowind dialogue is done
 (runs 1-25), and Tribunal dialogue and journals are done (runs 26-30).
-Bloodmoon has started: runs 31-38 complete `bm-quest-01..08`; voice units remain optional.
+Bloodmoon has started: runs 31-39 complete `bm-quest-01..09`; voice units remain optional.
 
 Run 36 is applied and validated: `bm-quest-06` plus one explicit journal companion,
 30 accepted, four verifier corrections and no disputes. It changes 30 fields
@@ -213,7 +215,7 @@ The plan is `plans/wip/pass6-run-loop.md`; the format is `docs/run-state.md`.
 The loop for one run (about 50 units, 55 minutes, one 5-hour window holds
 at most two):
 
-    just prepare-run run39 bm-quest:09:09  # fresh units, deduplication, saved manifest
+    just prepare-run run40 bm-quest:10:10  # fresh units, deduplication, saved manifest
     # Workflow translate-batches with args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # disputes: the "type":"result" lines of the workflow journal; dump them to tmp/runNN-disputes.json
     # an Opus review agent decides each dispute, patches the verified files, appends "## Run NN" to scratch/20260904-prose-disputes.md
@@ -276,7 +278,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 35 | Bloodmoon bm-quest-05; DECISIONS 95; all checks clean | 1 | 36 | 0 | 0 | 0db1721a |
 | 36 | Bloodmoon bm-quest-06 plus one curse journal companion; DECISIONS 97; all checks clean | 1 | 30 | 4 | 0 | 764a0f9b |
 | 37 | Bloodmoon bm-quest-07 plus three strength-test journal companions; DECISIONS 99; all checks clean | 1 | 25 | 0 | 0 | 1d3f925f |
-| 38 | Bloodmoon bm-quest-08; generated writer/verifier handoffs; DECISIONS 103; all checks clean | 1 | 19 | 3 | 0 | (this commit) |
+| 38 | Bloodmoon bm-quest-08; generated writer/verifier handoffs; DECISIONS 103; all checks clean | 1 | 19 | 3 | 0 | 13ce7d72 |
+| 39 | Bloodmoon bm-quest-09 plus refusal companion; DECISIONS 104; all checks clean | 1 | 14 | 1 | 0 | (this commit) |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |
@@ -294,7 +297,7 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 ## Queue (in order)
 
-1. Bloodmoon dialogue and journals: `bm-quest-09..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
+1. Bloodmoon dialogue and journals: `bm-quest-10..65`, `bm-journal-01..34`, `bm-topic-01..23`, `bm-greeting-01..05`, `bm-persuasion-01`.
 2. Correccion Quests journals.
 3. Books, one book per unit, Opus writer (see the book items below).
 4. Voice lines, optional.
@@ -303,6 +306,11 @@ Runs 1-8 predate the counts in the run headers; their details are in
 
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
+
+- BM_Falmer100/30751120132903932323 (DECISIONS 104, queued bm-journal-07):
+  restore that the identification of the Snow Prince as Falmer is Athellor's
+  conviction (English "he's convinced"), not an independently established fact.
+  No dependency on the completed run39 dialogue; review with the full journal.
 
 - Cursed captain topic labels (DECISIONS 97): eterno despertar describes
   sleeplessness, and mi único amigo refers to female Oddfrid. Correct topic

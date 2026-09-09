@@ -1368,3 +1368,55 @@ confirms only the 18 reviewed text fields changed. No implementation changed;
 the previously passing 232-test suite was not rerun. One frozen unit is credited;
 next is bm-quest-09. Generate both human and JSON handoffs next time so agents
 can inspect hashes without parsing the human prompt's embedded JSON.
+
+## 104. Athellor's research, hiring and ancestry links (2026-09-08)
+
+Context: run 39 reviews bm-quest-09 plus one explicit refusal companion.
+Both roles independently read all 19 unfiltered Athellor responses, the full
+eight-stage BM_Falmer journal, the complete bk_snowprince and SnowPrinceBook
+script. Fresh expanded preparation retained the original 14 targets and added
+the refusal response; no approval was inherited from the initial preparation.
+
+Decision: preserve Athellor's personal conviction about Falmer ancestry and
+assimilation. The book supplies evidence he interprets; it does not prove his
+genealogy. English Elven ancestry/73568883172923504 and BM_Falmer30/
+51002920850123312 describe understanding himself and his past. Render this
+naturally as conocerme mejor, and preserve his current long-standing belief.
+Some physical work means part of the work, not most. Hire an explorer/
+109292383113818899 sends the player alone; Athellor remains behind. Restore
+the missing insulting judgment in some research/2825917023607604 and Solstheim
+in 935324048267962220. Keep the deliberate vacííío and the farewell's drink-or-
+three joke. Identical returning-player questions retain identical Spanish.
+
+The companion, Spanish contratar un explorador/31046653311261338, maps to
+English hire an explorer/291199704243078759. Fix ibas a ayúdame and restore
+the explicit offer remaining open unless another person accepts. This is
+the same quest's refusal branch, with Choice2 and BM_Falmer40.
+
+Permit only the exact descubrimiento drop on ancestros elfos/
+32160324403001111747. Its sole response, Falco Galenus/25073168511684320665,
+describes burial-cavern ice and starts CO_8; Athellor cannot answer it.
+The source's self-discovery does not require this unrelated topic. Record
+the source-settled exception against the unchanged verified text.
+
+Independent verification also restores ancestros elfos in noción absurda/
+17893171522351311733: English absurd notion/2454977152471127391 explicitly
+mentions the functioning Elven Ancestry topic. Both inherited ancestros élficos
+and the writer's ascendencia élfica missed the Spanish topic phrase. The
+current protection guard only detects dropped existing matches; it cannot
+detect this already-missing link. This supports the existing topic-graph TODO,
+without adding new infrastructure in this translation run.
+
+Queued follow-up in bm-journal-07: BM_Falmer100/30751120132903932323 should
+attribute the Falmer identification to Athellor (English "he's convinced"),
+rather than state it as independently established. This journal record has
+no wording dependency on the current dialogue rewrite and remains unedited
+for its scheduled full journal review. No new term or topic names are chosen.
+
+Validation: all required checks pass in tmp/runs/run39-expanded/checks1/:
+zero lint name/prose findings, type mismatches, unknown words and variety hits;
+all four plugins build. complete-run confirms matching review, application
+and checks. Final count: 15 reviewed, 14 accepted, one corrected, no disputes;
+14 changed fields across five files. One frozen unit credited; next is
+bm-quest-10. No implementation changed; the previously passing 232-test suite
+was not rerun.

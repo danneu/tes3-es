@@ -570,3 +570,25 @@ No new infrastructure increment is required before bm-quest-09 (run 39).
 Checkpoint: application readback and complete-run pass with matching checks1
 evidence. All required checks report zero findings and four plugins build.
 No implementation changed; the previously passing 232-test suite was not rerun.
+
+## Run 39: expanded Athellor review (2026-09-08)
+
+Fresh bm-quest-09 preparation selected 14 targets. Independent full-context
+research found a refusal-branch grammar and meaning error; expanded preparation
+added one explicit companion with no inherited approval or extra unit credit.
+Both chunks used generated human and JSON handoffs with exact writer parents.
+Review accepted 14 and corrected one missing ancestros elfos topic link,
+with no disputes. An exact source-settled descubrimiento amendment removes
+an unrelated Falco/CO_8 match after initial preflight correctly refused it.
+
+Application changes 14 text fields across five files, with one unchanged.
+Snapshot audit preserves all other fields and English source hashes. Required
+checks and complete-run pass. No implementation changed; the previously passing
+232-test suite was not rerun. Next translation is bm-quest-10 (run40).
+
+Inventory: human plus JSON handoffs worked without embedded-JSON parsing.
+Existing helpers handled companion expansion, direct registration and the
+exact exception without manual state specs. The ancestry correction supplies
+a concrete case for the existing topic-graph TODO: preserving existing matches
+does not catch a link already missing upstream. BM_Falmer100 attribution
+remains in its queued journal review, with exact evidence in DECISIONS 104.
