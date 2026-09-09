@@ -63,6 +63,13 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Run 39 combined generated handoffs with fresh companion preparation and
       an exact-link amendment: 15 reviewed targets and one restored missing
       ancestry link (DECISIONS 104).
+      Run 40 completed the same path for 22 Castle Karstaag targets, including
+      an alternate-branch prophecy twin and one exact Security-skill exception,
+      plus a valid redecorar spelling allowance (DECISIONS 105). Catching that
+      dictionary gap after application required exact restoration and a fresh
+      application receipt with the new rule. Recommended next: check proposed
+      spellings before application, keeping allowances explicit and final
+      whole-corpus checks mandatory.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and

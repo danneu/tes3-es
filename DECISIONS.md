@@ -1420,3 +1420,62 @@ and checks. Final count: 15 reviewed, 14 accepted, one corrected, no disputes;
 14 changed fields across five files. One frozen unit credited; next is
 bm-quest-10. No implementation changed; the previously passing 232-test suite
 was not rerun.
+
+## 105. Castle Karstaag investigation and prophecy branches (2026-09-08)
+
+Context: run 40 reviews bm-quest-10 plus one explicit prophecy twin. Both
+roles independently read the full BM_FrostGiant1/2 journals, unfiltered
+Korst/Krish/Dulk dialogue, the full BM_WildHunt journal and relevant scripts.
+The alternate prophecy response was added through fresh preparation before
+writing, with no inherited approval or extra frozen-unit credit.
+
+Decision: English prophecy 42001525078441237 and 290981711030222697 are the
+same Korst speech at BM_FrostGiant1>=100 and BM_FrostGiant2>=100. The god
+walks the land, not the lake; preserve identical Spanish in targets
+22505136992110713906 and 271142400264930759. The lake fire is a separate
+sign. Earlier prophecy 669810812554831620 says only some signs have been
+seen. Retain its mythic time-before-time wording without asserting that all
+signs are already present. Keep the functioning three-signs topic phrase.
+
+Krish 383724071193512580 describes taking over after Karstaag left, not
+Karstaag resigning. His 11774196773100623651 "in good shape" means improved
+prospects at the castle, not physical health. The pact with grahl in
+3732126002875911563 is past; they turned on and ate his followers. Journal
+16483189241199831812 corroborates the betrayal. Keep his short, conversational
+voice and the functional hacerse cargo and ir arriba phrases.
+
+Dulk 13408192562450215670 deliberately repeats "No more to say"; restore it.
+His 11007238811106811874 describes having no opportunity to kill horkers while
+occupied with the castle rebellion, as journal 28761198473158622384 confirms.
+The wolves took Karstaag and left Dulk alone in 25490176701728415688; the
+plural subject matters. Preserve Dulk's panic, repetitions and self-naming.
+Korst 15628193861261426220 reports one massacre, not ongoing massacres;
+15547192482998724673 says nothing more to learn, not nothing left to do.
+
+Permit only the exact seguridad drop on core DialogueInfo 1205731571564212349,
+text, topic muerte de los Horkers. English 33065093224215091 means keeping
+the player safe, naturally te mantenga a salvo. The complete seguridad topic
+contains a Savant response 9397279062618732489 about locks/traps and a Hecerinde
+response 22900249262481225255 for TG_BalmoraDefenses. Korst is a Shaman and
+cannot answer either. His result gives BM ice longsword_FG_Unique, a sword
+with BM_icefire (FireDamage and WeaknessToFire). Journal 23622907264037847
+agrees; karstaagtrollScript removes grahl regeneration while they burn.
+No reward-source discrepancy, term change or topic rename is needed.
+
+The first checks found redecorar as one unknown word. It is valid re- +
+decorar and directly matches English 11774196773100623651 "redecorate";
+previous redecorarlo uses the same verb. Independent review confirms a
+documented spelling allowance, with no prose change. Original application1
+and failed checks1 stay unmodified. After verifying the entire live basis
+and snapshot hashes, restore only this run's seven files, refresh alignment,
+and prepare application2 with the new allowance. Its reviewed targets and
+source changes are identical; only the spell-allow.txt basis changes.
+This reveals a useful next step for TODO 3: check proposed spellings before
+source application while keeping allowance decisions explicit.
+
+Validation: application2 and checks2 pass complete-run. Final lint name/prose,
+typecheck, spell and variety report zero findings; all four plugins build.
+Review totals: 22 targets, 20 accepted, two corrected, no disputes. Exactly
+20 text fields change across seven files, two remain unchanged. One frozen
+unit credited. No implementation changed; the previously passing 232-test
+suite was not rerun.

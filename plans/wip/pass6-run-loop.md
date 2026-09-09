@@ -592,3 +592,28 @@ exact exception without manual state specs. The ancestry correction supplies
 a concrete case for the existing topic-graph TODO: preserving existing matches
 does not catch a link already missing upstream. BM_Falmer100 attribution
 remains in its queued journal review, with exact evidence in DECISIONS 104.
+
+## Run 40: prophecy branches and spelling recovery (2026-09-08)
+
+Fresh bm-quest-10 preparation selected 21 targets. Full-context research
+identified one identical prophecy twin in the alternate quest branch; fresh
+expanded preparation added it with no inherited approval or extra unit credit.
+Both chunks used bound writer/verifier handoffs. Review accepted 20 and
+corrected two, with no disputes. An exact seguridad amendment removes the
+unrelated Security-skill match from Korst's protective reward line.
+
+First checks found valid redecorar missing from the dictionary. Independent
+review confirmed an explicit spelling allowance. The orchestrator checked the
+full basis and snapshots, restored only its seven exact source changes,
+refreshed alignment and prepared application2 with the allowance. No saved
+receipt was rewritten; application2 differs only in its spell-allow.txt basis.
+The reviewed prose is identical. Recovery evidence and failed application1/
+checks1 remain in tmp/runs/run40-expanded/.
+
+Checkpoint: application2 changes 20 fields across seven files, keeps two
+unchanged, and passes all required checks and complete-run with checks2.
+No implementation changed; the previously passing 232-test suite was not rerun.
+Next translation: bm-quest-11 (run41). Recommended next infrastructure work:
+validate proposed spellings before application so dictionary gaps surface
+before source writes. Allowances stay explicit and whole-corpus final checks
+remain required. Design that bounded increment before implementation.
