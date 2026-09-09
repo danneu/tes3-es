@@ -185,6 +185,17 @@ once per frozen plan hash. It does not certify current source, import old runs,
 update STATUS/the queue or infer commits. See docs/run-state.md for retry and
 evidence retention details.
 
+Project the remaining queue and ledger run log with `just progress-report`
+(`--json` lists every remaining unit). Use `just progress-report --write` to
+refresh only the marked STATUS section. It combines the explicit editorial
+baseline in progress/pass6/baseline.json with ledger records, preserving older
+manual history. Overlap counts once; optional units follow required units.
+Commit columns identify the earliest reachable commit containing the exact
+record bytes when HEAD also contains them; otherwise they say pending commit.
+Rerun after committing a record to resolve its hash. The command never commits
+or updates the old manual run rows. Its checked-in STATUS output is a snapshot
+until the next explicit refresh.
+
 For isolated preparation across one or more unit families, use:
 
     just prepare-run run30 tr-greeting:01:07 tr-journal:01:13

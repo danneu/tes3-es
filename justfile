@@ -193,6 +193,11 @@ complete-run *args:
 completion-ledger *args:
     python3 scripts/pass6/completion_ledger.py "$@"
 
+# Project historical and ledger credit; --write updates only the marked STATUS section.
+[positional-arguments]
+progress-report *args:
+    python3 scripts/pass6/progress_report.py "$@"
+
 # Snapshot saved verifier results, including missing chunks and disputes.
 collect-run +args:
     python3 scripts/pass6/collect_run.py {{args}}

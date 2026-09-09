@@ -1687,3 +1687,28 @@ existing record; the shared check/application lock serializes cooperating
 operations. Digests detect corruption, not maliciously recomputed history.
 Directory metadata is not fsynced; power-loss durability is outside the existing
 publication guarantee. STATUS/queue projection and commit lookup remain next.
+
+## 112. Generate progress without resetting editorial history (2026-09-08)
+
+The completion ledger starts after run43, so it cannot alone define the
+remaining queue. progress/pass6/baseline.json explicitly preserves the existing
+718 required-unit credits and 189 optional voice units. Its frozen-plan hash
+and STATUS document at commit 479cfbd0 are bound and checked. The completed
+Morrowind topic selection includes its explicit empty unit; the baseline is
+editorial history, not a fabricated review/application receipt.
+
+progress-report unions baseline credit with matching ledger selections. It
+reports remaining required units in frozen-plan order, then optional units;
+changed plan hashes and foreign units fail. The initial report reproduces
+738 required units remaining and bm-quest-14 next. --write replaces only the
+marked STATUS section atomically, preserving manual history and deferred items.
+Repeated identical writes leave the file unchanged; observed input or STATUS
+changes prevent publication. The shared check/application lock coordinates
+writers, with the existing atomic publication limitations for external writers.
+
+Commit lookup uses actual record bytes in reachable Git history and requires
+HEAD to contain those same bytes. Staged or modified records say pending commit;
+a later report resolves the hash after commit without changing the record.
+No self-referential commit hash is inserted into its own completion record.
+Checked-in STATUS is refreshed explicitly; old manual run-row placeholders
+remain historical housekeeping rather than inferred ledger entries.

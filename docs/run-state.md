@@ -377,3 +377,41 @@ this is not a power-loss durability guarantee. External uncoordinated writers
 remain outside the shared lock; observed drift is rejected. Digests detect
 corruption, not intentional rewriting with recomputed hashes. Saved history
 does not certify current source or automatically advance the queue.
+
+## Progress projection
+
+`just progress-report [--json]` combines the editorial baseline with completion
+records and reports the queue in frozen-plan order, required units before
+optional units. `--write` replaces exactly the single section between
+`<!-- pass6-progress:start -->` and `<!-- pass6-progress:end -->` in STATUS.md.
+Missing, duplicate or reversed markers fail. Other bytes, including older manual
+run rows and deferred items, remain unchanged. An unchanged section is not
+rewritten. The projection does not launch work or change source.
+
+progress/pass6/baseline.json version 1 records kind editorial_baseline, rationale,
+plan path/hash, explicit completed/optional unit IDs, and a source document's
+Git commit/path/hash. The anchor must be reachable from HEAD and its document
+must match. This baseline is reviewed editorial credit, not retroactively
+verified completion evidence. The initial baseline preserves 718 required units
+through run43, including the explicit empty Morrowind topic unit, and leaves
+738 required and 189 optional units. Its provenance is STATUS at 479cfbd0.
+
+The baseline, current plan and all ledger selections must agree; foreign units,
+changed plan hashes or altered selected rows fail. Unit credit is the union of
+baseline and ledger IDs. JSON reports all remaining IDs, exact run commit hashes,
+the inspected HEAD and input hashes. Markdown summarizes families and next units.
+The baseline hash does not prove its editorial assertions; its rationale and
+anchored history remain reviewable in Git.
+
+Commit lookup requires HEAD to contain the exact current record bytes, then
+finds their earliest reachable occurrence at that record path. Untracked,
+staged-only or modified records remain pending commit. This lookup never writes
+the record or creates a commit. After committing a completion record, rerun
+the report; the next --write refresh fills its STATUS commit cell automatically.
+Old manually maintained placeholders are outside this operation.
+
+Inspection and writing use the shared application/check lock. Writing rechecks
+the projection's input hashes, HEAD and original STATUS bytes before atomic
+publication. Observed external edits fail without overwriting them; external
+writers must still coordinate. Directory metadata and uncoordinated edits in
+the final publication window retain the existing atomic helper's limitations.

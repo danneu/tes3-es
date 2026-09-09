@@ -791,3 +791,40 @@ All required checks pass in tmp/checks/completion-ledger1/: zero lint name/prose
 type, spell and variety findings; all four plugins build. The live status command
 reports an empty ledger, correctly leaving manually recorded progress intact.
 No source changes or historical completion records were created in this increment.
+
+## Progress projection and commit lookup (2026-09-08)
+
+Combine an explicit editorial baseline with durable completion records to
+project the remaining frozen-plan queue. The baseline preserves the existing
+STATUS credit through run43, identifies its source Git revision and plan hash,
+and marks optional units explicitly. It is historical editorial evidence, not
+an imported verification receipt. New records add set-union unit credit.
+
+A read-only report is the default. Explicit --write replaces only one marked
+STATUS section with queue counts, next units and ledger run rows. Existing
+manual run history and deferred items remain outside that section. Require the
+baseline and ledger selections to match the current frozen plan. Missing,
+malformed, mismatched or changing inputs fail rather than reset progress.
+
+Resolve each ledger record's commit from reachable Git history containing its
+exact bytes, only when HEAD also contains those bytes. Otherwise show pending
+commit. Never create commits or rewrite immutable records to insert hashes.
+Baseline history must be reachable and its referenced document hash must match.
+
+Prove baseline preservation, overlap/optional accounting, deterministic queue
+order, baseline/plan/record mismatch refusal, exact committed versus uncommitted
+record lookup, and repeatable STATUS updates preserving all surrounding bytes.
+Retain atomic publication and shared-lock guarantees; test observed input drift
+and interrupted publication. Validate the real baseline counts and full test
+suite, then required checks and one logical commit. Historical run-row cleanup
+outside the generated section and automatic Git commits remain non-goals.
+
+Checkpoint: all 276 tests pass, including ten progress projection tests.
+The live report reproduces 718 completed required units, 738 remaining and
+189 optional; bm-quest-14 is next. A repeated --write preserves STATUS bytes,
+and deferred text matches the prior commit exactly. Evidence:
+tmp/progress-report-tests.log and tmp/progress-report-live.json.
+All required checks pass in tmp/checks/progress-report1/: zero lint name/prose,
+type, spell and variety findings; all four plugins build. No translation edits
+or new ledger completions were made. Remaining loop work is launch integration
+and special application operations; the normal bookkeeping path is available.
