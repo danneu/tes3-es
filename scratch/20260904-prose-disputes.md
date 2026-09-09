@@ -3348,3 +3348,10 @@ Forced applies (`--force`), with the justification for every dropped link
 - cq-journal-37: 268755071147624722 drops "centurión araña" -- the plural the English asks for cannot contain the singular id; DECISIONS 131 case, rename recommended.
 - cq-journal-38: 1221223585737991 drops "gran maestro" and "retorta" -- Name record, and both are subsumed by the Apparatus name "Retorta de gran maestro".
 - cq-journal-40: 7323177532032227252 drops "prueba" -- "no tenía pruebas" is the natural plural and the already-rewritten twin 2308413293762224 says it; the topic is the Imperial Legion Gnisis-plot one, unrelated to this Ald'ruhn debt.
+
+## Books run 01 (book-bk_bm_stockcert .. book-sc_frosselnote, 24 Bloodmoon books)
+
+Opus writes and verifies against `scratch/20260909-books-brief.md`: 14 accepted, 9 corrected, 2 disputed; one dry-run failure (the restored section of `bk_ThirskHistory_revised_m` adds the placeholders and tags the truncated Spanish had lost; forced). The two revised Thirsk histories came back from two writers with dozens of unrelated differences; an agent unified them from the m text (with the f verifier's two fixes) and derived the f text by gender alone.
+
+1. bk_fur_armor "You call yourself a hunter, now prove it" / "the proud owner of" / "Could you be the first?": W "Te haces llamar cazador ... el orgulloso dueño de ... el primero"; V ungendered "Dices que sabes cazar; ahora demuéstralo ... podrías llevar con orgullo ... ¿Serás tú quien lo consiga?". Decision: verifier. The flyer addresses the player and the player is never gendered (DECISIONS 74, 75(6), 77(7), 135(3), 139(2)); the rule binds the sibling flyers bk_custom_armor and sc_fur_armor when they reach a batch.
+2. bk_snowprince title line: W "Caída del Príncipe de las Nieves"; V the name field's "Caída del Prínc. de las Nieves". Decision: writer. The name is abbreviated only because the NAME field holds 31 characters; the dialogue cites the full title (0576_BM_Falmer.json, Athellor's greeting). Brief amended: a name truncated by the field limit is expanded in the title line.

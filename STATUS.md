@@ -17,12 +17,12 @@ dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 (class quiz, level-up messages) are done as `Ini` records in ini/ (DECISIONS
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
 for players. What remains in the required queue is the books: 579 units.
-Books need their own brief (register per genre, titles, verse, in-book
-headings) before the first run; write it in scratch/ from the prose brief
-and DECISIONS 133(1) for titles. The loop is
+The books brief is `scratch/20260909-books-brief.md` (it supplements the
+prose brief; the workflow's `brief` argument points at it). Book units are
+one whole record each, 24 per run. The loop is
 
-    sh scripts/pass6/make_book_units.sh 1 24   # extract the 1st..24th book units of the plan
-    # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
+    sh scripts/pass6/make_book_units.sh 25 48   # extract the 25th..48th book units of the plan
+    # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260909-books-brief.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
     sh scripts/pass6/checks.sh                        # the pre-commit check set
@@ -89,7 +89,8 @@ current counts.
 | 50 | Bloodmoon journals bm-journal-01..34; quest-title conventions, ten sweeps, two topic renames; DECISIONS 133, TOOLING 134 | 34 | 1033 | 51 | 44 | d093b73d |
 | opening | The game opening: 18 CharGen scripts and 20 census-office lines, one voice; DECISIONS 135 | 1 | 35 | 3 | 0 | 2ec9d3ea |
 | 51 | Bloodmoon topics, greetings, persuasion (bm-topic-01..23, bm-greeting-01..05, bm-persuasion-01); DECISIONS 136 | 29 | 761 | 63 | 7 | 9424536e |
-| 52 | Correccion journals cq-journal-01..44; three item/topic renames; link check mirrors the engine; DECISIONS 141, TOOLING 142 | 44 | 1368 | 62 | 23 | (next commit fills) |
+| 52 | Correccion journals cq-journal-01..44; three item/topic renames; link check mirrors the engine; DECISIONS 141, TOOLING 142 | 44 | 1368 | 62 | 23 | be5c3d82 |
+| B01 | Books 1-24 of the plan (book-bk_bm_stockcert .. book-sc_frosselnote, Bloodmoon); books brief; month names and Caída de la Escarcha; DECISIONS 143 | 24 | 14 | 9 | 2 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -104,11 +105,11 @@ Hand-kept: `scratch/20260904-prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
 Required units remaining: 579. Optional units remaining: 189.
-Next required unit: book-bk_bm_stockcert.
+Next required unit: book-sc_fur_armor (plan row 25; `sh scripts/pass6/make_book_units.sh 25 48`).
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 579 | book-bk_bm_stockcert | required |
+| books | 555 | book-sc_fur_armor | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
