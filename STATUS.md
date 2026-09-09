@@ -170,14 +170,6 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 ## Open owner calls
 
-- The cell "Fuerte Frostmoth, Templo del Culto Imperial" says "Templo" for
-  English "Shrine", and "Templo" is the live topic id of the Tribunal Temple,
-  so every line naming the room links the wrong topic. Recommendation: rename
-  the cell to "Fuerte Frostmoth, Santuario del Culto Imperial" with
-  scripts/rename_cell.py and sweep the ~25 dialogue and journal records (the
-  corpus already says "servicios del santuario"); the English settles it.
-  Rejected: keeping "Templo" because the wrong link is already in src and no
-  player will notice (the reviewer's position, DECISIONS 128(3)).
 
 - Should `scripts/protect.py` skip topics whose Dialogue record is DELETED
   ("saber", "Nords")? Recommendation: yes; nine of run 29's eleven forced
