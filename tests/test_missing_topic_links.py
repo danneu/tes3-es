@@ -1,0 +1,164 @@
+"""Behavioral tests for advisory missing topic links, including run 39's defect."""
+import csv
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from typing import Any
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import missing_topic_links as ml
+
+
+class MissingTopicLinksTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.src = self.root / 'src'
+        self.src.mkdir()
+        self.en = self.root / 'english.json'
+        self.table = self.root / 'aligned.tsv'
+        self.batch = self.root / 'batch.json'
+        self.current = 'Mis ancestros elfos.'
+        self.records: list[dict[str, Any]] = [
+            dict(type='Dialogue', id='ancestros elfos', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='answer', speaker_id='Athellor', text='Sí.'),
+            dict(type='Dialogue', id='noción absurda', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='17893171522351311733', speaker_id='Athellor',
+                 text=self.current)]
+        self.write_source()
+        english = [dict(record) for record in self.records]
+        english[0]['id'] = 'Elven Ancestry'
+        english[2]['id'] = 'absurd notion'
+        english[3]['text'] = 'My Elven Ancestry.'
+        self.en.write_text(json.dumps(english))
+        self.write_table()
+        self.write_batch('Mi ascendencia élfica.')
+
+    def write_source(self) -> None:
+        (self.src / 'topics.json').write_text(json.dumps(self.records))
+
+    def write_table(self, extra: list[str] | None = None) -> None:
+        stream = io.StringIO()
+        writer = csv.writer(stream, delimiter='\t', quoting=csv.QUOTE_NONE)
+        writer.writerow(['type', 'id', 'field', 'en', 'es', 'topic'])
+        writer.writerow(['DialogueInfo', '17893171522351311733', 'text',
+                         'My Elven Ancestry.', self.current, 'noción absurda'])
+        if extra:
+            writer.writerow(extra)
+        self.table.write_text(stream.getvalue())
+
+    def write_batch(self, text: str) -> None:
+        self.batch.write_text(json.dumps([dict(type='DialogueInfo',
+            id='17893171522351311733', field='text', meta=dict(topic='noción absurda'),
+            en='Untrusted batch English', es_new=text)]))
+
+    def inspect(self, proposed: bool = True) -> dict[str, Any]:
+        return ml.inspect(self.table, [self.src], [self.en], [self.batch] if proposed else [])
+
+    def test_run39_inherited_and_proposed_gap_then_correction(self) -> None:
+        for text in ('Mis ancestros élficos.', 'Mi ascendencia élfica.'):
+            self.write_batch(text)
+            report = self.inspect()
+            self.assertTrue(report['advisory'])
+            self.assertEqual(report['count'], 1)
+            finding = report['findings'][0]
+            self.assertEqual((finding['topic_en'], finding['topic_es']),
+                             ('Elven Ancestry', 'ancestros elfos'))
+            self.assertFalse(finding['already_missing'])
+        self.write_batch('Mis ANCESTROS ELFOS.')
+        self.assertEqual(self.inspect()['count'], 0)
+        self.current = 'Mis ancestros élficos.'
+        self.records[3]['text'] = self.current
+        self.write_source()
+        self.write_table()
+        self.assertTrue(self.inspect(False)['findings'][0]['already_missing'])
+
+    def test_unrelated_speaker_and_deleted_response_do_not_suggest_link(self) -> None:
+        self.records[1]['speaker_id'] = 'Falco Galenus'
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+        self.records[1]['speaker_id'] = 'Athellor'
+        self.records[1]['flags'] = 'DELETED'
+        # Use the record form recognized by the shared scanner.
+        self.records[1]['deleted'] = True
+        self.write_source()
+        self.assertEqual(self.inspect()['count'], 0)
+
+    def test_exact_topic_identity_and_word_boundaries(self) -> None:
+        self.write_table(['DialogueInfo', '17893171522351311733', 'text',
+                          'No ancestry mention.', 'Otro.', 'otra'])
+        self.assertEqual(self.inspect()['count'], 1)
+        content = self.table.read_text().replace('My Elven Ancestry.', 'My Elven Ancestryish.')
+        self.table.write_text(content)
+        self.assertEqual(self.inspect()['count'], 0)
+
+    def test_missing_english_reported_and_stale_spanish_refused(self) -> None:
+        self.table.write_text(self.table.read_text().replace('My Elven Ancestry.', ''))
+        self.assertEqual(len(self.inspect()['skipped']), 1)
+        self.write_table()
+        self.records[3]['text'] = 'Changed source'
+        self.write_source()
+        with self.assertRaisesRegex(ValueError, 'stale Spanish'):
+            self.inspect()
+
+    def test_duplicate_foreign_and_noncore_proposals_refused(self) -> None:
+        items = json.loads(self.batch.read_text())
+        self.batch.write_text(json.dumps(items * 2))
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            self.inspect()
+        items[0]['meta']['topic'] = 'other'
+        self.batch.write_text(json.dumps(items))
+        with self.assertRaisesRegex(ValueError, 'absent'):
+            self.inspect()
+        items[0]['scope'] = 'mod'
+        self.batch.write_text(json.dumps(items))
+        with self.assertRaisesRegex(ValueError, 'core'):
+            self.inspect()
+
+    def test_overlapping_topics_are_separate_candidates(self) -> None:
+        self.records.extend([
+            dict(type='Dialogue', id='elfos', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='short-answer', speaker_id='Athellor', text='Sí.')])
+        self.write_source()
+        english = json.loads(self.en.read_text())
+        english.extend([
+            dict(type='Dialogue', id='Elven', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='short-answer', speaker_id='Athellor', text='Yes.')])
+        self.en.write_text(json.dumps(english))
+        self.assertEqual({f['topic_en'] for f in self.inspect()['findings']},
+                         {'Elven', 'Elven Ancestry'})
+
+    def test_books_skipped_and_cli_findings_exit_zero(self) -> None:
+        items = json.loads(self.batch.read_text())
+        items.append(dict(type='Book', id='book', field='text', es_new='Texto.'))
+        self.batch.write_text(json.dumps(items))
+        self.assertEqual(self.inspect()['skipped_books'], 1)
+        from contextlib import redirect_stdout
+        stream = io.StringIO()
+        with redirect_stdout(stream):
+            code = ml.main(['--aligned', str(self.table), '--src', str(self.src),
+                            '--en', str(self.en), '--batch', str(self.batch)])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(stream.getvalue())['count'], 1)
+
+    def test_read_only_and_input_drift_refused(self) -> None:
+        before = {path: path.read_bytes() for path in self.root.rglob('*') if path.is_file()}
+        self.inspect()
+        self.assertEqual(before, {path: path.read_bytes() for path in self.root.rglob('*') if path.is_file()})
+        original = ml.tc.english_ids
+        def change(paths: list[str], signatures: list[tuple]) -> dict[str, list[str]]:
+            result = original(paths, signatures)
+            self.en.write_text('[]')
+            return result
+        with patch.object(ml.tc, 'english_ids', side_effect=change):
+            with self.assertRaisesRegex(ValueError, 'inputs changed'):
+                self.inspect()
+
+
+if __name__ == '__main__':
+    unittest.main()

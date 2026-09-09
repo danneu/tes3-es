@@ -1,0 +1,150 @@
+"""Advisory English-to-Spanish topic-link candidates; stdout only, no approvals."""
+import sys
+
+sys.dont_write_bytecode = True
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+import align
+from aligned import AlignedRow, read_aligned
+import topic_collisions as tc
+
+ROOT = Path(__file__).resolve().parents[1]
+JsonObject = dict[str, Any]
+
+
+def inspect(aligned: Path, sources: list[Path], english: list[Path],
+            batches: list[Path]) -> JsonObject:
+    """Compare live dialogue or explicit proposals with a supplied alignment snapshot."""
+    def inventory() -> list[Path]:
+        return sorted({aligned.resolve(), *(p.resolve() for p in english + batches),
+                       *(p.resolve() for directory in sources
+                         for p in directory.rglob('*.json'))})
+
+    paths = inventory()
+    hashes: dict[Path, str] = {
+        path: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+    by_key: dict[tuple[str, str], list[AlignedRow]] = {}
+    for row in read_aligned(aligned, core_only=True):
+        if row['type'] == 'DialogueInfo' and row['field'] == 'text':
+            by_key.setdefault((row['id'].lower(), row['topic'].lower()), []).append(row)
+    topics, lines, signatures = tc.scan_src([str(path) for path in sources])
+    origins = tc.english_ids([str(path) for path in english], signatures)
+    proposals: dict[tuple[str, str], str] = {}
+    skipped_books = 0
+    for path in batches:
+        items = json.loads(path.read_bytes())
+        if not isinstance(items, list):
+            raise ValueError(f'{path}: expected batch array')
+        for item in items:
+            if not isinstance(item, dict) or not isinstance(item.get('meta', {}), dict):
+                raise ValueError(f'{path}: invalid batch item')
+            meta = item.get('meta', {})
+            if item.get('scope', 'core') != 'core' or meta.get('scope', 'core') != 'core':
+                raise ValueError('only core batches are supported')
+            if item.get('field') != 'text' or not isinstance(item.get('es_new'), str):
+                raise ValueError('batch requires text field and es_new string')
+            if item.get('type') == 'Book':
+                skipped_books += 1
+                continue
+            topic = meta.get('topic', item.get('topic'))
+            if (item.get('type') != 'DialogueInfo' or not isinstance(topic, str)
+                    or not topic.strip() or not isinstance(item.get('id'), str)
+                    or not item['id'].strip()):
+                raise ValueError('dialogue proposal requires exact id and topic')
+            if 'topic' in item and item['topic'] != topic:
+                raise ValueError('conflicting batch topics')
+            key = (item['id'].lower(), topic.lower())
+            if key in proposals:
+                raise ValueError(f'duplicate proposed target: {key}')
+            proposals[key] = item['es_new']
+
+    # Test each topic separately: overlapping names remain visible to reviewers.
+    candidates = [(topic, name, tc.word_re(name), tc.word_re(topic), responses)
+                  for topic, responses in sorted(topics.items())
+                  for name in origins.get(topic.lower(), [])]
+    findings: list[JsonObject] = []
+    skipped: list[JsonObject] = []
+    seen: set[tuple[str, str, str, tuple[str, ...]]] = set()
+    located: set[tuple[str, str]] = set()
+    checked = 0
+    for identifier, topic, who, current in lines:
+        key = (identifier.lower(), topic.lower())
+        if batches and key not in proposals:
+            continue
+        located.add(key)
+        copy = (*key, current, tuple(who[field] for field in tc.SPEAKER_FIELDS))
+        if copy in seen:
+            continue
+        seen.add(copy)
+        target = dict(type='DialogueInfo', id=identifier, field='text', topic=topic)
+        matches = by_key.get(key, [])
+        if not matches or not any(row['en'] for row in matches):
+            skipped.append(dict(target=target, reason='missing aligned English'))
+            continue
+        matches = [row for row in matches if row['es'] == align.esc(current)]
+        if not matches:
+            raise ValueError(f'stale Spanish alignment for {key}; run just align separately')
+        if len({row['en'] for row in matches}) != 1:
+            skipped.append(dict(target=target, reason='ambiguous aligned English'))
+            continue
+        row = matches[0]
+        text = proposals.get(key, current)
+        checked += 1
+        for topic_es, topic_en, en_pattern, es_pattern, responses in candidates:
+            if not en_pattern.search(row['en'].replace('\\n', ' ').replace('\\r', ' ')):
+                continue
+            if es_pattern.search(text):
+                continue
+            compatible = [response for response in responses if tc.compatible(who, response)]
+            if not compatible:
+                continue
+            findings.append(dict(
+                target=target, topic_en=topic_en, topic_es=topic_es,
+                en=row['en'], es=text, speaker=who,
+                compatible_response_filters=compatible,
+                already_missing=not bool(es_pattern.search(current)),
+                alignment_match=row['match'], en_sources=row['en_sources'],
+                es_sources=row['es_sources']))
+    if batches and set(proposals) - located:
+        raise ValueError(f'proposal targets absent from live dialogue: {sorted(set(proposals) - located)}')
+    if paths != inventory() or any(hashlib.sha256(path.read_bytes()).hexdigest() != digest
+                                   for path, digest in hashes.items()):
+        raise ValueError('diagnostic inputs changed during inspection')
+    return dict(version=1, advisory=True, checked=checked, skipped=skipped,
+                skipped_books=skipped_books, count=len(findings), findings=findings,
+                unmapped_topics=sorted(topic for topic in topics if not origins.get(topic.lower())),
+                inputs={str(path): digest for path, digest in hashes.items()},
+                limitations=[
+                    'Supplied alignment is a snapshot; English master freshness is not certified.',
+                    'Speaker compatibility ignores quest state, cell, rank, disposition and scripts.',
+                    'All overlapping topic names are reported; engine link selection is not simulated.',
+                    'Deleted records are skipped per source copy; plugin overrides are not resolved.',
+                    'A mention does not prove an intended link. Review full context before editing.'])
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--aligned', type=Path, default=ROOT / 'tmp/aligned.tsv')
+    parser.add_argument('--src', nargs='+', type=Path)
+    parser.add_argument('--en', nargs='+', type=Path)
+    parser.add_argument('--batch', nargs='+', type=Path, default=[])
+    args = parser.parse_args(argv)
+    try:
+        result = inspect(args.aligned, args.src or sorted(p for p in (ROOT / 'src').iterdir() if p.is_dir()),
+                         args.en or [ROOT / f'tmp/en/{name}.json'
+                                     for name in ('Morrowind', 'Tribunal', 'Bloodmoon')],
+                         args.batch)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        print(f'missing-topic-links: {error}', file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

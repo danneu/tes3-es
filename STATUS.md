@@ -9,6 +9,20 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Read-only missing topic candidates are implemented as `just missing-topic-links`
+(DECISIONS 113). The run 39 writer replay reports three candidates; its corrected
+verifier reports two. Review confirms the ancestry defect and identifies both
+remaining candidates as false positives from unresolved named NPC attributes.
+Evidence: scratch/20260908-missing-topic-links-review.md and
+tmp/missing-links-run39-{writer,verified}.json. No translations changed or
+blocking check added. All 284 tests pass, including eight new diagnostic tests
+(tmp/missing-topic-links-tests.log). All required checks pass in
+tmp/checks/missing-topic-links1/: zero lint name/prose, type, spell and variety
+findings; all four plugins build.
+Next: resolve known NPC attributes in the diagnostic and review its findings
+again. Launch automation is deferred as optional. Translation remains run44,
+bm-quest-14; queue credit is unchanged.
+
 Automatic progress projection is implemented as `just progress-report`
 and `--write` (DECISIONS 112). The generated queue combines an explicit
 editorial baseline with immutable ledger credit; exact Git record bytes resolve
@@ -323,7 +337,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-18 | generated queue and ledger run log with exact Git commit lookup; DECISIONS 112 | | | | | (this commit) |
+| infra-19 | advisory missing topic candidates; run39 replay and false-positive review; DECISIONS 113 | | | | | (this commit) |
+| infra-18 | generated queue and ledger run log with exact Git commit lookup; DECISIONS 112 | | | | | 3698636f |
 | infra-17 | durable completion history and unique frozen-unit credit; DECISIONS 111 | | | | | 479cfbd0 |
 | infra-16 | bound frozen-unit extraction coverage through completion; DECISIONS 110 | | | | | ff36c186 |
 | infra-15 | proposed batch spelling diagnostic before application; explicit allowances and final checks retained (DECISIONS 106) | | | | | dc554e0d |

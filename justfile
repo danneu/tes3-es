@@ -128,6 +128,11 @@ lint *args: align
 lint-fix *args: align
     python3 scripts/glossary.py fix terms "{{tmp}}/aligned.tsv" src/*/ "$@"
 
+# Advisory missing topic links; reads existing alignment, never refreshes it
+[positional-arguments]
+missing-topic-links *args:
+    python3 scripts/missing_topic_links.py "$@"
+
 # Report dialogue lines that accidentally hyperlink a Spanish topic id
 # (run inside `nix develop`; needs hunspell es_ES)
 topic-collisions: align

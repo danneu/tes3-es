@@ -102,7 +102,11 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       gap: the guard preserves existing matches but does not detect a link
       already absent from Spanish. Verification restored ancestros elfos
       from English Elven Ancestry (DECISIONS 104). Can wait until TR's topic
-      list is in hand.
+      list is in hand. A read-only first increment is now available as
+      `just missing-topic-links` (DECISIONS 113). Run 39's missing ancestry link
+      is detected; two additional candidates expose the approximate speaker
+      test. Resolve named NPC attributes next, then review more findings before
+      proposing enforcement. Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,
       identical-English twins and the ids to keep verbatim without running

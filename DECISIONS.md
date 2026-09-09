@@ -1712,3 +1712,24 @@ a later report resolves the hash after commit without changing the record.
 No self-referential commit hash is inserted into its own completion record.
 Checked-in STATUS is refreshed explicitly; old manual run-row placeholders
 remain historical housekeeping rather than inferred ledger entries.
+
+
+## 113. Advisory missing topic links before enforcement (2026-09-08)
+
+Run 39's inherited Spanish already lacked ancestros elfos, so preserving
+existing Spanish matches could not detect the defect. Add a read-only diagnostic
+that searches English for paired topic names, checks exact Spanish presence and
+uses the collision checker's approximate speaker compatibility. It accepts live
+dialogue or explicit proposed batches and reports candidates with context and
+input hashes. It never approves, applies, renames, blocks translations or writes
+state. Exit 0 may contain findings; invalid input exits 2.
+
+The saved writer has three candidates: the confirmed Elven ancestry link plus
+Nord and ancestors. The corrected verifier retains only the latter two. These
+are false positives from treating blank line filters as unrestricted even for
+a named NPC: Athellor is a High Elf Noble with no faction, which does not meet
+the reported generic response filters. Review evidence is in
+scratch/20260908-missing-topic-links-review.md. The next useful refinement is
+resolving known NPC attributes, followed by more findings review. Do not turn
+this approximate search into enforcement. Launch adapters remain optional and
+are deferred while this demonstrated translation-quality gap is investigated.
