@@ -489,7 +489,7 @@ Ledger run log (older runs remain in the manual log above):
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---:|---:|---:|---:|---|
-| run44 | Bloodmoon bm-quest-14: snow-bear custom armor orders | 1 | 26 | 0 | 0 | pending commit |
+| run44 | Bloodmoon bm-quest-14: snow-bear custom armor orders | 1 | 26 | 0 | 0 | e3fd30920bdb |
 <!-- pass6-progress:end -->
 
 ## Deferred items
