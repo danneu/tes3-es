@@ -12,12 +12,16 @@ commit as the work. Plain ASCII except Spanish text.
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
 The game-opening unit is done (DECISIONS 135). Bloodmoon dialogue is
-complete (run 51). The Morrowind.ini strings (class quiz, level-up messages)
-are done as `Ini` records in ini/ (DECISIONS 139, TOOLING 137-138), and
-`just release` builds the one-line-install folder for players. Next is run 52: cq-journal-01..44, the Correccion journal
-units, as one workflow run; then the books (579 units). The loop is
+complete (run 51) and the Correccion journals too (run 52), so every
+dialogue and journal unit has been reviewed once. The Morrowind.ini strings
+(class quiz, level-up messages) are done as `Ini` records in ini/ (DECISIONS
+139, TOOLING 137-138), and `just release` builds the one-line-install folder
+for players. What remains in the required queue is the books: 579 units.
+Books need their own brief (register per genre, titles, verse, in-book
+headings) before the first run; write it in scratch/ from the prose brief
+and DECISIONS 133(1) for titles. The loop is
 
-    sh scripts/pass6/make_units.sh cq-journal 1 44 2   # extract the run's units
+    sh scripts/pass6/make_book_units.sh 1 24   # extract the 1st..24th book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
@@ -84,7 +88,8 @@ current counts.
 | 49 | Bloodmoon quests bm-quest-42..65; matanza topic id; DECISIONS 132 | 24 | 615 | 39 | 8 | bcff5b1a |
 | 50 | Bloodmoon journals bm-journal-01..34; quest-title conventions, ten sweeps, two topic renames; DECISIONS 133, TOOLING 134 | 34 | 1033 | 51 | 44 | d093b73d |
 | opening | The game opening: 18 CharGen scripts and 20 census-office lines, one voice; DECISIONS 135 | 1 | 35 | 3 | 0 | 2ec9d3ea |
-| 51 | Bloodmoon topics, greetings, persuasion (bm-topic-01..23, bm-greeting-01..05, bm-persuasion-01); DECISIONS 136 | 29 | 761 | 63 | 7 | (next commit fills) |
+| 51 | Bloodmoon topics, greetings, persuasion (bm-topic-01..23, bm-greeting-01..05, bm-persuasion-01); DECISIONS 136 | 29 | 761 | 63 | 7 | 9424536e |
+| 52 | Correccion journals cq-journal-01..44; three item/topic renames; link check mirrors the engine; DECISIONS 141, TOOLING 142 | 44 | 1368 | 62 | 23 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -98,12 +103,11 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `scratch/20260904-prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 623. Optional units remaining: 189.
-Next required unit: cq-journal-01.
+Required units remaining: 579. Optional units remaining: 189.
+Next required unit: book-bk_bm_stockcert.
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| cq-journal | 44 | cq-journal-01 | required |
 | books | 579 | book-bk_bm_stockcert | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
@@ -114,6 +118,11 @@ Next required unit: cq-journal-01.
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
+- Inverted marks break links (TOOLING 142): OpenMW only links a topic that
+  follows one of its seven separators, and "¿"/"¡" are not among them, so
+  "¿Drulene Falen?" does not link. Audit every dialogue line where a live
+  topic id follows an inverted mark directly (the check now reports these as
+  drops when a rewrite creates them) and decide per case whether to reword.
 - Prison-ship woman (DECISIONS 135): CharGenWoman1 still reads "Cuanto antes
   te vayas, antes podremos seguir", the peninsular construction; the
   neutral form is "Entre más pronto te vayas, más pronto podremos seguir".

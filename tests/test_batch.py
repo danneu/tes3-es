@@ -188,5 +188,106 @@ class BatchIdentityTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), before)
 
 
+class TopicLinkCheckTests(unittest.TestCase):
+    """The link check reads the record, and matches the way the engine does."""
+
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.source = self.root / "core"
+        self.source.mkdir()
+        self.lexicon = self.root / "lexicon.tsv"
+        self.lexicon.write_text("pattern\tnote\treplacement\n", encoding="utf-8")
+        self.batch = self.root / "batch.json"
+
+    def write_records(self, name: str, records: Sequence[Mapping[str, object]]) -> Path:
+        path = self.source / name
+        path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    def journal(self, text: str, **extra: object) -> Path:
+        """One journal quest with a single entry, plus two linkable topics."""
+        self.write_records("00_topics.json", [
+            {"type": "Dialogue", "id": "escondrijo de Fargoth", "dialogue_type": "Topic"},
+            {"type": "Dialogue", "id": "gremio de luchadores", "dialogue_type": "Topic"},
+            {"type": "Dialogue", "id": "maestro del gremio", "dialogue_type": "Topic"},
+            {"type": "Dialogue", "id": "sanador", "dialogue_type": "Topic"},
+            {"type": "Dialogue", "id": "entrega", "dialogue_type": "Topic"},
+        ])
+        return self.write_records("10_quest.json", [
+            {"type": "Dialogue", "id": "MS_Lookout", "dialogue_type": "Journal"},
+            {"type": "DialogueInfo", "id": "entry", "text": text,
+             "data": {"dialogue_type": "Journal"}, **extra},
+        ])
+
+    def apply(self, es_new: str, *options: str) -> tuple[int, str]:
+        """Apply an item with no meta at all, the way a rewrite writes it."""
+        self.batch.write_text(json.dumps([{"type": "DialogueInfo", "id": "entry",
+                                           "field": "text", "es_new": es_new}]),
+                              encoding="utf-8")
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            result = batch.main(["apply", str(self.batch), str(self.source),
+                                 "--lexicon", str(self.lexicon), *options])
+        return result, stdout.getvalue() + stderr.getvalue()
+
+    def test_quest_name_record_without_meta_is_not_link_checked(self) -> None:
+        path = self.journal("Escondrijo de Fargoth", quest_state="Name")
+        result, output = self.apply("El escondite de Fargoth")
+        self.assertEqual(result, 0, output)
+        self.assertNotIn("topic links dropped", output)
+        self.assertEqual(json.loads(path.read_text())[1]["text"],
+                         "El escondite de Fargoth")
+
+    def test_entry_body_without_meta_still_fails_on_a_dropped_topic(self) -> None:
+        path = self.journal("Escondrijo de Fargoth", quest_state="Finished")
+        before = path.read_bytes()
+        result, output = self.apply("El escondite de Fargoth")
+        self.assertEqual(result, 1, output)
+        self.assertIn("topic links dropped: escondrijo de fargoth", output)
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_a_topic_inside_a_longer_match_is_not_reported_dropped(self) -> None:
+        # "gremio de luchadores" is longer than "maestro del gremio", so the
+        # engine links it in both texts; only protect's old leftmost rule
+        # saw it disappear.
+        path = self.journal("Me ascendió a maestro de el Gremio de Luchadores.",
+                            quest_state="Finished")
+        result, output = self.apply("Me ascendió a maestro del Gremio de Luchadores.")
+        self.assertEqual(result, 0, output)
+        self.assertNotIn("topic links dropped", output)
+        self.assertEqual(json.loads(path.read_text())[1]["text"],
+                         "Me ascendió a maestro del Gremio de Luchadores.")
+
+    def test_a_topic_still_linking_as_a_prefix_is_not_reported_dropped(self) -> None:
+        # "sanador" is a whole word in the old text, so it is protected; the
+        # engine keeps linking it inside "sanadora", so nothing is lost.
+        self.journal("Debo hablar con el sanador.", quest_state="Finished")
+        result, output = self.apply("Debo hablar con la sanadora.")
+        self.assertEqual(result, 0, output)
+        self.assertNotIn("topic links dropped", output)
+
+    def test_a_prefix_only_link_in_the_old_text_is_not_protected(self) -> None:
+        # "entrega" only linked by accident inside "entregado": policy does
+        # not protect it, so rewording the verb is not a failure.
+        path = self.journal("Me ha entregado una calavera.",
+                            quest_state="Finished")
+        result, output = self.apply("Me entregó una calavera.")
+        self.assertEqual(result, 0, output)
+        self.assertNotIn("topic links dropped", output)
+        self.assertEqual(json.loads(path.read_text())[1]["text"],
+                         "Me entregó una calavera.")
+
+    def test_a_whole_word_link_that_really_goes_still_fails(self) -> None:
+        path = self.journal("Espero la entrega de la calavera.",
+                            quest_state="Finished")
+        before = path.read_bytes()
+        result, output = self.apply("Espero el envío de la calavera.")
+        self.assertEqual(result, 1, output)
+        self.assertIn("topic links dropped: entrega", output)
+        self.assertEqual(path.read_bytes(), before)
+
+
 if __name__ == "__main__":
     unittest.main()

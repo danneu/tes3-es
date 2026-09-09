@@ -10,14 +10,19 @@ Two kinds of phrase are engine identifiers as well as prose:
     spell it the way the Cell record does, or the door and the map disagree.
 
 `Vocabulary` collects both from records and reports the ones a text uses.
-Matching is whole-word, case-insensitive and accent-sensitive, on the word
-edges variety.py defines (which count accented letters as word characters,
-unlike `\\b`).
+The phrase list a rewrite is shown (`found`) matches whole-word,
+case-insensitive and accent-sensitive, on the word edges variety.py defines
+(which count accented letters as word characters, unlike `\\b`).
+
+`topics_in` is different: it answers "which topics does the engine actually
+hyperlink here", so it reproduces KeywordSearch instead of the whole-word
+rule (see `LINK_SEPARATORS` and `Vocabulary.topics_in`).
 
 Used by batch.py (the topic-link check in `apply`, the `protect` list in
 `extract`) and by ctx.py.
 """
 
+from collections.abc import Iterable
 import os
 import re
 import sys
@@ -27,6 +32,15 @@ import variety  # noqa: E402
 
 # Dialogue kinds whose id the engine looks for in running text.
 LINKED_TYPES = {"Topic"}
+
+# The characters a topic id may start after. In openmw f4bec414 (tag
+# openmw-0.51.0), apps/openmw/mwdialogue/keywordsearch.cpp:39-48
+# `KeywordSearch::highlightKeywords` walks every position of the text and
+# only skips the ones whose *preceding* character is outside this set
+# (`wordSeparators`, keywordsearch.cpp:45). Nothing is required after a
+# match: keywordsearch.cpp:51-63 accepts a keyword as soon as the trie
+# spells it out, so the topic "sanador" still links inside "sanadora".
+LINK_SEPARATORS = "\n\r \t'\"(["
 
 # Record types whose text the engine draws without parsing hypertext.
 # Ini: the class-quiz and level-up strings are drawn by InfoBoxDialog and
@@ -60,6 +74,92 @@ def links_text(record_type, dialogue_type=None, quest_state=None):
                 and quest_state == "Name")
 
 
+Trie = dict[str, list]          # {char: [subtrie, phrase | None]}
+Match = tuple[int, int, str]    # (begin, end, phrase)
+
+
+def build_trie(terms: Iterable[str]) -> Trie:
+    """A char trie over lowercased phrases: {char: [subtrie, phrase | None]}."""
+    root: Trie = {}
+    for term in terms:
+        node = root
+        for ch in term[:-1]:
+            node = node.setdefault(ch, [{}, None])[0]
+        if term:
+            last = node.setdefault(term[-1], [{}, None])
+            last[1] = term
+    return root
+
+
+def trie_matches(text: str, trie: Trie) -> list[Match]:
+    """[(begin, end, phrase)] the engine's keyword walk finds, in its order.
+
+    Mirrors `KeywordSearch::highlightKeywords` before overlap resolution
+    (openmw f4bec414, apps/openmw/mwdialogue/keywordsearch.cpp:36-65): a
+    candidate may start at the beginning of the text or right after one of
+    `LINK_SEPARATORS`, and ends wherever a trie node spells a whole phrase,
+    with no boundary required after it. Positions ascend, and for one
+    position the shorter phrase comes first.
+    """
+    low = text.lower()
+    out: list[Match] = []
+    for i in range(len(low)):
+        if i and low[i - 1] not in LINK_SEPARATORS:
+            continue
+        node = trie
+        for j in range(i, len(low)):
+            step = node.get(low[j])
+            if step is None:
+                break
+            node, phrase = step
+            if phrase is not None:
+                out.append((i, j + 1, phrase))
+    return out
+
+
+def resolve_overlaps(matches: Iterable[Match]) -> list[Match]:
+    """The matches the engine keeps, longest-first, in text order.
+
+    keywordsearch.cpp:66-99: overlapping candidates are not resolved
+    leftmost-first. The loop scans the leading run of candidates that
+    overlap each other, takes the longest of them (the earliest one on a
+    tie), emits it and drops everything overlapping it, then starts over.
+    So "gremio de luchadores" beats "maestro del gremio", and a topic is
+    dropped only when nothing longer covers it.
+    """
+    left = list(matches)
+    out: list[Match] = []
+    while left:
+        best, best_size = 0, 0
+        for i, (beg, end, _) in enumerate(left):
+            if end - beg > best_size:
+                best, best_size = i, end - beg
+            if i + 1 == len(left):
+                break
+            if end <= left[i + 1][0]:
+                break  # no overlap: the run this pass considers ends here
+        kept = left.pop(best)
+        out.append(kept)
+        left = [m for m in left if not (m[0] < kept[1] and m[1] > kept[0])]
+    out.sort(key=lambda m: m[0])
+    return out
+
+
+def whole_word_only(text: str, matches: Iterable[Match]) -> list[Match]:
+    """The matches that end the word they start, not a prefix of a longer one.
+
+    Project policy on top of the engine mirror, not engine behavior: the
+    engine happily links "entrega" inside "entregado", but such an
+    accidental prefix link is not a phrase a rewrite has to keep, so the
+    check protects only the links a text spells as whole words. A rewrite
+    is still credited with every engine-true link it produces (that is
+    `topics_in` without `whole_word`), so a whole-word link kept as a prefix
+    match -- "sanador" inside "sanadora" -- survives the check.
+    """
+    return [m for m in matches
+            if m[1] == len(text) or not text[m[1]].isalnum()]
+
+
 def word_re(term):
     """A whole-word, case-insensitive regex for one phrase."""
     return re.compile(variety.BEG + re.escape(term) + variety.END, re.I)
@@ -72,6 +172,7 @@ class Vocabulary:
         self.topics = {}   # lowercased -> as written
         self.cells = {}
         self._rx = None
+        self._trie = None
 
     def add(self, rec):
         """Collect from one record; safe to call on every record in src/."""
@@ -96,6 +197,7 @@ class Vocabulary:
         if isinstance(name, str) and name.strip():
             into.setdefault(name.lower(), name)
             self._rx = None
+            self._trie = None
 
     def terms(self):
         """lowercased -> (as written, "topic" | "cell"); topics win a clash."""
@@ -129,7 +231,28 @@ class Vocabulary:
             out.append(terms[key])
         return out
 
-    def topics_in(self, text):
-        """The lowercased topic ids `text` uses (batch.py's link check)."""
-        return {m.group(0).lower() for m in self.regex().finditer(text or "")
-                if m.group(0).lower() in self.topics}
+    def topic_trie(self) -> Trie:
+        if self._trie is None:
+            self._trie = build_trie(self.topics)
+        return self._trie
+
+    def topics_in(self, text: str | None, whole_word: bool = False) -> set[str]:
+        """The lowercased topic ids the engine hyperlinks in `text`.
+
+        This is batch.py's link check, so it has to answer what the game
+        does, not what a whole-word regex does: only topic ids are seeded
+        into KeywordSearch (apps/openmw/mwgui/dialogue.cpp:634,
+        journalviewmodel.cpp:55), a match needs a separator before it and
+        nothing after it, and overlapping candidates are resolved by the
+        longest match rather than the leftmost one.
+
+        `whole_word` narrows the answer to the links worth protecting (see
+        `whole_word_only`); it is policy, not engine behavior, so it is a
+        filter over the same matches rather than a change to the matching.
+        """
+        if not text:
+            return set()
+        found = resolve_overlaps(trie_matches(text, self.topic_trie()))
+        if whole_word:
+            found = whole_word_only(text, found)
+        return {phrase for _, _, phrase in found}

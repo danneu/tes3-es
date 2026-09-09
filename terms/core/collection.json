@@ -17476,6 +17476,165 @@
       ],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "thong-of-zainab.item",
+      "english": {
+        "canonical": "Thong of Zainab",
+        "aliases": [
+          "Zainab Thong"
+        ],
+        "inflections": [],
+        "sense": "The Zainab heirloom the ashkhan gives the Nerevarine: Clothing `thong`, clothing_type Amulet, mesh c\\Amulet_ThongofZainab.NIF, so the thong is the leather cord of an amulet and not a whip. Prose calls it the \"Zainab Thong\". DECISIONS 141."
+      },
+      "spanish": {
+        "preferred": "Cordón de Zainab",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Thong of Zainab",
+          "Zainab Thong"
+        ],
+        "forward_spanish_forms": [
+          "Cordón de Zainab"
+        ]
+      },
+      "rationale": "The Zainab heirloom the ashkhan gives the Nerevarine: Clothing `thong`, clothing_type Amulet, mesh c\\Amulet_ThongofZainab.NIF, so the thong is the leather cord of an amulet and not a whip. Prose calls it the \"Zainab Thong\". DECISIONS 141.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Azote Zainab",
+          "reason": "DECISIONS 141: read thong as a whip; the record is the cord of an enchanted amulet."
+        }
+      ],
+      "decision_refs": [
+        141
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "amulet-flesh-made-whole.item",
+      "english": {
+        "canonical": "Amulet of Flesh Made Whole",
+        "aliases": [
+          "Flesh Made Whole"
+        ],
+        "inflections": [],
+        "sense": "Mistress Dratha's unique amulet (Clothing `amuletfleshmadewhole_uniq`) and the quest \"House Telvanni: Flesh Made Whole\"; \"flesh made whole\" is flesh restored, not an amulet made whole. The topic id is the bare \"carne restaurada\", which every line naming the amulet contains verbatim. DECISIONS 141."
+      },
+      "spanish": {
+        "preferred": "Amuleto de la carne restaurada",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "La carne restaurada",
+            "reason": "DECISIONS 141: the quest name \"Flesh Made Whole\" without the amulet, as the journal title reads."
+          },
+          {
+            "form": "carne restaurada",
+            "reason": "DECISIONS 141: the topic id, which every line naming the amulet contains verbatim."
+          }
+        ],
+        "unclassified": [
+          "amuleto de la carne restaurada"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Amulet of Flesh Made Whole",
+          "Flesh Made Whole"
+        ],
+        "forward_spanish_forms": [
+          "Amuleto de la carne restaurada",
+          "amuleto de la carne restaurada",
+          "La carne restaurada",
+          "carne restaurada"
+        ]
+      },
+      "rationale": "Mistress Dratha's unique amulet (Clothing `amuletfleshmadewhole_uniq`) and the quest \"House Telvanni: Flesh Made Whole\"; \"flesh made whole\" is flesh restored, not an amulet made whole. The topic id is the bare \"carne restaurada\", which every line naming the amulet contains verbatim. DECISIONS 141.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Amuleto completo de carne",
+          "reason": "DECISIONS 141: read \"made whole\" as an attribute of the amulet, not of the flesh."
+        }
+      ],
+      "decision_refs": [
+        141
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "The bare alias \"Flesh Made Whole\" is the quest name and the topic id; its Spanish is \"La carne restaurada\", without the amulet."
+      ]
+    },
+    {
+      "id": "kagouti.creature",
+      "english": {
+        "canonical": "kagouti",
+        "aliases": [],
+        "inflections": [
+          "Kagouti"
+        ],
+        "sense": "The large tusked bipedal predator. English leaves the plural invariable; Spanish loanwords ending in a vowel take -s, so the Spanish plural is \"kagoutis\" (the corpus was split 119 invariable to 33 with -s). DECISIONS 141."
+      },
+      "spanish": {
+        "preferred": "kagouti",
+        "inflections": [
+          "kagoutis"
+        ],
+        "alternatives": [],
+        "unclassified": [
+          "Kagouti",
+          "Kagoutis"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "kagouti",
+          "Kagouti"
+        ],
+        "forward_spanish_forms": [
+          "kagouti",
+          "kagoutis",
+          "Kagouti",
+          "Kagoutis"
+        ]
+      },
+      "rationale": "The large tusked bipedal predator. English leaves the plural invariable; Spanish loanwords ending in a vowel take -s, so the Spanish plural is \"kagoutis\" (the corpus was split 119 invariable to 33 with -s). DECISIONS 141.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "los kagouti",
+          "reason": "DECISIONS 141: the invariable plural reads as a typo in Spanish."
+        }
+      ],
+      "decision_refs": [
+        141
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

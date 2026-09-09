@@ -48,5 +48,75 @@ class QuestNameLinkTest(unittest.TestCase):
         self.assertFalse(protect.links_text("Book"))
 
 
+class EngineMatchingTest(unittest.TestCase):
+    """topics_in reproduces KeywordSearch, not a whole-word regex."""
+
+    def vocab(self, *topics: str) -> object:
+        idx = _index_class()()
+        idx.add_all([{"type": "Dialogue", "id": t, "dialogue_type": "Topic"}
+                     for t in topics])
+        return idx
+
+    def test_the_longest_candidate_wins_an_overlap_not_the_leftmost(self) -> None:
+        idx = self.vocab("gremio de luchadores", "maestro del gremio")
+        self.assertEqual(idx.topics_in("Me ascendió a maestro del Gremio de Luchadores."),
+                         {"gremio de luchadores"})
+
+    def test_a_shorter_overlapping_candidate_still_wins_when_it_is_longest(self) -> None:
+        idx = self.vocab("gremio de luchadores", "maestro del gremio de luchadores")
+        self.assertEqual(idx.topics_in("Soy maestro del Gremio de Luchadores."),
+                         {"maestro del gremio de luchadores"})
+
+    def test_a_match_needs_no_separator_after_it(self) -> None:
+        idx = self.vocab("sanador")
+        self.assertEqual(idx.topics_in("Habla con la sanadora."), {"sanador"})
+
+    def test_a_match_needs_a_separator_before_it(self) -> None:
+        idx = self.vocab("piedra", "sanador")
+        self.assertEqual(idx.topics_in("Sjoring Corazón-de-Piedra, el sanador."),
+                         {"sanador"})
+
+    def test_the_start_of_the_text_and_the_engine_separators_open_a_match(self) -> None:
+        idx = self.vocab("vivec")
+        for text in ("Vivec me llama.", 'dijo "Vivec"', "(Vivec)", "[Vivec]",
+                     "no\nVivec", "no\tVivec", "el 'Vivec'"):
+            with self.subTest(text=text):
+                self.assertEqual(idx.topics_in(text), {"vivec"})
+
+    def test_a_topic_that_is_really_gone_is_reported(self) -> None:
+        idx = self.vocab("escondrijo de fargoth")
+        self.assertEqual(idx.topics_in("El escondrijo de Fargoth"),
+                         {"escondrijo de fargoth"})
+        self.assertEqual(idx.topics_in("El escondite de Fargoth"), set())
+
+    def test_non_overlapping_topics_are_all_reported(self) -> None:
+        idx = self.vocab("adalid", "nerevarine")
+        self.assertEqual(idx.topics_in("Una vez sea adalid y Nerevarine."),
+                         {"adalid", "nerevarine"})
+
+    def test_cell_names_never_count_as_links(self) -> None:
+        idx = _index_class()()
+        idx.add_all([{"type": "Cell", "name": "Balmora"}])
+        self.assertEqual(idx.topics_in("Vuelvo a Balmora."), set())
+
+    def test_whole_word_drops_an_accidental_prefix_link(self) -> None:
+        idx = self.vocab("entrega", "sanador")
+        self.assertEqual(idx.topics_in("Me ha entregado la sanadora."),
+                         {"entrega", "sanador"})
+        self.assertEqual(idx.topics_in("Me ha entregado la sanadora.",
+                                       whole_word=True), set())
+        self.assertEqual(idx.topics_in("Espero la entrega del sanador.",
+                                       whole_word=True),
+                         {"entrega", "sanador"})
+
+    def test_whole_word_keeps_a_match_at_the_end_of_the_text(self) -> None:
+        idx = self.vocab("nerevarine")
+        self.assertEqual(idx.topics_in("Soy el Nerevarine", whole_word=True),
+                         {"nerevarine"})
+
+    def test_an_empty_vocabulary_matches_nothing(self) -> None:
+        self.assertEqual(self.vocab().topics_in("Cualquier cosa."), set())
+
+
 if __name__ == "__main__":
     unittest.main()

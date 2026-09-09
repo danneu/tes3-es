@@ -535,7 +535,23 @@ def counts(text, patterns):
     return {k: len(rx.findall(text)) for k, rx in patterns.items()}
 
 
-def check_item(item, es, vocab, lexicon):
+def link_kind(item: Mapping[str, Any],
+              rec: Mapping[str, Any] | None = None) -> tuple[Any, Any]:
+    """(dialogue_type, quest_state) for protect.links_text.
+
+    The src record is the authority: a batch written by the rewrite
+    workflow carries only type, id, field, es_new and note, so `meta` is
+    missing there and a journal quest name would otherwise be checked as if
+    it were a hyperlinked entry body. `meta` is the fallback for a check
+    with no record in hand.
+    """
+    meta = item.get("meta") or {}
+    if rec is None:
+        return meta.get("dialogue_type"), meta.get("quest_state")
+    return (rec.get("data") or {}).get("dialogue_type"), rec.get("quest_state")
+
+
+def check_item(item, es, vocab, lexicon, rec=None):
     """-> (failures, warnings, noop) for one batch item."""
     fails, warns = [], []
     es_new = item.get("es_new")
@@ -569,11 +585,13 @@ def check_item(item, es, vocab, lexicon):
     # Books are never hyperlinked, and the pronoun "vos" matches the town
     # Vos; a journal quest name reaches the quest list as a plain string.
     # The topic-link check applies to the text the engine hyperlinks only.
-    meta = item.get("meta") or {}
+    dialogue_type, quest_state = link_kind(item, rec)
     lost_topics = set()
-    if protect.links_text(item.get("type"), meta.get("dialogue_type"),
-                          meta.get("quest_state")):
-        lost_topics = vocab.topics_in(es) - vocab.topics_in(es_new)
+    if protect.links_text(item.get("type"), dialogue_type, quest_state):
+        # Only a link the old text spells as a whole word is protected; the
+        # new text is credited with every link the engine would make in it.
+        lost_topics = (vocab.topics_in(es, whole_word=True)
+                       - vocab.topics_in(es_new))
     if lost_topics:
         fails.append("topic links dropped: " + ", ".join(sorted(lost_topics)))
 
@@ -653,8 +671,9 @@ def apply(args: argparse.Namespace) -> int:
             fails.append((where, why))
             identity_failed = True
             continue
-        texts = [t for t in (get_field(rec, field) for _, rec in copies)
-                 if t is not None]
+        held = [(rec, get_field(rec, field)) for _, rec in copies]
+        held = [(rec, t) for rec, t in held if t is not None]
+        texts = [t for _, t in held]
         if not texts:
             fails.append((where, f"no field {field!r} on the record"))
             continue
@@ -669,7 +688,11 @@ def apply(args: argparse.Namespace) -> int:
         if len(set(texts)) > 1:
             warns.append((where, f"the {len(copies)} plugin copies disagree; "
                                  "all are overwritten"))
-        item_fails, item_warns, noop = check_item(item, es, vocab, lexicon)
+        # The record carries the quest state and the dialogue kind the
+        # link check needs; the item's meta may be absent (see link_kind).
+        rec = next((r for r, t in held if t == es), held[0][0])
+        item_fails, item_warns, noop = check_item(item, es, vocab, lexicon,
+                                                  rec)
         fails.extend((where, m) for m in item_fails)
         warns.extend((where, m) for m in item_warns)
         if noop:

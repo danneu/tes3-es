@@ -230,8 +230,8 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       records; disputes in `scratch/20260904-prose-disputes.md`
       (DECISIONS 61 to 74)
 - [x] Tribunal dialogue and journals (runs 26-30; DECISIONS 75-78, 82-84)
-- [ ] Bloodmoon dialogue
-      (`bm-quest-01` applied and validated in run 31; remaining units in STATUS)
+- [x] Bloodmoon dialogue and journals (runs 31-51 plus the game-opening
+      unit; DECISIONS 86-136 for the run entries, 135 for the opening)
 - [ ] Books
 - [ ] Done: every batch reviewed once
 

@@ -833,6 +833,12 @@ Decision: `scripts/ini_text.py unpack` mirrors the text keys as `{"type": "Ini",
 Consequences: `ini/Morrowind.json` (60 records), `scripts/ini_text.py`, four tests in tests/test_ini_text.py, the recipe changes above; the first unit through it is DECISIONS 139.
 Status: applied.
 
+## 142. The batch link check mirrors the engine's keyword matching (2026-09-09)
+
+Decision: `protect.Vocabulary.topics_in` now matches topic ids the way OpenMW's KeywordSearch does (references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646, `apps/openmw/mwdialogue/keywordsearch.cpp` lines 39-99): a match may start at the text start or after one of the seven separators `\n \r space tab ' " ( [`, nothing is required after it (so "sanador" links inside "sanadora"), and overlapping candidates are resolved by the globally longest match, not the leftmost. The old leftmost-longest regex reported "gremio de luchadores" as dropped inside "maestro del Gremio de Luchadores" and "sanador" as dropped when the text said "sanadora". On top of the mirror sits one project policy, `whole_word_only`: the OLD text is protected only for whole-word links (a topic inside a longer word, "entrega" in "entregado", is an accidental prefix link and is never a constraint), while the NEW text is credited with every engine-true link. `batch.py check_item` also reads dialogue_type and quest_state from the src record in hand instead of `meta`, because the workflow's writer and verifier emit items without meta, so entry 134's quest-name exemption never fired on workflow batches.
+Consequences: replaying every applied batch item, reported drops go from 369 to 320 (74 false positives gone, 25 genuine drops newly seen). Seventeen new tests; 161 pass. One of the genuine drops is an engine fact worth an audit: an inverted mark directly before a topic ("¿Drulene Falen") is not a separator, so the topic does not link; STATUS lists the audit.
+Status: applied.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
