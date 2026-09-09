@@ -9,6 +9,20 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Cell-based advisory suggestions are implemented (DECISIONS 121). Reports keep
+normal findings, origins and coverage unchanged while showing source/grid
+witnesses, rejected correspondences, candidate scores and explicit replacements.
+The corrected replay finds 93 agreed exterior labels, ten per-copy candidates
+(seven previously unmapped names), one pilgrimage replacement and eight remaining
+unpaired copies. Bear/wolf ties remain visible. All 305 tests pass. Final replay
+evidence: tmp/cell-pairing-run{39,44}-final.json; run39 retains the ancestry defect.
+All required checks pass in tmp/checks/cell-pairing2/: zero lint name/prose,
+type, spell and variety findings; all four plugins build. The first receipt
+was invalidated by the interior-flag correction and is superseded.
+Next: review the seven newly suggested topic pairs and the pilgrimage replacement
+against complete source context before promoting recovery into normal matching.
+Translation remains run45, bm-quest-15; no prose or completion credit changed.
+
 Exterior-cell correspondence evaluation is complete (DECISIONS 120). Grid
 witnesses support all three snow-topic cell labels. In-memory exact-label
 normalization gives seven previously unpaired topics structural counterparts,

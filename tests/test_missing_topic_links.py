@@ -60,6 +60,33 @@ class MissingTopicLinksTests(unittest.TestCase):
     def inspect(self, proposed: bool = True) -> dict[str, Any]:
         return ml.inspect(self.table, [self.src], [self.en], [self.batch] if proposed else [])
 
+    def test_cell_suggestions_preserve_findings_and_detect_late_cell_drift(self) -> None:
+        before = self.inspect()
+        self.records.extend([
+            dict(type='Cell', name='Pueblo', data=dict(flags='', grid=[1, 2])),
+            dict(type='Dialogue', id='nieve', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='snow-es', speaker_cell='Pueblo', text='Nieve.')])
+        self.write_source()
+        english = json.loads(self.en.read_bytes())
+        english.extend([
+            dict(type='Cell', name='Town', data=dict(flags='', grid=[1, 2])),
+            dict(type='Dialogue', id='snow', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='snow-en', speaker_cell='Town', text='Snow.')])
+        self.en.write_text(json.dumps(english))
+        report = self.inspect()
+        self.assertEqual(report['findings'], before['findings'])
+        self.assertIn('nieve', report['unmapped_topics'])
+        self.assertEqual(report['cell_pairing']['suggestions'][0]['proposed_topic_en'], 'snow')
+        original = ml.cell_pairing.suggestions
+        def change(*args: Any, **kwargs: Any) -> dict[str, Any]:
+            result = original(*args, **kwargs)
+            self.records[-3]['name'] = 'Changed town'
+            self.write_source()
+            return result
+        with patch.object(ml.cell_pairing, 'suggestions', side_effect=change):
+            with self.assertRaisesRegex(ValueError, 'inputs changed'):
+                self.inspect()
+
     def test_report_exposes_pairing_failures_without_hiding_findings(self) -> None:
         self.records.extend([
             dict(type='Dialogue', id='sin pareja', dialogue_type='Topic'),

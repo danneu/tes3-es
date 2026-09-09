@@ -1896,3 +1896,41 @@ OpenMW evidence: scratch/20260908-cell-pairing-review.md. Required-check status
 remains passing with no stale inputs or changed logs; the unchanged 298-test
 suite was not rerun. Research hashes all source/master inputs and confirms
 unchanged bytes. Translation queue and completed-unit count remain unchanged.
+
+## 121. Report exterior-cell proposals without changing normal pairing (2026-09-08)
+
+missing-topic-links now adds cell_pairing evidence to its advisory JSON v2.
+Exact exterior labels require agreement across observed grid/source copies;
+missing, deleted, conflicting or malformed copies and ambiguous reverse names
+prevent correspondence. Accepted and rejected witnesses remain inspectable.
+Interior cells are excluded using tes3conv's IS_INTERIOR flag. No dictionary,
+interior-name or prefix equivalence is inferred.
+
+A separate in-memory pairing comparison reports per-copy candidates,
+replacements, lost pairs and remaining unpaired copies with old/proposed topic
+indices, established origins, substituted labels and before/after overlap.
+The whole comparison's grid evidence is retained because global competition
+can affect topics without their own substitution. Normal origins, findings,
+unmapped_topics and pairing_failures remain unchanged. No recovery is promoted
+into alignment or link detection and nothing writes source or alignment files.
+
+All 305 tests pass, including seven new tests for grid/source witnesses,
+uncertain copies, reverse ambiguity, actual interior flags, exact labels,
+snow recovery, surviving bear/wolf ties, the reused-ID pilgrimage replacement,
+unchanged findings and cell-input drift refusal. An initial fixture used
+INTERIOR instead of the actual IS_INTERIOR and the first corpus replay exposed
+interior inclusion; the parser and fixture were corrected before final replay.
+The initial run/check evidence is superseded by the final artifacts below.
+
+The final run44 replay preserves all normal findings and coverage exactly.
+It exposes 93 agreed exterior labels, ten per-copy candidates (seven names
+previously unmapped; three other names already have an origin from another
+copy), one peregrinaje replacement and eight remaining unpaired copies.
+Run39 still detects its one real ancestros elfos defect. Final evidence:
+tmp/cell-pairing-run{39,44}-final.json and tmp/cell-pairing-tests.log.
+Next independently inspect full source context for proposed pairs before
+promoting any recovery. No translation, queue or unit credit changed.
+
+Final required checks pass in tmp/checks/cell-pairing2/: zero lint name/prose,
+type, spell and variety findings; all four plugins build. The cell-pairing1
+receipt detected the parser change during execution and is invalidated.

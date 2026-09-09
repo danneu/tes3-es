@@ -127,7 +127,10 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Exterior-grid research now supports seven structural proposals but also
       changes an existing reused-ID pair (DECISIONS 120). Next: separate advisory
       cell-based suggestions with provenance; preserve existing origins and
-      expose proposed replacements and surviving ties.
+      expose proposed replacements and surviving ties. These suggestions are now
+      implemented with source/grid witnesses and rejected-copy evidence
+      (DECISIONS 121). Next: full-context review of proposed pairs before any
+      recovery becomes part of normal matching or link detection.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,

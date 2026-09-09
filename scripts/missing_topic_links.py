@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import align
+import cell_pairing
 from aligned import AlignedRow, read_aligned
 import topic_collisions as tc
 
@@ -91,6 +92,9 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
     profiles = actor_profiles(sources)
     pairing_failures: list[JsonObject] = []
     origins = tc.english_ids([str(path) for path in english], signatures, pairing_failures)
+    cell_suggestions = cell_pairing.suggestions(english,
+        sorted(path for directory in sources for path in directory.rglob('*.json')),
+        signatures, set(topics), origins)
     proposals: dict[tuple[str, str], str] = {}
     skipped_books = 0
     for path in batches:
@@ -181,6 +185,7 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
                                    for path, digest in hashes.items()):
         raise ValueError('diagnostic inputs changed during inspection')
     return dict(version=2, advisory=True, checked=checked, skipped=skipped,
+                cell_pairing=cell_suggestions,
                 suppressed=suppressed, actor_profiles={identifier: profiles.get(identifier,
                     dict(kind='unknown', known={}, unknown=list(NPC_FIELDS), copies=0))
                     for identifier in sorted(considered_actors)},

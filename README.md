@@ -377,7 +377,24 @@ record IDs. The candidate pool excludes prior shared-ID/name matches and stays
 fixed during structural matching. Ties take precedence over the threshold.
 These are structural suggestions, not reviewed correspondences. The existing
 unmapped_topics list and JSON version 2 remain unchanged. Translated cell
-filters can reduce overlap; no normalization or new recovery rule is applied.
+filters can reduce overlap; normal pairing does not normalize them.
+
+The additive cell_pairing section evaluates exact exterior-cell label
+correspondences separately. Agreed names at shared grids retain all source
+witnesses; missing, deleted, conflicting or malformed copies and ambiguous
+reverse names prevent a correspondence. Interior records (IS_INTERIOR) are
+excluded. Accepted and rejected evidence remains inspectable.
+Suggestions compare the normal and cell-normalized topic snapshots: candidate,
+replacement, lost_pair or unpaired. Each identifies the Spanish copy, established
+origins, old/proposed English copy, substituted cell labels, signature counts
+and before/after candidate overlaps. Remaining ties retain their failure evidence.
+Candidate is a per-copy status; another copy may already provide an origin for
+that name. Global competition can affect a copy without its own substitution.
+Cell labels in suggestions refer to the correspondence evidence in the same
+section. Snapshot indices are not stable IDs. This section changes neither
+normal origins/findings nor unmapped_topics and never authorizes application.
+Exact labels only: exterior-grid correspondence does not establish equivalent
+interior names or cell-prefix reach. Review full context before accepting a pair.
 
 This is a candidate finder, not an engine simulation or proof of lost links.
 It reuses topic pairing and approximate speaker compatibility from the collision
