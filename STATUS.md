@@ -9,6 +9,20 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Proposed spelling diagnostics are implemented as `nix develop -c just
+spell-batch FILE...` (DECISIONS 106). Check new writer/verifier results before
+registration and final proposals before application preflight. Unknown words
+carry exact target locations; allowances stay explicit and final corpus checks
+remain required. Generated handoffs include this step. The run40 replay catches
+exactly redecorar without its allowance and passes with the current rules,
+without applying any text. Next translation remains bm-quest-11 (run41).
+All 244 tests pass, including 12 diagnostic tests. Evidence:
+tmp/spell-batch-tests.log, tmp/spell-batch-run40.json and
+tmp/spell-batch-trial/without-allowance.json. The latter also exercises a
+quoted batch filename through the real just recipe.
+All required checks pass in tmp/checks/spell-batch1/: lint name/prose,
+typecheck, spell and variety report zero; all four plugins build.
+
 Run 40 is applied and validated: bm-quest-10 plus one explicit prophecy twin, 22 targets,
 20 accepted, two verifier corrections and no disputes. It changes 20 text
 fields across seven files and keeps two unchanged. Full Castle Karstaag and
@@ -234,6 +248,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-15 | proposed batch spelling diagnostic before application; explicit allowances and final checks retained (DECISIONS 106) | | | | | (this commit) |
 | infra-14 | explicit writer/verifier task handoffs with bound artifacts and full-context instructions; 232 tests and all checks pass (DECISIONS 102) | | | | | 2b7f4667 |
 | infra-13 | read-only next-work recommendations with exact parents, unresolved targets and stale/conflict handling; 219 tests and all checks pass (DECISIONS 101) | | | | | dda1226b |
 | infra-12 | atomic alignment files, snapshot-bound candidates and content-bound atomic twin caches; 201 tests and all checks pass (DECISIONS 100) | | | | | adccec31 |

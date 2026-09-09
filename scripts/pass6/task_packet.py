@@ -40,6 +40,11 @@ Use batch apply only with --dry-run to check the new result; never use force.
 If a source-supported accidental hyperlink blocks that check, report the exact
 target, dropped phrase and failure to the orchestrator for separate adjudication.
 Do not distort the English meaning just to make a protection check pass.
+Check the new result with `nix develop -c just spell-batch OUTPUT_JSON` before
+returning it. Report unknown words with exact target context to the orchestrator;
+do not add allowances yourself or replace a source-supported word merely to
+satisfy the dictionary. Report an unavailable checker explicitly. A clean
+spelling diagnostic is not translation approval or a substitute for final checks.
 
 Return a NEW UTF-8 JSON result file chosen by the caller: copy every original
 chunk item in the same order, preserve every original key/value (including

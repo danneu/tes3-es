@@ -134,32 +134,49 @@ def tokens(text):
         yield tok
 
 
-def read_allow(path):
-    words, ids = set(), set()
-    if not os.path.exists(path):
-        return words, ids
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.split("#", 1)[0].strip()
-            if not line:
-                continue
-            if line.startswith("id:"):
-                ids.add(line[3:].strip().lower())
-            else:
-                words.add(fold(line))
+def parse_allow(text: str) -> tuple[set[str], set[str]]:
+    """Parse allowance bytes already captured by a caller's snapshot."""
+    words: set[str] = set()
+    ids: set[str] = set()
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("id:"):
+            ids.add(line[3:].strip().lower())
+        else:
+            words.add(fold(line))
     return words, ids
 
 
-def hunspell(words):
+def read_allow(path: str) -> tuple[set[str], set[str]]:
+    if not os.path.exists(path):
+        return set(), set()
+    with open(path, encoding="utf-8") as f:
+        return parse_allow(f.read())
+
+
+def hunspell(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
     """Return {word: suggestions or None} for words hunspell rejects."""
     inp = "".join("^" + w + "\n" for w in words)
     p = subprocess.run(["hunspell", "-d", "es_ES", "-a", "-i", "UTF-8"],
                        input=inp, capture_output=True, text=True, check=True)
-    bad = {}
+    bad: dict[str, list[str]] = {}
     # One group of status lines per input line, groups separated by blanks.
     # A token containing an apostrophe may yield several status lines.
     groups = p.stdout.split("\n\n")
     groups[0] = groups[0].split("\n", 1)[1] if "\n" in groups[0] else ""  # banner
+    if strict:
+        responses: list[str] = groups[:]
+        while responses and not responses[-1].strip():
+            responses.pop()
+        if not p.stdout.startswith('@(#)') or len(responses) != len(words):
+            raise ValueError('invalid hunspell response: missing banner or word groups')
+        for group in responses:
+            lines: list[str] = group.splitlines()
+            if not lines or any(re.fullmatch(r'\*|[+-] \S+|# \S+ \d+|& \S+ \d+ \d+: .+', line)
+                                is None for line in lines):
+                raise ValueError('invalid hunspell response status')
     for w, group in zip(words, groups):
         for line in group.split("\n"):
             if line and line[0] in "&#":

@@ -257,6 +257,24 @@ run identity without a handwritten spec. Verifiers additionally require
 `--parent WRITER_EVENT_ID --report REPORT_JSON`, naming the actual writer
 event reviewed. It refuses stale/historical runs and superseded parents, uses
 the existing validator and atomic save, and preserves identical retries.
+
+Before registering new results, and again after any final text or allowance
+change before application preflight, run:
+
+    nix develop -c just spell-batch tmp/runs/RUN/verified.json
+
+Pass all proposed batch paths together to check the full selection. The command
+prints a JSON diagnostic with unknown words, suggestions, exact target locations
+and input/rule hashes. Exit 0 means no unknown words, 1 means unknown words,
+and 2 means invalid input, dictionary failure or observed input drift. It checks
+complete es_new text using the same tokenization, allowance and record exclusions
+as corpus spelling. Only core dialogue/book text batches are supported.
+It writes no files and does not validate review membership or authorize applying
+the batch. Research legitimate dictionary gaps and record explicit allowances
+before preflight; prose corrections still need independent review. Saved reports
+are snapshots, with dictionary/environment versions unbound. Final run-checks
+remains required over the applied corpus.
+
 `run-state amend-links --parent EVENT --type DialogueInfo --id ID --topic TOPIC
 --link LINK --reason TEXT --origin TEXT --evidence REFERENCE --source-settled`
 records an exact link decision for unchanged reviewed text. Use

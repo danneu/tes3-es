@@ -1479,3 +1479,21 @@ Review totals: 22 targets, 20 accepted, two corrected, no disputes. Exactly
 20 text fields change across seven files, two remain unchanged. One frozen
 unit credited. No implementation changed; the previously passing 232-test
 suite was not rerun.
+
+## 106. Check proposed spellings before application (2026-09-08)
+
+Run 40 discovered valid redecorar only after source application, making an
+allowance change require a fresh application basis. Add an explicit read-only
+spell-batch diagnostic over complete proposed dialogue/book text before result
+registration and application preflight. Reuse corpus tokens, es_ES dictionary,
+allowances and record exclusions; preserve topic-aware locations and input/rule
+hashes. Unknown words fail the diagnostic. Invalid inputs, dictionary failures
+and observed snapshot drift cannot count as clean results.
+
+Generated writer/verifier tasks request this check and report dictionary gaps
+to the orchestrator. Allowances still require an explicit researched decision;
+agents may not silently add them or distort accurate Spanish to appease the
+dictionary. A diagnostic does not grant review or application approval, enforce
+batch membership against a prepared run, or replace final whole-corpus checks.
+It writes no state or source and introduces no automatic rollback. Rerun after
+text/rule changes; dictionary and environment versions remain unbound.

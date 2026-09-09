@@ -617,3 +617,36 @@ Next translation: bm-quest-11 (run41). Recommended next infrastructure work:
 validate proposed spellings before application so dictionary gaps surface
 before source writes. Allowances stay explicit and whole-corpus final checks
 remain required. Design that bounded increment before implementation.
+
+## Proposed spelling diagnostic (2026-09-08)
+
+Check explicit proposed batch files before result registration and application
+preflight. Reuse the corpus spellchecker's tokenization, dictionary and explicit
+allowances/exclusions. Check complete es_new text, including unchanged entries;
+retain exact topic-aware target locations and input/rule hashes in a read-only
+JSON report. Unknown words return failure; malformed inputs, unavailable or
+malformed dictionary responses and observed input drift cannot report success.
+
+This is an early diagnostic, not review or application evidence. It does not
+change source, register results, approve allowances or replace final corpus
+checks. The orchestrator resolves legitimate dictionary gaps explicitly before
+preflight; changed prose still follows normal independent review. Saved reports
+describe their input snapshots and must be rerun after changes. Dictionary and
+environment versions are not fingerprinted. No automatic rollback is added.
+
+Validate spelling parity, accents and markup, explicit exclusions, duplicate
+and reused-topic identities, malformed inputs/backend output, drift, read-only
+behavior and CLI exit codes. Replay run 40's saved proposed text with and without
+its allowance in an isolated rule fixture, without applying the completed run.
+Then run the full test suite and required project checks. Translation queue
+remains bm-quest-11; launch and bookkeeping remain separate increments.
+
+Checkpoint: all 244 tests pass, including 12 new diagnostic tests. Independent
+review found and verified fixes for parsing rules outside their captured snapshot
+and accepting malformed dictionary status strings. The real es_ES replay of
+run40's 22 proposed targets passes with current rules and reports exactly one
+redecorar occurrence without its allowance in an isolated fixture. The actual
+just recipe preserves a quoted filename. No translation or queue unit changed.
+Required checks pass in tmp/checks/spell-batch1/: zero lint name/prose,
+typecheck, spell and variety findings; all four plugins build. Next: exercise
+the diagnostic in fresh translation run41 before application preflight.

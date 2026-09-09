@@ -168,6 +168,11 @@ prepare-run +args:
 run-state +args:
     python3 scripts/pass6/run_state.py "$@"
 
+# Check proposed text before registration/preflight (requires nix develop).
+[positional-arguments]
+spell-batch +args:
+    python3 scripts/pass6/spell_batch.py "$@"
+
 # Retain sequential check logs and validate required thresholds against a source basis.
 [positional-arguments]
 run-checks *args:

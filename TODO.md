@@ -67,9 +67,9 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       an alternate-branch prophecy twin and one exact Security-skill exception,
       plus a valid redecorar spelling allowance (DECISIONS 105). Catching that
       dictionary gap after application required exact restoration and a fresh
-      application receipt with the new rule. Recommended next: check proposed
-      spellings before application, keeping allowances explicit and final
-      whole-corpus checks mandatory.
+      application receipt with the new rule. `just spell-batch` now checks
+      proposed text before registration/preflight, keeping allowances explicit
+      and final whole-corpus checks mandatory (DECISIONS 106).
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and
