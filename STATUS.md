@@ -621,7 +621,7 @@ Ledger run log (older runs remain in the manual log above):
 | run44 | Bloodmoon bm-quest-14: snow-bear custom armor orders | 1 | 26 | 0 | 0 | e3fd30920bdb |
 | run45-expanded | Bloodmoon bm-quest-15 plus two Ingmar journal companions and one Svenja victory twin | 1 | 36 | 4 | 0 | ac1a9137474a |
 | run46-expanded | Bloodmoon bm-quest-16 plus Svenja hunting-order menu companion | 1 | 4 | 1 | 0 | e61f83f7b8b3 |
-| run47 | Bloodmoon bm-quest-17, BM_Missionary part 1 | 1 | 28 | 0 | 0 | pending commit |
+| run47 | Bloodmoon bm-quest-17, BM_Missionary part 1 | 1 | 28 | 0 | 0 | 52f0236d5a78 |
 <!-- pass6-progress:end -->
 
 ## Deferred items
