@@ -1662,3 +1662,28 @@ with coverage unavailable. Do not upgrade their receipts or infer coverage
 from filenames, caller scope or matching counts. Missing or altered bound
 coverage fails validation. Completion remains read-only; persistent completion
 records, automatic STATUS/queue updates and commit lookup are the next increment.
+
+## 111. Preserve completion as immutable history (2026-09-08)
+
+Live validation must become stale when source or rules change, but completed
+work must remain recorded. completion-ledger record therefore saves one
+immutable record per run identity after fresh application, checks and bound
+unit coverage pass. The record preserves the final source/rule basis, selected
+frozen-plan rows, review totals and evidence hashes. Commit it with the work.
+Temporary evidence is referenced rather than copied into a permanent archive.
+
+Historical status reads the saved records without requiring those temporary
+artifacts or revalidating current source. It counts the union of unit IDs per
+frozen-plan hash: overlapping runs retain their separate results without
+inflating unit credit. Different plan hashes are distinct inventories. An empty
+ledger contains no recorded history; it does not erase manually recorded work.
+Legacy runs lacking bound coverage cannot be upgraded through this command.
+
+Exact retries require matching request scope, application/check paths and the
+three original receipt hashes. They return previously_recorded, leave the
+record untouched and explicitly make no claim about current source. Changed
+requests fail. A complete staged file is published without replacing an
+existing record; the shared check/application lock serializes cooperating
+operations. Digests detect corruption, not maliciously recomputed history.
+Directory metadata is not fsynced; power-loss durability is outside the existing
+publication guarantee. STATUS/queue projection and commit lookup remain next.

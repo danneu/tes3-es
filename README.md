@@ -172,6 +172,19 @@ lock; external English masters, dictionaries and environment versions retain
 the check runner's documented limitations. Manual application receipts such
 as run 31's original receipt are not accepted by this command.
 
+To preserve a freshly validated completion beyond later source changes:
+
+    just completion-ledger record --application tmp/runs/RUN/application1 --checks tmp/runs/RUN/checks1 --scope "Reviewed selection"
+    just completion-ledger status
+
+Recording requires bound unit coverage and saves an immutable JSON record under
+progress/pass6/completions/. Commit that record with the reviewed work. Exact
+retries preserve it; conflicting requests fail. Status reads historical facts
+without requiring the original temporary artifacts, counting overlapping units
+once per frozen plan hash. It does not certify current source, import old runs,
+update STATUS/the queue or infer commits. See docs/run-state.md for retry and
+evidence retention details.
+
 For isolated preparation across one or more unit families, use:
 
     just prepare-run run30 tr-greeting:01:07 tr-journal:01:13

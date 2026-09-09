@@ -188,6 +188,11 @@ apply-reviewed *args:
 complete-run *args:
     python3 scripts/pass6/complete_run.py "$@"
 
+# Save validated completion history or inspect unique frozen-unit credit.
+[positional-arguments]
+completion-ledger *args:
+    python3 scripts/pass6/completion_ledger.py "$@"
+
 # Snapshot saved verifier results, including missing chunks and disputes.
 collect-run +args:
     python3 scripts/pass6/collect_run.py {{args}}

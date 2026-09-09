@@ -85,8 +85,10 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       STATUS row draft. New preparations now bind exact frozen-unit membership
       through review and application, allowing completion to report unit IDs
       and fill the count without crediting companions (DECISIONS 110). Older
-      runs explicitly lack this coverage. Persistent completion records and
-      automatic queue/commit bookkeeping remain next; no more translation
+      runs explicitly lack this coverage. `completion-ledger record` now saves
+      fresh validated completions as immutable historical records; `status`
+      counts overlapping units once per frozen-plan hash (DECISIONS 111).
+      Automatic queue/commit bookkeeping remains next; no more translation
       trials are required before that infrastructure increment.
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker

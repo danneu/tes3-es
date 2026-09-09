@@ -9,6 +9,19 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Durable completion history is implemented as `just completion-ledger record`
+and `status` (DECISIONS 111). New records require fresh validation and bound
+unit coverage. Saved history survives later source changes and removal of
+temporary artifacts; overlapping runs count units once per frozen-plan hash.
+Exact retries preserve the original record, while changed requests fail.
+All 266 tests pass, including 13 new ledger tests; evidence:
+tmp/completion-ledger-tests.log. All required checks pass in
+tmp/checks/completion-ledger1/: zero lint name/prose, type, spell and variety
+findings; all four plugins build. No translations changed or historical runs
+backfilled. Next: automatic STATUS/queue projection and commit lookup, with
+existing manually recorded progress preserved. Translation remains run44,
+bm-quest-14; another translation trial is not required before that increment.
+
 Bound frozen-unit coverage is implemented (DECISIONS 110). New preparations
 preserve exact selected rows and extracted target membership through review,
 application and completion. Completion now lists units and fills the draft's
@@ -297,7 +310,8 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| infra-16 | bound frozen-unit extraction coverage through completion; DECISIONS 110 | | | | | (this commit) |
+| infra-17 | durable completion history and unique frozen-unit credit; DECISIONS 111 | | | | | (this commit) |
+| infra-16 | bound frozen-unit extraction coverage through completion; DECISIONS 110 | | | | | ff36c186 |
 | infra-15 | proposed batch spelling diagnostic before application; explicit allowances and final checks retained (DECISIONS 106) | | | | | dc554e0d |
 | infra-14 | explicit writer/verifier task handoffs with bound artifacts and full-context instructions; 232 tests and all checks pass (DECISIONS 102) | | | | | 2b7f4667 |
 | infra-13 | read-only next-work recommendations with exact parents, unresolved targets and stale/conflict handling; 219 tests and all checks pass (DECISIONS 101) | | | | | dda1226b |

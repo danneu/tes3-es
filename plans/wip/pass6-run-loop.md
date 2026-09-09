@@ -748,3 +748,46 @@ and completion. Legacy completion retains a blank unit count. Drift tests
 cover plan capture and changed bound artifacts. Required corpus checks pass
 in tmp/checks/unit-coverage1/: zero lint name/prose, type, spell and variety
 findings; all four plugins build. No translation or queue credit changed.
+
+## Durable completion records (2026-09-08)
+
+### Problem and decision
+
+A live completion report becomes stale when later runs change source. Persist
+one immutable historical completion record per run identity, only after fresh
+completion and bound unit coverage pass. A read-only ledger report counts the
+union of completed units separately for each frozen plan hash. Overlapping
+runs retain their own review counts without increasing unique unit credit.
+
+### Contract and proof obligations
+
+- New records require current completed application, passing checks and bound
+  coverage. Retain the run identity, selected plan rows, review totals, source
+  basis and evidence hashes. Test refusal of incomplete, failed, stale and
+  legacy-unbound results without publishing a record.
+- Exact retries return the existing record without rewriting it or claiming
+  current validation. Retry requires matching application/check receipt hashes
+  and scope; conflicting requests fail. Test retry after later source changes,
+  conflicts and preservation of the original bytes.
+- Historical inspection works without original temporary artifacts or current
+  source agreement. Validate record integrity and report unique unit credit per
+  plan identity. Test overlapping runs, distinct plan hashes and corrupt records.
+- Publication is atomic and cannot overwrite a prior record. Cooperating writes
+  share the application/check lock; test contention and interrupted publication.
+  Records live under progress/pass6/completions and are committed with the work.
+
+Non-goals: STATUS/queue writes, commit lookup, automatic historical backfill,
+translation edits or a claim that saved checks certify today's source.
+Temporary evidence is referenced by hash, not archived in full. The Git history
+is the durable review trail; the record digest detects corruption, not malicious
+rewriting. Stop after tests, required checks and a logical commit. Queue
+projection and commit bookkeeping are the following increment.
+
+Checkpoint: all 266 tests pass, including 13 ledger tests. Historical reads
+survive removal of source and temporary artifacts; retries preserve bytes,
+overlap counts once, changed plan hashes stay separate, and failed/stale or
+unbound completions cannot publish. Interruption and shared-lock tests pass.
+All required checks pass in tmp/checks/completion-ledger1/: zero lint name/prose,
+type, spell and variety findings; all four plugins build. The live status command
+reports an empty ledger, correctly leaving manually recorded progress intact.
+No source changes or historical completion records were created in this increment.

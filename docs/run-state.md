@@ -338,5 +338,42 @@ retain the existing nonempty-review restriction.
 Older preparations and applications omit this binding and report coverage
 unavailable, leaving the unit count blank. They remain usable; no coverage is
 inferred from filenames, inventory counts or caller-supplied scope. Changed or
-missing bound evidence is an error. Persistent completion records, queue/STATUS
-writes and commit lookup remain separate work.
+missing bound evidence is an error. Persistent completion records are available
+as described below; queue/STATUS writes and commit lookup remain separate work.
+
+## Historical completion ledger
+
+`just completion-ledger record --application DIR --checks DIR --scope TEXT`
+requires a fresh successful completion with bound coverage and publishes
+progress/pass6/completions/RUN_IDENTITY.json. The version 1 record contains a
+completion payload and its canonical JSON SHA-256: timestamp, request paths and
+receipt hashes, completion summary, final source/rule hashes, frozen-plan hash
+and selected plan rows. It retains review counts, warnings and referenced
+evidence hashes. Full temporary artifacts are not archived. Commit the new
+record in the same commit as the reviewed work; the command performs no Git
+operations. Existing runs without bound coverage cannot be backfilled here.
+
+An exact retry matches application/check paths, scope and the three original
+application-plan/application-receipt/check-receipt hashes. It returns
+`previously_recorded`, preserving bytes and timestamp even after later source
+changes. This acknowledges historical completion and performs no fresh source
+validation. Those three artifacts must still exist for retry; use `status`
+when they have been removed. Changed requests or receipts fail. Another
+application path cannot overwrite an existing run identity.
+
+`just completion-ledger status` reports saved runs and unique completed unit
+IDs/counts grouped by frozen-plan hash. Two runs covering the same unit retain
+their separate results and earn one combined unit credit. Different plan hashes
+are separate inventories. Inspection validates stored record digests and unit
+accounting without consulting original artifacts or today's source. An empty
+ledger means no runs have been recorded through this command, not that no
+translation work has happened. Corrupt records fail inspection.
+
+Recording and inspection use the shared application/check lock. Publication
+flushes a complete temporary file and creates the final name without replacement;
+interruption cannot expose partially written JSON or overwrite prior history.
+As with existing publication helpers, directory metadata is not fsynced, so
+this is not a power-loss durability guarantee. External uncoordinated writers
+remain outside the shared lock; observed drift is rejected. Digests detect
+corruption, not intentional rewriting with recomputed hashes. Saved history
+does not certify current source or automatically advance the queue.
