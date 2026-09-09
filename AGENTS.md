@@ -12,7 +12,9 @@ rebuilt with `just build` for OpenMW. Read, in this order, before touching
 anything: `STATUS.md` (the working board: position, run log, queue,
 deferred items), `ROADMAP.md` (the current pass and its done test), `GUIDELINES.md`
 (standing rules; "No calques" and "Variety" first), `DECISIONS.md` (why;
-append-only, never edit an old entry), `README.md` (tools).
+append-only, never edit an old entry), `README.md` (tools). Tooling
+decisions live in `TOOLING.md`, not in DECISIONS.md; the two share one
+numbering sequence.
 
 The stable OpenMW source is available locally in
 [references/openmw/](references/openmw/) for researching engine behavior.
