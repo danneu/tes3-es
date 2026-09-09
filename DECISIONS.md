@@ -1972,3 +1972,39 @@ Tracked evidence: scratch/20260908-cell-pairing-context-review.md; full snapshot
 record pairs and unchanged source/master hashes: tmp/cell-pairing-context/.
 No production code or translations changed. Required-check status remains
 passing and fresh; the unchanged 305-test suite was not rerun. No unit credit.
+
+## 123. Recover only structurally unique unmapped topic names (2026-09-09)
+
+The read-only missing-link diagnostic now promotes nominated cell-based
+candidates only when every live Spanish Topic copy has a witnessed exact-cell
+substitution, every Spanish INFO has a distinct normalized signature, and
+exactly one English Topic copy supplies one unique response per signature.
+Search all live English copies, including copies claimed by normal alignment;
+all Spanish copies must qualify and agree on the English name. Existing origins
+and replacement suggestions are never changed. Retain source paths, topic/INFO
+positions, paired IDs/signatures, cell witnesses and unclaimed English responses.
+Only the actual Spanish responses participate in speaker eligibility. Scripts
+and prose still need contextual review; structural identity is advisory.
+
+Five names qualify: alcohol, Glaciar de Mortrag, hombres lobo, lago Fjalding and
+lobos. The stricter all-copy search exposes complete competitors excluded from
+the original structural matcher's candidate pool: nieve matches both snow and
+Thirsk; Imperial @ley# matches both Imperial law and Apelles Matius. DECISIONS
+122 settled their contextual identities, but that review is not encoded as
+input-bound machine evidence. Keep both unresolved rather than weakening the
+uniqueness test. Reused-ID peregrinaje remains an explicit replacement only.
+
+Reports preserve the normal unmapped_topics (72) and pairing_failures, add
+cell_recovery evidence and diagnostic_unmapped_topics (67), and include recovered
+names in advisory findings. Replay run44 checks 26 targets with zero findings,
+without claiming snow coverage; run39 checks 14 and retains the real ancestry
+link defect. No new findings or translation changes. Evidence:
+tmp/cell-recovery-run{39,44}.json. All 308 tests pass, covering recovery and source
+provenance, partial membership without importing English responses, incomplete
+or duplicate INFO matching, claimed English competitors, incomplete Spanish
+copies, existing-origin protection, replacement exclusion and input drift.
+All required checks pass: tmp/checks/cell-recovery1/. No frozen-unit credit changes.
+
+Next consider explicit input-bound reviewed correspondences for the two settled
+but structurally ambiguous names. The diagnostic remains nonblocking and does
+not modify alignment or authorize translation application.

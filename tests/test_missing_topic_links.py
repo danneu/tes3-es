@@ -77,6 +77,26 @@ class MissingTopicLinksTests(unittest.TestCase):
         self.assertEqual(report['findings'], before['findings'])
         self.assertIn('nieve', report['unmapped_topics'])
         self.assertEqual(report['cell_pairing']['suggestions'][0]['proposed_topic_en'], 'snow')
+        self.assertNotIn('nieve', report['diagnostic_unmapped_topics'])
+        self.assertEqual(report['cell_recovery']['recovered']['nieve']['topic_en'], 'snow')
+        table = self.table.read_text()
+        self.table.write_text(table.replace('My Elven Ancestry.', 'My Elven Ancestry and snow.'))
+        expanded = self.inspect()
+        self.assertEqual({finding['topic_es'] for finding in expanded['findings']},
+                         {'ancestros elfos', 'nieve'})
+        self.write_batch('Mis ancestros elfos y nieve.')
+        self.assertEqual(self.inspect()['count'], 0)
+        # An unclaimed English response for Athellor must not supply eligibility.
+        self.records[-1]['speaker_id'] = 'SomeoneElse'
+        self.write_source()
+        english[-1]['speaker_id'] = 'SomeoneElse'
+        english.append(dict(type='DialogueInfo', id='unclaimed', speaker_id='Athellor',
+                            text='Snow.', speaker_cell='Other'))
+        self.en.write_text(json.dumps(english))
+        self.write_batch('Mis ancestros elfos.')
+        partial = self.inspect()
+        self.assertIn('nieve', partial['cell_recovery']['recovered'])
+        self.assertEqual(partial['count'], 0)
         original = ml.cell_pairing.suggestions
         def change(*args: Any, **kwargs: Any) -> dict[str, Any]:
             result = original(*args, **kwargs)

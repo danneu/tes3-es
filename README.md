@@ -392,9 +392,28 @@ Candidate is a per-copy status; another copy may already provide an origin for
 that name. Global competition can affect a copy without its own substitution.
 Cell labels in suggestions refer to the correspondence evidence in the same
 section. Snapshot indices are not stable IDs. This section changes neither
-normal origins/findings nor unmapped_topics and never authorizes application.
+normal origins nor unmapped_topics and never authorizes application.
 Exact labels only: exterior-grid correspondence does not establish equivalent
 interior names or cell-prefix reach. Review full context before accepting a pair.
+
+The additive cell_recovery section promotes only candidate names with no normal
+origin. Every live Spanish Topic copy must use a witnessed cell substitution
+and have a unique normalized signature for each response. Exactly one English
+copy, searched across all live Topic copies including already claimed ones,
+must provide one unique counterpart per Spanish response; every Spanish copy
+must agree on the English name. Partial matches, duplicate signatures, competing
+copies and existing-origin replacements remain unresolved. Evidence retains
+source paths, topic/INFO record positions, IDs, normalized signatures and
+unclaimed English responses. Only Spanish responses feed speaker eligibility;
+unclaimed English responses are never imported. Result scripts and prose are
+not identity proof in this structural check; review their full context separately.
+
+Recovered names participate in advisory findings. diagnostic_unmapped_topics
+reports the remaining diagnostic gap; unmapped_topics and pairing_failures
+retain the original matcher's coverage and refusals. cell_recovery.recovered
+and .refused expose the separate decision and supporting copies. This does not
+change alignment, translation approval, source files or blocking checks. A clean
+report still does not prove full coverage.
 
 This is a candidate finder, not an engine simulation or proof of lost links.
 It reuses topic pairing and approximate speaker compatibility from the collision

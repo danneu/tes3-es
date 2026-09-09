@@ -109,3 +109,43 @@ class CellPairingTests(unittest.TestCase):
         self.assertEqual(suggestion['status'], 'replacement')
         self.assertEqual(suggestion['previous_topic_en'], 'pligrimage')
         self.assertEqual(suggestion['proposed_topic_en'], 'pilgrimage')
+        self.assertEqual(self.recovery()['recovered'], {})
+
+    def recovery(self, origins: dict[str, list[str]] | None = None) -> dict[str, Any]:
+        return cp.recover([self.en], [self.es], self.report(), origins or {})
+
+    def test_recovery_preserves_partial_membership_and_provenance(self) -> None:
+        self.write([cell('Town')] + dialogue('law', ['Town', 'Other'], 'en'),
+                   [cell('Pueblo')] + dialogue('ley', ['Pueblo'], 'es'))
+        before = (self.en.read_bytes(), self.es.read_bytes())
+        evidence = self.recovery()['recovered']['ley']['copies'][0]
+        self.assertEqual(evidence['source'], str(self.es.resolve()))
+        candidate = evidence['candidates'][0]
+        self.assertEqual(candidate['source'], str(self.en.resolve()))
+        self.assertEqual([(p['spanish_id'], p['english_id']) for p in candidate['pairs']], [('es0', 'en0')])
+        self.assertEqual(candidate['unclaimed_english'], [dict(id='en1', position=3)])
+        self.assertEqual(self.recovery({'ley': ['existing']})['recovered'], {})
+        self.assertEqual((self.en.read_bytes(), self.es.read_bytes()), before)
+
+    def test_recovery_refuses_partial_and_nonunique_info_matches(self) -> None:
+        variants: list[tuple[list[str], list[str]]] = [
+            (['Town', 'Town2'], ['Pueblo', 'Pueblo2', 'Missing']),
+            (['Town', 'Town', 'Town2'], ['Pueblo', 'Pueblo2']),
+            (['Town', 'Town2'], ['Pueblo', 'Pueblo', 'Pueblo2'])]
+        for en_cells, es_cells in variants:
+            with self.subTest(en=en_cells, es=es_cells):
+                self.write([cell('Town'), cell('Town2', 3)] + dialogue('snow', en_cells, 'en'),
+                           [cell('Pueblo'), cell('Pueblo2', 3)] + dialogue('nieve', es_cells, 'es'))
+                self.assertEqual(self.recovery()['recovered'], {})
+
+    def test_recovery_checks_claimed_english_competitors_and_all_spanish_copies(self) -> None:
+        self.write([cell('Town')] + dialogue('snow', ['Town'], 'en')
+                   + dialogue('other', ['Town'], 'claimed'),
+                   [cell('Pueblo')] + dialogue('nieve', ['Pueblo'], 'es')
+                   + dialogue('other', ['Town'], 'claimed'))
+        self.assertTrue(any(s['status'] == 'candidate' for s in self.report()['suggestions']))
+        self.assertEqual(self.recovery()['recovered'], {})
+        self.write([cell('Town')] + dialogue('snow', ['Town'], 'en'),
+                   [cell('Pueblo')] + dialogue('nieve', ['Pueblo'], 'es')
+                   + dialogue('nieve', ['Unknown'], 'copy'))
+        self.assertEqual(self.recovery()['recovered'], {})

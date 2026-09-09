@@ -7,7 +7,19 @@ reads first to know where things stand, and the one file subagents are
 expected to edit when they finish or defer something. Update it in the same
 commit as the work. Plain ASCII except Spanish text.
 
-## Current position (2026-09-08)
+## Current position (2026-09-09)
+
+Conservative advisory recovery is implemented (DECISIONS 123). Five previously
+unmapped names now participate in missing-link detection, with exact copy/INFO
+provenance and unclaimed English membership retained. Normal alignment still
+has 72 unmapped names; diagnostic coverage leaves 67. The all-English-copy
+ambiguity check refuses nieve (snow/Thirsk) and Imperial @ley# (Imperial law/
+Apelles Matius), despite their settled full-context identities. Run44 stays at
+26 checked, zero findings; run39 stays at 14 checked and the real ancestry defect.
+All 308 tests pass. All required checks pass: tmp/checks/cell-recovery1/.
+Next: decide whether explicit, input-bound reviewed correspondence evidence is
+worth adding for these two structural ambiguities; keep detection advisory.
+Translation remains run45, bm-quest-15; 719/1456 required units complete.
 
 Full-topic review confirms all seven new cell-based correspondences and the
 peregrinaje replacement (DECISIONS 122). All 78 Spanish responses have unique
@@ -446,6 +458,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-24 | complete unique cell-based advisory recovery; five names, preserved copy evidence and ambiguity; DECISIONS 123 | | | | | (this commit) |
 | infra-23 | conservative Creature recognition and explicit speaker IDs in missing links; DECISIONS 116 | | | | | 9cdaec4f |
 | infra-22 | added `just fetch-references`: ignored shallow OpenMW stable checkout; initial fetch, repeat refresh and local-change guard verified; translation queue unchanged | | | | | (this commit) |
 | infra-21 | reviewed 123-target missing-link sample; creature and runtime boundaries; DECISIONS 115 | | | | | 39123af2 |

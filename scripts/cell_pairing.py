@@ -126,3 +126,78 @@ def suggestions(english: list[Path], spanish: list[Path], topics: list[align.Top
         limitations=['Exact exterior labels only; interior and prefix equivalence are not established.',
                     'Suggestions do not change origins, missing-link findings or coverage.',
                     'The global counterfactual can change competitors for topics with no substituted cell.'])
+
+
+def topic_copies(paths: list[Path]) -> list[JsonObject]:
+    """Read live Topic copies with file and record-position provenance."""
+    copies: list[JsonObject] = []
+    for path in paths:
+        current: JsonObject | None = None
+        for position, record in enumerate(json.loads(path.read_bytes())):
+            if record.get('type') == 'Dialogue':
+                current = None
+                if record.get('dialogue_type') == 'Topic' and not align.deleted(record):
+                    current = dict(topic=str(record.get('id') or ''), source=str(path.resolve()),
+                                   position=position, infos=[])
+                    copies.append(current)
+            elif record.get('type') == 'DialogueInfo' and current is not None and not align.deleted(record):
+                current['infos'].append(dict(id=str(record.get('id') or ''), position=position,
+                                             signature=align.info_sig(record)))
+    return copies
+
+
+def recover(english: list[Path], spanish: list[Path], report: JsonObject,
+            origins: dict[str, list[str]]) -> JsonObject:
+    """Recover nominated unmapped names only with unique, complete copy evidence."""
+    nominated: set[str] = {item['topic_es'].lower() for item in report['suggestions']
+                          if item['status'] == 'candidate' and not origins.get(item['topic_es'].lower())}
+    mapping: dict[str, str] = {name: value['topic_cell_en']
+                              for name, value in report['correspondences']['accepted'].items()}
+    en_copies = topic_copies(english)
+    es_copies = topic_copies(spanish)
+    indexes: list[dict[str, list[JsonObject]]] = []
+    for copy in en_copies:
+        index: dict[str, list[JsonObject]] = {}
+        for info in copy['infos']:
+            index.setdefault(info['signature'], []).append(info)
+        indexes.append(index)
+    recovered: dict[str, JsonObject] = {}
+    refused: dict[str, JsonObject] = {}
+    for name in sorted(nominated):
+        evidence: list[JsonObject] = []
+        for copy in es_copies:
+            if copy['topic'].lower() != name:
+                continue
+            signatures: list[str] = []
+            used: set[str] = set()
+            for info in copy['infos']:
+                fields: list[Any] = json.loads(info['signature'])
+                cell: str = fields[4]
+                if cell in mapping and mapping[cell] != cell:
+                    fields[4] = mapping[cell]
+                    used.add(cell)
+                signatures.append(json.dumps(fields, sort_keys=True))
+            candidates: list[JsonObject] = []
+            # Check every English copy, including ones claimed by normal pairing.
+            if signatures and len(set(signatures)) == len(signatures) and used:
+                for en_copy, index in zip(en_copies, indexes):
+                    if not all(len(index.get(signature, [])) == 1 for signature in signatures):
+                        continue
+                    pairs: list[JsonObject] = [dict(
+                        spanish_id=info['id'], spanish_position=info['position'],
+                        english_id=index[signature][0]['id'],
+                        english_position=index[signature][0]['position'], signature=signature)
+                        for info, signature in zip(copy['infos'], signatures)]
+                    claimed: set[int] = {pair['english_position'] for pair in pairs}
+                    candidates.append(dict(topic_en=en_copy['topic'], source=en_copy['source'],
+                        position=en_copy['position'], pairs=pairs,
+                        unclaimed_english=[dict(id=info['id'], position=info['position'])
+                                           for info in en_copy['infos'] if info['position'] not in claimed]))
+            evidence.append(dict(topic_es=copy['topic'], source=copy['source'],
+                                 position=copy['position'], cells=sorted(used), candidates=candidates))
+        names: set[str] = {candidate['topic_en'] for copy in evidence for candidate in copy['candidates']}
+        if evidence and all(len(copy['candidates']) == 1 for copy in evidence) and len(names) == 1:
+            recovered[name] = dict(topic_en=next(iter(names)), copies=evidence)
+        else:
+            refused[name] = dict(reason='incomplete, ambiguous or disagreeing live copies', copies=evidence)
+    return dict(recovered=recovered, refused=refused)

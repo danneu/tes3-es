@@ -135,6 +135,10 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       with partial-topic and prose-review boundaries recorded (DECISIONS 122).
       Next: bounded advisory recovery for unmapped names with complete unique
       INFO correspondence; preserve source/copy evidence and surviving ties.
+      Five names now contribute to advisory detection (DECISIONS 123).
+      All-copy matching leaves nieve and Imperial @ley# structurally ambiguous;
+      consider input-bound reviewed correspondences for those two cases without
+      weakening uniqueness or making the diagnostic block translations.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and
       verifiers get the English, speaker, filters, quest journal, neighbours,

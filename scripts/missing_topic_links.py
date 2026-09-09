@@ -95,6 +95,11 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
     cell_suggestions = cell_pairing.suggestions(english,
         sorted(path for directory in sources for path in directory.rglob('*.json')),
         signatures, set(topics), origins)
+    recovery = cell_pairing.recover(english,
+        sorted(path for directory in sources for path in directory.rglob('*.json')),
+        cell_suggestions, origins)
+    diagnostic_origins = {**origins, **{name: [value['topic_en']]
+                          for name, value in recovery['recovered'].items()}}
     proposals: dict[tuple[str, str], str] = {}
     skipped_books = 0
     for path in batches:
@@ -127,7 +132,7 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
     # Test each topic separately: overlapping names remain visible to reviewers.
     candidates = [(topic, name, tc.word_re(name), tc.word_re(topic), responses)
                   for topic, responses in sorted(topics.items())
-                  for name in origins.get(topic.lower(), [])]
+                  for name in diagnostic_origins.get(topic.lower(), [])]
     findings: list[JsonObject] = []
     skipped: list[JsonObject] = []
     suppressed: list[JsonObject] = []
@@ -185,7 +190,9 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
                                    for path, digest in hashes.items()):
         raise ValueError('diagnostic inputs changed during inspection')
     return dict(version=2, advisory=True, checked=checked, skipped=skipped,
-                cell_pairing=cell_suggestions,
+                cell_pairing=cell_suggestions, cell_recovery=recovery,
+                diagnostic_unmapped_topics=sorted(topic for topic in topics
+                    if not diagnostic_origins.get(topic.lower())),
                 suppressed=suppressed, actor_profiles={identifier: profiles.get(identifier,
                     dict(kind='unknown', known={}, unknown=list(NPC_FIELDS), copies=0))
                     for identifier in sorted(considered_actors)},
