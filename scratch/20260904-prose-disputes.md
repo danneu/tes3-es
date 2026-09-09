@@ -3205,3 +3205,17 @@ Owner calls:
    word (3173_Servicios already says "los servicios del santuario del culto
    imperial") and would retire the spurious "Templo" link, but is a cell rename
    and a corpus-wide sweep for a gain no player will notice.
+
+## Run 49 (bm-quest-42..65)
+
+Reviewed by the session model; DECISIONS 132.
+
+- 1231376172747526934 (bm-quest-47.000.verified.json): writer kept: taste call, the contrastive él is the exception brief rule 5 allows.
+- 29541212373262332385 (bm-quest-49.000.verified.json): writer kept and forced: the topic id is renamed "matanza" (DECISIONS 132(1)); the line keeps "la matanza" and links.
+- 66833522737066 (bm-quest-49.000.verified.json): rewritten to "y perpetrara una matanza de todos los colonos" so the renamed topic links; forced apply.
+- 21829110341260524535 (bm-quest-52.000.verified.json): reverted to "Muy bien. Aquí tienes.": the 17-twin family keeps that form (DECISIONS 132(2)).
+- 727118860574125688 (bm-quest-61.000.verified.json): writer kept (Muy bien), family form.
+- 24632317092672421625 (bm-quest-62.000.verified.json): verifier taken: "No es nadie importante. Concéntrate en el Stalhrim." (DECISIONS 132(4)).
+- 3262329890116029295 (bm-quest-63.000.verified.json): writer kept (Muy bien), family form.
+- 195917517164658328 (bm-quest-64.000.verified.json): writer kept (Muy bien), family form.
+- Not disputed but forced: the "bloqueo de hielo" typo link in 1402023692966014298 and 3149821282532121977 (DECISIONS 132(3)).
