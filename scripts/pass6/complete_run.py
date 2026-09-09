@@ -9,6 +9,7 @@ from typing import Any, TypeAlias
 import apply_reviewed as application
 import checks
 import run_state as rs
+import run_coverage
 
 JsonObject: TypeAlias = dict[str, Any]
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,21 +50,32 @@ def summarize(root: Path, applied: Path, validated: Path, scope: str) -> JsonObj
                all(Path(p).is_file() and checks.sha(Path(p)) == h for p, h in bindings.items()),
                'source or evidence changed during completion inspection')
     targets = plan['targets']
+    coverage: JsonObject = {'available': False, 'reason': 'Application has no bound unit coverage.'}
+    if 'coverage' in plan:
+        coverage = run_coverage.inspect(root, plan['coverage'],
+                                       [tuple(t['target']) for t in targets], plan['evidence'])
+        bindings.update(coverage['evidence'])
+    rs.require(before == checks.basis(root) and
+               all(Path(p).is_file() and checks.sha(Path(p)) == h for p, h in bindings.items()),
+               'source or evidence changed during completion inspection')
     counts = review['counts']
-    # Scope is editorial input; chunk count is not a frozen-plan unit count.
+    # Scope remains editorial; unit credit comes only from bound extraction.
     def cell(value: str) -> str:
         return ' '.join(value.split()).replace('|', '&#124;')
-    status_row = (f"| {cell(plan['run_id'])} | {cell(scope)}; checks pass |  | "
+    unit_count = str(coverage['unit_count']) if coverage['available'] else ''
+    status_row = (f"| {cell(plan['run_id'])} | {cell(scope)}; checks pass | {unit_count} | "
                   f"{counts['accepted']} | {counts['corrected']} | {counts['disputed']} | pending commit |")
     return {'version': 1, 'status': 'complete', 'run_id': plan['run_id'], 'identity': plan['run'],
             'scope': scope, 'targets': len(targets), 'chunks': len(review['chunks']),
             'changed_fields': sum(t['before'] != t['after'] for t in targets),
             'changed_files': len(plan['files']), 'counts': counts,
+            'coverage': coverage,
             'unresolved_decisions': review['unresolved_decisions'], 'warnings': plan['warnings'],
             'checks': {r['name']: r['metrics'] for r in receipt['checks']},
             'evidence': bindings, 'status_row_draft': status_row,
             'note': 'Snapshot only; rerun before bookkeeping if sources, rules, evidence or environment change. '
-                    'Scope is supplied by the caller; unit coverage and commit are not inferred. '
+                    'Scope is supplied by the caller; coverage requires bound preparation evidence. '
+                    'Commit is not inferred. '
                     'No STATUS, queue, review state or source files were changed.'}
 
 
@@ -86,7 +98,11 @@ def main() -> int:
         else:
             print(f"{result['run_id']}: complete; {result['targets']} reviewed targets, "
                   f"{result['changed_fields']} changed fields in {result['changed_files']} files. All checks pass.")
-            print('STATUS row draft (units left blank; fill from the frozen plan):')
+            if result['coverage']['available']:
+                print('Completed selected units: ' + ', '.join(result['coverage']['unit_ids']))
+            else:
+                print('Unit coverage unavailable; fill units from the frozen plan manually.')
+            print('STATUS row draft:')
             print(result['status_row_draft'])
             for warning in result['warnings']:
                 print('Application warning: ' + json.dumps(warning, ensure_ascii=False))

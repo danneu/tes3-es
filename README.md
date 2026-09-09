@@ -159,9 +159,13 @@ It uses the saved pre-apply review; intentional source changes do not require
 rewriting the original review state. Original verifier counts remain intact;
 resolved disputes are reported separately from unresolved decisions.
 
-The STATUS row is a draft: scope is supplied by the caller, units are left
-blank for checking against the frozen plan, and the commit is explicitly
-pending. Review warnings are retained. Nothing updates STATUS, the queue,
+The STATUS row is a draft: scope is supplied by the caller and the commit is
+explicitly pending. New preparations bind exact frozen-unit extraction evidence
+through review and application, so completion lists the selected units and
+fills their count. Overlapping units share reviewed targets; companions earn
+no extra units. Older applications report coverage unavailable and leave units
+blank for manual checking. See docs/run-state.md for the coverage contract.
+Review warnings are retained. Nothing updates STATUS, the queue,
 source files or review state. Redirect output to save a snapshot, and rerun
 before using it if evidence or inputs change. This shares the application/check
 lock; external English masters, dictionaries and environment versions retain

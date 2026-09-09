@@ -1639,3 +1639,26 @@ across two files. Application1/checks1 pass complete-run with no exceptions
 or spelling allowances. Lint name/prose, typecheck, spell and variety report
 zero, and all four plugins build. No implementation changed; the previously
 passing 244-test suite was not rerun. Next: bm-quest-14 (run44).
+
+## 110. Bind frozen-unit credit to reviewed extraction (2026-09-08)
+
+Automatic bookkeeping needs exact unit evidence. Chunk counts are unsuitable:
+preparation splits large units, deduplicates overlapping selections and adds
+companions without additional unit credit. New preparations therefore bind a
+coverage artifact, frozen-plan rows and raw topic-aware extraction membership
+into their input fingerprints and review identity. Rereading the selected rows
+after fingerprint capture closes a race where old rows could name a new plan
+hash. Changes after capture prevent publication of ready workflow arguments.
+
+Reviewed application retains those bindings. Completion validates the selected
+membership against the reviewed application, lists exact units and fills the
+STATUS draft's unit count. Overlapping units may share targets; explicit
+companions add no units. An empty selected unit is recorded within a nonempty
+run. Credit describes the extraction under existing protections and selectors,
+not every record in a whole quest or topic. All-empty review is still unsupported.
+
+Existing preparations and applications keep their identities and can complete
+with coverage unavailable. Do not upgrade their receipts or infer coverage
+from filenames, caller scope or matching counts. Missing or altered bound
+coverage fails validation. Completion remains read-only; persistent completion
+records, automatic STATUS/queue updates and commit lookup are the next increment.

@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import batch
 import prose_report
 import variety
+import run_coverage as coverage
 
 
 JsonObject = dict[str, Any]
@@ -152,6 +153,9 @@ def prepare(root: Path, run: str, ranges: list[str], plan: Path, brief: Path,
     if companions is not None:
         inputs.append(companions)
     before = fingerprints(inputs, root)
+    # Select against the captured plan, just as companion requests are reread
+    # below. An intervening change must fail before readiness is published.
+    rows = select_units(plan, ranges)
     # Read the manifest against the captured basis; a later edit fails the
     # final fingerprint check rather than changing the advertised scope.
     requests = read_companions(companions)
@@ -166,6 +170,8 @@ def prepare(root: Path, run: str, ranges: list[str], plan: Path, brief: Path,
         writer.writerows(rows)
     seen: dict[Target, JsonObject] = {}
     inventory: list[JsonObject] = []
+    covered_units: list[JsonObject] = []
+    coverage_inputs: list[Path] = []
     chunks: list[str] = []
     with (destination / "prepare.log").open("w", encoding="utf-8") as log:
         with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
@@ -182,6 +188,9 @@ def prepare(root: Path, run: str, ranges: list[str], plan: Path, brief: Path,
                 if result:
                     raise ValueError(f"extraction failed for {name}: {result}")
                 items = json.loads(raw.read_text(encoding="utf-8"))
+                covered_units.append(dict(row=row, extraction=coverage.ref(raw),
+                                          targets=[list(coverage.target(item)) for item in items]))
+                coverage_inputs.append(raw)
                 keep = []
                 for item in items:
                     key = identity(item)
@@ -232,8 +241,28 @@ def prepare(root: Path, run: str, ranges: list[str], plan: Path, brief: Path,
                 "Preparation only. Review this inventory before launching the workflow."]
     (destination / "inventory.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
     write_json(destination / "inventory.json", inventory)
+    covered: JsonObject = dict(version=1, plan=dict(path=str(plan.resolve()),
+                              sha256=before[str(plan.relative_to(root))]), units=covered_units)
+    if companions is not None:
+        companion_raw = destination / 'batches/companions.json'
+        covered['companions'] = dict(manifest=coverage.ref(companions),
+                                      extraction=coverage.ref(companion_raw),
+                                      targets=[list(coverage.target(request)) for request in requests])
+        coverage_inputs.append(companion_raw)
+    coverage_path = destination / 'coverage.json'
+    write_json(coverage_path, covered)
+    coverage_inputs.append(coverage_path)
+    bound = dict(before, **fingerprints(coverage_inputs, root))
+    coverage.inspect(root, coverage.ref(coverage_path),
+                     [coverage.target(item) for item in seen.values()],
+                     {str((root / p).resolve()): h for p, h in bound.items()})
+    if fingerprints(inputs, root) != before:
+        raise ValueError('inputs changed during preparation; prepare a new run')
+    write_json(destination / 'inputs.json', bound)
     # This final file is the readiness signal; no launch arguments on failure.
     write_json(destination / "workflow-args.json", dict(chunks=chunks, brief=str(brief.relative_to(root)),
+                                                       preparation_version=2,
+                                                       coverage=str(coverage_path.relative_to(root)),
                                                        what="Tribunal dialogue and journals" if all(r['unit'].startswith('tr-') for r in rows) else "pass 6 prose",
                                                        writer="opus"))
     return destination

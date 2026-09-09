@@ -82,7 +82,12 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Application status now owns the explicit applied-source transition;
       original review status retains its preparation basis. `just complete-run`
       joins application and validation evidence into a read-only summary and
-      STATUS row draft. Automatic queue/commit bookkeeping remains pending.
+      STATUS row draft. New preparations now bind exact frozen-unit membership
+      through review and application, allowing completion to report unit IDs
+      and fill the count without crediting companions (DECISIONS 110). Older
+      runs explicitly lack this coverage. Persistent completion records and
+      automatic queue/commit bookkeeping remain next; no more translation
+      trials are required before that infrastructure increment.
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker
       test (DECISIONS 67, 76), the prefix-id rule (DECISIONS 75) and

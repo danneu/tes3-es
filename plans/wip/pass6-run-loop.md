@@ -700,3 +700,51 @@ bm-quest-14 (run44); launch and automatic bookkeeping remain pending.
 Checkpoint: application1/checks1 pass complete-run; lint name/prose, type,
 spell and variety report zero, and all four plugins build. No implementation
 changed; the previously passing 244-test suite was not rerun.
+
+## Bound unit coverage for bookkeeping (2026-09-08)
+
+### Problem and decision
+
+Completion currently proves reviewed targets and checked source changes, but
+leaves frozen-unit credit editorial. Chunk counts cannot stand in for units:
+preparation splits large units, deduplicates overlapping selections and adds
+companions without extra credit. Before automating queue updates, preserve
+the selected units and their extracted membership as preparation evidence.
+
+### Contract
+
+- New preparations bind exact selected frozen-plan rows and topic-aware
+  per-unit extracted targets to their review identity. Overlapping membership
+  and empty selections remain explicit; companions receive no unit credit.
+- Successful completion reports the exact units and fills the STATUS draft's
+  unit count only when that evidence covers the reviewed run. Missing,
+  conflicting, foreign or changed bound coverage cannot yield unit credit.
+- Existing preparations and applications retain their current behavior, with
+  coverage explicitly unavailable. Do not infer it from filenames or add
+  evidence retroactively to completed runs.
+- Existing application, check and read-only completion guarantees continue
+  to apply. Coverage describes the selected extraction under its protections,
+  not a new claim that every record in a whole quest or topic was reviewed.
+
+### Proof obligations and stopping point
+
+Prove exact unit accounting through preparation, independent review,
+application and passing checks. Exercise overlapping units, reused dialogue
+IDs in different topics, companions, empty units within a nonempty run and
+unchanged reviewed text. Prove changed or inconsistent coverage cannot report
+credit, and legacy completion still succeeds without inventing units. Retain
+the existing tests for missing review, stale sources and failed checks.
+Run all implementation tests and required project checks before committing.
+
+Non-goals: persistent completion ledger, STATUS/queue writes, commit lookup,
+historical backfill, all-empty run completion and agent dispatch. These remain
+later increments. This stopping point establishes evidence those writes can
+consume; the translation queue remains bm-quest-14 (run44).
+
+Checkpoint: all 253 tests pass, including nine new coverage tests. The
+end-to-end fixture proves three selected units, overlapping topic-aware targets,
+an empty unit and one extra companion through unchanged reviewed application
+and completion. Legacy completion retains a blank unit count. Drift tests
+cover plan capture and changed bound artifacts. Required corpus checks pass
+in tmp/checks/unit-coverage1/: zero lint name/prose, type, spell and variety
+findings; all four plugins build. No translation or queue credit changed.

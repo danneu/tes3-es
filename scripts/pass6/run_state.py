@@ -8,6 +8,9 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from typing import Any
+
+import run_coverage
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = 1
@@ -107,7 +110,9 @@ def output_text(ref, targets, reconciliations=()):
     return result
 
 
-def initialize(root, run_id, chunks, brief, basis=None, historical=False):
+def initialize(root: Path, run_id: str, chunks: list[str], brief: str,
+               basis: dict[str, str] | None = None, historical: bool = False,
+               coverage: str | None = None) -> dict[str, Any]:
     require(isinstance(run_id, str) and run_id.strip(), 'run id required')
     require(chunks and len(set(chunks)) == len(chunks), 'nonempty distinct chunks required')
     refs, seen = {}, set()
@@ -136,6 +141,13 @@ def initialize(root, run_id, chunks, brief, basis=None, historical=False):
         require(not any(changed(dict(path=p, sha256=h)) for p, h in normalized_basis.items()),
                 'prepared inputs changed; prepare a new run')
         require(normalized_basis.get(brief_path) == brief_hash, 'brief is not bound to preparation')
+    if coverage is not None:
+        require(not historical, 'historical runs cannot add coverage')
+        binding = run_coverage.ref(Path(absolute(root, coverage)))
+        run_coverage.inspect(Path(root), binding,
+                             [target(row) for ref in refs.values() for row in ref['data']],
+                             normalized_basis)
+        state['coverage'] = binding
     state['identity'] = digest(encoded({k: v for k, v in state.items() if k not in ('events', 'imports')}))
     return state
 
@@ -419,13 +431,18 @@ def main() -> None:
                 if args.prepared:
                     source = read(args.prepared/'workflow-args.json')
                     basis = read(args.prepared/'inputs.json')
+                    if 'preparation_version' in source or 'coverage' in source:
+                        require(source.get('preparation_version') == 2 and
+                                isinstance(source.get('coverage'), str) and source['coverage'],
+                                'invalid preparation coverage metadata')
                 else:
                     source = read(args.workflow)['args']
                     if isinstance(source, str):
                         source = json.loads(source)
                     basis = None
                 state = initialize(ROOT, args.run_id, source['chunks'], source['brief'],
-                                   basis, historical=bool(args.workflow))
+                                   basis, historical=bool(args.workflow),
+                                   coverage=source.get('coverage') if args.prepared else None)
                 result = state['identity']
             else:
                 state = load(args.state)

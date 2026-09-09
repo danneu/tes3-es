@@ -9,6 +9,19 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Bound frozen-unit coverage is implemented (DECISIONS 110). New preparations
+preserve exact selected rows and extracted target membership through review,
+application and completion. Completion now lists units and fills the draft's
+unit count without giving companions extra credit. Legacy runs report coverage
+unavailable. The plan-selection fingerprint race is fixed.
+All 253 implementation tests pass, including nine new coverage tests.
+Evidence: tmp/coverage-tests.log. All corpus checks pass in
+tmp/checks/unit-coverage1/: zero lint name/prose, type, spell and variety
+findings; all four plugins build. No translations changed. Next infrastructure:
+persistent completion records, then automatic STATUS/queue and commit
+bookkeeping. Translation queue remains bm-quest-14 (run44); further translation
+trials are not required before continuing the infrastructure.
+
 Run 43 is applied and validated: bm-quest-13 plus nine explicit bear-armor response twins,
 35 independently accepted targets, no corrections or disputes. All 35 text
 fields change across two files. Full quest, NPC, price-list and script context
@@ -284,6 +297,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-16 | bound frozen-unit extraction coverage through completion; DECISIONS 110 | | | | | (this commit) |
 | infra-15 | proposed batch spelling diagnostic before application; explicit allowances and final checks retained (DECISIONS 106) | | | | | dc554e0d |
 | infra-14 | explicit writer/verifier task handoffs with bound artifacts and full-context instructions; 232 tests and all checks pass (DECISIONS 102) | | | | | 2b7f4667 |
 | infra-13 | read-only next-work recommendations with exact parents, unresolved targets and stale/conflict handling; 219 tests and all checks pass (DECISIONS 101) | | | | | dda1226b |
@@ -335,7 +349,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 | 40 | Bloodmoon bm-quest-10 plus prophecy twin; DECISIONS 105; all checks clean | 1 | 20 | 2 | 0 | 237d7e6d |
 | 41 | Bloodmoon bm-quest-11 plus prophecy twin; early spelling allowance; DECISIONS 107 | 1 | 20 | 1 | 0 | aff54ae2 |
 | 42 | Bloodmoon bm-quest-12; Castle Karstaag siege, dead horkers and exact topic exception; DECISIONS 108 | 1 | 10 | 0 | 0 | 53d79176 |
-| 43 | Bloodmoon bm-quest-13 plus nine armor-response twins; DECISIONS 109 | 1 | 35 | 0 | 0 | (this commit) |
+| 43 | Bloodmoon bm-quest-13 plus nine armor-response twins; DECISIONS 109 | 1 | 35 | 0 | 0 | 43517357 |
 | 14 | side quests mw-quest-099..112 | 14 | 383 | 41 | 6 | 687c710e |
 | 15 | side quests mw-quest-113..126 | 14 | 405 | 34 | 15 | 0c1fdc24 |
 | 16 | side quests mw-quest-127..142 | 16 | 455 | 29 | 11 | de061fa9 |

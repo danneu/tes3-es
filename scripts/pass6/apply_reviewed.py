@@ -12,6 +12,7 @@ from typing import Any, TypeAlias
 
 import checks
 import run_state as rs
+import run_coverage
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -52,6 +53,11 @@ def prepare(root: Path, state_path: Path, out: Path) -> JsonObject:
     rs.require(source_paths and source_paths == state['source_paths'],
                'application requires a complete prepared source inventory')
     evidence = {str(state_path): state_hash}
+    if 'coverage' in state:
+        covered = run_coverage.inspect(root, state['coverage'],
+                    [rs.target(row) for chunk in state['chunks'].values() for row in chunk['data']],
+                    state['basis'])
+        evidence.update(covered['evidence'])
     evidence[state['brief']['path']] = state['brief']['sha256']
     events = {e['id']: e for e in state['events']}
     selected: list[tuple[Target, JsonObject, JsonObject | None]] = []
@@ -154,6 +160,8 @@ def prepare(root: Path, state_path: Path, out: Path) -> JsonObject:
     plan = {'version': 1, 'root': str(root), 'run': state['identity'], 'run_id': state['run_id'],
             'basis': before_basis, 'evidence': evidence, 'review': report,
             'targets': targets, 'files': files, 'warnings': warnings}
+    if 'coverage' in state:
+        plan['coverage'] = state['coverage']
     checks.save(out / 'plan.json', plan)
     checks.save(out / 'receipt.json', {'version': 1, 'plan_sha256': checks.sha(out / 'plan.json'),
                                       'status': 'prepared', 'written_files': []})

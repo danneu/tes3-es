@@ -311,7 +311,32 @@ rechecks bindings before returning. Use `--json` for the evidence hashes.
 The result is a current snapshot, not a persistent completion flag. It leaves
 original review state intact and never updates STATUS or the queue. The draft
 preserves original verifier counts even when amendments resolved disputes;
-unresolved decisions must be zero. Caller-supplied scope, frozen-plan unit
-coverage and the eventual commit still need editorial bookkeeping. Legacy
+unresolved decisions must be zero. Caller-supplied scope and the eventual
+commit still need editorial bookkeeping. Legacy
 manual receipts are not upgraded implicitly. External environment dependencies
 retain the check runner's limitations.
+
+New preparations publish `preparation_version: 2` and an explicit `coverage`
+path in workflow-args.json. The version 1 coverage.json artifact binds the
+frozen plan path/hash, exact selected rows, raw per-unit extraction paths/hashes
+and topic-aware target membership before deduplication. Explicit companion
+requests and their extraction are bound separately. These artifacts enter
+inputs.json and the optional review-state coverage reference enters the run
+identity. Existing workflow arguments remain usable by the Claude adapter.
+
+Application carries this evidence forward. Completion validates every bound
+artifact and matches the union of unit and companion targets to the reviewed
+application. Its JSON `coverage` reports `available`, exact `unit_ids`,
+`unit_count`, per-unit target counts, unique `unit_targets`, requested
+`companion_targets` and `added_companion_targets`. The STATUS draft fills its
+unit count from this evidence. Overlapping units share reviewed targets;
+companions never add unit credit. Empty selected units are explicit within a
+nonempty reviewed run. A unit means its actual extraction under the protection
+rules, not a claim about all records in the surrounding quest. All-empty runs
+retain the existing nonempty-review restriction.
+
+Older preparations and applications omit this binding and report coverage
+unavailable, leaving the unit count blank. They remain usable; no coverage is
+inferred from filenames, inventory counts or caller-supplied scope. Changed or
+missing bound evidence is an error. Persistent completion records, queue/STATUS
+writes and commit lookup remain separate work.
