@@ -24,6 +24,10 @@ default:
 setup:
     cargo install --git https://github.com/Greatness7/tes3conv --root tools
 
+# Fetch or refresh third-party source references (OpenMW stable)
+fetch-references:
+    bash scripts/fetch_references.sh
+
 # Unpack original/*.esp into src/<plugin>/ (destroys any edits in src/!)
 unpack:
     mkdir -p "{{tmp}}" src

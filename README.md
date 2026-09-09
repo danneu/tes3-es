@@ -48,6 +48,13 @@ is free-form text for people, not something the scripts read. Notes live only in
 
 ## Consistency tools
 
+`just fetch-references` downloads third-party source for research into
+`references/`. Currently it shallow-clones [OpenMW](https://github.com/OpenMW/openmw)
+at the upstream `stable` tag into `references/openmw/` (ignored by Git).
+Rerun to fetch the current stable tag and move the detached checkout to it;
+local edits or untracked files block an update. The command prints the checked-out
+commit for citations. Requires Git and network access; it does not build OpenMW.
+
     just align                # tmp/aligned.tsv: English vs Spanish, one row per field
     just en [<type>] <id>     # English and Spanish text of one record, field by field
     just ctx [<type>] <id>    # all the context for one record: speaker, topic, filters,

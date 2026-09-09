@@ -14,6 +14,12 @@ deferred items), `ROADMAP.md` (the current pass and its done test), `GUIDELINES.
 (standing rules; "No calques" and "Variety" first), `DECISIONS.md` (why;
 append-only, never edit an old entry), `README.md` (tools).
 
+The stable OpenMW source is available locally in
+[references/openmw/](references/openmw/) for researching engine behavior.
+Run `just fetch-references` to populate or refresh this Git-ignored checkout
+from upstream's `stable` tag. Cite the checked-out commit and source paths
+when using it as evidence.
+
 ## Commands
 
     just build                      # src/ -> out/*.esp

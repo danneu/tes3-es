@@ -360,6 +360,7 @@ usable; only their dispute report is lost, so scan their "note" fields.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| infra-22 | added `just fetch-references`: ignored shallow OpenMW stable checkout; initial fetch, repeat refresh and local-change guard verified; translation queue unchanged | | | | | (this commit) |
 | infra-21 | reviewed 123-target missing-link sample; creature and runtime boundaries; DECISIONS 115 | | | | | (this commit) |
 | infra-20 | conservative named NPC attributes in advisory missing links; DECISIONS 114 | | | | | 92bfeef2 |
 | infra-19 | advisory missing topic candidates; run39 replay and false-positive review; DECISIONS 113 | | | | | e4edcf63 |
