@@ -821,6 +821,12 @@ owning entry above.
 - The run loop plan is `plans/wip/pass6-run-loop.md`; the run-state format is
   `docs/run-state.md`.
 
+## 130. Deleted topics are not protected phrases (2026-09-09)
+
+Decision: `scripts/protect.py` skips any Dialogue record flagged DELETED when it builds the list of topic ids a rewrite must keep. The Spanish plugins delete 1330 English topics so that Spanish-id topics can replace them, and some of those English ids are also Spanish words ("saber", "Arena", "Nords"); a deleted topic never links in game, so a match against it was noise that forced units by hand (nine of run 29's eleven forced records, DECISIONS 78(1)). The speaker test for live topics is unchanged.
+Consequences: one condition in protect.py, one test (tests/test_protect.py); the owner call of STATUS.md closed.
+Status: applied.
+
 ## Run-state tooling manual
 
 The reference for the run-state commands (`prepare-run`, `run-state`,

@@ -171,12 +171,6 @@ entry's status with a new entry (never edit an old one) and removing the row.
 ## Open owner calls
 
 
-- Should `scripts/protect.py` skip topics whose Dialogue record is DELETED
-  ("saber", "Nords")? Recommendation: yes; nine of run 29's eleven forced
-  records were forced only by dead topics, and every future "hazme saber"
-  pays the same toll (DECISIONS 78(1)). Rejected: forcing each unit by
-  hand, which hides the real speaker-test drops among the noise.
-
 
 - Topic id "vampiro de ceniza" is singular; the English prose is always
   plural, and the English id "ash vampire" links inside "ash vampires",

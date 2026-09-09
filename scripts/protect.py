@@ -46,6 +46,12 @@ class Vocabulary:
         """Collect from one record; safe to call on every record in src/."""
         t = rec.get("type")
         if t == "Dialogue" and rec.get("dialogue_type") in LINKED_TYPES:
+            # A topic the plugin deletes (the English id replaced by a
+            # Spanish one) never links in game, so its id is not a phrase
+            # to protect even when it is also a Spanish word ("saber",
+            # "Arena"). DECISIONS 78(1), 130.
+            if "DELETED" in str(rec.get("flags", "")):
+                return
             self._put(self.topics, rec.get("id"))
         elif t == "Cell":
             self._put(self.cells, rec.get("name"))
