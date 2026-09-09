@@ -29,7 +29,10 @@ import variety  # noqa: E402
 LINKED_TYPES = {"Topic"}
 
 # Record types whose text the engine draws without parsing hypertext.
-UNLINKED_TYPES = {"Book"}
+# Ini: the class-quiz and level-up strings are drawn by InfoBoxDialog and
+# the level-up window as plain MyGUI captions; no parseHyperText
+# (apps/openmw/mwgui/charactercreation.cpp, levelupdialog.cpp; TOOLING 138).
+UNLINKED_TYPES = {"Book", "Ini"}
 
 
 def links_text(record_type, dialogue_type=None, quest_state=None):

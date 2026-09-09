@@ -12,7 +12,9 @@ commit as the work. Plain ASCII except Spanish text.
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
 The game-opening unit is done (DECISIONS 135). Bloodmoon dialogue is
-complete (run 51). Next is run 52: cq-journal-01..44, the Correccion journal
+complete (run 51). The Morrowind.ini strings (class quiz, level-up messages)
+are done as `Ini` records in ini/ (DECISIONS 139, TOOLING 137-138), and
+`just release` builds the one-line-install folder for players. Next is run 52: cq-journal-01..44, the Correccion journal
 units, as one workflow run; then the books (579 units). The loop is
 
     sh scripts/pass6/make_units.sh cq-journal 1 44 2   # extract the run's units
@@ -28,6 +30,7 @@ current counts.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| ini | the 60 Morrowind.ini strings: class quiz and level-up messages as one batch, Opus writer and verifier (DECISIONS 139); variety 0, spell 0, 144 tests | 1 | 53 | 7 | 0 | |
 | terms-follow-up | reconcile eight Bloodmoon journal titles with approved terms and live Tribunal copies (DECISIONS 81); lint/typecheck/spell 0, build clean | | | 8 | 0 | 6bdc145b |
 | 1 | main quest mw-mq-01..14 | 14 | | | | beb71769 |
 | 2 | main quest mw-mq-15..28 | 14 | | | | 973ec294 |
@@ -111,6 +114,10 @@ Next required unit: cq-journal-01.
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
+- Prison-ship woman (DECISIONS 135): CharGenWoman1 still reads "Cuanto antes
+  te vayas, antes podremos seguir", the peninsular construction; the
+  neutral form is "Entre más pronto te vayas, más pronto podremos seguir".
+  Add "cuanto antes" to variety-lexicon.tsv when it is fixed.
 - Bloodmoon item pair (DECISIONS 133): Weapon `BM_dagger_wolfgiver` is still
   "Daga de plata wolfgiver" and the scroll is "Pergamino del Finalizador de
   Lobos"; name them as a pair with "el dador del lobo" in the item-name pass.
@@ -170,6 +177,9 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - Voice units: optional, not planned.
 
 ## Open owner calls
+
+- "sweetroll" has no term entry; the quiz uses "panecillo dulce" then
+  "panecillo" (DECISIONS 139(3)). Settle a term if the word recurs.
 
 None open.
 

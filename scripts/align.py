@@ -101,6 +101,7 @@ FIELDS = {
     "Door": ("id", ["name"]),
     "Faction": ("id", ["name", "rank_names"]),
     "GameSetting": ("id", ["value"]),
+    "Ini": ("id", ["text"]),  # ini/Morrowind.json, see scripts/ini_text.py
     "Ingredient": ("id", ["name"]),
     "Light": ("id", ["name"]),
     "Lockpick": ("id", ["name"]),

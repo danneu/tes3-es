@@ -826,6 +826,13 @@ Decision: `just release` assembles `release/tes3-es/` (the built plugins, the tr
 Consequences: `just release`, `scripts/fallback.py`, five tests in tests/test_fallback.py (139 pass), README "OpenMW setup" split into Players and Development, `release/` ignored. Not yet verified on a real OpenMW install; the first player report or a local run closes that.
 Status: applied.
 
+## 138. The Morrowind.ini text is edited as `Ini` records in ini/Morrowind.json (2026-09-09)
+
+Context: the 60 ini strings (10 class-quiz questions with three answers each, 20 level-up messages) had never been through a pass: spell, variety and the batch tooling walk JSON record directories, and the ini is a Windows-1252 file nobody scanned. Entry 137 made them part of the release, so they needed the same review path as a dialogue line.
+Decision: `scripts/ini_text.py unpack` mirrors the text keys as `{"type": "Ini", "id": <fallback key>, "section", "key", "text"}` records in `ini/Morrowind.json`, the edited source; `just build` runs `pack`, which rewrites only those values inside `data/Morrowind.ini` and leaves every other byte (encoding, CRLF, comments, gameplay numbers) alone, so the ini stays what the release and `openmw-iniimporter` read. `align.FIELDS` gains `"Ini": ("id", ["text"])`, which is all spell.py, variety.py and batch.py need; the `spell`, `variety`, `batch-extract` and `batch-apply` recipes pass `ini` after `src/*/`. `ini_text.py batch` writes a batch.py-shaped batch with the English from the game's own English ini, since align.py has no English plugin field to pair these with. Rejected: a fake record type inside `src/Espanol - Morrowind/` (the join would ship it to tes3conv), and translating the ini by hand outside the loop (no spell or variety coverage, no verifier).
+Consequences: `ini/Morrowind.json` (60 records), `scripts/ini_text.py`, four tests in tests/test_ini_text.py, the recipe changes above; the first unit through it is DECISIONS 139.
+Status: applied.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -867,4 +874,5 @@ improvements in scripts/align.py.
 | infra-24 | complete unique cell-based advisory recovery; five names, preserved copy evidence and ambiguity; DECISIONS 123 | | | | | f2c45665 |
 | infra-25 | source-bound reviewed topic choices; two accepted, stale evidence refused; DECISIONS 124 | | | | | 9267c48f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
-| infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOLING 137; 139 tests pass | | | | | |
+| infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOLING 137; 139 tests pass | | | | | 1f28c48d |
+| infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOLING 138; 144 tests pass | | | | | |

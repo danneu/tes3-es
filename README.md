@@ -18,6 +18,8 @@ untouched upstream plugins live in `original/`.
       NN_Cell.json         Cell records with their PathGrid records interleaved
       NN_Dialogue/         one file per topic or journal: the Dialogue record
         SSSS_<id>.json     followed by its DialogueInfo entries
+    ini/Morrowind.json   the Morrowind.ini text (class quiz, level-up messages)
+                         as `Ini` records; `just build` packs it into data/Morrowind.ini
     out/                 built .esp files (ignored by git)
     release/             `just release` output: a config directory players
                          point openmw.cfg at, plus its zip (ignored by git)
@@ -229,8 +231,11 @@ pick up the new plugins. `OPENMW_DATA` is only for copying `out/` somewhere
 else instead.
 
 The character-creation questions and level-up messages live in
-`data/Morrowind.ini`, not in a plugin. `scripts/fallback.py` turns the
-text-bearing keys into the `fallback=` lines OpenMW reads, the same way
+`data/Morrowind.ini`, not in a plugin. They are edited as `Ini` records in
+`ini/Morrowind.json`, which spell, variety and the batch tools scan like any
+plugin directory; `just build` packs the JSON back into the ini
+(`scripts/ini_text.py`). `scripts/fallback.py` then turns the text-bearing
+ini keys into the `fallback=` lines OpenMW reads, the same way
 `openmw-iniimporter` would (`just release` does this). For a development
 config, paste its output into openmw.cfg, or run the importer once:
 

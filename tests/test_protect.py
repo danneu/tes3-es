@@ -41,6 +41,9 @@ class QuestNameLinkTest(unittest.TestCase):
     def test_a_name_outside_a_journal_is_link_bearing(self) -> None:
         self.assertTrue(protect.links_text("DialogueInfo", "Greeting", "Name"))
 
+    def test_ini_text_is_not_link_bearing(self) -> None:
+        self.assertFalse(protect.links_text("Ini"))
+
     def test_book_text_is_not_link_bearing(self) -> None:
         self.assertFalse(protect.links_text("Book"))
 

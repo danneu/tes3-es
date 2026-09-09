@@ -6,6 +6,8 @@
 #                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
 #   just check     compare out/*.esp against original/*.esp with tes3cmd diff
 #   just release   out/ + data/ + openmw.cfg -> release/tes3-es/ and .zip
+#   ini/Morrowind.json holds the Morrowind.ini text (questions, level-up
+#                  messages); build packs it into data/Morrowind.ini
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
@@ -39,9 +41,11 @@ unpack:
         {{split}} split "{{tmp}}/$name.json" "src/$name"; \
     done
 
+# Packs ini/Morrowind.json into data/Morrowind.ini first (see scripts/ini_text.py).
 # Join src/<plugin>/ back into out/<plugin>.esp and install to $OPENMW_DATA
 build:
     mkdir -p "{{tmp}}" out
+    python3 scripts/ini_text.py pack ini/Morrowind.json data/Morrowind.ini
     # tes3conv keeps a numbered backup (name.000.esp) when it overwrites an
     # existing output; clear out/ so those do not pile up and get picked up
     # by the out/*.esp globs below and in `check`.
@@ -147,12 +151,12 @@ clean:
 # Spellcheck Spanish text with hunspell es_ES (run inside `nix develop`)
 spell:
     mkdir -p "{{tmp}}"
-    python3 scripts/spell.py "{{tmp}}/spell.tsv" spell-allow.txt src/*/ --skip spell-nofix.txt
+    python3 scripts/spell.py "{{tmp}}/spell.tsv" spell-allow.txt src/*/ ini --skip spell-nofix.txt
 
 # Report peninsular Spanish (vosotros, coger, vale...) -> tmp/variety.tsv
 variety *args:
     mkdir -p "{{tmp}}"
-    python3 scripts/variety.py "{{tmp}}/variety.tsv" src/*/ {{args}}
+    python3 scripts/variety.py "{{tmp}}/variety.tsv" src/*/ ini {{args}}
 
 # Select prose by batch unit -> a variety-style report batch-extract can read.
 # `just prose-report --write-plan tmp/prose-plan.tsv` writes the whole pass-6
@@ -176,11 +180,11 @@ run-checks *args:
 # Pull the records a variety report flags into a JSON batch for translation
 batch-extract report out *args:
     mkdir -p "$(dirname "{{out}}")"
-    python3 scripts/batch.py extract "{{report}}" "{{out}}" src/*/ {{args}}
+    python3 scripts/batch.py extract "{{report}}" "{{out}}" src/*/ ini {{args}}
 
 # Write a translated batch back into src/ (pass --dry-run first)
 batch-apply batch *args:
-    python3 scripts/batch.py apply "{{batch}}" src/*/ {{args}}
+    python3 scripts/batch.py apply "{{batch}}" src/*/ ini {{args}}
 
 # Apply whole-word replacements from a TSV (from<TAB>to) to the Spanish text
 replace fixes *args:
