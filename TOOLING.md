@@ -875,4 +875,4 @@ improvements in scripts/align.py.
 | infra-25 | source-bound reviewed topic choices; two accepted, stale evidence refused; DECISIONS 124 | | | | | 9267c48f |
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
 | infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOLING 137; 139 tests pass | | | | | 1f28c48d |
-| infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOLING 138; 144 tests pass | | | | | |
+| infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOLING 138; 144 tests pass | | | | | 1283cfcc |

@@ -30,7 +30,7 @@ current counts.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| ini | the 60 Morrowind.ini strings: class quiz and level-up messages as one batch, Opus writer and verifier (DECISIONS 139); variety 0, spell 0, 144 tests | 1 | 53 | 7 | 0 | |
+| ini | the 60 Morrowind.ini strings: class quiz and level-up messages as one batch, Opus writer and verifier (DECISIONS 139); variety 0, spell 0, 144 tests | 1 | 53 | 7 | 0 | 1283cfcc |
 | terms-follow-up | reconcile eight Bloodmoon journal titles with approved terms and live Tribunal copies (DECISIONS 81); lint/typecheck/spell 0, build clean | | | 8 | 0 | 6bdc145b |
 | 1 | main quest mw-mq-01..14 | 14 | | | | beb71769 |
 | 2 | main quest mw-mq-15..28 | 14 | | | | 973ec294 |
@@ -178,8 +178,6 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 ## Open owner calls
 
-- "sweetroll" has no term entry; the quiz uses "panecillo dulce" then
-  "panecillo" (DECISIONS 139(3)). Settle a term if the word recurs.
 
 None open.
 

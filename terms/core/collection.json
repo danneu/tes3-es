@@ -17408,6 +17408,74 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "sweetroll.item",
+      "english": {
+        "canonical": "Sweetroll",
+        "aliases": [
+          "sweetroll"
+        ],
+        "inflections": [
+          "sweetrolls"
+        ],
+        "sense": "The pastry a baker hands the player in class-quiz Question 9 (Morrowind.ini). \"Pan dulce\" is the generic Mexican word for anything sweet from a panadería; the English is equally generic. DECISIONS 140."
+      },
+      "spanish": {
+        "preferred": "pan dulce",
+        "inflections": [
+          "panes dulces"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sweetroll",
+          "sweetroll",
+          "sweetrolls"
+        ],
+        "forward_spanish_forms": [
+          "pan dulce",
+          "panes dulces"
+        ]
+      },
+      "rationale": "The pastry a baker hands the player in class-quiz Question 9 (Morrowind.ini). \"Pan dulce\" is the generic Mexican word for anything sweet from a panadería; the English is equally generic. DECISIONS 140.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "panecillo dulce",
+          "reason": "DECISIONS 140: a Mexican reader hears a plain bread roll."
+        },
+        {
+          "form": "rollo dulce",
+          "reason": "DECISIONS 140: the Skyrim localization's form, reads as translated."
+        }
+      ],
+      "decision_refs": [
+        139,
+        140
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "sweetroll.item",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "27477236391621315910",
+          "field": "text",
+          "topic": "nueva obra",
+          "reason": "Crassius Curio's \"my little sweetroll\" is a pet name for the player, not the pastry; \"mi pastelito\" keeps the endearment (DECISIONS 140).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
