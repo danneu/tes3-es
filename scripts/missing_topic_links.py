@@ -89,7 +89,8 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
             by_key.setdefault((row['id'].lower(), row['topic'].lower()), []).append(row)
     topics, lines, signatures = tc.scan_src([str(path) for path in sources])
     profiles = actor_profiles(sources)
-    origins = tc.english_ids([str(path) for path in english], signatures)
+    pairing_failures: list[JsonObject] = []
+    origins = tc.english_ids([str(path) for path in english], signatures, pairing_failures)
     proposals: dict[tuple[str, str], str] = {}
     skipped_books = 0
     for path in batches:
@@ -185,6 +186,8 @@ def inspect(aligned: Path, sources: list[Path], english: list[Path],
                     for identifier in sorted(considered_actors)},
                 skipped_books=skipped_books, count=len(findings), findings=findings,
                 unmapped_topics=sorted(topic for topic in topics if not origins.get(topic.lower())),
+                pairing_failures=[failure for failure in pairing_failures
+                    if failure['topic_es'] in topics and not origins.get(failure['topic_es'].lower())],
                 inputs={str(path): digest for path, digest in hashes.items()},
                 limitations=[
                     'Supplied alignment is a snapshot; English master freshness is not certified.',

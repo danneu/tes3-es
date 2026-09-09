@@ -121,7 +121,8 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       pairing gap before relying on clean candidate counts. The audit now identifies
       68 structural ties, two below-threshold cases and two without overlap;
       translated cell filters explain the nieve/snow mismatch (DECISIONS 118).
-      Next: expose failure reasons and candidate scores before implementing
+      Failure reasons and candidate scores are now exposed by the existing
+      matcher without changing its decisions (DECISIONS 119). Next: evaluate
       validated cell correspondence; do not lower the threshold or guess ties.
       Launch automation is deferred as optional.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and

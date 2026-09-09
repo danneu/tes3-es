@@ -9,6 +9,17 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-09-08)
 
+Advisory pairing failure evidence is implemented (DECISIONS 119). Reports
+retain unmapped_topics and add reasons, signature counts and scored English
+candidates, including duplicate-copy indices. Matching decisions are unchanged.
+All 298 tests pass, including five new behavioral tests. Run44 reproduces the
+68/2/2 audit breakdown and zero findings; run39 retains its real ancestry defect.
+Evidence: tmp/topic-pairing-tests.log and tmp/topic-pairing-run{39,44}.json.
+All required checks pass in tmp/checks/topic-pairing-diagnostics1/: zero lint
+name/prose, type, spell and variety findings; all four plugins build.
+Next: evaluate validated cell-name correspondence against nieve/snow and
+ambiguous counterexamples. Translation remains run45, bm-quest-15.
+
 Missing-topic pairing audit is complete (DECISIONS 118). Of 2102 live topic
 names, 72 are unpaired: 68 tied best candidates, two below threshold and two
 without remaining signature overlap. nieve has regenerated INFO IDs and three

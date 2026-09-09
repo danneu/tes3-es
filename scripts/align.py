@@ -65,7 +65,7 @@ import hashlib
 import json
 import os
 import sys
-from typing import TYPE_CHECKING, TypedDict
+from typing import TYPE_CHECKING, TypedDict, Any
 
 from aligned import AlignedRow
 from atomic import atomic_text
@@ -296,8 +296,13 @@ def topic_score(es_topic, en_topic, shared):
             es_topic[0].lower() == en_topic[0].lower())
 
 
-def pair_topics(en_topics, es_topics):
-    """[(Spanish topic index, English topic index)] for the topics that pair."""
+def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
+                failures: list[dict[str, Any]] | None = None) -> list[tuple[int, int]]:
+    """Pair topics; optionally append structural refusals without changing matches.
+
+    Candidate indices address the supplied topic snapshots, including copies.
+    The pre-structural candidate pool stays fixed throughout stage 3.
+    """
     by_entry, by_name = {}, {}
     for i, (tid, dtype, infos) in enumerate(en_topics):
         by_name.setdefault((tid.lower(), dtype), []).append(i)
@@ -355,14 +360,21 @@ def pair_topics(en_topics, es_topics):
             for i in by_sig.get(s, ()):
                 if en_topics[i][1] == topic[1]:
                     votes[i] += 1
-        if not votes:
+        most = max(votes.values(), default=0)
+        reason = ('no_overlap' if not votes else
+                  'tied_candidates' if sum(v == most for v in votes.values()) > 1 else
+                  'below_threshold' if most < MIN_TOPIC_OVERLAP * len(sigs) else '')
+        if reason:
+            if failures is not None:
+                failures.append(dict(topic_es=topic[0], spanish_topic_index=n,
+                    reason=reason, signature_count=len(sigs), best_overlap=most,
+                    minimum_overlap=MIN_TOPIC_OVERLAP * len(sigs),
+                    candidates=[dict(topic_en=en_topics[i][0], english_topic_index=i,
+                                     overlap=count, best=count == most)
+                                for i, count in sorted(votes.items(),
+                                    key=lambda item: (-item[1], en_topics[item[0]][0].lower(), item[0]))]))
             continue
-        best, most = votes.most_common(1)[0]
-        if sum(1 for v in votes.values() if v == most) > 1:
-            continue  # ambiguous
-        if most < MIN_TOPIC_OVERLAP * len(sigs):
-            continue
-        pairs.append((n, best))
+        pairs.append((n, votes.most_common(1)[0][0]))
     return pairs
 
 

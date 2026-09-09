@@ -52,6 +52,7 @@ import argparse
 import os
 import re
 import sys
+from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
@@ -139,7 +140,8 @@ def scan_src(dirs):
 
 # --- English --------------------------------------------------------------
 
-def english_ids(en_paths: list[str], es_topics: list[tuple]) -> dict[str, list[str]]:
+def english_ids(en_paths: list[str], es_topics: list[align.Topic],
+                failures: list[dict[str, Any]] | None = None) -> dict[str, list[str]]:
     """Spanish topic id (lower) -> all paired English topic names.
 
     align.py already pairs the two dialogue trees -- by shared entry id, by
@@ -154,7 +156,7 @@ def english_ids(en_paths: list[str], es_topics: list[tuple]) -> dict[str, list[s
         if dtype == "Topic" and tid.strip():
             names.setdefault(tid.lower(), tid)
     origins: dict[str, dict[str, str]] = {}
-    paired = align.dialogue_fallback(en_topics, es_topics)[2]
+    paired = dict(align.pair_topics(en_topics, es_topics, failures))
     for i, j in paired.items():
         es_id, en_id = es_topics[i][0].lower(), en_topics[j][0]
         if es_id and en_id:

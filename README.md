@@ -367,6 +367,18 @@ Exit 0 includes findings; exit 2 means invalid, stale or changing input.
 Reports include exact target/topic identities, full English and Spanish,
 compatible response filters, missing-English skips, unmapped topics and hashes.
 
+The additive pairing_failures field explains each unpaired topic copy:
+reason is tied_candidates, below_threshold or no_overlap; signature_count,
+best_overlap and minimum_overlap expose the structural threshold. Candidates
+list every remaining English topic with positive signature overlap, sorted by
+score then name/index, with best marking all top-scoring copies. Snapshot-local
+Spanish/English topic indices distinguish duplicate names; they are not stable
+record IDs. The candidate pool excludes prior shared-ID/name matches and stays
+fixed during structural matching. Ties take precedence over the threshold.
+These are structural suggestions, not reviewed correspondences. The existing
+unmapped_topics list and JSON version 2 remain unchanged. Translated cell
+filters can reduce overlap; no normalization or new recovery rule is applied.
+
 This is a candidate finder, not an engine simulation or proof of lost links.
 It reuses topic pairing and approximate speaker compatibility from the collision
 checker, refined with named NPC race, class and faction when every Spanish

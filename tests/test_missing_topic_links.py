@@ -60,6 +60,19 @@ class MissingTopicLinksTests(unittest.TestCase):
     def inspect(self, proposed: bool = True) -> dict[str, Any]:
         return ml.inspect(self.table, [self.src], [self.en], [self.batch] if proposed else [])
 
+    def test_report_exposes_pairing_failures_without_hiding_findings(self) -> None:
+        self.records.extend([
+            dict(type='Dialogue', id='sin pareja', dialogue_type='Topic'),
+            dict(type='DialogueInfo', id='new-es-id', speaker_id='Unique', text='Texto.')])
+        self.write_source()
+        report = self.inspect()
+        self.assertEqual(report['count'], 1)
+        self.assertIn('sin pareja', report['unmapped_topics'])
+        failure = next(f for f in report['pairing_failures'] if f['topic_es'] == 'sin pareja')
+        self.assertEqual(failure['reason'], 'no_overlap')
+        self.assertEqual(failure['signature_count'], 1)
+        self.assertEqual(failure['candidates'], [])
+
     def test_run39_inherited_and_proposed_gap_then_correction(self) -> None:
         for text in ('Mis ancestros élficos.', 'Mi ascendencia élfica.'):
             self.write_batch(text)
@@ -290,8 +303,9 @@ class MissingTopicLinksTests(unittest.TestCase):
         self.inspect()
         self.assertEqual(before, {path: path.read_bytes() for path in self.root.rglob('*') if path.is_file()})
         original = ml.tc.english_ids
-        def change(paths: list[str], signatures: list[tuple]) -> dict[str, list[str]]:
-            result = original(paths, signatures)
+        def change(paths: list[str], signatures: list[ml.align.Topic],
+                   failures: list[dict[str, Any]] | None = None) -> dict[str, list[str]]:
+            result = original(paths, signatures, failures)
             self.en.write_text('[]')
             return result
         with patch.object(ml.tc, 'english_ids', side_effect=change):

@@ -1838,3 +1838,32 @@ tracked audit includes all 72 topics, candidates and decisive snow INFO IDs:
 scratch/20260908-topic-pairing-review.md. No code or translations changed;
 run44 required-check status remains passing and fresh. The unchanged 293-test
 suite was not rerun. Translation queue and completion credit are unchanged.
+
+## 119. Explain advisory pairing failures at the matching decision (2026-09-08)
+
+The existing topic matcher can now collect structural refusal evidence while
+returning the same pairs. The diagnostic exposes this as additive JSON v2
+pairing_failures alongside unchanged unmapped_topics: reason, signature count,
+threshold, best overlap and every positive-overlap remaining English candidate.
+Snapshot-local indices distinguish duplicate topic copies; they do not create
+stable identities or establish reviewed correspondence. Ties are reported before
+threshold failures. The candidate pool remains fixed during structural matching.
+
+Using the original decision point avoids maintaining a second heuristic in the
+diagnostic. english_ids now calls pair_topics directly, omitting unused INFO
+fallback work while retaining the same topic pairs and identical-name fallback.
+Only failures for live names with no origin are exposed. No matching recovery,
+cell normalization, translation change or blocking rule is introduced.
+
+All 298 tests pass, including five new behavioral tests for translated-cell
+mismatches, ambiguity and duplicate copies, the fixed candidate pool, empty
+signatures and report integration. The input-drift fixture accepts the new
+optional evidence argument and still verifies refusal. Run44 reproduces the
+72-topic audit (68 ties, two below threshold, two without overlap); its findings
+and unmapped list are identical to the preceding report. Run39 retains the
+single real ancestros elfos defect. Evidence: tmp/topic-pairing-tests.log and
+tmp/topic-pairing-run{39,44}.json. Next evaluate validated cell correspondence
+with provenance and ambiguity handling; do not assume all gaps share that cause.
+
+All required checks pass in tmp/checks/topic-pairing-diagnostics1/: zero lint
+name/prose, type, spelling and variety findings; all four plugins build.
