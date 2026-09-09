@@ -37,7 +37,9 @@ Usage:
         race, class, faction and cell, the Dialogue topic the entry lives
         under and its dialogue_type; for Book the item name. "meta.topic"
         is also part of the record's identity -- see `apply` -- so an item
-        keeps it.
+        keeps it. "meta.quest_state" carries the record's quest state, so
+        that both halves can tell a quest name, whose text the engine never
+        hyperlinks (protect.links_text), from a journal entry body.
 
         Batches currently support core only. Extraction refuses non-core
         alignment rows and marks items with core layer and scope. Apply
@@ -384,6 +386,9 @@ def meta_for(rec, topic, topic_type, copies):
         dtype = topic_type or (rec.get("data") or {}).get("dialogue_type")
         if dtype:
             meta["dialogue_type"] = dtype
+        # A quest name is never hyperlinked, so `apply` has to know one.
+        if rec.get("quest_state"):
+            meta["quest_state"] = rec["quest_state"]
     elif rec.get("type") == "Book":
         if rec.get("name"):
             meta["name"] = rec["name"]
@@ -471,7 +476,9 @@ def extract(args: argparse.Namespace) -> int:
                 "en": en,
                 "es": es,
                 "flags": order_flags(pairs, es, rtype, field, lexicon),
-                "protect": [] if rtype == "Book" else [name for name, _kind in vocab.found(es)],
+                "protect": [name for name, _kind in vocab.found(es)]
+                           if protect.links_text(rtype, meta.get("dialogue_type"),
+                                                 meta.get("quest_state")) else [],
                 "twins": twins_of(rtype, rid, topics[key][0], en, same_en, said),
                 "meta": meta,
             })
@@ -560,9 +567,12 @@ def check_item(item, es, vocab, lexicon):
             warns.append(msg)
 
     # Books are never hyperlinked, and the pronoun "vos" matches the town
-    # Vos: the topic-link check applies to dialogue and scripts only.
+    # Vos; a journal quest name reaches the quest list as a plain string.
+    # The topic-link check applies to the text the engine hyperlinks only.
+    meta = item.get("meta") or {}
     lost_topics = set()
-    if item.get("type") != "Book":
+    if protect.links_text(item.get("type"), meta.get("dialogue_type"),
+                          meta.get("quest_state")):
         lost_topics = vocab.topics_in(es) - vocab.topics_in(es_new)
     if lost_topics:
         fails.append("topic links dropped: " + ", ".join(sorted(lost_topics)))

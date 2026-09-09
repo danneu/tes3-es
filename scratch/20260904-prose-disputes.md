@@ -3219,3 +3219,72 @@ Reviewed by the session model; DECISIONS 132.
 - 3262329890116029295 (bm-quest-63.000.verified.json): writer kept (Muy bien), family form.
 - 195917517164658328 (bm-quest-64.000.verified.json): writer kept (Muy bien), family form.
 - Not disputed but forced: the "bloqueo de hielo" typo link in 1402023692966014298 and 3149821282532121977 (DECISIONS 132(3)).
+
+## Run 50 (bm-journal-01..34)
+
+Reviewed by the session model. Standing rule applied throughout: a `quest_state`
+"Name" record is a quest title and OpenMW never hyperlinks it
+(`JournalViewModelImpl::visitQuestNames` hands `quest.getName()` to the visitor
+verbatim; `KeywordSearch::parseHyperText` runs only in `BaseEntry::ensureLoaded`,
+i.e. over journal entry bodies). A protect failure on a Name record is therefore
+a tool artifact and never a reason to keep a worse title. Journal entry bodies
+*are* hyperlinked, so a drop there needs the entry-54/67(4)/78(1-2)/132(3)
+justification.
+
+Rulings (44 disputes: 16 writer, 25 verifier, 3 third wording).
+
+- 7438123173912264 (bm-journal-01): verifier taken. "Report to X" is "presentarse ante X" (DECISIONS 83(4)); entry 11 separates reporting from handing over the package. Name record, so the "informe" drop is inert.
+- 1262821476179031604, 3204748232344922058 (bm-journal-02): verifier taken, "Nerevarine Zainab". It is the live topic id, the form of all the prose ("te he nombrado Nerevarine Zainab") and of the three sibling tribe titles; "nerevarine"/"zainab" are subsumed by the longer live topic.
+- 3127928103243487359 (bm-journal-03): writer kept, "Nerevarine Erabenimsun" -- the same family rule, now consistent in all four tribes.
+- 933647572259610424 + twins 716918590135366458, 159981863618934408, 137852899188681346 (bm-journal-04): verifier taken, "Adalid y Nerevarine". The topic "Hortator" is DELETED, "adalid y Nerevarine" is live, DECISIONS 46 settled the office word, and the seven bm-journal-03 copies already read this way; the four twins now match.
+- 2740423590741913193 (bm-journal-05): writer kept, "Tengo compañía." The litotes survives and a neutral rendering is free, so the player is not gendered (DECISIONS 74, 75(6)).
+- 10176234811172432621 (bm-journal-06): verifier taken, "Cueva de la Música Escondida". Prose naming a cell follows the cell label (DECISIONS 108, 128(3), 129). 1033027831982432628 moved with it; the `stoneEarthScript` literal is a sweep.
+- 1993326604289994235 (bm-journal-08): verifier taken, "La misionera perdida". Mirisa is FEMALE; the title is the English title; the "perdido" drop is inert on a Name record.
+- 3745298603129423299 (bm-journal-09): verifier taken, "La compensación de una esposa". "Retribution" is the wergild, already glossed "la compensación tradicional de mi pueblo" in 144958241151111345. Body 2798126725583812494 moved with it (mistranslation-born "castigo", DECISIONS 78(2)).
+- 1654427269284534685 (bm-journal-09): verifier taken, "brandy cyrodílico". DECISIONS 76(5) settled this exact conflict in favour of the Alchemy name, with a forced apply.
+- 1655920093103808159 (bm-journal-09): verifier taken, "una cuchilla de plata de rayos". The reward script gives Weapon "silver sparkblade" = "Cuchilla de plata de rayos"; a journal saying "sable" names an item the player never sees (DECISIONS 76(7)).
+- 3119675902988925043 (bm-journal-11): verifier taken, "Piedra del sol". The Activator is "Piedra del sol", stages 40 and 100 of this journal say Piedra, and every sibling stage-10 says Stone: the English "Sun Shrine" is a vanilla copy-paste slip, repaired as in DECISIONS 67(4), not a discrepancy DECISIONS 97 protects.
+- 12503177702101228792 (bm-journal-12): writer kept. Journal log events take the preterite in this run, as runs 30 and 49 already render them; present perfect stays where it reads as a current state.
+- 18283141041521222250, 125291381549234935 (bm-journal-13): verifier taken, "engaño". hircine2Script labels the button "Engaño" and its Say line says "el engaño", and the creature is "Aspecto del engaño de Hircine"; the writer's title cited a creature name that does not exist.
+- 1574229131805620243 + 2801230796371322364, 53312936108712758, 474612695954728279 (bm-journal-14): third wording, "Rito del dador del lobo". The rite hands the player's lycanthropy to a captive and is paired with the "Wolf Ender" scroll, so "benefactor de los lobos" is a confirmed mistranslation. Ten occurrences outside the batch are listed as a sweep.
+- 101261773181824880, 9161317421946423379 (bm-journal-14), 1176578141210311313, 1927960982214711271 (bm-journal-15), 165672964634458268 (bm-journal-17): verifier taken, "Compañía del Imperio del Este". That is the Faction record, the three Ebonheart cells and the topic id, 120 to 16 in src; the standalone "imperio" is subsumed by the longer live topic. Nine untouched siblings in bm-journal-16, -17 and -19 moved with them.
+- 1827510985191291775 (bm-journal-18): verifier taken, "Maté a Seler Favelnim." The writer had converted this one line toward the present perfect against the rest of the batch.
+- 23034305981811017319, 1167619866239024602 (bm-journal-19): verifier taken, "presentarme ante él para recibir cada nueva asignación". "report to him for assignments" invents no document; "informe" entered only through the upstream mistranslation (DECISIONS 78(2), 83(4)).
+- 2426919290113067214 (bm-journal-19): verifier taken, "Me encargaron la tarea de". "ocupado" is an unrelated Tribunal topic that rode in on the upstream's "He ocupado mi tiempo".
+- 3013718702256772531 (bm-journal-20): writer kept, "Anillo de Juicedaw". Juicedaw is an opaque coinage (a bird; cf. the spell "Ulms's Juicedaw's Feather"); "extracto de plumas" is a mistranslation and is listed for a term entry plus a rename sweep rather than propagated into a title.
+- 31813244592924313368 (bm-journal-21): verifier taken, "Casa Hlaalu: Órdenes selladas". The quest body, the pass-6 twin and the live topic id all say "órdenes selladas" (DECISIONS 54(1)).
+- 1716619178239847580 (bm-journal-23): writer kept, "Viejo aleta azul" -- the Creature record's own name field, which the brief tells the writer to copy. The three prose mentions that write "Viejo Aleta Azul" are listed as a sweep.
+- 23481756870716288 (bm-journal-23): writer kept, "El Lord Loco de Leche". GUIDELINES gives a kept English word (Lord, Lady, Armiger) its capital, and all eight corpus occurrences including this quest's own body capitalize "Lord Loco"; the epithet wants a proper-nouns row and one twin sweep.
+- 7891530923761633, 2195331325174726805 (bm-journal-26): writer kept, "Culto Imperial: Recoger pantanera". A bare gerund heading is an anglicism (GUIDELINES "No calques") and every other quest title in this run is an infinitive; the thirteen "Gathering X" siblings in bm-journal-27 were moved to the same shape instead of the reverse.
+- 16416178748054522 (bm-journal-27) and its five Skyrim twins: verifier taken on the capital, "Misión de Skyrim". It is the live topic id, the cell "Ebonheart, Misión de Skyrim", and the form of the Morrowind prose ("La Misión de Skyrim es la embajada diplomática de Skyrim"); prose naming a cell follows the cell label (DECISIONS 108). Needs a proper-nouns row.
+- 815879151430029848 (bm-journal-27) and its two twins: verifier taken, "Misión argoniana" -- same rule, demonym lower case, matching the topic id.
+- 2839229721161495417, 17606254521846523128 (bm-journal-28): third wording, "Escoltar a Tenyeminwe" / "Escoltar a Itermerel". The twins 391754301811126415 and 10795266102166610691 already read this way and the batch titles infinitives; the "escolta" link is inert on a Name record, so the writer's "impossible" was too strong.
+- 17080157391021516430 (bm-journal-28): verifier taken, "Conspiración del Culto de Talos". "Culto de Talos" is the Faction name, a proper-nouns row and the twin's form.
+- 1258023099597219601 (bm-journal-29): writer kept, "Vampiros de Vvardenfell, vol. II". The English journal title already deviates from the book's own name field, and the Spanish deviates the same way rather than stacking two colons.
+- 1950521169921429488 (bm-journal-31): verifier taken, "Maestro en seguridad" -- the twin tg_balmoradefenses already says it and says the same thing.
+- 1431296623012018678 (bm-journal-32): writer kept, "El brandy añejo". "Vintage" brandy is "añejo"; "clásico" is the mistranslation, and the item name, the topic id and three quest bodies are listed as a sweep instead of the title being aligned downward.
+- 1588527564207864389, 7441272272290222117, 16936304271444429156, 7442131402220231153, 195341539540673185 (bm-journal-32): writer kept, "e Ienas Sarandus". RAE leaves both readings open for a foreign "Ie-", and the five existing twins in src already say "e"; the twin rule settles it.
+- 1633422631778917017 (bm-journal-33): writer kept, "Asesinatos misteriosos en Vivec" -- brief rule 4's default postposition, and the headline reads naturally.
+
+Forced applies (`--force`), with the justification for every dropped link:
+
+- bm-journal-01: 7438123173912264 drops "informe" -- Name record, never hyperlinked; the word was mistranslation-born.
+- bm-journal-02: 1262821476179031604, 3204748232344922058 drop "nerevarine" and "zainab" -- both subsumed by the longer live topic "Nerevarine Zainab"; Name records.
+- bm-journal-03: 278059483292225412, 14890321152666612806, 842617421345914450, 3525313401580925556, 4097245082420415776, 237826868295701192, 591023410137704664 drop "nerevarine" -- subsumed by the longer live topic "adalid y Nerevarine"; Name records.
+- bm-journal-04: 933647572259610424, 716918590135366458, 159981863618934408, 137852899188681346 -- same "nerevarine" case.
+- bm-journal-08: 1993326604289994235 drops "perdido" -- Name record; the topic is Moroni Uvelas' unrelated Vvardenfell one.
+- bm-journal-09: 3745298603129423299 drops "castigo" (Name record); 2798126725583812494 drops "castigo" (body, mistranslation-born, DECISIONS 78(2)); 1654427269284534685 drops "cyrodiil" (item-name rule, DECISIONS 76(5)); 1655920093103808159 drops "sable" (item-name rule, DECISIONS 76(7)).
+- bm-journal-11: eight BM_Smugglers entries (19042221730563145, 321316029250097350, 210137019841113107, 32306209071224110298, 1570177423049220108, 88952773453132201, 27418180012111311070, 444514459171601278) drop "anillo" -- the "anillo de contrabando" mistranslation, already settled by DECISIONS 128(1).
+- bm-journal-14: 1574229131805620243, 2801230796371322364, 53312936108712758, 474612695954728279 drop "lobos" -- an accidental common-word link (DECISIONS 54(4)) that cannot outrank a corrected rite name; 9161317421946423379, 101261773181824880 drop "imperio" -- subsumed by the longer live topic "Compañía del Imperio del Este".
+- bm-journal-15: 1176578141210311313, 1927960982214711271 -- same "imperio" case.
+- bm-journal-16: 349764961638819303, 195322458175579177, 17106107891729331026, 8302265732158031513 -- same "imperio" case.
+- bm-journal-17: 165672964634458268, 1702576771230132204 -- same "imperio" case.
+- bm-journal-18: 7845270392860312822, 7163261072862515563, 42791964023437092, 1637724958120414276 drop "imperio" (same case); 31580583735058306 drops "asuntos" and 3004013543270618279 drops "trabajo" (both mistranslation-born, DECISIONS 78(2)); 746210034480621063 drops "bloqueo" (the "block of ice" typo link, DECISIONS 132(3)).
+- bm-journal-19: 21555126021798115612 drops "imperio" (same case); 23034305981811017319 and 1167619866239024602 drop "informe" and 2426919290113067214 drops "ocupado" -- all three mistranslation-born.
+- bm-journal-21: 31813244592924313368 drops "órdenes" -- subsumed by the longer live topic "órdenes selladas"; Name record.
+- bm-journal-24: 248493095769026523 ("esclavos"), 16610107822997720184 ("mensaje"), 21434238772025615652, 6729144310981569, 3047510646238846391 ("fe"), 2017954023036629952 ("anillo") -- every one subsumed by a longer live topic ("rebelión de esclavos", "mensaje codificado", "La Pasión y la Fe", "Anillo de Equidad").
+- bm-journal-26: 19274129591209832383, 19062117927811766 drop "plata" -- the divergent Correccion copy said "Báculo de Plata de la Vergüenza"; harmonizing on the settled item name makes the longer live topic "Bastón de Plata de la Deshonra" match instead.
+- bm-journal-27: six IC8/IC_8 alms titles drop "skyrim" (subsumed by the longer live topic "Misión de Skyrim"); 21843311061057316841 and 1904209741575318205 drop "sable" (glossary form "Espada de hielo del monarca", DECISIONS 76(7)); 68125218163189360, 12070143023023629842, 2909010572690319806 drop "scrib" (subsumed by "jalea de scrib", the ingredient name). All are Name records.
+- bm-journal-28: 2839229721161495417, 17606254521846523128 drop "escolta" and 17080157391021516430 drops "talos" (subsumed by "Culto de Talos") -- Name records.
+- bm-journal-33: 23504557238297089 drops "bastón" (the relic is Weapon crosierstllothis, "Báculo de San Llothis"; the generic staff topic is Garothmuk gro-Muzgub's, speaker test); 121103144889272957 drops "san felms" (subsumed by the longer live topic "Hacha de San Felms").
+- bm-journal-34: 8127151461945432600 drops "vampiros" (subsumed by "cazavampiros"); 149022019173226331 drops "dratha" (subsumed by "maestra Dratha").

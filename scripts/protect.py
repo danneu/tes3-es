@@ -28,6 +28,34 @@ import variety  # noqa: E402
 # Dialogue kinds whose id the engine looks for in running text.
 LINKED_TYPES = {"Topic"}
 
+# Record types whose text the engine draws without parsing hypertext.
+UNLINKED_TYPES = {"Book"}
+
+
+def links_text(record_type, dialogue_type=None, quest_state=None):
+    """True when the engine hyperlinks topic ids inside this text.
+
+    Book text is drawn by the book window, which never parses hypertext, and
+    the pronoun "vos" would match the town Vos in every book.
+
+    A journal quest name is not hyperlinked either. In openmw f4bec414
+    (tag openmw-0.51.0), apps/openmw/mwgui/journalviewmodel.cpp:155
+    `JournalViewModelImpl::visitQuestNames` hands `quest.getName()` to the
+    visitor verbatim, and journalwindow.cpp:606 feeds it to an `MWList` of
+    buttons; `Quest::getName` (apps/openmw/mwdialogue/quest.cpp:35) returns
+    the response of the info whose `mQuestStatus` is `QS_Name`. The only
+    call of `KeywordSearch::parseHyperText` is in
+    journalviewmodel.cpp:108, inside `BaseEntry::ensureLoaded`, over
+    `mEntry->getText()` -- a journal entry's body. So a topic id that a
+    quest title happens to contain never linked, and a title losing one is a
+    checker artifact, never a reason to keep a mistranslation (DECISIONS 133).
+    """
+    if record_type in UNLINKED_TYPES:
+        return False
+    return not (record_type == "DialogueInfo"
+                and dialogue_type == "Journal"
+                and quest_state == "Name")
+
 
 def word_re(term):
     """A whole-word, case-insensitive regex for one phrase."""

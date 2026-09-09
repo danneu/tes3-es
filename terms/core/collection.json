@@ -17222,6 +17222,192 @@
       "limitations": [
         "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
+    },
+    {
+      "id": "wolf-giver.rite",
+      "english": {
+        "canonical": "Wolf Giver",
+        "aliases": [
+          "Rite of the Wolf Giver"
+        ],
+        "inflections": [],
+        "sense": "The Glenmoril Wyrd rite that hands the player's lycanthropy to a captive, paired with the \"Wolf Ender\" scroll; the giver gives the wolf away. The upstream \"benefactor de los lobos\" read it as a patron of wolves. DECISIONS 133."
+      },
+      "spanish": {
+        "preferred": "el dador del lobo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": [
+          "dador del lobo",
+          "Rito del dador del lobo"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wolf Giver",
+          "Rite of the Wolf Giver"
+        ],
+        "forward_spanish_forms": [
+          "el dador del lobo",
+          "dador del lobo"
+        ]
+      },
+      "rationale": "The Glenmoril Wyrd rite that hands the player's lycanthropy to a captive, paired with the \"Wolf Ender\" scroll; the giver gives the wolf away. The upstream \"benefactor de los lobos\" read it as a patron of wolves. DECISIONS 133.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "benefactor de los lobos",
+          "reason": "DECISIONS 133: reverses the rite; the player gives the wolf away."
+        }
+      ],
+      "decision_refs": [
+        133
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "guile.hircine",
+      "english": {
+        "canonical": "Hircine's Aspect of Guile",
+        "aliases": [
+          "Aspect of Guile"
+        ],
+        "inflections": [],
+        "sense": "Hircine's third aspect in the Wild Hunt, keyed on the aspect phrase so generic prose \"guile\" does not match. hircine2Script labels the button \"Engaño\" and its Say line asks about \"el engaño\", so the player presses the word the journal reads. DECISIONS 133."
+      },
+      "spanish": {
+        "preferred": "engaño",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hircine's Aspect of Guile",
+          "Aspect of Guile"
+        ],
+        "forward_spanish_forms": [
+          "engaño"
+        ]
+      },
+      "rationale": "Hircine's third aspect in the Wild Hunt, keyed on the aspect phrase so generic prose \"guile\" does not match. hircine2Script labels the button \"Engaño\" and its Say line asks about \"el engaño\", so the player presses the word the journal reads. DECISIONS 133.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "astucia",
+          "reason": "DECISIONS 133: the script button and Say line say \"engaño\"."
+        }
+      ],
+      "decision_refs": [
+        133
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "vintage-brandy.item",
+      "english": {
+        "canonical": "Vintage Brandy",
+        "aliases": [
+          "vintage brandy"
+        ],
+        "inflections": [],
+        "sense": "The Alchemy record p_vintagecomberrybrandy1 and the topic id; \"vintage\" is aged, not classic. DECISIONS 133."
+      },
+      "spanish": {
+        "preferred": "brandy añejo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Vintage Brandy",
+          "vintage brandy"
+        ],
+        "forward_spanish_forms": [
+          "brandy añejo"
+        ]
+      },
+      "rationale": "The Alchemy record p_vintagecomberrybrandy1 and the topic id; \"vintage\" is aged, not classic. DECISIONS 133.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "brandy clásico",
+          "reason": "DECISIONS 133: mistranslates \"vintage\"."
+        }
+      ],
+      "decision_refs": [
+        133
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "juicedaw-ring.item",
+      "english": {
+        "canonical": "Juicedaw Feather Ring",
+        "aliases": [
+          "juicedaw ring",
+          "Juicedaw Ring"
+        ],
+        "inflections": [],
+        "sense": "The Clothing record \"juicedaw ring\" and the topic id. Juicedaw is an opaque coinage, a bird (cf. the spell \"Ulms's Juicedaw's Feather\"), and stays untranslated. DECISIONS 133."
+      },
+      "spanish": {
+        "preferred": "Anillo de Juicedaw",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Juicedaw Feather Ring",
+          "juicedaw ring",
+          "Juicedaw Ring"
+        ],
+        "forward_spanish_forms": [
+          "Anillo de Juicedaw"
+        ]
+      },
+      "rationale": "The Clothing record \"juicedaw ring\" and the topic id. Juicedaw is an opaque coinage, a bird (cf. the spell \"Ulms's Juicedaw's Feather\"), and stays untranslated. DECISIONS 133.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Anillo de extracto de plumas",
+          "reason": "DECISIONS 133: read juice + daw as a plant extract."
+        }
+      ],
+      "decision_refs": [
+        133
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

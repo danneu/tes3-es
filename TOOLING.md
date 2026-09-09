@@ -813,6 +813,12 @@ Decision: `scripts/protect.py` skips any Dialogue record flagged DELETED when it
 Consequences: one condition in protect.py, one test (tests/test_protect.py); the owner call of STATUS.md closed.
 Status: applied.
 
+## 134. Quest names are not link-bearing (2026-09-09)
+
+Decision: the batch link check (`protect.links_text`, used by `scripts/batch.py` extract and apply) treats journal quest-name records (quest_state Name) like Books: no topic links to protect. OpenMW renders quest names as plain strings (`apps/openmw/mwgui/journalviewmodel.cpp:155` visitQuestNames passes `quest.getName()` straight to the list; the only `parseHyperText` call is line 108 inside `BaseEntry::ensureLoaded`, over entry bodies), checked at references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646 (openmw-0.51.0). Before this, mistranslated titles that happened to contain a topic id forced whole journal units by hand (nine of run 50's twenty forced files, DECISIONS 133(1)).
+Consequences: `links_text` in protect.py, `meta.quest_state` written by extract; five tests in tests/test_protect.py (134 tests pass).
+Status: applied.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,

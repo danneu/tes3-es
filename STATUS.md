@@ -10,11 +10,13 @@ commit as the work. Plain ASCII except Spanish text.
 ## Current position (2026-09-09)
 
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
-(runs 1-30). Bloodmoon quest dialogue is done (runs 31-49). Next is run 50:
-bm-journal-01..34 as a single workflow run, then run 51 for bm-topic,
+(runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
+Next is the game-opening unit (owner request: the CharGen scripts and the
+census-office lines share one voice; batch tmp/batches/opening.000.json,
+brief scratch/20260909-opening-brief.md), then run 51 for bm-topic,
 bm-greeting and bm-persuasion together (29 units). The loop is
 
-    sh scripts/pass6/make_units.sh bm-journal 1 34 2   # extract the run's units
+    sh scripts/pass6/make_units.sh bm-topic 1 23 2   # extract the run's units
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260904-prose-brief.md", what:"...", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
@@ -77,7 +79,8 @@ current counts.
 | 46 | Bloodmoon bm-quest-16 plus one companion; DECISIONS 126 | 1 | 4 | 1 | 0 | e61f83f7 |
 | 47 | Bloodmoon bm-quest-17; DECISIONS 127 | 1 | 28 | 0 | 0 | 52f0236d |
 | 48 | Bloodmoon quests bm-quest-18..41; DECISIONS 128 | 24 | 593 | 54 | 22 | d2da83f9 |
-| 49 | Bloodmoon quests bm-quest-42..65; matanza topic id; DECISIONS 132 | 24 | 615 | 39 | 8 | (next commit fills) |
+| 49 | Bloodmoon quests bm-quest-42..65; matanza topic id; DECISIONS 132 | 24 | 615 | 39 | 8 | bcff5b1a |
+| 50 | Bloodmoon journals bm-journal-01..34; quest-title conventions, ten sweeps, two topic renames; DECISIONS 133, TOOLING 134 | 34 | 1033 | 51 | 44 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -91,12 +94,11 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `scratch/20260904-prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 686. Optional units remaining: 189.
-Next required unit: bm-journal-01.
+Required units remaining: 652. Optional units remaining: 189.
+Next required unit: opening (hand-built), then bm-topic-01.
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| bm-journal | 34 | bm-journal-01 | required |
 | bm-topic | 23 | bm-topic-01 | required |
 | bm-greeting | 5 | bm-greeting-01 | required |
 | bm-persuasion | 1 | bm-persuasion-01 | required |
@@ -111,6 +113,15 @@ Next required unit: bm-journal-01.
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
+- Bloodmoon item pair (DECISIONS 133): Weapon `BM_dagger_wolfgiver` is still
+  "Daga de plata wolfgiver" and the scroll is "Pergamino del Finalizador de
+  Lobos"; name them as a pair with "el dador del lobo" in the item-name pass.
+- Casing (DECISIONS 133(7)): three dialogue mentions and the topic id still
+  read "Viejo Aleta Azul" against the creature's "Viejo aleta azul"; the
+  casing pass settles it.
+- Bloodmoon cell 0098 "Solstheim, Cave of Hidden Music" keeps an English name
+  beside the Spanish cell 0191; check whether it is a vanilla duplicate before
+  renaming.
 - BM_Missionary journal (DECISIONS 127, queued bm-journal-08): title
   El misionero perdido misgenders Mirisa (English 1993326604289994235;
   female NPC mirisa). Review with stage 10's over-a-month absence,
