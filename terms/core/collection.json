@@ -17161,6 +17161,67 @@
       "limitations": [
         "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
+    },
+    {
+      "id": "ash-vampire.creature",
+      "english": {
+        "canonical": "ash vampire",
+        "aliases": [],
+        "inflections": [
+          "ash vampires",
+          "Ash Vampire",
+          "Ash Vampires"
+        ],
+        "sense": "Dagoth Ur's kin; the topic id is the plural \"vampiros de ceniza\" because Spanish cannot link the singular inside the plural. DECISIONS 73, 131."
+      },
+      "spanish": {
+        "preferred": "vampiro de ceniza",
+        "inflections": [
+          "vampiros de ceniza"
+        ],
+        "alternatives": [],
+        "unclassified": [
+          "Vampiro de Ceniza",
+          "Vampiros de Ceniza"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "ash vampire",
+          "ash vampires",
+          "Ash Vampire",
+          "Ash Vampires"
+        ],
+        "forward_spanish_forms": [
+          "vampiro de ceniza",
+          "vampiros de ceniza",
+          "Vampiro de Ceniza",
+          "Vampiros de Ceniza"
+        ]
+      },
+      "rationale": "Dagoth Ur's kin; the topic id is the plural \"vampiros de ceniza\" because Spanish cannot link the singular inside the plural. DECISIONS 73, 131.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "los vampiro de ceniza",
+          "reason": "DECISIONS 131: the invariable plural of the singular-id era reads as a typo."
+        }
+      ],
+      "decision_refs": [
+        131
+      ],
+      "historical_decision_refs": [
+        73
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
+      ]
     }
   ]
 }

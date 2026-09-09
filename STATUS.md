@@ -170,16 +170,7 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 ## Open owner calls
 
-
-
-- Topic id "vampiro de ceniza" is singular; the English prose is always
-  plural, and the English id "ash vampire" links inside "ash vampires",
-  which Spanish cannot do. Recommendation: rename the id to "vampiros de
-  ceniza" with scripts/rename_topic.py and let the ~12 invariable plurals
-  ("los vampiro de ceniza") read naturally; the singular mentions (Dagoth
-  Uthol "el Vampiro de Ceniza", the creature descriptions) would then stop
-  linking unless reworded. Rejected: keeping the singular id and the
-  determiner-only plural, the holding position of DECISIONS 73(4).
+None open.
 
 ## Conventions worth remembering
 
