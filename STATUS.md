@@ -7,7 +7,7 @@ reads first to know where things stand, and the one file subagents are
 expected to edit when they finish or defer something. Update it in the same
 commit as the work. Plain ASCII except Spanish text.
 
-## Current position (2026-09-09)
+## Current position (2026-09-10)
 
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
@@ -29,6 +29,16 @@ one whole record each, 24 per run. The loop is
 
 The "Remaining units" table under "Queue and recorded completions" holds the
 current counts.
+
+Books are parked. Pass 7 ("Flavor and whimsy") started on 2026-09-10 with
+the spell names (run S01, DECISIONS 152) and absorbed the deferred naming
+items (D02, DECISIONS 153). The loop: a brief in `scratch/` (the spells one
+is `scratch/20260909-spells-brief.md`), alphabetical slices reviewed by Opus
+agents, one reconciliation agent for the cross-slice families, then
+`tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
+sets the names, sweeps prose that quotes them, renames topics whose English
+id is the name, and appends the `terms/core` entries. Next: creature names,
+then NPC epithets and titles, artifacts, book titles.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -114,7 +124,9 @@ so the pass is closed. The books remain the required queue.
 | B01 | Books 1-24 of the plan (book-bk_bm_stockcert .. book-sc_frosselnote, Bloodmoon); books brief; month names and Caída de la Escarcha; DECISIONS 143 | 24 | 14 | 9 | 2 | 5822e10f |
 | B02 | Books 25-48 of the plan (book-sc_fur_armor .. book-bookskill_armorer1); Torre Adamantina, Dualidad Hendida, gormanzanas; DECISIONS 144 | 24 | 8 | 15 | 4 | 5a617be7 |
 | L01 | Inverted-mark link audit: 162 (line, topic) pairs in 152 records, `just links` added to the check set; TOOLING 149, DECISIONS 150 | 162 | 10 | 147 | 0 | 21497b80 |
-| D01 | Deferred dialogue items: CharGen correlative, cursed captain renames (desvelo eterno, mi única amiga), N de oro sweep (130), five items closed; DECISIONS 151 | 5 | 2 | 142 | 0 | (next commit fills) |
+| D01 | Deferred dialogue items: CharGen correlative, cursed captain renames (desvelo eterno, mi única amiga), N de oro sweep (130), five items closed; DECISIONS 151 | 5 | 2 | 142 | 0 | 7b0baa18 |
+| S01 | Pass 7 spell names: 858 reviewed in six Opus slices, reconciled by family; 205 names, 256 sweeps, 7 topic renames, 205 terms; DECISIONS 152 | 858 | 653 | 205 | 0 | (next commit fills) |
+| D02 | Deferred naming items: wolfgiver pair, homonym topic ids (3 renamed, 3 kept), Viejo aleta azul, book gold sums; DECISIONS 153 | 5 | 0 | 5 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -143,23 +155,13 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
-- Homonym topic ids (DECISIONS 150): "preparado" (ready to go), "lanza"
-  (Spear), "Habla" (Talk), "tanto" (the Akaviri dagger), "matarme",
-  "preguntas" are ordinary words, so `just links` and `topic-collisions`
-  keep tripping on them; rename in the item-name pass ("listo para partir"
-  is the suggestion for "preparado") through `scripts/rename_topic.py`.
-- Bloodmoon item pair (DECISIONS 133): Weapon `BM_dagger_wolfgiver` is still
-  "Daga de plata wolfgiver" and the scroll is "Pergamino del Finalizador de
-  Lobos"; name them as a pair with "el dador del lobo" in the item-name pass.
-- Casing (DECISIONS 133(7)): three dialogue mentions and the topic id still
-  read "Viejo Aleta Azul" against the creature's "Viejo aleta azul"; the
-  casing pass settles it.
-- Bloodmoon cell 0098 "Solstheim, Cave of Hidden Music" keeps an English name
-  beside the Spanish cell 0191; check whether it is a vanilla duplicate before
-  renaming.
-- Gold sums in books (DECISIONS 60, 151): about 40 "N monedas/piezas de oro"
-  remain in Book text; decide at the books pass whether the book register
-  keeps "monedas".
+- Bloodmoon cell file `src/Espanol - Bloodmoon/23_Cell/0098_Solstheim_Cave_of_Hidden_Music.json`
+  is an empty orphan the English master lacks (DECISIONS 153(5)); the owner
+  deletes it (`git rm`), no rename needed.
+- Scroll "Ondusi's Unhinging" (`sc_ondusisunhinging`, "Pergamino: apertura de
+  Ondusi") and its vendor line stay for the book-title item; the spell
+  "Ondusi's Open Door" is now "Puerta abierta de Ondusi" (DECISIONS 152).
+
 
 - Topic-collision triage (DECISIONS 64): `nix develop -c just
   topic-collisions` lists lines that hyperlink a common-word topic id. Policy:

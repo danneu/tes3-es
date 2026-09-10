@@ -242,7 +242,10 @@ Names where 1:1 is flat and a bolder rendering fits the world.
 - [ ] Artifact and unique item names
 - [ ] Creature names
 - [ ] NPC epithets and titles
-- [ ] Spell names
+- [x] Spell names: 858 reviewed, 205 renamed by family, 7 disease topics
+      renamed, 11 coinages (DECISIONS 152); the deferred naming items
+      (wolfgiver pair, homonym topics, Blue Fin casing, book gold sums)
+      closed with it (DECISIONS 153)
 - [ ] Book titles
 - [ ] Raise the other 15 volumes of the 36 Lessons to the sermon register
       (vosotros / vos reverencial) so all 37 read in one voice; hand-raise
