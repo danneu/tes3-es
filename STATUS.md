@@ -34,13 +34,14 @@ Books are parked. Pass 7 ("Flavor and whimsy") started on 2026-09-10 with
 the spell names (run S01, DECISIONS 152), absorbed the deferred naming
 items (D02, DECISIONS 153) and continued with the creature names (C01,
 DECISIONS 154) and the NPC epithets, bynames and labels (N01, DECISIONS
-155), the artifact and unique item names (I01, DECISIONS 156) and the book titles (B01, DECISIONS 157). The loop: a brief in `scratch/` (the spells one
+155), the artifact and unique item names (I01, DECISIONS 156), the book titles (T01, DECISIONS 157) and the 36 Lessons register (V01, DECISIONS 158). The loop: a brief in `scratch/` (the spells one
 is `scratch/20260909-spells-brief.md`), alphabetical slices reviewed by Opus
 agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
-id is the name, and appends the `terms/core` entries. Next: the 36 Lessons
-register.
+id is the name, and appends the `terms/core` entries. Next: the pass 7
+closing item (every change in `terms/`, `just lint` clean), then the owner
+calls listed under deferred items.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -132,9 +133,10 @@ so the pass is closed. The books remain the required queue.
 | C01 | Pass 7 creature names: 396 reviewed in three Opus slices; 36 names, 146 sweeps, 4 topic renames, 13 held behind the legacy freeze; DECISIONS 154 | 396 | 347 | 36 | 13 | 63417a6b |
 | N01 | Pass 7 NPC epithets, bynames and labels: 392 reviewed in three Opus slices; 120 names, 65 sweeps, 1 topic rename, 85 terms, The Good Beast casing closed; DECISIONS 155 | 392 | 272 | 120 | 0 | f9524839 |
 | I01 | Pass 7 artifact and unique item names: 809 reviewed in four Opus slices; 174 names, 83 sweeps plus hand sweeps, 6 topic renames, 9 held behind the legacy freeze; DECISIONS 156 | 809 | 626 | 174 | 9 | 3ff08a35 |
-| T01 | Pass 7 book titles: 635 reviewed in four Opus slices; 234 names, 96 sweeps plus hand sweeps, 4 topic renames, title lines inside the books, Oblivion swept corpus-wide, 17 rows held behind the legacy freeze; DECISIONS 157 | 635 | 384 | 234 | 17 | (next commit fills) |
+| T01 | Pass 7 book titles: 635 reviewed in four Opus slices; 234 names, 96 sweeps plus hand sweeps, 4 topic renames, title lines inside the books, Oblivion swept corpus-wide, 17 rows held behind the legacy freeze; DECISIONS 157 | 635 | 384 | 234 | 17 | cd9fd6c2 |
 
-Runs 1-8 predate the counts in the run headers; their details are in
+Runs 1-8 
+| V01 | Pass 7 sermon register: the 15 unlisted 36 Lessons read against the English by three Opus writers under a written convention; 7 volumes changed (7 lines), 8 already conformed, all 15 into variety-keep; Barenziah 4 incantation raised by hand, sermon 6 corrected, the two DECISIONS 144 alignments made; DECISIONS 158 | 17 | 10 | 10 | 0 | (next commit fills) |predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
 `scratch/20260904-prose-plan.tsv` (written once by `just prose-report
 --write-plan`); do not regenerate it mid-pass, unit membership would shift.
@@ -204,7 +206,7 @@ entry's status with a new entry (never edit an old one) and removing the row.
   Helseth dinner address, "glorifica" versus "honra", epithets, month
   names, truncated books (earlier book-pass notes in
   `scratch/20260904-book-disputes.md` and `scratch/20260904-book-oneoffs.md`).
-- 36 Lessons in variety-keep.txt (ROADMAP 7 raise): BookSkill_Block5 "Dualidad Sesgada" -> "Dualidad Hendida", BookSkill_Athletics5 "la silla de la misericordia" -> "el asiento de la misericordia" (DECISIONS 144).
+- Sermon 13 (BookSkill_Alteration4) wraps the sermon in straight double quotes where the other 36 volumes use the single quote: a punctuation sweep, not register (DECISIONS 158).
 - Voice units: optional, not planned.
 
 ## Open owner calls

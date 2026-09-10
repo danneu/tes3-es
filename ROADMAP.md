@@ -260,7 +260,9 @@ Names where 1:1 is flat and a bolder rendering fits the world.
 - [x] Book titles: 635 reviewed, 234 renamed by kind and series, 4 topics
       renamed, 17 rows held behind the legacy freeze, Oblivion swept
       corpus-wide (DECISIONS 157)
-- [ ] Raise the other 15 volumes of the 36 Lessons to the sermon register
+- [x] Raise the other 15 volumes of the 36 Lessons to the sermon register
       (vosotros / vos reverencial) so all 37 read in one voice; hand-raise
       the quoted blessing and incantation in The Real Barenziah 1 and 4
+      (7 volumes changed under the written convention, 8 already
+      conformed; Barenziah 4 raised, Barenziah 1 already was; DECISIONS 158)
 - [ ] Each change recorded in `terms/` with decision references; `just lint` clean after
