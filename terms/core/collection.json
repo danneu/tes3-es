@@ -1638,12 +1638,14 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. Variant is the summoned Greater Bonewalker. Plural."
       },
       "spanish": {
-        "preferred": "Muerto viviente",
+        "preferred": "Andahuesos",
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Muerto viviente mayor",
-          "Muertos vivientes"
+          "Andahuesos mayor",
+          "Andahuesos menor",
+          "andahuesos mayores",
+          "andahuesos menores"
         ]
       },
       "matching": {
@@ -1652,15 +1654,32 @@
           "Bonewalker"
         ],
         "forward_spanish_forms": [
-          "Muerto viviente",
-          "Muerto viviente mayor",
-          "Muertos vivientes"
+          "Andahuesos",
+          "Andahuesos mayor",
+          "Andahuesos menor",
+          "andahuesos mayores",
+          "andahuesos menores"
         ]
       },
       "rationale": "Variant is the summoned Greater Bonewalker. Plural.",
-      "provenance": "partial",
-      "rejected": [],
-      "decision_refs": [],
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Muerto viviente",
+          "reason": "DECISIONS 161: the generic Spanish word for undead broke the bestiary line that names bonewalkers against 'zombies' (bk_legionsofthedead) and doubled for plain 'undead' elsewhere."
+        },
+        {
+          "form": "Muerto viviente mayor",
+          "reason": "DECISIONS 161: the Greater rung follows the head word to 'Andahuesos mayor'."
+        },
+        {
+          "form": "Muertos vivientes",
+          "reason": "DECISIONS 161: the coinage is invariable in the plural."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -1670,8 +1689,7 @@
         "Variant is the summoned Greater Bonewalker. Plural."
       ],
       "limitations": [
-        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling.",
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
     },
     {
@@ -3055,12 +3073,12 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. Fur -> Piel (DECISIONS 27); the red and white siblings already said Piel and are the variants."
       },
       "spanish": {
-        "preferred": "Casco de piel coloviano",
+        "preferred": "Casco de piel coloviana",
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Casco de piel rojo coloviano",
-          "Casco de piel blanco coloviano"
+          "Casco de piel coloviana rojo",
+          "Casco de piel coloviana blanco"
         ]
       },
       "matching": {
@@ -3069,16 +3087,30 @@
           "Colovian Fur Helm"
         ],
         "forward_spanish_forms": [
-          "Casco de piel coloviano",
-          "Casco de piel rojo coloviano",
-          "Casco de piel blanco coloviano"
+          "Casco de piel coloviana",
+          "Casco de piel coloviana rojo",
+          "Casco de piel coloviana blanco"
         ]
       },
       "rationale": "Fur -> Piel (DECISIONS 27); the red and white siblings already said Piel and are the variants.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "Casco de piel coloviano",
+          "reason": "DECISIONS 161: the demonym agrees with 'piel' (DECISIONS 27); the masculine form made the helm Colovian and the fur nothing."
+        },
+        {
+          "form": "Casco de piel rojo coloviano",
+          "reason": "DECISIONS 161: the colour was splitting the base name; it belongs at the end."
+        },
+        {
+          "form": "Casco de piel blanco coloviano",
+          "reason": "DECISIONS 161: the colour was splitting the base name; it belongs at the end."
+        }
+      ],
       "decision_refs": [
-        27
+        27,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -4180,10 +4212,13 @@
       "spanish": {
         "preferred": "Aventurero muerto",
         "inflections": [],
-        "alternatives": [],
-        "unclassified": [
-          "Aventurera muerta"
-        ]
+        "alternatives": [
+          {
+            "form": "Aventurera muerta",
+            "reason": "DECISIONS 161: the records carrying the FEMALE flag take the feminine label."
+          }
+        ],
+        "unclassified": []
       },
       "matching": {
         "policy": "legacy-v1",
@@ -4196,11 +4231,12 @@
         ]
       },
       "rationale": "Sentence case since DECISIONS 155; the records with the FEMALE flag say 'Aventurera muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DECISIONS 159).",
-      "provenance": "partial",
+      "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         155,
-        159
+        159,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -4211,8 +4247,7 @@
         "Gendered NPC pair."
       ],
       "limitations": [
-        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling.",
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
     },
     {
@@ -4265,10 +4300,13 @@
       "spanish": {
         "preferred": "Héroe muerto",
         "inflections": [],
-        "alternatives": [],
-        "unclassified": [
-          "Heroína muerta"
-        ]
+        "alternatives": [
+          {
+            "form": "Heroína muerta",
+            "reason": "DECISIONS 161: the records carrying the FEMALE flag take the feminine label."
+          }
+        ],
+        "unclassified": []
       },
       "matching": {
         "policy": "legacy-v1",
@@ -4281,11 +4319,12 @@
         ]
       },
       "rationale": "Sentence case since DECISIONS 155; the records with the FEMALE flag say 'Heroína muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DECISIONS 159).",
-      "provenance": "partial",
+      "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         155,
-        159
+        159,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -4308,8 +4347,7 @@
         "Gendered pair; existing \"Heroina\" lacks its accent, see report."
       ],
       "limitations": [
-        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling.",
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
     },
     {
@@ -4401,10 +4439,13 @@
       "spanish": {
         "preferred": "Contrabandista muerto",
         "inflections": [],
-        "alternatives": [],
-        "unclassified": [
-          "Contrabandista muerta"
-        ]
+        "alternatives": [
+          {
+            "form": "Contrabandista muerta",
+            "reason": "DECISIONS 161: the record carrying the FEMALE flag takes the feminine label."
+          }
+        ],
+        "unclassified": []
       },
       "matching": {
         "policy": "legacy-v1",
@@ -4417,11 +4458,12 @@
         ]
       },
       "rationale": "Sentence case since DECISIONS 155; the record with the FEMALE flag says 'Contrabandista muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DECISIONS 159).",
-      "provenance": "partial",
+      "provenance": "documented",
       "rejected": [],
       "decision_refs": [
         155,
-        159
+        159,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -4432,8 +4474,7 @@
         "Gendered NPC pair."
       ],
       "limitations": [
-        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling.",
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
     },
     {
@@ -5295,7 +5336,7 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. Pairs with Goldbrand -> Marca Dorada; both revisited in pass 5."
       },
       "spanish": {
-        "preferred": "Marca de Elton",
+        "preferred": "Tizona de Elton",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -5306,14 +5347,20 @@
           "Eltonbrand"
         ],
         "forward_spanish_forms": [
-          "Marca de Elton"
+          "Tizona de Elton"
         ]
       },
       "rationale": "Pairs with Goldbrand -> Marca Dorada; both revisited in pass 5.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "Marca de Elton",
+          "reason": "DECISIONS 161: DECISIONS 24 parked Marca pending a truer word; 'brand' is the archaic blade, not a cattle brand, and Tizona is the Spanish legendary sword-word. Pairs with Goldbrand -> Tizona Dorada."
+        }
+      ],
       "decision_refs": [
-        24
+        24,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -5614,13 +5661,13 @@
         "alternatives": [],
         "unclassified": [
           "Rastreadores",
-          "Rastreadora",
           "buscador",
           "buscadora",
           "buscadores",
           "busca",
           "busco",
-          "buscas"
+          "buscas",
+          "buscabestias"
         ]
       },
       "matching": {
@@ -5631,13 +5678,13 @@
         "forward_spanish_forms": [
           "Rastreador",
           "Rastreadores",
-          "Rastreadora",
           "buscador",
           "buscadora",
           "buscadores",
           "busca",
           "busco",
-          "buscas"
+          "buscas",
+          "buscabestias"
         ]
       },
       "rationale": "Blades rank 4, DECISIONS 72; \"inspector\" is the Census and Excise rank 9. The rank label only: a finder of things is a buscador (\"Busca-Bestias\", \"buen buscador\").",
@@ -5646,10 +5693,15 @@
         {
           "form": "Inspector",
           "reason": "DECISIONS 72: belongs to the Census and Excise rank."
+        },
+        {
+          "form": "Busca-Bestias",
+          "reason": "DECISIONS 161: the Reynos scroll takes the verb+noun coinage 'buscabestias' (DECISIONS 33) instead of the capitalized hyphen compound."
         }
       ],
       "decision_refs": [
-        72
+        72,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -5807,7 +5859,7 @@
         "alternatives": [],
         "unclassified": [
           "Virote de fuego",
-          "Virote horrendo de fuego"
+          "Virote horrendo de llamas"
         ]
       },
       "matching": {
@@ -5818,14 +5870,20 @@
         "forward_spanish_forms": [
           "Llamarada",
           "Virote de fuego",
-          "Virote horrendo de fuego"
+          "Virote horrendo de llamas"
         ]
       },
       "rationale": "Spell is Llamarada; the Weapon of the same name is a crossbow bolt (Virote). \"Dire Flamebolt\" puts its adjective inside the phrase.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "Virote horrendo de fuego",
+          "reason": "DECISIONS 161: the Flame family word is 'llamas' on every other rung ('Virote cruel de llamas', 'Flecha horrenda de llamas')."
+        }
+      ],
       "decision_refs": [
-        35
+        35,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -6157,7 +6215,7 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. Matches the other -guard robes (\"de Resistencia: X\")."
       },
       "spanish": {
-        "preferred": "Túnica de resistencia: hielo",
+        "preferred": "Túnica guardahielos",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -6168,13 +6226,20 @@
           "Frostguard Robe"
         ],
         "forward_spanish_forms": [
-          "Túnica de resistencia: hielo"
+          "Túnica guardahielos"
         ]
       },
       "rationale": "Matches the other -guard robes (\"de Resistencia: X\").",
-      "provenance": "partial",
-      "rejected": [],
-      "decision_refs": [],
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Túnica de resistencia: hielo",
+          "reason": "DECISIONS 161: a spell label pasted onto a robe; the -guard robes take the family shape."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -6183,9 +6248,7 @@
       "legacy_notes": [
         "Matches the other -guard robes (\"de Resistencia: X\")."
       ],
-      "limitations": [
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
-      ]
+      "limitations": []
     },
     {
       "id": "gallant.legacy",
@@ -6714,7 +6777,7 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. \"Estigma\" (stigma) misreads brand; Marca pairs with Eltonbrand. A truer rendering is a pass-5 question."
       },
       "spanish": {
-        "preferred": "Marca dorada",
+        "preferred": "Tizona Dorada",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -6725,7 +6788,7 @@
           "Goldbrand"
         ],
         "forward_spanish_forms": [
-          "Marca dorada"
+          "Tizona Dorada"
         ]
       },
       "rationale": "\"Estigma\" (stigma) misreads brand; Marca pairs with Eltonbrand. A truer rendering is a pass-5 question.",
@@ -6734,10 +6797,15 @@
         {
           "form": "Estigma",
           "reason": "DECISIONS 24: stigma is not brand in its archaic blade sense."
+        },
+        {
+          "form": "Marca dorada",
+          "reason": "DECISIONS 161: DECISIONS 24 held Marca Dorada pending a truer rendering of 'brand' as a blade; Tizona shares the firebrand root and suits the flaming golden katana."
         }
       ],
       "decision_refs": [
-        24
+        24,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -8661,12 +8729,10 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. The Morag Tong writ, consistent across 16 records."
       },
       "spanish": {
-        "preferred": "Honorable escrito de ejecución",
+        "preferred": "Mandato honorable de ejecución",
         "inflections": [],
         "alternatives": [],
-        "unclassified": [
-          "Honorables escritos de ejecución"
-        ]
+        "unclassified": []
       },
       "matching": {
         "policy": "legacy-v1",
@@ -8674,14 +8740,24 @@
           "Honorable Writ of Execution"
         ],
         "forward_spanish_forms": [
-          "Honorable escrito de ejecución",
-          "Honorables escritos de ejecución"
+          "Mandato honorable de ejecución"
         ]
       },
       "rationale": "The Morag Tong writ, consistent across 16 records.",
-      "provenance": "partial",
-      "rejected": [],
-      "decision_refs": [],
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Honorable escrito de ejecución",
+          "reason": "DECISIONS 161: the Royal Writ of Execution already said 'Mandato real de ejecución', and a Morag Tong writ is a licence to kill, not a plain escrito."
+        },
+        {
+          "form": "Honorables escritos de ejecución",
+          "reason": "DECISIONS 161: retired with the singular; the plural no longer occurs in src."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -8691,8 +8767,7 @@
         "The Morag Tong writ, consistent across 16 records."
       ],
       "limitations": [
-        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling.",
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
     },
     {
@@ -9530,7 +9605,7 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. English name has a stray trailing space."
       },
       "spanish": {
-        "preferred": "Cojitranco corprus",
+        "preferred": "Tullido corprus",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -9541,13 +9616,20 @@
           "Lame Corprus"
         ],
         "forward_spanish_forms": [
-          "Cojitranco corprus"
+          "Tullido corprus"
         ]
       },
       "rationale": "English name has a stray trailing space.",
-      "provenance": "partial",
-      "rejected": [],
-      "decision_refs": [],
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Cojitranco corprus",
+          "reason": "DECISIONS 161: 'cojitranco' is a rare peninsular colloquialism for a plain English 'lame'; the bestiary's 'deformed, deranged victim' takes the neutral 'tullido', keeping the noun+corprus shape of 'Acechador corprus'."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -9556,9 +9638,7 @@
       "legacy_notes": [
         "English name has a stray trailing space."
       ],
-      "limitations": [
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
-      ]
+      "limitations": []
     },
     {
       "id": "lantern.legacy",
@@ -11091,11 +11171,13 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. The creature name (corpus); \"nix\" is not a Spanish word, the coinage stays. DECISIONS 69."
       },
       "spanish": {
-        "preferred": "Sabueso de la nada",
+        "preferred": "Sabueso nix",
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Sabuesos de la nada"
+          "Sabuesos nix",
+          "Sabueso nix infestado",
+          "sabuesos nix salvajes"
         ]
       },
       "matching": {
@@ -11104,15 +11186,27 @@
           "Nix-Hound"
         ],
         "forward_spanish_forms": [
-          "Sabueso de la nada",
-          "Sabuesos de la nada"
+          "Sabueso nix",
+          "Sabuesos nix",
+          "Sabueso nix infestado",
+          "sabuesos nix salvajes"
         ]
       },
       "rationale": "The creature name (corpus); \"nix\" is not a Spanish word, the coinage stays. DECISIONS 69.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "Sabueso de la nada",
+          "reason": "DECISIONS 161: 'de la nada' reads nix as Latin/German for nothing and invents a meaning the English does not have; every in-game mention treats nix as an opaque species word, so the opaque half stays after the head noun, as Kreshweed -> 'Hierba kresh' (DECISIONS 37)."
+        },
+        {
+          "form": "Sabuesos de la nada",
+          "reason": "DECISIONS 161: retired with the singular."
+        }
+      ],
       "decision_refs": [
-        69
+        69,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -13215,12 +13309,11 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. Keeps the article, like Resist Cold/Frost; prose uses Resistencia. Prose lists drop the article: \"resistir fuego, resistir escarcha\"."
       },
       "spanish": {
-        "preferred": "Resistir el fuego",
+        "preferred": "Resistir fuego",
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Resistencia al fuego",
-          "Resistir fuego"
+          "Resistencia al fuego"
         ]
       },
       "matching": {
@@ -13229,17 +13322,22 @@
           "Resist Fire"
         ],
         "forward_spanish_forms": [
-          "Resistir el fuego",
-          "Resistencia al fuego",
-          "Resistir fuego"
+          "Resistir fuego",
+          "Resistencia al fuego"
         ]
       },
       "rationale": "Held behind the legacy-term freeze: the Spell records say 'Resistir fuego' since DECISIONS 152 (the Resist family drops the article, matching sEffectResistFire); the archived forms stay until the owner lifts the freeze (DECISIONS 159).",
-      "provenance": "partial",
-      "rejected": [],
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Resistir el fuego",
+          "reason": "DECISIONS 161: the Resist family drops the article, matching sEffectResistFire; the Spell records have said 'Resistir fuego' since DECISIONS 152."
+        }
+      ],
       "decision_refs": [
         152,
-        159
+        159,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -13258,8 +13356,7 @@
         "Keeps the article, like Resist Cold and Resist Frost."
       ],
       "limitations": [
-        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling.",
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
       ]
     },
     {
@@ -15197,7 +15294,7 @@
         "inflections": [],
         "alternatives": [],
         "unclassified": [
-          "Tiro insuperable"
+          "Tiro firme insuperable"
         ]
       },
       "matching": {
@@ -15207,15 +15304,21 @@
         ],
         "forward_spanish_forms": [
           "Luz del sol insuperable",
-          "Tiro insuperable"
+          "Tiro firme insuperable"
         ]
       },
       "rationale": "Held behind the legacy-term freeze: 'Sunlight' is a typo for Sureflight (id 'surpassing sureflight'); the Sureflight family says 'Tiro firme' and the record awaits 'Tiro firme insuperable' when the owner lifts the freeze (DECISIONS 152, 159).",
-      "provenance": "partial",
-      "rejected": [],
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Tiro insuperable",
+          "reason": "DECISIONS 161: the 'surpassing sureflight' record joins the Sureflight family, which says 'Tiro firme' (DECISIONS 152)."
+        }
+      ],
       "decision_refs": [
         152,
-        159
+        159,
+        161
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -15227,8 +15330,7 @@
       ],
       "limitations": [
         "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling.",
-        "Awaiting sense separation: overloaded legacy acceptance is preserved; human qualifications are not enforced by legacy-v1.",
-        "Missing decision provenance: the original note is retained, but no clearly attributable supporting decision was recovered."
+        "Awaiting sense separation: overloaded legacy acceptance is preserved; human qualifications are not enforced by legacy-v1."
       ]
     },
     {
@@ -46993,6 +47095,264 @@
           "status": "deferred"
         }
       ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blighted-nix-hound.creature",
+      "english": {
+        "canonical": "Blighted Nix-Hound",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Sabueso nix infestado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blighted Nix-Hound"
+        ],
+        "forward_spanish_forms": [
+          "Sabueso nix infestado"
+        ]
+      },
+      "rationale": "'Nix' is an opaque lore word, not German/English 'nothing'; the legacy term nix-hound.legacy says so itself ('nix is not a Spanish word, the coinage stays') while its preferred form translates it as 'nada'. Opaque half kept after the head noun, the Kreshweed precedent (DECISIONS 37). Quoted in prose (23), topics 'sabueso de la nada' and 'sabuesos de la nada salvajes'. Plain and Rogue Nix-Hound are in another slice and must follow.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Sabueso de la nada infestado",
+          "reason": "'Nix' is an opaque lore word, not German/English 'nothing'; the legacy term nix-hound.legacy says so itself ('nix is not a Spanish word, the coinage stays') while its preferred form translates it as 'nada'. Opaque half kept after the head noun, the Kreshweed precedent (DECISIONS 37). Quoted in prose (23), topics 'sabueso de la nada' and 'sabuesos de la nada salvajes'. Plain and Rogue Nix-Hound are in another slice and must follow."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bonelord.creature",
+      "english": {
+        "canonical": "Bonelord",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Señor de los huesos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": [
+          "Señores de los huesos"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bonelord"
+        ],
+        "forward_spanish_forms": [
+          "Señor de los huesos",
+          "Señores de los huesos"
+        ]
+      },
+      "rationale": "The Bonewalker/Bonelord/Bonewolf family must share one bone word (brief rule 4); it is 'hueso' everywhere else in the corpus (Bonemold armor, 'Lobo de hueso'). 'Señor esqueleto' also borrows the Skeleton family's head word for a creature the bestiary calls a peculiar revenant of its own (bk_legionsofthedead). Quoted in prose (21).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Señor esqueleto",
+          "reason": "The Bonewalker/Bonelord/Bonewolf family must share one bone word (brief rule 4); it is 'hueso' everywhere else in the corpus (Bonemold armor, 'Lobo de hueso'). 'Señor esqueleto' also borrows the Skeleton family's head word for a creature the bestiary calls a peculiar revenant of its own (bk_legionsofthedead). Quoted in prose (21)."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "red-colovian-fur-helm.armor",
+      "english": {
+        "canonical": "Red Colovian Fur Helm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Armor name."
+      },
+      "spanish": {
+        "preferred": "Casco de piel coloviana rojo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Red Colovian Fur Helm"
+        ],
+        "forward_spanish_forms": [
+          "Casco de piel coloviana rojo"
+        ]
+      },
+      "rationale": "'rojo' was splitting the base name 'Casco de piel coloviano'; the colour belongs at the end. The white helm needs the same fix.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Casco de piel rojo coloviano",
+          "reason": "'rojo' was splitting the base name 'Casco de piel coloviano'; the colour belongs at the end. The white helm needs the same fix."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "white-colovian-fur-helm.armor",
+      "english": {
+        "canonical": "White Colovian Fur Helm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Armor name."
+      },
+      "spanish": {
+        "preferred": "Casco de piel coloviana blanco",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "White Colovian Fur Helm"
+        ],
+        "forward_spanish_forms": [
+          "Casco de piel coloviana blanco"
+        ]
+      },
+      "rationale": "Family with the base and red helms: the fur is Colovian (piel coloviana, as piel nórdica), the colour comes last.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Casco de piel blanco coloviano",
+          "reason": "Family with the base and red helms: the fur is Colovian (piel coloviana, as piel nórdica), the colour comes last."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dire-flamebolt.weapon",
+      "english": {
+        "canonical": "Dire Flamebolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Weapon name."
+      },
+      "spanish": {
+        "preferred": "Virote horrendo de llamas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": [
+          "Anillo horrendo de llamarada"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dire Flamebolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote horrendo de llamas",
+          "Anillo horrendo de llamarada"
+        ]
+      },
+      "rationale": "The Flame family word is 'llamas' on every other member ('Virote cruel de llamas', 'Flecha horrenda de llamas'); 'de fuego' was the only 'fuego'. Held: flamebolt.legacy pins \"Virote horrendo de fuego\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Virote horrendo de fuego",
+          "reason": "The Flame family word is 'llamas' on every other member ('Virote cruel de llamas', 'Flecha horrenda de llamas'); 'de fuego' was the only 'fuego'. Held: flamebolt.legacy pins \"Virote horrendo de fuego\"."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scroll-of-reynos-beast-finder.book",
+      "english": {
+        "canonical": "Scroll of Reynos' Beast Finder",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Book name."
+      },
+      "spanish": {
+        "preferred": "Perg. buscabestias de Reynos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scroll of Reynos' Beast Finder"
+        ],
+        "forward_spanish_forms": [
+          "Perg. buscabestias de Reynos"
+        ]
+      },
+      "rationale": "Effect Detect Animal 40-80; verb+noun coinage (DECISIONS 33), replacing the capitalized hyphen compound. Held: finder.legacy pins Rastreador.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Perg. Busca-Bestias de Reynos",
+          "reason": "Effect Detect Animal 40-80; verb+noun coinage (DECISIONS 33), replacing the capitalized hyphen compound. Held: finder.legacy pins Rastreador."
+        }
+      ],
+      "decision_refs": [
+        161
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     }

@@ -39,8 +39,9 @@ is `scratch/20260909-spells-brief.md`), alphabetical slices reviewed by Opus
 agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
-id is the name, and appends the `terms/core` entries. Pass 7 is complete. Next: the owner calls listed
-under deferred items, then books run 03 when books resume.
+id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). Next: books run 03,
+or the small sweeps under deferred items.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -134,7 +135,8 @@ so the pass is closed. The books remain the required queue.
 | I01 | Pass 7 artifact and unique item names: 809 reviewed in four Opus slices; 174 names, 83 sweeps plus hand sweeps, 6 topic renames, 9 held behind the legacy freeze; DECISIONS 156 | 809 | 626 | 174 | 9 | 3ff08a35 |
 | T01 | Pass 7 book titles: 635 reviewed in four Opus slices; 234 names, 96 sweeps plus hand sweeps, 4 topic renames, title lines inside the books, Oblivion swept corpus-wide, 17 rows held behind the legacy freeze; DECISIONS 157 | 635 | 384 | 234 | 17 | cd9fd6c2 |
 | V01 | Pass 7 sermon register: the 15 unlisted 36 Lessons read against the English by three Opus writers under a written convention; 7 volumes changed (7 lines), 8 already conformed, all 15 into variety-keep; Barenziah 4 incantation raised by hand, sermon 6 corrected, the two DECISIONS 144 alignments made; DECISIONS 158 | 17 | 10 | 10 | 0 | 16cba5a8 |
-| X01 | Pass 7 closing: every renamed English name checked against `terms/core`; 13 terms added (the apply step's skips, the DECISIONS 153 names, the mercy seat), 7 common-word names recorded in the entry only, 5 names annotated behind the legacy freeze, index regenerated; DECISIONS 159 | 25 | 7 | 13 | 5 | (next commit fills) |
+| X01 | Pass 7 closing: every renamed English name checked against `terms/core`; 13 terms added (the apply step's skips, the DECISIONS 153 names, the mercy seat), 7 common-word names recorded in the entry only, 5 names annotated behind the legacy freeze, index regenerated; DECISIONS 159 | 25 | 7 | 13 | 5 | 71314a7b |
+| H01 | Held pass 7 rows applied after the legacy freeze was retired (TOOLING 160): 40 names, 225 sweeps, 8 topic renames, 12 legacy terms retargeted, 8 duplicate terms removed; DECISIONS 161 | 44 | 0 | 44 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -166,17 +168,14 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - Bloodmoon cell file `src/Espanol - Bloodmoon/23_Cell/0098_Solstheim_Cave_of_Hidden_Music.json`
   is an empty orphan the English master lacks (DECISIONS 153(5)); the owner
   deletes it (`git rm`), no rename needed.
-- Legacy-term freeze (DECISIONS 152(5), 154(7)): `tests/test_term_migration.py`
-  pins every migrated `.legacy` term to the migration ledger's forms, so a
-  legacy rendering cannot change. Waiting on it: the Surpassing Sureflight
-  twin ("Tiro insuperable" instead of "Tiro firme insuperable") and the 13
-  creature rows in `tmp/pass7/creatures-held.json` (Bonewalker "Andahuesos"
-  with Greater/Lesser and Bonelord, Nix-Hound "Sabueso nix", Lame Corprus
-  "Tullido corprus"), and the 9 item rows in `tmp/pass7/items-held.json`
-  (Goldbrand "Tizona Dorada" and Eltonbrand "Tizona de Elton", the
-  Frostguard Robe pair "Túnica guardahielos", the three Colovian fur
-  helms "Casco de piel coloviana", Dire Flamebolt "Virote horrendo de llamas"; DECISIONS 156(6)), and the 17 book rows in `tmp/pass7/books-held.json` (the 16 Honorable Writs "Mandato honorable de ejecución" and the Beast Finder scroll; DECISIONS 157(8)). Also frozen (DECISIONS 159(4)): `resist-fire.legacy` (the records already say "Resistir fuego"), `surpassing-sunlight.legacy`, the feminine Dead Adventurer / Dead Hero / Dead Smuggler labels the FEMALE-flagged records carry, and Dire Flamebolt "Virote horrendo de llamas" (`flamebolt.legacy`). Owner call: allow ledger edits with a decision
-  reference, or keep the freeze and drop the held rows.
+- Bare "Writ of execution" in three dialogue lines (DialogueInfo
+  29393297547330578, 29968223914325815, 830813900183335002) says "escrito de
+  ejecución" while the Royal and Honorable writs say "Mandato"; the topic id
+  "escrito" sits in the same lines, so it is a link question for the
+  topic-collision triage (DECISIONS 161).
+- Flamebolt family: the base Flamebolt "Virote de fuego" and Flamearrow
+  "Flecha de fuego" while every Cruel and Dire rung says "de llamas"
+  (DECISIONS 156(2), 161); one family sweep with the `flamebolt.legacy` forms.
 - `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` is
   an English-named duplicate of the Pelagiad trader cell (the Spanish one is
   "Pelagiad, Mebestian Ence: Mercader"), the same orphan class as Bloodmoon

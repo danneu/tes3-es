@@ -1596,3 +1596,15 @@ Rejected: a second core term beside each frozen `.legacy` entry (the same Englis
 Consequences: 13 terms added, 5 legacy terms annotated, 6 exceptions (5 accepted, 1 deferred), `terms/core/collection.json` at 1012 terms; index regenerated; script `tmp/pass7/close_terms.py` (untracked). `just lint` name rows 0 before and after.
 
 Status: applied; the six frozen names wait with the legacy-freeze call.
+
+## 161. The held pass 7 rows applied: the legacy freeze is paid off (2026-09-10)
+
+Context: TOOLING 160 demoted the migration ledger to provenance, so a `.legacy` term now changes under the normal rule. Waiting behind the old freeze were the rows pass 7 reviewed and held: 13 creatures (entry 154(7)), 9 items (entry 156(6)), 17 books (entry 157(8)), and the five names entry 159(5) could only annotate.
+
+Decision: every held row is applied as reviewed, and the legacy term that pinned it takes the new form with the old one in `rejected`: Bonewalker "Andahuesos" (Greater "Andahuesos mayor"), Bonelord "Señor de los huesos", Nix-Hound "Sabueso nix" (Blighted "Sabueso nix infestado"), Lame Corprus "Tullido corprus"; Goldbrand "Tizona Dorada", Eltonbrand "Tizona de Elton", the Frostguard Robe pair "Túnica guardahielos", the three Colovian fur helms "Casco de piel coloviana" (rojo, blanco), Dire Flamebolt "Virote horrendo de llamas"; the 16 Honorable Writs "Mandato honorable de ejecución", the Reynos scroll "Perg. buscabestias de Reynos"; Resist Fire "Resistir fuego" (the records already said it), Surpassing Sunlight "Tiro firme insuperable", and the feminine Dead Adventurer / Dead Hero / Dead Smuggler forms accepted beside the masculine. Prose that quotes the old names is swept; a topic whose id is an old name is renamed through `scripts/rename_topic.py`.
+
+Rejected: keeping any held row under its old form for consistency with the ledger (the ledger is history now); retiring the `.legacy` ids (294 exceptions and the index reference them).
+
+Consequences: 40 record names (13 Creature, 9 Armor/Weapon/Clothing, 17 Book, the Sureflight Spell), 143 field sweeps through `tmp/pass7/apply_names.py` plus 82 through `tmp/pass7/held_prose_sweep.py` (plurals, the Scripts, the GameSetting summon labels, the MagicEffect descriptions, the Correccion overlay copies); 8 topics renamed (Andahuesos, Sabueso nix, Tizona Dorada, andahuesos mayores, señores de los huesos, sabuesos nix salvajes, jauría de sabuesos nix, tullido corprus); 12 `.legacy` terms retargeted through `tmp/pass7/held_terms.py`, the three feminine Dead X forms accepted as alternatives, 8 duplicate core terms removed, rung forms added where a family word sits inside a longer name; 4 words in `spell-allow.txt` (Andahuesos, andahuesos, guardahielos, buscabestias); brief `scratch/20260910-held-rows-brief.md`, report `tmp/pass7/held-apply-report.md`. Noticed, not done: three lines render a bare "Writ of execution" as "escrito de ejecución" beside the topic id "escrito" (a link question, deferred); the base Flamebolt "Virote de fuego" and Flamearrow "Flecha de fuego" stand while every Cruel and Dire rung says "de llamas" (a family call for a later sweep).
+
+Status: applied.
