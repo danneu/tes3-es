@@ -47355,6 +47355,126 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "writ.concept",
+      "english": {
+        "canonical": "Writ",
+        "aliases": [
+          "writ of execution"
+        ],
+        "inflections": [],
+        "sense": "The Morag Tong's licence to kill, and any written order of that kind: an order, not a document. The topic id is 'mandato'."
+      },
+      "spanish": {
+        "preferred": "mandato",
+        "inflections": [
+          "mandatos",
+          "mandato de ejecución"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Writ"
+        ],
+        "forward_spanish_forms": [
+          "mandato"
+        ]
+      },
+      "rationale": "DECISIONS 163: 'escrito' is anything written down and collides with the participle of escribir; the writ books were already named 'Mandato honorable de ejecución' (DECISIONS 161).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "escrito",
+          "reason": "DECISIONS 163: a document, not an order, and the id caught 'ha escrito', 'por escrito', 'nada hay escrito'."
+        }
+      ],
+      "decision_refs": [
+        163
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "writ.concept",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_destruction5",
+          "field": "text",
+          "topic": "",
+          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right (DECISIONS 163).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "writ.concept",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_destruction5_open",
+          "field": "text",
+          "topic": "",
+          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right (DECISIONS 163).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bounty.crime",
+      "english": {
+        "canonical": "bounty",
+        "aliases": [
+          "bounty on her head"
+        ],
+        "inflections": [],
+        "sense": "The price on someone's head in the crime sense: what the player owes, or what a client pays to have someone killed. Not the reward sense of 'bounty' (a gift, a share, the Tribunal's bounty), which stays 'recompensa'."
+      },
+      "spanish": {
+        "preferred": "precio por tu cabeza",
+        "inflections": [
+          "precio a su cabeza",
+          "precio por su cabeza"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "bounty on her head"
+        ],
+        "forward_spanish_forms": [
+          "precio por tu cabeza",
+          "precio a su cabeza"
+        ]
+      },
+      "rationale": "DECISIONS 163: the crime bounty is what the player owes, not a reward; the Pemenie topic reads 'precio a su cabeza' because every line that must link speaks of her in the third person.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "recompensa",
+          "reason": "DECISIONS 163: the reward word; the bounty is what the player owes."
+        }
+      ],
+      "decision_refs": [
+        163
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Not enforced by the matching policy: English \"bounty\" carries the reward sense too (a share, a gift, a bounty hunter, the Tribunal's bounty), which stays \"recompensa\". Sense is decided line by line."
+      ]
     }
   ]
 }

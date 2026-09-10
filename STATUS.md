@@ -40,7 +40,7 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). Next: books run 03,
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). Next: the rest of DECISIONS 163 (magicka, the stray-line rewrites, the gate), then books run 03,
 or the small sweeps under deferred items.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
@@ -136,7 +136,8 @@ so the pass is closed. The books remain the required queue.
 | T01 | Pass 7 book titles: 635 reviewed in four Opus slices; 234 names, 96 sweeps plus hand sweeps, 4 topic renames, title lines inside the books, Oblivion swept corpus-wide, 17 rows held behind the legacy freeze; DECISIONS 157 | 635 | 384 | 234 | 17 | cd9fd6c2 |
 | V01 | Pass 7 sermon register: the 15 unlisted 36 Lessons read against the English by three Opus writers under a written convention; 7 volumes changed (7 lines), 8 already conformed, all 15 into variety-keep; Barenziah 4 incantation raised by hand, sermon 6 corrected, the two DECISIONS 144 alignments made; DECISIONS 158 | 17 | 10 | 10 | 0 | 16cba5a8 |
 | X01 | Pass 7 closing: every renamed English name checked against `terms/core`; 13 terms added (the apply step's skips, the DECISIONS 153 names, the mercy seat), 7 common-word names recorded in the entry only, 5 names annotated behind the legacy freeze, index regenerated; DECISIONS 159 | 25 | 7 | 13 | 5 | 71314a7b |
-| H01 | Held pass 7 rows applied after the legacy freeze was retired (TOOLING 160): 40 names, 225 sweeps, 8 topic renames, 12 legacy terms retargeted, 8 duplicate terms removed; DECISIONS 161 | 44 | 0 | 44 | 0 | (next commit fills) |
+| H01 | Held pass 7 rows applied after the legacy freeze was retired (TOOLING 160): 40 names, 225 sweeps, 8 topic renames, 12 legacy terms retargeted, 8 duplicate terms removed; DECISIONS 161 | 44 | 0 | 44 | 0 | 760e4fbd |
+| C01 | Topic-collision triage, renames: 175 topics triaged (Opus), 23 ids renamed with every English link rewritten to carry the new id (235 records, 188 of them Writ -> mandato), terms writ.concept and bounty.crime; collision report 2819 -> 1943 hits; DECISIONS 163(1) | 235 | 0 | 235 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -165,11 +166,6 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
-- Bare "Writ of execution" in three dialogue lines (DialogueInfo
-  29393297547330578, 29968223914325815, 830813900183335002) says "escrito de
-  ejecución" while the Royal and Honorable writs say "Mandato"; the topic id
-  "escrito" sits in the same lines, so it is a link question for the
-  topic-collision triage (DECISIONS 161).
 - Flamebolt family: the base Flamebolt "Virote de fuego" and Flamearrow
   "Flecha de fuego" while every Cruel and Dire rung says "de llamas"
   (DECISIONS 156(2), 161); one family sweep with the `flamebolt.legacy` forms.
