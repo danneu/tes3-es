@@ -745,8 +745,13 @@ function renderHeader() {
   r1.appendChild(pick);
 
   var prev = el("button", null, "Preview voice");
-  prev.addEventListener("click", function () {
+  prev.addEventListener("click", async function () {
     var v = findVoice(state.form.voice_id);
+    if (!v || !v.preview_url) {
+      /* a freshly cloned voice gets its preview a little after creation; refetch once */
+      try { await loadVoices(true); } catch (e) { toast(errText(e)); return; }
+      v = findVoice(state.form.voice_id);
+    }
     if (!v || !v.preview_url) { toast("no preview for this voice"); return; }
     play(v.preview_url, prev, "Preview voice");
   });
