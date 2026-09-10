@@ -64,7 +64,9 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
+from collections.abc import Iterable
 from typing import TYPE_CHECKING, TypedDict, Any
 
 from aligned import AlignedRow
@@ -75,6 +77,11 @@ if TYPE_CHECKING:
 
 Topic = tuple[str, str, list[tuple[str, str, str, str]]]
 Spare = dict[str, list[tuple[str, str]]]
+
+# What stage 4 of `pair_topics` knows about a topic beyond its `Topic`:
+# the master it belongs to, the cell-insensitive shape of its entries in
+# record order, and the hard tokens of its text. See `topic_meta`.
+TopicMeta = tuple[str, tuple[str, ...], "collections.Counter[str]"]
 
 
 class CandidateRow(TypedDict):
@@ -250,6 +257,113 @@ def index(records):
     return scan([records])[0]
 
 
+# --- stage 4 evidence -----------------------------------------------------
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEF_TOPIC_PAIRS = os.path.join(HERE, "topic-pairs.tsv")
+
+# The filter fields stage 4 compares. `speaker_cell` is deliberately absent:
+# cell names are translated (scripts/rename_cell.py), so "Skaal Village"
+# becomes "Poblado Skaal" and the signature `info_sig` builds diverges on
+# every cell-filtered entry -- which is exactly why the Bloodmoon ambient
+# topics, written per settlement, never reach MIN_TOPIC_OVERLAP. Only
+# whether a cell filter is present is kept. SIG_FIELDS is left alone: it
+# decides the entry pairing inside an already paired topic, and changing it
+# would move the whole alignment.
+PAIR_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
+               "speaker_faction", "player_faction")
+
+# Text that survives translation: proper nouns, %Placeholders and numbers.
+HARD_TOKEN = re.compile(r"%\w+|\b\d+\b|\b[A-Z][a-zA-Z'-]{2,}\b")
+HARD_STOP = frozenset("""The This That You Your They There What When Who And
+But For Not Los Las Una Uno Por Que Con Del Esto Esta Este Ese Esa Sus Como
+Cuando Donde Pero Todo Yes No Ahora Bien Nunca Solo Tal Tan Well Just Now
+Here Some Has Have Are Was Its""".split())
+
+
+def entry_shape(rec) -> str:
+    """When an entry fires, minus anything translation can touch.
+
+    Everything `SIG_FIELDS` holds except the cell name, which is replaced by
+    a bare "does it filter on a cell", plus the disposition and the whole
+    filter list -- the journal and global ids in it are engine identifiers
+    and are the strongest untranslated evidence a topic carries.
+    """
+    data = rec.get("data") or {}
+    return json.dumps([
+        [str(rec.get(f) or "").lower() for f in PAIR_FIELDS],
+        bool(str(rec.get("speaker_cell") or "").strip()),
+        str(data.get("speaker_sex") or "").lower(),
+        data.get("speaker_rank"), data.get("player_rank"),
+        data.get("disposition"), rec.get("filters") or [],
+    ], sort_keys=True)
+
+
+def hard_tokens(text: str) -> collections.Counter[str]:
+    return collections.Counter(t for t in HARD_TOKEN.findall(text or "")
+                               if t not in HARD_STOP)
+
+
+def master_of(path: str) -> str:
+    """The plugin a file belongs to: Morrowind, Tribunal, Bloodmoon, ...
+
+    A Spanish plugin directory is named after the master it translates
+    ("Espanol - Bloodmoon"); an English master is the file's own stem.
+    """
+    parts = os.path.normpath(path).split(os.sep)
+    for i, part in enumerate(parts[:-1]):
+        if part == "src":
+            name = parts[i + 1]
+            return name.split(" - ", 1)[1] if " - " in name else name
+    return os.path.splitext(os.path.basename(path))[0]
+
+
+def topic_meta(files: Iterable[SourceFile]) -> list[TopicMeta]:
+    """One `TopicMeta` per topic `scan` would produce, in the same order.
+
+    Walks the same in-memory record lists, so it costs no extra parsing.
+    """
+    out: list[TopicMeta] = []
+    for path, records in files:
+        master = master_of(path)
+        shapes: list[str] | None = None
+        tokens: collections.Counter[str] | None = None
+        for rec in records:
+            rtype = rec.get("type")
+            if rtype == "Dialogue":
+                shapes, tokens = [], collections.Counter()
+                out.append((master, shapes, tokens))  # tuples are fixed below
+            elif rtype == "DialogueInfo" and shapes is not None and not deleted(rec):
+                shapes.append(entry_shape(rec))
+                tokens.update(hard_tokens(str(rec.get("text") or "")))
+    return [(master, tuple(shapes), tokens) for master, shapes, tokens in out]
+
+
+def read_topic_pairs(path: str | os.PathLike[str] = DEF_TOPIC_PAIRS
+                     ) -> dict[str, str]:
+    """Spanish topic id (lower) -> English topic id (lower), from a TSV.
+
+    The owner's answer to the pairs no rule can decide: two topics with the
+    same speaker, the same journal gate and no shared proper noun are a coin
+    flip, and a guess there would silently give a line the wrong English.
+    Rows are `topic_es<TAB>topic_en<TAB>note`, `#` comments allowed.
+    """
+    out: dict[str, str] = {}
+    if not path or not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8") as stream:
+        for number, raw in enumerate(stream, 1):
+            body = raw.rstrip("\n")
+            if not body.strip() or body.lstrip().startswith("#"):
+                continue
+            parts = body.split("\t")
+            if len(parts) < 3 or not all(p.strip() for p in parts[:3]):
+                raise ValueError(
+                    f"{path}:{number}: need topic_es<TAB>topic_en<TAB>note")
+            out[parts[0].strip().lower()] = parts[1].strip().lower()
+    return out
+
+
 def topic_names(topics):
     """entry id -> the topic id it first occurs under."""
     out = {}
@@ -297,12 +411,82 @@ def topic_score(es_topic, en_topic, shared):
             es_topic[0].lower() == en_topic[0].lower())
 
 
+def forced_pairs(en_topics: list[Topic], es_topics: list[Topic],
+                 overrides: dict[str, str],
+                 en_meta: list[TopicMeta] | None = None,
+                 es_meta: list[TopicMeta] | None = None,
+                 ) -> tuple[list[tuple[int, int]], list[str]]:
+    """(pairs the override file dictates, one message per row it cannot use).
+
+    A topic id names one record per master, not one record: `Advancement` is
+    a Morrowind topic of 164 entries and a Tribunal and a Bloodmoon topic of
+    4 each. A row is therefore resolved inside the Spanish topic's own
+    master, and a row whose English id exists only elsewhere is refused
+    rather than pointed at the wrong record -- claiming the Morrowind
+    `Advancement` for the Tribunal `Avance` would take that topic away from
+    the Spanish `Ascenso`, whose entries the fallback places through it.
+
+    Without `en_meta`/`es_meta` there is no master to compare, so a row is
+    used only when the English id names exactly one record; an id that
+    several masters share is skipped in silence there, because the row is
+    not stale -- the caller simply cannot resolve it.
+    """
+    def key(index: int, topics: list[Topic],
+            meta: list[TopicMeta] | None) -> tuple[str, str]:
+        return (topics[index][0].lower(), meta[index][0] if meta else "")
+
+    en_by: dict[tuple[str, str], list[int]] = {}
+    for j, (tid, dtype, _infos) in enumerate(en_topics):
+        if dtype == "Topic" and tid.strip():
+            en_by.setdefault(key(j, en_topics, en_meta), []).append(j)
+    es_by: dict[str, list[int]] = {}
+    for n, (tid, dtype, _infos) in enumerate(es_topics):
+        if dtype == "Topic" and tid.strip():
+            es_by.setdefault(tid.lower(), []).append(n)
+
+    pairs: list[tuple[int, int]] = []
+    stale: list[str] = []
+    used: set[int] = set()
+    for es_id, en_id in sorted(overrides.items()):
+        rows = es_by.get(es_id, [])
+        if not rows:
+            stale.append(f"{es_id} -> {en_id}: no Spanish topic {es_id!r}")
+            continue
+        for n in rows:
+            master = es_meta[n][0] if es_meta else ""
+            cols = [j for j in en_by.get((en_id, master), []) if j not in used]
+            if not cols:
+                elsewhere = sorted({m for (t, m) in en_by if t == en_id})
+                stale.append(
+                    f"{es_id} -> {en_id}: no English topic {en_id!r} in "
+                    + (f"{master}; it exists in {', '.join(elsewhere)}"
+                       if elsewhere else "any master"))
+                continue
+            if en_meta is None and len(en_by[(en_id, master)]) > 1:
+                continue  # several masters hold the id and none is named
+            used.add(cols[0])
+            pairs.append((n, cols[0]))
+    return pairs, stale
+
+
 def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
-                failures: list[dict[str, Any]] | None = None) -> list[tuple[int, int]]:
+                failures: list[dict[str, Any]] | None = None,
+                en_meta: list[TopicMeta] | None = None,
+                es_meta: list[TopicMeta] | None = None,
+                overrides: dict[str, str] | None = None,
+                ) -> list[tuple[int, int]]:
     """Pair topics; optionally append structural refusals without changing matches.
 
     Candidate indices address the supplied topic snapshots, including copies.
     The pre-structural candidate pool stays fixed throughout stage 3.
+
+    `overrides` (see `read_topic_pairs`) is applied before every stage and
+    is never contradicted: a topic the owner named is out of the running for
+    all four stages. `en_meta`/`es_meta` (see `topic_meta`) switch on stage
+    4, which pairs the renamed topics whose entry ids were all regenerated
+    and whose entries are cell-filtered, where the signature of stage 3
+    cannot see through the translated cell names. Without them the function
+    behaves exactly as before.
     """
     by_entry, by_name = {}, {}
     for i, (tid, dtype, infos) in enumerate(en_topics):
@@ -310,15 +494,30 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
         for iid, _s, _sp, _st in infos:
             by_entry.setdefault(iid, []).append(i)
 
+    # 0. the owner's answers, before anything is guessed.
+    pairs: list[tuple[int, int]] = []
+    done_es: set[int] = set()
+    done_en: set[int] = set()
+    if overrides:
+        pairs, stale = forced_pairs(en_topics, es_topics, overrides,
+                                    en_meta, es_meta)
+        done_es = {n for n, _ in pairs}
+        done_en = {j for _, j in pairs}
+        for message in stale:
+            print(f"topic-pairs: stale row, {message}", file=sys.stderr)
+
     # 1. shared entry ids, matched one-to-one: the best-scoring pair is
     # taken first, and neither of its two topics can be claimed again.
-    pairs, rest = [], []
+    rest = []
     cands, most_voted = [], {}
     for n, topic in enumerate(es_topics):
+        if n in done_es:
+            continue
         votes = collections.Counter()
         for iid, _s, _sp, _st in topic[2]:
             for i in by_entry.get(iid, ()):
-                votes[i] += 1
+                if i not in done_en:
+                    votes[i] += 1
         if not votes:
             rest.append(n)
             continue
@@ -326,7 +525,7 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
         for i, shared in votes.items():
             cands.append((topic_score(topic, en_topics[i], shared), n, i))
     cands.sort(key=lambda c: (c[0], -c[1], -c[2]), reverse=True)
-    used_es, used_en = set(), set()
+    used_es, used_en = set(done_es), set(done_en)
     for _score, n, i in cands:
         if n in used_es or i in used_en:
             continue
@@ -340,12 +539,14 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
     rest2 = []
     for n in rest:  # 2. same topic id and kind
         topic = es_topics[n]
-        cand = by_name.get((topic[0].lower(), topic[1]), [])
+        cand = [i for i in by_name.get((topic[0].lower(), topic[1]), [])
+                if i not in done_en]
         if len(cand) == 1:
             pairs.append((n, cand[0]))
         else:
             rest2.append(n)
 
+    refused: list[dict[str, Any]] = []
     taken = {i for _, i in pairs}
     by_sig = {}
     for i, (_, _, infos) in enumerate(en_topics):
@@ -366,21 +567,101 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
                   'tied_candidates' if sum(v == most for v in votes.values()) > 1 else
                   'below_threshold' if most < MIN_TOPIC_OVERLAP * len(sigs) else '')
         if reason:
-            if failures is not None:
-                failures.append(dict(topic_es=topic[0], spanish_topic_index=n,
-                    reason=reason, signature_count=len(sigs), best_overlap=most,
-                    minimum_overlap=MIN_TOPIC_OVERLAP * len(sigs),
-                    candidates=[dict(topic_en=en_topics[i][0], english_topic_index=i,
-                                     overlap=count, best=count == most)
-                                for i, count in sorted(votes.items(),
-                                    key=lambda item: (-item[1], en_topics[item[0]][0].lower(), item[0]))]))
+            refused.append(dict(topic_es=topic[0], spanish_topic_index=n,
+                reason=reason, signature_count=len(sigs), best_overlap=most,
+                minimum_overlap=MIN_TOPIC_OVERLAP * len(sigs),
+                candidates=[dict(topic_en=en_topics[i][0], english_topic_index=i,
+                                 overlap=count, best=count == most)
+                            for i, count in sorted(votes.items(),
+                                key=lambda item: (-item[1], en_topics[item[0]][0].lower(), item[0]))]))
             continue
         pairs.append((n, votes.most_common(1)[0][0]))
+
+    # 4. the renamed topics stage 3 cannot see: same master, same entry
+    # count, the same cell-insensitive filter sequence, and where that still
+    # names more than one English topic, the hard tokens of the text.
+    if en_meta and es_meta:
+        pairs.extend(pair_by_shape(en_topics, es_topics, en_meta, es_meta,
+                                   {i for _, i in pairs}, refused))
+    if failures is not None:
+        failures.extend(refused)
+    return pairs
+
+
+def pair_by_shape(en_topics: list[Topic], es_topics: list[Topic],
+                  en_meta: list[TopicMeta], es_meta: list[TopicMeta],
+                  taken: set[int], refused: list[dict[str, Any]]
+                  ) -> list[tuple[int, int]]:
+    """Stage 4. Consumes the refusals it resolves and rewrites the rest.
+
+    The pool is the unclaimed English Topics of the same master with the
+    identical `entry_shape` sequence -- a translation adds and removes no
+    entries and cannot touch a filter, so the sequence is an exact
+    fingerprint once the translated cell name is out of it. Where the pool
+    still holds several topics, the hard tokens of the entry texts decide,
+    and only a strictly unique maximum above zero does: `Hrothmund's Barrow`
+    and `recover the amulet` are told apart by the word "Hrothmund", and two
+    topics sharing no proper noun are left to the owner. Assignment then
+    runs to a fixpoint, because an English topic can be claimed once.
+    """
+    en_masters = {en_meta[j][0] for j in range(len(en_topics))}
+    pool: dict[int, list[int]] = {}
+    still: dict[int, dict[str, Any]] = {}
+    for row in refused:
+        n = row["spanish_topic_index"]
+        still[n] = row
+        master, shape, _tokens = es_meta[n]
+        wild = master not in en_masters
+        pool[n] = [j for j in range(len(en_topics))
+                   if j not in taken and en_topics[j][1] == es_topics[n][1]
+                   and (wild or en_meta[j][0] == master)
+                   and en_meta[j][1] == shape]
+
+    pairs: list[tuple[int, int]] = []
+    claimed: set[int] = set()
+    changed = True
+    while changed:
+        changed = False
+        for n in sorted(pool):
+            left = [j for j in pool[n] if j not in claimed]
+            if not left:
+                pool[n] = left
+                continue
+            if len(left) == 1:
+                choice = left[0]
+            else:
+                mine = es_meta[n][2]
+                scored = [(sum((mine & en_meta[j][2]).values()), j) for j in left]
+                best = max(score for score, _ in scored)
+                top = [j for score, j in scored if score == best]
+                if best <= 0 or len(top) != 1:
+                    pool[n] = left
+                    continue
+                choice = top[0]
+            claimed.add(choice)
+            pairs.append((n, choice))
+            pool.pop(n)
+            still.pop(n, None)
+            changed = True
+
+    for n, row in still.items():
+        left = [j for j in pool.get(n, ()) if j not in claimed]
+        mine = es_meta[n][2]
+        row["reason"] = "shape_tied" if left else "shape_no_candidate"
+        row["candidates"] = [
+            dict(topic_en=en_topics[j][0], english_topic_index=j,
+                 overlap=sum((mine & en_meta[j][2]).values()), best=True)
+            for j in sorted(left, key=lambda j: (en_topics[j][0].lower(), j))]
+    refused[:] = [row for row in refused
+                  if row["spanish_topic_index"] in still]
     return pairs
 
 
 def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
-                      scoped: bool = False) -> tuple[
+                      scoped: bool = False,
+                      en_meta: list[TopicMeta] | None = None,
+                      es_meta: list[TopicMeta] | None = None,
+                      overrides: dict[str, str] | None = None) -> tuple[
                           dict[str | tuple[int, str], str], Spare, dict[int, int]]:
     """({Spanish entry id: English entry id}, {Spanish topic: [(id, speaker)]},
     {Spanish topic index: English topic index}).
@@ -394,7 +675,7 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
     out: dict[str | tuple[int, str], str] = {}
     clash: set[str | tuple[int, str]] = set()
     spare: Spare = {}
-    pairs = pair_topics(en_topics, es_topics)
+    pairs = pair_topics(en_topics, es_topics, None, en_meta, es_meta, overrides)
     for n, i in pairs:
         topic = es_topics[n]
         en_infos = en_topics[i][2]
@@ -409,15 +690,44 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
             if iid not in en_ids:
                 want[s].append(iid)
         taken = set()
+        matched: set[str] = set()
         for s, ids in want.items():
             cand = free.get(s, [])
             if len(cand) != len(ids):
                 continue  # not a clean one-to-one group: leave it unmatched
             taken.update(cand)
+            matched.update(ids)
             for es_id, en_id in zip(ids, cand):
                 key = (n, es_id) if scoped else es_id
                 if out.setdefault(key, en_id) != en_id:
                     clash.add(key)
+        if en_meta and es_meta:
+            # What the signature groups could not place, because `info_sig`
+            # carries the translated cell name: inside a topic that is
+            # already paired, the cell-insensitive shape (`entry_shape`)
+            # groups the rest, and a group pairs in record order only when
+            # the two sides hold the same number of entries -- the same rule
+            # the signature groups use, so a Spanish topic that rewrote only
+            # part of the English one is placed entry by entry and an
+            # ambiguous group is left alone. Only entries with no English at
+            # all take part, so nothing already matched can move.
+            spare_en: dict[str, list[str]] = collections.defaultdict(list)
+            for k, (iid, _s, _sp, _st) in enumerate(en_infos):
+                if iid not in used and iid not in taken:
+                    spare_en[en_meta[i][1][k]].append(iid)
+            spare_es: dict[str, list[str]] = collections.defaultdict(list)
+            for k, (iid, _s, _sp, _st) in enumerate(topic[2]):
+                if iid not in en_ids and iid not in matched:
+                    spare_es[es_meta[n][1][k]].append(iid)
+            for shape, ids in spare_es.items():
+                cand = spare_en.get(shape, [])
+                if len(cand) != len(ids):
+                    continue  # ambiguous: leave the group unmatched
+                for es_id, en_id in zip(ids, cand):
+                    key = (n, es_id) if scoped else es_id
+                    if out.setdefault(key, en_id) != en_id:
+                        clash.add(key)
+                    taken.add(en_id)
         if want:  # entries left over: what a reviewer can choose from
             left = [(iid, sp) for iid, _s, sp, _st in en_infos
                     if iid not in used and iid not in taken]
@@ -469,7 +779,10 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
 
     en, en_topics, en_in = scan(items for _, items in en_files)
     _es, es_topics, _es_in = scan(items for _, items in es_files)
-    fallback, spare, paired = dialogue_fallback(en_topics, es_topics, scoped=True)
+    fallback, spare, paired = dialogue_fallback(
+        en_topics, es_topics, scoped=True,
+        en_meta=topic_meta(en_files), es_meta=topic_meta(es_files),
+        overrides=read_topic_pairs())
     copies = list(provenance.records(es_files))
     fields, effective = provenance.resolve_fields(copies, layer, parent_fields)
 

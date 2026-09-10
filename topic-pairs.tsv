@@ -1,0 +1,29 @@
+# Topic pairings the owner settles by hand, read by scripts/align.py
+# (`pair_topics`) before any of its four stages and never contradicted by
+# them: a topic named here is out of the running everywhere else.
+#
+# The pairing rules place a renamed Spanish topic by its entry ids, its
+# topic id, its entry signatures, and finally by master + entry count +
+# filter sequence + the proper nouns its lines share with the English. What
+# is left is genuinely undecidable -- two topics with the same speaker, the
+# same journal gate and no shared proper noun ("Juego del Cazador" against
+# "Hunter's Game" and "Hunter's plan") -- and a guess there gives a line the
+# wrong English silently. Those go here, one per line, after reading both
+# topics. tmp/triage/unpaired-remaining.md lists the open ones with their
+# candidates and first lines.
+#
+# Columns: topic_es<TAB>topic_en<TAB>note   (`#` comments allowed, note required)
+# A row naming a topic that does not exist is reported on stderr as stale.
+amenaza para nuestra monarquía	threat to our monarchy	Helseth's two lines, decided by reading (tmp/triage/unpaired-remaining.md)
+vernos muertos	see us dead	Helseth's two lines, decided by reading
+armadura a medida	custom armor	Bols Indalen, one line each, decided by reading
+mineral de adamantio	adamantium ore	Bols Indalen, one line each, decided by reading
+biografía	biography	Plitinius Mero, one line each, decided by reading
+Gracias de la Dama	grace of the lady	Plitinius Mero, one line each, decided by reading
+el Poder de los skaal	the power of the Skaal	identical entry texts in both English topics; paired by name
+restaurar el poder de los skaal	restore the power of the Skaal	identical entry texts in both English topics; paired by name
+Juego del Cazador	Hunter's Game	the two lines are the translation
+plan del Cazador	Hunter's plan	the two lines are the translation
+Avance	Advancement	Tribunal record; the plugin rewrote 2 of its 4 entries, the rest matched by id
+Imperial @ley#	Imperial law	Bloodmoon record; the plugin rewrote 1 of its 2 entries
+Risi Melena-Helada	Risi Ice-Mane	11 of 12 entries rewritten, the rest matched by id

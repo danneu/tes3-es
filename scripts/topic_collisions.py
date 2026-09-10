@@ -39,8 +39,9 @@ address the record, so `just ctx DialogueInfo <id>` opens it.
 Exceptions (TSV, `#` comments allowed), default topic-collisions-ok.tsv
 beside glossary.tsv:
     topic_es<TAB>id<TAB>note
-One row per reviewed line the owner accepted. Exceptions that matched
-nothing are counted on stderr, so a stale one shows up.
+One row per reviewed line the owner accepted; an id of "*" is a per-topic
+rule that accepts every line of that topic. Exceptions that matched nothing
+are counted on stderr, so a stale one shows up.
 
 Needs `hunspell` on PATH with the es_ES dictionary reachable (DICPATH), as
 provided by `nix develop`, the same way spell.py does.
@@ -52,6 +53,7 @@ import argparse
 import os
 import re
 import sys
+from collections import Counter
 from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -99,15 +101,19 @@ def compatible(line, resp):
 
 
 def scan_src(dirs):
-    """(topics, lines, es_topics) over src/.
+    """(topics, lines, es_topics, dead) over src/.
 
     topics:    Topic id as written -> [speaker filters of its responses]
     lines:     [(id, topic id, speaker filters, Spanish text)] for every
                spoken DialogueInfo, one entry per plugin copy.
     es_topics: the same dialogue in align.scan's shape, so align's own
                topic pairing can name the English topic.
+    dead:      the indices of es_topics the plugin deletes -- the rename
+               stubs, which are not topics of the built game (see
+               `english_ids`).
     """
     topics, lines, es_topics = {}, [], []
+    dead: set[int] = set()
     for records in align.src_files(dirs):
         cur, kind, sig = None, None, None
         for rec in records:
@@ -117,6 +123,7 @@ def scan_src(dirs):
                 sig = (cur, kind, [])
                 es_topics.append(sig)  # align.scan's shape: deleted ones too
                 if align.deleted(rec):
+                    dead.add(len(es_topics) - 1)
                     # The English topic the Spanish plugin replaced with a
                     # renamed copy: no longer a topic in the built plugin.
                     cur, kind = None, None
@@ -135,35 +142,173 @@ def scan_src(dirs):
                 if kind in LINE_TYPES:
                     lines.append((str(rec.get("id") or ""), cur, who,
                                   str(rec.get("text") or "")))
-    return topics, lines, es_topics
+    return topics, lines, es_topics, dead
 
 
 # --- English --------------------------------------------------------------
 
+def english_topic_index(en_topics: list[align.Topic],
+                        in_topic: dict[tuple[int, str], dict[str, str]]
+                        ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """(entry id (lower) -> English topic ids, English text -> topic ids).
+
+    Both indexes are restricted to Topic dialogue and are used as votes, so
+    each maps to the *set* of topics that hold the evidence: an entry id or
+    a line of text that two topics share proves nothing about either.
+    """
+    by_entry: dict[str, set[str]] = {}
+    by_text: dict[str, set[str]] = {}
+    for i, (tid, dtype, infos) in enumerate(en_topics):
+        if dtype != "Topic" or not tid.strip():
+            continue
+        for iid, _s, _sp, _st in infos:
+            by_entry.setdefault(iid, set()).add(tid.lower())
+            text = (in_topic.get((i, iid)) or {}).get("text", "")
+            if text.strip():
+                by_text.setdefault(align.esc(text), set()).add(tid.lower())
+    return by_entry, by_text
+
+
+def vote_pairs(aligned: str | os.PathLike[str], wanted: set[str],
+               by_entry: dict[str, set[str]], by_text: dict[str, set[str]]
+               ) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """({Spanish topic (lower): English topic (lower)}, {topic: tied names}).
+
+    The vote that pairs a topic whose entry ids were all regenerated. Every
+    aligned DialogueInfo row names its Spanish topic and carries the English
+    text align.py paired it with; whichever English Topic that line belongs
+    to is one vote for "this Spanish topic is that English topic". A row
+    votes only when the evidence names exactly one English topic, by entry
+    id where the id survived translation and by the English text otherwise.
+    The majority wins; a tie pairs nothing and is reported.
+    """
+    votes: dict[str, Counter[str]] = {}
+    for row in read_aligned(aligned, core_only=True):
+        if row.get("type") != "DialogueInfo" or row.get("field") != "text":
+            continue
+        topic = row.get("topic", "").lower()
+        if topic not in wanted:
+            continue
+        cands = by_entry.get(row["id"].lower()) or by_text.get(row["en"]) or set()
+        if len(cands) == 1:
+            votes.setdefault(topic, Counter())[next(iter(cands))] += 1
+    pairs: dict[str, str] = {}
+    ties: dict[str, list[str]] = {}
+    for topic, counted in votes.items():
+        best = max(counted.values())
+        winners = sorted(name for name, n in counted.items() if n == best)
+        if len(winners) == 1:
+            pairs[topic] = winners[0]
+        else:
+            ties[topic] = winners
+    return pairs, ties
+
+
 def english_ids(en_paths: list[str], es_topics: list[align.Topic],
-                failures: list[dict[str, Any]] | None = None) -> dict[str, list[str]]:
+                failures: list[dict[str, Any]] | None = None,
+                dead: set[int] | None = None,
+                aligned: str | os.PathLike[str] | None = None,
+                report: bool = False,
+                overrides: dict[str, str] | None = None) -> dict[str, list[str]]:
     """Spanish topic id (lower) -> all paired English topic names.
 
     align.py already pairs the two dialogue trees -- by shared entry id, by
     topic id, then by structural signature -- because the Spanish plugins
     regenerated ~4000 entry ids. Reusing it keeps one answer in the project
-    for "which English topics share this translated name". A topic it cannot pair falls back to
-    an identical id, which is what a topic named after a place has ("Vas").
+    for "which English topics share this translated name".
+
+    Two corrections sit on top of it:
+
+      * `dead` names the indices of the `DELETED` Dialogue stubs
+        `rename_topic.py` leaves where a topic was renamed. They are not
+        topics of the built game, and offering them to `align.pair_topics`
+        loses the rename: the empty `pilgrimage` stub wins stage 2 (same
+        topic id) against the English `pilgrimage`, so the live
+        `peregrinaje` is left to pair with Bethesda's typo topic
+        `pligrimage`, and both `topic_collisions.py` and `topic_graph.py`
+        then read the graph wrong on either side. Excluding them is not a
+        change of pairing policy: `protect.Vocabulary.add` already refuses
+        the same records (DECISIONS 78(1), 130).
+      * `aligned` turns the remaining unpaired live topics over to
+        `vote_pairs`, which reads the pairing align.py already committed to
+        line by line instead of guessing from signature overlap. That is
+        what places the Bloodmoon topics whose entry ids were all
+        regenerated and whose names were translated, `snow`/`nieve` and
+        `wolves`/`lobos` among them, which `MIN_TOPIC_OVERLAP` never
+        reaches.
+
+      * `overrides` are the owner's `topic-pairs.tsv` rows
+        (`align.read_topic_pairs`), which settle what neither the pairing
+        nor the vote can: two English topics with byte-identical entries,
+        "the power of the Skaal" against "restore the power of the Skaal".
+
+    A topic still unpaired falls back to an identical English id, which is
+    what a topic named after a place has ("Vas"). With `report`, the ties
+    and the live topics left unpaired are counted on stderr.
     """
-    _en, en_topics, _in = align.scan(align.json_files(en_paths))
+    _en, en_topics, in_topic = align.scan(align.json_files(en_paths))
     names: dict[str, str] = {}
     for tid, dtype, _infos in en_topics:
         if dtype == "Topic" and tid.strip():
             names.setdefault(tid.lower(), tid)
+
+    dropped = set(dead or ())
+    live = [n for n in range(len(es_topics)) if n not in dropped]
+    subset = [es_topics[n] for n in live]
     origins: dict[str, dict[str, str]] = {}
-    paired = dict(align.pair_topics(en_topics, es_topics, failures))
-    for i, j in paired.items():
-        es_id, en_id = es_topics[i][0].lower(), en_topics[j][0]
+    # The owner's topic-pairs.tsv rows too: two English topics with
+    # byte-identical entries ("the power of the Skaal" and "restore the
+    # power of the Skaal") are the case `vote_pairs` below cannot decide.
+    for i, j in align.pair_topics(en_topics, subset, failures,
+                                  overrides=overrides):
+        es_id, en_id = subset[i][0].lower(), en_topics[j][0]
         if es_id and en_id:
             origins.setdefault(es_id, {}).setdefault(en_id.lower(), en_id)
-    for tid, dtype, _infos in es_topics:
+
+    # An English topic no Spanish topic claimed, all of whose entries live in
+    # one live Spanish topic, is another name for that topic rather than a
+    # topic the translation dropped. Bethesda shipped the single entry of
+    # "pilgrimage" a second time under the typo "pligrimage": pair_topics is
+    # one-to-one, so the Spanish "peregrinaje" can only win one of the two,
+    # and the other would read as a missing link on every line.
+    owner: dict[str, set[str]] = {}
+    for n in live:
+        tid, dtype, infos = es_topics[n]
+        if dtype != "Topic" or not tid.strip():
+            continue
+        for iid, _s, _sp, _st in infos:
+            owner.setdefault(iid, set()).add(tid.lower())
+    claimed = {name for labels in origins.values() for name in labels}
+    for tid, dtype, infos in en_topics:
+        if dtype != "Topic" or not infos or tid.lower() in claimed:
+            continue
+        owners = [owner.get(iid) for iid, _s, _sp, _st in infos]
+        if all(o and o == owners[0] for o in owners) and len(owners[0]) == 1:
+            origins.setdefault(next(iter(owners[0])), {})[tid.lower()] = tid
+
+    unpaired = {es_topics[n][0].lower() for n in live
+                if es_topics[n][1] == "Topic" and es_topics[n][0].strip()
+                and not origins.get(es_topics[n][0].lower())}
+    ties: dict[str, list[str]] = {}
+    if aligned and unpaired and os.path.exists(aligned):
+        by_entry, by_text = english_topic_index(en_topics, in_topic)
+        voted, ties = vote_pairs(aligned, unpaired, by_entry, by_text)
+        for es_id, en_id in voted.items():
+            origins.setdefault(es_id, {}).setdefault(en_id, names[en_id])
+            unpaired.discard(es_id)
+
+    for n in live:  # a topic that kept its English id needs no pairing
+        tid = es_topics[n][0]
         if not origins.get(tid.lower()) and tid.lower() in names:
             origins[tid.lower()] = {tid.lower(): names[tid.lower()]}
+            unpaired.discard(tid.lower())
+    if report:
+        if ties:
+            print(f"topic-pairing: {len(ties)} topics tied and stayed unpaired: "
+                  + ", ".join(sorted(ties)), file=sys.stderr)
+        if unpaired:
+            print(f"topic-pairing: {len(unpaired)} live topics unpaired: "
+                  + ", ".join(sorted(unpaired)), file=sys.stderr)
     return {topic: sorted(labels.values(), key=str.lower)
             for topic, labels in origins.items()}
 
@@ -201,7 +346,12 @@ def common_words(topics):
 # --- exceptions -----------------------------------------------------------
 
 def read_ok(path):
-    """{(topic (lower), id (lower))} of reviewed, accepted lines."""
+    """{(topic (lower), id (lower))} of reviewed, accepted lines.
+
+    An id of "*" accepts every line of that topic, for a topic whose
+    accidental link the owner has ruled on once and for all; it counts as
+    stale on the same terms as any other row, when it matched nothing.
+    """
     allowed = set()
     if not path or not os.path.exists(path):
         return allowed
@@ -229,8 +379,9 @@ def snippet(text, start, end):
 def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
           ok_path: str) -> tuple[int, int]:
     en_by_key, en_by_id = read_english(aligned)
-    topics, lines, es_topics = scan_src(src_dirs)
-    en_of = english_ids(en_paths, es_topics)
+    topics, lines, es_topics, dead = scan_src(src_dirs)
+    en_of = english_ids(en_paths, es_topics, dead=dead, aligned=aligned,
+                        report=True, overrides=align.read_topic_pairs())
 
     words = common_words(topics)
     print("topic-collisions: %d common-word topics: %s"
@@ -257,8 +408,9 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
             if hit is None:
                 continue
             t_es, t_en, en_patterns, responses = hit
-            if (t_es.lower(), iid.lower()) in allowed:
-                used.add((t_es.lower(), iid.lower()))
+            row_key, rule_key = (t_es.lower(), iid.lower()), (t_es.lower(), "*")
+            if row_key in allowed or rule_key in allowed:
+                used.add(row_key if row_key in allowed else rule_key)
                 continue
             copy_key = (t_es.lower(), iid.lower(), topic.lower(), es,
                         tuple(who[f] for f in SPEAKER_FIELDS))

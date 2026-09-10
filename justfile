@@ -155,6 +155,14 @@ topic-collisions: align
              "{{tmp}}/en/Bloodmoon.json" \
         --out "{{tmp}}/topic-collisions.tsv"
 
+# Exceptions: topic-collisions-ok.tsv (stray), topic-graph-keep.tsv (missing)
+# Report dialogue lines whose links differ from the English; must report 0 missing, 0 stray
+topic-graph: align
+    python3 scripts/topic_graph.py "{{tmp}}/aligned.tsv" src/*/ \
+        --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" \
+             "{{tmp}}/en/Bloodmoon.json" \
+        --out "{{tmp}}/topic-graph.tsv"
+
 clean:
     rm -rf "{{tmp}}" out
 

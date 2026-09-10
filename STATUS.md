@@ -138,7 +138,7 @@ so the pass is closed. The books remain the required queue.
 | X01 | Pass 7 closing: every renamed English name checked against `terms/core`; 13 terms added (the apply step's skips, the DECISIONS 153 names, the mercy seat), 7 common-word names recorded in the entry only, 5 names annotated behind the legacy freeze, index regenerated; DECISIONS 159 | 25 | 7 | 13 | 5 | 71314a7b |
 | H01 | Held pass 7 rows applied after the legacy freeze was retired (TOOLING 160): 40 names, 225 sweeps, 8 topic renames, 12 legacy terms retargeted, 8 duplicate terms removed; DECISIONS 161 | 44 | 0 | 44 | 0 | 760e4fbd |
 | C01 | Topic-collision triage, renames: 175 topics triaged (Opus), 23 ids renamed with every English link rewritten to carry the new id (235 records, 188 of them Writ -> mandato), terms writ.concept and bounty.crime; collision report 2819 -> 1943 hits; DECISIONS 163(1) | 235 | 0 | 235 | 0 | 68f85b3e |
-| C02 | Magicka as a loanword: 177 fields across six record types, the topic magia -> magicka with its links rewritten, 6 terms; collision report 1943 -> 1860; DECISIONS 164 | 177 | 0 | 177 | 0 | (next commit fills) |
+| C02 | Magicka as a loanword: 177 fields across six record types, the topic magia -> magicka with its links rewritten, 6 terms; collision report 1943 -> 1860; DECISIONS 164 | 177 | 0 | 177 | 0 | 5ff1ffcd |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -167,6 +167,9 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
+- `Tumbas de Skaalara` (Bloodmoon, one Korst Wind-Eye line) has no English
+  topic: a Spanish-only addition; decide whether to keep it, and if so pair
+  or delete it (TOOLING 167).
 - Flamebolt family: the base Flamebolt "Virote de fuego" and Flamearrow
   "Flecha de fuego" while every Cruel and Dire rung says "de llamas"
   (DECISIONS 156(2), 161); one family sweep with the `flamebolt.legacy` forms.

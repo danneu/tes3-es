@@ -83,6 +83,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     just variety              # peninsular usages report -> tmp/variety.tsv
     nix develop -c just topic-collisions   # lines that accidentally hyperlink a topic
     just links                # lines where "¿" or "¡" hides a topic link -> tmp/link-marks.tsv
+    just topic-graph          # links the Spanish misses or adds against the English -> tmp/topic-graph.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     just batch-extract tmp/variety.tsv tmp/batches/b.json --chunk 25
                               # a variety-style report -> JSON batches to translate
@@ -183,6 +184,18 @@ player never learns the topic. The check mirrors the engine's walk, ignores
 prefix matches and a Topic response that echoes its own topic, and must
 report 0 lines. Reviewed lines the owner accepts go in `link-keep.tsv`
 (id, topic, note) -> `tmp/link-marks.tsv`.
+
+`topic-graph` checks the whole hyperlink graph: for every aligned dialogue
+line it runs the engine's keyword walk over the English with the English
+topic ids and over the Spanish with the Spanish ids, keeps the links whose
+topic the line's speaker can answer, and reports `missing` (the English
+links a topic the Spanish does not) and `stray` (the reverse). Stray rows
+the owner accepts go in `topic-collisions-ok.tsv`, missing rows in
+`topic-graph-keep.tsv` (topic, id, note; `*` as the id covers a topic whose
+English links a common word in every sense, like "need"). Both counts must
+be 0 (TOOLING 167). The alignment it reads pairs renamed topics in four
+stages, the last by master, entry count and cell-insensitive filter
+sequence; `topic-pairs.tsv` settles by hand the ties no rule can.
 
 `batch-extract` turns a variety-style report into JSON batches: one object per
 flagged field, with the English, the current Spanish, the flags, the speaker
