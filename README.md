@@ -7,12 +7,25 @@ Spanish text can be edited, diffed, and versioned in git, then rebuilt into
 Upstream: "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The
 untouched upstream plugins live in `original/`.
 
+## Spanish voice acting
+
+<!-- voice-progress:start -->
+<progress value="32" max="6447">32 of 6,447 files</progress>
+
+32 / 6,447 English voice files ported to Spanish (0.50%).
+<!-- voice-progress:end -->
+
+The Spanish audio overrides live in `data/Sound/Vo/`; the total covers the
+voice files shipped with Morrowind, Tribunal, and Bloodmoon. Run `just
+voice-progress` after adding audio to regenerate the counts and progress bar.
+
 ## Layout
 
     original/            upstream .esp files, never edited
     data/                upstream art: Bookart/ (Spanish maps) and Textures/
-                         (HD menu and journal buttons); used as an OpenMW data dir.
-                         Also Morrowind.ini, the translated INI (see OpenMW setup)
+                         (HD menu and journal buttons), plus Spanish voice audio
+                         in Sound/Vo/; used as an OpenMW data dir. Also
+                         Morrowind.ini, the translated INI (see OpenMW setup)
     src/<plugin>/        unpacked JSON, one directory per plugin (edit these)
       NN_<Type>.json       one array per record type, in original order
       NN_Cell.json         Cell records with their PathGrid records interleaved

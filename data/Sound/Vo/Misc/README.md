@@ -8,3 +8,5 @@ If regeneration is needed, here are the voices used:
 - CharGenDock1/2/3: Alberto Rodriguez - Serious, Narrative
 - CharGen(Class1,2,3,4,Birth): Socucius Ergalla (custom voice cloned from game files)
 - CharGen {Door1,Door2,Cap1}: Arturo Casares (prob too distinct, oh well)
+- CharGenQA(1,2,3,...,10): "Sococius Ergalla (questions)" (a better custom voice
+  cloned from the original QA mp3 game files)
