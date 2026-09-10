@@ -133,8 +133,14 @@ term-index:
 
 # Report Spanish text that diverges from its field's term scope
 [positional-arguments]
-lint *args: align
+lint *args: align links
     python3 scripts/glossary.py check terms "{{tmp}}/aligned.tsv" "$@"
+
+# Report dialogue lines where "¿" or "¡" hides a topic link (the engine's
+# separators do not include them). Summary on stderr; must report 0 lines.
+links: align
+    python3 scripts/link_marks.py src/*/ --aligned "{{tmp}}/aligned.tsv" \
+        --out "{{tmp}}/link-marks.tsv"
 
 # Rewrite the name fields `lint` reports to the glossary form (pass --dry-run first)
 [positional-arguments]

@@ -82,6 +82,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     nix develop -c just spell # hunspell es_ES report -> tmp/spell.tsv
     just variety              # peninsular usages report -> tmp/variety.tsv
     nix develop -c just topic-collisions   # lines that accidentally hyperlink a topic
+    just links                # lines where "¿" or "¡" hides a topic link -> tmp/link-marks.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     just batch-extract tmp/variety.tsv tmp/batches/b.json --chunk 25
                               # a variety-style report -> JSON batches to translate
@@ -173,6 +174,15 @@ ordinary Spanish word ("Vas", a Dwemer ruin, is also the verb). Only
 single-word ids hunspell es_ES knows are checked, and only in lines whose
 English does not already use the English id, so deliberate links stay quiet.
 Accepted rows go in `topic-collisions-ok.tsv` -> `tmp/topic-collisions.tsv`.
+
+`links` (also run by `just lint`) reports the opposite failure: a topic that
+should link and does not. OpenMW only starts a keyword match at the text
+start or after newline, space, tab, apostrophe, straight quote, "(" or "["
+(TOOLING 142), so "¿Drulene Falen sigue...?" never links the name and the
+player never learns the topic. The check mirrors the engine's walk, ignores
+prefix matches and a Topic response that echoes its own topic, and must
+report 0 lines. Reviewed lines the owner accepts go in `link-keep.tsv`
+(id, topic, note) -> `tmp/link-marks.tsv`.
 
 `batch-extract` turns a variety-style report into JSON batches: one object per
 flagged field, with the English, the current Spanish, the flags, the speaker

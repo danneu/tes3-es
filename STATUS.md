@@ -112,7 +112,8 @@ so the pass is closed. The books remain the required queue.
 | 51 | Bloodmoon topics, greetings, persuasion (bm-topic-01..23, bm-greeting-01..05, bm-persuasion-01); DECISIONS 136 | 29 | 761 | 63 | 7 | 9424536e |
 | 52 | Correccion journals cq-journal-01..44; three item/topic renames; link check mirrors the engine; DECISIONS 141, TOOLING 142 | 44 | 1368 | 62 | 23 | be5c3d82 |
 | B01 | Books 1-24 of the plan (book-bk_bm_stockcert .. book-sc_frosselnote, Bloodmoon); books brief; month names and Caída de la Escarcha; DECISIONS 143 | 24 | 14 | 9 | 2 | 5822e10f |
-| B02 | Books 25-48 of the plan (book-sc_fur_armor .. book-bookskill_armorer1); Torre Adamantina, Dualidad Hendida, gormanzanas; DECISIONS 144 | 24 | 8 | 15 | 4 | (next commit fills) |
+| B02 | Books 25-48 of the plan (book-sc_fur_armor .. book-bookskill_armorer1); Torre Adamantina, Dualidad Hendida, gormanzanas; DECISIONS 144 | 24 | 8 | 15 | 4 | 5a617be7 |
+| L01 | Inverted-mark link audit: 162 (line, topic) pairs in 152 records, `just links` added to the check set; TOOLING 149, DECISIONS 150 | 162 | 10 | 147 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -141,11 +142,11 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
-- Inverted marks break links (TOOLING 142): OpenMW only links a topic that
-  follows one of its seven separators, and "¿"/"¡" are not among them, so
-  "¿Drulene Falen?" does not link. Audit every dialogue line where a live
-  topic id follows an inverted mark directly (the check now reports these as
-  drops when a rewrite creates them) and decide per case whether to reword.
+- Homonym topic ids (DECISIONS 150): "preparado" (ready to go), "lanza"
+  (Spear), "Habla" (Talk), "tanto" (the Akaviri dagger), "matarme",
+  "preguntas" are ordinary words, so `just links` and `topic-collisions`
+  keep tripping on them; rename in the item-name pass ("listo para partir"
+  is the suggestion for "preparado") through `scripts/rename_topic.py`.
 - Prison-ship woman (DECISIONS 135): CharGenWoman1 still reads "Cuanto antes
   te vayas, antes podremos seguir", the peninsular construction; the
   neutral form is "Entre más pronto te vayas, más pronto podremos seguir".

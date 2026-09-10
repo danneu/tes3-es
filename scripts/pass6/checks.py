@@ -19,6 +19,7 @@ COMMANDS: dict[str, list[str]] = {
     'build': ['just', 'build'],
     'spell': ['nix', 'develop', '-c', 'just', 'spell'],
     'variety': ['just', 'variety'],
+    'links': ['just', 'links'],
 }
 
 
@@ -75,6 +76,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'typecheck': ('kind_mismatches', r'^typecheck: (\d+) kind mismatches$'),
         'spell': ('unknown_words', r'^spell: (\d+) unknown words, \d+ occurrences, \d+ accent-only -> .+$'),
         'variety': ('hits', r'^variety: (\d+) hits in \d+ records \(\d+ records skipped\) -> .+$'),
+        'links': ('lines', r'^links: (\d+) lines lose a topic to an inverted mark \(\d+ kept\) -> .+$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)

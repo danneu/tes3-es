@@ -26,7 +26,8 @@ when using it as evidence.
 
     just build                      # src/ -> out/*.esp
     nix develop -c just spell       # must report 0 unknown words
-    just lint                       # glossary divergences; name rows must be 0
+    just lint                       # glossary divergences; name rows must be 0 (runs `just links` first)
+    just links                      # dialogue lines where an inverted mark hides a topic link; must be 0
     just typecheck                  # 0 mismatches
     just variety                    # peninsular usages left (pass 5)
     just en <type> <id>             # the English of a record
@@ -72,5 +73,5 @@ are never edited by a script.
   DECISIONS.md, GUIDELINES.md, README.md or justfile.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
-- Before a commit: `just lint` name rows 0, `just typecheck` 0, `just
+- Before a commit: `just lint` name rows 0 and `just links` 0, `just typecheck` 0, `just
   build`, `just spell` 0. See the commit rule above.

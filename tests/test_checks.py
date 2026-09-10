@@ -33,6 +33,7 @@ class ChecksTests(unittest.TestCase):
             'build': 'built successfully',
             'spell': 'spell: 0 unknown words, 0 occurrences, 0 accent-only -> report.tsv',
             'variety': 'variety: 0 hits in 0 records (0 records skipped) -> report.tsv',
+            'links': 'links: 0 lines lose a topic to an inverted mark (0 kept) -> report.tsv',
         }
 
     def commands(self, exit_codes: dict[str, int] | None = None,
@@ -55,7 +56,7 @@ class ChecksTests(unittest.TestCase):
         receipt, status = self.run_checks()
         self.assertTrue(receipt['passed'])
         self.assertTrue(status['passed'])
-        self.assertEqual(len(receipt['checks']), 5)
+        self.assertEqual(len(receipt['checks']), 6)
         self.assertIn('full diagnostic', (self.out / 'lint.stderr.log').read_text())
         before = (self.out / 'receipt.json').read_bytes()
         with patch.object(checks, 'COMMANDS', self.commands()):
@@ -74,6 +75,7 @@ class ChecksTests(unittest.TestCase):
             'typecheck': 'typecheck: 2 kind mismatches',
             'spell': 'spell: 1 unknown words, 3 occurrences, 0 accent-only -> report.tsv',
             'variety': 'variety: 1 hits in 1 records (0 records skipped) -> report.tsv',
+            'links': 'links: 1 lines lose a topic to an inverted mark (0 kept) -> report.tsv',
         }
         for name, text in failures.items():
             with self.subTest(name=name):
