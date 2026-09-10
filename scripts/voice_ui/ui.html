@@ -181,6 +181,7 @@ a { color: var(--accent); }
     <div id="filters" hidden>
       <input type="search" id="ffilter" placeholder="Search path or text">
       <label class="fld"><input type="checkbox" id="fmissing"> missing Spanish only</label>
+      <label class="fld"><input type="checkbox" id="fspanish"> has Spanish only</label>
       <label class="fld"><input type="checkbox" id="fcands"> has candidates only</label>
       <label class="fld"><input type="checkbox" id="fskipped"> skipped only</label>
       <span class="dur" id="fcount"></span>
@@ -474,7 +475,7 @@ function refreshGroupsSoon() {
 /* ---------- hash router ---------- */
 
 /* The URL carries the selected group and the file-list filters:
-     #/g/<encoded group key>[?q=...&missing=1&cands=1&skipped=1]
+     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1]
    so a refresh or a shared link restores the view. pushState/replaceState do
    not fire hashchange, and applying a hash is done under hashGuard, so the
    router never writes a hash it is in the middle of reading. */
@@ -485,6 +486,7 @@ function currentFilters() {
   return {
     q: document.getElementById("ffilter").value,
     missing: document.getElementById("fmissing").checked,
+    spanish: document.getElementById("fspanish").checked,
     cands: document.getElementById("fcands").checked,
     skipped: document.getElementById("fskipped").checked
   };
@@ -493,6 +495,7 @@ function currentFilters() {
 function setFilterWidgets(f) {
   document.getElementById("ffilter").value = f.q || "";
   document.getElementById("fmissing").checked = !!f.missing;
+  document.getElementById("fspanish").checked = !!f.spanish;
   document.getElementById("fcands").checked = !!f.cands;
   document.getElementById("fskipped").checked = !!f.skipped;
 }
@@ -503,6 +506,7 @@ function buildHash(key, f) {
   var parts = [];
   if (f.q && f.q.trim()) { parts.push("q=" + enc(f.q)); }
   if (f.missing) { parts.push("missing=1"); }
+  if (f.spanish) { parts.push("spanish=1"); }
   if (f.cands) { parts.push("cands=1"); }
   if (f.skipped) { parts.push("skipped=1"); }
   if (parts.length) { h += "?" + parts.join("&"); }
@@ -525,7 +529,7 @@ function parseHash(raw) {
   if (!rest) { return null; }
   var key = decodeOr(rest, null);
   if (!key) { return null; }
-  var f = { q: "", missing: false, cands: false, skipped: false };
+  var f = { q: "", missing: false, spanish: false, cands: false, skipped: false };
   var pairs = qs ? qs.split("&") : [];
   for (var i = 0; i < pairs.length; i++) {
     if (!pairs[i]) { continue; }
@@ -535,6 +539,7 @@ function parseHash(raw) {
     var on = val === "" || val === "1" || val === "true";
     if (name === "q") { f.q = val; }
     else if (name === "missing") { f.missing = on; }
+    else if (name === "spanish") { f.spanish = on; }
     else if (name === "cands") { f.cands = on; }
     else if (name === "skipped") { f.skipped = on; }
   }
@@ -1134,12 +1139,14 @@ function textFor(f) {
 function applyFilters() {
   var q = document.getElementById("ffilter").value.trim().toLowerCase();
   var missing = document.getElementById("fmissing").checked;
+  var onlySpanish = document.getElementById("fspanish").checked;
   var cands = document.getElementById("fcands").checked;
   var onlySkipped = document.getElementById("fskipped").checked;
   var out = [];
   for (var i = 0; i < state.files.length; i++) {
     var f = state.files[i];
     if (missing && f.has_spanish) { continue; }
+    if (onlySpanish && !f.has_spanish) { continue; }
     if (onlySkipped && !f.skipped) { continue; }
     if (cands && !(f.candidates && f.candidates.length)) { continue; }
     if (q) {
@@ -1609,6 +1616,7 @@ function onFilterChange() {
 document.getElementById("gfilter").addEventListener("input", renderGroups);
 document.getElementById("ffilter").addEventListener("input", onFilterChange);
 document.getElementById("fmissing").addEventListener("change", onFilterChange);
+document.getElementById("fspanish").addEventListener("change", onFilterChange);
 document.getElementById("fcands").addEventListener("change", onFilterChange);
 document.getElementById("fskipped").addEventListener("change", onFilterChange);
 
