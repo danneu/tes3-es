@@ -1,0 +1,130 @@
+ControlsPage: "Controles de OpenMW"
+ControlsPageDescription: "Ajustes adicionales de los controles del jugador."
+
+MovementSettings: "Movimiento"
+
+alwaysRun: "Correr siempre"
+alwaysRunDescription: |
+    Si se activa, el personaje corre por defecto; si no, camina por defecto.
+    La tecla Mayús invierte esta opción mientras la mantienes pulsada, y la tecla Bloq Mayús la invierte mientras está "bloqueada".
+
+toggleSneak: "Alternar sigilo"
+toggleSneakDescription: |
+    Esta opción hace que la tecla de sigilo (Ctrl por defecto) active y desactive el sigilo, en vez de tener que mantenerla pulsada para moverte con sigilo.
+    Quien pase mucho tiempo en sigilo encontrará el personaje más fácil de controlar con esta opción activada.
+
+smoothControllerMovement: "Movimiento suave con el mando"
+smoothControllerMovementDescription: |
+   Activa el movimiento suave de la palanca del mando. Hace que la transición de andar a correr sea menos brusca.
+
+TogglePOV_name: "Cambiar vista"
+TogglePOV_description: "Alterna entre la primera y la tercera persona. Mantén pulsado para entrar en el modo de vista previa."
+
+Zoom3rdPerson_name: "Acercar/alejar"
+Zoom3rdPerson_description: "Acerca o aleja la cámara en la vista en tercera persona."
+
+MoveForward_name: "Mover adelante"
+MoveForward_description: "Se anula con Mover atrás."
+
+MoveBackward_name: "Mover atrás"
+MoveBackward_description: "Se anula con Mover adelante."
+
+MoveLeft_name: "Mover a la izquierda"
+MoveLeft_description: "Se anula con Mover a la derecha."
+
+MoveRight_name: "Mover a la derecha"
+MoveRight_description: "Se anula con Mover a la izquierda."
+
+Use_name: "Usar"
+Use_description: "Ataca con un arma o lanza una magia, según la postura actual."
+
+Run_name: "Correr"
+Run_description: "Mantén pulsado para correr o andar, según la opción Correr siempre."
+
+AlwaysRun_name: "Correr siempre"
+AlwaysRun_description: "Activa y desactiva la opción Correr siempre."
+
+Jump_name: "Saltar"
+Jump_description: "Salta siempre que estés en el suelo."
+
+AutoMove_name: "Avance automático"
+AutoMove_description: "Activa y desactiva el avance continuo."
+
+Sneak_name: "Sigilo"
+Sneak_description: "Mantén pulsado para moverte con sigilo si la opción Alternar sigilo está desactivada."
+
+ToggleSneak_name: "Alternar sigilo"
+ToggleSneak_description: "Activa y desactiva el sigilo si la opción Alternar sigilo está activada."
+
+ToggleWeapon_name: "Arma preparada"
+ToggleWeapon_description: "Adopta o abandona la postura de arma."
+
+ToggleSpell_name: "Magia preparada"
+ToggleSpell_description: "Adopta o abandona la postura de magia."
+
+Inventory_name: "Inventario"
+Inventory_description: "Abre el inventario."
+
+Journal_name: "Diario"
+Journal_description: "Abre el diario."
+
+QuickKeysMenu_name: "Menú rápido"
+QuickKeysMenu_description: "Abre el menú de teclas rápidas."
+
+SmoothMoveForward_name: "Mover adelante (suave)"
+SmoothMoveForward_description: "Movimiento hacia adelante ajustado para una transición suave entre andar y correr."
+
+SmoothMoveBackward_name: "Mover atrás (suave)"
+SmoothMoveBackward_description: "Movimiento hacia atrás ajustado para una transición suave entre andar y correr."
+
+SmoothMoveLeft_name: "Mover a la izquierda (suave)"
+SmoothMoveLeft_description: "Movimiento hacia la izquierda ajustado para una transición suave entre andar y correr."
+
+SmoothMoveRight_name: "Mover a la derecha (suave)"
+SmoothMoveRight_description: "Movimiento hacia la derecha ajustado para una transición suave entre andar y correr."
+
+#  Non-dehardcoded actions
+Activate_name: "Acción"
+Activate_description: "Reserva para input.ACTIONS.Activate; la asignación todavía no hace nada"
+Console_name: "Consola"
+Console_description: "Reserva para input.ACTIONS.Console; la asignación todavía no hace nada"
+CycleSpellLeft_name: "Magia anterior"
+CycleSpellLeft_description: "Reserva para input.ACTIONS.CycleSpellLeft; la asignación todavía no hace nada"
+CycleSpellRight_name: "Magia siguiente"
+CycleSpellRight_description: "Reserva para input.ACTIONS.CycleSpellRight; la asignación todavía no hace nada"
+CycleWeaponLeft_name: "Arma anterior"
+CycleWeaponLeft_description: "Reserva para input.ACTIONS.CycleWeaponLeft; la asignación todavía no hace nada"
+CycleWeaponRight_name: "Arma siguiente"
+CycleWeaponRight_description: "Reserva para input.ACTIONS.CycleWeaponRight; la asignación todavía no hace nada"
+GameMenu_name: "Menú del juego"
+GameMenu_description: "Reserva para input.ACTIONS.GameMenu; la asignación todavía no hace nada"
+QuickLoad_name: "Carga rápida"
+QuickLoad_description: "Reserva para input.ACTIONS.QuickLoad; la asignación todavía no hace nada"
+QuickSave_name: "Guardado rápido"
+QuickSave_description: "Reserva para input.ACTIONS.QuickSave; la asignación todavía no hace nada"
+Screenshot_name: "Captura de pantalla"
+Screenshot_description: "Reserva para input.ACTIONS.Screenshot; la asignación todavía no hace nada"
+ToggleDebug_name: "Mostrar u ocultar la depuración"
+ToggleDebug_description: "Reserva para input.ACTIONS.ToggleDebug; la asignación todavía no hace nada"
+ToggleHUD_name: "Mostrar u ocultar el HUD"
+ToggleHUD_description: "Reserva para input.ACTIONS.ToggleHUD; la asignación todavía no hace nada"
+TogglePostProcessorHUD_name: "Mostrar u ocultar el HUD de posprocesado"
+TogglePostProcessorHUD_description: "Reserva para input.ACTIONS.TogglePostProcessorHUD; la asignación todavía no hace nada"
+QuickKey1_name: "Tecla rápida 1"
+QuickKey1_description: "Reserva para input.ACTIONS.QuickKey1; la asignación todavía no hace nada"
+QuickKey2_name: "Tecla rápida 2"
+QuickKey2_description: "Reserva para input.ACTIONS.QuickKey2; la asignación todavía no hace nada"
+QuickKey3_name: "Tecla rápida 3"
+QuickKey3_description: "Reserva para input.ACTIONS.QuickKey3; la asignación todavía no hace nada"
+QuickKey4_name: "Tecla rápida 4"
+QuickKey4_description: "Reserva para input.ACTIONS.QuickKey4; la asignación todavía no hace nada"
+QuickKey5_name: "Tecla rápida 5"
+QuickKey5_description: "Reserva para input.ACTIONS.QuickKey5; la asignación todavía no hace nada"
+QuickKey6_name: "Tecla rápida 6"
+QuickKey6_description: "Reserva para input.ACTIONS.QuickKey6; la asignación todavía no hace nada"
+QuickKey7_name: "Tecla rápida 7"
+QuickKey7_description: "Reserva para input.ACTIONS.QuickKey7; la asignación todavía no hace nada"
+QuickKey8_name: "Tecla rápida 8"
+QuickKey8_description: "Reserva para input.ACTIONS.QuickKey8; la asignación todavía no hace nada"
+QuickKey9_name: "Tecla rápida 9"
+QuickKey9_description: "Reserva para input.ACTIONS.QuickKey9; la asignación todavía no hace nada"

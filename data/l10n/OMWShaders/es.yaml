@@ -1,0 +1,51 @@
+# Post-processing HUD
+
+Abovewater: "Sobre el agua"
+ActiveShaders: "Shaders activos"
+Author: "Autor"
+Description: "Descripción"
+InactiveShaders: "Shaders inactivos"
+InExteriors: "Exteriores"
+InInteriors: "Interiores"
+KeyboardControls: |
+    Controles de teclado:
+
+    Mayús+Flecha derecha > Activar el shader
+    Mayús+Flecha izquierda > Desactivar el shader
+    Mayús+Flecha arriba > Subir el shader
+    Mayús+Flecha abajo > Bajar el shader
+PostProcessHUD: "HUD de posprocesado"
+ResetShader: "Restablecer el shader a su estado por defecto"
+ShaderLocked: "Bloqueado"
+ShaderLockedDescription: "No se puede activar ni mover; lo controla un script de Lua externo"
+ShaderResetUniform: "r"
+Underwater: "Bajo el agua"
+Version: "Versión"
+
+
+# Built-in post-processing shaders
+
+AdjustmentsDescription: "Ajustes de color."
+BloomDescription: "Shader de bloom que hace sus cálculos con luz (aproximadamente) lineal."
+DebugDescription: "Shader de depuración."
+DebugHeaderDepth: "Búfer de profundidad"
+DebugHeaderNormals: "Normales"
+DisplayDepthFactorName: "Factor de color de la profundidad"
+DisplayDepthFactorDescription: "Determina la relación entre el valor de profundidad de un píxel y su color de salida. Los valores altos aclaran la imagen."
+DisplayDepthName: "Visualizar el búfer de profundidad"
+DisplayNormalsName: "Visualizar las normales de la pasada"
+NormalsInWorldSpace: "Mostrar las normales en el espacio del mundo"
+ContrastLevelDescription: "Nivel de contraste."
+ContrastLevelName: "Contraste"
+GammaLevelDescription: "Nivel de gamma."
+GammaLevelName: "Gamma"
+StrengthLevelName: "Intensidad"
+StrengthLevelDescription: "Intensidad del efecto."
+RadiusLevelName: "Radio"
+RadiusLevelDescription: "Radio del efecto."
+SkyFactorLevelName: "Factor del cielo"
+SkyFactorLevelDescription: "Factor multiplicador de la luz que llega directamente del cielo."
+BloomClampLevelName: "Nivel de limitación"
+BloomClampLevelDescription: "Limita los píxeles de bloom más brillantes que este valor al mezclar el bloom con la escena."
+BloomThresholdLevelName: "Umbral"
+BloomThresholdLevelDescription: "Ignora los píxeles cuyo brillo sea inferior a este valor al calcular el desenfoque. No afecta al cielo."

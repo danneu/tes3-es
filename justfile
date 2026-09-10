@@ -83,6 +83,10 @@ find phrase:
 # Directory holding the English Morrowind.esm / Tribunal.esm / Bloodmoon.esm
 export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/ThElderScr3IIMoMorrowindGOTYGOG/Data Files")
 
+# Regenerate README voice-porting progress from the English and Spanish audio.
+voice-progress:
+    python3 scripts/voice_progress.py "$MW_DATA/Sound/Vo" data/Sound/Vo README.md
+
 # Build tmp/aligned.tsv: English vs Spanish text, one row per field
 align:
     mkdir -p "{{tmp}}/en"
@@ -204,7 +208,7 @@ release: build
     rm -rf release/tes3-es release/tes3-es.zip
     mkdir -p release/tes3-es
     cp out/*.esp release/tes3-es/
-    (cd data && git ls-files -z Bookart Sound Textures) \
+    (cd data && git ls-files -z Bookart Sound Textures l10n) \
         | rsync -a --from0 --files-from=- data/ release/tes3-es/
     { \
         echo '# tes3-es: Morrowind en espanol para OpenMW.'; \

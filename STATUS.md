@@ -42,17 +42,15 @@ which win while `gmst overrides l10n` is true, so 329 keys are real work and
 those 127 are copied from the ESP rather than translated. Terms are settled in
 `scratch/20260909-l10n-term-table.md`, the spec in
 `scratch/20260909-l10n-brief.md`, and `just l10n` checks a written file
-(TOOLING 146). OMWMusic and OMWEngine are written; OMWControls (97),
-OMWShaders (39), OMWCamera (36), Calendar (20) and Interface (11) remain, in
-that order of value. Last step of the pass: add `l10n` to the release rsync in
-the justfile, which lists `Bookart Sound Textures` explicitly and would
-otherwise ship without it. The books remain the required queue; this is
-optional work.
+(TOOLING 146). All eight contexts are written (DECISIONS 147) and the release
+recipe now ships `data/l10n`, so the pass is closed except for one screenshot
+and one owner call. The books remain the required queue.
 
 ## Run log
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| ui-l10n-rest | the remaining seven contexts: OMWControls (97), Interface (58), OMWShaders (39), OMWCamera (36), Calendar (35), OMWCombat (9); OMWControls takes Morrowind's own key-binding vocabulary, Calendar the Tamrielic weekdays (DECISIONS 147); `data/l10n` added to the release recipe; l10n 0 errors, 10 accounted-for warnings across 8 files | 6 | | | | |
 | ui-l10n-engine | OMWEngine, all 177 keys: 112 written against the brief, 65 copied from the GameSettings they are mapped to; `Difficulty`/`DifficultyEasy`/`DifficultyHard` map to GameSettings the Spanish Morrowind.esm does not carry, so the menu shows OpenMW's English fallback there (see Open owner calls); l10n 0 errors, 4 expected warnings | 1 | | | | |
 | ui-l10n-tools | `scripts/l10n_check.py` and `just l10n`: key parity, order, duplicates, ICU placeholder and plural identity against the pinned `en.yaml`, GMST-drift and untranslated-line warnings (TOOLING 146); brief in `scratch/20260909-l10n-brief.md`; OMWMusic (5 keys) written as the first unit; 18 new tests, 179 pass, l10n 0 errors | 1 | | | | |
 | ui-l10n-prep | engine UI dialect split decided (DECISIONS 145, TOOLING 146); term table in `scratch/20260909-l10n-term-table.md`; two "vídeo" GameSettings fixed with a lexicon row; variety/spell/typecheck 0, lint name rows 0, build clean | 2 | | 2 | 0 | |
@@ -133,7 +131,6 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
 | books | 531 | book-bookskill_armorer2 | required |
-| ui-l10n | 212 | OMWControls (97 keys) | optional |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -233,9 +230,16 @@ project exists to remove.
 
 The l10n pass has one thing to verify rather than decide: the Video tab's
 combo boxes are a fixed 200px (`openmw_settings_window.layout` lines 283 and
-293) and "Pantalla completa en ventana" is the longest proposed string.
-German ships one as long in the same box, so this wants a screenshot after
-the first draft, not a decision now.
+293) and "Pantalla completa en ventana" is the longest string it now shows.
+German ships one as long in the same box, so this wants a screenshot, not a
+decision.
+
+Also noted, not urgent: nothing in the release sets `preferred locales`, so a
+player installing it picks "español" once from the Language dropdown, which
+now lists it. A `settings.cfg` in `release/tes3-es/` would preset it, but that
+directory is last in the config chain, which makes it OpenMW's *user* settings
+file -- it would be rewritten on exit and would collide with a player's own
+settings. Worth a decision only if the dropdown proves too obscure.
 
 ## Conventions worth remembering
 

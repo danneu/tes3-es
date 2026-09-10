@@ -1,0 +1,71 @@
+Camera: "Cámara de OpenMW"
+settingsPageDescription: "Ajustes de la cámara de OpenMW."
+
+thirdPersonSettings: "Vista en tercera persona"
+
+viewOverShoulder: "Vista sobre el hombro"
+viewOverShoulderDescription: |
+    Controla el modo de vista en tercera persona.
+      No: la vista se centra en la cabeza del personaje. El punto de mira se oculta.
+      Sí: mientras el arma esté envainada, la cámara se sitúa detrás del hombro del personaje y el punto de mira siempre está visible.
+
+shoulderOffsetX: "Desplazamiento horizontal de la vista sobre el hombro"
+shoulderOffsetXDescription: >
+    Desplazamiento horizontal de la vista sobre el hombro.
+    Usa un valor negativo para el hombro izquierdo.
+
+shoulderOffsetY: "Desplazamiento vertical de la vista sobre el hombro"
+shoulderOffsetYDescription: >
+    Desplazamiento vertical de la vista sobre el hombro.
+
+autoSwitchShoulder: "Cambiar de hombro automáticamente"
+autoSwitchShoulderDescription: >
+    Cuando hay obstáculos que acercarían la cámara al personaje del jugador,
+    esta opción hace que la cámara cambie automáticamente al hombro más alejado de los obstáculos.
+
+zoomOutWhenMoveCoef: "Coeficiente de alejamiento al moverse"
+zoomOutWhenMoveCoefDescription: >
+    Aleja la cámara (valor positivo) o la acerca (valor negativo) al personaje del jugador mientras este se mueve.
+    Solo funciona si la vista sobre el hombro está activada. Usa cero para desactivarlo (por defecto: 20.0).
+
+previewIfStandStill: "Vista previa al quedarse quieto"
+previewIfStandStillDescription: >
+    Impide que el personaje del jugador se gire hacia la dirección de la cámara mientras está quieto y con el arma envainada.
+
+deferredPreviewRotation: "Rotación diferida de la vista previa"
+deferredPreviewRotationDescription: |
+    Si se activa, el personaje gira suavemente hacia la dirección de la vista al salir del modo de vista previa o de contemplación.
+    Si se desactiva, gira la cámara en vez del personaje.
+
+ignoreNC: "Ignorar la marca 'Sin colisión'"
+ignoreNCDescription: >
+    Impide que la cámara atraviese los objetos que tienen activada la marca NC (No Collision, sin colisión) en el modelo NIF.
+
+move360: "Movimiento en 360"
+move360Description: >
+    Hace que la dirección del movimiento sea independiente de la dirección de la cámara mientras el arma del personaje
+    esté envainada. Por ejemplo, el personaje mirará a la cámara mientras corre hacia atrás.
+
+move360TurnSpeed: "Velocidad de giro del movimiento en 360"
+move360TurnSpeedDescription: "Multiplicador de la velocidad de giro (por defecto: 5.0)."
+
+slowViewChange: "Cambio de vista suave"
+slowViewChangeDescription: "Hace que la transición de la primera a la tercera persona no sea instantánea."
+
+povAutoSwitch: "Cambio automático a primera persona"
+povAutoSwitchDescription: "Cambia automáticamente a la vista en primera persona si hay un obstáculo justo detrás del jugador."
+
+
+headBobbingSettings: "Balanceo de la cabeza en primera persona"
+
+headBobbing_enabled: "Activado"
+headBobbing_enabledDescription: ""
+
+headBobbing_step: "Longitud base del paso"
+headBobbing_stepDescription: "La longitud de cada paso (por defecto: 90.0)."
+
+headBobbing_height: "Altura del paso"
+headBobbing_heightDescription: "La amplitud del balanceo de la cabeza (por defecto: 3.0)."
+
+headBobbing_roll: "Ángulo máximo de alabeo"
+headBobbing_rollDescription: "El ángulo máximo de alabeo en grados (por defecto: 0.2)."
