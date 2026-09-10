@@ -118,6 +118,30 @@ class CompiledTerm:
     reservations: list[tuple[list[re.Pattern[str]], list[re.Pattern[str]]]]
 
 
+EnglishIndex = dict[str, list[tuple[int, str, re.Pattern[str]]]]
+
+
+@dataclass
+class CompiledScope:
+    terms: list[CompiledTerm]
+    # English forms as (term position, folded form, pattern), keyed by the
+    # form's first word (see first_word): a form's word_re can only match a
+    # text containing that word, so a row's word set selects the few forms
+    # worth searching instead of all of them.
+    by_first_word: EnglishIndex
+    # Positions of terms whose reservations must be checked on every row.
+    reserved: list[int]
+
+
+WORD = re.compile(r"\w+")
+
+
+def first_word(folded_form: str) -> str:
+    """The first run of word characters, which word_re anchors as a whole word."""
+    words = WORD.findall(folded_form)
+    return words[0] if words else ""
+
+
 def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
     return [CompiledTerm(
         resolved,
@@ -128,6 +152,26 @@ def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
           [word_re(form) for form in reservation["required_english_forms"]])
          for reservation in resolved.definition["reservations"]])
         for resolved in store.resolve(scope).values()]
+
+
+def compile_scope(store: Store, scope: str) -> CompiledScope:
+    terms = compile_terms(store, scope)
+    index: EnglishIndex = collections.defaultdict(list)
+    for position, term in enumerate(terms):
+        for form, pattern in term.english:
+            index[first_word(form)].append((position, form, pattern))
+    reserved = [position for position, term in enumerate(terms) if term.reservations]
+    return CompiledScope(terms, dict(index), reserved)
+
+
+def english_matches(scope: CompiledScope, english: str) -> dict[int, set[str]]:
+    """The English forms matching a folded text, keyed by term position."""
+    matched: dict[int, set[str]] = collections.defaultdict(set)
+    for word in set(WORD.findall(english)) | {""}:
+        for position, form, pattern in scope.by_first_word.get(word, ()):
+            if pattern.search(english):
+                matched[position].add(form)
+    return matched
 
 
 def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
@@ -141,7 +185,7 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
             validate_provenance(store, row)
             checked_provenance.add(provenance)
     scopes = {row["scope"] for row in rows} | {"core"}
-    compiled = {scope: compile_terms(store, scope) for scope in sorted(scopes)}
+    compiled = {scope: compile_scope(store, scope) for scope in sorted(scopes)}
     ambiguities = {scope: store.ambiguities(scope) for scope in scopes}
     allowed: dict[ExceptionKey, ExceptionRule] = {}
     # Include exceptions whose scope is absent from this input, so they remain
@@ -177,9 +221,13 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
     for row in rows:
         english, spanish = fold(unescape(row["en"])), fold(unescape(row["es"]))
         ambiguous_forms = ambiguities[row["scope"]]
-        for term in compiled[row["scope"]]:
+        scope = compiled[row["scope"]]
+        matches = english_matches(scope, english)
+        for position in sorted(matches.keys() | set(scope.reserved)):
+            term = scope.terms[position]
             definition = term.resolved.definition
-            matched = [form for form, pattern in term.english if pattern.search(english)]
+            hits = matches.get(position, set())
+            matched = [form for form, _ in term.english if form in hits]
             if matched:
                 ambiguous = all(form in ambiguous_forms for form in matched)
                 if ambiguous or not any(pattern.search(spanish) for pattern in term.spanish):

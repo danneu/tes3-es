@@ -858,6 +858,13 @@ Decision: the archive stays and the freeze goes. The test keeps checking that th
 Consequences: `tests/test_term_migration.py` rewritten (the frozen-comparison test becomes the archive check, docstring updated); no data change in this step. The held pass 7 rows are applied next with their own DECISIONS entry.
 Status: applied.
 
+## 165. `just lint` indexes English forms by first word (2026-09-10)
+
+Context: `just lint` took 2m33s, of which `scripts/glossary.py check` took 145s. `analyze` ran every term's English `word_re` against every aligned row: about 1,040 forms times 45,000 rows, 47 million regex searches, then walked all 1,018 terms per row again for the reservation check.
+Decision: `compile_scope` keeps the compiled terms and adds an index of English forms keyed by the form's first run of word characters. `word_re` anchors a form at word boundaries, so a form can only match a text that contains that first word as a whole word; a row's word set therefore selects the forms worth searching, and the original pattern still decides. The per-row loop visits only the terms that matched or that carry reservations, in term order, so the findings come out in the same order. The matching semantics, `fold` and `word_re` are unchanged.
+Consequences: 880 thousand searches instead of 47 million; the check takes 10s and `just lint` 21s. The `--json` report before and after is byte-identical (2.17 MB) and the 188 tests pass. What is left is regex work on long book rows and the character-level `fold`; the next saving is skipping `align` when `src/` has not changed.
+Status: applied.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -902,3 +909,4 @@ improvements in scripts/align.py.
 | infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOLING 137; 139 tests pass | | | | | 1f28c48d |
 | infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOLING 138; 144 tests pass | | | | | 1283cfcc |
 | infra-28 | legacy migration ledger demoted to provenance; `tests/test_term_migration.py` archive check; TOOLING 160 | | | | | c5f85e2b |
+| infra-29 | `just lint` 2m33s to 21s: English forms indexed by first word in `scripts/glossary.py`, identical report, 188 tests pass; TOOLING 165 | | | | | |
