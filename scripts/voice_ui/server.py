@@ -1,0 +1,648 @@
+"""The local voice UI server: `python3 scripts/voice_ui/server.py`."""
+
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import mimetypes
+import os
+from pathlib import Path
+import random
+import subprocess
+import sys
+import threading
+from typing import Any
+import urllib.parse
+import uuid
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from voice_ui import audio, catalog, eleven, store
+else:
+    from . import audio, catalog, eleven, store
+
+HOST: str = "127.0.0.1"
+PORT: int = 8765
+DEFAULT_MW_DATA: str = "/Users/dan/Documents/ThElderScr3IIMoMorrowindGOTYGOG/Data Files"
+JOB_WORKERS: int = 3
+
+REPO_ROOT: Path = Path(__file__).resolve().parents[2]
+UI_FILE: Path = Path(__file__).resolve().parent / "ui.html"
+
+
+class ApiError(Exception):
+    """An error to report to the client as `{"error": ...}` with a status."""
+
+    def __init__(self, message: str, status: int = 400) -> None:
+        super().__init__(message)
+        self.status = status
+
+
+class Job:
+    """A background generate-missing run."""
+
+    def __init__(self, job_id: str, paths: list[str]) -> None:
+        self.id = job_id
+        self.paths = paths
+        self.total = len(paths)
+        self.done = 0
+        self.failed: list[dict[str, str]] = []
+        self.running = True
+        self.cancelled = threading.Event()
+        self.lock = threading.Lock()
+
+    def snapshot(self) -> dict[str, Any]:
+        """Return the JSON status of the job."""
+        with self.lock:
+            return {
+                "done": self.done,
+                "total": self.total,
+                "failed": list(self.failed),
+                "running": self.running,
+                "cancelled": self.cancelled.is_set(),
+            }
+
+
+class State:
+    """Everything the request handlers share."""
+
+    def __init__(self, repo_root: Path, mw_data: Path) -> None:
+        self.repo_root = repo_root
+        self.mw_data = mw_data
+        self.vo_root = mw_data / "Sound" / "Vo"
+        self.spanish_root = repo_root / "data" / "Sound" / "Vo"
+        self.en_dir = repo_root / "tmp" / "en"
+        self.src_root = repo_root / "src"
+        self.cache_path = repo_root / "tmp" / "voice-catalog.json"
+        self.store = store.Store(repo_root)
+        self.client = eleven.ElevenClient(eleven.api_key(repo_root))
+        self.audio_cache = audio.AudioCache(repo_root / "tmp" / "voice-audio-cache.json")
+        self.jobs: dict[str, Job] = {}
+        self._catalog: catalog.Catalog | None = None
+        self._by_path: dict[str, dict[str, Any]] = {}
+        self._by_folded: dict[str, str] = {}
+        self._catalog_lock = threading.Lock()
+        self._number_lock = threading.Lock()
+
+    # --- catalog ----------------------------------------------------------
+
+    def catalog(self, rebuild: bool = False) -> catalog.Catalog:
+        """Return the catalog, building it on first use or when asked."""
+        with self._catalog_lock:
+            if self._catalog is None or rebuild:
+                built = catalog.load(
+                    self.cache_path, self.vo_root, self.en_dir, self.src_root, rebuild=rebuild
+                )
+                self._catalog = built
+                self._by_path = built.by_path()
+                self._by_folded = {path.casefold(): path for path in self._by_path}
+            return self._catalog
+
+    def entry(self, path: str) -> dict[str, Any]:
+        """Return the catalog entry for a path, rejecting anything unknown."""
+        self.catalog()
+        resolved = self._by_folded.get(path.replace("\\", "/").casefold())
+        if resolved is None:
+            raise ApiError(f"unknown voice path: {path}", status=404)
+        return self._by_path[resolved]
+
+    def catalog_built(self) -> str | None:
+        """Return when the catalog cache was written, or None."""
+        if not self.cache_path.is_file():
+            return None
+        stamp = datetime.fromtimestamp(self.cache_path.stat().st_mtime, tz=timezone.utc)
+        return stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # --- derived state ----------------------------------------------------
+
+    def spanish_paths(self) -> set[str]:
+        """Return the casefolded relative paths that already have Spanish audio."""
+        root = self.spanish_root
+        if not root.is_dir():
+            return set()
+        return {
+            path.relative_to(root).as_posix().casefold()
+            for path in root.rglob("*")
+            if path.is_file() and path.suffix.casefold() == ".mp3"
+        }
+
+    def candidate_paths(self) -> set[str]:
+        """Return the casefolded relative paths that have at least one candidate."""
+        root = self.store.candidate_root
+        if not root.is_dir():
+            return set()
+        found: set[str] = set()
+        for meta in root.rglob("*.json"):
+            if meta.stem.isdigit():
+                relative = meta.parent.relative_to(root).as_posix()
+                found.add(f"{relative}.mp3".casefold())
+        return found
+
+    def file_json(
+        self,
+        entry: dict[str, Any],
+        spanish: set[str] | None = None,
+        with_duration: bool = True,
+    ) -> dict[str, Any]:
+        """Return the API shape of one file entry."""
+        path = entry["path"]
+        folded = path.casefold()
+        has_spanish = folded in (spanish if spanish is not None else self.spanish_paths())
+        duration_en: float | None = None
+        duration_es: float | None = None
+        if with_duration:
+            duration_en = self.audio_cache.duration(entry["key"], self.vo_root / path)
+            if has_spanish:
+                duration_es = self.audio_cache.duration(
+                    f"es:{entry['key']}", self.spanish_root / path
+                )
+        return {
+            "path": path,
+            "key": entry["key"],
+            "group": entry["group"],
+            "english": entry["english"],
+            "spanish": entry["spanish"],
+            "sources": entry["sources"],
+            "duration_en": duration_en,
+            "duration_es": duration_es,
+            "has_spanish": has_spanish,
+            "candidates": self.store.candidates(path),
+        }
+
+    # --- generation -------------------------------------------------------
+
+    def generate(self, path: str, text: str | None = None) -> dict[str, Any]:
+        """Synthesize one candidate for a voice file and normalize it."""
+        entry = self.entry(path)
+        real_path = entry["path"]
+        config = self.store.voice_for(entry["group"])
+        if config is None or not config.get("voice_id"):
+            raise ApiError(f"no voice configured for group {entry['group']}", status=400)
+        spoken = (text if text is not None else entry["spanish"]) or ""
+        spoken = spoken.strip()
+        if not spoken:
+            raise ApiError(f"no Spanish text for {real_path}", status=400)
+        settings: dict[str, Any] = {**store.DEFAULT_SETTINGS, **dict(config.get("settings") or {})}
+        model_id = str(config.get("model_id") or eleven.DEFAULT_MODEL)
+        seed = random.randint(0, 2**31 - 1)
+        payload = self.client.text_to_speech(
+            str(config["voice_id"]), spoken, model_id, settings, seed
+        )
+        with self._number_lock:
+            number = self.store.next_candidate(real_path)
+            meta: dict[str, Any] = {
+                "tool": "elevenlabs",
+                "voice_id": config.get("voice_id", ""),
+                "voice_name": config.get("voice_name", ""),
+                "model_id": model_id,
+                "settings": settings,
+                "text": spoken,
+                "seed": seed,
+                "created": store.now_stamp(),
+                "candidate": number,
+            }
+            self.store.write_candidate(real_path, number, payload, meta)
+        raw_path, normalized, meta_path = self.store.candidate_files(real_path, number)
+        target = self.audio_cache.loudness(entry["key"], self.vo_root / real_path)
+        audio.normalize(raw_path, normalized, target)
+        self.audio_cache.save()
+        meta["loudness_target"] = target
+        meta["duration"] = audio.probe_duration(normalized)
+        store.write_json(meta_path, meta)
+        result = dict(meta)
+        result["exists"] = normalized.is_file()
+        result["promoted"] = False
+        result["path"] = real_path
+        return result
+
+    def start_job(self, group_key: str, only_without_spanish: bool) -> str:
+        """Queue a background generate-missing run for a group."""
+        spanish = self.spanish_paths()
+        paths: list[str] = []
+        for entry in self.catalog().files:
+            if entry["group"] != group_key:
+                continue
+            if not (entry["spanish"] or "").strip():
+                continue
+            if only_without_spanish and entry["path"].casefold() in spanish:
+                continue
+            paths.append(entry["path"])
+        job = Job(uuid.uuid4().hex[:12], paths)
+        self.jobs[job.id] = job
+        threading.Thread(target=self._run_job, args=(job,), daemon=True).start()
+        return job.id
+
+    def _run_job(self, job: Job) -> None:
+        """Generate a job's candidates, three requests at a time."""
+
+        def one(path: str) -> None:
+            if job.cancelled.is_set():
+                return
+            try:
+                self.generate(path)
+            except Exception as error:  # report, never kill the job
+                with job.lock:
+                    job.failed.append({"path": path, "error": str(error)})
+            finally:
+                with job.lock:
+                    job.done += 1
+
+        try:
+            with ThreadPoolExecutor(max_workers=JOB_WORKERS) as pool:
+                list(pool.map(one, job.paths))
+        finally:
+            with job.lock:
+                job.running = False
+
+    def promote(self, path: str, number: int) -> dict[str, Any]:
+        """Publish a candidate as the Spanish voice file and record its provenance."""
+        entry = self.entry(path)
+        real_path = entry["path"]
+        _raw, normalized, meta_path = self.store.candidate_files(real_path, number)
+        if not normalized.is_file():
+            raise ApiError(f"candidate {number} of {real_path} has no audio", status=404)
+        meta = store.read_json(meta_path, {})
+        self.store.promote(real_path, number, self.spanish_root)
+        record = {key: value for key, value in meta.items() if key != "created"}
+        record["candidate"] = number
+        record["promoted"] = store.now_stamp()
+        self.store.set_provenance(real_path, record)
+        self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
+        self.run_voice_progress()
+        return self.file_json(entry)
+
+    def remove_spanish(self, path: str) -> dict[str, Any]:
+        """Delete a Spanish voice file and forget how it was made."""
+        entry = self.entry(path)
+        real_path = entry["path"]
+        target = self.spanish_root / real_path
+        if target.is_file():
+            target.unlink()
+        self.store.drop_provenance(real_path)
+        self.run_voice_progress()
+        return self.file_json(entry)
+
+    def run_voice_progress(self) -> None:
+        """Refresh the README progress bar the way the justfile recipe does."""
+        command = [
+            sys.executable,
+            str(self.repo_root / "scripts" / "voice_progress.py"),
+            str(self.vo_root),
+            "data/Sound/Vo",
+            "README.md",
+        ]
+        subprocess.run(command, cwd=self.repo_root, capture_output=True, text=True, check=False)
+
+
+# --- HTTP -----------------------------------------------------------------
+
+
+def parse_range(header: str, size: int) -> tuple[int, int] | None:
+    """Return the (start, end) byte range requested, or None when unusable."""
+    if not header.startswith("bytes="):
+        return None
+    spec = header[len("bytes=") :].split(",")[0].strip()
+    start_text, _, end_text = spec.partition("-")
+    try:
+        if start_text:
+            start = int(start_text)
+            end = int(end_text) if end_text else size - 1
+        else:
+            if not end_text:
+                return None
+            start = max(0, size - int(end_text))
+            end = size - 1
+    except ValueError:
+        return None
+    if start >= size or start > end:
+        return None
+    return start, min(end, size - 1)
+
+
+class Handler(BaseHTTPRequestHandler):
+    """Routes the JSON API and the audio streams."""
+
+    server_version = "voice-ui"
+    protocol_version = "HTTP/1.1"
+    state: State
+
+    def log_message(self, format: str, *args: Any) -> None:
+        """Keep the console to one short line per request."""
+        sys.stderr.write("%s %s\n" % (self.address_string(), format % args))
+
+    # --- plumbing ---------------------------------------------------------
+
+    def segments(self) -> tuple[list[str], dict[str, list[str]]]:
+        """Return the raw (still-encoded) path segments and the parsed query."""
+        parsed = urllib.parse.urlsplit(self.path)
+        raw = [part for part in parsed.path.split("/") if part]
+        return raw, urllib.parse.parse_qs(parsed.query)
+
+    def body(self) -> dict[str, Any]:
+        """Read and decode a JSON request body."""
+        length = int(self.headers.get("content-length") or 0)
+        if length <= 0:
+            return {}
+        try:
+            decoded = json.loads(self.rfile.read(length).decode("utf-8"))
+        except ValueError as error:
+            raise ApiError(f"invalid JSON body: {error}") from error
+        if not isinstance(decoded, dict):
+            raise ApiError("JSON body must be an object")
+        return decoded
+
+    def send_json(self, data: Any, status: int = 200) -> None:
+        """Send a JSON response."""
+        payload = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("content-type", "application/json; charset=utf-8")
+        self.send_header("content-length", str(len(payload)))
+        self.send_header("cache-control", "no-store")
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def send_error_json(self, message: str, status: int) -> None:
+        """Send the `{"error": ...}` shape the UI expects."""
+        self.send_json({"error": message}, status=status)
+
+    def send_file(self, path: Path, content_type: str) -> None:
+        """Send a file, honouring a single Range header."""
+        if not path.is_file():
+            raise ApiError(f"missing file: {path.name}", status=404)
+        size = path.stat().st_size
+        wanted = parse_range(self.headers.get("range", ""), size)
+        start, end = wanted if wanted else (0, size - 1)
+        length = end - start + 1
+        self.send_response(HTTPStatus.PARTIAL_CONTENT if wanted else HTTPStatus.OK)
+        self.send_header("content-type", content_type)
+        self.send_header("content-length", str(length))
+        self.send_header("accept-ranges", "bytes")
+        self.send_header("cache-control", "no-store")
+        if wanted:
+            self.send_header("content-range", f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        with path.open("rb") as stream:
+            stream.seek(start)
+            remaining = length
+            while remaining > 0:
+                chunk = stream.read(min(65536, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+
+    # --- verbs ------------------------------------------------------------
+
+    def do_GET(self) -> None:
+        """Serve the UI, the JSON reads and the audio streams."""
+        self.dispatch(self.route_get)
+
+    def do_PUT(self) -> None:
+        """Serve the voice config write."""
+        self.dispatch(self.route_put)
+
+    def do_POST(self) -> None:
+        """Serve generation, jobs and promotion."""
+        self.dispatch(self.route_post)
+
+    def do_DELETE(self) -> None:
+        """Serve candidate and Spanish audio removal."""
+        self.dispatch(self.route_delete)
+
+    def dispatch(self, route: Any) -> None:
+        """Run a route and turn any failure into the JSON error shape."""
+        try:
+            route()
+        except ApiError as error:
+            self.send_error_json(str(error), error.status)
+        except eleven.ElevenError as error:
+            self.send_error_json(str(error), error.status)
+        except BrokenPipeError:
+            return
+        except Exception as error:  # last resort, keep the server alive
+            self.send_error_json(f"{type(error).__name__}: {error}", 500)
+
+    # --- routes -----------------------------------------------------------
+
+    def route_get(self) -> None:
+        """Dispatch a GET."""
+        raw, query = self.segments()
+        if not raw:
+            if not UI_FILE.is_file():
+                raise ApiError("ui.html has not been written yet", status=503)
+            self.send_file(UI_FILE, "text/html; charset=utf-8")
+            return
+        if raw[0] == "api":
+            self.route_api_get(raw[1:], query)
+            return
+        if raw[0] == "audio":
+            self.route_audio(raw[1:])
+            return
+        raise ApiError(f"unknown path: {self.path}", status=404)
+
+    def route_api_get(self, raw: list[str], query: dict[str, list[str]]) -> None:
+        """Dispatch a GET under /api."""
+        state = self.state
+        if raw == ["status"]:
+            subscription: dict[str, Any] | None = None
+            if state.client.has_key:
+                try:
+                    subscription = state.client.subscription()
+                except eleven.ElevenError:
+                    subscription = None
+            self.send_json(
+                {
+                    "mw_data": str(state.mw_data),
+                    "has_key": state.client.has_key,
+                    "subscription": subscription,
+                    "catalog_built": state.catalog_built(),
+                }
+            )
+            return
+        if raw == ["groups"]:
+            self.send_json(self.groups_json(bool(query.get("rebuild"))))
+            return
+        if len(raw) == 2 and raw[0] == "groups":
+            self.send_json(self.group_json(urllib.parse.unquote(raw[1])))
+            return
+        if raw == ["voices"]:
+            self.send_json(state.client.voices(refresh=bool(query.get("refresh"))))
+            return
+        if len(raw) == 2 and raw[0] == "jobs":
+            self.send_json(self.job(raw[1]).snapshot())
+            return
+        raise ApiError(f"unknown path: {self.path}", status=404)
+
+    def route_put(self) -> None:
+        """Dispatch a PUT."""
+        raw, _query = self.segments()
+        if len(raw) == 4 and raw[:2] == ["api", "groups"] and raw[3] == "voice":
+            key = urllib.parse.unquote(raw[2])
+            self.known_group(key)
+            self.send_json(self.state.store.set_voice(key, self.body()))
+            return
+        raise ApiError(f"unknown path: {self.path}", status=404)
+
+    def route_post(self) -> None:
+        """Dispatch a POST."""
+        state = self.state
+        raw, _query = self.segments()
+        if raw == ["api", "generate"]:
+            body = self.body()
+            path = str(body.get("path") or "")
+            text = body.get("text")
+            self.send_json(state.generate(path, str(text) if text is not None else None))
+            return
+        if raw == ["api", "generate-missing"]:
+            body = self.body()
+            key = str(body.get("key") or "")
+            self.known_group(key)
+            job_id = state.start_job(key, bool(body.get("only_without_spanish")))
+            self.send_json({"job_id": job_id})
+            return
+        if len(raw) == 4 and raw[:2] == ["api", "jobs"] and raw[3] == "cancel":
+            job = self.job(raw[2])
+            job.cancelled.set()
+            self.send_json(job.snapshot())
+            return
+        if raw == ["api", "promote"]:
+            body = self.body()
+            self.send_json(state.promote(str(body.get("path") or ""), self.number(body)))
+            return
+        raise ApiError(f"unknown path: {self.path}", status=404)
+
+    def route_delete(self) -> None:
+        """Dispatch a DELETE."""
+        state = self.state
+        raw, _query = self.segments()
+        if raw == ["api", "candidates"]:
+            body = self.body()
+            entry = state.entry(str(body.get("path") or ""))
+            state.store.delete_candidate(entry["path"], self.number(body))
+            self.send_json(state.file_json(entry))
+            return
+        if raw == ["api", "spanish"]:
+            body = self.body()
+            self.send_json(state.remove_spanish(str(body.get("path") or "")))
+            return
+        raise ApiError(f"unknown path: {self.path}", status=404)
+
+    def route_audio(self, raw: list[str]) -> None:
+        """Serve English, Spanish and candidate audio."""
+        state = self.state
+        if not raw:
+            raise ApiError("no audio path", status=404)
+        kind = raw[0]
+        if kind in ("en", "es"):
+            entry = state.entry(urllib.parse.unquote("/".join(raw[1:])))
+            root = state.vo_root if kind == "en" else state.spanish_root
+            self.send_file(root / entry["path"], "audio/mpeg")
+            return
+        if kind == "cand" and len(raw) >= 3:
+            number_text = raw[-1]
+            if not number_text.isdigit():
+                raise ApiError(f"bad candidate number: {number_text}", status=400)
+            entry = state.entry(urllib.parse.unquote("/".join(raw[1:-1])))
+            _raw, normalized, _meta = state.store.candidate_files(entry["path"], int(number_text))
+            self.send_file(normalized, "audio/mpeg")
+            return
+        raise ApiError(f"unknown path: {self.path}", status=404)
+
+    # --- helpers ----------------------------------------------------------
+
+    def number(self, body: dict[str, Any]) -> int:
+        """Return the `candidate` field of a request body as an int."""
+        try:
+            return int(body.get("candidate"))  # type: ignore[arg-type]
+        except (TypeError, ValueError) as error:
+            raise ApiError("candidate must be a number") from error
+
+    def job(self, job_id: str) -> Job:
+        """Return a live job by id."""
+        job = self.state.jobs.get(job_id)
+        if job is None:
+            raise ApiError(f"unknown job: {job_id}", status=404)
+        return job
+
+    def known_group(self, key: str) -> dict[str, str]:
+        """Return the catalog group with this key, or fail."""
+        for group in self.state.catalog().groups:
+            if group["key"] == key:
+                return group
+        raise ApiError(f"unknown group: {key}", status=404)
+
+    def groups_json(self, rebuild: bool) -> list[dict[str, Any]]:
+        """Return the sidebar list with its counts."""
+        state = self.state
+        built = state.catalog(rebuild=rebuild)
+        spanish = state.spanish_paths()
+        candidates = state.candidate_paths()
+        voices = state.store.voices()
+        counts: dict[str, dict[str, int]] = {
+            group["key"]: {"files": 0, "with_text": 0, "with_spanish": 0, "with_candidates": 0}
+            for group in built.groups
+        }
+        for entry in built.files:
+            row = counts[entry["group"]]
+            folded = entry["path"].casefold()
+            row["files"] += 1
+            if (entry["spanish"] or "").strip():
+                row["with_text"] += 1
+            if folded in spanish:
+                row["with_spanish"] += 1
+            if folded in candidates:
+                row["with_candidates"] += 1
+        return [
+            {
+                "key": group["key"],
+                "label": group["label"],
+                "kind": group["kind"],
+                **counts[group["key"]],
+                "voice": voices.get(group["key"]),
+            }
+            for group in built.groups
+        ]
+
+    def group_json(self, key: str) -> dict[str, Any]:
+        """Return one group with all of its files."""
+        state = self.state
+        group = self.known_group(key)
+        entries = [entry for entry in state.catalog().files if entry["group"] == key]
+        state.audio_cache.warm_durations(
+            [(entry["key"], state.vo_root / entry["path"]) for entry in entries]
+        )
+        spanish = state.spanish_paths()
+        files = [state.file_json(entry, spanish=spanish) for entry in entries]
+        state.audio_cache.save()
+        return {
+            "key": key,
+            "label": group["label"],
+            "kind": group["kind"],
+            "voice": state.store.voice_for(key),
+            "files": files,
+        }
+
+
+def main() -> None:
+    """Start the server and print its URL."""
+    mimetypes.init()
+    mw_data = Path(os.environ.get("MW_DATA", DEFAULT_MW_DATA))
+    state = State(REPO_ROOT, mw_data)
+    Handler.state = state
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    server.daemon_threads = True
+    print(f"voice UI on http://{HOST}:{PORT}/  (MW_DATA={mw_data})", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("stopping", flush=True)
+    finally:
+        state.audio_cache.save()
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

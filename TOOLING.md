@@ -893,6 +893,16 @@ Rejected: `--force` for the stray chunks (waives the placeholder and register ch
 
 Consequences: 5 tests in `tests/test_batch.py`; 227 tests.
 
+## 169. `just voice-ui`: Spanish voice files are generated and promoted through a local ElevenLabs tool (2026-09-10)
+
+Context: the chargen audio under `data/Sound/Vo/Misc/` was produced by hand in the ElevenLabs web app and documented in a README beside the files. The remaining voice corpus is about 6,400 files across three plugins, organized by voice bank (race and sex, plus Ordinators and the scripted Misc lines), and every file's transcription and translation already sit in the dialogue records (`sound_path`) and script `Say` lines.
+
+Decision: (1) `scripts/voice_ui/` (stdlib only) joins the English file tree under `$MW_DATA/Sound/Vo` to the records in `tmp/en/*.json` and `src/` on the normalized sound path (backslashes, leading `vo/`, case, `.wav` vs `.mp3`), groups files by bank or by Misc stem prefix, and serves a single-page UI at `just voice-ui`: one ElevenLabs voice per group, candidates generated per file or for a whole group, playback of English, Spanish and candidates, promotion into `data/Sound/Vo/<same path>`. (2) Candidates are normalized with ffmpeg to the English file's integrated loudness and re-encoded to the game format (mono, 44.1 kHz, 64 kbps MP3); raw API output is kept beside them under `tmp/voice-candidates/`. (3) `voice/voices.json` holds the voice, model and settings per group key, an opaque string so later passes can add finer keys (per class, per speaker) without a format change; `voice/provenance.json` records how every promoted file was made, including the 32 hand-made chargen files as `manual`. The Misc README is gone. (4) Promotion reruns `scripts/voice_progress.py`. (5) The API key comes from `ELEVENLABS_API_KEY` or, failing that, `.envrc`, now ignored by git.
+
+Rejected: ElevenLabs dubbing (translates on its own, no control over the text); speech-to-speech (keeps the source language); a per-NPC voice now (the game itself shares one voice per race and sex; deferred as polish).
+
+Consequences: `tests/test_voice_catalog.py` (29 tests, 256 total); the spec is `scratch/20260910-voice-ui-spec.md`. The `b/m` group carries a placeholder premade voice from the live test; no generated file has been promoted yet.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -939,3 +949,4 @@ improvements in scripts/align.py.
 | infra-28 | legacy migration ledger demoted to provenance; `tests/test_term_migration.py` archive check; TOOLING 160 | | | | | c5f85e2b |
 | infra-29 | Topic graph checked both ways (`just topic-graph`, scripts/topic_graph.py); topic pairing: stubs excluded, duplicated English topics as second names, stage 4 by master + count + cell-insensitive filter shape, `topic-pairs.tsv` overrides (13 rows); aligned.tsv +257 rows, 0 changed, unpaired live topics 70 -> 1; graph 2046 missing / 1995 stray before the rewrites; 222 tests; TOOLING 167 | | | | | (next commit fills) |
 | infra-29 | `just lint` 2m33s to 21s: English forms indexed by first word in `scripts/glossary.py`, identical report, 188 tests pass; TOOLING 165 | | | | | |
+| infra-30 | `just voice-ui`: ElevenLabs voice tool (scripts/voice_ui/, voice/voices.json, voice/provenance.json); catalog 94 groups, one live candidate generated and promoted then removed, 256 tests pass; TOOLING 169 | | | | | |

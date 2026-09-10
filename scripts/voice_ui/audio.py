@@ -1,0 +1,179 @@
+"""ffprobe and ffmpeg helpers plus the lazily filled duration/loudness cache."""
+
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import threading
+from typing import Any
+
+DEFAULT_LOUDNESS: float = -18.0
+WORKERS: int = 8
+
+_LOUDNORM_JSON = re.compile(r"\{[^{}]*\"input_i\"[^{}]*\}", re.DOTALL)
+
+
+def probe_duration(path: Path) -> float | None:
+    """Return the duration of an audio file in seconds, or None if unreadable."""
+    command = [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        str(path),
+    ]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    try:
+        return round(float(result.stdout.strip()), 3)
+    except ValueError:
+        return None
+
+
+def measure_loudness(path: Path) -> float:
+    """Return the integrated loudness of an audio file, or the default on failure."""
+    command = [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-i",
+        str(path),
+        "-af",
+        "loudnorm=print_format=json",
+        "-f",
+        "null",
+        "-",
+    ]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+    except OSError:
+        return DEFAULT_LOUDNESS
+    match = _LOUDNORM_JSON.search(result.stderr)
+    if match is None:
+        return DEFAULT_LOUDNESS
+    try:
+        measured = json.loads(match.group(0))
+        return round(float(measured["input_i"]), 2)
+    except (ValueError, KeyError, TypeError):
+        return DEFAULT_LOUDNESS
+
+
+def normalize(source: Path, destination: Path, target_loudness: float) -> None:
+    """Write a mono 44.1 kHz 64 kbps mp3 loudness-matched to the English file."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    filters = f"loudnorm=I={target_loudness:.2f}:TP=-1.5:LRA=11"
+    command = [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-y",
+        "-i",
+        str(source),
+        "-af",
+        filters,
+        "-ac",
+        "1",
+        "-ar",
+        "44100",
+        "-c:a",
+        "libmp3lame",
+        "-b:a",
+        "64k",
+        str(destination),
+    ]
+    result = subprocess.run(command, capture_output=True, text=True, check=False)
+    if result.returncode != 0 or not destination.is_file():
+        raise RuntimeError(f"ffmpeg failed for {source.name}: {result.stderr.strip()[:400]}")
+
+
+class AudioCache:
+    """Durations and English loudness keyed by relative path, persisted as JSON."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        self._lock = threading.Lock()
+        self._dirty = False
+        self._entries: dict[str, dict[str, float]] = {}
+        if path.is_file():
+            try:
+                with path.open(encoding="utf-8") as stream:
+                    loaded: dict[str, Any] = json.load(stream)
+            except (OSError, ValueError):
+                loaded = {}
+            for key, value in loaded.items():
+                if isinstance(value, dict):
+                    self._entries[key] = {
+                        name: float(number)
+                        for name, number in value.items()
+                        if isinstance(number, (int, float))
+                    }
+
+    def get(self, key: str) -> dict[str, float]:
+        """Return the cached measurements for a path (possibly empty)."""
+        with self._lock:
+            return dict(self._entries.get(key, {}))
+
+    def put(self, key: str, **values: float) -> None:
+        """Merge measurements for a path into the cache."""
+        with self._lock:
+            entry = self._entries.setdefault(key, {})
+            entry.update(values)
+            self._dirty = True
+
+    def duration(self, key: str, path: Path) -> float | None:
+        """Return the cached duration, measuring it once when missing."""
+        cached = self.get(key).get("duration")
+        if cached is not None:
+            return cached
+        measured = probe_duration(path)
+        if measured is not None:
+            self.put(key, duration=measured)
+        return measured
+
+    def loudness(self, key: str, path: Path) -> float:
+        """Return the cached integrated loudness, measuring it once when missing."""
+        cached = self.get(key).get("loudness")
+        if cached is not None:
+            return cached
+        measured = measure_loudness(path)
+        self.put(key, loudness=measured)
+        return measured
+
+    def warm_durations(self, items: list[tuple[str, Path]]) -> None:
+        """Measure the missing durations of a group in parallel."""
+        pending = [(key, path) for key, path in items if "duration" not in self.get(key)]
+        if not pending:
+            return
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            for key, measured in zip(
+                (key for key, _ in pending),
+                pool.map(probe_duration, (path for _, path in pending)),
+            ):
+                if measured is not None:
+                    self.put(key, duration=measured)
+        self.save()
+
+    def save(self) -> None:
+        """Write the cache back to disk when it changed."""
+        with self._lock:
+            if not self._dirty:
+                return
+            snapshot = {key: dict(value) for key, value in sorted(self._entries.items())}
+            self._dirty = False
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = self.path.with_name(self.path.name + ".tmp")
+        with temporary.open("w", encoding="utf-8") as stream:
+            json.dump(snapshot, stream, ensure_ascii=False, indent=1)
+            stream.write("\n")
+        os.replace(temporary, self.path)

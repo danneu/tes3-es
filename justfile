@@ -87,6 +87,10 @@ export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/ThElderScr
 voice-progress:
     python3 scripts/voice_progress.py "$MW_DATA/Sound/Vo" data/Sound/Vo README.md
 
+# Local UI for generating and promoting Spanish voice files (ElevenLabs).
+voice-ui:
+    python3 scripts/voice_ui/server.py
+
 # Build tmp/aligned.tsv: English vs Spanish text, one row per field
 align:
     mkdir -p "{{tmp}}/en"

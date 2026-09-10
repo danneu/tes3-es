@@ -1,0 +1,248 @@
+# Voice UI spec (2026-09-10)
+
+A local web tool for producing the Spanish voice files under `data/Sound/Vo/`
+from the English game files, using the ElevenLabs API. Owner decision:
+one ElevenLabs voice per voice bank (race + sex) for now; finer-grained
+voices (per class, per named NPC) are a later polish pass, so the config
+keys must not assume "bank" forever.
+
+Style: typed Python (annotate everything), stdlib only (no new deps), plain
+ASCII in all text, Conventional Commits. Do not touch ROADMAP.md,
+DECISIONS.md, GUIDELINES.md, README.md or justfile unless this spec says so.
+
+## Facts about the data
+
+- English voice root: `$MW_DATA/Sound/Vo` (justfile exports MW_DATA with a
+  default of `/Users/dan/Documents/ThElderScr3IIMoMorrowindGOTYGOG/Data Files`).
+  About 6,400 mp3 files; ignore `*.import` sidecars. Layout:
+  `<race>/<sex>/<File>.mp3` for a b d h i k n o r w (f|m), plus `ord/`
+  (Ordinators, male), `v/` (vampire hit grunts, no speech), `ww/` (3
+  werewolf noises, no speech), `Misc/` (336 scripted lines, with subdirs
+  such as `Misc/slpr`, `Misc/dagoth`).
+- Race letters: a Argonian, b Breton, d Dark Elf, h High Elf, i Imperial,
+  k Khajiit, n Nord, o Orc, r Redguard, w Wood Elf.
+- All files are mono 44.1 kHz 64 kbps MP3. Spanish output must match.
+- Spanish overrides live at `data/Sound/Vo/<same relative path>`; keep the
+  original file name casing. `just voice-progress` regenerates the README
+  progress bar from the two trees (`scripts/voice_progress.py`).
+- Transcriptions: dialogue records with a `sound_path` field.
+  English: `tmp/en/{Morrowind,Tribunal,Bloodmoon}.json` (one flat list of
+  records per plugin; 183 MB for Morrowind, load once, cache the result).
+  Spanish: `src/Espanol - <Plugin>/*_Dialogue/*.json` (one file per topic;
+  record `type` is `DialogueInfo`, fields `id`, `sound_path`, `text`,
+  `speaker_id`, `speaker_race`, `speaker_class`, `speaker_faction`,
+  `data.dialogue_type`). The topic name is the JSON file name after the
+  numeric prefix (`0839_Idle.json` -> `Idle`). Later plugins override
+  earlier ones for the same record id (order Morrowind, Tribunal, Bloodmoon).
+- `sound_path` values are inconsistent: `Vo\Misc\CharGen Cap1.mp3`,
+  `vo\d\m\Hlo_DM085.mp3`, `Vo/a/m/Hlo_AM000a.mp3`. Normalize: backslash to
+  slash, strip a leading `vo/`, casefold; that is the join key against the
+  file tree.
+- Scripted lines: `Script` records (`*_Script.json` / `08_Script.json` in
+  src, same list in tmp/en) whose `text` has lines like
+  `Say "Vo\Misc\bill_intruderalert.wav", "Intruder Alert! Intruder Alert!"`
+  (comma optional, case-insensitive `say`). Skip lines whose first
+  non-blank char is `;` (comments). Some Say paths are `.wav` while the
+  shipped file is `.mp3`: match on the stem, ignoring extension.
+- `.envrc` at the repo root contains `ELEVENLABS_API_KEY=...` (possibly
+  without `export`). Read `os.environ` first, then fall back to parsing
+  `.envrc` for that variable.
+- ffmpeg and ffprobe are on PATH with libmp3lame.
+
+## Files to create
+
+    scripts/voice_ui/__init__.py
+    scripts/voice_ui/catalog.py     # file tree + record join -> groups
+    scripts/voice_ui/eleven.py      # ElevenLabs client (urllib)
+    scripts/voice_ui/audio.py       # ffprobe/ffmpeg helpers
+    scripts/voice_ui/store.py       # voices.json, provenance.json, candidates
+    scripts/voice_ui/server.py      # http.server app, `python3 scripts/voice_ui/server.py`
+    scripts/voice_ui/ui.html        # the SPA (single file, vanilla JS + CSS)
+    voice/voices.json               # group -> voice config (checked in)
+    voice/provenance.json           # promoted file -> how it was made (checked in)
+    tests/test_voice_catalog.py     # normalization, grouping, Say parsing
+
+justfile: add, next to `voice-progress`:
+
+    # Local UI for generating and promoting Spanish voice files (ElevenLabs).
+    voice-ui:
+        python3 scripts/voice_ui/server.py
+
+README.md "Spanish voice acting" section: add two sentences pointing at
+`just voice-ui`, `voice/voices.json` and `voice/provenance.json`. Delete
+`data/Sound/Vo/Misc/README.md` after copying its voice notes into
+`voice/voices.json` as `note` fields on the matching groups (the chargen
+files were made by hand before this tool; record them in provenance.json
+with `"tool": "manual"` and the voice name from that README).
+
+## Groups
+
+A group is one page in the sidebar and one voice assignment.
+
+- Bank groups: key `a/f` ... `w/m`, `ord`, `v`, `ww`; label like
+  `Dark Elf, male`, `Ordinator`, `Vampire (grunts)`, `Werewolf (noises)`.
+- Misc groups: key `Misc/<stem-prefix>` where the stem prefix is the file
+  stem with a trailing `[ _-]*[0-9]+[a-z]?` removed, casefolded for the key
+  (label keeps original casing of the first file seen); files in Misc
+  subdirs use `Misc/<subdir>/<stem-prefix>`. Example: `CharGen Cap1.mp3`
+  and `CharGen Cap2.mp3` -> `Misc/chargen cap`; `chargenname1..4` ->
+  `Misc/chargenname`.
+- Each group reports: file count, files with text, files with Spanish audio,
+  files with at least one candidate.
+
+Per file: `path` (original-case relative path such as `d/m/Hlo_DM001.mp3`),
+`key` (normalized), `group`, `english` (text or null), `spanish` (text or
+null), `sources` (list of `{plugin, kind: "info"|"script", id, topic,
+speaker_id}`), `duration_en` (seconds, from ffprobe, cached),
+`has_spanish` (bool), `candidates` (list, see below).
+
+Catalog cache: `tmp/voice-catalog.json`, rebuilt when missing or older than
+any input (tmp/en/*.json, src dialogue and script files, the file tree
+mtime is not reliable; just rebuild on `?rebuild=1` or missing/stale
+against the JSON inputs). Durations and English loudness go in
+`tmp/voice-audio-cache.json` keyed by path, computed lazily per group with
+a thread pool (8 workers), never blocking the UI for the whole corpus.
+
+## voices.json
+
+    {
+      "groups": {
+        "d/m": {
+          "voice_id": "...", "voice_name": "...",
+          "model_id": "eleven_multilingual_v2",
+          "settings": {"stability": 0.5, "similarity_boost": 0.75,
+                       "style": 0.0, "use_speaker_boost": true, "speed": 1.0},
+          "note": "free text"
+        }
+      }
+    }
+
+Keys are group keys today; the code must treat the key as an opaque
+string (a later pass may add keys like `d/m:noble` or `d/m@speaker_id`).
+
+## provenance.json
+
+    { "d/m/Hlo_DM001.mp3": {"tool": "elevenlabs", "voice_id": "...",
+        "voice_name": "...", "model_id": "...", "settings": {...},
+        "text": "text that was synthesized", "seed": 123,
+        "loudness_target": -19.2, "promoted": "2026-09-10T12:00:00Z",
+        "candidate": 2 } }
+
+Manual entries: `{"tool": "manual", "voice_name": "...", "note": "..."}`.
+Sorted keys, 2-space indent, trailing newline, written atomically.
+
+## Candidates
+
+`tmp/voice-candidates/<path without .mp3>/<n>.raw.mp3` (as returned by the
+API), `<n>.mp3` (normalized: loudnorm to the English file's integrated
+loudness, TP -1.5, LRA 11, then mono 44.1 kHz libmp3lame 64k), `<n>.json`
+(the same fields as a provenance entry minus `promoted`, plus `created`,
+`duration`). `n` starts at 1 and never reuses a number within a directory.
+Deleting a candidate removes its three files.
+
+Loudness: measure the English file once with
+`ffmpeg -i <en> -af loudnorm=print_format=json -f null -` and parse
+`input_i`; fall back to -18.0 if it cannot be measured. Cache it.
+
+## ElevenLabs
+
+Base `https://api.elevenlabs.io`, header `xi-api-key`. Endpoints used:
+
+- `GET /v1/voices` -> `voices[]` with `voice_id`, `name`, `category`
+  (premade / cloned / generated / professional), `labels`, `preview_url`,
+  `description`. Cache for the server's lifetime; `?refresh=1` refetches.
+- `POST /v1/text-to-speech/{voice_id}?output_format=mp3_44100_64`, JSON
+  `{"text", "model_id", "voice_settings": {...}, "seed": int|absent}` ->
+  audio/mpeg bytes. Surface HTTP errors with the response body text.
+- `GET /v1/user/subscription` -> `character_count`, `character_limit`,
+  `next_character_count_reset_unix`.
+
+Models to offer in the UI: `eleven_multilingual_v2` (default),
+`eleven_v3`, `eleven_flash_v2_5`, `eleven_turbo_v2_5`. Pass `speed` inside
+`voice_settings` only when it is not 1.0. Use a random seed per candidate
+and record it.
+
+## HTTP API (server.py, 127.0.0.1:8765, JSON unless noted)
+
+    GET  /                          ui.html
+    GET  /api/status                {mw_data, has_key, subscription|null, catalog_built}
+    GET  /api/groups                [{key, label, kind, files, with_text, with_spanish, with_candidates, voice: config|null}]
+    GET  /api/groups/<key>          {key, label, voice, files: [file...]}   (key is URL-encoded; slashes encoded as %2F)
+    PUT  /api/groups/<key>/voice    body = voice config; writes voices.json; returns it
+    GET  /api/voices[?refresh=1]    ElevenLabs voice list
+    POST /api/generate              {path, text?} -> the new candidate; uses the file's group voice;
+                                    `text` overrides the Spanish text for this candidate only
+    POST /api/generate-missing      {key, only_without_spanish: bool} -> {job_id}; background job,
+                                    3 concurrent requests, skips files with no Spanish text
+    GET  /api/jobs/<id>             {done, total, failed: [{path, error}], running}
+    POST /api/jobs/<id>/cancel
+    POST /api/promote               {path, candidate: n} -> copies <n>.mp3 to data/Sound/Vo/<path>,
+                                    writes provenance.json, runs scripts/voice_progress.py (same
+                                    args as the justfile recipe); returns the file entry
+    DELETE /api/candidates          {path, candidate: n}
+    DELETE /api/spanish             {path} -> removes data/Sound/Vo/<path> and its provenance entry
+    GET  /audio/en/<path>           English mp3 (Content-Type audio/mpeg, supports Range)
+    GET  /audio/es/<path>           Spanish mp3
+    GET  /audio/cand/<path>/<n>     candidate mp3 (normalized)
+
+Errors: JSON `{"error": "..."}` with 4xx/5xx. Paths are validated against
+the catalog (no traversal). `ThreadingHTTPServer`. Print the URL on start.
+
+## UI (ui.html)
+
+Single page, no build step, no external resources. Layout:
+
+- Left sidebar: status line (key present, characters used / limit), then
+  groups in two sections, "Banks" and "Misc", each row showing label and
+  `spanish/text` counts with a thin progress bar; the selected group is
+  highlighted; a filter box at the top narrows the list.
+- Main pane, group header: label, counts, voice picker (a searchable select
+  built from /api/voices, grouped by category; cloned voices first),
+  "Preview voice" button (plays `preview_url`), model select, settings
+  sliders (stability, similarity, style, speed) and speaker-boost checkbox,
+  a note field, Save. Then "Generate candidates for all missing" with a
+  character estimate (sum of Spanish text lengths of the files it would
+  touch) and a progress bar while the job runs, and a Cancel button.
+- File list: one row per file. Columns: path (monospace), English text,
+  Spanish text (editable textarea seeded from the record; edits only feed
+  the next Generate and are not saved anywhere), a "Play EN" button with
+  the English duration, a "Play ES" button (disabled if none) with its
+  duration and a "Remove" link, "Generate" button, and the candidate strip:
+  one chip per candidate with Play, duration, a "Promote" button, and
+  "Delete". A promoted candidate's chip shows a check. Rows with no text
+  render greyed with "no text" and no Generate.
+- Filters above the list: text search, "missing Spanish only",
+  "has candidates only".
+- Audio: one shared `Audio` element; clicking Play on another row stops the
+  current one; the playing button shows a stop glyph. No browser dialogs
+  (no alert/confirm/prompt); destructive buttons use a two-click confirm
+  (button text turns into "Sure?" for 3 seconds).
+- Keyboard: `j`/`k` move a row cursor, `e` plays English, `s` Spanish,
+  `g` generates, `1`..`9` play candidate n, `p` promotes the last played
+  candidate.
+- Keep the page usable with 600 rows: render rows lazily (IntersectionObserver
+  or chunked rendering), poll the job endpoint every 1.5 s while a job runs
+  and refresh only the changed rows.
+- Plain ASCII in the source; dark-neutral palette; system font; no
+  emoji.
+
+## Tests (tests/test_voice_catalog.py)
+
+Pure functions only, no network, no ffmpeg: path normalization (the three
+sound_path shapes above map to the same key; `.wav` Say paths match `.mp3`
+files), group key derivation (bank, ord, Misc prefixes with the examples
+above, Misc subdir), Say-line parsing (comma optional, comments skipped,
+case-insensitive), plugin override order for records. Run with
+`python3 -m pytest tests/test_voice_catalog.py`.
+
+## Definition of done
+
+- `just voice-ui` starts, prints the URL, `/api/groups` returns about 25
+  bank groups plus the Misc groups, and `d/m` has ~610 files nearly all
+  with English and Spanish text.
+- Generating a candidate for one `b/m` Hello line produces the three files
+  under tmp/voice-candidates and the normalized mp3 is mono 44.1 kHz 64k.
+- Promoting it writes `data/Sound/Vo/b/m/<File>.mp3`, updates
+  provenance.json and the README progress bar.
+- Tests pass; existing tests still pass; `just typecheck` unaffected (it
+  checks translation records, not Python).

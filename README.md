@@ -16,6 +16,11 @@ untouched upstream plugins live in `original/`.
 The Spanish audio overrides live in `data/Sound/Vo/`; the total covers the
 voice files shipped with Morrowind, Tribunal, and Bloodmoon. Run `just
 voice-progress` after adding audio to regenerate the counts and progress bar.
+`just voice-ui` starts a local browser tool that pairs every English voice
+file with its Spanish line, generates candidates through ElevenLabs and
+promotes the chosen take into `data/Sound/Vo/`. The voice assigned to each
+bank lives in `voice/voices.json` and every promoted file records how it was
+made in `voice/provenance.json`.
 
 ## Layout
 
