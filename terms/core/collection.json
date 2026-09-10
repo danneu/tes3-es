@@ -18329,7 +18329,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Maldición de ceniza: magia",
+        "preferred": "Maldición de ceniza: magicka",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -18340,7 +18340,7 @@
           "Ash Curse: Spell Points"
         ],
         "forward_spanish_forms": [
-          "Maldición de ceniza: magia"
+          "Maldición de ceniza: magicka"
         ]
       },
       "rationale": "Mechanical: trailing space in the name field.",
@@ -18349,10 +18349,15 @@
         {
           "form": "Maldición de ceniza: magia ",
           "reason": "Mechanical: trailing space in the name field."
+        },
+        {
+          "form": "Maldición de ceniza: magia",
+          "reason": "DECISIONS 164: 'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
         }
       ],
       "decision_refs": [
-        152
+        152,
+        164
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -19043,7 +19048,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Magia maldita",
+        "preferred": "Magicka maldita",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -19054,7 +19059,7 @@
           "Curse Spell Points"
         ],
         "forward_spanish_forms": [
-          "Magia maldita"
+          "Magicka maldita"
         ]
       },
       "rationale": "'Spell Points' is the old name for Magicka and is rendered 'magia' everywhere else (Ash Curse: Spell Points, Grave Curse: Magicka; sEffectDamageMagicka = 'Dañar Magia'). The Dread Curse: Spell Points row in another slice needs the same fix and would then stop needing its abbreviation.",
@@ -19063,10 +19068,15 @@
         {
           "form": "Puntos de hechizo malditos",
           "reason": "'Spell Points' is the old name for Magicka and is rendered 'magia' everywhere else (Ash Curse: Spell Points, Grave Curse: Magicka; sEffectDamageMagicka = 'Dañar Magia'). The Dread Curse: Spell Points row in another slice needs the same fix and would then stop needing its abbreviation."
+        },
+        {
+          "form": "Magia maldita",
+          "reason": "DECISIONS 164: 'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
         }
       ],
       "decision_refs": [
-        152
+        152,
+        164
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -19253,7 +19263,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Maldición espantosa: magia",
+        "preferred": "Maldición espantosa: magicka",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -19264,7 +19274,7 @@
           "Dread Curse: Spell Points"
         ],
         "forward_spanish_forms": [
-          "Maldición espantosa: magia"
+          "Maldición espantosa: magicka"
         ]
       },
       "rationale": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka ('Dañar Magia'); the siblings Grave Curse: Magicka and Ash Curse: Spell Points already say 'magia'. Spelling it out also removes the 'esp.' abbreviation (26 chars).",
@@ -19273,10 +19283,15 @@
         {
           "form": "Maldición esp.: puntos hechizo",
           "reason": "'Spell Points' is the old name of Magicka and the effect is Damage Magicka ('Dañar Magia'); the siblings Grave Curse: Magicka and Ash Curse: Spell Points already say 'magia'. Spelling it out also removes the 'esp.' abbreviation (26 chars)."
+        },
+        {
+          "form": "Maldición espantosa: magia",
+          "reason": "DECISIONS 164: 'Spell Points' is the old name of Magicka and the effect is Damage Magicka; the family member Grave Curse: Magicka now reads 'Maldición severa: magicka'."
         }
       ],
       "decision_refs": [
-        152
+        152,
+        164
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -23207,7 +23222,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Resistir magia variable",
+        "preferred": "Resistir magicka variable",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -23218,7 +23233,7 @@
           "Variable Resist Magicka"
         ],
         "forward_spanish_forms": [
-          "Resistir magia variable"
+          "Resistir magicka variable"
         ]
       },
       "rationale": "Family: the elemental members said 'Resistencia a X variable' while the disease members and the whole Weak/Strong/Great ladder say 'Resistir X <grade>'; the effect word is 'Resistir' (sEffectResist*). Article kept or dropped exactly as this element's own ladder does.",
@@ -23227,10 +23242,15 @@
         {
           "form": "Resistencia a la magia variable",
           "reason": "Family: the elemental members said 'Resistencia a X variable' while the disease members and the whole Weak/Strong/Great ladder say 'Resistir X <grade>'; the effect word is 'Resistir' (sEffectResist*). Article kept or dropped exactly as this element's own ladder does."
+        },
+        {
+          "form": "Resistir magia variable",
+          "reason": "DECISIONS 164: the English is Resist Magicka, the pool, not magic."
         }
       ],
       "decision_refs": [
-        152
+        152,
+        164
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -46528,7 +46548,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Resistir magia",
+        "preferred": "Resistir magicka",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -46539,7 +46559,7 @@
           "Resist Magicka"
         ],
         "forward_spanish_forms": [
-          "Resistir magia"
+          "Resistir magicka"
         ]
       },
       "rationale": "Family change (DECISIONS 152): the Resist abilities drop the article, matching the sEffectResist* effect names and the five members that never had one (Resistir parálisis, veneno, armas comunes...); the Strong/Great/Variable rungs already follow.",
@@ -46548,10 +46568,15 @@
         {
           "form": "Resistir la magia",
           "reason": "Family change (DECISIONS 152): the Resist abilities drop the article, matching the sEffectResist* effect names and the five members that never had one (Resistir parálisis, veneno, armas comunes...); the Strong/Great/Variable rungs already follow."
+        },
+        {
+          "form": "Resistir magia",
+          "reason": "DECISIONS 164: the English is Resist Magicka, the pool, not magic."
         }
       ],
       "decision_refs": [
-        152
+        152,
+        164
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -47475,6 +47500,52 @@
       "limitations": [
         "Not enforced by the matching policy: English \"bounty\" carries the reward sense too (a share, a gift, a bounty hunter, the Tribunal's bounty), which stays \"recompensa\". Sense is decided line by line."
       ]
+    },
+    {
+      "id": "magicka.attribute",
+      "english": {
+        "canonical": "Magicka",
+        "aliases": [],
+        "inflections": [],
+        "sense": "the pool of magical energy, not magic the craft"
+      },
+      "spanish": {
+        "preferred": "magicka",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Magicka"
+        ],
+        "forward_spanish_forms": [
+          "magicka"
+        ]
+      },
+      "rationale": "DECISIONS 164: \"magicka\" is a loanword in Spanish too. It is feminine (\"la magicka\") and has no plural. \"Magia\" stays wherever the English says magic.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "magia",
+          "reason": "DECISIONS 164: the English coins \"Magicka\" to keep the pool of magical energy apart from magic the craft; \"magia\" collapses the two and made \"Resistir magia\" ambiguous."
+        },
+        {
+          "form": "magika",
+          "reason": "DECISIONS 164: a spelling no edition of the series uses; a player from any other language would not recognize it."
+        }
+      ],
+      "decision_refs": [
+        164
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

@@ -4,15 +4,20 @@
 Magicka; "magia" stays wherever the English says magic. Read DECISIONS.md
 entry 164 and GUIDELINES.md first.
 
-## Scope of this run: everything except DialogueInfo text
+## Scope of this run: every record type, dialogue included
 
 Records to sweep (every plugin tree under src/): GameSetting (the stat
 label, sMagDesc and the like, menu strings), MagicEffect descriptions,
 Spell / Enchantment / Potion (Alchemy) / Ingredient / Armor / Clothing /
 Weapon names, Class and Race descriptions, Birthsign descriptions, Book
 text, Script message text (MessageBox strings only, never identifiers or
-comments), Skill descriptions. DialogueInfo lines and the topic rename are
-a later run: leave them.
+comments), Skill descriptions, DialogueInfo lines, and the topic itself: rename the
+Spanish id of the English "magicka" topic (currently "magia") to
+"magicka" with `python3 scripts/rename_topic.py --dry-run magia magicka src/*/`
+then for real, and rewrite every line that links the topic in English
+(its English contains "magicka" whole-word) so it contains "magicka";
+`just links` must be 0 afterwards. Lines whose English says "magic" keep
+"magia" and stop linking, which is the point (DECISIONS 163).
 
 Method: use tmp/aligned.tsv (type, id, field, en, es) to find every field
 whose English contains "magicka" (case-insensitive, whole word) and whose
@@ -53,6 +58,6 @@ record type, the terms changed, any English line where the sense was hard
 to call and what you chose, and any name that hit the length limit.
 
 Do not edit ROADMAP.md, DECISIONS.md, GUIDELINES.md, README.md, TOOLING.md,
-STATUS.md or justfile. Do not touch data/ or any DialogueInfo file. Never
+STATUS.md or justfile. Do not touch data/. Never
 git add or commit. Do not touch scripts/spell.py, scripts/spell_seed.py,
 tests/test_spell_batch.py (another session owns them).

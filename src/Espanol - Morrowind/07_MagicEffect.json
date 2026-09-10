@@ -564,7 +564,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_Drain",
-    "description": "Este efecto baja temporalmente el valor de magia de una víctima. Cualquier atributo derivado es recalculado. La magia recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de magia reducidos cada segundo de duración.",
+    "description": "Este efecto baja temporalmente el valor de magicka de una víctima. Cualquier atributo derivado es recalculado. La magicka recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de magicka reducidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 4.0,
@@ -709,7 +709,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de magia de una víctima. Cualquier atributo derivado es recalculado. La magia no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar magia. La magnitud son los puntos de magia perdidos cada segundo de duración.",
+    "description": "Este efecto baja el valor de magicka de una víctima. Cualquier atributo derivado es recalculado. La magicka no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar magicka. La magnitud son los puntos de magicka perdidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 8.0,
@@ -1666,7 +1666,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto elimina los efectos de hechizo basados en magia del sujeto. No afecta a habilidades, enfermedad, maldiciones o efectos mágicos constantes de objetos. La magnitud es la probabilidad de que un efecto sea eliminado.",
+    "description": "Este efecto elimina los efectos de hechizo basados en magicka del sujeto. No afecta a habilidades, enfermedad, maldiciones o efectos mágicos constantes de objetos. La magnitud es la probabilidad de que un efecto sea eliminado.",
     "data": {
       "school": "Mysticism",
       "base_cost": 5.0,
@@ -1956,7 +1956,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto permite al lanzador absorber el poder de un hechizo atacante como un incremento de su reserva de magia. La magnitud es el porcentaje de posibilidad de que un hechizo atacante sea absorbido. Si tiene éxito, el lanzador absorbe el costo del hechizo atacante en puntos de hechizo como magia incrementada. (La magia del lanzador no puede aumentar por encima de los puntos de magia máximos del mismo.) Si falla, el hechizo atacante tiene efecto normalmente.",
+    "description": "Este efecto permite al lanzador absorber el poder de un hechizo atacante como un incremento de su reserva de magicka. La magnitud es el porcentaje de posibilidad de que un hechizo atacante sea absorbido. Si tiene éxito, el lanzador absorbe el costo del hechizo atacante en puntos de hechizo como magicka incrementada. (La magicka del lanzador no puede aumentar por encima de los puntos de magicka máximos del mismo.) Si falla, el hechizo atacante tiene efecto normalmente.",
     "data": {
       "school": "Mysticism",
       "base_cost": 10.0,
@@ -2217,7 +2217,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Si la magia de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar la magia a su valor original. La magnitud son los puntos de magia restaurados por cada segundo de duración.",
+    "description": "Si la magicka de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar la magicka a su valor original. La magnitud son los puntos de magicka restaurados por cada segundo de duración.",
     "data": {
       "school": "Restoration",
       "base_cost": 5.0,
@@ -2362,7 +2362,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta temporalmente el valor de magia de un sujeto. Cualquier atributo derivado es recalculado. La magia recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de magia.",
+    "description": "Este efecto aumenta temporalmente el valor de magicka de un sujeto. Cualquier atributo derivado es recalculado. La magicka recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de magicka.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2449,7 +2449,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto modifica temporalmente el multiplicador usado para calcular la cantidad de magia que tiene un personaje. La magnitud es multiplicada por la Inteligencia de un personaje para calcular la magia. El multiplicador estándar es 0.5 (Inteligencia x 0.5).  Una magnitud de 2 produce un total de magia igual a la Inteligencia del personaje x 2.\r\n",
+    "description": "Este efecto modifica temporalmente el multiplicador usado para calcular la cantidad de magicka que tiene un personaje. La magnitud es multiplicada por la Inteligencia de un personaje para calcular la magicka. El multiplicador estándar es 0.5 (Inteligencia x 0.5).  Una magnitud de 2 produce un total de magicka igual a la Inteligencia del personaje x 2.\r\n",
     "data": {
       "school": "Restoration",
       "base_cost": 4.0,
@@ -2536,7 +2536,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto transfiere magia de la víctima al lanzador, reduciendo las reservas de magia de la víctima y aumentando las del lanzador. El lanzador puede exceder su máximo de magia durante la duración. Cuando el efecto acaba, el lanzador pierde la magia tomada, y la víctima recupera la magia perdida.",
+    "description": "Este efecto transfiere magicka de la víctima al lanzador, reduciendo las reservas de magicka de la víctima y aumentando las del lanzador. El lanzador puede exceder su máximo de magicka durante la duración. Cuando el efecto acaba, el lanzador pierde la magicka tomada, y la víctima recupera la magicka perdida.",
     "data": {
       "school": "Mysticism",
       "base_cost": 8.0,
@@ -2710,7 +2710,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta la resistencia del objetivo al daño por ataques basados en la magia (por ejemplo, ataques mágicos no basados en fuerzas elementales). La magnitud es el porcentaje de reducción del daño causado por los efectos mágicos no elementales.",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño por ataques basados en la magicka (por ejemplo, ataques mágicos no basados en fuerzas elementales). La magnitud es el porcentaje de reducción del daño causado por los efectos mágicos no elementales.",
     "data": {
       "school": "Restoration",
       "base_cost": 2.0,
@@ -3957,7 +3957,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Impide al objetivo regenerar Magia mientras duerme durante la duración del efecto.",
+    "description": "Impide al objetivo regenerar Magicka mientras duerme durante la duración del efecto.",
     "data": {
       "school": "Destruction",
       "base_cost": 1.0,
