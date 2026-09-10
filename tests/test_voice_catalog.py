@@ -1,6 +1,7 @@
 """Behavioral coverage for the voice catalog's pure functions."""
 
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -9,7 +10,7 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import voice_progress
-from voice_ui import catalog, eleven, server, store
+from voice_ui import backfill_voices, catalog, eleven, server, store
 
 
 class NormalizationTests(unittest.TestCase):
@@ -495,3 +496,252 @@ class DeleteOtherCandidatesTests(unittest.TestCase):
             self.assertEqual(st.delete_other_candidates(path), 2)
             self.assertEqual(st.candidate_ids(path), [ids[1]])
             self.assertEqual(st.delete_other_candidates(path), 0)
+
+
+class MultipartTests(unittest.TestCase):
+    """The hand-built multipart/form-data body for voice cloning."""
+
+    def test_exact_crlf_framing_and_part_headers(self) -> None:
+        body = eleven.multipart_body(
+            [("name", "Breton male clone"), ("labels", '{"project": "tes3-es"}')],
+            [("files", "b_m-sample.mp3", "audio/mpeg", b"\x00\xff\r\nID3")],
+            "BOUND",
+        )
+        self.assertEqual(
+            body,
+            b"--BOUND\r\n"
+            b'Content-Disposition: form-data; name="name"\r\n'
+            b"\r\n"
+            b"Breton male clone\r\n"
+            b"--BOUND\r\n"
+            b'Content-Disposition: form-data; name="labels"\r\n'
+            b"\r\n"
+            b'{"project": "tes3-es"}\r\n'
+            b"--BOUND\r\n"
+            b'Content-Disposition: form-data; name="files"; filename="b_m-sample.mp3"\r\n'
+            b"Content-Type: audio/mpeg\r\n"
+            b"\r\n"
+            b"\x00\xff\r\nID3\r\n"
+            b"--BOUND--\r\n",
+        )
+
+    def test_a_boundary_is_random_and_ascii(self) -> None:
+        first = eleven.new_boundary()
+        second = eleven.new_boundary()
+        self.assertNotEqual(first, second)
+        self.assertTrue(first.isascii())
+        self.assertNotIn('"', first)
+
+    def test_add_voice_sends_the_documented_fields_in_order(self) -> None:
+        client = eleven.ElevenClient("k")
+        seen: dict[str, object] = {}
+
+        def fake_send(
+            method: str, path: str, data: bytes | None, content_type: str | None
+        ) -> tuple[bytes, str]:
+            seen.update(
+                {"method": method, "path": path, "data": data, "content_type": content_type}
+            )
+            return b'{"voice_id": "V1", "requires_verification": true}', "application/json"
+
+        with mock.patch.object(client, "_send", fake_send):
+            answer = client.add_voice(
+                name="Breton male clone",
+                sample_name="b_m.mp3",
+                sample=b"AUDIO",
+                description="cloned from three lines",
+                labels={"project": "tes3-es", "group": "b/m"},
+                remove_background_noise=True,
+            )
+        self.assertEqual(answer, {"voice_id": "V1", "requires_verification": True})
+        self.assertEqual(seen["method"], "POST")
+        self.assertEqual(seen["path"], "/v1/voices/add")
+        content_type = str(seen["content_type"])
+        self.assertTrue(content_type.startswith("multipart/form-data; boundary="))
+        boundary = content_type.split("boundary=", 1)[1]
+        data = bytes(seen["data"])  # type: ignore[arg-type]
+        names = re.findall(rb'(?<!file)name="([^"]+)"', data)
+        self.assertEqual(
+            names, [b"name", b"description", b"labels", b"remove_background_noise", b"files"]
+        )
+        self.assertIn(b'{"group": "b/m", "project": "tes3-es"}', data)
+        self.assertIn(b"\r\n\r\ntrue\r\n", data)
+        self.assertIn(b"AUDIO", data)
+        self.assertTrue(data.endswith(("--" + boundary + "--\r\n").encode("ascii")))
+
+    def test_a_response_without_a_voice_id_is_an_error(self) -> None:
+        client = eleven.ElevenClient("k")
+        with mock.patch.object(
+            client, "_send", lambda *a: (b'{"detail": "nope"}', "application/json")
+        ):
+            with self.assertRaises(eleven.ElevenError):
+                client.add_voice("n", "s.mp3", b"a")
+
+
+class SampleLimitTests(unittest.TestCase):
+    """A voice sample must stay inside the instant-cloning limits."""
+
+    def test_an_empty_selection_is_refused(self) -> None:
+        with self.assertRaises(server.ApiError) as caught:
+            server.check_sample_limits(0, 0.0)
+        self.assertEqual(caught.exception.status, 400)
+
+    def test_at_most_twenty_five_files(self) -> None:
+        server.check_sample_limits(25, 10.0)
+        with self.assertRaises(server.ApiError) as caught:
+            server.check_sample_limits(26, 10.0)
+        self.assertIn("25 files", str(caught.exception))
+
+    def test_at_most_ten_minutes(self) -> None:
+        server.check_sample_limits(3, 600.0)
+        with self.assertRaises(server.ApiError) as caught:
+            server.check_sample_limits(3, 600.5)
+        self.assertIn("10 minutes", str(caught.exception))
+
+
+class VoiceMismatchTests(unittest.TestCase):
+    """A promoted file is mismatched when its voice is not the group's voice."""
+
+    def test_a_file_without_spanish_audio_never_mismatches(self) -> None:
+        self.assertFalse(server.voice_mismatch(False, "A", "B"))
+        self.assertFalse(server.voice_mismatch(False, None, "B"))
+
+    def test_the_same_voice_matches(self) -> None:
+        self.assertFalse(server.voice_mismatch(True, "A", "A"))
+
+    def test_a_different_voice_mismatches(self) -> None:
+        self.assertTrue(server.voice_mismatch(True, "A", "B"))
+
+    def test_one_known_and_one_missing_mismatches(self) -> None:
+        self.assertTrue(server.voice_mismatch(True, None, "B"))
+        self.assertTrue(server.voice_mismatch(True, "A", None))
+        self.assertTrue(server.voice_mismatch(True, "", "B"))
+
+    def test_both_unknown_is_not_a_mismatch(self) -> None:
+        self.assertFalse(server.voice_mismatch(True, None, None))
+        self.assertFalse(server.voice_mismatch(True, "", None))
+
+
+class BackfillVoiceNameTests(unittest.TestCase):
+    """Resolving the hand-written voice names against the account's voice list."""
+
+    VOICES: list[dict[str, str]] = [
+        {"voice_id": "jiub", "name": "Jiub 1"},
+        {"voice_id": "boat", "name": "boatwoman"},
+        {"voice_id": "guard", "name": "boatguard2"},
+        {"voice_id": "chargen", "name": "Socucius Ergalla (chargen)"},
+        {"voice_id": "questions", "name": "Socucius Ergalla (questions)"},
+        {"voice_id": "edward", "name": "Edward - British, Dark, Seductive, Low"},
+        {"voice_id": "alberto", "name": "Alberto Rodríguez - Serious, Narrative"},
+        {"voice_id": "arturo", "name": "Arturo Casares - Smooth, Rich and Tender"},
+    ]
+
+    def resolve(self, name: str) -> str | None:
+        return backfill_voices.resolve_voice_id(name, self.VOICES)
+
+    def test_an_exact_name_wins(self) -> None:
+        self.assertEqual(self.resolve("boatwoman"), "boat")
+        self.assertEqual(self.resolve("BOATWOMAN"), "boat")
+
+    def test_a_unique_prefix_matches_a_library_voice(self) -> None:
+        self.assertEqual(self.resolve("Jiub"), "jiub")
+        self.assertEqual(self.resolve("Arturo Casares"), "arturo")
+        self.assertEqual(self.resolve("Edward - British, Dark, Seductive"), "edward")
+
+    def test_accents_are_ignored(self) -> None:
+        self.assertEqual(self.resolve("Alberto Rodriguez - Serious, Narrative"), "alberto")
+
+    def test_the_two_ergalla_clones_are_told_apart_by_the_alias_table(self) -> None:
+        self.assertEqual(self.resolve("Socucius Ergalla"), "chargen")
+        self.assertEqual(self.resolve("Sococius Ergalla"), "questions")
+
+    def test_an_unknown_or_empty_name_resolves_to_nothing(self) -> None:
+        self.assertIsNone(self.resolve(""))
+        self.assertIsNone(self.resolve("Nobody At All"))
+
+    def test_backfill_fills_only_manual_entries_without_an_id(self) -> None:
+        entries: dict[str, object] = {
+            "Misc/chargenname1.mp3": {"tool": "manual", "voice_name": "Jiub"},
+            "Misc/chargenwalk1.mp3": {"tool": "manual", "voice_name": ""},
+            "b/m/A.mp3": {"tool": "elevenlabs", "voice_name": "boatwoman", "voice_id": "keep"},
+            "v/hit1.mp3": {"tool": "none", "reason": "no speech"},
+        }
+        report = backfill_voices.backfill(entries, self.VOICES)
+        self.assertEqual(
+            [(row["path"], row["voice_id"]) for row in report],
+            [("Misc/chargenname1.mp3", "jiub"), ("Misc/chargenwalk1.mp3", None)],
+        )
+        self.assertEqual(entries["Misc/chargenname1.mp3"]["voice_id"], "jiub")
+        self.assertNotIn("voice_id", entries["Misc/chargenwalk1.mp3"])
+        self.assertEqual(entries["b/m/A.mp3"]["voice_id"], "keep")
+
+
+class SampleStoreTests(unittest.TestCase):
+    """Sample ids are validated everywhere they become a file name."""
+
+    def store(self, root: Path) -> "store.Store":
+        (root / "voice").mkdir(exist_ok=True)
+        return store.Store(root)
+
+    def test_a_malformed_sample_id_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            st = self.store(Path(tmp))
+            for bad in ["", "1", "../../etc/passwd", "not-a-uuid", str(uuid.uuid4())]:
+                with self.assertRaises(ValueError):
+                    st.sample_files("b/m", bad)
+
+    def test_samples_are_listed_newest_first(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            st = self.store(Path(tmp))
+            ids = [store.uuid7() for _ in range(3)]
+            for index, sample_id in enumerate(ids):
+                mp3 = st.write_sample("b/m", sample_id, {"paths": ["p%d" % index]})
+                mp3.write_bytes(b"audio")
+            listed = [item["sample"] for item in st.samples("b/m")]
+            self.assertEqual(listed, list(reversed(ids)))
+            self.assertTrue(all(item["exists"] for item in st.samples("b/m")))
+            self.assertTrue(st.delete_sample("b/m", ids[0]))
+            self.assertEqual(len(st.samples("b/m")), 2)
+
+    def test_the_group_key_becomes_one_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            st = self.store(Path(tmp))
+            self.assertEqual(st.sample_dir("Misc/chargen qa").name, "Misc_chargen qa")
+            self.assertEqual(st.sample_dir("Misc/chargen qa").parent, st.sample_root)
+
+
+class SampleAudioRouteTests(unittest.TestCase):
+    """/audio/sample/<key>/<id> refuses an id that is not a uuid7."""
+
+    class FakeHandler:
+        def __init__(self, state: object) -> None:
+            self.state = state
+            self.path = "/audio/sample/b%2Fm/whatever"
+            self.sent: list[Path] = []
+
+        def send_file(self, path: Path, content_type: str) -> None:
+            self.sent.append(path)
+
+        def known_group(self, key: str) -> dict[str, str]:
+            return {"key": key}
+
+    def run_route(self, tmp: Path, sample_id: str) -> "SampleAudioRouteTests.FakeHandler":
+        (tmp / "voice").mkdir(exist_ok=True)
+        state = mock.Mock()
+        state.store = store.Store(tmp)
+        handler = self.FakeHandler(state)
+        server.Handler.route_audio(handler, ["sample", "b", "m", sample_id])
+        return handler
+
+    def test_a_bad_id_is_a_400(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(server.ApiError) as caught:
+                self.run_route(Path(tmp), "1")
+            self.assertEqual(caught.exception.status, 400)
+
+    def test_a_good_id_reaches_the_file_sender(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sample_id = store.uuid7()
+            handler = self.run_route(Path(tmp), sample_id)
+            self.assertEqual(len(handler.sent), 1)
+            self.assertEqual(handler.sent[0].name, sample_id + ".mp3")

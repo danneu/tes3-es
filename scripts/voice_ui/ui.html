@@ -125,9 +125,24 @@ a { color: var(--accent); }
 .row.cursor { background: #1f2733; box-shadow: inset 3px 0 0 var(--accent); }
 .row.notext { opacity: 0.55; }
 .row.skipped { opacity: 0.55; }
+.row.mismatch { box-shadow: inset -3px 0 0 var(--warn); }
+.row.mismatch.cursor { box-shadow: inset 3px 0 0 var(--accent), inset -3px 0 0 var(--warn); }
+
+/* Voice sample bar */
+#sample {
+  padding: 7px 14px; border-bottom: 1px solid var(--line); background: var(--bg2);
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+#sample .ttl { color: var(--fg2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+#sample .tally { font-variant-numeric: tabular-nums; }
+#sample .sep { color: var(--line); }
 .skiplbl { color: var(--fg2); font-size: 11px; }
 .skiplbl b { color: var(--good); font-weight: 600; }
-.rowmain { display: grid; grid-template-columns: 210px 1fr 1fr 300px; gap: 10px; align-items: start; }
+.rowmain { display: grid; grid-template-columns: 20px 210px 1fr 1fr 300px; gap: 10px; align-items: start; }
+.csel { padding-top: 2px; }
+.csel input { margin: 0; }
+.prov { color: var(--fg2); font-size: 11px; }
+.prov.warn { color: var(--warn); }
 .cpath { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; word-break: break-all; }
 .cpath .src { color: var(--fg2); display: block; margin-top: 2px; word-break: normal; overflow-wrap: anywhere; }
 .cen { color: var(--fg2); white-space: pre-wrap; }
@@ -142,6 +157,7 @@ a { color: var(--accent); }
   background: var(--bg2);
 }
 .chip.promoted { border-color: var(--good); }
+.chip.mismatch { outline: 1px solid var(--warn); }
 .chip .num { color: var(--fg2); font-size: 11px; }
 .chip .chk { color: var(--good); }
 .linkbtn {
@@ -167,6 +183,29 @@ a { color: var(--accent); }
 .toast.info { background: #1f2b3a; border-color: #3d5a80; color: #d8e6f5; }
 .toast .msg { flex: 1; white-space: pre-wrap; word-break: break-word; }
 #help { margin-left: auto; }
+
+/* Modal */
+#backdrop {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 200;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal {
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 5px;
+  padding: 14px 16px; width: 480px; max-width: 92vw;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.modal h2 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.modal .hint { color: var(--fg2); font-size: 11px; margin-bottom: 10px; }
+.modal .field { margin-bottom: 9px; }
+.modal .field > label { display: block; color: var(--fg2); font-size: 11px; margin-bottom: 3px; }
+.modal .field input[type=text] { width: 100%; }
+.modal .summary {
+  border: 1px solid var(--line); border-radius: 3px; padding: 7px 9px;
+  margin-bottom: 9px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.modal .err { color: var(--bad); font-size: 11px; white-space: pre-wrap; margin-bottom: 8px; }
+.modal .buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -184,9 +223,11 @@ a { color: var(--accent); }
       <label class="fld"><input type="checkbox" id="fspanish"> has Spanish only</label>
       <label class="fld"><input type="checkbox" id="fcands"> has candidates only</label>
       <label class="fld"><input type="checkbox" id="fskipped"> skipped only</label>
+      <label class="fld"><input type="checkbox" id="fmismatch"> voice mismatch only</label>
       <span class="dur" id="fcount"></span>
-      <span class="dur" id="help">keys: j/k row, e EN, s ES, g generate, n no speech, 1-9 candidate, p promote last played, Esc stop</span>
+      <span class="dur" id="help">keys: j/k row, e EN, s ES, g generate, x select, n no speech, 1-9 candidate, p promote last played, Esc stop</span>
     </div>
+    <div id="sample" hidden></div>
     <div id="rows"></div>
     <div id="sentinel"></div>
     <div id="more"></div>
@@ -221,7 +262,11 @@ var state = {
   job: null,
   jobTimer: null,
   lastCandidate: null,
-  rowEls: {}
+  rowEls: {},
+  selection: {},
+  samples: [],
+  building: false,
+  modal: null
 };
 
 /* ---------- small helpers ---------- */
@@ -238,6 +283,14 @@ function enc(s) { return encodeURIComponent(String(s)); }
 function fmtDur(d) {
   if (d === null || d === undefined || isNaN(d)) { return ""; }
   return Number(d).toFixed(1) + "s";
+}
+
+/* m:ss, for the sample tally where totals run into minutes. */
+function fmtClock(d) {
+  var total = Math.round(Number(d) || 0);
+  var mins = Math.floor(total / 60);
+  var secs = total % 60;
+  return mins + ":" + (secs < 10 ? "0" : "") + secs;
 }
 
 function toast(msg, kind) {
@@ -488,7 +541,8 @@ function currentFilters() {
     missing: document.getElementById("fmissing").checked,
     spanish: document.getElementById("fspanish").checked,
     cands: document.getElementById("fcands").checked,
-    skipped: document.getElementById("fskipped").checked
+    skipped: document.getElementById("fskipped").checked,
+    mismatch: document.getElementById("fmismatch").checked
   };
 }
 
@@ -498,6 +552,7 @@ function setFilterWidgets(f) {
   document.getElementById("fspanish").checked = !!f.spanish;
   document.getElementById("fcands").checked = !!f.cands;
   document.getElementById("fskipped").checked = !!f.skipped;
+  document.getElementById("fmismatch").checked = !!f.mismatch;
 }
 
 function buildHash(key, f) {
@@ -509,6 +564,7 @@ function buildHash(key, f) {
   if (f.spanish) { parts.push("spanish=1"); }
   if (f.cands) { parts.push("cands=1"); }
   if (f.skipped) { parts.push("skipped=1"); }
+  if (f.mismatch) { parts.push("mismatch=1"); }
   if (parts.length) { h += "?" + parts.join("&"); }
   return h;
 }
@@ -529,7 +585,8 @@ function parseHash(raw) {
   if (!rest) { return null; }
   var key = decodeOr(rest, null);
   if (!key) { return null; }
-  var f = { q: "", missing: false, spanish: false, cands: false, skipped: false };
+  var f = { q: "", missing: false, spanish: false, cands: false, skipped: false,
+            mismatch: false };
   var pairs = qs ? qs.split("&") : [];
   for (var i = 0; i < pairs.length; i++) {
     if (!pairs[i]) { continue; }
@@ -542,6 +599,7 @@ function parseHash(raw) {
     else if (name === "spanish") { f.spanish = on; }
     else if (name === "cands") { f.cands = on; }
     else if (name === "skipped") { f.skipped = on; }
+    else if (name === "mismatch") { f.mismatch = on; }
   }
   return { key: key, filters: f };
 }
@@ -592,6 +650,11 @@ async function selectGroup(key) {
   state.job = null;
   state.cursor = -1;
   state.edits = {};
+  state.selection = {};
+  state.samples = [];
+  state.building = false;
+  closeModal();
+  document.getElementById("sample").hidden = true;
   renderGroups();
   var header = document.getElementById("header");
   header.textContent = "";
@@ -613,6 +676,7 @@ async function selectGroup(key) {
   renderHeader();
   document.getElementById("filters").hidden = false;
   applyFilters();
+  loadSamples(key);
 }
 
 function currentVoiceForm() {
@@ -630,7 +694,8 @@ function currentVoiceForm() {
       use_speaker_boost: st.use_speaker_boost === undefined
         ? DEFAULT_SETTINGS.use_speaker_boost : !!st.use_speaker_boost
     },
-    note: v.note || ""
+    note: v.note || "",
+    cloned_from: v.cloned_from || null
   };
 }
 
@@ -654,16 +719,18 @@ function renderHeader() {
   var sub = el("div", "sub");
   header.appendChild(sub);
   state.updateCounts = function () {
-    var wt = 0, we = 0, wc = 0, sk = 0;
+    var wt = 0, we = 0, wc = 0, sk = 0, mm = 0;
     for (var j = 0; j < state.files.length; j++) {
       var f = state.files[j];
       if (f.spanish) { wt++; }
       if (f.has_spanish) { we++; }
       if (f.candidates && f.candidates.length) { wc++; }
       if (f.skipped) { sk++; }
+      if (f.voice_mismatch) { mm++; }
     }
     var counts = state.files.length + " files, " + wt + " with text, " +
-      we + " with Spanish audio, " + sk + " skipped, " + wc + " with candidates, done " +
+      we + " with Spanish audio, " + sk + " skipped, " + wc + " with candidates, " +
+      mm + " mismatched, done " +
       (we + sk) + "/" + state.files.length;
     if (g && g.key) { counts += "  --  key " + g.key; }
     sub.textContent = counts;
@@ -841,6 +908,8 @@ async function saveVoice(btn) {
       },
       note: f.note
     };
+    /* keep the clone record of a voice this tool created for the group */
+    if (f.cloned_from) { body.cloned_from = f.cloned_from; }
     var saved = await api("PUT", "/api/groups/" + enc(state.selected) + "/voice", body);
     state.detail.voice = saved || body;
     for (var i = 0; i < state.groups.length; i++) {
@@ -1125,7 +1194,285 @@ function sig(f) {
     cands.push([candId(list[i]), list[i].duration, !!list[i].promoted]);
   }
   return [f.has_spanish, f.spanish, f.duration_en, f.duration_es || null,
-    !!f.skipped, f.skip_reason || null, cands];
+    !!f.skipped, f.skip_reason || null, !!f.voice_mismatch, f.voice_name || null, cands];
+}
+
+/* ---------- selection and the voice sample ---------- */
+
+/* The selected paths of the current group, as an object used as a set. It
+   survives filter changes and lazy rendering; selectGroup drops it. */
+function selection() {
+  var key = state.selected;
+  if (!key) { return {}; }
+  if (!state.selection[key]) { state.selection[key] = {}; }
+  return state.selection[key];
+}
+
+function isSelected(f) {
+  return !!selection()[f.path];
+}
+
+function setSelected(f, on) {
+  var sel = selection();
+  if (on) { sel[f.path] = true; } else { delete sel[f.path]; }
+  var node = state.rowEls[f.path];
+  var box = node ? node.querySelector(".csel input") : null;
+  if (box && box.checked !== on) { box.checked = on; }
+  renderSample();
+}
+
+/* The selected files in catalog order, which is the order they are concatenated. */
+function selectedFiles() {
+  var sel = selection();
+  var out = [];
+  for (var i = 0; i < state.files.length; i++) {
+    if (sel[state.files[i].path]) { out.push(state.files[i]); }
+  }
+  return out;
+}
+
+function selectShown() {
+  var sel = selection();
+  for (var i = 0; i < state.view.length; i++) { sel[state.view[i].path] = true; }
+  syncSelectionBoxes();
+  renderSample();
+}
+
+function clearSelection() {
+  state.selection[state.selected] = {};
+  syncSelectionBoxes();
+  renderSample();
+}
+
+function syncSelectionBoxes() {
+  var sel = selection();
+  for (var path in state.rowEls) {
+    if (!Object.prototype.hasOwnProperty.call(state.rowEls, path)) { continue; }
+    var box = state.rowEls[path].querySelector(".csel input");
+    if (box) { box.checked = !!sel[path]; }
+  }
+}
+
+function newestSample() {
+  return state.samples.length ? state.samples[0] : null;
+}
+
+async function loadSamples(key) {
+  try {
+    var s = await api("GET", "/api/samples/" + enc(key));
+    if (state.selected !== key) { return; }
+    state.samples = Array.isArray(s) ? s : [];
+  } catch (e) {
+    state.samples = [];
+  }
+  renderSample();
+}
+
+function renderSample() {
+  var box = document.getElementById("sample");
+  if (!state.selected || !state.detail) { box.hidden = true; return; }
+  box.hidden = false;
+  box.textContent = "";
+  box.appendChild(el("span", "ttl", "Voice sample"));
+
+  var chosen = selectedFiles();
+  var total = 0;
+  for (var i = 0; i < chosen.length; i++) { total += Number(chosen[i].duration_en) || 0; }
+  box.appendChild(el("span", "tally",
+    chosen.length + " selected, total " + fmtClock(total)));
+
+  var shown = el("button", null, "Select shown");
+  shown.addEventListener("click", function () { selectShown(); });
+  box.appendChild(shown);
+
+  var clear = el("button", null, "Clear");
+  clear.disabled = chosen.length === 0;
+  clear.addEventListener("click", function () { clearSelection(); });
+  box.appendChild(clear);
+
+  var build = el("button", "primary", state.building ? "Building..." : "Build sample");
+  build.disabled = state.building || chosen.length === 0;
+  build.addEventListener("click", function () { buildSample(build); });
+  box.appendChild(build);
+
+  var sample = newestSample();
+  if (sample) {
+    box.appendChild(el("span", "sep", "|"));
+    var url = "/audio/sample/" + enc(state.selected) + "/" + enc(sample.sample);
+    if (sample.created) { url += "?v=" + enc(sample.created); }
+    box.appendChild(playBtn("sample", url, null));
+    var bits = [];
+    if (sample.duration) { bits.push(fmtClock(sample.duration)); }
+    bits.push(((sample.paths || []).length) + " lines");
+    box.appendChild(el("span", "dur", bits.join(", ")));
+    var del = el("button", "linkbtn");
+    confirmClick(del, "Delete sample", function () { deleteSample(sample.sample); });
+    box.appendChild(del);
+    var create = el("button", "primary", "Create voice");
+    create.addEventListener("click", function () { openCloneModal(sample); });
+    box.appendChild(create);
+  }
+}
+
+async function buildSample(btn) {
+  var chosen = selectedFiles();
+  if (!chosen.length) { toast("select some English lines first"); return; }
+  var paths = [];
+  for (var i = 0; i < chosen.length; i++) { paths.push(chosen[i].path); }
+  state.building = true;
+  renderSample();
+  try {
+    var made = await api("POST", "/api/samples", { key: state.selected, paths: paths });
+    state.building = false;
+    await loadSamples(state.selected);
+    toast("built a " + fmtClock(made && made.duration) + " sample from " +
+      paths.length + " lines", "info");
+  } catch (e) {
+    state.building = false;
+    renderSample();
+    toast(errText(e));
+  }
+}
+
+async function deleteSample(id) {
+  try {
+    var left = await api("DELETE", "/api/samples", { key: state.selected, sample: id });
+    state.samples = Array.isArray(left) ? left : [];
+    stopAudio();
+    renderSample();
+  } catch (e) {
+    toast(errText(e));
+  }
+}
+
+/* ---------- clone modal ---------- */
+
+function closeModal() {
+  if (state.modal) { state.modal.remove(); state.modal = null; }
+}
+
+/* An in-page modal, so no browser dialog is used and the row shortcuts are
+   trapped while the name is being typed. */
+function openCloneModal(sample) {
+  closeModal();
+  var back = el("div");
+  back.id = "backdrop";
+  var modal = el("div", "modal");
+  back.appendChild(modal);
+
+  modal.appendChild(el("h2", null, "Create a cloned voice"));
+  modal.appendChild(el("div", "hint",
+    "Uploads this sample to ElevenLabs instant voice cloning and assigns the " +
+    "new voice to " + (state.detail.label || state.selected) + "."));
+
+  var summary = el("div", "summary");
+  summary.appendChild(el("span", null, ((sample.paths || []).length) + " lines"));
+  summary.appendChild(el("span", "dur", "total " + fmtClock(sample.duration)));
+  var url = "/audio/sample/" + enc(state.selected) + "/" + enc(sample.sample);
+  if (sample.created) { url += "?v=" + enc(sample.created); }
+  summary.appendChild(playBtn("sample", url, null));
+  modal.appendChild(summary);
+
+  var nameField = el("div", "field");
+  nameField.appendChild(el("label", null, "voice name"));
+  var name = el("input");
+  name.type = "text";
+  name.value = (state.detail.label || state.selected) + " clone";
+  nameField.appendChild(name);
+  modal.appendChild(nameField);
+
+  var descField = el("div", "field");
+  descField.appendChild(el("label", null, "description (optional)"));
+  var desc = el("input");
+  desc.type = "text";
+  desc.value = "";
+  descField.appendChild(desc);
+  modal.appendChild(descField);
+
+  var noiseField = el("label", "fld");
+  var noise = el("input");
+  noise.type = "checkbox";
+  noiseField.appendChild(noise);
+  noiseField.appendChild(el("span", null, "remove background noise"));
+  modal.appendChild(noiseField);
+
+  var err = el("div", "err");
+  err.hidden = true;
+  modal.appendChild(err);
+
+  var buttons = el("div", "buttons");
+  var cancel = el("button", null, "Cancel");
+  cancel.addEventListener("click", function () { closeModal(); });
+  var create = el("button", "primary", "Create");
+  buttons.appendChild(cancel);
+  buttons.appendChild(create);
+  modal.appendChild(buttons);
+
+  var busy = false;
+  function refresh() {
+    create.disabled = busy || !name.value.trim();
+    create.textContent = busy ? "Creating..." : "Create";
+    cancel.disabled = busy;
+  }
+  name.addEventListener("input", refresh);
+
+  async function submit() {
+    if (busy || !name.value.trim()) { return; }
+    busy = true;
+    err.hidden = true;
+    refresh();
+    try {
+      var made = await api("POST", "/api/voices", {
+        key: state.selected,
+        sample: sample.sample,
+        name: name.value.trim(),
+        description: desc.value,
+        remove_background_noise: !!noise.checked
+      });
+      closeModal();
+      await afterVoiceCreated(made);
+    } catch (e) {
+      busy = false;
+      err.textContent = errText(e);
+      err.hidden = false;
+      refresh();
+    }
+  }
+
+  create.addEventListener("click", function () { submit(); });
+  back.addEventListener("keydown", function (ev) {
+    ev.stopPropagation();
+    if (ev.key === "Escape") { ev.preventDefault(); if (!busy) { closeModal(); } }
+    else if (ev.key === "Enter") { ev.preventDefault(); submit(); }
+  });
+  back.addEventListener("mousedown", function (ev) {
+    if (ev.target === back && !busy) { closeModal(); }
+  });
+
+  document.body.appendChild(back);
+  state.modal = back;
+  refresh();
+  name.focus();
+  name.select();
+}
+
+async function afterVoiceCreated(made) {
+  if (!made) { return; }
+  if (made.group) {
+    state.detail.voice = made.group;
+    for (var i = 0; i < state.groups.length; i++) {
+      if (state.groups[i].key === state.selected) { state.groups[i].voice = made.group; }
+    }
+  }
+  await loadVoices(true);
+  await refreshChangedRows();
+  renderHeader();
+  applyFilters();
+  refreshGroupsSoon();
+  var label = (made.group && made.group.voice_name) || made.voice_id;
+  toast("created voice " + label +
+    (made.requires_verification ? " (needs verification)" : "") +
+    " and assigned it to " + state.selected, "info");
 }
 
 /* ---------- file list ---------- */
@@ -1142,12 +1489,14 @@ function applyFilters() {
   var onlySpanish = document.getElementById("fspanish").checked;
   var cands = document.getElementById("fcands").checked;
   var onlySkipped = document.getElementById("fskipped").checked;
+  var onlyMismatch = document.getElementById("fmismatch").checked;
   var out = [];
   for (var i = 0; i < state.files.length; i++) {
     var f = state.files[i];
     if (missing && f.has_spanish) { continue; }
     if (onlySpanish && !f.has_spanish) { continue; }
     if (onlySkipped && !f.skipped) { continue; }
+    if (onlyMismatch && !f.voice_mismatch) { continue; }
     if (cands && !(f.candidates && f.candidates.length)) { continue; }
     if (q) {
       var hay = ((f.path || "") + " " + (f.english || "") + " " + (f.spanish || "")).toLowerCase();
@@ -1162,6 +1511,7 @@ function applyFilters() {
   document.getElementById("rows").textContent = "";
   document.getElementById("fcount").textContent = out.length + " of " + state.files.length + " rows";
   renderMore();
+  renderSample();
 }
 
 function renderMore() {
@@ -1229,10 +1579,21 @@ function isPromoted(f, c) {
 }
 
 function buildRow(f, index) {
-  var row = el("div", "row" + (f.spanish ? "" : " notext") + (f.skipped ? " skipped" : ""));
+  var row = el("div", "row" + (f.spanish ? "" : " notext") + (f.skipped ? " skipped" : "") +
+    (f.voice_mismatch ? " mismatch" : ""));
   row.addEventListener("mousedown", function () { setCursor(index); });
 
   var main = el("div", "rowmain");
+
+  var csel = el("div", "csel");
+  var box = el("input");
+  box.type = "checkbox";
+  box.checked = isSelected(f);
+  box.title = "include this English line in the voice sample";
+  box.addEventListener("click", function (ev) { ev.stopPropagation(); });
+  box.addEventListener("change", function () { setSelected(f, box.checked); });
+  csel.appendChild(box);
+  main.appendChild(csel);
 
   var cp = el("div", "cpath");
   cp.appendChild(el("span", null, f.path));
@@ -1295,6 +1656,13 @@ function buildRow(f, index) {
   }
   act.appendChild(l2);
 
+  if (f.has_spanish) {
+    var made = el("div", "prov" + (f.voice_mismatch ? " warn" : ""),
+      "made with " + (f.voice_name || "an unrecorded voice") +
+      (f.voice_mismatch ? " -- not this group's voice" : ""));
+    act.appendChild(made);
+  }
+
   var l3 = el("div", "line");
   if (f.spanish || state.edits[f.path]) {
     var gen = el("button", null, "Generate");
@@ -1348,7 +1716,9 @@ function esDuration(f) {
 function buildChip(f, c, index) {
   var id = candId(c);
   var promoted = isPromoted(f, c);
-  var chip = el("div", "chip" + (promoted ? " promoted" : ""));
+  var groupVoice = (state.detail && state.detail.voice && state.detail.voice.voice_id) || "";
+  var mismatch = (c.voice_id || "") !== groupVoice;
+  var chip = el("div", "chip" + (promoted ? " promoted" : "") + (mismatch ? " mismatch" : ""));
   chip.appendChild(el("span", "num", "#" + (index + 1)));
   if (promoted) { chip.appendChild(el("span", "chk", "[x]")); }
   chip.appendChild(playBtn("", candUrl(f, c), function () {
@@ -1566,6 +1936,7 @@ function isTyping(t) {
 }
 
 document.addEventListener("keydown", function (ev) {
+  if (state.modal) { return; }   /* the modal handles its own keys */
   if (isTyping(ev.target)) { return; }
   if (ev.metaKey || ev.ctrlKey || ev.altKey) { return; }
   var k = ev.key;
@@ -1588,6 +1959,11 @@ document.addEventListener("keydown", function (ev) {
     ev.preventDefault();
     var gen = rowButton(f, ".cact .line:last-child button");
     if (gen && gen.textContent === "Generate") { gen.click(); }
+    return;
+  }
+  if (k === "x") {
+    ev.preventDefault();
+    setSelected(f, !isSelected(f));
     return;
   }
   if (k === "n") {
@@ -1646,6 +2022,7 @@ document.getElementById("fmissing").addEventListener("change", onFilterChange);
 document.getElementById("fspanish").addEventListener("change", onFilterChange);
 document.getElementById("fcands").addEventListener("change", onFilterChange);
 document.getElementById("fskipped").addEventListener("change", onFilterChange);
+document.getElementById("fmismatch").addEventListener("change", onFilterChange);
 
 window.addEventListener("hashchange", function () {
   applyHash().catch(function (e) { toast(errText(e)); });

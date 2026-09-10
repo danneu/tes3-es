@@ -15,6 +15,7 @@ from typing import Any
 import uuid
 
 CANDIDATE_ROOT: str = "tmp/voice-candidates"
+SAMPLE_ROOT: str = "tmp/voice-samples"
 VOICES_FILE: str = "voice/voices.json"
 PROVENANCE_FILE: str = "voice/provenance.json"
 
@@ -109,6 +110,7 @@ class Store:
         self.voices_path = repo_root / VOICES_FILE
         self.provenance_path = repo_root / PROVENANCE_FILE
         self.candidate_root = repo_root / CANDIDATE_ROOT
+        self.sample_root = repo_root / SAMPLE_ROOT
         self._lock = threading.Lock()
 
     # --- voices.json ------------------------------------------------------
@@ -135,6 +137,9 @@ class Store:
         note = config.get("note")
         if note:
             prepared["note"] = str(note)
+        cloned_from = config.get("cloned_from")
+        if isinstance(cloned_from, dict):
+            prepared["cloned_from"] = cloned_from
         with self._lock:
             data = read_json(self.voices_path, {"groups": {}})
             groups = data.get("groups")
@@ -348,3 +353,58 @@ class Store:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(normalized, destination)
         return destination
+
+    # --- voice samples ----------------------------------------------------
+
+    def sample_dir(self, group_key: str) -> Path:
+        """Return the directory holding one group's voice-clone samples."""
+        return self.sample_root / group_key.replace("/", "_")
+
+    def sample_files(self, group_key: str, sample_id: str) -> tuple[Path, Path]:
+        """Return the (mp3, metadata) paths of one sample."""
+        if not is_candidate_id(sample_id):
+            raise ValueError(f"bad sample id: {sample_id}")
+        directory = self.sample_dir(group_key)
+        return directory / f"{sample_id}.mp3", directory / f"{sample_id}.json"
+
+    def sample_ids(self, group_key: str) -> list[str]:
+        """Return a group's sample ids, newest first."""
+        directory = self.sample_dir(group_key)
+        if not directory.is_dir():
+            return []
+        ids = [
+            entry.stem
+            for entry in directory.iterdir()
+            if entry.suffix == ".json" and is_candidate_id(entry.stem)
+        ]
+        return sorted(ids, reverse=True)
+
+    def samples(self, group_key: str) -> list[dict[str, Any]]:
+        """Return the metadata of a group's samples, newest first."""
+        found: list[dict[str, Any]] = []
+        for sample_id in self.sample_ids(group_key):
+            mp3, meta_path = self.sample_files(group_key, sample_id)
+            meta = read_json(meta_path, {})
+            meta["sample"] = sample_id
+            meta["exists"] = mp3.is_file()
+            found.append(meta)
+        return found
+
+    def write_sample(self, group_key: str, sample_id: str, meta: dict[str, Any]) -> Path:
+        """Record a sample's metadata beside its mp3 and return the mp3 path."""
+        mp3, meta_path = self.sample_files(group_key, sample_id)
+        mp3.parent.mkdir(parents=True, exist_ok=True)
+        write_json(meta_path, meta)
+        return mp3
+
+    def delete_sample(self, group_key: str, sample_id: str) -> bool:
+        """Remove a sample's two files; report whether anything was removed."""
+        removed = False
+        for target in self.sample_files(group_key, sample_id):
+            if target.is_file():
+                target.unlink()
+                removed = True
+        directory = self.sample_dir(group_key)
+        if directory.is_dir() and not any(directory.iterdir()):
+            directory.rmdir()
+        return removed

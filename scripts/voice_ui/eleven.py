@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import threading
 from typing import Any
 import urllib.error
@@ -51,12 +52,47 @@ def api_key(repo_root: Path) -> str | None:
     return None
 
 
+def new_boundary() -> str:
+    """Return a fresh multipart boundary that cannot occur in mp3 or text data."""
+    return "----voice-ui-" + secrets.token_hex(16)
+
+
+def multipart_body(
+    fields: list[tuple[str, str]],
+    files: list[tuple[str, str, str, bytes]],
+    boundary: str,
+) -> bytes:
+    """Encode a multipart/form-data body: the text fields first, then the file parts.
+
+    `files` entries are (field name, file name, content type, payload). Every
+    line ends with CRLF and the body ends with the closing `--<boundary>--`.
+    """
+    marker = ("--" + boundary).encode("utf-8")
+    out = bytearray()
+    for name, value in fields:
+        out += marker + b"\r\n"
+        out += f'Content-Disposition: form-data; name="{name}"\r\n'.encode("utf-8")
+        out += b"\r\n"
+        out += value.encode("utf-8") + b"\r\n"
+    for name, filename, content_type, payload in files:
+        out += marker + b"\r\n"
+        out += (
+            f'Content-Disposition: form-data; name="{name}"; filename="{filename}"\r\n'
+        ).encode("utf-8")
+        out += f"Content-Type: {content_type}\r\n".encode("utf-8")
+        out += b"\r\n"
+        out += payload + b"\r\n"
+    out += marker + b"--\r\n"
+    return bytes(out)
+
+
 class ElevenClient:
     """Talks to the ElevenLabs REST API and caches the voice list in memory."""
 
-    def __init__(self, key: str | None, timeout: float = 180.0) -> None:
+    def __init__(self, key: str | None, timeout: float = 180.0, base_url: str = BASE_URL) -> None:
         self.key = key
         self.timeout = timeout
+        self.base_url = base_url.rstrip("/")
         self._lock = threading.Lock()
         self._voices: list[dict[str, Any]] | None = None
 
@@ -66,15 +102,21 @@ class ElevenClient:
         return bool(self.key)
 
     def _request(self, method: str, path: str, body: dict[str, Any] | None = None) -> tuple[bytes, str]:
+        """Perform one API call whose body, if any, is JSON."""
+        data = json.dumps(body).encode("utf-8") if body is not None else None
+        return self._send(method, path, data, "application/json" if data is not None else None)
+
+    def _send(
+        self, method: str, path: str, data: bytes | None, content_type: str | None
+    ) -> tuple[bytes, str]:
         """Perform one API call and return (payload, content type)."""
         if not self.key:
             raise ElevenError(f"{KEY_NAME} is not set", status=400)
-        data = json.dumps(body).encode("utf-8") if body is not None else None
-        request = urllib.request.Request(BASE_URL + path, data=data, method=method)
+        request = urllib.request.Request(self.base_url + path, data=data, method=method)
         request.add_header("xi-api-key", self.key)
         request.add_header("accept", "*/*")
-        if data is not None:
-            request.add_header("content-type", "application/json")
+        if content_type is not None:
+            request.add_header("content-type", content_type)
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
                 return response.read(), response.headers.get_content_type()
@@ -152,6 +194,44 @@ class ElevenClient:
                 f"{content_type}: {payload.decode('utf-8', 'replace')[:600]}"
             )
         return payload
+
+    def add_voice(
+        self,
+        name: str,
+        sample_name: str,
+        sample: bytes,
+        description: str = "",
+        labels: dict[str, str] | None = None,
+        remove_background_noise: bool = False,
+    ) -> dict[str, Any]:
+        """Clone a voice from one mp3 sample and return the API's answer."""
+        boundary = new_boundary()
+        fields: list[tuple[str, str]] = [
+            ("name", name),
+            ("description", description or ""),
+            ("labels", json.dumps(labels or {}, ensure_ascii=False, sort_keys=True)),
+            ("remove_background_noise", "true" if remove_background_noise else "false"),
+        ]
+        body = multipart_body(fields, [("files", sample_name, "audio/mpeg", sample)], boundary)
+        payload, content_type = self._send(
+            "POST", "/v1/voices/add", body, f"multipart/form-data; boundary={boundary}"
+        )
+        if "json" not in content_type:
+            raise ElevenError(
+                "ElevenLabs POST /v1/voices/add returned "
+                f"{content_type}: {payload.decode('utf-8', 'replace')[:600]}"
+            )
+        try:
+            decoded: dict[str, Any] = json.loads(payload.decode("utf-8"))
+        except ValueError as error:
+            raise ElevenError("ElevenLabs POST /v1/voices/add returned invalid JSON") from error
+        voice_id = str(decoded.get("voice_id") or "")
+        if not voice_id:
+            raise ElevenError(f"ElevenLabs returned no voice_id: {str(decoded)[:400]}")
+        return {
+            "voice_id": voice_id,
+            "requires_verification": bool(decoded.get("requires_verification")),
+        }
 
 
 def voice_settings(settings: dict[str, Any]) -> dict[str, Any]:

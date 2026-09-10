@@ -94,7 +94,11 @@ Per file: `path` (original-case relative path such as `d/m/Hlo_DM001.mp3`),
 `key` (normalized), `group`, `english` (text or null), `spanish` (text or
 null), `sources` (list of `{plugin, kind: "info"|"script", id, topic,
 speaker_id}`), `duration_en` (seconds, from ffprobe, cached),
-`has_spanish` (bool), `candidates` (list, see below).
+`has_spanish` (bool), `voice_id` and `voice_name` (from the file's provenance
+entry, null when there is none), `voice_mismatch` (bool: the file has Spanish
+audio and its provenance voice_id differs from the group's current voice_id,
+either one missing while the other is known included), `candidates` (list, see
+below).
 
 Catalog cache: `tmp/voice-catalog.json`, rebuilt when missing or older than
 any input (tmp/en/*.json, src dialogue and script files, the file tree
@@ -112,10 +116,14 @@ a thread pool (8 workers), never blocking the UI for the whole corpus.
           "model_id": "eleven_multilingual_v2",
           "settings": {"stability": 0.5, "similarity_boost": 0.75,
                        "style": 0.0, "use_speaker_boost": true, "speed": 1.0},
-          "note": "free text"
+          "note": "free text",
+          "cloned_from": {"sample": "<uuid7>", "paths": [...], "created": "..."}
         }
       }
     }
+
+`cloned_from` is written when the voice was cloned from a sample built here,
+and is carried through later saves of the group's voice config.
 
 Keys are group keys today; the code must treat the key as an opaque
 string (a later pass may add keys like `d/m:noble` or `d/m@speaker_id`).
@@ -128,7 +136,9 @@ string (a later pass may add keys like `d/m:noble` or `d/m@speaker_id`).
         "loudness_target": -19.2, "promoted": "2026-09-10T12:00:00Z",
         "candidate": "0199a1b2-c3d4-7e5f-8a0b-1c2d3e4f5a6b" } }
 
-Manual entries: `{"tool": "manual", "voice_name": "...", "note": "..."}`.
+Manual entries: `{"tool": "manual", "voice_name": "...", "note": "..."}`,
+plus `voice_id` when the recorded name matches a voice on the account
+(`scripts/voice_ui/backfill_voices.py`, run once).
 Sorted keys, 2-space indent, trailing newline, written atomically.
 
 ## Candidates
@@ -166,6 +176,13 @@ Base `https://api.elevenlabs.io`, header `xi-api-key`. Endpoints used:
   audio/mpeg bytes. Surface HTTP errors with the response body text.
 - `GET /v1/user/subscription` -> `character_count`, `character_limit`,
   `next_character_count_reset_unix`.
+- `POST /v1/voices/add`, `multipart/form-data` (built by hand with
+  `eleven.multipart_body`, boundary from `secrets.token_hex`) with the fields
+  `name`, `description`, `labels` (a JSON string, `{"project": "tes3-es",
+  "group": "<key>"}`), `remove_background_noise` ("true"/"false") and one
+  `files` part carrying the mp3 -> `{"voice_id", "requires_verification"}`.
+  Instant voice cloning: at most 25 files and 10 minutes of audio, and every
+  call consumes a voice slot on the account.
 
 Models to offer in the UI: `eleven_multilingual_v2` (default),
 `eleven_v3`, `eleven_flash_v2_5`, `eleven_turbo_v2_5`. Pass `speed` inside
@@ -191,9 +208,25 @@ and record it.
                                     args as the justfile recipe); returns the file entry
     DELETE /api/candidates          {path, candidate: id}  (a malformed id is a 400)
     DELETE /api/spanish             {path} -> removes data/Sound/Vo/<path> and its provenance entry
+    POST /api/samples               {key, paths: [...]} -> {sample: id, duration, paths};
+                                    concatenates those English files in that order with 250 ms
+                                    of silence between them (anullsrc + the concat demuxer,
+                                    re-encoded mono 44.1 kHz 64k) into
+                                    tmp/voice-samples/<key with / as _>/<uuid7>.mp3 beside a
+                                    <uuid7>.json of {paths, duration, created}. At most 25
+                                    files and 10 minutes; over either is a 400.
+    GET  /api/samples/<key>         a group's samples, newest first
+    DELETE /api/samples             {key, sample: id}  -> the samples that are left
+    POST /api/voices                {key, sample, name, description?, remove_background_noise?}
+                                    -> uploads the sample to POST /v1/voices/add (instant voice
+                                    cloning), then sets the group's voice to the new voice and
+                                    records `cloned_from` in it; returns
+                                    {group: config, voice: entry|null, voice_id,
+                                    requires_verification}
     GET  /audio/en/<path>           English mp3 (Content-Type audio/mpeg, supports Range)
     GET  /audio/es/<path>           Spanish mp3
     GET  /audio/cand/<path>/<id>    candidate mp3 (normalized); the query string is ignored
+    GET  /audio/sample/<key>/<id>   voice sample mp3 (a malformed id is a 400)
 
 Errors: JSON `{"error": "..."}` with 4xx/5xx. Paths are validated against
 the catalog (no traversal). `ThreadingHTTPServer`. Print the URL on start.
@@ -225,14 +258,32 @@ Single page, no build step, no external resources. Layout:
   chip's own play path, so `p` can promote it; generate-missing jobs never
   autoplay. Rows with no text
   render greyed with "no text" and no Generate.
+- Voice sample bar, above the file list: every row carries a checkbox at the
+  left, and the bar shows `n selected, total m:ss` (the sum of `duration_en`)
+  with "Select shown" (every row passing the filters), "Clear" and "Build
+  sample". The selection lives in memory per group and survives filter changes
+  and lazy rendering; changing group drops it. Once a sample exists the bar
+  also plays it, shows its duration and line count, offers "Delete sample" and
+  opens "Create voice". That opens an in-page modal (no browser dialog) with
+  the voice name (default `<group label> clone`), an optional description, a
+  "remove background noise" checkbox, what will be uploaded and Cancel/Create:
+  Enter submits, Escape cancels, focus lands on the name, the row shortcuts are
+  trapped, Create is disabled while the name is empty and while the request is
+  in flight, and a failure keeps the modal open with the server's error in it.
+  On success the picker takes the new voice and a toast names it; candidates
+  are then generated as usual and compared with Play ES.
+- Rows with Spanish audio carry a "made with <voice_name>" line under the ES
+  button; when `voice_mismatch` is true the line is amber and the row is
+  marked. A candidate chip made with another voice gets an amber outline. The
+  group header counts `k mismatched`.
 - Filters above the list: text search, "missing Spanish only",
-  "has candidates only".
+  "has candidates only", "voice mismatch only".
 - Audio: one shared `Audio` element; clicking Play on another row stops the
   current one; the playing button shows a stop glyph. No browser dialogs
   (no alert/confirm/prompt); destructive buttons use a two-click confirm
   (button text turns into "Sure?" for 3 seconds).
 - Keyboard: `j`/`k` move a row cursor, `e` plays English, `s` Spanish,
-  `g` generates, `1`..`9` play the candidate
+  `g` generates, `x` toggles the row's sample checkbox, `1`..`9` play the candidate
   with that ordinal, `p` promotes the last played
   candidate.
 - Keep the page usable with 600 rows: render rows lazily (IntersectionObserver

@@ -8,11 +8,15 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import threading
 from typing import Any
 
 DEFAULT_LOUDNESS: float = -18.0
 WORKERS: int = 8
+SAMPLE_RATE: int = 44100
+BITRATE: str = "64k"
+GAP_SECONDS: float = 0.25
 
 _LOUDNORM_JSON = re.compile(r"\{[^{}]*\"input_i\"[^{}]*\}", re.DOTALL)
 
@@ -95,6 +99,66 @@ def normalize(source: Path, destination: Path, target_loudness: float) -> None:
     result = subprocess.run(command, capture_output=True, text=True, check=False)
     if result.returncode != 0 or not destination.is_file():
         raise RuntimeError(f"ffmpeg failed for {source.name}: {result.stderr.strip()[:400]}")
+
+
+def _run(command: list[str], what: str) -> None:
+    """Run one ffmpeg command, raising with its stderr when it fails."""
+    result = subprocess.run(command, capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed while {what}: {result.stderr.strip()[:400]}")
+
+
+def make_silence(destination: Path, seconds: float) -> None:
+    """Write a mono 44.1 kHz 64 kbps mp3 holding that many seconds of silence."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    _run(
+        [
+            "ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-y",
+            "-f", "lavfi", "-i", f"anullsrc=r={SAMPLE_RATE}:cl=mono",
+            "-t", f"{seconds:.3f}",
+            "-ac", "1", "-ar", str(SAMPLE_RATE),
+            "-c:a", "libmp3lame", "-b:a", BITRATE,
+            str(destination),
+        ],
+        "generating silence",
+    )
+
+
+def _concat_line(path: Path) -> str:
+    """Return one line of an ffmpeg concat list, quoting the path safely."""
+    return "file '" + str(path).replace("'", "'\\''") + "'\n"
+
+
+def concat_with_gaps(
+    sources: list[Path], destination: Path, gap: float = GAP_SECONDS
+) -> None:
+    """Join mp3 files in order with a silent gap between them, re-encoding cleanly."""
+    if not sources:
+        raise ValueError("concat_with_gaps needs at least one source")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="voice-sample-") as workdir:
+        work = Path(workdir)
+        silence = work / "silence.mp3"
+        make_silence(silence, gap)
+        ordered: list[Path] = []
+        for index, source in enumerate(sources):
+            if index:
+                ordered.append(silence)
+            ordered.append(source)
+        listing = work / "concat.txt"
+        listing.write_text("".join(_concat_line(item) for item in ordered), encoding="utf-8")
+        _run(
+            [
+                "ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-y",
+                "-f", "concat", "-safe", "0", "-i", str(listing),
+                "-ac", "1", "-ar", str(SAMPLE_RATE),
+                "-c:a", "libmp3lame", "-b:a", BITRATE,
+                str(destination),
+            ],
+            "concatenating the voice sample",
+        )
+    if not destination.is_file():
+        raise RuntimeError("ffmpeg wrote no voice sample")
 
 
 class AudioCache:

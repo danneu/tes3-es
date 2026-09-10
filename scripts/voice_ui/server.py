@@ -28,6 +28,8 @@ HOST: str = "127.0.0.1"
 PORT: int = 8765
 DEFAULT_MW_DATA: str = "/Users/dan/Documents/ThElderScr3IIMoMorrowindGOTYGOG/Data Files"
 JOB_WORKERS: int = 3
+MAX_SAMPLE_FILES: int = 25
+MAX_SAMPLE_SECONDS: float = 600.0
 
 REPO_ROOT: Path = Path(__file__).resolve().parents[2]
 UI_FILE: Path = Path(__file__).resolve().parent / "ui.html"
@@ -39,6 +41,28 @@ class ApiError(Exception):
     def __init__(self, message: str, status: int = 400) -> None:
         super().__init__(message)
         self.status = status
+
+
+def check_sample_limits(count: int, total_seconds: float) -> None:
+    """Refuse a voice sample that ElevenLabs instant cloning would not accept."""
+    if count <= 0:
+        raise ApiError("select at least one English file for the voice sample")
+    if count > MAX_SAMPLE_FILES:
+        raise ApiError(
+            f"a voice sample takes at most {MAX_SAMPLE_FILES} files, got {count}"
+        )
+    if total_seconds > MAX_SAMPLE_SECONDS:
+        raise ApiError(
+            "a voice sample takes at most "
+            f"{int(MAX_SAMPLE_SECONDS // 60)} minutes, got {total_seconds:.1f} seconds"
+        )
+
+
+def voice_mismatch(has_spanish: bool, file_voice_id: str | None, group_voice_id: str | None) -> bool:
+    """Report whether a promoted file was made with a voice the group no longer uses."""
+    if not has_spanish:
+        return False
+    return (file_voice_id or "") != (group_voice_id or "")
 
 
 class Job:
@@ -145,12 +169,17 @@ class State:
         entry: dict[str, Any],
         spanish: set[str] | None = None,
         with_duration: bool = True,
+        voices: dict[str, dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Return the API shape of one file entry."""
         path = entry["path"]
         folded = path.casefold()
         has_spanish = folded in (spanish if spanish is not None else self.spanish_paths())
         skip_reason = self.store.skip_reason(path)
+        config = (voices if voices is not None else self.store.voices()).get(entry["group"]) or {}
+        made = self.store.provenance_for(path) or {}
+        made_voice_id = made.get("voice_id") or None
+        made_voice_name = made.get("voice_name") or None
         duration_en: float | None = None
         duration_es: float | None = None
         if with_duration:
@@ -171,6 +200,11 @@ class State:
             "has_spanish": has_spanish,
             "skipped": skip_reason is not None,
             "skip_reason": skip_reason,
+            "voice_id": made_voice_id,
+            "voice_name": made_voice_name,
+            "voice_mismatch": voice_mismatch(
+                has_spanish, made_voice_id, config.get("voice_id") or None
+            ),
             "candidates": self.store.candidates(path),
         }
 
@@ -218,6 +252,91 @@ class State:
         result["promoted"] = False
         result["path"] = real_path
         return result
+
+    # --- voice cloning ----------------------------------------------------
+
+    def build_sample(self, group_key: str, paths: list[str]) -> dict[str, Any]:
+        """Concatenate the chosen English files into one voice-cloning sample."""
+        entries = [self.entry(path) for path in paths]
+        total = 0.0
+        for entry in entries:
+            measured = self.audio_cache.duration(entry["key"], self.vo_root / entry["path"])
+            total += measured or 0.0
+        self.audio_cache.save()
+        check_sample_limits(len(entries), total)
+        sources = [self.vo_root / entry["path"] for entry in entries]
+        for source in sources:
+            if not source.is_file():
+                raise ApiError(f"missing English audio: {source.name}", status=404)
+        sample_id = store.uuid7()
+        real_paths = [entry["path"] for entry in entries]
+        meta: dict[str, Any] = {
+            "sample": sample_id,
+            "group": group_key,
+            "paths": real_paths,
+            "created": store.now_stamp(),
+        }
+        destination = self.store.write_sample(group_key, sample_id, meta)
+        try:
+            audio.concat_with_gaps(sources, destination, audio.GAP_SECONDS)
+        except (RuntimeError, ValueError) as error:
+            self.store.delete_sample(group_key, sample_id)
+            raise ApiError(str(error), status=500) from error
+        duration = audio.probe_duration(destination)
+        meta["duration"] = duration
+        self.store.write_sample(group_key, sample_id, meta)
+        return {"sample": sample_id, "duration": duration, "paths": real_paths}
+
+    def create_voice(
+        self,
+        group_key: str,
+        sample_id: str,
+        name: str,
+        description: str = "",
+        remove_background_noise: bool = False,
+    ) -> dict[str, Any]:
+        """Clone an ElevenLabs voice from a sample and assign it to the group."""
+        name = (name or "").strip()
+        if not name:
+            raise ApiError("the new voice needs a name")
+        mp3, meta_path = self.store.sample_files(group_key, sample_id)
+        if not mp3.is_file():
+            raise ApiError(f"sample {sample_id} has no audio", status=404)
+        meta = store.read_json(meta_path, {})
+        created = self.client.add_voice(
+            name=name,
+            sample_name=f"{group_key.replace('/', '_')}-{sample_id}.mp3",
+            sample=mp3.read_bytes(),
+            description=description or "",
+            labels={"project": "tes3-es", "group": group_key},
+            remove_background_noise=remove_background_noise,
+        )
+        voices = self.client.voices(refresh=True)
+        entry: dict[str, Any] | None = None
+        for voice in voices:
+            if voice.get("voice_id") == created["voice_id"]:
+                entry = voice
+        previous = self.store.voice_for(group_key) or {}
+        config: dict[str, Any] = {
+            "voice_id": created["voice_id"],
+            "voice_name": name,
+            "model_id": previous.get("model_id") or eleven.DEFAULT_MODEL,
+            "settings": {**store.DEFAULT_SETTINGS, **dict(previous.get("settings") or {})},
+            "cloned_from": {
+                "sample": sample_id,
+                "paths": list(meta.get("paths") or []),
+                "created": store.now_stamp(),
+            },
+        }
+        if previous.get("note"):
+            config["note"] = str(previous["note"])
+        saved = self.store.set_voice(group_key, config)
+        return {
+            "group": saved,
+            "voice": entry,
+            "voice_id": created["voice_id"],
+            "requires_verification": created["requires_verification"],
+        }
 
     def start_job(self, group_key: str, only_without_spanish: bool) -> str:
         """Queue a background generate-missing run for a group."""
@@ -515,6 +634,11 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["voices"]:
             self.send_json(state.client.voices(refresh=bool(query.get("refresh"))))
             return
+        if len(raw) == 2 and raw[0] == "samples":
+            key = urllib.parse.unquote(raw[1])
+            self.known_group(key)
+            self.send_json(state.store.samples(key))
+            return
         if len(raw) == 2 and raw[0] == "jobs":
             self.send_json(self.job(raw[1]).snapshot())
             return
@@ -569,6 +693,29 @@ class Handler(BaseHTTPRequestHandler):
             marked = state.skip_group(key, str(reason) if reason is not None else None)
             self.send_json({"marked": marked})
             return
+        if raw == ["api", "samples"]:
+            body = self.body()
+            key = str(body.get("key") or "")
+            self.known_group(key)
+            paths = body.get("paths")
+            if not isinstance(paths, list):
+                raise ApiError("paths must be a list of voice paths")
+            self.send_json(state.build_sample(key, [str(item) for item in paths]))
+            return
+        if raw == ["api", "voices"]:
+            body = self.body()
+            key = str(body.get("key") or "")
+            self.known_group(key)
+            self.send_json(
+                state.create_voice(
+                    key,
+                    self.sample_id(body),
+                    str(body.get("name") or ""),
+                    str(body.get("description") or ""),
+                    bool(body.get("remove_background_noise")),
+                )
+            )
+            return
         if raw == ["api", "promote"]:
             body = self.body()
             self.send_json(state.promote(str(body.get("path") or ""), self.candidate_id(body)))
@@ -591,6 +738,13 @@ class Handler(BaseHTTPRequestHandler):
             state.store.delete_other_candidates(entry["path"])
             self.send_json(state.file_json(entry))
             return
+        if raw == ["api", "samples"]:
+            body = self.body()
+            key = str(body.get("key") or "")
+            self.known_group(key)
+            state.store.delete_sample(key, self.sample_id(body))
+            self.send_json(state.store.samples(key))
+            return
         if raw == ["api", "spanish"]:
             body = self.body()
             self.send_json(state.remove_spanish(str(body.get("path") or "")))
@@ -612,6 +766,16 @@ class Handler(BaseHTTPRequestHandler):
             root = state.vo_root if kind == "en" else state.spanish_root
             self.send_file(root / entry["path"], "audio/mpeg")
             return
+        if kind == "sample" and len(raw) >= 3:
+            sample_id = urllib.parse.unquote(raw[-1])
+            key = urllib.parse.unquote("/".join(raw[1:-1]))
+            self.known_group(key)
+            try:
+                mp3, _meta = state.store.sample_files(key, sample_id)
+            except ValueError as error:
+                raise ApiError(str(error), status=400) from error
+            self.send_file(mp3, "audio/mpeg")
+            return
         if kind == "cand" and len(raw) >= 3:
             candidate_id = urllib.parse.unquote(raw[-1])
             entry = state.entry(urllib.parse.unquote("/".join(raw[1:-1])))
@@ -630,6 +794,13 @@ class Handler(BaseHTTPRequestHandler):
         value = body.get("candidate")
         if not isinstance(value, str) or not store.is_candidate_id(value):
             raise ApiError(f"candidate must be a uuid7 id, got {value!r}")
+        return value
+
+    def sample_id(self, body: dict[str, Any]) -> str:
+        """Return the `sample` field of a request body as a sample id."""
+        value = body.get("sample")
+        if not isinstance(value, str) or not store.is_candidate_id(value):
+            raise ApiError(f"sample must be a uuid7 id, got {value!r}")
         return value
 
     def job(self, job_id: str) -> Job:
@@ -696,14 +867,16 @@ class Handler(BaseHTTPRequestHandler):
             [(entry["key"], state.vo_root / entry["path"]) for entry in entries]
         )
         spanish = state.spanish_paths()
-        files = [state.file_json(entry, spanish=spanish) for entry in entries]
+        voices = state.store.voices()
+        files = [state.file_json(entry, spanish=spanish, voices=voices) for entry in entries]
         state.audio_cache.save()
         return {
             "key": key,
             "label": group["label"],
             "kind": group["kind"],
-            "voice": state.store.voice_for(key),
+            "voice": voices.get(key),
             "skipped": sum(1 for entry in files if entry["skipped"]),
+            "mismatched": sum(1 for entry in files if entry["voice_mismatch"]),
             "files": files,
         }
 
