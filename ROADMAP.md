@@ -265,4 +265,7 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       the quoted blessing and incantation in The Real Barenziah 1 and 4
       (7 volumes changed under the written convention, 8 already
       conformed; Barenziah 4 raised, Barenziah 1 already was; DECISIONS 158)
-- [ ] Each change recorded in `terms/` with decision references; `just lint` clean after
+- [x] Each change recorded in `terms/` with decision references; `just lint` clean after
+      (13 terms added for the hand-applied and skipped names, entries 153 and 158
+      included; 7 common-word names recorded in the entry, 5 frozen behind
+      their `.legacy` terms; DECISIONS 159)

@@ -34,14 +34,13 @@ Books are parked. Pass 7 ("Flavor and whimsy") started on 2026-09-10 with
 the spell names (run S01, DECISIONS 152), absorbed the deferred naming
 items (D02, DECISIONS 153) and continued with the creature names (C01,
 DECISIONS 154) and the NPC epithets, bynames and labels (N01, DECISIONS
-155), the artifact and unique item names (I01, DECISIONS 156), the book titles (T01, DECISIONS 157) and the 36 Lessons register (V01, DECISIONS 158). The loop: a brief in `scratch/` (the spells one
+155), the artifact and unique item names (I01, DECISIONS 156), the book titles (T01, DECISIONS 157) the 36 Lessons register (V01, DECISIONS 158) and the closing terms check (X01, DECISIONS 159). The loop: a brief in `scratch/` (the spells one
 is `scratch/20260909-spells-brief.md`), alphabetical slices reviewed by Opus
 agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
-id is the name, and appends the `terms/core` entries. Next: the pass 7
-closing item (every change in `terms/`, `just lint` clean), then the owner
-calls listed under deferred items.
+id is the name, and appends the `terms/core` entries. Pass 7 is complete. Next: the owner calls listed
+under deferred items, then books run 03 when books resume.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -134,9 +133,10 @@ so the pass is closed. The books remain the required queue.
 | N01 | Pass 7 NPC epithets, bynames and labels: 392 reviewed in three Opus slices; 120 names, 65 sweeps, 1 topic rename, 85 terms, The Good Beast casing closed; DECISIONS 155 | 392 | 272 | 120 | 0 | f9524839 |
 | I01 | Pass 7 artifact and unique item names: 809 reviewed in four Opus slices; 174 names, 83 sweeps plus hand sweeps, 6 topic renames, 9 held behind the legacy freeze; DECISIONS 156 | 809 | 626 | 174 | 9 | 3ff08a35 |
 | T01 | Pass 7 book titles: 635 reviewed in four Opus slices; 234 names, 96 sweeps plus hand sweeps, 4 topic renames, title lines inside the books, Oblivion swept corpus-wide, 17 rows held behind the legacy freeze; DECISIONS 157 | 635 | 384 | 234 | 17 | cd9fd6c2 |
+| V01 | Pass 7 sermon register: the 15 unlisted 36 Lessons read against the English by three Opus writers under a written convention; 7 volumes changed (7 lines), 8 already conformed, all 15 into variety-keep; Barenziah 4 incantation raised by hand, sermon 6 corrected, the two DECISIONS 144 alignments made; DECISIONS 158 | 17 | 10 | 10 | 0 | 16cba5a8 |
+| X01 | Pass 7 closing: every renamed English name checked against `terms/core`; 13 terms added (the apply step's skips, the DECISIONS 153 names, the mercy seat), 7 common-word names recorded in the entry only, 5 names annotated behind the legacy freeze, index regenerated; DECISIONS 159 | 25 | 7 | 13 | 5 | (next commit fills) |
 
-Runs 1-8 
-| V01 | Pass 7 sermon register: the 15 unlisted 36 Lessons read against the English by three Opus writers under a written convention; 7 volumes changed (7 lines), 8 already conformed, all 15 into variety-keep; Barenziah 4 incantation raised by hand, sermon 6 corrected, the two DECISIONS 144 alignments made; DECISIONS 158 | 17 | 10 | 10 | 0 | (next commit fills) |predate the counts in the run headers; their details are in
+Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
 `scratch/20260904-prose-plan.tsv` (written once by `just prose-report
 --write-plan`); do not regenerate it mid-pass, unit membership would shift.
@@ -175,7 +175,7 @@ entry's status with a new entry (never edit an old one) and removing the row.
   "Tullido corprus"), and the 9 item rows in `tmp/pass7/items-held.json`
   (Goldbrand "Tizona Dorada" and Eltonbrand "Tizona de Elton", the
   Frostguard Robe pair "Túnica guardahielos", the three Colovian fur
-  helms "Casco de piel coloviana", Dire Flamebolt "Virote horrendo de llamas"; DECISIONS 156(6)), and the 17 book rows in `tmp/pass7/books-held.json` (the 16 Honorable Writs "Mandato honorable de ejecución" and the Beast Finder scroll; DECISIONS 157(8)). Owner call: allow ledger edits with a decision
+  helms "Casco de piel coloviana", Dire Flamebolt "Virote horrendo de llamas"; DECISIONS 156(6)), and the 17 book rows in `tmp/pass7/books-held.json` (the 16 Honorable Writs "Mandato honorable de ejecución" and the Beast Finder scroll; DECISIONS 157(8)). Also frozen (DECISIONS 159(4)): `resist-fire.legacy` (the records already say "Resistir fuego"), `surpassing-sunlight.legacy`, the feminine Dead Adventurer / Dead Hero / Dead Smuggler labels the FEMALE-flagged records carry, and Dire Flamebolt "Virote horrendo de llamas" (`flamebolt.legacy`). Owner call: allow ledger edits with a decision
   reference, or keep the freeze and drop the held rows.
 - `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` is
   an English-named duplicate of the Pelagiad trader cell (the Spanish one is

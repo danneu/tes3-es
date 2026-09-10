@@ -4195,10 +4195,13 @@
           "Aventurera muerta"
         ]
       },
-      "rationale": "Gendered NPC pair.",
+      "rationale": "Sentence case since DECISIONS 155; the records with the FEMALE flag say 'Aventurera muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DECISIONS 159).",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        155,
+        159
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -4277,10 +4280,13 @@
           "Heroína muerta"
         ]
       },
-      "rationale": "Gendered pair; existing \"Heroina\" lacks its accent, see report.",
+      "rationale": "Sentence case since DECISIONS 155; the records with the FEMALE flag say 'Heroína muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DECISIONS 159).",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        155,
+        159
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -4410,10 +4416,13 @@
           "Contrabandista muerta"
         ]
       },
-      "rationale": "Gendered NPC pair.",
+      "rationale": "Sentence case since DECISIONS 155; the record with the FEMALE flag says 'Contrabandista muerta', a form the legacy-term freeze keeps out of the accepted list until the owner lifts it (DECISIONS 159).",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        155,
+        159
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -13225,10 +13234,13 @@
           "Resistir fuego"
         ]
       },
-      "rationale": "Keeps the article, like Resist Cold/Frost; prose uses Resistencia. Prose lists drop the article: \"resistir fuego, resistir escarcha\".",
+      "rationale": "Held behind the legacy-term freeze: the Spell records say 'Resistir fuego' since DECISIONS 152 (the Resist family drops the article, matching sEffectResistFire); the archived forms stay until the owner lifts the freeze (DECISIONS 159).",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        152,
+        159
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -15198,10 +15210,13 @@
           "Tiro insuperable"
         ]
       },
-      "rationale": "Variant is \"surpassing sureflight\", whose English name is wrong.",
+      "rationale": "Held behind the legacy-term freeze: 'Sunlight' is a typo for Sureflight (id 'surpassing sureflight'); the Sureflight family says 'Tiro firme' and the record awaits 'Tiro firme insuperable' when the owner lifts the freeze (DECISIONS 152, 159).",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        152,
+        159
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -46354,6 +46369,630 @@
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "resist-frost.spell",
+      "english": {
+        "canonical": "Resist Frost",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Spell name."
+      },
+      "spanish": {
+        "preferred": "Resistir hielo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": [
+          "Resistencia al hielo"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Resist Frost"
+        ],
+        "forward_spanish_forms": [
+          "Resistir hielo",
+          "Resistencia al hielo"
+        ]
+      },
+      "rationale": "Family change (DECISIONS 152): the Resist abilities drop the article, matching the sEffectResist* effect names and the five members that never had one (Resistir parálisis, veneno, armas comunes...); the Strong/Great/Variable rungs already follow.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Resistir el hielo",
+          "reason": "Family change (DECISIONS 152): the Resist abilities drop the article, matching the sEffectResist* effect names and the five members that never had one (Resistir parálisis, veneno, armas comunes...); the Strong/Great/Variable rungs already follow."
+        }
+      ],
+      "decision_refs": [
+        152
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "resist-magicka.spell",
+      "english": {
+        "canonical": "Resist Magicka",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Spell name."
+      },
+      "spanish": {
+        "preferred": "Resistir magia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Resist Magicka"
+        ],
+        "forward_spanish_forms": [
+          "Resistir magia"
+        ]
+      },
+      "rationale": "Family change (DECISIONS 152): the Resist abilities drop the article, matching the sEffectResist* effect names and the five members that never had one (Resistir parálisis, veneno, armas comunes...); the Strong/Great/Variable rungs already follow.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Resistir la magia",
+          "reason": "Family change (DECISIONS 152): the Resist abilities drop the article, matching the sEffectResist* effect names and the five members that never had one (Resistir parálisis, veneno, armas comunes...); the Strong/Great/Variable rungs already follow."
+        }
+      ],
+      "decision_refs": [
+        152
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "resist-shock.spell",
+      "english": {
+        "canonical": "Resist Shock",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Spell name."
+      },
+      "spanish": {
+        "preferred": "Resistir electricidad",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Resist Shock"
+        ],
+        "forward_spanish_forms": [
+          "Resistir electricidad"
+        ]
+      },
+      "rationale": "Family change (DECISIONS 152): the Resist abilities drop the article, matching the sEffectResist* effect names and the five members that never had one (Resistir parálisis, veneno, armas comunes...); the Strong/Great/Variable rungs already follow.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Resistir la electricidad",
+          "reason": "Family change (DECISIONS 152): the Resist abilities drop the article, matching the sEffectResist* effect names and the five members that never had one (Resistir parálisis, veneno, armas comunes...); the Strong/Great/Variable rungs already follow."
+        }
+      ],
+      "decision_refs": [
+        152
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "viciously-clawed-dead-smuggler.npc",
+      "english": {
+        "canonical": "Viciously clawed dead smuggler",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Npc name."
+      },
+      "spanish": {
+        "preferred": "Contrabandista muerto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Viciously clawed dead smuggler"
+        ],
+        "forward_spanish_forms": [
+          "Contrabandista muerto"
+        ]
+      },
+      "rationale": "Developer label on Smuggler_Dead_03, a dead smuggler like the other two; the legacy Dead Smuggler term keeps the label in the same shape (DECISIONS 155).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Contrabandista Muerto",
+          "reason": "Developer label on Smuggler_Dead_03, a dead smuggler like the other two; the legacy Dead Smuggler term keeps the label in the same shape (DECISIONS 155)."
+        }
+      ],
+      "decision_refs": [
+        155
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "detect-enchantment-ring.clothing",
+      "english": {
+        "canonical": "Detect Enchantment Ring",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Clothing name."
+      },
+      "spanish": {
+        "preferred": "Anillo detectar encantamiento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Detect Enchantment Ring"
+        ],
+        "forward_spanish_forms": [
+          "Anillo detectar encantamiento"
+        ]
+      },
+      "rationale": "Mangled 'd' removed; follows 'Poción detectar encantamiento', which drops the preposition the same way (DECISIONS 156).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Anillo d detectar encantamiento",
+          "reason": "Mangled 'd' removed; follows 'Poción detectar encantamiento', which drops the preposition the same way (DECISIONS 156)."
+        }
+      ],
+      "decision_refs": [
+        156
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "detect-enchantment-ring.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "12249215252745012615",
+          "field": "text",
+          "topic": "Greeting 5",
+          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "detect-enchantment-ring.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "1578829326764123625",
+          "field": "text",
+          "topic": "Greeting 5",
+          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "detect-enchantment-ring.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "2535447501761520275",
+          "field": "text",
+          "topic": "IC18_Silver_Staff",
+          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "detect-enchantment-ring.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "29088146022719413342",
+          "field": "text",
+          "topic": "IC18_Silver_Staff",
+          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "detect-enchantment-ring.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "567632522863720191",
+          "field": "text",
+          "topic": "Bastón de Plata de la Deshonra",
+          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shardstar.weapon",
+      "english": {
+        "canonical": "Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Weapon name."
+      },
+      "spanish": {
+        "preferred": "Estrella de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": [
+          "Estrella cruel de esquirlas"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de esquirlas",
+          "Estrella cruel de esquirlas"
+        ]
+      },
+      "rationale": "Base throwing stars are 'Estrella de X' like Flamestar 'Estrella de fuego'; the rungs say 'Estrella cruel/horrenda de X'; the 'arrojadiza' padding is dropped (DECISIONS 156).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Estrella arrojadiza d esquirlas",
+          "reason": "Base throwing stars are 'Estrella de X' like Flamestar 'Estrella de fuego'; the rungs say 'Estrella cruel/horrenda de X'; the 'arrojadiza' padding is dropped (DECISIONS 156)."
+        }
+      ],
+      "decision_refs": [
+        156
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sparkstar.weapon",
+      "english": {
+        "canonical": "Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Weapon name."
+      },
+      "spanish": {
+        "preferred": "Estrella de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": [
+          "Estrella cruel de rayos"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de rayos",
+          "Estrella cruel de rayos"
+        ]
+      },
+      "rationale": "Base throwing stars are 'Estrella de X' like Flamestar 'Estrella de fuego'; the rungs say 'Estrella cruel/horrenda de X'; the 'arrojadiza' padding is dropped (DECISIONS 156).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Estrella arrojadiza de rayos",
+          "reason": "Base throwing stars are 'Estrella de X' like Flamestar 'Estrella de fuego'; the rungs say 'Estrella cruel/horrenda de X'; the 'arrojadiza' padding is dropped (DECISIONS 156)."
+        }
+      ],
+      "decision_refs": [
+        156
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "viperstar.weapon",
+      "english": {
+        "canonical": "Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Weapon name."
+      },
+      "spanish": {
+        "preferred": "Estrella de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": [
+          "Estrella cruel de víbora"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella de víbora",
+          "Estrella cruel de víbora"
+        ]
+      },
+      "rationale": "Base throwing stars are 'Estrella de X' like Flamestar 'Estrella de fuego'; the rungs say 'Estrella cruel/horrenda de X'; the 'arrojadiza' padding is dropped (DECISIONS 156).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Estrella arrojadiza de víbora",
+          "reason": "Base throwing stars are 'Estrella de X' like Flamestar 'Estrella de fuego'; the rungs say 'Estrella cruel/horrenda de X'; the 'arrojadiza' padding is dropped (DECISIONS 156)."
+        }
+      ],
+      "decision_refs": [
+        156
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sunder-fake.weapon",
+      "english": {
+        "canonical": "* Sunder *",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Weapon name."
+      },
+      "spanish": {
+        "preferred": "* Quebrantador *",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "* Sunder *"
+        ],
+        "forward_spanish_forms": [
+          "* Quebrantador *"
+        ]
+      },
+      "rationale": "Developer fakes of Sunder (false_sunder, sunder_fake); follow the artifact name Quebrantador (DECISIONS 156).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "* Divisor *",
+          "reason": "Developer fakes of Sunder (false_sunder, sunder_fake); follow the artifact name Quebrantador (DECISIONS 156)."
+        }
+      ],
+      "decision_refs": [
+        156
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wolfgiver-silver-dagger.weapon",
+      "english": {
+        "canonical": "Wolfgiver Silver Dagger",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Weapon name."
+      },
+      "spanish": {
+        "preferred": "Daga de plata dador del lobo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wolfgiver Silver Dagger"
+        ],
+        "forward_spanish_forms": [
+          "Daga de plata dador del lobo"
+        ]
+      },
+      "rationale": "Follows the rite 'el dador del lobo' (DECISIONS 133); the preposition dropped under DECISIONS 25, 32 characters otherwise. 'quitalobos' rejected as too close to Matalobos.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Daga de plata wolfgiver",
+          "reason": "Follows the rite 'el dador del lobo' (DECISIONS 133); the preposition dropped under DECISIONS 25, 32 characters otherwise. 'quitalobos' rejected as too close to Matalobos."
+        }
+      ],
+      "decision_refs": [
+        153
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scroll-of-the-wolf-ender.book",
+      "english": {
+        "canonical": "Scroll of the Wolf Ender",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Book name."
+      },
+      "spanish": {
+        "preferred": "Pergamino del fin del lobo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scroll of the Wolf Ender"
+        ],
+        "forward_spanish_forms": [
+          "Pergamino del fin del lobo"
+        ]
+      },
+      "rationale": "The Wolfender pair: the scroll ends the curse, the witch's note and the cure journal say the same (DECISIONS 153).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        153
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "old-blue-fin.creature",
+      "english": {
+        "canonical": "Old Blue Fin",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Viejo aleta azul",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Old Blue Fin"
+        ],
+        "forward_spanish_forms": [
+          "Viejo aleta azul"
+        ]
+      },
+      "rationale": "A slaughterfish with a nickname: sentence case everywhere, topic id 'Viejo aleta azul' included (DECISIONS 133(7), 153).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Viejo Aleta Azul",
+          "reason": "A slaughterfish with a nickname: sentence case everywhere, topic id 'Viejo aleta azul' included (DECISIONS 133(7), 153)."
+        }
+      ],
+      "decision_refs": [
+        153
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mercy-seat.lore",
+      "english": {
+        "canonical": "mercy seat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Lore phrase in the 36 Lessons of Vivec."
+      },
+      "spanish": {
+        "preferred": "el asiento de la misericordia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": [
+          "asiento de la misericordia"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "mercy seat"
+        ],
+        "forward_spanish_forms": [
+          "el asiento de la misericordia",
+          "asiento de la misericordia"
+        ]
+      },
+      "rationale": "The 36 Lessons phrase (sermons 31 and 32); 'la silla de la misericordia' (sermon 32) was the stray variant. Aligned in the sermon register pass (DECISIONS 144, 158).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "la silla de la misericordia",
+          "reason": "The 36 Lessons phrase (sermons 31 and 32); 'la silla de la misericordia' (sermon 32) was the stray variant. Aligned in the sermon register pass (DECISIONS 144, 158)."
+        }
+      ],
+      "decision_refs": [
+        158
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "mercy-seat.lore",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_unarmored3",
+          "field": "text",
+          "topic": "",
+          "reason": "Sermon 30 is one of the 22 kept volumes (variety-keep, DECISIONS 158 rejected a lexical sweep of them); 'en ellas reside la piedad' awaits a hand alignment.",
+          "status": "deferred"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     }
