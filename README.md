@@ -10,9 +10,7 @@ untouched upstream plugins live in `original/`.
 ## Spanish voice acting
 
 <!-- voice-progress:start -->
-<progress value="32" max="6447">32 of 6,447 files</progress>
-
-32 / 6,447 English voice files ported to Spanish (0.50%).
+![Voice acting progress](docs/voice-progress.svg)
 <!-- voice-progress:end -->
 
 The Spanish audio overrides live in `data/Sound/Vo/`; the total covers the

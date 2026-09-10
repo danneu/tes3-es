@@ -33,7 +33,7 @@ class VoiceProgressTests(unittest.TestCase):
                 f"before\n{voice_progress.START}\nold\n{voice_progress.END}\nafter\n",
                 encoding="utf-8",
             )
-            block = voice_progress.progress_block(1, 4)
+            block = voice_progress.progress_block("docs/voice-progress.svg")
 
             self.assertTrue(voice_progress.update_readme(readme, block))
             self.assertFalse(voice_progress.update_readme(readme, block))
@@ -41,6 +41,12 @@ class VoiceProgressTests(unittest.TestCase):
                 readme.read_text(encoding="utf-8"),
                 f"before\n{block}\nafter\n",
             )
+
+    def test_svg_contains_proportional_fill_and_label(self) -> None:
+        svg = voice_progress.progress_svg(1, 4)
+
+        self.assertIn('width="160.00"', svg)
+        self.assertIn("1 / 4 (25.00%)", svg)
 
 
 if __name__ == "__main__":

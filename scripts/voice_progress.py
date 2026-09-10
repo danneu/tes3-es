@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from html import escape
 from pathlib import Path
 
 
@@ -22,15 +23,22 @@ def audio_paths(directory: Path) -> set[str]:
     }
 
 
-def progress_block(ported: int, total: int) -> str:
+def progress_block(image: str) -> str:
     """Render the generated Markdown block."""
+    return f'{START}\n![Voice acting progress]({image})\n{END}'
+
+
+def progress_svg(ported: int, total: int) -> str:
+    """Render a GitHub-compatible progress bar as SVG."""
     percent = ported / total * 100 if total else 0.0
-    return (
-        f'{START}\n<progress value="{ported}" max="{total}">'
-        f"{ported} of {total:,} files</progress>\n\n"
-        f"{ported:,} / {total:,} English voice files ported to Spanish "
-        f"({percent:.2f}%).\n{END}"
-    )
+    width = percent * 6.4
+    label = escape(f"{ported:,} / {total:,} ({percent:.2f}%)")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="640" height="32" role="img" aria-label="Voice acting progress: {label}">
+  <rect width="640" height="32" rx="6" fill="#30363d"/>
+  <rect width="{width:.2f}" height="32" rx="6" fill="#2da44e"/>
+  <text x="320" y="21" text-anchor="middle" font-family="Verdana, sans-serif" font-size="14" fill="#ffffff">{label}</text>
+</svg>
+"""
 
 
 def update_readme(readme: Path, block: str) -> bool:
@@ -52,6 +60,7 @@ def main() -> None:
     parser.add_argument("english", type=Path, help="English Sound/Vo directory")
     parser.add_argument("spanish", type=Path, help="Spanish Sound/Vo directory")
     parser.add_argument("readme", type=Path, nargs="?", default=Path("README.md"))
+    parser.add_argument("--svg", type=Path, default=Path("docs/voice-progress.svg"))
     args = parser.parse_args()
 
     english = audio_paths(args.english)
@@ -61,7 +70,14 @@ def main() -> None:
     if unmatched:
         names = ", ".join(sorted(unmatched))
         raise ValueError(f"Spanish voice files without an English counterpart: {names}")
-    changed = update_readme(args.readme, progress_block(ported, len(english)))
+    args.svg.parent.mkdir(parents=True, exist_ok=True)
+    svg = progress_svg(ported, len(english))
+    svg_changed = not args.svg.exists() or args.svg.read_text(encoding="utf-8") != svg
+    if svg_changed:
+        args.svg.write_text(svg, encoding="utf-8")
+    image = args.svg.relative_to(args.readme.parent).as_posix()
+    changed = update_readme(args.readme, progress_block(image))
+    changed = changed or svg_changed
     state = "updated" if changed else "already current"
     print(f"voice progress: {ported}/{len(english)} ({state})")
 
