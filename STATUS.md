@@ -113,7 +113,8 @@ so the pass is closed. The books remain the required queue.
 | 52 | Correccion journals cq-journal-01..44; three item/topic renames; link check mirrors the engine; DECISIONS 141, TOOLING 142 | 44 | 1368 | 62 | 23 | be5c3d82 |
 | B01 | Books 1-24 of the plan (book-bk_bm_stockcert .. book-sc_frosselnote, Bloodmoon); books brief; month names and Caída de la Escarcha; DECISIONS 143 | 24 | 14 | 9 | 2 | 5822e10f |
 | B02 | Books 25-48 of the plan (book-sc_fur_armor .. book-bookskill_armorer1); Torre Adamantina, Dualidad Hendida, gormanzanas; DECISIONS 144 | 24 | 8 | 15 | 4 | 5a617be7 |
-| L01 | Inverted-mark link audit: 162 (line, topic) pairs in 152 records, `just links` added to the check set; TOOLING 149, DECISIONS 150 | 162 | 10 | 147 | 0 | (next commit fills) |
+| L01 | Inverted-mark link audit: 162 (line, topic) pairs in 152 records, `just links` added to the check set; TOOLING 149, DECISIONS 150 | 162 | 10 | 147 | 0 | 21497b80 |
+| D01 | Deferred dialogue items: CharGen correlative, cursed captain renames (desvelo eterno, mi única amiga), N de oro sweep (130), five items closed; DECISIONS 151 | 5 | 2 | 142 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -147,10 +148,6 @@ entry's status with a new entry (never edit an old one) and removing the row.
   "preguntas" are ordinary words, so `just links` and `topic-collisions`
   keep tripping on them; rename in the item-name pass ("listo para partir"
   is the suggestion for "preparado") through `scripts/rename_topic.py`.
-- Prison-ship woman (DECISIONS 135): CharGenWoman1 still reads "Cuanto antes
-  te vayas, antes podremos seguir", the peninsular construction; the
-  neutral form is "Entre más pronto te vayas, más pronto podremos seguir".
-  Add "cuanto antes" to variety-lexicon.tsv when it is fixed.
 - Bloodmoon item pair (DECISIONS 133): Weapon `BM_dagger_wolfgiver` is still
   "Daga de plata wolfgiver" and the scroll is "Pergamino del Finalizador de
   Lobos"; name them as a pair with "el dador del lobo" in the item-name pass.
@@ -160,30 +157,9 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - Bloodmoon cell 0098 "Solstheim, Cave of Hidden Music" keeps an English name
   beside the Spanish cell 0191; check whether it is a vanilla duplicate before
   renaming.
-- BM_Missionary journal (DECISIONS 127, queued bm-journal-08): title
-  El misionero perdido misgenders Mirisa (English 1993326604289994235;
-  female NPC mirisa). Review with stage 10's over-a-month absence,
-  stage 50's over-three-week captivity and stage 100's safe return.
-  Run47 reviewed spoken dialogue only; no journal credit is claimed.
-
-- Cell-pairing review prose findings (DECISIONS 122): Glaciar de Mortrag
-  ES222958101825330773 / EN26098147251684223764 turns reported collapse news
-  into direct hearing; review with BM_WildHunt, bm-quest-37..39. Alcohol
-  ES23081155911142610798 / EN12337293053027529039 reverses "don't have any more"
-  into "tendrás un poco más"; review the Choice 3 refusal with BM_Morale,
-  bm-quest-21..24. That review should also restore the alcoholic sense of spirits
-  in ES3002219667257447001 / EN2662419136307604715; the tracked audit links
-  the repeated calques/typos. Correspondence approval did not approve this prose.
-
-- BM_Falmer100/30751120132903932323 (DECISIONS 104, queued bm-journal-07):
-  restore that the identification of the Snow Prince as Falmer is Athellor's
-  conviction (English "he's convinced"), not an independently established fact.
-  No dependency on the completed run39 dialogue; review with the full journal.
-
-- Cursed captain topic labels (DECISIONS 97): eterno despertar describes
-  sleeplessness, and mi único amigo refers to female Oddfrid. Correct topic
-  labels and linked prose together through rename_topic.py; preserve their
-  functional links until that separate reviewed operation.
+- Gold sums in books (DECISIONS 60, 151): about 40 "N monedas/piezas de oro"
+  remain in Book text; decide at the books pass whether the book register
+  keeps "monedas".
 
 - Topic-collision triage (DECISIONS 64): `nix develop -c just
   topic-collisions` lists lines that hyperlink a common-word topic id. Policy:
