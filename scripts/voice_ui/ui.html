@@ -471,12 +471,119 @@ function refreshGroupsSoon() {
   loadGroups().catch(function (e) { toast(errText(e)); });
 }
 
+/* ---------- hash router ---------- */
+
+/* The URL carries the selected group and the file-list filters:
+     #/g/<encoded group key>[?q=...&missing=1&cands=1&skipped=1]
+   so a refresh or a shared link restores the view. pushState/replaceState do
+   not fire hashchange, and applying a hash is done under hashGuard, so the
+   router never writes a hash it is in the middle of reading. */
+
+var hashGuard = false;
+
+function currentFilters() {
+  return {
+    q: document.getElementById("ffilter").value,
+    missing: document.getElementById("fmissing").checked,
+    cands: document.getElementById("fcands").checked,
+    skipped: document.getElementById("fskipped").checked
+  };
+}
+
+function setFilterWidgets(f) {
+  document.getElementById("ffilter").value = f.q || "";
+  document.getElementById("fmissing").checked = !!f.missing;
+  document.getElementById("fcands").checked = !!f.cands;
+  document.getElementById("fskipped").checked = !!f.skipped;
+}
+
+function buildHash(key, f) {
+  if (!key) { return "#/"; }
+  var h = "#/g/" + enc(key);
+  var parts = [];
+  if (f.q && f.q.trim()) { parts.push("q=" + enc(f.q)); }
+  if (f.missing) { parts.push("missing=1"); }
+  if (f.cands) { parts.push("cands=1"); }
+  if (f.skipped) { parts.push("skipped=1"); }
+  if (parts.length) { h += "?" + parts.join("&"); }
+  return h;
+}
+
+function decodeOr(s, dflt) {
+  try { return decodeURIComponent(String(s).replace(/\+/g, " ")); }
+  catch (e) { return dflt; }
+}
+
+function parseHash(raw) {
+  var h = String(raw || "");
+  if (h.charAt(0) === "#") { h = h.slice(1); }
+  if (h.indexOf("/g/") !== 0) { return null; }
+  var rest = h.slice(3);
+  var qs = "";
+  var cut = rest.indexOf("?");
+  if (cut >= 0) { qs = rest.slice(cut + 1); rest = rest.slice(0, cut); }
+  if (!rest) { return null; }
+  var key = decodeOr(rest, null);
+  if (!key) { return null; }
+  var f = { q: "", missing: false, cands: false, skipped: false };
+  var pairs = qs ? qs.split("&") : [];
+  for (var i = 0; i < pairs.length; i++) {
+    if (!pairs[i]) { continue; }
+    var eq = pairs[i].indexOf("=");
+    var name = eq < 0 ? pairs[i] : pairs[i].slice(0, eq);
+    var val = eq < 0 ? "" : decodeOr(pairs[i].slice(eq + 1), "");
+    var on = val === "" || val === "1" || val === "true";
+    if (name === "q") { f.q = val; }
+    else if (name === "missing") { f.missing = on; }
+    else if (name === "cands") { f.cands = on; }
+    else if (name === "skipped") { f.skipped = on; }
+  }
+  return { key: key, filters: f };
+}
+
+function syncHash(push) {
+  if (hashGuard) { return; }
+  var h = buildHash(state.selected, currentFilters());
+  if (h === location.hash) { return; }
+  if (push) { history.pushState(null, "", h); }
+  else { history.replaceState(null, "", h); }
+}
+
+function groupExists(key) {
+  for (var i = 0; i < state.groups.length; i++) {
+    if (state.groups[i].key === key) { return true; }
+  }
+  return false;
+}
+
+async function applyHash() {
+  var p = parseHash(location.hash);
+  if (!p || !groupExists(p.key)) {
+    /* empty or unknown hash: the old behaviour, the first group */
+    if (state.selected || !state.groups.length) { return; }
+    hashGuard = true;
+    try { await selectGroup(state.groups[0].key); }
+    finally { hashGuard = false; }
+    syncHash(false);
+    return;
+  }
+  hashGuard = true;
+  try {
+    setFilterWidgets(p.filters);
+    if (state.selected !== p.key) { await selectGroup(p.key); }
+    else { applyFilters(); }
+  } finally {
+    hashGuard = false;
+  }
+}
+
 /* ---------- group detail ---------- */
 
 async function selectGroup(key) {
   stopAudio();
   stopJobPolling();
   state.selected = key;
+  syncHash(true);
   state.job = null;
   state.cursor = -1;
   state.edits = {};
@@ -1494,16 +1601,25 @@ if (window.IntersectionObserver) {
 
 /* ---------- wiring ---------- */
 
+function onFilterChange() {
+  applyFilters();
+  syncHash(false);
+}
+
 document.getElementById("gfilter").addEventListener("input", renderGroups);
-document.getElementById("ffilter").addEventListener("input", applyFilters);
-document.getElementById("fmissing").addEventListener("change", applyFilters);
-document.getElementById("fcands").addEventListener("change", applyFilters);
-document.getElementById("fskipped").addEventListener("change", applyFilters);
+document.getElementById("ffilter").addEventListener("input", onFilterChange);
+document.getElementById("fmissing").addEventListener("change", onFilterChange);
+document.getElementById("fcands").addEventListener("change", onFilterChange);
+document.getElementById("fskipped").addEventListener("change", onFilterChange);
+
+window.addEventListener("hashchange", function () {
+  applyHash().catch(function (e) { toast(errText(e)); });
+});
 
 (async function init() {
   await loadStatus();
   await loadGroups();
-  if (state.groups.length) { selectGroup(state.groups[0].key); }
+  await applyHash();
   loadVoices(false);
 }());
 </script>
