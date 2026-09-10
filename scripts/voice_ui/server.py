@@ -151,6 +151,7 @@ class State:
         path = entry["path"]
         folded = path.casefold()
         has_spanish = folded in (spanish if spanish is not None else self.spanish_paths())
+        skip_reason = self.store.skip_reason(path)
         duration_en: float | None = None
         duration_es: float | None = None
         if with_duration:
@@ -169,6 +170,8 @@ class State:
             "duration_en": duration_en,
             "duration_es": duration_es,
             "has_spanish": has_spanish,
+            "skipped": skip_reason is not None,
+            "skip_reason": skip_reason,
             "candidates": self.store.candidates(path),
         }
 
@@ -221,11 +224,14 @@ class State:
     def start_job(self, group_key: str, only_without_spanish: bool) -> str:
         """Queue a background generate-missing run for a group."""
         spanish = self.spanish_paths()
+        skipped = {path.casefold() for path in self.store.skipped_paths()}
         paths: list[str] = []
         for entry in self.catalog().files:
             if entry["group"] != group_key:
                 continue
             if not (entry["spanish"] or "").strip():
+                continue
+            if entry["path"].casefold() in skipped:
                 continue
             if only_without_spanish and entry["path"].casefold() in spanish:
                 continue
@@ -285,6 +291,44 @@ class State:
         self.run_voice_progress()
         return self.file_json(entry)
 
+    def mark_skip(self, path: str, reason: str | None) -> dict[str, Any]:
+        """Mark a file as having no spoken words, so it needs no Spanish override."""
+        entry = self.entry(path)
+        try:
+            self.store.mark_skip(
+                entry["path"], reason or store.DEFAULT_SKIP_REASON, self.spanish_root
+            )
+        except store.SkipConflict as error:
+            raise ApiError(str(error), status=409) from error
+        self.run_voice_progress()
+        return self.file_json(entry)
+
+    def unmark_skip(self, path: str) -> dict[str, Any]:
+        """Drop a file's no-speech mark."""
+        entry = self.entry(path)
+        if not self.store.unmark_skip(entry["path"]):
+            raise ApiError(f"{entry['path']} is not marked as no speech", status=404)
+        self.run_voice_progress()
+        return self.file_json(entry)
+
+    def skip_group(self, group_key: str, reason: str | None) -> int:
+        """Mark every textless file of a group that has no Spanish audio; return the count."""
+        spanish = self.spanish_paths()
+        marked = 0
+        for entry in self.catalog().files:
+            if entry["group"] != group_key:
+                continue
+            if (entry["english"] or "").strip() or (entry["spanish"] or "").strip():
+                continue
+            path = entry["path"]
+            if path.casefold() in spanish or self.store.is_skipped(path):
+                continue
+            self.store.mark_skip(path, reason or store.DEFAULT_SKIP_REASON, self.spanish_root)
+            marked += 1
+        if marked:
+            self.run_voice_progress()
+        return marked
+
     def run_voice_progress(self) -> None:
         """Refresh the README progress bar the way the justfile recipe does."""
         command = [
@@ -293,6 +337,8 @@ class State:
             str(self.vo_root),
             "data/Sound/Vo",
             "README.md",
+            "--provenance",
+            store.PROVENANCE_FILE,
         ]
         subprocess.run(command, cwd=self.repo_root, capture_output=True, text=True, check=False)
 
@@ -508,6 +554,23 @@ class Handler(BaseHTTPRequestHandler):
             job.cancelled.set()
             self.send_json(job.snapshot())
             return
+        if raw == ["api", "skip"]:
+            body = self.body()
+            reason = body.get("reason")
+            self.send_json(
+                state.mark_skip(
+                    str(body.get("path") or ""), str(reason) if reason is not None else None
+                )
+            )
+            return
+        if raw == ["api", "skip-group"]:
+            body = self.body()
+            key = str(body.get("key") or "")
+            self.known_group(key)
+            reason = body.get("reason")
+            marked = state.skip_group(key, str(reason) if reason is not None else None)
+            self.send_json({"marked": marked})
+            return
         if raw == ["api", "promote"]:
             body = self.body()
             self.send_json(state.promote(str(body.get("path") or ""), self.number(body)))
@@ -527,6 +590,10 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "spanish"]:
             body = self.body()
             self.send_json(state.remove_spanish(str(body.get("path") or "")))
+            return
+        if raw == ["api", "skip"]:
+            body = self.body()
+            self.send_json(state.unmark_skip(str(body.get("path") or "")))
             return
         raise ApiError(f"unknown path: {self.path}", status=404)
 
@@ -580,9 +647,16 @@ class Handler(BaseHTTPRequestHandler):
         built = state.catalog(rebuild=rebuild)
         spanish = state.spanish_paths()
         candidates = state.candidate_paths()
+        skipped = {path.casefold() for path in state.store.skipped_paths()}
         voices = state.store.voices()
         counts: dict[str, dict[str, int]] = {
-            group["key"]: {"files": 0, "with_text": 0, "with_spanish": 0, "with_candidates": 0}
+            group["key"]: {
+                "files": 0,
+                "with_text": 0,
+                "with_spanish": 0,
+                "with_candidates": 0,
+                "skipped": 0,
+            }
             for group in built.groups
         }
         for entry in built.files:
@@ -595,6 +669,8 @@ class Handler(BaseHTTPRequestHandler):
                 row["with_spanish"] += 1
             if folded in candidates:
                 row["with_candidates"] += 1
+            if folded in skipped:
+                row["skipped"] += 1
         return [
             {
                 "key": group["key"],
@@ -622,6 +698,7 @@ class Handler(BaseHTTPRequestHandler):
             "label": group["label"],
             "kind": group["kind"],
             "voice": state.store.voice_for(key),
+            "skipped": sum(1 for entry in files if entry["skipped"]),
             "files": files,
         }
 

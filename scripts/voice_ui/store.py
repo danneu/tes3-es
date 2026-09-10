@@ -14,6 +14,9 @@ CANDIDATE_ROOT: str = "tmp/voice-candidates"
 VOICES_FILE: str = "voice/voices.json"
 PROVENANCE_FILE: str = "voice/provenance.json"
 
+SKIP_TOOL: str = "none"
+DEFAULT_SKIP_REASON: str = "no speech"
+
 DEFAULT_SETTINGS: dict[str, Any] = {
     "stability": 0.5,
     "similarity_boost": 0.75,
@@ -48,6 +51,10 @@ def read_json(path: Path, fallback: dict[str, Any]) -> dict[str, Any]:
     except (OSError, ValueError):
         return dict(fallback)
     return loaded if isinstance(loaded, dict) else dict(fallback)
+
+
+class SkipConflict(Exception):
+    """Raised when a file that already has Spanish audio is marked as no speech."""
 
 
 class Store:
@@ -117,6 +124,47 @@ class Store:
             data = self.provenance()
             if data.pop(path, None) is not None:
                 write_json(self.provenance_path, data)
+
+    # --- "needs no translation" marks -------------------------------------
+
+    def is_skipped(self, path: str) -> bool:
+        """Report whether a file is marked as having no spoken words."""
+        entry = self.provenance_for(path)
+        return bool(entry and entry.get("tool") == SKIP_TOOL)
+
+    def skip_reason(self, path: str) -> str | None:
+        """Return the reason recorded with a file's no-speech mark, or None."""
+        entry = self.provenance_for(path)
+        if not entry or entry.get("tool") != SKIP_TOOL:
+            return None
+        return str(entry.get("reason") or DEFAULT_SKIP_REASON)
+
+    def skipped_paths(self) -> set[str]:
+        """Return every path marked as needing no translation."""
+        return {
+            path
+            for path, entry in self.provenance().items()
+            if isinstance(entry, dict) and entry.get("tool") == SKIP_TOOL
+        }
+
+    def mark_skip(self, path: str, reason: str, spanish_root: Path) -> dict[str, Any]:
+        """Record that a file has no spoken words; refuse it when Spanish audio exists."""
+        if (spanish_root / path).is_file():
+            raise SkipConflict(f"{path} has Spanish audio; remove it before marking it no speech")
+        entry: dict[str, Any] = {
+            "tool": SKIP_TOOL,
+            "reason": (reason or "").strip() or DEFAULT_SKIP_REASON,
+            "marked": now_stamp(),
+        }
+        self.set_provenance(path, entry)
+        return entry
+
+    def unmark_skip(self, path: str) -> bool:
+        """Drop a file's no-speech mark; report whether one was there."""
+        if not self.is_skipped(path):
+            return False
+        self.drop_provenance(path)
+        return True
 
     # --- candidates -------------------------------------------------------
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from html import escape
+import json
 from pathlib import Path
 
 
@@ -20,6 +21,21 @@ def audio_paths(directory: Path) -> set[str]:
         path.relative_to(directory).as_posix().casefold()
         for path in directory.rglob("*")
         if path.is_file() and path.suffix.casefold() in AUDIO_SUFFIXES
+    }
+
+
+def no_speech_paths(provenance: Path | None) -> set[str]:
+    """Return the case-insensitive paths marked as needing no translation."""
+    if provenance is None or not provenance.is_file():
+        return set()
+    with provenance.open(encoding="utf-8") as stream:
+        data = json.load(stream)
+    if not isinstance(data, dict):
+        return set()
+    return {
+        str(path).replace("\\", "/").casefold()
+        for path, entry in data.items()
+        if isinstance(entry, dict) and entry.get("tool") == "none"
     }
 
 
@@ -61,11 +77,18 @@ def main() -> None:
     parser.add_argument("spanish", type=Path, help="Spanish Sound/Vo directory")
     parser.add_argument("readme", type=Path, nargs="?", default=Path("README.md"))
     parser.add_argument("--svg", type=Path, default=Path("docs/voice-progress.svg"))
+    parser.add_argument(
+        "--provenance",
+        type=Path,
+        default=None,
+        help="voice/provenance.json; files marked as needing no translation count as ported",
+    )
     args = parser.parse_args()
 
     english = audio_paths(args.english)
     spanish = audio_paths(args.spanish)
-    ported = len(english & spanish)
+    no_speech = no_speech_paths(args.provenance)
+    ported = len(english & (spanish | no_speech))
     unmatched = spanish - english
     if unmatched:
         names = ", ".join(sorted(unmatched))

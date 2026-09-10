@@ -20,7 +20,10 @@ voice-progress` after adding audio to regenerate the counts and progress bar.
 file with its Spanish line, generates candidates through ElevenLabs and
 promotes the chosen take into `data/Sound/Vo/`. The voice assigned to each
 bank lives in `voice/voices.json` and every promoted file records how it was
-made in `voice/provenance.json`.
+made in `voice/provenance.json`. A file with no spoken words (a grunt, a
+howl, a scream) is marked "no speech" in the tool instead of being voiced: it
+gets no Spanish override, the game falls back to the English audio, and the
+mark counts as done in the progress bar.
 
 ## Layout
 

@@ -124,6 +124,9 @@ a { color: var(--accent); }
 .row { border-bottom: 1px solid var(--line); padding: 6px 8px; }
 .row.cursor { background: #1f2733; box-shadow: inset 3px 0 0 var(--accent); }
 .row.notext { opacity: 0.55; }
+.row.skipped { opacity: 0.55; }
+.skiplbl { color: var(--fg2); font-size: 11px; }
+.skiplbl b { color: var(--good); font-weight: 600; }
 .rowmain { display: grid; grid-template-columns: 210px 1fr 1fr 300px; gap: 10px; align-items: start; }
 .cpath { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; word-break: break-all; }
 .cpath .src { color: var(--fg2); display: block; margin-top: 2px; word-break: normal; overflow-wrap: anywhere; }
@@ -179,8 +182,9 @@ a { color: var(--accent); }
       <input type="search" id="ffilter" placeholder="Search path or text">
       <label class="fld"><input type="checkbox" id="fmissing"> missing Spanish only</label>
       <label class="fld"><input type="checkbox" id="fcands"> has candidates only</label>
+      <label class="fld"><input type="checkbox" id="fskipped"> skipped only</label>
       <span class="dur" id="fcount"></span>
-      <span class="dur" id="help">keys: j/k row, e EN, s ES, g generate, 1-9 candidate, p promote last played, Esc stop</span>
+      <span class="dur" id="help">keys: j/k row, e EN, s ES, g generate, n no speech, 1-9 candidate, p promote last played, Esc stop</span>
     </div>
     <div id="rows"></div>
     <div id="sentinel"></div>
@@ -446,15 +450,19 @@ function groupRow(g) {
   lbl.appendChild(el("span", null, g.label || g.key));
   var withText = g.with_text || 0;
   var withEs = g.with_spanish || 0;
-  lbl.appendChild(el("span", "n", withEs + "/" + withText));
+  var skipped = g.skipped || 0;
+  var files = g.files || 0;
+  var done = withEs + skipped;
+  lbl.appendChild(el("span", "n", done + "/" + files));
   row.appendChild(lbl);
   var bar = el("div", "bar");
   var i = el("i");
-  i.style.width = (withText ? Math.min(100, (withEs / withText) * 100) : 0) + "%";
+  i.style.width = (files ? Math.min(100, (done / files) * 100) : 0) + "%";
   bar.appendChild(i);
   row.appendChild(bar);
-  row.title = g.key + " -- " + (g.files || 0) + " files, " + withText + " with text, " +
-    withEs + " with Spanish audio, " + (g.with_candidates || 0) + " with candidates";
+  row.title = g.key + " -- " + files + " files, " + withText + " with text, " +
+    withEs + " with Spanish audio, " + skipped + " skipped, " +
+    (g.with_candidates || 0) + " with candidates";
   row.addEventListener("click", function () { selectGroup(g.key); });
   return row;
 }
@@ -531,17 +539,24 @@ function renderHeader() {
   header.textContent = "";
   header.appendChild(el("h1", null, d.label || d.key));
 
-  var counts = state.files.length + " files";
-  var wt = 0, we = 0, wc = 0;
-  for (var j = 0; j < state.files.length; j++) {
-    var f = state.files[j];
-    if (f.spanish) { wt++; }
-    if (f.has_spanish) { we++; }
-    if (f.candidates && f.candidates.length) { wc++; }
-  }
-  counts += ", " + wt + " with text, " + we + " with Spanish audio, " + wc + " with candidates";
-  if (g && g.key) { counts += "  --  key " + g.key; }
-  header.appendChild(el("div", "sub", counts));
+  var sub = el("div", "sub");
+  header.appendChild(sub);
+  state.updateCounts = function () {
+    var wt = 0, we = 0, wc = 0, sk = 0;
+    for (var j = 0; j < state.files.length; j++) {
+      var f = state.files[j];
+      if (f.spanish) { wt++; }
+      if (f.has_spanish) { we++; }
+      if (f.candidates && f.candidates.length) { wc++; }
+      if (f.skipped) { sk++; }
+    }
+    var counts = state.files.length + " files, " + wt + " with text, " +
+      we + " with Spanish audio, " + sk + " skipped, " + wc + " with candidates, done " +
+      (we + sk) + "/" + state.files.length;
+    if (g && g.key) { counts += "  --  key " + g.key; }
+    sub.textContent = counts;
+  };
+  state.updateCounts();
 
   /* voice row */
   var panel = el("div", "panel");
@@ -625,6 +640,7 @@ function renderHeader() {
       var f2 = state.files[i2];
       var t = textFor(f2);
       if (!t) { continue; }
+      if (f2.skipped) { continue; }
       if (only.checked && f2.has_spanish) { continue; }
       n++;
       chars += t.length;
@@ -639,6 +655,32 @@ function renderHeader() {
   updateEst();
   state.updateEst = updateEst;
   panel.appendChild(r4);
+
+  /* mark every textless file of the group as needing no translation */
+  var r5 = el("div", "frow");
+  var mark = el("button", null);
+  var markCount = el("span", "dur");
+  function textlessFiles() {
+    var out = [];
+    for (var i3 = 0; i3 < state.files.length; i3++) {
+      var f3 = state.files[i3];
+      if (f3.english || f3.spanish) { continue; }
+      if (f3.has_spanish || f3.skipped) { continue; }
+      out.push(f3);
+    }
+    return out;
+  }
+  function updateMark() {
+    var n2 = textlessFiles().length;
+    markCount.textContent = n2 + " files would be marked";
+    mark.disabled = n2 === 0;
+  }
+  confirmClick(mark, "Mark all textless as no speech", function () { skipGroup(mark); });
+  r5.appendChild(mark);
+  r5.appendChild(markCount);
+  updateMark();
+  state.updateMark = updateMark;
+  panel.appendChild(r5);
 
   var job = el("div");
   job.id = "job";
@@ -958,8 +1000,10 @@ async function refreshChangedRows() {
     applyFilters();
   } else {
     for (i = 0; i < changed.length; i++) { refreshRow(changed[i]); }
-    if (state.updateEst) { state.updateEst(); }
   }
+  if (state.updateEst) { state.updateEst(); }
+  if (state.updateMark) { state.updateMark(); }
+  if (state.updateCounts) { state.updateCounts(); }
 }
 
 function sig(f) {
@@ -968,7 +1012,8 @@ function sig(f) {
   for (var i = 0; i < list.length; i++) {
     cands.push([candNum(list[i]), list[i].duration, !!list[i].promoted]);
   }
-  return [f.has_spanish, f.spanish, f.duration_en, f.duration_es || null, cands];
+  return [f.has_spanish, f.spanish, f.duration_en, f.duration_es || null,
+    !!f.skipped, f.skip_reason || null, cands];
 }
 
 /* ---------- file list ---------- */
@@ -983,10 +1028,12 @@ function applyFilters() {
   var q = document.getElementById("ffilter").value.trim().toLowerCase();
   var missing = document.getElementById("fmissing").checked;
   var cands = document.getElementById("fcands").checked;
+  var onlySkipped = document.getElementById("fskipped").checked;
   var out = [];
   for (var i = 0; i < state.files.length; i++) {
     var f = state.files[i];
     if (missing && f.has_spanish) { continue; }
+    if (onlySkipped && !f.skipped) { continue; }
     if (cands && !(f.candidates && f.candidates.length)) { continue; }
     if (q) {
       var hay = ((f.path || "") + " " + (f.english || "") + " " + (f.spanish || "")).toLowerCase();
@@ -1067,7 +1114,7 @@ function isPromoted(f, c) {
 }
 
 function buildRow(f, index) {
-  var row = el("div", "row" + (f.spanish ? "" : " notext"));
+  var row = el("div", "row" + (f.spanish ? "" : " notext") + (f.skipped ? " skipped" : ""));
   row.addEventListener("mousedown", function () { setCursor(index); });
 
   var main = el("div", "rowmain");
@@ -1100,6 +1147,12 @@ function buildRow(f, index) {
   } else {
     ces.appendChild(el("div", "notextlbl", "no text"));
   }
+  if (f.skipped) {
+    var tag = el("div", "skiplbl");
+    tag.appendChild(el("b", null, "no speech"));
+    tag.appendChild(el("span", null, " -- " + (f.skip_reason || "no speech")));
+    ces.appendChild(tag);
+  }
   main.appendChild(ces);
 
   var act = el("div", "cact");
@@ -1127,13 +1180,24 @@ function buildRow(f, index) {
   }
   act.appendChild(l2);
 
+  var l3 = el("div", "line");
   if (f.spanish || state.edits[f.path]) {
-    var l3 = el("div", "line");
     var gen = el("button", null, "Generate");
     gen.addEventListener("click", function () { generateOne(f, gen); });
     l3.appendChild(gen);
-    act.appendChild(l3);
   }
+  if (!f.has_spanish) {
+    if (f.skipped) {
+      var un = el("button", "linkbtn");
+      confirmClick(un, "Unmark", function () { unmarkSkip(f); });
+      l3.appendChild(un);
+    } else {
+      var sk = el("button", f.spanish ? null : "primary", "No speech");
+      sk.addEventListener("click", function () { markSkip(f, sk); });
+      l3.appendChild(sk);
+    }
+  }
+  if (l3.firstChild) { act.appendChild(l3); }
   main.appendChild(act);
   row.appendChild(main);
 
@@ -1247,6 +1311,50 @@ async function removeSpanish(f) {
   }
 }
 
+async function markSkip(f, btn) {
+  if (btn) { btn.disabled = true; }
+  try {
+    var entry = await api("POST", "/api/skip", { path: f.path });
+    replaceFile(f.path, entry);
+    refreshRow(f.path);
+    afterCountsChanged();
+  } catch (e) {
+    toast(errText(e));
+    if (btn) { btn.disabled = false; }
+  }
+}
+
+async function unmarkSkip(f) {
+  try {
+    var entry = await api("DELETE", "/api/skip", { path: f.path });
+    replaceFile(f.path, entry);
+    refreshRow(f.path);
+    afterCountsChanged();
+  } catch (e) {
+    toast(errText(e));
+  }
+}
+
+async function skipGroup(btn) {
+  if (btn) { btn.disabled = true; }
+  try {
+    var r = await api("POST", "/api/skip-group", { key: state.selected });
+    toast("marked " + ((r && r.marked) || 0) + " files as no speech", "info");
+    await refreshChangedRows();
+    afterCountsChanged();
+  } catch (e) {
+    toast(errText(e));
+  }
+  if (btn) { btn.disabled = false; }
+}
+
+function afterCountsChanged() {
+  if (state.updateEst) { state.updateEst(); }
+  if (state.updateMark) { state.updateMark(); }
+  if (state.updateCounts) { state.updateCounts(); }
+  refreshGroupsSoon();
+}
+
 function replaceFile(path, entry) {
   if (!entry || !entry.path) { return; }
   for (var i = 0; i < state.files.length; i++) {
@@ -1324,6 +1432,12 @@ document.addEventListener("keydown", function (ev) {
     if (gen && gen.textContent === "Generate") { gen.click(); }
     return;
   }
+  if (k === "n") {
+    ev.preventDefault();
+    if (f.has_spanish) { toast("remove the Spanish audio before marking it no speech"); return; }
+    if (f.skipped) { unmarkSkip(f); } else { markSkip(f, null); }
+    return;
+  }
   if (k >= "1" && k <= "9") {
     ev.preventDefault();
     var n = Number(k);
@@ -1374,6 +1488,7 @@ document.getElementById("gfilter").addEventListener("input", renderGroups);
 document.getElementById("ffilter").addEventListener("input", applyFilters);
 document.getElementById("fmissing").addEventListener("change", applyFilters);
 document.getElementById("fcands").addEventListener("change", applyFilters);
+document.getElementById("fskipped").addEventListener("change", applyFilters);
 
 (async function init() {
   await loadStatus();

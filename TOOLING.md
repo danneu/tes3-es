@@ -903,6 +903,16 @@ Rejected: ElevenLabs dubbing (translates on its own, no control over the text); 
 
 Consequences: `tests/test_voice_catalog.py` (29 tests, 256 total); the spec is `scratch/20260910-voice-ui-spec.md`. The `b/m` group carries a placeholder premade voice from the live test; no generated file has been promoted yet.
 
+## 170. Voice files with no spoken words are marked "no speech" and count as done (2026-09-10)
+
+Context: several hundred English voice files are not speech at all -- vampire hit grunts, werewolf noises, screams and laughs. They need no Spanish override: the game falls back to the English file, which is already the right sound. Before this they sat in the voice UI forever as "missing Spanish", inflated the generate-missing estimates and held the progress bar below 100 percent.
+
+Decision: (1) `POST /api/skip` records the mark in `voice/provenance.json` as `{"tool": "none", "reason": "no speech", "marked": "<stamp>"}` under the original-case path, beside the `elevenlabs` and `manual` entries; `DELETE /api/skip` removes it. A file cannot be both marked and promoted: marking one that has Spanish audio is a 409, and promoting a marked file replaces the mark. (2) `POST /api/skip-group` marks every file of a group with no English and no Spanish text and no Spanish audio, for the vampire and werewolf banks. (3) `scripts/voice_progress.py --provenance voice/provenance.json` counts marked files as ported, so the README bar and the group counts read `(with_spanish + skipped) / files`; the flag is optional and the script still works without it. (4) The UI greys marked rows with a "no speech" tag, offers "No speech" (prominent on textless rows) and a two-click "Unmark", a "skipped only" filter and `n` on the row cursor; generate-missing and its character estimate ignore marked files.
+
+Rejected: a separate `voice/no-speech.json` (a second file to keep in sync for the same per-file fact); deleting such files from the catalog (they must stay visible and reversible, and the English is the shipped audio).
+
+Consequences: `tests/test_voice_catalog.py` grew store and progress-counting tests (263 tests). Nothing is marked yet; the vampire and werewolf banks are the first candidates.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -950,3 +960,4 @@ improvements in scripts/align.py.
 | infra-29 | Topic graph checked both ways (`just topic-graph`, scripts/topic_graph.py); topic pairing: stubs excluded, duplicated English topics as second names, stage 4 by master + count + cell-insensitive filter shape, `topic-pairs.tsv` overrides (13 rows); aligned.tsv +257 rows, 0 changed, unpaired live topics 70 -> 1; graph 2046 missing / 1995 stray before the rewrites; 222 tests; TOOLING 167 | | | | | (next commit fills) |
 | infra-29 | `just lint` 2m33s to 21s: English forms indexed by first word in `scripts/glossary.py`, identical report, 188 tests pass; TOOLING 165 | | | | | |
 | infra-30 | `just voice-ui`: ElevenLabs voice tool (scripts/voice_ui/, voice/voices.json, voice/provenance.json); catalog 94 groups, one live candidate generated and promoted then removed, 256 tests pass; TOOLING 169 | | | | | |
+| infra-31 | "no speech" marks for wordless voice files (`POST/DELETE /api/skip`, `/api/skip-group`, `voice_progress.py --provenance`); UI tag, filter and `n` key; skip/unskip round trip verified live on `ww/scrm.mp3` and in the browser, 263 tests pass; TOOLING 170 | | | | | |

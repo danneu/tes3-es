@@ -85,7 +85,7 @@ export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/ThElderScr
 
 # Regenerate README voice-porting progress from the English and Spanish audio.
 voice-progress:
-    python3 scripts/voice_progress.py "$MW_DATA/Sound/Vo" data/Sound/Vo README.md
+    python3 scripts/voice_progress.py "$MW_DATA/Sound/Vo" data/Sound/Vo README.md --provenance voice/provenance.json
 
 # Local UI for generating and promoting Spanish voice files (ElevenLabs).
 voice-ui:

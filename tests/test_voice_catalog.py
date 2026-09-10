@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import voice_progress
 from voice_ui import catalog, eleven, server, store
 
 
@@ -258,6 +259,119 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(target.read_text(encoding="utf-8"), '{\n  "a": 1,\n  "b": 2\n}\n')
         self.assertEqual(store.read_json(target, {}), {"a": 1, "b": 2})
         self.assertEqual(store.read_json(self.root / "absent.json", {"x": 1}), {"x": 1})
+
+
+class SkipTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        self.store = store.Store(self.root)
+        self.spanish_root = self.root / "data" / "Sound" / "Vo"
+        self.addCleanup(self.temporary.cleanup)
+
+    def test_marking_a_file_records_the_reason_and_can_be_undone(self) -> None:
+        path = "ww/WolfHowl.mp3"
+        entry = self.store.mark_skip(path, "", self.spanish_root)
+        self.assertEqual(entry["tool"], "none")
+        self.assertEqual(entry["reason"], store.DEFAULT_SKIP_REASON)
+        self.assertTrue(entry["marked"])
+        self.assertTrue(self.store.is_skipped(path))
+        self.assertEqual(self.store.skip_reason(path), store.DEFAULT_SKIP_REASON)
+        self.assertEqual(self.store.skipped_paths(), {path})
+
+        self.store.mark_skip(path, "werewolf howl", self.spanish_root)
+        self.assertEqual(self.store.skip_reason(path), "werewolf howl")
+
+        self.assertTrue(self.store.unmark_skip(path))
+        self.assertFalse(self.store.is_skipped(path))
+        self.assertIsNone(self.store.skip_reason(path))
+        self.assertIsNone(self.store.provenance_for(path))
+        self.assertFalse(self.store.unmark_skip(path))
+
+    def test_marking_a_file_with_spanish_audio_is_refused(self) -> None:
+        path = "v/hit1.mp3"
+        target = self.spanish_root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(b"audio")
+        with self.assertRaises(store.SkipConflict):
+            self.store.mark_skip(path, "grunt", self.spanish_root)
+        self.assertFalse(self.store.is_skipped(path))
+
+    def test_promotion_replaces_a_mark(self) -> None:
+        path = "b/m/Hlo_BM001.mp3"
+        self.store.mark_skip(path, "grunt", self.spanish_root)
+        self.store.write_candidate(path, 1, b"raw", {"tool": "elevenlabs", "candidate": 1})
+        _raw, normalized, _meta = self.store.candidate_files(path, 1)
+        normalized.write_bytes(b"normalized")
+        self.store.promote(path, 1, self.spanish_root)
+        self.store.set_provenance(path, {"tool": "elevenlabs", "candidate": 1, "promoted": "now"})
+        self.assertFalse(self.store.is_skipped(path))
+        self.assertEqual(self.store.skipped_paths(), set())
+        entry = self.store.provenance_for(path)
+        assert entry is not None
+        self.assertEqual(entry["tool"], "elevenlabs")
+        self.assertNotIn("reason", entry)
+
+    def test_a_manual_entry_is_not_a_mark(self) -> None:
+        self.store.set_provenance("Misc/CharGen Birth.mp3", {"tool": "manual"})
+        self.assertFalse(self.store.is_skipped("Misc/CharGen Birth.mp3"))
+        self.assertEqual(self.store.skipped_paths(), set())
+
+
+class VoiceProgressTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        self.addCleanup(self.temporary.cleanup)
+        self.english = self.root / "en"
+        self.spanish = self.root / "es"
+        for name in ("a/f/one.mp3", "a/f/two.mp3", "ww/howl.mp3", "ww/scrm.mp3"):
+            target = self.english / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b"")
+        done = self.spanish / "a/f/one.mp3"
+        done.parent.mkdir(parents=True, exist_ok=True)
+        done.write_bytes(b"")
+        self.readme = self.root / "README.md"
+        self.readme.write_text(
+            f"head\n{voice_progress.START}\nold\n{voice_progress.END}\ntail\n", encoding="utf-8"
+        )
+        self.svg = self.root / "docs" / "voice-progress.svg"
+
+    def run_main(self, extra: list[str]) -> str:
+        argv = [
+            "voice_progress.py",
+            str(self.english),
+            str(self.spanish),
+            str(self.readme),
+            "--svg",
+            str(self.svg),
+        ] + extra
+        original = sys.argv
+        sys.argv = argv
+        try:
+            voice_progress.main()
+        finally:
+            sys.argv = original
+        return self.svg.read_text(encoding="utf-8")
+
+    def test_without_provenance_only_real_audio_counts(self) -> None:
+        self.assertIn("1 / 4", self.run_main([]))
+
+    def test_files_marked_as_needing_no_translation_count_as_ported(self) -> None:
+        provenance = self.root / "provenance.json"
+        store.write_json(
+            provenance,
+            {
+                "ww/howl.mp3": {"tool": "none", "reason": "no speech"},
+                "ww/scrm.mp3": {"tool": "none", "reason": "scream"},
+                "a/f/two.mp3": {"tool": "manual"},
+            },
+        )
+        self.assertIn("3 / 4", self.run_main(["--provenance", str(provenance)]))
+
+    def test_a_missing_provenance_file_is_not_an_error(self) -> None:
+        self.assertIn("1 / 4", self.run_main(["--provenance", str(self.root / "absent.json")]))
 
 
 class RangeTests(unittest.TestCase):
