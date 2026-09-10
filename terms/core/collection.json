@@ -18079,7 +18079,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Antepasado guardián",
+        "preferred": "Guardián ancestral",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -18090,19 +18090,20 @@
           "Ancestor Guardian"
         ],
         "forward_spanish_forms": [
-          "Antepasado guardián"
+          "Guardián ancestral"
         ]
       },
       "rationale": "Calqued word order: the English is the guardian ancestor, not an ancestor-shaped guardian. Head noun and modifier swapped.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Guardián antepasado",
-          "reason": "Calqued word order: the English is the guardian ancestor, not an ancestor-shaped guardian. Head noun and modifier swapped."
+          "form": "Antepasado guardián",
+          "reason": "Calque: the guardian is the ancestor (DECISIONS 154)."
         }
       ],
       "decision_refs": [
-        152
+        152,
+        154
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -25375,6 +25376,1140 @@
       ],
       "decision_refs": [
         152
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ancestor-ghost.creature",
+      "english": {
+        "canonical": "Ancestor Ghost",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Fantasma ancestral",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ancestor Ghost"
+        ],
+        "forward_spanish_forms": [
+          "Fantasma ancestral"
+        ]
+      },
+      "rationale": "Family word unified: the pair's other half is 'Gran fantasma del ancestro' (ancestor_ghost_greater), a calqued ladder with a third word; 'ancestral' is the natural Spanish adjective and gives Greater -> 'Fantasma ancestral mayor'. Quoted in prose (9). The spell terms 'summon ancestral ghost' (Invocar fantasma antepasado) and 'ancestor guardian' should follow.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Fantasma de antepasado",
+          "reason": "Family word unified: the pair's other half is 'Gran fantasma del ancestro' (ancestor_ghost_greater), a calqued ladder with a third word; 'ancestral' is the natural Spanish adjective and gives Greater -> 'Fantasma ancestral mayor'. Quoted in prose (9). The spell terms 'summon ancestral ghost' (Invocar fantasma antepasado) and 'ancestor guardian' should follow."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ash-slave.creature",
+      "english": {
+        "canonical": "Ash Slave",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Esclavo de ceniza",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ash Slave"
+        ],
+        "forward_spanish_forms": [
+          "Esclavo de ceniza"
+        ]
+      },
+      "rationale": "'Slave' is a real English word and Morrowind's slavery is literal, so it takes the real Spanish word; 'siervo' is servant/serf, and the same bestiary line already renders 'servants' as 'lacayos' (DialogueInfo 101215112437624640, 27126694713096657). Quoted in prose (7), topic id 'siervo de ceniza'.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Siervo de ceniza",
+          "reason": "'Slave' is a real English word and Morrowind's slavery is literal, so it takes the real Spanish word; 'siervo' is servant/serf, and the same bestiary line already renders 'servants' as 'lacayos' (DialogueInfo 101215112437624640, 27126694713096657). Quoted in prose (7), topic id 'siervo de ceniza'."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "betty-netch.creature",
+      "english": {
+        "canonical": "Betty Netch",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Netch vaca",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Betty Netch"
+        ],
+        "forward_spanish_forms": [
+          "Netch vaca"
+        ]
+      },
+      "rationale": "Register: the pair is 'bull'/'betty', a herding metaphor on ranched netch (netch_bull_ranched, netch_betty_ranched; DialogueInfo 1103915872085425296 'harem of five or six bull netch'), and Spanish already has 'Netch toro'; 'hembra' is the clinical half of a folksy pair. Quoted in prose (39), topic id 'netch hembra'.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Netch hembra",
+          "reason": "Register: the pair is 'bull'/'betty', a herding metaphor on ranched netch (netch_bull_ranched, netch_betty_ranched; DialogueInfo 1103915872085425296 'harem of five or six bull netch'), and Spanish already has 'Netch toro'; 'hembra' is the clinical half of a folksy pair. Quoted in prose (39), topic id 'netch hembra'."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blighted-game-rat.creature",
+      "english": {
+        "canonical": "Blighted Game Rat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Rata de pelea infestada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blighted Game Rat"
+        ],
+        "forward_spanish_forms": [
+          "Rata de pelea infestada"
+        ]
+      },
+      "rationale": "Sense error: these are Yngling Half-Troll's prized fighting rats bred for the Arena, bet on and trained ('I raise game rats for the Arena. I train them myself', DialogueInfo 18822218122226213824; 'game rats won at the arena again', 20576310631896912755), not game that is hunted; Spanish says 'de pelea' as in 'gallo de pelea'. Quoted in prose (16), topic id 'ratas de juego'. Plain Game Rat (rat_cave_hhte1) is in another slice and must follow.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Rata de juego infestada",
+          "reason": "Sense error: these are Yngling Half-Troll's prized fighting rats bred for the Arena, bet on and trained ('I raise game rats for the Arena. I train them myself', DialogueInfo 18822218122226213824; 'game rats won at the arena again', 20576310631896912755), not game that is hunted; Spanish says 'de pelea' as in 'gallo de pelea'. Quoted in prose (16), topic id 'ratas de juego'. Plain Game Rat (rat_cave_hhte1) is in another slice and must follow."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "crippled-skeleton.creature",
+      "english": {
+        "canonical": "Crippled Skeleton",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Esqueleto lisiado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Crippled Skeleton"
+        ],
+        "forward_spanish_forms": [
+          "Esqueleto lisiado"
+        ]
+      },
+      "rationale": "'Anquilosado' is stiff-jointed or stagnant; 'crippled' is 'lisiado' (neutral and current in Mexico). Keeps the Skeleton family's head-plus-modifier shape ('Esqueleto campeón', 'Esqueleto guerrero'). Not quoted in prose.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Esqueleto anquilosado",
+          "reason": "'Anquilosado' is stiff-jointed or stagnant; 'crippled' is 'lisiado' (neutral and current in Mexico). Keeps the Skeleton family's head-plus-modifier shape ('Esqueleto campeón', 'Esqueleto guerrero'). Not quoted in prose."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dire-frost-atronach.creature",
+      "english": {
+        "canonical": "Dire Frost Atronach",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Atronach de hielo horrendo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dire Frost Atronach"
+        ],
+        "forward_spanish_forms": [
+          "Atronach de hielo horrendo"
+        ]
+      },
+      "rationale": "\"Atronach congelado\" reads as a frozen atronach and hides the family word: Frost Atronach is \"Atronach de hielo\". DECISIONS 152(2) settles Dire -> horrendo. 26 chars.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Atronach congelado",
+          "reason": "\"Atronach congelado\" reads as a frozen atronach and hides the family word: Frost Atronach is \"Atronach de hielo\". DECISIONS 152(2) settles Dire -> horrendo. 26 chars."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "draugr-lord-aesliip.creature",
+      "english": {
+        "canonical": "Draugr Lord Aesliip",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Señor draugr Aesliip",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Draugr Lord Aesliip"
+        ],
+        "forward_spanish_forms": [
+          "Señor draugr Aesliip"
+        ]
+      },
+      "rationale": "English word order with an untranslated title; the seven journal/dialogue lines that name him already say \"señor draugr\" (DialogueInfo 14875178267042785, 2569811159243007194, 9589132561133723695, 28896184771875524138, 23636301842827412125, 414417936117181931, 99782237120907437). Quoted in prose (7).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Draugr lord Aesliip",
+          "reason": "English word order with an untranslated title; the seven journal/dialogue lines that name him already say \"señor draugr\" (DialogueInfo 14875178267042785, 2569811159243007194, 9589132561133723695, 28896184771875524138, 23636301842827412125, 414417936117181931, 99782237120907437). Quoted in prose (7)."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dremora-lord.creature",
+      "english": {
+        "canonical": "Dremora Lord",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Señor dremora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dremora Lord"
+        ],
+        "forward_spanish_forms": [
+          "Señor dremora"
+        ]
+      },
+      "rationale": "Same -lord family as Bonelord \"Señor esqueleto\" and the Draugr Lord above; \"Lord\" needs no English here. No prose quotes the name.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Lord dremora",
+          "reason": "Same -lord family as Bonelord \"Señor esqueleto\" and the Draugr Lord above; \"Lord\" needs no English here. No prose quotes the name."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dreugh-warlord.creature",
+      "english": {
+        "canonical": "Dreugh Warlord",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Caudillo dreugh",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dreugh Warlord"
+        ],
+        "forward_spanish_forms": [
+          "Caudillo dreugh"
+        ]
+      },
+      "rationale": "Warlord is not a commander; \"caudillo\" is the corpus word for a war chief (15 prose uses, e.g. the Wulfharth and Nerevar books), and Warchief keeps \"Jefe de guerra\", so the two stay distinct. Name not quoted in prose.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Comandante dreugh",
+          "reason": "Warlord is not a commander; \"caudillo\" is the corpus word for a war chief (15 prose uses, e.g. the Wulfharth and Nerevar books), and Warchief keeps \"Jefe de guerra\", so the two stay distinct. Name not quoted in prose."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dwarven-spectre.creature",
+      "english": {
+        "canonical": "Dwarven Spectre",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Espectro enano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dwarven Spectre"
+        ],
+        "forward_spanish_forms": [
+          "Espectro enano"
+        ]
+      },
+      "rationale": "Dwarven is an adjective everywhere else (\"Manivela enana\"), and the bestiary prose calls the creature \"fantasma enano\" (11 uses, e.g. bk_legionsofthedead); \"de enano\" is the \"X de Y\" last resort with no reason. Lower case per the demonym rule.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Espectro de enano",
+          "reason": "Dwarven is an adjective everywhere else (\"Manivela enana\"), and the bestiary prose calls the creature \"fantasma enano\" (11 uses, e.g. bk_legionsofthedead); \"de enano\" is the \"X de Y\" last resort with no reason. Lower case per the demonym rule."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "game-rat.creature",
+      "english": {
+        "canonical": "Game Rat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Rata de pelea",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Game Rat"
+        ],
+        "forward_spanish_forms": [
+          "Rata de pelea"
+        ]
+      },
+      "rationale": "Sense error: \"game\" here is game stock bred for fighting, as in gamecock, not a juego. Yngling Half-Troll breeds and trains them for the Arena and people bet on them (DialogueInfo 17500308341805313254 \"raises game rats ... used to being handled\", 18822218122226213824 \"I raise game rats for the Arena. I train them myself\", 20576310631896912755 \"won at the arena again ... betting against him\"). \"Rata de pelea\" is the gallo-de-pelea shape. Quoted in prose (14); Blighted Game Rat (rat_cave_hhte2, another slice) must become \"Rata de pelea infestada\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Rata de juego",
+          "reason": "Sense error: \"game\" here is game stock bred for fighting, as in gamecock, not a juego. Yngling Half-Troll breeds and trains them for the Arena and people bet on them (DialogueInfo 17500308341805313254 \"raises game rats ... used to being handled\", 18822218122226213824 \"I raise game rats for the Arena. I train them myself\", 20576310631896912755 \"won at the arena again ... betting against him\"). \"Rata de pelea\" is the gallo-de-pelea shape. Quoted in prose (14); Blighted Game Rat (rat_cave_hhte2, another slice) must become \"Rata de pelea infestada\"."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "goblin-bruiser.creature",
+      "english": {
+        "canonical": "Goblin Bruiser",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Matón goblin",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Goblin Bruiser"
+        ],
+        "forward_spanish_forms": [
+          "Matón goblin"
+        ]
+      },
+      "rationale": "\"Golpeador\" is a batter, not a bruiser; \"matón\" is the Spanish word for the heavy of a gang and keeps the rank ladder's register. Name not quoted in prose.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Golpeador goblin",
+          "reason": "\"Golpeador\" is a batter, not a bruiser; \"matón\" is the Spanish word for the heavy of a gang and keeps the rank ladder's register. Name not quoted in prose."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "goblin-handler.creature",
+      "english": {
+        "canonical": "Goblin Handler",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Adiestrador goblin",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Goblin Handler"
+        ],
+        "forward_spanish_forms": [
+          "Adiestrador goblin"
+        ]
+      },
+      "rationale": "The handler works the durzogs, which the prose calls \"bien adiestradas\" and says the goblins \"las manejan\" (DialogueInfo 5428751539023583); \"adiestrador\" is the animal-handler word, \"entrenador\" reads as a sports coach.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Entrenador goblin",
+          "reason": "The handler works the durzogs, which the prose calls \"bien adiestradas\" and says the goblins \"las manejan\" (DialogueInfo 5428751539023583); \"adiestrador\" is the animal-handler word, \"entrenador\" reads as a sports coach."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "greater-ancestor-ghost.creature",
+      "english": {
+        "canonical": "Greater Ancestor Ghost",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Fantasma ancestral mayor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Greater Ancestor Ghost"
+        ],
+        "forward_spanish_forms": [
+          "Fantasma ancestral mayor"
+        ]
+      },
+      "rationale": "Ancestor family takes the adjective 'ancestral' (slice 1); Greater is 'mayor' after the head.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Gran fantasma del ancestro",
+          "reason": "Ancestor family takes the adjective 'ancestral' (slice 1); Greater is 'mayor' after the head."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "greater-skeleton-champion.creature",
+      "english": {
+        "canonical": "Greater Skeleton Champion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Esqueleto campeón mayor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Greater Skeleton Champion"
+        ],
+        "forward_spanish_forms": [
+          "Esqueleto campeón mayor"
+        ]
+      },
+      "rationale": "The base is \"Esqueleto campeón\" (as Esqueleto arquero/guerrero/pirata); Greater is \"mayor\" after the head, not \"Gran\" before it. 23 chars.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Gran campeón esqueleto",
+          "reason": "The base is \"Esqueleto campeón\" (as Esqueleto arquero/guerrero/pirata); Greater is \"mayor\" after the head, not \"Gran\" before it. 23 chars."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hircine-s-aspect-of-speed.creature",
+      "english": {
+        "canonical": "Hircine's Aspect of Speed",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Aspecto de velocidad de Hircine",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hircine's Aspect of Speed"
+        ],
+        "forward_spanish_forms": [
+          "Aspecto de velocidad de Hircine"
+        ]
+      },
+      "rationale": "The invented colon breaks the family shape its two siblings keep (\"Aspecto del engaño de Hircine\", \"Aspecto de la fuerza de Hircine\"); the full \"Aspecto de la velocidad de Hircine\" is 34 chars, so the article drops under DECISIONS 25. 31 chars exactly. The journal line DialogueInfo 18155143631678220598 says \"Aspecto de la velocidad de Hircine\" and can stay as prose.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Aspecto: velocidad de Hircine",
+          "reason": "The invented colon breaks the family shape its two siblings keep (\"Aspecto del engaño de Hircine\", \"Aspecto de la fuerza de Hircine\"); the full \"Aspecto de la velocidad de Hircine\" is 34 chars, so the article drops under DECISIONS 25. 31 chars exactly. The journal line DialogueInfo 18155143631678220598 says \"Aspecto de la velocidad de Hircine\" and can stay as prose."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lightkeeper-grahl.creature",
+      "english": {
+        "canonical": "Lightkeeper Grahl",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Grahl guardaluz",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lightkeeper Grahl"
+        ],
+        "forward_spanish_forms": [
+          "Grahl guardaluz"
+        ]
+      },
+      "rationale": "\"poseedor de luz\" is a gloss, not a name, and it disagrees with the ingredient ingred_eyeball_unique \"Flaming Eye of the Lightkeeper\" = \"Ojo llameante portador de luz\"; Lightkeeper is a transparent English compound, so it gets a verb+noun coinage (DECISIONS 33/152 Guardamagia, Trabapuertas) and keeps the family shape Grahl + modifier (Grahl temible, Grahl mortifero). No prose quotes it; the ingredient should be swept to \"Ojo llameante del guardaluz\" (outside this slice).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Grahl poseedor de luz",
+          "reason": "\"poseedor de luz\" is a gloss, not a name, and it disagrees with the ingredient ingred_eyeball_unique \"Flaming Eye of the Lightkeeper\" = \"Ojo llameante portador de luz\"; Lightkeeper is a transparent English compound, so it gets a verb+noun coinage (DECISIONS 33/152 Guardamagia, Trabapuertas) and keeps the family shape Grahl + modifier (Grahl temible, Grahl mortifero). No prose quotes it; the ingredient should be swept to \"Ojo llameante del guardaluz\" (outside this slice)."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "menta-na.creature",
+      "english": {
+        "canonical": "Menta Na",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Menta Na",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Menta Na"
+        ],
+        "forward_spanish_forms": [
+          "Menta Na"
+        ]
+      },
+      "rationale": "Casing: Menta Na is a proper name of a unique daedroth (mentanaScript), so both words keep their capital; the sentence-case pass lowercased the second half by mistake.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Menta na",
+          "reason": "Casing: Menta Na is a proper name of a unique daedroth (mentanaScript), so both words keep their capital; the sentence-case pass lowercased the second half by mistake."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pack-guar.creature",
+      "english": {
+        "canonical": "Pack Guar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Guar de carga",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pack Guar"
+        ],
+        "forward_spanish_forms": [
+          "Guar de carga"
+        ]
+      },
+      "rationale": "The thing is a guar, so the guar is the head noun (DECISIONS 76); \"porteador\" is a human porter. The Spanish prose already settled the word: four dialogue rows say \"guar de carga\" (Teris Raledran's escort journal 1354429058674025913, 2034998221572931579, 226001484755218298, 262387803265125370). Quoted in prose (4).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Porteador guar",
+          "reason": "The thing is a guar, so the guar is the head noun (DECISIONS 76); \"porteador\" is a human porter. The Spanish prose already settled the word: four dialogue rows say \"guar de carga\" (Teris Raledran's escort journal 1354429058674025913, 2034998221572931579, 226001484755218298, 262387803265125370). Quoted in prose (4)."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pack-rat.creature",
+      "english": {
+        "canonical": "Pack Rat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Rata de carga",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pack Rat"
+        ],
+        "forward_spanish_forms": [
+          "Rata de carga"
+        ]
+      },
+      "rationale": "Not a rat that runs in packs: Rerlas Mon's English says it \"carr[ies] small burdens\" (DialogueInfo 1069116018605832261, 10105413386353326), so it is a pack animal. The Spanish prose already says \"rata de carga\" in all seven Rerlas Mon rows; only the creature name diverged. Quoted in prose (7).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Rata de manada",
+          "reason": "Not a rat that runs in packs: Rerlas Mon's English says it \"carr[ies] small burdens\" (DialogueInfo 1069116018605832261, 10105413386353326), so it is a pack animal. The Spanish prose already says \"rata de carga\" in all seven Rerlas Mon rows; only the creature name diverged. Quoted in prose (7)."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "plague-bear.creature",
+      "english": {
+        "canonical": "Plague Bear",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Oso apestado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Plague Bear"
+        ],
+        "forward_spanish_forms": [
+          "Oso apestado"
+        ]
+      },
+      "rationale": "Bare \"plagado\" is not an adjective in this corpus: all five prose uses are \"plagado de X\" meaning infested with, so \"Oso plagado\" reads as unfinished. The creature carries ataxia (English Bloodmoon record spells), and \"apestado\" is the exact word for plague-stricken, distinct from the neighbouring family words Blighted = infestado, Diseased = enfermo, Infected = infectado.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Oso plagado",
+          "reason": "Bare \"plagado\" is not an adjective in this corpus: all five prose uses are \"plagado de X\" meaning infested with, so \"Oso plagado\" reads as unfinished. The creature carries ataxia (English Bloodmoon record spells), and \"apestado\" is the exact word for plague-stricken, distinct from the neighbouring family words Blighted = infestado, Diseased = enfermo, Infected = infectado."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "plague-wolf.creature",
+      "english": {
+        "canonical": "Plague Wolf",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Lobo apestado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Plague Wolf"
+        ],
+        "forward_spanish_forms": [
+          "Lobo apestado"
+        ]
+      },
+      "rationale": "Twin of Plague Bear; carries yellow tick in the English record. Same fix, same family word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Lobo plagado",
+          "reason": "Twin of Plague Bear; carries yellow tick in the English record. Same fix, same family word."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "riekling-boarmaster.creature",
+      "english": {
+        "canonical": "Riekling Boarmaster",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Riekling domajabalíes",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Riekling Boarmaster"
+        ],
+        "forward_spanish_forms": [
+          "Riekling domajabalíes"
+        ]
+      },
+      "rationale": "\"maestro\" drops the boars and reads as a rank. The English record shows this one on foot (mesh r\\IceMinion.NIF, unlike Riekling Raider's r\\IceMRaider.NIF), so he handles the boars rather than riding: a handler, like Goblin Handler = \"Entrenador goblin\". Verb+noun coinage per DECISIONS 33 for the English compound; \"jabalí\" follows the English word boar (the species name Bristleback stays untranslated in the ingredient and book rows). No prose quotes it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Riekling maestro",
+          "reason": "\"maestro\" drops the boars and reads as a rank. The English record shows this one on foot (mesh r\\IceMinion.NIF, unlike Riekling Raider's r\\IceMRaider.NIF), so he handles the boars rather than riding: a handler, like Goblin Handler = \"Entrenador goblin\". Verb+noun coinage per DECISIONS 33 for the English compound; \"jabalí\" follows the English word boar (the species name Bristleback stays untranslated in the ingredient and book rows). No prose quotes it."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "skeletal-corpse.creature",
+      "english": {
+        "canonical": "Skeletal Corpse",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Cadáver esquelético",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Skeletal Corpse"
+        ],
+        "forward_spanish_forms": [
+          "Cadáver esquelético"
+        ]
+      },
+      "rationale": "\"Cadáver de esqueleto\" is a calque of the English compound and says a skeleton's corpse; the English adjective gets the Spanish adjective. No prose quotes it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Cadáver de esqueleto",
+          "reason": "\"Cadáver de esqueleto\" is a calque of the English compound and says a skeleton's corpse; the English adjective gets the Spanish adjective. No prose quotes it."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spider-centurion.creature",
+      "english": {
+        "canonical": "Spider Centurion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Centurión araña",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spider Centurion"
+        ],
+        "forward_spanish_forms": [
+          "Centurión araña"
+        ]
+      },
+      "rationale": "Same machine as Centurion Spider, which is \"Centurión araña\" on all six of its records; the two English orders keep one Spanish name, the accepted exception the brief names for Centurion Sphere / Sphere Centurion. The prose is already unanimous: the bestiary topic \"centuriones araña\", the Aengoth journal pair and the \"pequeño secreto\" line all say \"centurión araña\" even where the English says \"Spider Centurion\". Quoted in prose (9).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Araña centurión",
+          "reason": "Same machine as Centurion Spider, which is \"Centurión araña\" on all six of its records; the two English orders keep one Spanish name, the accepted exception the brief names for Centurion Sphere / Sphere Centurion. The prose is already unanimous: the bestiary topic \"centuriones araña\", the Aengoth journal pair and the \"pequeño secreto\" line all say \"centurión araña\" even where the English says \"Spider Centurion\". Quoted in prose (9)."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spirit-bear.creature",
+      "english": {
+        "canonical": "Spirit Bear",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Oso espíritu",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spirit Bear"
+        ],
+        "forward_spanish_forms": [
+          "Oso espíritu"
+        ]
+      },
+      "rationale": "The brief's own example of a calque: the creature is a bear conjured by the Totem of Claw and Fang for the Ristaag (DialogueInfo 26117263882304727628, 17474207751222521222), so the bear is the head noun and the modifier follows (DECISIONS 76, \"Netch toro\"). \"Oso espíritu\" is also the standing Spanish name for the real spirit bear. Quoted in prose (16, with the Spanish split between \"Espíritu oso\" and \"Espíritu Oso\"); MiscItem bm_bearheart_unique \"Corazón del espíritu oso\" should be swept to \"Corazón del oso espíritu\" (outside this slice).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Espíritu oso",
+          "reason": "The brief's own example of a calque: the creature is a bear conjured by the Totem of Claw and Fang for the Ristaag (DialogueInfo 26117263882304727628, 17474207751222521222), so the bear is the head noun and the modifier follows (DECISIONS 76, \"Netch toro\"). \"Oso espíritu\" is also the standing Spanish name for the real spirit bear. Quoted in prose (16, with the Spanish split between \"Espíritu oso\" and \"Espíritu Oso\"); MiscItem bm_bearheart_unique \"Corazón del espíritu oso\" should be swept to \"Corazón del oso espíritu\" (outside this slice)."
+        }
+      ],
+      "decision_refs": [
+        154
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tusked-bristleback.creature",
+      "english": {
+        "canonical": "Tusked Bristleback",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Creature name."
+      },
+      "spanish": {
+        "preferred": "Jabalí colmilludo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tusked Bristleback"
+        ],
+        "forward_spanish_forms": [
+          "Jabalí colmilludo"
+        ]
+      },
+      "rationale": "Solstheim's boar; the topic id already used the plain word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Bristleback colmilludo",
+          "reason": "The topic id and its lines already say jabalí (DECISIONS 154)."
+        }
+      ],
+      "decision_refs": [
+        154
       ],
       "historical_decision_refs": [],
       "reservations": [],

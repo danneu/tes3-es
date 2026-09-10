@@ -240,7 +240,10 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 Names where 1:1 is flat and a bolder rendering fits the world.
 
 - [ ] Artifact and unique item names
-- [ ] Creature names
+- [x] Creature names: 396 reviewed, 36 renamed by family (ancestral, de
+      carga, Señor + species, mayor/horrendo ladders, Netch vaca, guardaluz,
+      domajabalíes, Jabalí colmilludo), 4 topics renamed; 13 rows held
+      behind the legacy-term freeze (DECISIONS 154)
 - [ ] NPC epithets and titles
 - [x] Spell names: 858 reviewed, 205 renamed by family, 7 disease topics
       renamed, 11 coinages (DECISIONS 152); the deferred naming items
