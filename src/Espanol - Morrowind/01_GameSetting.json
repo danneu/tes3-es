@@ -4340,6 +4340,15 @@
   {
     "type": "GameSetting",
     "flags": "",
+    "id": "sDifficulty",
+    "value": {
+      "type": "String",
+      "data": "Dificultad"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
     "id": "sDisposeCorpseFail",
     "value": {
       "type": "String",
@@ -4407,6 +4416,15 @@
     "value": {
       "type": "String",
       "data": "La duración de un hechizo"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sEasy",
+    "value": {
+      "type": "String",
+      "data": "Fácil"
     }
   },
   {
@@ -6171,6 +6189,15 @@
     "value": {
       "type": "String",
       "data": "Pelo"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sHard",
+    "value": {
+      "type": "String",
+      "data": "Difícil"
     }
   },
   {

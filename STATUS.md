@@ -42,14 +42,15 @@ which win while `gmst overrides l10n` is true, so 329 keys are real work and
 those 127 are copied from the ESP rather than translated. Terms are settled in
 `scratch/20260909-l10n-term-table.md`, the spec in
 `scratch/20260909-l10n-brief.md`, and `just l10n` checks a written file
-(TOOLING 146). All eight contexts are written (DECISIONS 147) and the release
-recipe now ships `data/l10n`, so the pass is closed except for one screenshot
-and one owner call. The books remain the required queue.
+(TOOLING 146). All eight contexts are written (DECISIONS 147), the release
+recipe ships `data/l10n`, and the two open calls are decided (DECISIONS 148),
+so the pass is closed. The books remain the required queue.
 
 ## Run log
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| ui-l10n-close | the pass's two owner calls (DECISIONS 148): `sDifficulty`/`sEasy`/`sHard` added to `src/Espanol - Morrowind` so the Difficulty row is Spanish, and `WindowModeWindowedFullscreen` shortened to "Ventana sin bordes" (18 chars against a 200px box; the literal was 28, upstream's longest is 24); term table and brief revised | 1 | | 5 | 0 | |
 | ui-l10n-rest | the remaining seven contexts: OMWControls (97), Interface (58), OMWShaders (39), OMWCamera (36), Calendar (35), OMWCombat (9); OMWControls takes Morrowind's own key-binding vocabulary, Calendar the Tamrielic weekdays (DECISIONS 147); `data/l10n` added to the release recipe; l10n 0 errors, 10 accounted-for warnings across 8 files | 6 | | | | |
 | ui-l10n-engine | OMWEngine, all 177 keys: 112 written against the brief, 65 copied from the GameSettings they are mapped to; `Difficulty`/`DifficultyEasy`/`DifficultyHard` map to GameSettings the Spanish Morrowind.esm does not carry, so the menu shows OpenMW's English fallback there (see Open owner calls); l10n 0 errors, 4 expected warnings | 1 | | | | |
 | ui-l10n-tools | `scripts/l10n_check.py` and `just l10n`: key parity, order, duplicates, ICU placeholder and plural identity against the pinned `en.yaml`, GMST-drift and untranslated-line warnings (TOOLING 146); brief in `scratch/20260909-l10n-brief.md`; OMWMusic (5 keys) written as the first unit; 18 new tests, 179 pass, l10n 0 errors | 1 | | | | |
@@ -211,35 +212,14 @@ entry's status with a new entry (never edit an old one) and removing the row.
 ## Open owner calls
 
 
-**Three Options-menu labels have no Spanish GameSetting to copy.** The
-engine maps `Difficulty`, `DifficultyEasy` and `DifficultyHard` to
-`sDifficulty`, `sEasy` and `sHard`, which the official patch added and the
-Spanish Morrowind.esm does not carry (they are absent from all four `src/`
-plugins; `files/data-mw/scripts/omw/esmfallbacks.lua` lists them under
-"Missing in unpatched MW 1.0"). OpenMW's Lua fallback then invents them in
-English, and because a GameSetting outranks `es.yaml` the Difficulty row of
-the menu reads "Difficulty / Easy / Hard" no matter what we write. The fix is
-three new GameSetting records in `src/Espanol - Morrowind`, which is why it is
-an owner call and not a correction: every other record there came from
-`original/*.esp`, so adding records makes `just check` show a diff against the
-original and makes a future `just unpack` drop them. Recommendation: add the
-three (Dificultad / Fácil / Difícil -- dialect-neutral, so pass 5 is not
-reopened) and note the new invariant in TOOLING. Rejected: leaving it, which
-keeps `just check` clean at the cost of three English words in the menu the
-project exists to remove.
+None open.
 
-The l10n pass has one thing to verify rather than decide: the Video tab's
-combo boxes are a fixed 200px (`openmw_settings_window.layout` lines 283 and
-293) and "Pantalla completa en ventana" is the longest string it now shows.
-German ships one as long in the same box, so this wants a screenshot, not a
-decision.
-
-Also noted, not urgent: nothing in the release sets `preferred locales`, so a
+Noted, not a call: nothing in the release sets `preferred locales`, so a
 player installing it picks "español" once from the Language dropdown, which
 now lists it. A `settings.cfg` in `release/tes3-es/` would preset it, but that
 directory is last in the config chain, which makes it OpenMW's *user* settings
 file -- it would be rewritten on exit and would collide with a player's own
-settings. Worth a decision only if the dropdown proves too obscure.
+settings. Worth raising only if the dropdown proves too obscure.
 
 ## Conventions worth remembering
 

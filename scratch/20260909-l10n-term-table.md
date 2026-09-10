@@ -10,6 +10,11 @@ software and game menus, peninsular forms included; GUIDELINES "Variety"
 continues to govern game prose in `src/` without change. The table below is
 revised under that ruling, and the rows it changed are marked *(revised)*.
 
+The "no precedent" note against "Ventana sin bordes" below was wrong: ru's
+"Оконный без полей" is exactly that construction. Corrected 2026-09-09 when
+the owner chose it over the literal rendering; the width numbers are in
+DECISIONS 148.
+
 Evidence: openmw `stable` / tag `openmw-0.51.0`, commit f4bec41, files
 `files/data/l10n/OMWEngine/{en,de,fr,pl,ru,sv}.yaml` and
 `files/data/mygui/openmw_settings_window.layout`. 456 keys across 8 contexts;
@@ -50,7 +55,7 @@ option not taken and why, per the AGENTS.md rule for owner choices.
 | Window Mode                | Modo de ventana                       | "Modo de pantalla" -- loses the distinction the combo makes                                |
 | Fullscreen                 | Pantalla completa                     | "Pantalla completa exclusiva" -- not what the English says                                 |
 | Windowed                   | En ventana                            | "Ventana" -- reads as a noun in a list of modes                                            |
-| Windowed Fullscreen        | Pantalla completa en ventana          | "Ventana sin bordes" -- accurate to the effect, not to the label                           |
+| Windowed Fullscreen        | Ventana sin bordes *(revised 2)*      | "Pantalla completa en ventana" -- literal, but 28 chars against a 200px box, 4 past the longest upstream ships; ru ships this construction |
 | Window Border              | Borde de la ventana                   | "Marco de la ventana" -- marco is the decorated frame, borde matches                       |
 | Post Processing | Posprocesado *(revised)* | "Posprocesamiento" -- correct, but posprocesado is the commoner label in Spanish game menus |
 | Post Processor HUD | HUD de posprocesado *(revised)* | translating HUD -- no precedent in any of the five |
@@ -138,10 +143,12 @@ makes calques errors.
   is an error; "La tarjeta de video no admite la resolución elegida." is the
   restructured reading.
 
-## Constraint to verify in-game, not to decide now
+## Constraint settled by measurement, not a screenshot (2026-09-09)
 
 `openmw_settings_window.layout` gives the Video tab's combo boxes a fixed
-200px width (lines 283, 293) with 250px label boxes above them. "Pantalla
-completa en ventana" is the longest proposal here. German ships "Fenster in
-Vollbildgröße" in the same box, so upstream tolerates strings of that length,
-but it wants one screenshot after the first draft rather than a guess now.
+200px width (lines 283, 293) with 250px label boxes above them. The proposed
+"Pantalla completa en ventana" is 28 characters; the longest string any of the
+five shipped translations puts in that box is German's "Fenster in
+Vollbildgröße" at 24, so it would have been 4 past upstream's own high-water
+mark. The owner chose "Ventana sin bordes" (18), which ru ships as "Оконный
+без полей". No screenshot needed. Recorded in DECISIONS 148.
