@@ -165,9 +165,6 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
-- Bloodmoon cell file `src/Espanol - Bloodmoon/23_Cell/0098_Solstheim_Cave_of_Hidden_Music.json`
-  is an empty orphan the English master lacks (DECISIONS 153(5)); the owner
-  deletes it (`git rm`), no rename needed.
 - Bare "Writ of execution" in three dialogue lines (DialogueInfo
   29393297547330578, 29968223914325815, 830813900183335002) says "escrito de
   ejecución" while the Royal and Honorable writs say "Mandato"; the topic id
@@ -176,11 +173,10 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - Flamebolt family: the base Flamebolt "Virote de fuego" and Flamearrow
   "Flecha de fuego" while every Cruel and Dire rung says "de llamas"
   (DECISIONS 156(2), 161); one family sweep with the `flamebolt.legacy` forms.
-- `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` is
-  an English-named duplicate of the Pelagiad trader cell (the Spanish one is
-  "Pelagiad, Mebestian Ence: Mercader"), the same orphan class as Bloodmoon
-  cell 0098; both wait for the owner's `git rm`. The English cell name keeps
-  Bethesda's "Mebestien" typo; the NPC and the Spanish cell say Mebestian.
+- English-named cell files that are not deletion records (92 with content, 17
+  empty without the DELETED flag; DECISIONS 162): worth a look in a cell-name
+  pass. The deletion records themselves (1196 files) are the rename mechanism
+  and stay.
 
 
 - Topic-collision triage (DECISIONS 64): `nix develop -c just

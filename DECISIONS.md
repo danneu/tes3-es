@@ -1608,3 +1608,15 @@ Rejected: keeping any held row under its old form for consistency with the ledge
 Consequences: 40 record names (13 Creature, 9 Armor/Weapon/Clothing, 17 Book, the Sureflight Spell), 143 field sweeps through `tmp/pass7/apply_names.py` plus 82 through `tmp/pass7/held_prose_sweep.py` (plurals, the Scripts, the GameSetting summon labels, the MagicEffect descriptions, the Correccion overlay copies); 8 topics renamed (Andahuesos, Sabueso nix, Tizona Dorada, andahuesos mayores, señores de los huesos, sabuesos nix salvajes, jauría de sabuesos nix, tullido corprus); 12 `.legacy` terms retargeted through `tmp/pass7/held_terms.py`, the three feminine Dead X forms accepted as alternatives, 8 duplicate core terms removed, rung forms added where a family word sits inside a longer name; 4 words in `spell-allow.txt` (Andahuesos, andahuesos, guardahielos, buscabestias); brief `scratch/20260910-held-rows-brief.md`, report `tmp/pass7/held-apply-report.md`. Noticed, not done: three lines render a bare "Writ of execution" as "escrito de ejecución" beside the topic id "escrito" (a link question, deferred); the base Flamebolt "Virote de fuego" and Flamearrow "Flecha de fuego" stand while every Cruel and Dire rung says "de llamas" (a family call for a later sweep).
 
 Status: applied.
+
+## 162. Cells 0098 and 0917 are deletion records, not orphans; nothing to remove (2026-09-10)
+
+Context: entry 153(5) called `src/Espanol - Bloodmoon/23_Cell/0098_Solstheim_Cave_of_Hidden_Music.json` an empty interior the English master lacks, and STATUS carried `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` as an English-named duplicate of the Pelagiad trader cell; both waited for the owner's `git rm`. Before deleting, the two were read against `tmp/en/*.json` and the rest of `src/*/*_Cell/`.
+
+Finding: both records carry the record-level `DELETED` flag with the English master's cell name. That is how the plugin retires a master interior so its Spanish-named twin replaces it: 1196 of the English-named cell files under `src/` are such deletion records (1147 also list the master's references as deleted, 49 list none), against 92 English-named cells that still carry content and 17 empty ones without the flag. The English master has both cells: "Solstheim, Cave of Hidden Music" with 239 references, twin `0191_Solstheim_Cueva_de_la_Música_Escondida.json`; "Pelagiad, Mebestien Ence: Trader" with 215 references, twin `1788_Pelagiad_Mebestian_Ence_Mercader.json`, whose 215 references 0917 lists as deleted. Removing either file would bring the English cell back into the game beside the Spanish one.
+
+Decision: both files stay; entry 153(5) and the STATUS item are withdrawn. A cell file named after an English master cell is presumed to be a deletion record until its flags say otherwise; the 92 English-named cells with content and the 17 empty ones without the flag are the ones worth a look, in the cell-name pass if one comes.
+
+Consequences: no file change; two deferred items removed from STATUS.
+
+Status: applied.
