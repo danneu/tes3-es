@@ -92,6 +92,9 @@ EXEMPT = {
     # A skirt mesh that vanilla named "Expensive Shirt"; "Falda Cara" is
     # right and matches expensive_skirt_01/02/04.
     ("Clothing", "expensive_skirt_03"),
+    # "Hair Shirt of Saint Aralor" is a cilicio, the Spanish word for the
+    # penitential garment (DECISIONS 156); "camisa" would be a calque.
+    ("Clothing", "expensive_shirt_hair"),
 }
 
 

@@ -239,7 +239,11 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 
 Names where 1:1 is flat and a bolder rendering fits the world.
 
-- [ ] Artifact and unique item names
+- [x] Artifact and unique item names: 809 reviewed, 174 renamed by family
+      (Quebrantador, Tenedor de la horripilación, Sortija laberíntica, the
+      one-word robe coinages, Foe- coinages, puño córneo, cangrejo topo,
+      demoniaco/diabólico), 6 topics renamed; 9 rows held behind the
+      legacy-term freeze (DECISIONS 156)
 - [x] Creature names: 396 reviewed, 36 renamed by family (ancestral, de
       carga, Señor + species, mayor/horrendo ladders, Netch vaca, guardaluz,
       domajabalíes, Jabalí colmilludo), 4 topics renamed; 13 rows held

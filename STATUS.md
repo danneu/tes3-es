@@ -34,13 +34,13 @@ Books are parked. Pass 7 ("Flavor and whimsy") started on 2026-09-10 with
 the spell names (run S01, DECISIONS 152), absorbed the deferred naming
 items (D02, DECISIONS 153) and continued with the creature names (C01,
 DECISIONS 154) and the NPC epithets, bynames and labels (N01, DECISIONS
-155). The loop: a brief in `scratch/` (the spells one
+155) and the artifact and unique item names (I01, DECISIONS 156). The loop: a brief in `scratch/` (the spells one
 is `scratch/20260909-spells-brief.md`), alphabetical slices reviewed by Opus
 agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
-id is the name, and appends the `terms/core` entries. Next: artifacts and unique items, then
-book titles.
+id is the name, and appends the `terms/core` entries. Next: book titles, then the 36 Lessons
+register.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -130,7 +130,8 @@ so the pass is closed. The books remain the required queue.
 | S01 | Pass 7 spell names: 858 reviewed in six Opus slices, reconciled by family; 205 names, 256 sweeps, 7 topic renames, 205 terms; DECISIONS 152 | 858 | 653 | 205 | 0 | 53ec547e |
 | D02 | Deferred naming items: wolfgiver pair, homonym topic ids (3 renamed, 3 kept), Viejo aleta azul, book gold sums; DECISIONS 153 | 5 | 0 | 5 | 0 | 53ec547e |
 | C01 | Pass 7 creature names: 396 reviewed in three Opus slices; 36 names, 146 sweeps, 4 topic renames, 13 held behind the legacy freeze; DECISIONS 154 | 396 | 347 | 36 | 13 | 63417a6b |
-| N01 | Pass 7 NPC epithets, bynames and labels: 392 reviewed in three Opus slices; 120 names, 65 sweeps, 1 topic rename, 90 terms, The Good Beast casing closed; DECISIONS 155 | 392 | 272 | 120 | 0 | (next commit fills) |
+| N01 | Pass 7 NPC epithets, bynames and labels: 392 reviewed in three Opus slices; 120 names, 65 sweeps, 1 topic rename, 85 terms, The Good Beast casing closed; DECISIONS 155 | 392 | 272 | 120 | 0 | f9524839 |
+| I01 | Pass 7 artifact and unique item names: 809 reviewed in four Opus slices; 174 names, 83 sweeps plus hand sweeps, 6 topic renames, 9 held behind the legacy freeze; DECISIONS 156 | 809 | 626 | 174 | 9 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -168,7 +169,10 @@ entry's status with a new entry (never edit an old one) and removing the row.
   twin ("Tiro insuperable" instead of "Tiro firme insuperable") and the 13
   creature rows in `tmp/pass7/creatures-held.json` (Bonewalker "Andahuesos"
   with Greater/Lesser and Bonelord, Nix-Hound "Sabueso nix", Lame Corprus
-  "Tullido corprus"). Owner call: allow ledger edits with a decision
+  "Tullido corprus"), and the 9 item rows in `tmp/pass7/items-held.json`
+  (Goldbrand "Tizona Dorada" and Eltonbrand "Tizona de Elton", the
+  Frostguard Robe pair "Túnica guardahielos", the three Colovian fur
+  helms "Casco de piel coloviana", Dire Flamebolt "Virote horrendo de llamas"; DECISIONS 156(6)). Owner call: allow ledger edits with a decision
   reference, or keep the freeze and drop the held rows.
 - `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` is
   an English-named duplicate of the Pelagiad trader cell (the Spanish one is
