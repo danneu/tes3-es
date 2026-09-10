@@ -865,6 +865,14 @@ Decision: `compile_scope` keeps the compiled terms and adds an index of English 
 Consequences: 880 thousand searches instead of 47 million; the check takes 10s and `just lint` 21s. The `--json` report before and after is byte-identical (2.17 MB) and the 188 tests pass. What is left is regex work on long book rows and the character-level `fold`; the next saving is skipping `align` when `src/` has not changed.
 Status: applied.
 
+## 166. Spellchecking asks `hunspell -l`, never `-a` (2026-09-10)
+
+Context: `-a` returns correction suggestions, and generating them is an ngram search over the whole dictionary run once per rejected word. Three call sites asked for them. `spell.py` printed them in its report; `pass6/spell_batch.py` passes them to a translator; `spell_seed.py` discarded them outright and kept only whether the word was rejected. The cost scales with how much is unknown, which is exactly the mid-pass and re-seeding case: `spell_seed.py` over the three English masters took 8m18s, and `spell.py` over `src/` with the allowlist emptied (7789 unknown words) took 116.5s.
+Decision: one `spell.ask(words, dictionary)` asks `hunspell -l`, which lists the words it rejects and nothing else. The `near` kind is dropped -- the report is read by someone who can already spell -- so `kind` reports only "accent", and the accented forms are no longer inferred from a suggestion list but asked for directly: variants are generated from the accent-stripped word and the dictionary says which it accepts. Three words ride along with every batch. A known-bad and a known-good one prove the dictionary loaded, because with `-l` a run that dies after printing nothing is indistinguishable from "everything is spelled correctly" and would report 0 unknown words and pass the gate. A nonsense apostrophe word reveals whether the dictionary counts an apostrophe as a word character -- en_US does and judges "Aren't" whole, es_ES does not and only ever judges the fragments -- so a contraction is read back the way that dictionary actually tokenized it.
+Consequences: `spell_seed.py` takes 6.3s instead of 8m18s and its output is byte-identical; `spell.py`'s worst case takes 3.7s instead of 116.5s over the same 7789 unknown words and 79465 occurrences; `just spell` takes 4.3s instead of 6.5s. Accent classification gains six cases the suggester never ranked into its list ("Anora" against "añora", "Tanar" against "tañar") and loses none. The report keeps its columns and its summary line, so `pass6/checks.py` is unchanged, but the `near` kind never appears again and the suggestions column now holds only accented forms. The hand-rolled `-a` response parser and its `strict` protocol validation are gone, replaced by the canary check. 171 tests pass.
+Status: applied.
+
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,

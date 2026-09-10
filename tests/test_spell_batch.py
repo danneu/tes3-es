@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -133,7 +134,9 @@ class SpellBatchTests(unittest.TestCase):
         batch = self.root / 'proposed text.json'
         self.batch.rename(batch)
         executable = self.root / 'hunspell'
-        executable.write_text("#!/bin/sh\ncat >/dev/null\nprintf '@(#) Hunspell\\n# errata 1\\n\\n'\n", encoding='utf-8')
+        # `hunspell -l` prints the words it rejects: this one knows only "hola",
+        # which is also the canary spell.ask sends to prove the dictionary loaded.
+        executable.write_text("#!/bin/sh\ngrep -v -x hola || true\n", encoding='utf-8')
         executable.chmod(0o700)
         before: dict[str, bytes] = {str(p.relative_to(self.root)): p.read_bytes()
                                   for p in self.root.rglob('*') if p.is_file()}
@@ -147,26 +150,62 @@ class SpellBatchTests(unittest.TestCase):
                                  for p in self.root.rglob('*') if p.is_file()}
         self.assertEqual(before, after)
 
-    def test_strict_dictionary_rejects_malformed_success(self) -> None:
-        for response in ('', '@(#) Hunspell\n', '@(#) Hunspell\ngarbage\n\n',
-                         '@(#) Hunspell\n* garbage\n\n', '@(#) Hunspell\n+\n\n',
-                         '@(#) Hunspell\n& malformed\n\n',
-                         '@(#) Hunspell\n*\n\n*\n\n'):
+    def test_strict_dictionary_rejects_a_dictionary_that_did_not_load(self) -> None:
+        """`-l` prints only rejects, so silence must not read as "all correct"."""
+        for response in ('',                                   # answered nothing
+                         f'{sb.spell.CANARY_GOOD}\n',          # rejects a real word
+                         f'{sb.spell.CANARY_GOOD}\nhola\n',
+                         'errata\n'):                          # lost the canary
             process = subprocess.CompletedProcess(['hunspell'], 0, stdout=response, stderr='')
             with patch.object(sb.spell.subprocess, 'run', return_value=process):
                 with self.assertRaises(ValueError):
-                    sb.spell.hunspell(['hola'], strict=True)
+                    sb.spell.hunspell(['errata'], strict=True)
 
-    def test_strict_dictionary_handles_statuses_and_empty_input(self) -> None:
-        cases: list[tuple[list[str], str, dict[str, list[str]]]] = [
-            ([], '@(#) Hunspell\n', {}),
-            (['hola'], '@(#) Hunspell\n*\n\n', {}),
-            (["d'foo"], '@(#) Hunspell\n+ root\n# foo 2\n\n', {"d'foo": []}),
-            (['ola'], '@(#) Hunspell\n& ola 1 1: hola\n\n', {'ola': ['hola']})]
-        for words, response, expected in cases:
-            process = subprocess.CompletedProcess(['hunspell'], 0, stdout=response, stderr='')
-            with patch.object(sb.spell.subprocess, 'run', return_value=process):
+    def test_dictionary_verdicts_and_accent_reconstruction(self) -> None:
+        known = {'hola', 'corazón', 'años', 'pequeño'}
+
+        def fake(args: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+            # Stand in for `hunspell -l`, which tokenizes its own input and
+            # splits a word on an apostrophe before judging the parts.
+            words = [part for line in str(kwargs['input']).split('\n') if line
+                     for part in re.split(r"['’]", line)]
+            out = ''.join(w + '\n' for w in words if w not in known)
+            return subprocess.CompletedProcess(args, 0, stdout=out, stderr='')
+
+        cases: list[tuple[list[str], dict[str, list[str]]]] = [
+            ([], {}),
+            (['hola'], {}),                                  # known: not reported
+            (['corazon'], {'corazon': ['corazón']}),         # a dropped accent
+            (['anos'], {'anos': ['años']}),                  # a dropped tilde
+            (['xyzzyx'], {'xyzzyx': []}),                    # unknown, not an accent slip
+            (["d'foo"], {"d'foo": []}),                      # judged by its parts
+        ]
+        for words, expected in cases:
+            with patch.object(sb.spell.subprocess, 'run', side_effect=fake):
                 self.assertEqual(sb.spell.hunspell(words, strict=True), expected)
+                self.assertEqual({w: sb.spell.kind(w, s) for w, s in expected.items()},
+                                 {w: ('accent' if s else '') for w, s in expected.items()})
+
+    def test_a_dictionary_that_keeps_apostrophe_words_whole(self) -> None:
+        """en_US declares the apostrophe a word character; es_ES does not.
+
+        A dictionary that judges "aren\'t" whole stays silent when it accepts
+        it, and the fragment "aren" may be in the reply because some other
+        word put it there. Reading that as a rejection marked contractions
+        the dictionary knows as unknown words.
+        """
+        known = {'hello', "aren't"}
+
+        def whole(args: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+            words = [w for w in str(kwargs['input']).split('\n') if w]
+            out = ''.join(w + '\n' for w in words if w not in known)
+            return subprocess.CompletedProcess(args, 0, stdout=out, stderr='')
+
+        with patch.object(sb.spell.subprocess, 'run', side_effect=whole):
+            # "aren" alone is unknown here, and must not condemn "aren't".
+            self.assertEqual(
+                sb.spell.ask(["aren't", 'aren', 'hello'], 'en_US', strict=True),
+                {'aren'})
 
 
 if __name__ == '__main__':

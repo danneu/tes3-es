@@ -11,9 +11,18 @@ and the player-visible string literals of scripts and dialogue result scripts
 
 Output is one TSV row per unknown word, most frequent first:
     word, count, kind, suggestions, examples
-`kind` is "accent" when a suggestion differs only by accents (almost always
-a real error), "near" when a suggestion is one edit away, else "".
-`examples` lists up to three type:id locations.
+`kind` is "accent" when the word differs from a word the dictionary knows
+only in its accents (almost always a real error), else "". `suggestions`
+then holds those accepted forms. `examples` lists up to three type:id locations.
+
+Words are checked with `hunspell -l`, which only lists what it rejects.
+The `-a` protocol also returns correction suggestions, and generating those
+is an ngram search over the whole dictionary run once per *rejected* word:
+measured over the 8457 words of spell-allow.txt, `-a` 111.8s against `-l`
+0.48s for identical verdicts. The cost lands exactly mid-pass, when the
+unknown list is long and the check is run repeatedly. Suggestions beyond the
+accent case bought little -- the report is read by someone who can spell --
+so this asks the dictionary the one question it answers cheaply.
 
 <allow.txt> lists accepted words one per line (`# reason` after the word),
 matched case-insensitively but accent-sensitively. `--skip` names a file of
@@ -26,7 +35,7 @@ provided by `nix develop`.
 """
 
 import collections
-import difflib
+import itertools
 import json
 import os
 import re
@@ -50,6 +59,7 @@ SAY_HEAD_RE = re.compile(
     r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?Say\b', re.I)
 STRING_RE = re.compile(r'"([^"]*)"')
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
+APOSTROPHE_RE = re.compile(r"['’]")
 TOPIC_TYPES = {"Topic", "Greeting", "Persuasion"}
 SKIP_IDS = set()  # filled from allow.txt lines starting with "id:"
 
@@ -156,43 +166,83 @@ def read_allow(path: str) -> tuple[set[str], set[str]]:
         return parse_allow(f.read())
 
 
+# A word the dictionary must reject and one it must accept, sent with every
+# batch. `-l` prints only the words it rejects, so a run that dies after
+# printing nothing is indistinguishable from "everything is spelled fine" --
+# which would report 0 unknown words and pass the gate. The pair turns that
+# silence into an error. Neither is a word `tokens` can yield from src/.
+CANARY_BAD = "zzqxwvj"
+CANARY_GOOD = {"es_ES": "hola", "en_US": "hello"}
+# Whether a dictionary counts an apostrophe as a word character is declared
+# per dictionary (en_US does, es_ES does not), and it decides how `-l` reads
+# back: en_US judges "Aren't" whole and stays silent when it accepts it,
+# while es_ES only ever judges the fragments "Aren" and "t". Applying the
+# fragment rule to en_US made it reject contractions it in fact knows, on the
+# strength of a fragment some other word in the batch had put in the reply.
+# This word answers the question in the same round trip: it comes back whole
+# from a dictionary that keeps such words together, and in pieces from one
+# that splits them.
+CANARY_APOSTROPHE = "zzq'xwvj"
+
+# Accents this dictionary distinguishes, for rebuilding the accented form of
+# a word whose accents were dropped.
+ACCENTS = {"a": "a\u00e1", "e": "e\u00e9", "i": "i\u00ed", "o": "o\u00f3",
+           "u": "u\u00fa\u00fc", "n": "n\u00f1"}
+# Guard the 2**n variant explosion: past this many accentable letters a word
+# is long enough that a dropped accent is not the likely explanation.
+MAX_ACCENTABLE = 8
+
+
+def ask(words: list[str], dictionary: str = "es_ES", *,
+        strict: bool = False) -> set[str]:
+    """Return the subset of `words` that `dictionary` rejects, via `hunspell -l`."""
+    if not words:
+        return set()
+    good = CANARY_GOOD[dictionary]
+    probe = [CANARY_BAD, good, CANARY_APOSTROPHE, *words]
+    p = subprocess.run(["hunspell", "-d", dictionary, "-l", "-i", "UTF-8"],
+                       input="\n".join(probe) + "\n",
+                       capture_output=True, text=True, check=True)
+    out = {line.strip() for line in p.stdout.splitlines() if line.strip()}
+    if strict and (CANARY_BAD not in out or good in out):
+        raise ValueError("invalid hunspell response: the canary words came back "
+                         f"wrong (rejected: {sorted(out & {CANARY_BAD, good})})")
+    if CANARY_APOSTROPHE in out:  # judged whole, so the reply names the word
+        return {w for w in words if w in out}
+    return {w for w in words                      # judged in pieces
+            if w in out or any(part in out for part in APOSTROPHE_RE.split(w))}
+
+
+def accent_variants(word: str) -> list[str]:
+    """Every way `word` could be accented differently, itself excluded.
+
+    Built from the accent-stripped form, so this relates a word to a
+    dictionary one whose accents it dropped ("corazon"), carries where the
+    dictionary has none ("rehuyen" for "rehúyen"), or simply puts elsewhere.
+    """
+    base = strip_accents(word.lower())
+    slots = [ACCENTS.get(c, c) for c in base]
+    if sum(len(s) > 1 for s in slots) > MAX_ACCENTABLE:
+        return []
+    return [v for v in map("".join, itertools.product(*slots)) if v != word.lower()]
+
+
 def hunspell(words: list[str], *, strict: bool = False) -> dict[str, list[str]]:
-    """Return {word: suggestions or None} for words hunspell rejects."""
-    inp = "".join("^" + w + "\n" for w in words)
-    p = subprocess.run(["hunspell", "-d", "es_ES", "-a", "-i", "UTF-8"],
-                       input=inp, capture_output=True, text=True, check=True)
-    bad: dict[str, list[str]] = {}
-    # One group of status lines per input line, groups separated by blanks.
-    # A token containing an apostrophe may yield several status lines.
-    groups = p.stdout.split("\n\n")
-    groups[0] = groups[0].split("\n", 1)[1] if "\n" in groups[0] else ""  # banner
-    if strict:
-        responses: list[str] = groups[:]
-        while responses and not responses[-1].strip():
-            responses.pop()
-        if not p.stdout.startswith('@(#)') or len(responses) != len(words):
-            raise ValueError('invalid hunspell response: missing banner or word groups')
-        for group in responses:
-            lines: list[str] = group.splitlines()
-            if not lines or any(re.fullmatch(r'\*|[+-] \S+|# \S+ \d+|& \S+ \d+ \d+: .+', line)
-                                is None for line in lines):
-                raise ValueError('invalid hunspell response status')
-    for w, group in zip(words, groups):
-        for line in group.split("\n"):
-            if line and line[0] in "&#":
-                sugg = line.split(": ", 1)[1].split(", ") if ": " in line else []
-                bad.setdefault(w, []).extend(sugg)
-    return bad
+    """Return {word: accented forms} for the words hunspell rejects.
+
+    The value is empty unless the word is a known word with its accents
+    dropped, which `kind` reads back as "accent". Asking the dictionary which
+    accented form it accepts is cheaper and more exact than inferring one
+    from a suggestion list.
+    """
+    bad = ask(words, strict=strict)
+    variants: dict[str, list[str]] = {w: accent_variants(w) for w in sorted(bad)}
+    rejected = ask(sorted({v for vs in variants.values() for v in vs}), strict=strict)
+    return {w: [v for v in variants[w] if v not in rejected] for w in sorted(bad)}
 
 
-def kind(word, suggestions):
-    for s in suggestions:
-        if s.lower() != word.lower() and strip_accents(s).lower() == strip_accents(word).lower():
-            return "accent"
-    for s in suggestions:
-        if difflib.SequenceMatcher(None, s.lower(), word.lower()).ratio() >= 0.85:
-            return "near"
-    return ""
+def kind(word: str, suggestions: list[str]) -> str:
+    return "accent" if suggestions else ""
 
 
 def main(argv):
