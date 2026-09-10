@@ -4,6 +4,8 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
+import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import voice_progress
@@ -211,47 +213,94 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(self.store.voice_for("d/m"), written)
         self.assertIsNone(self.store.voice_for("a/f"))
 
-    def test_candidate_numbers_are_never_reused(self) -> None:
+    def test_candidate_ids_are_unique_and_in_creation_order(self) -> None:
         path = "b/m/Hlo_BM001.mp3"
-        self.assertEqual(self.store.next_candidate(path), 1)
-        self.store.write_candidate(path, 1, b"audio", {"tool": "elevenlabs"})
-        self.assertEqual(self.store.next_candidate(path), 2)
-        self.store.write_candidate(path, 2, b"audio", {"tool": "elevenlabs"})
-        self.assertTrue(self.store.delete_candidate(path, 1))
-        self.assertEqual(self.store.candidate_numbers(path), [2])
-        self.assertEqual(self.store.next_candidate(path), 3)
+        self.assertEqual(self.store.candidate_ids(path), [])
+        first = store.uuid7()
+        self.store.write_candidate(path, first, b"audio", {"tool": "elevenlabs"})
+        second = store.uuid7()
+        self.store.write_candidate(path, second, b"audio", {"tool": "elevenlabs"})
+        self.assertEqual(self.store.candidate_ids(path), [first, second])
+        self.assertTrue(self.store.delete_candidate(path, first))
+        self.assertEqual(self.store.candidate_ids(path), [second])
+        third = store.uuid7()
+        self.assertNotIn(third, (first, second))
+        self.store.write_candidate(path, third, b"audio", {"tool": "elevenlabs"})
+        self.assertEqual(self.store.candidate_ids(path), [second, third])
+
+    def test_a_malformed_candidate_id_is_refused(self) -> None:
+        for bad in ("1", "", "../../etc/passwd", "not-a-uuid", store.uuid7().upper()):
+            with self.assertRaises(ValueError):
+                self.store.candidate_files("b/m/Hlo_BM001.mp3", bad)
 
     def test_deleting_a_candidate_removes_its_three_files(self) -> None:
         path = "b/m/Hlo_BM001.mp3"
-        raw, normalized, meta = self.store.candidate_files(path, 1)
-        self.store.write_candidate(path, 1, b"audio", {"tool": "elevenlabs"})
+        one = store.uuid7()
+        raw, normalized, meta = self.store.candidate_files(path, one)
+        self.store.write_candidate(path, one, b"audio", {"tool": "elevenlabs"})
         normalized.write_bytes(b"normalized")
         self.assertTrue(all(target.is_file() for target in (raw, normalized, meta)))
-        self.assertTrue(self.store.delete_candidate(path, 1))
+        self.assertTrue(self.store.delete_candidate(path, one))
         self.assertFalse(any(target.exists() for target in (raw, normalized, meta)))
-        self.assertFalse(self.store.delete_candidate(path, 1))
+        self.assertFalse(self.store.delete_candidate(path, one))
 
     def test_promotion_copies_the_normalized_take_and_records_provenance(self) -> None:
         path = "b/m/Hlo_BM001.mp3"
         spanish_root = self.root / "data" / "Sound" / "Vo"
-        self.store.write_candidate(path, 1, b"raw", {"tool": "elevenlabs", "candidate": 1})
-        _raw, normalized, _meta = self.store.candidate_files(path, 1)
+        one = store.uuid7()
+        self.store.write_candidate(path, one, b"raw", {"tool": "elevenlabs", "candidate": one})
+        _raw, normalized, _meta = self.store.candidate_files(path, one)
         normalized.write_bytes(b"normalized")
 
-        destination = self.store.promote(path, 1, spanish_root)
+        destination = self.store.promote(path, one, spanish_root)
         self.assertEqual(destination, spanish_root / path)
         self.assertEqual(destination.read_bytes(), b"normalized")
 
-        self.store.set_provenance(path, {"tool": "elevenlabs", "candidate": 1, "promoted": "now"})
+        self.store.set_provenance(path, {"tool": "elevenlabs", "candidate": one, "promoted": "now"})
         self.assertEqual(self.store.candidates(path)[0]["promoted"], True)
+        self.assertEqual(self.store.candidates(path)[0]["candidate"], one)
         self.store.drop_provenance(path)
         self.assertIsNone(self.store.provenance_for(path))
         self.assertEqual(self.store.candidates(path)[0]["promoted"], False)
 
     def test_promoting_a_candidate_without_audio_fails(self) -> None:
-        self.store.write_candidate("b/m/Hlo_BM001.mp3", 1, b"raw", {"tool": "elevenlabs"})
+        one = store.uuid7()
+        self.store.write_candidate("b/m/Hlo_BM001.mp3", one, b"raw", {"tool": "elevenlabs"})
         with self.assertRaises(FileNotFoundError):
-            self.store.promote("b/m/Hlo_BM001.mp3", 1, self.root / "data")
+            self.store.promote("b/m/Hlo_BM001.mp3", one, self.root / "data")
+
+    def test_numbered_candidates_migrate_to_ids_and_provenance_follows(self) -> None:
+        path = "b/m/Atk_BM003.mp3"
+        directory = self.store.candidate_dir(path)
+        directory.mkdir(parents=True, exist_ok=True)
+        for number in (3, 4):
+            (directory / f"{number}.raw.mp3").write_bytes(b"raw")
+            (directory / f"{number}.mp3").write_bytes(b"normalized")
+            store.write_json(directory / f"{number}.json", {"tool": "elevenlabs",
+                                                            "candidate": number})
+        other = self.store.candidate_dir("b/m/Hlo_BM001.mp3")
+        other.mkdir(parents=True, exist_ok=True)
+        store.write_json(other / "1.json", {"tool": "elevenlabs", "candidate": 1})
+        self.store.set_provenance(path, {"tool": "elevenlabs", "candidate": 3,
+                                         "promoted": "now"})
+        self.store.set_provenance("b/m/Other.mp3", {"tool": "elevenlabs", "candidate": 9})
+
+        renamed = self.store.migrate_candidates()
+        self.assertEqual([item["number"] for item in renamed], [3, 4, 1])
+        ids = self.store.candidate_ids(path)
+        self.assertEqual(len(ids), 2)
+        self.assertEqual(ids, [renamed[0]["id"], renamed[1]["id"]])
+        raw, normalized, meta = self.store.candidate_files(path, ids[0])
+        self.assertTrue(all(target.is_file() for target in (raw, normalized, meta)))
+        self.assertEqual(store.read_json(meta, {})["candidate"], ids[0])
+
+        entry = self.store.provenance_for(path)
+        assert entry is not None
+        self.assertEqual(entry["candidate"], renamed[0]["id"])
+        untouched = self.store.provenance_for("b/m/Other.mp3")
+        assert untouched is not None
+        self.assertEqual(untouched["candidate"], 9)
+        self.assertEqual(self.store.migrate_candidates(), [])
 
     def test_json_files_are_sorted_and_newline_terminated(self) -> None:
         target = self.root / "voice" / "provenance.json"
@@ -259,6 +308,35 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(target.read_text(encoding="utf-8"), '{\n  "a": 1,\n  "b": 2\n}\n')
         self.assertEqual(store.read_json(target, {}), {"a": 1, "b": 2})
         self.assertEqual(store.read_json(self.root / "absent.json", {"x": 1}), {"x": 1})
+
+
+class Uuid7Tests(unittest.TestCase):
+    def test_the_string_carries_the_version_and_variant_bits(self) -> None:
+        text = store.uuid7()
+        self.assertRegex(text, r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")
+        self.assertEqual(len(text), 36)
+        value = uuid.UUID(text)
+        self.assertEqual(value.version, 7)
+        self.assertEqual(value.variant, uuid.RFC_4122)
+        self.assertTrue(store.is_candidate_id(text))
+
+    def test_the_timestamp_is_the_unix_millisecond_stamp(self) -> None:
+        millis = 0x018F_1234_5678
+        value = uuid.UUID(store.uuid7_from_millis(millis))
+        self.assertEqual(value.int >> 80, millis)
+
+    def test_ids_sort_in_creation_order(self) -> None:
+        clock = [1_700_000_000.000, 1_700_000_000.001, 1_700_000_000.002, 1_700_000_000.002]
+        with mock.patch.object(store, "_UUID7", None), \
+                mock.patch.object(store.time, "time", side_effect=clock):
+            made = [store.uuid7() for _ in clock]
+        self.assertEqual(made, sorted(made))
+        self.assertEqual(len(set(made)), len(made))
+
+    def test_only_a_well_formed_id_is_accepted(self) -> None:
+        self.assertFalse(store.is_candidate_id("1"))
+        self.assertFalse(store.is_candidate_id(str(uuid.uuid4())))
+        self.assertFalse(store.is_candidate_id(store.uuid7() + "x"))
 
 
 class SkipTests(unittest.TestCase):
@@ -300,11 +378,13 @@ class SkipTests(unittest.TestCase):
     def test_promotion_replaces_a_mark(self) -> None:
         path = "b/m/Hlo_BM001.mp3"
         self.store.mark_skip(path, "grunt", self.spanish_root)
-        self.store.write_candidate(path, 1, b"raw", {"tool": "elevenlabs", "candidate": 1})
-        _raw, normalized, _meta = self.store.candidate_files(path, 1)
+        one = store.uuid7()
+        self.store.write_candidate(path, one, b"raw", {"tool": "elevenlabs", "candidate": one})
+        _raw, normalized, _meta = self.store.candidate_files(path, one)
         normalized.write_bytes(b"normalized")
-        self.store.promote(path, 1, self.spanish_root)
-        self.store.set_provenance(path, {"tool": "elevenlabs", "candidate": 1, "promoted": "now"})
+        self.store.promote(path, one, self.spanish_root)
+        self.store.set_provenance(path, {"tool": "elevenlabs", "candidate": one,
+                                         "promoted": "now"})
         self.assertFalse(self.store.is_skipped(path))
         self.assertEqual(self.store.skipped_paths(), set())
         entry = self.store.provenance_for(path)

@@ -85,7 +85,6 @@ class State:
         self._by_path: dict[str, dict[str, Any]] = {}
         self._by_folded: dict[str, str] = {}
         self._catalog_lock = threading.Lock()
-        self._number_lock = threading.Lock()
 
     # --- catalog ----------------------------------------------------------
 
@@ -136,7 +135,7 @@ class State:
             return set()
         found: set[str] = set()
         for meta in root.rglob("*.json"):
-            if meta.stem.isdigit():
+            if store.is_candidate_id(meta.stem):
                 relative = meta.parent.relative_to(root).as_posix()
                 found.add(f"{relative}.mp3".casefold())
         return found
@@ -194,21 +193,20 @@ class State:
         payload = self.client.text_to_speech(
             str(config["voice_id"]), spoken, model_id, settings, seed
         )
-        with self._number_lock:
-            number = self.store.next_candidate(real_path)
-            meta: dict[str, Any] = {
-                "tool": "elevenlabs",
-                "voice_id": config.get("voice_id", ""),
-                "voice_name": config.get("voice_name", ""),
-                "model_id": model_id,
-                "settings": settings,
-                "text": spoken,
-                "seed": seed,
-                "created": store.now_stamp(),
-                "candidate": number,
-            }
-            self.store.write_candidate(real_path, number, payload, meta)
-        raw_path, normalized, meta_path = self.store.candidate_files(real_path, number)
+        candidate_id = store.uuid7()
+        meta: dict[str, Any] = {
+            "tool": "elevenlabs",
+            "voice_id": config.get("voice_id", ""),
+            "voice_name": config.get("voice_name", ""),
+            "model_id": model_id,
+            "settings": settings,
+            "text": spoken,
+            "seed": seed,
+            "created": store.now_stamp(),
+            "candidate": candidate_id,
+        }
+        self.store.write_candidate(real_path, candidate_id, payload, meta)
+        raw_path, normalized, meta_path = self.store.candidate_files(real_path, candidate_id)
         target = self.audio_cache.loudness(entry["key"], self.vo_root / real_path)
         audio.normalize(raw_path, normalized, target)
         self.audio_cache.save()
@@ -263,17 +261,17 @@ class State:
             with job.lock:
                 job.running = False
 
-    def promote(self, path: str, number: int) -> dict[str, Any]:
+    def promote(self, path: str, candidate_id: str) -> dict[str, Any]:
         """Publish a candidate as the Spanish voice file and record its provenance."""
         entry = self.entry(path)
         real_path = entry["path"]
-        _raw, normalized, meta_path = self.store.candidate_files(real_path, number)
+        _raw, normalized, meta_path = self.store.candidate_files(real_path, candidate_id)
         if not normalized.is_file():
-            raise ApiError(f"candidate {number} of {real_path} has no audio", status=404)
+            raise ApiError(f"candidate {candidate_id} of {real_path} has no audio", status=404)
         meta = store.read_json(meta_path, {})
-        self.store.promote(real_path, number, self.spanish_root)
+        self.store.promote(real_path, candidate_id, self.spanish_root)
         record = {key: value for key, value in meta.items() if key != "created"}
-        record["candidate"] = number
+        record["candidate"] = candidate_id
         record["promoted"] = store.now_stamp()
         self.store.set_provenance(real_path, record)
         self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
@@ -573,7 +571,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if raw == ["api", "promote"]:
             body = self.body()
-            self.send_json(state.promote(str(body.get("path") or ""), self.number(body)))
+            self.send_json(state.promote(str(body.get("path") or ""), self.candidate_id(body)))
             return
         raise ApiError(f"unknown path: {self.path}", status=404)
 
@@ -584,7 +582,7 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "candidates"]:
             body = self.body()
             entry = state.entry(str(body.get("path") or ""))
-            state.store.delete_candidate(entry["path"], self.number(body))
+            state.store.delete_candidate(entry["path"], self.candidate_id(body))
             self.send_json(state.file_json(entry))
             return
         if raw == ["api", "spanish"]:
@@ -609,23 +607,24 @@ class Handler(BaseHTTPRequestHandler):
             self.send_file(root / entry["path"], "audio/mpeg")
             return
         if kind == "cand" and len(raw) >= 3:
-            number_text = raw[-1]
-            if not number_text.isdigit():
-                raise ApiError(f"bad candidate number: {number_text}", status=400)
+            candidate_id = urllib.parse.unquote(raw[-1])
             entry = state.entry(urllib.parse.unquote("/".join(raw[1:-1])))
-            _raw, normalized, _meta = state.store.candidate_files(entry["path"], int(number_text))
+            try:
+                _raw, normalized, _meta = state.store.candidate_files(entry["path"], candidate_id)
+            except ValueError as error:
+                raise ApiError(str(error), status=400) from error
             self.send_file(normalized, "audio/mpeg")
             return
         raise ApiError(f"unknown path: {self.path}", status=404)
 
     # --- helpers ----------------------------------------------------------
 
-    def number(self, body: dict[str, Any]) -> int:
-        """Return the `candidate` field of a request body as an int."""
-        try:
-            return int(body.get("candidate"))  # type: ignore[arg-type]
-        except (TypeError, ValueError) as error:
-            raise ApiError("candidate must be a number") from error
+    def candidate_id(self, body: dict[str, Any]) -> str:
+        """Return the `candidate` field of a request body as a candidate id."""
+        value = body.get("candidate")
+        if not isinstance(value, str) or not store.is_candidate_id(value):
+            raise ApiError(f"candidate must be a uuid7 id, got {value!r}")
+        return value
 
     def job(self, job_id: str) -> Job:
         """Return a live job by id."""
@@ -708,6 +707,11 @@ def main() -> None:
     mimetypes.init()
     mw_data = Path(os.environ.get("MW_DATA", DEFAULT_MW_DATA))
     state = State(REPO_ROOT, mw_data)
+    migrated = state.store.migrate_candidates()
+    if migrated:
+        print(f"migrated {len(migrated)} numbered candidates to uuid7 ids", flush=True)
+        for item in migrated:
+            print(f"  {item['path']} {item['number']} -> {item['id']}", flush=True)
     Handler.state = state
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     server.daemon_threads = True

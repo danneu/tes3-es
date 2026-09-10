@@ -913,6 +913,16 @@ Rejected: a separate `voice/no-speech.json` (a second file to keep in sync for t
 
 Consequences: `tests/test_voice_catalog.py` grew store and progress-counting tests (263 tests). Nothing is marked yet; the vampire and werewolf banks are the first candidates.
 
+## 171. Candidate ids are UUIDv7 strings, and a fresh candidate plays itself (2026-09-10)
+
+Context: candidate numbers were "highest existing plus one", scanned from the candidate directory. Deleting the last candidate removed the directory, so the next candidate for that file was number 1 again and reused the `/audio/cand/<path>/1` URL; Chrome then replayed the stale audio it had buffered under that URL, and the new take could not be heard at all.
+
+Decision: (1) a candidate id is a UUIDv7 string (`store.uuid7()`, RFC 9562: 48-bit unix milliseconds, version 7, variant 10, the rest from `secrets`, monotonic within a process; `uuid.uuid7` is used when the interpreter has it). Files are `<id>.raw.mp3`, `<id>.mp3`, `<id>.json`; `Store.candidate_ids` returns them sorted, which is creation order; `candidate_files` refuses anything that is not a lowercase hyphenated v7 id, since the id becomes a filesystem path, and the server turns that refusal into a 400. `next_candidate` is gone. (2) The `candidate` field in candidate metadata, in provenance entries, in `/api/promote` and `DELETE /api/candidates` bodies and in the `/audio/cand/<path>/<id>` route is the id string. (3) `Store.migrate_candidates()` runs on server start: every `<int>.*` triple is renamed to a fresh id in ascending number order, its metadata is rewritten, and a provenance entry whose `candidate` is an int is pointed at the new id when the number matches a renamed triple (otherwise the int stays as a record of a candidate that no longer exists). (4) Candidate audio URLs carry `?v=<created>` as a cache-buster, which the server ignores, so a reused URL could not serve stale audio even in principle. (5) The UI plays a per-row Generate's new candidate immediately by clicking that candidate's own chip button, so the chip shows the playing state, another play stops it and `p` promotes it; generate-missing jobs never autoplay. Chips keep a short ordinal label (#1, #2 ... by creation order) that the 1-9 keys address, and carry the full id in the tooltip.
+
+Rejected: a counter file per directory (one more thing to keep in sync, and still reusable after a manual delete); keeping integers and appending a random query string only (the file names would still collide across a delete-and-regenerate cycle).
+
+Consequences: the three numbered candidates on disk were migrated (`b/m/Atk_BM003` 3 and 4, `b/m/Hlo_BM001` 1) and the `b/m/Atk_BM003.mp3` provenance entry now names the id of its take. `tests/test_voice_catalog.py` grew uuid7, id-validation and migration tests (269 tests). The spec is `scratch/20260910-voice-ui-spec.md`.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -961,3 +971,4 @@ improvements in scripts/align.py.
 | infra-29 | `just lint` 2m33s to 21s: English forms indexed by first word in `scripts/glossary.py`, identical report, 188 tests pass; TOOLING 165 | | | | | |
 | infra-30 | `just voice-ui`: ElevenLabs voice tool (scripts/voice_ui/, voice/voices.json, voice/provenance.json); catalog 94 groups, one live candidate generated and promoted then removed, 256 tests pass; TOOLING 169 | | | | | |
 | infra-31 | "no speech" marks for wordless voice files (`POST/DELETE /api/skip`, `/api/skip-group`, `voice_progress.py --provenance`); UI tag, filter and `n` key; skip/unskip round trip verified live on `ww/scrm.mp3` and in the browser, 263 tests pass; TOOLING 170 | | | | | |
+| infra-32 | UUIDv7 candidate ids in the voice UI (`store.uuid7`, `migrate_candidates`, `?v=<created>` cache-buster, 400 on a malformed id); a per-row Generate autoplays its candidate through the chip's play path; 3 numbered candidates and one provenance entry migrated, live API and Chrome checks pass, 269 tests pass; TOOLING 171 | | | | | |

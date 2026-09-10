@@ -6,13 +6,21 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
+import secrets
 import shutil
 import threading
+import time
 from typing import Any
+import uuid
 
 CANDIDATE_ROOT: str = "tmp/voice-candidates"
 VOICES_FILE: str = "voice/voices.json"
 PROVENANCE_FILE: str = "voice/provenance.json"
+
+CANDIDATE_ID_RE: re.Pattern[str] = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+)
 
 SKIP_TOOL: str = "none"
 DEFAULT_SKIP_REASON: str = "no speech"
@@ -24,6 +32,42 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "use_speaker_boost": True,
     "speed": 1.0,
 }
+
+
+_UUID7: Any = getattr(uuid, "uuid7", None)
+_MILLIS_LOCK: threading.Lock = threading.Lock()
+_LAST_MILLIS: int = 0
+
+
+def uuid7_from_millis(millis: int) -> str:
+    """Build an RFC 9562 version 7 UUID string from a unix-millisecond stamp."""
+    raw = bytearray((millis & ((1 << 48) - 1)).to_bytes(6, "big") + secrets.token_bytes(10))
+    raw[6] = (raw[6] & 0x0F) | 0x70  # version 7
+    raw[8] = (raw[8] & 0x3F) | 0x80  # variant 10
+    return str(uuid.UUID(bytes=bytes(raw)))
+
+
+def _next_millis() -> int:
+    """Return a unix-millisecond stamp that never repeats within this process."""
+    global _LAST_MILLIS
+    with _MILLIS_LOCK:
+        millis = int(time.time() * 1000)
+        if millis <= _LAST_MILLIS:
+            millis = _LAST_MILLIS + 1
+        _LAST_MILLIS = millis
+        return millis
+
+
+def uuid7() -> str:
+    """Return a fresh time-ordered UUIDv7 as the standard 36-character string."""
+    if _UUID7 is not None:
+        return str(_UUID7())
+    return uuid7_from_millis(_next_millis())
+
+
+def is_candidate_id(text: str) -> bool:
+    """Report whether a string is a well-formed candidate id."""
+    return bool(CANDIDATE_ID_RE.match(text))
 
 
 def now_stamp() -> str:
@@ -173,61 +217,54 @@ class Store:
         stem = path[: -len(".mp3")] if path.casefold().endswith(".mp3") else path
         return self.candidate_root / stem
 
-    def candidate_numbers(self, path: str) -> list[int]:
-        """Return the candidate numbers present for a voice file, sorted."""
+    def candidate_ids(self, path: str) -> list[str]:
+        """Return the candidate ids present for a voice file, oldest first."""
         directory = self.candidate_dir(path)
         if not directory.is_dir():
             return []
-        numbers: list[int] = []
+        ids: list[str] = []
         for entry in directory.iterdir():
-            if entry.suffix == ".json" and entry.stem.isdigit():
-                numbers.append(int(entry.stem))
-        return sorted(numbers)
+            if entry.suffix == ".json" and is_candidate_id(entry.stem):
+                ids.append(entry.stem)
+        return sorted(ids)
 
-    def next_candidate(self, path: str) -> int:
-        """Return the next candidate number, never reusing one in the directory."""
-        directory = self.candidate_dir(path)
-        used = set(self.candidate_numbers(path))
-        if directory.is_dir():
-            for entry in directory.iterdir():
-                stem = entry.name.split(".")[0]
-                if stem.isdigit():
-                    used.add(int(stem))
-        return max(used) + 1 if used else 1
-
-    def candidate_files(self, path: str, number: int) -> tuple[Path, Path, Path]:
+    def candidate_files(self, path: str, candidate_id: str) -> tuple[Path, Path, Path]:
         """Return the (raw mp3, normalized mp3, metadata) paths of a candidate."""
+        if not is_candidate_id(candidate_id):
+            raise ValueError(f"bad candidate id: {candidate_id}")
         directory = self.candidate_dir(path)
         return (
-            directory / f"{number}.raw.mp3",
-            directory / f"{number}.mp3",
-            directory / f"{number}.json",
+            directory / f"{candidate_id}.raw.mp3",
+            directory / f"{candidate_id}.mp3",
+            directory / f"{candidate_id}.json",
         )
 
     def candidates(self, path: str) -> list[dict[str, Any]]:
         """Return the metadata of every candidate for a voice file."""
         promoted = self.provenance_for(path) or {}
         found: list[dict[str, Any]] = []
-        for number in self.candidate_numbers(path):
-            _raw, normalized, meta_path = self.candidate_files(path, number)
+        for candidate_id in self.candidate_ids(path):
+            _raw, normalized, meta_path = self.candidate_files(path, candidate_id)
             meta = read_json(meta_path, {})
-            meta["candidate"] = number
+            meta["candidate"] = candidate_id
             meta["exists"] = normalized.is_file()
-            meta["promoted"] = promoted.get("candidate") == number
+            meta["promoted"] = promoted.get("candidate") == candidate_id
             found.append(meta)
         return found
 
-    def write_candidate(self, path: str, number: int, raw: bytes, meta: dict[str, Any]) -> None:
+    def write_candidate(
+        self, path: str, candidate_id: str, raw: bytes, meta: dict[str, Any]
+    ) -> None:
         """Write a candidate's raw audio and metadata (the normalized mp3 is separate)."""
-        raw_path, _normalized, meta_path = self.candidate_files(path, number)
+        raw_path, _normalized, meta_path = self.candidate_files(path, candidate_id)
         raw_path.parent.mkdir(parents=True, exist_ok=True)
         raw_path.write_bytes(raw)
         write_json(meta_path, meta)
 
-    def delete_candidate(self, path: str, number: int) -> bool:
+    def delete_candidate(self, path: str, candidate_id: str) -> bool:
         """Remove a candidate's three files; report whether anything was removed."""
         removed = False
-        for target in self.candidate_files(path, number):
+        for target in self.candidate_files(path, candidate_id):
             if target.is_file():
                 target.unlink()
                 removed = True
@@ -236,9 +273,64 @@ class Store:
             directory.rmdir()
         return removed
 
-    def promote(self, path: str, number: int, spanish_root: Path) -> Path:
+    def migrate_candidates(self) -> list[dict[str, Any]]:
+        """Rename integer-named candidates to fresh uuid7 ids; rewrite provenance."""
+        root = self.candidate_root
+        if not root.is_dir():
+            return []
+        renamed: list[dict[str, Any]] = []
+        directories = sorted(item for item in root.rglob("*") if item.is_dir())
+        for directory in directories:
+            numbers: set[int] = set()
+            for entry in directory.iterdir():
+                head = entry.name.split(".")[0]
+                if entry.is_file() and head.isdigit():
+                    numbers.add(int(head))
+            if not numbers:
+                continue
+            voice_path = f"{directory.relative_to(root).as_posix()}.mp3"
+            for number in sorted(numbers):
+                new_id = uuid7()
+                for entry in sorted(directory.iterdir()):
+                    head, _, suffix = entry.name.partition(".")
+                    if entry.is_file() and head == str(number):
+                        entry.rename(directory / f"{new_id}.{suffix}")
+                meta_path = directory / f"{new_id}.json"
+                meta = read_json(meta_path, {})
+                if meta:
+                    meta["candidate"] = new_id
+                    write_json(meta_path, meta)
+                renamed.append({"path": voice_path, "number": number, "id": new_id})
+        self._rewrite_provenance_candidates(renamed)
+        return renamed
+
+    def _rewrite_provenance_candidates(self, renamed: list[dict[str, Any]]) -> None:
+        """Point provenance entries at the new id of the candidate they named."""
+        if not renamed:
+            return
+        by_key: dict[tuple[str, int], str] = {
+            (str(item["path"]).casefold(), int(item["number"])): str(item["id"])
+            for item in renamed
+        }
+        with self._lock:
+            data = self.provenance()
+            changed = False
+            for path, entry in data.items():
+                if not isinstance(entry, dict):
+                    continue
+                number = entry.get("candidate")
+                if not isinstance(number, int) or isinstance(number, bool):
+                    continue
+                new_id = by_key.get((path.replace("\\", "/").casefold(), number))
+                if new_id is not None:
+                    entry["candidate"] = new_id
+                    changed = True
+            if changed:
+                write_json(self.provenance_path, data)
+
+    def promote(self, path: str, candidate_id: str, spanish_root: Path) -> Path:
         """Copy a normalized candidate over the Spanish voice file and return it."""
-        _raw, normalized, _meta = self.candidate_files(path, number)
+        _raw, normalized, _meta = self.candidate_files(path, candidate_id)
         if not normalized.is_file():
             raise FileNotFoundError(normalized)
         destination = spanish_root / path

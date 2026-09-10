@@ -1010,7 +1010,7 @@ function sig(f) {
   var cands = [];
   var list = f.candidates || [];
   for (var i = 0; i < list.length; i++) {
-    cands.push([candNum(list[i]), list[i].duration, !!list[i].promoted]);
+    cands.push([candId(list[i]), list[i].duration, !!list[i].promoted]);
   }
   return [f.has_spanish, f.spanish, f.duration_en, f.duration_es || null,
     !!f.skipped, f.skip_reason || null, cands];
@@ -1091,24 +1091,25 @@ function refreshRow(path) {
   state.rowEls[path] = node;
 }
 
-function candNum(c) {
+function candId(c) {
   if (c === null || c === undefined) { return null; }
-  if (typeof c === "number") { return c; }
-  if (c.n !== undefined) { return c.n; }
-  if (c.candidate !== undefined) { return c.candidate; }
-  if (c.index !== undefined) { return c.index; }
+  if (typeof c === "string") { return c; }
+  if (c.candidate !== undefined && c.candidate !== null) { return String(c.candidate); }
   return null;
+}
+
+function candUrl(f, c) {
+  var url = "/audio/cand/" + enc(f.path) + "/" + enc(candId(c));
+  if (c && c.created) { url += "?v=" + enc(c.created); }
+  return url;
 }
 
 function isPromoted(f, c) {
   if (c && c.promoted) { return true; }
-  var n = candNum(c);
-  if (n === null) { return false; }
-  if (f.promoted_candidate !== undefined && f.promoted_candidate !== null) {
-    return f.promoted_candidate === n;
-  }
+  var id = candId(c);
+  if (id === null) { return false; }
   if (f.provenance && f.provenance.candidate !== undefined) {
-    return f.has_spanish && f.provenance.candidate === n;
+    return f.has_spanish && String(f.provenance.candidate) === id;
   }
   return false;
 }
@@ -1205,7 +1206,7 @@ function buildRow(f, index) {
   if (cands.length) {
     var strip = el("div", "cands");
     for (var i = 0; i < cands.length; i++) {
-      strip.appendChild(buildChip(f, cands[i]));
+      strip.appendChild(buildChip(f, cands[i], i));
     }
     row.appendChild(strip);
   }
@@ -1221,29 +1222,43 @@ function esDuration(f) {
   return null;
 }
 
-function buildChip(f, c) {
-  var n = candNum(c);
+function buildChip(f, c, index) {
+  var id = candId(c);
   var promoted = isPromoted(f, c);
   var chip = el("div", "chip" + (promoted ? " promoted" : ""));
-  chip.appendChild(el("span", "num", "#" + n));
+  chip.appendChild(el("span", "num", "#" + (index + 1)));
   if (promoted) { chip.appendChild(el("span", "chk", "[x]")); }
-  chip.appendChild(playBtn("", "/audio/cand/" + enc(f.path) + "/" + enc(n), function () {
-    state.lastCandidate = { path: f.path, n: n };
+  chip.appendChild(playBtn("", candUrl(f, c), function () {
+    state.lastCandidate = { path: f.path, id: id };
   }));
   if (c.duration !== undefined && c.duration !== null) {
     chip.appendChild(el("span", "dur", fmtDur(c.duration)));
   }
   var pr = el("button", null, "Promote");
-  pr.addEventListener("click", function () { promote(f, n, pr); });
+  pr.addEventListener("click", function () { promote(f, id, pr); });
   chip.appendChild(pr);
   var del = el("button", "linkbtn");
-  confirmClick(del, "Delete", function () { deleteCandidate(f, n); });
+  confirmClick(del, "Delete", function () { deleteCandidate(f, id); });
   chip.appendChild(del);
-  if (c.voice_name || c.model_id) {
-    chip.title = [c.voice_name, c.model_id, c.seed !== undefined ? "seed " + c.seed : "",
-      c.created || ""].filter(Boolean).join(" / ");
-  }
+  chip.title = [id, c.voice_name, c.model_id, c.seed !== undefined ? "seed " + c.seed : "",
+    c.created || ""].filter(Boolean).join(" / ");
   return chip;
+}
+
+/* Play one candidate through the chip's own play button, so the chip shows the
+   playing state and the shared audio element stops whatever else was playing. */
+function playCandidate(f, id) {
+  var row = state.rowEls[f.path];
+  if (!row || id === null) { return false; }
+  var chips = row.querySelectorAll(".chip");
+  var cands = f.candidates || [];
+  for (var i = 0; i < cands.length && i < chips.length; i++) {
+    if (candId(cands[i]) === id) {
+      var pb = chips[i].querySelector("button");
+      if (pb) { pb.click(); return true; }
+    }
+  }
+  return false;
 }
 
 /* ---------- actions ---------- */
@@ -1260,36 +1275,38 @@ async function generateOne(f, btn) {
     if (cand) { f.candidates.push(cand); }
     refreshRow(f.path);
     refreshGroupsSoon();
+    if (cand) { playCandidate(f, candId(cand)); }
   } catch (e) {
     toast(errText(e));
     if (btn) { btn.disabled = false; btn.textContent = "Generate"; }
   }
 }
 
-async function promote(f, n, btn) {
+async function promote(f, id, btn) {
   if (btn) { btn.disabled = true; }
   try {
-    var entry = await api("POST", "/api/promote", { path: f.path, candidate: n });
+    var entry = await api("POST", "/api/promote", { path: f.path, candidate: id });
     replaceFile(f.path, entry);
     refreshRow(f.path);
     refreshGroupsSoon();
-    toast("promoted " + f.path + " candidate " + n, "info");
+    toast("promoted " + f.path + " candidate " + id, "info");
   } catch (e) {
     toast(errText(e));
     if (btn) { btn.disabled = false; }
   }
 }
 
-async function deleteCandidate(f, n) {
+async function deleteCandidate(f, id) {
   try {
-    await api("DELETE", "/api/candidates", { path: f.path, candidate: n });
+    await api("DELETE", "/api/candidates", { path: f.path, candidate: id });
     var keep = [];
     var list = f.candidates || [];
     for (var i = 0; i < list.length; i++) {
-      if (candNum(list[i]) !== n) { keep.push(list[i]); }
+      if (candId(list[i]) !== id) { keep.push(list[i]); }
     }
     f.candidates = keep;
-    if (state.lastCandidate && state.lastCandidate.path === f.path && state.lastCandidate.n === n) {
+    if (state.lastCandidate && state.lastCandidate.path === f.path
+        && state.lastCandidate.id === id) {
       state.lastCandidate = null;
     }
     refreshRow(f.path);
@@ -1440,16 +1457,9 @@ document.addEventListener("keydown", function (ev) {
   }
   if (k >= "1" && k <= "9") {
     ev.preventDefault();
-    var n = Number(k);
-    var chips = state.rowEls[f.path] ? state.rowEls[f.path].querySelectorAll(".chip") : [];
+    var ordinal = Number(k) - 1;
     var cands = f.candidates || [];
-    for (var i = 0; i < cands.length; i++) {
-      if (candNum(cands[i]) === n && chips[i]) {
-        var pb = chips[i].querySelector("button");
-        if (pb) { pb.click(); }
-        return;
-      }
-    }
+    if (ordinal < cands.length) { playCandidate(f, candId(cands[ordinal])); }
     return;
   }
   if (k === "p") {
@@ -1460,7 +1470,7 @@ document.addEventListener("keydown", function (ev) {
     for (var j = 0; j < state.files.length; j++) {
       if (state.files[j].path === lc.path) { target = state.files[j]; }
     }
-    if (target) { promote(target, lc.n, null); }
+    if (target) { promote(target, lc.id, null); }
     return;
   }
 });

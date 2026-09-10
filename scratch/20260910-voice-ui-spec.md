@@ -126,19 +126,29 @@ string (a later pass may add keys like `d/m:noble` or `d/m@speaker_id`).
         "voice_name": "...", "model_id": "...", "settings": {...},
         "text": "text that was synthesized", "seed": 123,
         "loudness_target": -19.2, "promoted": "2026-09-10T12:00:00Z",
-        "candidate": 2 } }
+        "candidate": "0199a1b2-c3d4-7e5f-8a0b-1c2d3e4f5a6b" } }
 
 Manual entries: `{"tool": "manual", "voice_name": "...", "note": "..."}`.
 Sorted keys, 2-space indent, trailing newline, written atomically.
 
 ## Candidates
 
-`tmp/voice-candidates/<path without .mp3>/<n>.raw.mp3` (as returned by the
-API), `<n>.mp3` (normalized: loudnorm to the English file's integrated
-loudness, TP -1.5, LRA 11, then mono 44.1 kHz libmp3lame 64k), `<n>.json`
+`tmp/voice-candidates/<path without .mp3>/<id>.raw.mp3` (as returned by the
+API), `<id>.mp3` (normalized: loudnorm to the English file's integrated
+loudness, TP -1.5, LRA 11, then mono 44.1 kHz libmp3lame 64k), `<id>.json`
 (the same fields as a provenance entry minus `promoted`, plus `created`,
-`duration`). `n` starts at 1 and never reuses a number within a directory.
-Deleting a candidate removes its three files.
+`duration`). `id` is a UUIDv7 string (RFC 9562: 48-bit unix milliseconds,
+version 7, variant 10, the rest random), lowercase and hyphenated, so it is
+globally unique and sorts in creation order; ids are never reused, not even
+after the whole directory is deleted. Any `<int>.*` triple left by the
+earlier numbering scheme is renamed to a fresh id on server start
+(`Store.migrate_candidates`), and provenance entries naming a renamed number
+are rewritten to the new id. Deleting a candidate removes its three files,
+and the directory when it was the last one.
+
+The `candidate` field in candidate metadata, in provenance entries and in
+every request body is the id string. Candidate audio URLs carry a
+`?v=<created>` cache-buster; the server ignores the query string.
 
 Loudness: measure the English file once with
 `ffmpeg -i <en> -af loudnorm=print_format=json -f null -` and parse
@@ -176,14 +186,14 @@ and record it.
                                     3 concurrent requests, skips files with no Spanish text
     GET  /api/jobs/<id>             {done, total, failed: [{path, error}], running}
     POST /api/jobs/<id>/cancel
-    POST /api/promote               {path, candidate: n} -> copies <n>.mp3 to data/Sound/Vo/<path>,
+    POST /api/promote               {path, candidate: id} -> copies <id>.mp3 to data/Sound/Vo/<path>,
                                     writes provenance.json, runs scripts/voice_progress.py (same
                                     args as the justfile recipe); returns the file entry
-    DELETE /api/candidates          {path, candidate: n}
+    DELETE /api/candidates          {path, candidate: id}  (a malformed id is a 400)
     DELETE /api/spanish             {path} -> removes data/Sound/Vo/<path> and its provenance entry
     GET  /audio/en/<path>           English mp3 (Content-Type audio/mpeg, supports Range)
     GET  /audio/es/<path>           Spanish mp3
-    GET  /audio/cand/<path>/<n>     candidate mp3 (normalized)
+    GET  /audio/cand/<path>/<id>    candidate mp3 (normalized); the query string is ignored
 
 Errors: JSON `{"error": "..."}` with 4xx/5xx. Paths are validated against
 the catalog (no traversal). `ThreadingHTTPServer`. Print the URL on start.
@@ -208,8 +218,12 @@ Single page, no build step, no external resources. Layout:
   the next Generate and are not saved anywhere), a "Play EN" button with
   the English duration, a "Play ES" button (disabled if none) with its
   duration and a "Remove" link, "Generate" button, and the candidate strip:
-  one chip per candidate with Play, duration, a "Promote" button, and
-  "Delete". A promoted candidate's chip shows a check. Rows with no text
+  one chip per candidate with a short ordinal label (#1, #2 ... by creation
+  order; the tooltip carries the full id), Play, duration, a "Promote"
+  button, and "Delete". A promoted candidate's chip shows a check. A per-row
+  Generate (the button or `g`) plays its new candidate at once through the
+  chip's own play path, so `p` can promote it; generate-missing jobs never
+  autoplay. Rows with no text
   render greyed with "no text" and no Generate.
 - Filters above the list: text search, "missing Spanish only",
   "has candidates only".
@@ -218,7 +232,8 @@ Single page, no build step, no external resources. Layout:
   (no alert/confirm/prompt); destructive buttons use a two-click confirm
   (button text turns into "Sure?" for 3 seconds).
 - Keyboard: `j`/`k` move a row cursor, `e` plays English, `s` Spanish,
-  `g` generates, `1`..`9` play candidate n, `p` promotes the last played
+  `g` generates, `1`..`9` play the candidate
+  with that ordinal, `p` promotes the last played
   candidate.
 - Keep the page usable with 600 rows: render rows lazily (IntersectionObserver
   or chunked rendering), poll the job endpoint every 1.5 s while a job runs
