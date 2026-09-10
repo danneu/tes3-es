@@ -244,7 +244,11 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       carga, Señor + species, mayor/horrendo ladders, Netch vaca, guardaluz,
       domajabalíes, Jabalí colmilludo), 4 topics renamed; 13 rows held
       behind the legacy-term freeze (DECISIONS 154)
-- [ ] NPC epithets and titles
+- [x] NPC epithets and titles: 392 reviewed, 120 renamed (generic labels
+      to sentence case, epithet senses, bynames rebuilt on both halves,
+      gang names after the name, francotirador, Minero de huevos, Arpía
+      glacial, Herd/Star/Broder restored), The Good Beast casing closed
+      (DECISIONS 155)
 - [x] Spell names: 858 reviewed, 205 renamed by family, 7 disease topics
       renamed, 11 coinages (DECISIONS 152); the deferred naming items
       (wolfgiver pair, homonym topics, Blue Fin casing, book gold sums)

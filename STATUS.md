@@ -33,13 +33,14 @@ current counts.
 Books are parked. Pass 7 ("Flavor and whimsy") started on 2026-09-10 with
 the spell names (run S01, DECISIONS 152), absorbed the deferred naming
 items (D02, DECISIONS 153) and continued with the creature names (C01,
-DECISIONS 154). The loop: a brief in `scratch/` (the spells one
+DECISIONS 154) and the NPC epithets, bynames and labels (N01, DECISIONS
+155). The loop: a brief in `scratch/` (the spells one
 is `scratch/20260909-spells-brief.md`), alphabetical slices reviewed by Opus
 agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
-id is the name, and appends the `terms/core` entries. Next: NPC epithets and titles, then
-artifacts, book titles.
+id is the name, and appends the `terms/core` entries. Next: artifacts and unique items, then
+book titles.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -128,7 +129,8 @@ so the pass is closed. The books remain the required queue.
 | D01 | Deferred dialogue items: CharGen correlative, cursed captain renames (desvelo eterno, mi única amiga), N de oro sweep (130), five items closed; DECISIONS 151 | 5 | 2 | 142 | 0 | 7b0baa18 |
 | S01 | Pass 7 spell names: 858 reviewed in six Opus slices, reconciled by family; 205 names, 256 sweeps, 7 topic renames, 205 terms; DECISIONS 152 | 858 | 653 | 205 | 0 | 53ec547e |
 | D02 | Deferred naming items: wolfgiver pair, homonym topic ids (3 renamed, 3 kept), Viejo aleta azul, book gold sums; DECISIONS 153 | 5 | 0 | 5 | 0 | 53ec547e |
-| C01 | Pass 7 creature names: 396 reviewed in three Opus slices; 36 names, 146 sweeps, 4 topic renames, 13 held behind the legacy freeze; DECISIONS 154 | 396 | 347 | 36 | 13 | (next commit fills) |
+| C01 | Pass 7 creature names: 396 reviewed in three Opus slices; 36 names, 146 sweeps, 4 topic renames, 13 held behind the legacy freeze; DECISIONS 154 | 396 | 347 | 36 | 13 | 63417a6b |
+| N01 | Pass 7 NPC epithets, bynames and labels: 392 reviewed in three Opus slices; 120 names, 65 sweeps, 1 topic rename, 90 terms, The Good Beast casing closed; DECISIONS 155 | 392 | 272 | 120 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -168,8 +170,11 @@ entry's status with a new entry (never edit an old one) and removing the row.
   with Greater/Lesser and Bonelord, Nix-Hound "Sabueso nix", Lame Corprus
   "Tullido corprus"). Owner call: allow ledger edits with a decision
   reference, or keep the freeze and drop the held rows.
-- "The Good Beast" is "La bestia buena" on the creature record and "la Buena
-  Bestia" in four dialogue lines; settle with the NPC epithets item.
+- `src/Espanol - Morrowind/30_Cell/0917_Pelagiad_Mebestien_Ence_Trader.json` is
+  an English-named duplicate of the Pelagiad trader cell (the Spanish one is
+  "Pelagiad, Mebestian Ence: Mercader"), the same orphan class as Bloodmoon
+  cell 0098; both wait for the owner's `git rm`. The English cell name keeps
+  Bethesda's "Mebestien" typo; the NPC and the Spanish cell say Mebestian.
 - Scroll "Ondusi's Unhinging" (`sc_ondusisunhinging`, "Pergamino: apertura de
   Ondusi") and its vendor line stay for the book-title item; the spell
   "Ondusi's Open Door" is now "Puerta abierta de Ondusi" (DECISIONS 152).
