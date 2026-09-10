@@ -42,7 +42,7 @@ which win while `gmst overrides l10n` is true, so 329 keys are real work and
 those 127 are copied from the ESP rather than translated. Terms are settled in
 `scratch/20260909-l10n-term-table.md`, the spec in
 `scratch/20260909-l10n-brief.md`, and `just l10n` checks a written file
-(TOOLING 146). OMWMusic is written; OMWEngine (112), OMWControls (97),
+(TOOLING 146). OMWMusic and OMWEngine are written; OMWControls (97),
 OMWShaders (39), OMWCamera (36), Calendar (20) and Interface (11) remain, in
 that order of value. Last step of the pass: add `l10n` to the release rsync in
 the justfile, which lists `Bookart Sound Textures` explicitly and would
@@ -53,6 +53,7 @@ optional work.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| ui-l10n-engine | OMWEngine, all 177 keys: 112 written against the brief, 65 copied from the GameSettings they are mapped to; `Difficulty`/`DifficultyEasy`/`DifficultyHard` map to GameSettings the Spanish Morrowind.esm does not carry, so the menu shows OpenMW's English fallback there (see Open owner calls); l10n 0 errors, 4 expected warnings | 1 | | | | |
 | ui-l10n-tools | `scripts/l10n_check.py` and `just l10n`: key parity, order, duplicates, ICU placeholder and plural identity against the pinned `en.yaml`, GMST-drift and untranslated-line warnings (TOOLING 146); brief in `scratch/20260909-l10n-brief.md`; OMWMusic (5 keys) written as the first unit; 18 new tests, 179 pass, l10n 0 errors | 1 | | | | |
 | ui-l10n-prep | engine UI dialect split decided (DECISIONS 145, TOOLING 146); term table in `scratch/20260909-l10n-term-table.md`; two "vídeo" GameSettings fixed with a lexicon row; variety/spell/typecheck 0, lint name rows 0, build clean | 2 | | 2 | 0 | |
 | ini | the 60 Morrowind.ini strings: class quiz and level-up messages as one batch, Opus writer and verifier (DECISIONS 139); variety 0, spell 0, 144 tests | 1 | 53 | 7 | 0 | 1283cfcc |
@@ -132,7 +133,7 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
 | books | 531 | book-bookskill_armorer2 | required |
-| ui-l10n | 324 | OMWEngine (112 of its 177) | optional |
+| ui-l10n | 212 | OMWControls (97 keys) | optional |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -213,7 +214,22 @@ entry's status with a new entry (never edit an old one) and removing the row.
 ## Open owner calls
 
 
-None open.
+**Three Options-menu labels have no Spanish GameSetting to copy.** The
+engine maps `Difficulty`, `DifficultyEasy` and `DifficultyHard` to
+`sDifficulty`, `sEasy` and `sHard`, which the official patch added and the
+Spanish Morrowind.esm does not carry (they are absent from all four `src/`
+plugins; `files/data-mw/scripts/omw/esmfallbacks.lua` lists them under
+"Missing in unpatched MW 1.0"). OpenMW's Lua fallback then invents them in
+English, and because a GameSetting outranks `es.yaml` the Difficulty row of
+the menu reads "Difficulty / Easy / Hard" no matter what we write. The fix is
+three new GameSetting records in `src/Espanol - Morrowind`, which is why it is
+an owner call and not a correction: every other record there came from
+`original/*.esp`, so adding records makes `just check` show a diff against the
+original and makes a future `just unpack` drop them. Recommendation: add the
+three (Dificultad / Fácil / Difícil -- dialect-neutral, so pass 5 is not
+reopened) and note the new invariant in TOOLING. Rejected: leaving it, which
+keeps `just check` clean at the cost of three English words in the menu the
+project exists to remove.
 
 The l10n pass has one thing to verify rather than decide: the Video tab's
 combo boxes are a fixed 200px (`openmw_settings_window.layout` lines 283 and
