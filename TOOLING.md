@@ -851,6 +851,13 @@ Decision: `scripts/link_marks.py` (`just links`, run first by `just lint`, a row
 Consequences: the first run reported 356 lines, 162 after the three filters; the audit (DECISIONS 150) took it to 0 with 10 keeps. What it cannot tell is a homonym: a Spanish topic id that is also an ordinary word ("preparado", "lanza", "Habla", "tanto", "matarme", "preguntas") is reported whenever the word opens a question, and the English line never linked anything; those are the keep rows. `topic_collisions.py` answers that with the English topic id, and folding its English-side test into this check is the next refinement if the keep file grows.
 Status: applied.
 
+## 160. The legacy migration ledger is provenance, not a freeze (2026-09-10)
+
+Context: entry 80 migrated the old glossary TSVs into `terms/core/collection.json` and proved the migration lossless with `tests/test_term_migration.py`, which compared every migrated `.legacy` term's Spanish forms, exceptions, reservations and replacements against the line-by-line ledger in `terms/migration-report.json`. The proof was never retired, so it became a translation constraint: a legacy rendering could not change without failing the test. Pass 7 held 39 reviewed renames behind it (DECISIONS 154(7), 156(6), 157(8)) and could not record five more (DECISIONS 159(5)).
+Decision: the archive stays and the freeze goes. The test keeps checking that the archived TSV bytes hash to the ledger, that every old row is listed with a disposition, that every term id the ledger names still exists, and that each migrated term keeps the row's English form and its original note in `legacy_notes`; it no longer compares a migrated term's Spanish forms, exceptions, reservations or replacements against the ledger, and the historical totals stay as recorded. Migrated terms keep their `.legacy` ids (294 exceptions and the index reference them) and change under the same rule as every other term: a decision reference per change, the retired form in `rejected`. The 138 legacy terms with provenance `partial` remain unenforced until a pass documents them.
+Consequences: `tests/test_term_migration.py` rewritten (the frozen-comparison test becomes the archive check, docstring updated); no data change in this step. The held pass 7 rows are applied next with their own DECISIONS entry.
+Status: applied.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -894,3 +901,4 @@ improvements in scripts/align.py.
 | filenames | preserve Spanish letters in 640 filenames; identical content/build bytes, full round trips and 156 tests pass (DECISIONS 94) | | | | | be2261fb |
 | infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOLING 137; 139 tests pass | | | | | 1f28c48d |
 | infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOLING 138; 144 tests pass | | | | | 1283cfcc |
+| infra-28 | legacy migration ledger demoted to provenance; `tests/test_term_migration.py` archive check; TOOLING 160 | | | | | (next commit fills) |

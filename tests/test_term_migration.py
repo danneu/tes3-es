@@ -1,4 +1,4 @@
-"""Behavioral audit of the frozen legacy migration, without game-data writes."""
+"""Behavioral audit of the legacy migration, without game-data writes."""
 
 from __future__ import annotations
 
@@ -110,7 +110,15 @@ class MigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported replacement"):
             migrate(self.legacy, self.aligned)
 
-    def test_checked_in_inventory_and_current_store_account_for_all_legacy_rows(self) -> None:
+    def test_checked_in_archive_and_current_store_account_for_all_legacy_rows(self) -> None:
+        """The archive is provenance, not a freeze (TOOLING 160).
+
+        Every old row must still be hashed, listed with a disposition and
+        represented by a live term that keeps the row's English and its
+        original note. The Spanish forms, exceptions, reservations and
+        replacements of a migrated term are current terminology and change
+        under the normal rule, a decision reference per change.
+        """
         report: dict[str, Any] = json.loads((REPO / "terms/migration-report.json").read_text())
         store = Store.load(REPO / "terms")
         resolved = store.resolve()
@@ -130,34 +138,14 @@ class MigrationTests(unittest.TestCase):
             definition = resolved[row["term_ids"][0]].definition
             columns = row["raw"].split("\t")
             if row["source"] == "glossary.tsv":
-                self.assertEqual({fold(form) for form in row["accepted_forms"]},
-                                 {fold(form) for form in definition["matching"]["forward_spanish_forms"]})
                 self.assertIn(columns[3], definition["legacy_notes"])
                 self.assertIn(columns[0], definition["matching"]["forward_english_forms"])
-            elif row["source"] == "prose-ok.tsv":
-                typ, rid, field, english, reason = columns
-                direction = ("forward" if any(fold(english) == fold(form) for form in
-                             definition["matching"]["forward_english_forms"]) else "reverse")
-                expected = {"term_id": definition["id"], "direction": direction,
-                            "scope": "core", "type": typ, "id": rid,
-                            "field": field, "topic": row["topic"],
-                            "reason": reason, "status": row["status"]}
-                self.assertIn(expected, definition["exceptions"])
             elif row["source"] == "reserved.tsv":
-                spanish, es_variants, english, en_variants, reason = columns
-                self.assertIn({"spanish_forms": [spanish, *es_variants.split("|")],
-                               "required_english_forms": [english, *en_variants.split("|")],
-                               "reason": reason}, definition["reservations"])
-                self.assertIn(reason, definition["legacy_notes"])
+                self.assertIn(columns[4], definition["legacy_notes"])
             elif row["source"] == "glossary-fix.tsv":
-                _english, old, new, note = columns
-                replacements = [*definition["replacements"], *definition["retired_replacements"]]
-                self.assertTrue(any(rule["old"] == old and rule["new"] == new
-                                    and note in rule["reason"] for rule in replacements))
-                self.assertIn(note, definition["legacy_notes"])
-        # Freeze the migrated inventory, while allowing new terminology to be
-        # added after migration. Every legacy ID was checked above against the
-        # current store; additions must not change the historical totals.
+                self.assertIn(columns[3], definition["legacy_notes"])
+        # The migrated inventory is history: additions after migration must
+        # not change the historical totals recorded by the report.
         migrated_ids = {identifier for row in report["ledger"]
                         for identifier in row.get("term_ids", [])}
         self.assertEqual(len(migrated_ids), 306)
@@ -165,10 +153,6 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(report["totals"]["exceptions"], 288)
         self.assertEqual(report["totals"]["active_replacements"], 21)
         self.assertEqual(report["totals"]["inactive_replacements"], 2)
-        # Current definitions may also gain reviewed exceptions or rules.
-        # The field-level assertions above require every legacy rule to remain
-        # represented; live collection sizes are not migration invariants.
-        self.assertTrue(any("sense separation" in note for note in resolved["bolt.legacy"].definition["limitations"]))
         self.assertEqual(report["blockers"], [])
 
     def test_same_accepted_form_cannot_be_an_active_retirement(self) -> None:
