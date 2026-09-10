@@ -27,7 +27,12 @@ Usage:
 
         "protect" lists the Dialogue topic ids and Cell names that occur in
         "es" whole-word: engine identifiers the rewrite has to keep verbatim
-        or the hyperlink and the map break (see protect.py). "twins" lists
+        or the hyperlink and the map break (see protect.py). "unprotect" is
+        its opposite and appears only when the report row's category is
+        "stray:<topic_es>" (scripts/topic_graph.py): the Spanish line
+        hyperlinks a topic the English line never linked, so the rewrite is
+        there to take that link away and `apply` will not fail on it. Every
+        other id stays protected. "twins" lists
         the other DialogueInfo entries whose English is the very same, with
         their current Spanish, so the same line does not drift apart in two
         places; both are empty lists when there is nothing to say.
@@ -80,7 +85,8 @@ Usage:
             breaks are as many as in es (a difference of one or two is a
             warning, more is a failure);
           * every Dialogue topic id that occurs in es whole-word still
-            occurs in es_new, so hyperlinks keep resolving;
+            occurs in es_new, so hyperlinks keep resolving -- except the ids
+            the item's "unprotect" list names, which it is there to drop;
           * scripts/variety.py finds no hit left in es_new, unless the
             item's "note" says the text "keeps" something.
 
@@ -372,6 +378,26 @@ def order_flags(pairs, es, rtype, field, lexicon):
     return [f"{cat}:{match}" for _, (cat, match) in ordered]
 
 
+STRAY_CATEGORY = "stray:"
+
+
+def unprotected(pairs: Sequence[tuple[str, str]]) -> list[str]:
+    """The topic ids a "stray:<topic_es>" report row lets this item lose.
+
+    `topic_graph.py` reports a stray link -- a topic the Spanish line
+    hyperlinks and the English line never did -- and the rewrite exists to
+    remove it, so the link check has to be told which ids may go. Every
+    other id in the text stays protected as before.
+    """
+    seen: dict[str, None] = {}
+    for category, _match in pairs:
+        if category.startswith(STRAY_CATEGORY):
+            topic = category[len(STRAY_CATEGORY):].strip()
+            if topic:
+                seen.setdefault(topic, None)
+    return list(seen)
+
+
 def meta_for(rec, topic, topic_type, copies):
     meta = {}
     if rec.get("type") == "DialogueInfo":
@@ -469,7 +495,8 @@ def extract(args: argparse.Namespace) -> int:
                 meta["copies_disagree"] = True
                 meta["copy_texts"] = list(dict.fromkeys(t for t in texts if t is not None))
             en = english(aligned, rtype, rid, field, topics[key][0])
-            out.append({
+            unprotect = unprotected(pairs)
+            item: dict[str, Any] = {
                 "type": rtype,
                 "id": rec.get("id", rid),
                 "field": field,
@@ -481,7 +508,10 @@ def extract(args: argparse.Namespace) -> int:
                                                  meta.get("quest_state")) else [],
                 "twins": twins_of(rtype, rid, topics[key][0], en, same_en, said),
                 "meta": meta,
-            })
+            }
+            if unprotect:
+                item["unprotect"] = unprotect
+            out.append(item)
 
     for key in set(by_record) - {k[:2] for k in found}:
         missing.append(f"{key[0]}:{key[1]} (no record in src)")
@@ -592,6 +622,12 @@ def check_item(item, es, vocab, lexicon, rec=None):
         # new text is credited with every link the engine would make in it.
         lost_topics = (vocab.topics_in(es, whole_word=True)
                        - vocab.topics_in(es_new))
+    # A topic-graph "stray" row says the engine hyperlinks a topic here that
+    # the English line never linked, and the rewrite's whole job is to take
+    # that link away. `unprotect` names the ids that item is allowed to
+    # lose, one per stray row; everything else stays protected.
+    allowed = {str(t).lower() for t in (item.get("unprotect") or [])}
+    lost_topics -= allowed
     if lost_topics:
         fails.append("topic links dropped: " + ", ".join(sorted(lost_topics)))
 

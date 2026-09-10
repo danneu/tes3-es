@@ -883,6 +883,16 @@ Rejected: dropping `speaker_cell` from `SIG_FIELDS` (changes every signature; a 
 
 Consequences: `tmp/aligned.tsv` grows by rows only, none changed; 13 rows in `topic-pairs.tsv` settled by reading both topics; `Tumbas de Skaalara` has no English topic at all (a Spanish-only addition, deferred). Tests in `tests/test_topic_graph.py` and `tests/test_topic_pairs.py`. Counts in the STATUS run log.
 
+## 168. A batch item may unprotect the stray links it is meant to lose (2026-09-10)
+
+Context: `batch.py apply` refuses an item whose rewrite drops a topic id the old Spanish linked as a whole word, which is right for every pass but the one that removes stray links (DECISIONS 163(2)): there the drop is the point, and `--force` waives every other check with it.
+
+Decision: an extract report category of the form `stray:<topic_es>` makes `extract` add `"unprotect": [topic_es, ...]` to the item, and `apply` leaves exactly those ids out of the link protection for that item; `protect` is still computed and listed as before, `unprotect` overrides it for the named ids. An item whose `es_new` equals `es` is a counted no-op. `tmp/triage/graph_to_batches.py` turns `tmp/topic-graph.tsv` into such a report and chunks the extract by topic.
+
+Rejected: `--force` for the stray chunks (waives the placeholder and register checks too); dropping link protection for the whole pass.
+
+Consequences: 5 tests in `tests/test_batch.py`; 227 tests.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,

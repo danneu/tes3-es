@@ -82,6 +82,38 @@ class BatchIdentityTests(unittest.TestCase):
         self.assertEqual(by_topic["Second"]["twins"],
                          [{"id": "reused", "topic": "first", "es": "Primero."}])
 
+    def test_extraction_turns_a_stray_category_into_unprotect(self) -> None:
+        """A "stray:<topic_es>" row names the link the rewrite is to remove."""
+        self.report.write_text(
+            "type\tid\tfield\tcategory\tmatch\tsnippet\n"
+            "DialogueInfo\treused\ttext\tstray:contrabando\tsmuggling\t\n"
+            "DialogueInfo\treused\ttext\tmissing:Talk\thabla conmigo\t\n",
+            encoding="utf-8")
+        self.write_records("topics.json",
+                           self.dialogue("First", "Hablé del contrabando."))
+        self.write_alignment([["DialogueInfo", "reused", "text",
+                               "I spoke of it.", "Hablé del contrabando.",
+                               "id", "first"]])
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertEqual(item["unprotect"], ["contrabando"])
+        self.assertEqual(item["flags"], ["stray:contrabando:smuggling",
+                                         "missing:Talk:habla conmigo"])
+
+    def test_extraction_omits_unprotect_when_nothing_is_stray(self) -> None:
+        self.report.write_text(
+            "type\tid\tfield\tcategory\tmatch\tsnippet\n"
+            "DialogueInfo\treused\ttext\tmissing:Talk\thabla conmigo\t\n",
+            encoding="utf-8")
+        self.write_records("topics.json", self.dialogue("First", "Primero."))
+        self.write_alignment([["DialogueInfo", "reused", "text", "First.",
+                               "Primero.", "id", "first"]])
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertNotIn("unprotect", item)
+
     def test_application_changes_only_selected_topic_in_every_copy(self) -> None:
         records = self.dialogue("First", "Primero.", _note="Keep this note")
         first = self.write_records("topics.json", records + self.dialogue("Second", "Segundo."))
@@ -286,6 +318,50 @@ class TopicLinkCheckTests(unittest.TestCase):
         result, output = self.apply("Espero el envío de la calavera.")
         self.assertEqual(result, 1, output)
         self.assertIn("topic links dropped: entrega", output)
+        self.assertEqual(path.read_bytes(), before)
+
+    # --- unprotect: the stray links a rewrite is there to remove -----------
+
+    def apply_item(self, **fields: object) -> tuple[int, str]:
+        """Apply one item spelled out in full, for the keys `apply` omits."""
+        item = {"type": "DialogueInfo", "id": "entry", "field": "text", **fields}
+        self.batch.write_text(json.dumps([item], ensure_ascii=False),
+                              encoding="utf-8")
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            result = batch.main(["apply", str(self.batch), str(self.source),
+                                 "--lexicon", str(self.lexicon)])
+        return result, stdout.getvalue() + stderr.getvalue()
+
+    def test_unprotect_lets_the_named_link_go(self) -> None:
+        path = self.journal("Espero la entrega de la calavera.",
+                            quest_state="Finished")
+        result, output = self.apply_item(es_new="Espero el envío de la calavera.",
+                                         unprotect=["entrega"])
+        self.assertEqual(result, 0, output)
+        self.assertNotIn("topic links dropped", output)
+        self.assertEqual(json.loads(path.read_text())[1]["text"],
+                         "Espero el envío de la calavera.")
+
+    def test_unprotect_does_not_excuse_any_other_dropped_link(self) -> None:
+        path = self.journal("Espero la entrega en el escondrijo de Fargoth.",
+                            quest_state="Finished")
+        before = path.read_bytes()
+        result, output = self.apply_item(
+            es_new="Espero el envío en el escondite de Fargoth.",
+            unprotect=["entrega"])
+        self.assertEqual(result, 1, output)
+        self.assertIn("topic links dropped: escondrijo de fargoth", output)
+        self.assertNotIn("entrega", output.split("topic links dropped: ")[1])
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_an_unchanged_item_is_a_no_op_and_never_a_failure(self) -> None:
+        text = "Espero la entrega de la calavera."
+        path = self.journal(text, quest_state="Finished")
+        before = path.read_bytes()
+        result, output = self.apply_item(es_new=text)
+        self.assertEqual(result, 0, output)
+        self.assertNotIn("topic links dropped", output)
         self.assertEqual(path.read_bytes(), before)
 
 
