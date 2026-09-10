@@ -257,7 +257,9 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       renamed, 11 coinages (DECISIONS 152); the deferred naming items
       (wolfgiver pair, homonym topics, Blue Fin casing, book gold sums)
       closed with it (DECISIONS 153)
-- [ ] Book titles
+- [x] Book titles: 635 reviewed, 234 renamed by kind and series, 4 topics
+      renamed, 17 rows held behind the legacy freeze, Oblivion swept
+      corpus-wide (DECISIONS 157)
 - [ ] Raise the other 15 volumes of the 36 Lessons to the sermon register
       (vosotros / vos reverencial) so all 37 read in one voice; hand-raise
       the quoted blessing and incantation in The Real Barenziah 1 and 4

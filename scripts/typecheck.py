@@ -95,6 +95,10 @@ EXEMPT = {
     # "Hair Shirt of Saint Aralor" is a cilicio, the Spanish word for the
     # penitential garment (DECISIONS 156); "camisa" would be a calque.
     ("Clothing", "expensive_shirt_hair"),
+    # No-h's Picture Book of Wood is "Álbum de maderas de No-h": a picture
+    # book is an álbum, not a libro (DECISIONS 157).
+    ("Book", "bk_briefhistoryofwood"),
+    ("Book", "bk_briefhistoryofwood_01"),
 }
 
 
