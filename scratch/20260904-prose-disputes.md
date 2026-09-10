@@ -3355,3 +3355,12 @@ Opus writes and verifies against `scratch/20260909-books-brief.md`: 14 accepted,
 
 1. bk_fur_armor "You call yourself a hunter, now prove it" / "the proud owner of" / "Could you be the first?": W "Te haces llamar cazador ... el orgulloso dueño de ... el primero"; V ungendered "Dices que sabes cazar; ahora demuéstralo ... podrías llevar con orgullo ... ¿Serás tú quien lo consiga?". Decision: verifier. The flyer addresses the player and the player is never gendered (DECISIONS 74, 75(6), 77(7), 135(3), 139(2)); the rule binds the sibling flyers bk_custom_armor and sc_fur_armor when they reach a batch.
 2. bk_snowprince title line: W "Caída del Príncipe de las Nieves"; V the name field's "Caída del Prínc. de las Nieves". Decision: writer. The name is abbreviated only because the NAME field holds 31 characters; the dialogue cites the full title (0576_BM_Falmer.json, Athellor's greeting). Brief amended: a name truncated by the field limit is expanded in the title line.
+
+## Books run 02 (book-sc_fur_armor .. book-bookskill_armorer1, plan units 25-48)
+
+Opus writes and verifies against the books brief: 8 accepted, 15 corrected, 4 disputed; all dry runs clean.
+
+1. sc_lycanthropycure "DREADED WOLF, BEGONE!": W "¡LOBO TEMIDO, FUERA!"; V "¡TEMIDO LOBO, FUERA!". Decision: verifier; an incantatory vocative fronts its epithet (prose brief 4, evaluative reading).
+2. BookSkill_Alteration5 "Adamantine Tower" / "Cloven Duality": W "Torre Adamantine", "Dualidad Escindida"; V "Torre Adamantina", "Dualidad Sesgada" (the Block5 form). Decision: "Torre Adamantina" and "Dualidad Hendida" (DECISIONS 144); bk_mysteriousakavir swept; Block5 waits for the 36 Lessons raise.
+3. BookSkill_Alchemy1 "honeyed gorapples": W "Gorapples con miel" (English left in); V a Spanish coinage. Decision: "Gormanzanas con miel" (DECISIONS 144).
+4. BookSkill_Alteration4 "the mercy seat": W "el asiento de la misericordia" (inherited); V "la silla de la misericordia" (the Athletics5 form). Decision: writer; Athletics5 is in variety-keep and aligns with the 36 Lessons raise.

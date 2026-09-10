@@ -21,7 +21,7 @@ The books brief is `scratch/20260909-books-brief.md` (it supplements the
 prose brief; the workflow's `brief` argument points at it). Book units are
 one whole record each, 24 per run. The loop is
 
-    sh scripts/pass6/make_book_units.sh 25 48   # extract the 25th..48th book units of the plan
+    sh scripts/pass6/make_book_units.sh 49 72   # extract the 49th..72nd book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260909-books-brief.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
@@ -90,7 +90,8 @@ current counts.
 | opening | The game opening: 18 CharGen scripts and 20 census-office lines, one voice; DECISIONS 135 | 1 | 35 | 3 | 0 | 2ec9d3ea |
 | 51 | Bloodmoon topics, greetings, persuasion (bm-topic-01..23, bm-greeting-01..05, bm-persuasion-01); DECISIONS 136 | 29 | 761 | 63 | 7 | 9424536e |
 | 52 | Correccion journals cq-journal-01..44; three item/topic renames; link check mirrors the engine; DECISIONS 141, TOOLING 142 | 44 | 1368 | 62 | 23 | be5c3d82 |
-| B01 | Books 1-24 of the plan (book-bk_bm_stockcert .. book-sc_frosselnote, Bloodmoon); books brief; month names and Caída de la Escarcha; DECISIONS 143 | 24 | 14 | 9 | 2 | (next commit fills) |
+| B01 | Books 1-24 of the plan (book-bk_bm_stockcert .. book-sc_frosselnote, Bloodmoon); books brief; month names and Caída de la Escarcha; DECISIONS 143 | 24 | 14 | 9 | 2 | 5822e10f |
+| B02 | Books 25-48 of the plan (book-sc_fur_armor .. book-bookskill_armorer1); Torre Adamantina, Dualidad Hendida, gormanzanas; DECISIONS 144 | 24 | 8 | 15 | 4 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -105,11 +106,11 @@ Hand-kept: `scratch/20260904-prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
 Required units remaining: 579. Optional units remaining: 189.
-Next required unit: book-sc_fur_armor (plan row 25; `sh scripts/pass6/make_book_units.sh 25 48`).
+Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make_book_units.sh 49 72`).
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 555 | book-sc_fur_armor | required |
+| books | 531 | book-bookskill_armorer2 | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -184,6 +185,7 @@ entry's status with a new entry (never edit an old one) and removing the row.
   Helseth dinner address, "glorifica" versus "honra", epithets, month
   names, truncated books (earlier book-pass notes in
   `scratch/20260904-book-disputes.md` and `scratch/20260904-book-oneoffs.md`).
+- 36 Lessons in variety-keep.txt (ROADMAP 7 raise): BookSkill_Block5 "Dualidad Sesgada" -> "Dualidad Hendida", BookSkill_Athletics5 "la silla de la misericordia" -> "el asiento de la misericordia" (DECISIONS 144).
 - Voice units: optional, not planned.
 
 ## Open owner calls

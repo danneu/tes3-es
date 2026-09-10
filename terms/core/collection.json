@@ -6552,7 +6552,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "glass.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "BookSkill_Alchemy1",
+          "field": "text",
+          "topic": "",
+          "reason": "\"raise a glass to his lips\" is the drinking glass, \"copa\", not the material (books run 02)",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "The material, in names and prose alike (DECISIONS 50); cristal is kept only for crystal, and the drinking Green/Yellow Glass is a Vaso. \"glass-like\" is vítreo."
       ],
@@ -8394,6 +8406,39 @@
           "topic": "pequeño secreto",
           "reason": "\"things that like to hide out\": the verb, not the skill",
           "status": "accepted"
+        },
+        {
+          "term_id": "hide.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_ThirskHistory",
+          "field": "text",
+          "topic": "",
+          "reason": "the verb \"hide out\" (Alain Montrose hiding in Thirsk), not the Hide skill (books run 02)",
+          "status": "accepted"
+        },
+        {
+          "term_id": "hide.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_ThirskHistory_revised_f",
+          "field": "text",
+          "topic": "",
+          "reason": "the verb \"hide out\" (Alain Montrose hiding in Thirsk), not the Hide skill (books run 02)",
+          "status": "accepted"
+        },
+        {
+          "term_id": "hide.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_ThirskHistory_revised_m",
+          "field": "text",
+          "topic": "",
+          "reason": "the verb \"hide out\" (Alain Montrose hiding in Thirsk), not the Hide skill (books run 02)",
+          "status": "accepted"
         }
       ],
       "legacy_notes": [
@@ -9053,7 +9098,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "keeper.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "BookSkill_Acrobatics4",
+          "field": "text",
+          "topic": "",
+          "reason": "\"gate-keeper\" is the porter, \"portero\", not the Keeper rank (books run 02)",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "Imperial Knights rank 5, DECISIONS 72; the rank label only, so it no longer collides with the Fighters Guild Guardian. The common noun keeps guardián (keeper of a shrine, of a gate, of a lighthouse) and tendero (shop-keeper)."
       ],
@@ -11865,6 +11922,17 @@
           "field": "text",
           "topic": "tipos de armadura exótica",
           "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
+          "status": "accepted"
+        },
+        {
+          "term_id": "ornate.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "BookSkill_Acrobatics4",
+          "field": "text",
+          "topic": "",
+          "reason": "\"ornate railings\" describes the fence, not the Ornate item prefix (books run 02)",
           "status": "accepted"
         }
       ],
@@ -17627,6 +17695,162 @@
       ],
       "decision_refs": [
         141
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "adamantine-tower.place",
+      "english": {
+        "canonical": "Adamantine Tower",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Direnni Tower, Ada-Mantia, the oldest structure in Tamriel; named in BookSkill_Alteration5 and bk_mysteriousakavir. \"Adamantine\" is an ordinary English adjective (adamantino/a) and is translated. DECISIONS 144."
+      },
+      "spanish": {
+        "preferred": "Torre Adamantina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Adamantine Tower"
+        ],
+        "forward_spanish_forms": [
+          "Torre Adamantina"
+        ]
+      },
+      "rationale": "The Direnni Tower, Ada-Mantia, the oldest structure in Tamriel; named in BookSkill_Alteration5 and bk_mysteriousakavir. \"Adamantine\" is an ordinary English adjective (adamantino/a) and is translated. DECISIONS 144.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Torre Adamantine",
+          "reason": "DECISIONS 144: untranslated English adjective."
+        },
+        {
+          "form": "Torreón de Adamantino",
+          "reason": "DECISIONS 144: reads adamantine as a material noun and tower as a keep."
+        }
+      ],
+      "decision_refs": [
+        144
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cloven-duality.lore",
+      "english": {
+        "canonical": "Cloven Duality",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Vivec's term in the 36 Lessons (sermons 32 and 36) for the split of the world into two halves; \"cloven\" is hendido, split in two. DECISIONS 144."
+      },
+      "spanish": {
+        "preferred": "Dualidad Hendida",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cloven Duality"
+        ],
+        "forward_spanish_forms": [
+          "Dualidad Hendida"
+        ]
+      },
+      "rationale": "Vivec's term in the 36 Lessons (sermons 32 and 36) for the split of the world into two halves; \"cloven\" is hendido, split in two. DECISIONS 144.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Dualidad Sesgada",
+          "reason": "DECISIONS 144: sesgada is slanted or biased, not cloven."
+        },
+        {
+          "form": "Dualidad Escindida",
+          "reason": "DECISIONS 144: a writer's variant; one form for the series."
+        }
+      ],
+      "decision_refs": [
+        144
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "cloven-duality.lore",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "BookSkill_Block5",
+          "field": "text",
+          "topic": "",
+          "reason": "\"Dualidad Sesgada\" stays until the 36 Lessons raise (variety-keep.txt; DECISIONS 144)",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "gorapple.food",
+      "english": {
+        "canonical": "gorapple",
+        "aliases": [
+          "gorapples"
+        ],
+        "inflections": [],
+        "sense": "A fruit of Morrowind named once in the corpus, in the Helseth dinner letter (BookSkill_Alchemy1, \"honeyed gorapples\"); a transparent coinage on apple gets a Spanish coinage by a native pattern, as wickwheat and bittergreen do. DECISIONS 144."
+      },
+      "spanish": {
+        "preferred": "gormanzana",
+        "inflections": [
+          "gormanzanas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "gorapple",
+          "gorapples"
+        ],
+        "forward_spanish_forms": [
+          "gormanzana",
+          "gormanzanas"
+        ]
+      },
+      "rationale": "A fruit of Morrowind named once in the corpus, in the Helseth dinner letter (BookSkill_Alchemy1, \"honeyed gorapples\"); a transparent coinage on apple gets a Spanish coinage by a native pattern, as wickwheat and bittergreen do. DECISIONS 144.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Gorapples",
+          "reason": "DECISIONS 144: an English word left in the Spanish text."
+        },
+        {
+          "form": "manzanas",
+          "reason": "DECISIONS 144: drops the coinage."
+        }
+      ],
+      "decision_refs": [
+        144
       ],
       "historical_decision_refs": [],
       "reservations": [],
