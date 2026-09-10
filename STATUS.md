@@ -30,10 +30,31 @@ one whole record each, 24 per run. The loop is
 The "Remaining units" table under "Queue and recorded completions" holds the
 current counts.
 
+A side track opened on 2026-09-09: the OpenMW Options menu still shows English
+for the strings that belong to the engine rather than to any content file.
+Translating them means writing `data/l10n/<Context>/es.yaml`, 456 keys across
+eight contexts, of which OMWEngine (177) is what a player actually sees.
+DECISIONS 145 exempts the engine UI from the neutral LatAm target and draws
+the line by file location, so `src/` is unaffected and pass 5 stays closed.
+The surface is smaller than the key counts suggest: the engine's own
+`files/data-mw/l10n/*/gmst.yaml` maps 127 of the 456 keys to GameSettings,
+which win while `gmst overrides l10n` is true, so 329 keys are real work and
+those 127 are copied from the ESP rather than translated. Terms are settled in
+`scratch/20260909-l10n-term-table.md`, the spec in
+`scratch/20260909-l10n-brief.md`, and `just l10n` checks a written file
+(TOOLING 146). OMWMusic is written; OMWEngine (112), OMWControls (97),
+OMWShaders (39), OMWCamera (36), Calendar (20) and Interface (11) remain, in
+that order of value. Last step of the pass: add `l10n` to the release rsync in
+the justfile, which lists `Bookart Sound Textures` explicitly and would
+otherwise ship without it. The books remain the required queue; this is
+optional work.
+
 ## Run log
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| ui-l10n-tools | `scripts/l10n_check.py` and `just l10n`: key parity, order, duplicates, ICU placeholder and plural identity against the pinned `en.yaml`, GMST-drift and untranslated-line warnings (TOOLING 146); brief in `scratch/20260909-l10n-brief.md`; OMWMusic (5 keys) written as the first unit; 18 new tests, 179 pass, l10n 0 errors | 1 | | | | |
+| ui-l10n-prep | engine UI dialect split decided (DECISIONS 145, TOOLING 146); term table in `scratch/20260909-l10n-term-table.md`; two "vídeo" GameSettings fixed with a lexicon row; variety/spell/typecheck 0, lint name rows 0, build clean | 2 | | 2 | 0 | |
 | ini | the 60 Morrowind.ini strings: class quiz and level-up messages as one batch, Opus writer and verifier (DECISIONS 139); variety 0, spell 0, 144 tests | 1 | 53 | 7 | 0 | 1283cfcc |
 | terms-follow-up | reconcile eight Bloodmoon journal titles with approved terms and live Tribunal copies (DECISIONS 81); lint/typecheck/spell 0, build clean | | | 8 | 0 | 6bdc145b |
 | 1 | main quest mw-mq-01..14 | 14 | | | | beb71769 |
@@ -111,6 +132,7 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
 | books | 531 | book-bookskill_armorer2 | required |
+| ui-l10n | 324 | OMWEngine (112 of its 177) | optional |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -192,6 +214,12 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 
 None open.
+
+The l10n pass has one thing to verify rather than decide: the Video tab's
+combo boxes are a fixed 200px (`openmw_settings_window.layout` lines 283 and
+293) and "Pantalla completa en ventana" is the longest proposed string.
+German ships one as long in the same box, so this wants a screenshot after
+the first draft, not a decision now.
 
 ## Conventions worth remembering
 

@@ -158,6 +158,12 @@ variety *args:
     mkdir -p "{{tmp}}"
     python3 scripts/variety.py "{{tmp}}/variety.tsv" src/*/ ini {{args}}
 
+# Check data/l10n/*/es.yaml (the OpenMW engine UI) against the pinned English:
+# key parity and order, ICU placeholders, and whether a value that a
+# GameSetting already covers still agrees with it. Must report 0 errors.
+l10n *args:
+    python3 scripts/l10n_check.py {{args}}
+
 # Select prose by batch unit -> a variety-style report batch-extract can read.
 # `just prose-report --write-plan tmp/prose-plan.tsv` writes the whole pass-6
 # partition; `just prose-report --plan tmp/prose-plan.tsv --out-dir tmp/prose`
