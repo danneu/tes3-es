@@ -585,6 +585,12 @@ class Handler(BaseHTTPRequestHandler):
             state.store.delete_candidate(entry["path"], self.candidate_id(body))
             self.send_json(state.file_json(entry))
             return
+        if raw == ["api", "candidates", "others"]:
+            body = self.body()
+            entry = state.entry(str(body.get("path") or ""))
+            state.store.delete_other_candidates(entry["path"])
+            self.send_json(state.file_json(entry))
+            return
         if raw == ["api", "spanish"]:
             body = self.body()
             self.send_json(state.remove_spanish(str(body.get("path") or "")))

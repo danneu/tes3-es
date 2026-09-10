@@ -1322,6 +1322,15 @@ function buildRow(f, index) {
     for (var i = 0; i < cands.length; i++) {
       strip.appendChild(buildChip(f, cands[i], i));
     }
+    var others = 0;
+    for (var j = 0; j < cands.length; j++) {
+      if (!isPromoted(f, cands[j])) { others++; }
+    }
+    if (others > 1 || (others === 1 && cands.length > 1)) {
+      var delAll = el("button", "linkbtn");
+      confirmClick(delAll, "Delete all but promoted", function () { deleteOtherCandidates(f); });
+      strip.appendChild(delAll);
+    }
     row.appendChild(strip);
   }
   return row;
@@ -1422,6 +1431,24 @@ async function deleteCandidate(f, id) {
     if (state.lastCandidate && state.lastCandidate.path === f.path
         && state.lastCandidate.id === id) {
       state.lastCandidate = null;
+    }
+    refreshRow(f.path);
+    refreshGroupsSoon();
+  } catch (e) {
+    toast(errText(e));
+  }
+}
+
+async function deleteOtherCandidates(f) {
+  try {
+    var entry = await api("DELETE", "/api/candidates/others", { path: f.path });
+    f.candidates = entry.candidates || [];
+    if (state.lastCandidate && state.lastCandidate.path === f.path) {
+      var still = false;
+      for (var i = 0; i < f.candidates.length; i++) {
+        if (candId(f.candidates[i]) === state.lastCandidate.id) { still = true; }
+      }
+      if (!still) { state.lastCandidate = null; }
     }
     refreshRow(f.path);
     refreshGroupsSoon();

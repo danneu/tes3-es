@@ -261,6 +261,17 @@ class Store:
         raw_path.write_bytes(raw)
         write_json(meta_path, meta)
 
+    def delete_other_candidates(self, path: str) -> int:
+        """Remove every candidate of a voice file except the promoted one; return the count."""
+        promoted = (self.provenance_for(path) or {}).get("candidate")
+        removed = 0
+        for candidate_id in self.candidate_ids(path):
+            if candidate_id == promoted:
+                continue
+            if self.delete_candidate(path, candidate_id):
+                removed += 1
+        return removed
+
     def delete_candidate(self, path: str, candidate_id: str) -> bool:
         """Remove a candidate's three files; report whether anything was removed."""
         removed = False

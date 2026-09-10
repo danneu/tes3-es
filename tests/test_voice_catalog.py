@@ -470,3 +470,28 @@ class RangeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DeleteOtherCandidatesTests(unittest.TestCase):
+    """delete_other_candidates keeps only the promoted candidate."""
+
+    def test_keeps_promoted_only(self) -> None:
+        import tempfile
+        from voice_ui import store as store_mod
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "voice").mkdir()
+            (root / "voice" / "provenance.json").write_text("{}\n", encoding="utf-8")
+            (root / "voice" / "voices.json").write_text('{"groups": {}}\n', encoding="utf-8")
+            st = store_mod.Store(root)
+            path = "b/m/Hlo_BM001.mp3"
+            ids = [store_mod.uuid7() for _ in range(3)]
+            for cid in ids:
+                st.write_candidate(path, cid, b"raw", {"text": "x"})
+                _raw, normalized, _meta = st.candidate_files(path, cid)
+                normalized.write_bytes(b"norm")
+            st.set_provenance(path, {"tool": "elevenlabs", "candidate": ids[1]})
+            self.assertEqual(st.delete_other_candidates(path), 2)
+            self.assertEqual(st.candidate_ids(path), [ids[1]])
+            self.assertEqual(st.delete_other_candidates(path), 0)
