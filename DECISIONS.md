@@ -1883,3 +1883,13 @@ honorable", first person like the rest of the entry. The three topic ids above
 remain the one place the tree still says `asesinado` for `killed`.
 
 Status: applied.
+
+## 192. "fetcher" is "recadero", "s'wit" stays "s'wit": the Dunmer slurs settled (2026-09-11)
+
+Context: "fetcher" is the Morrowind slur for a lackey, someone who fetches for their betters. The Spanish rendered it "entrometido" (a meddler, the wrong insult) in 29 records and as five other words elsewhere ("desgraciados", "bastardos", "bastardo barato", "idiota", "estúpido"). "s'wit" (Dunmeris for fool) was rendered five ways across 8 records ("S'wit", "villano", "inútil", "botarate", and dropped from both Dunmer "This is the end of you, s'wit" attack lines). "n'wah" was already verbatim in all 86 records. The owner raised the fetcher sense while reviewing the Argonian hit barks.
+
+Decision: (1) "fetcher" is "recadero" (recadera, recaderos, recaderas) wherever it is a noun or a bark: an ordinary job word hurled as an insult, the way the English works, keeping the fetch-and-carry sense. 36 records swept, sentences re-read so the new word sits naturally ("ese recadero tacaño", "¡Estúpido recadero!"); where the current line had dropped the insult it is restored. "guar fetcher" stays "pastor de guars" (entry 508 point 6; term exception). (2) "s'wit" is kept verbatim, lower-case mid-sentence: it is Dunmeris vocabulary, not English, so like n'wah it reads as exotic, not untranslated. 7 records; the attack twins get their vocative back ("Este es tu fin, s'wit."). (3) In-world vocabulary carries no marker: no italics (nothing in the pipeline renders them), no asterisks (they would show in the UI and be spoken by the voice synthesis), no quotes. Terms `fetcher.slur` and `swit.slur`.
+
+Rejected: "lacayo" (correct but a stock insult with no charm); "mandadero" (Mexican regionalism); "recadero" was kept although a Mexican reader may not know it, since the alternatives are regional too and the word is transparent in context; keeping "fetcher" untranslated (an English word would read as a translation gap, unlike n'wah); "entrometido" (meddler is a different insult).
+
+Consequences: 43 records changed in 21 files (dialogue, one book, one Tribunal idle); 18 voiced clips need regenerating (Atk_DM005, DF005, DM003, DF003, RF004, WM002, WF002; Hlo_DM027, DF027; Hit_KF003, KM003, IF003, OM009, OF003, HF003, BM003, AF003; tIdl_DF013), tracked by `just voice-stale`.

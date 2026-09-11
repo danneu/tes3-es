@@ -47177,6 +47177,134 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "fetcher.slur",
+      "english": {
+        "canonical": "fetcher",
+        "aliases": [],
+        "inflections": [
+          "fetchers"
+        ],
+        "sense": "Dunmer insult for a lackey, someone who fetches for their betters; not a meddler. The compound \"guar fetcher\" is a herder and is not this term."
+      },
+      "spanish": {
+        "preferred": "recadero",
+        "inflections": [
+          "recadera",
+          "recaderos",
+          "recaderas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "fetcher",
+          "fetchers"
+        ],
+        "forward_spanish_forms": [
+          "recadero",
+          "recadera",
+          "recaderos",
+          "recaderas"
+        ]
+      },
+      "rationale": "The slur calls someone an errand boy, so \"recadero\" carries both the sense and the contempt; the inherited \"entrometido\" is a meddler and translates the wrong insult. Gender and number follow the person insulted. \"guar fetcher\" stays \"pastor de guars\" (DECISIONS 508 point 6).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "entrometido",
+          "reason": "a meddler, the wrong insult"
+        },
+        {
+          "form": "lacayo",
+          "reason": "correct but stock, and loses the errand sense"
+        },
+        {
+          "form": "mandadero",
+          "reason": "Mexican-only, the project is dialect-neutral"
+        }
+      ],
+      "decision_refs": [
+        192
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "fetcher.slur",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "221546470299811993",
+          "field": "text",
+          "topic": "Shurinbaal",
+          "reason": "\"guar fetcher\" is a herder, not the slur, and stays \"pastor de guars\" (DECISIONS 508 point 6).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "swit.slur",
+      "english": {
+        "canonical": "s'wit",
+        "aliases": [
+          "S'wit"
+        ],
+        "inflections": [],
+        "sense": "Dunmeris insult meaning fool; Dunmer vocabulary, not an English word."
+      },
+      "spanish": {
+        "preferred": "s'wit",
+        "inflections": [
+          "S'wit"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "s'wit",
+          "S'wit"
+        ],
+        "forward_spanish_forms": [
+          "s'wit",
+          "S'wit"
+        ]
+      },
+      "rationale": "Dunmeris vocabulary is kept verbatim like \"n'wah\": lower-case mid-sentence, capitalised only at the start of a sentence. Translating it flattened one word into five different Spanish insults across eight records.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "villano",
+          "reason": "translates Dunmeris into a generic Spanish insult"
+        },
+        {
+          "form": "inútil",
+          "reason": "same, and loses the Dunmer register"
+        },
+        {
+          "form": "botarate",
+          "reason": "same, and peninsular in flavour"
+        }
+      ],
+      "decision_refs": [
+        192
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
