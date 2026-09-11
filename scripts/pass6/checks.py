@@ -1,5 +1,17 @@
-"""Run the required checks sequentially and retain source-bound evidence."""
+"""Run the required checks sequentially and retain source-bound evidence.
+
+Some of the counts a run records cannot be zero yet: `lint` prose findings,
+the `variety` rows that no longer excuse a hit, the `topics` heuristic
+warnings and the live Spanish topics the pairing leaves unplaced. They are
+not gates, so nothing stopped them from rising. `ratchet.tsv` at the root
+(check, metric, value, note) is the baseline for exactly the metrics it
+lists: a run above its value fails, and a run below it fails too, with
+`lower it`, so the file always states the truth and an improvement is a
+visible diff. `checks.py --ratchet` writes the last run's values back into
+the file, keeping the notes.
+"""
 import argparse
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import fcntl
 import hashlib
@@ -13,6 +25,8 @@ from typing import Any, TypeAlias
 JsonObject: TypeAlias = dict[str, Any]
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import keeps  # noqa: E402  (the one reader for the tree's TSV files, TOOLING 181)
 COMMANDS: dict[str, list[str]] = {
     'lint': ['just', 'lint', '--json'],
     'typecheck': ['just', 'typecheck'],
@@ -87,7 +101,16 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if found is None:
             raise ValueError('topic-graph summary line not found')
         missing, stray, stale = (int(found.group(n)) for n in (1, 2, 3))
-        return ({'missing': missing, 'stray': stray, 'stale': stale},
+        # The pairing diagnostics ride on the same run: a Spanish topic the
+        # pairing cannot place is not a gate (it falls back to an identical
+        # English id) but it is a number that must not grow, so it is
+        # recorded here and ratcheted in ratchet.tsv.
+        paired = re.search(r'^topic-pairing: (\d+) tied, (\d+) unpaired$',
+                           stdout + '\n' + stderr, re.MULTILINE)
+        if paired is None:
+            raise ValueError('topic-pairing summary line not found')
+        return ({'missing': missing, 'stray': stray, 'stale': stale,
+                 'tied': int(paired.group(1)), 'unpaired': int(paired.group(2))},
                 missing == 0 and stray == 0 and stale == 0)
     if name == 'links':
         found = re.search(r'^links: (\d+) lines lose a topic to an inverted mark, '
@@ -114,7 +137,11 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if found is None:
             raise ValueError('topics summary line not found')
         problems = int(found.group(1))
-        return {'problems': problems}, problems == 0
+        # Heuristic warnings are diagnostic, not problems (TOOLING 175);
+        # recorded so ratchet.tsv can hold them down.
+        warned = one_count(r'^topics: (\d+) heuristic warnings$',
+                           stdout + '\n' + stderr)
+        return {'problems': problems, 'warnings': warned}, problems == 0
     if name == 'coverage':
         found = re.search(r'^coverage: (\d+) en-only, (\d+) es-only, (\d+) stale '
                           r'\(\d+ kept\) -> .+$', stdout + '\n' + stderr, re.MULTILINE)
@@ -140,6 +167,100 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)
     return {key: count}, count == 0
+
+
+RATCHET = 'ratchet.tsv'
+RATCHET_COLUMNS: tuple[str, ...] = ('check', 'metric', 'value', 'note')
+
+
+@dataclass(frozen=True)
+class Baseline:
+    """One ratchet row: the metric it names and the value it allows."""
+    check: str
+    metric: str
+    value: int
+    row: keeps.Row
+
+
+def read_ratchet(root: Path) -> list[Baseline]:
+    """The ratchet rows, in file order. A missing file ratchets nothing."""
+    read = keeps.read(str(root / RATCHET), RATCHET_COLUMNS)
+    rows: list[Baseline] = []
+    seen: dict[tuple[str, str], keeps.Row] = {}
+    for row in read.rows.values():
+        check, metric, value = row.values
+        if not value.isdigit():
+            raise ValueError(f'{row.where()}: value must be a count')
+        if (check, metric) in seen:
+            raise ValueError(f'{row.where()}: {check}.{metric} already at '
+                             f'line {seen[(check, metric)].line}')
+        seen[(check, metric)] = row
+        rows.append(Baseline(check, metric, int(value), row))
+    return rows
+
+
+def produced(receipt: JsonObject) -> dict[tuple[str, str], int]:
+    """Every metric the run recorded, keyed by check and metric name."""
+    return {(row['name'], metric): value
+            for row in receipt['checks']
+            for metric, value in row.get('metrics', {}).items()}
+
+
+def ratchet(root: Path, receipt: JsonObject) -> JsonObject:
+    """Compare the run against every ratchet row.
+
+    Above the baseline is a regression; below it is a baseline that no
+    longer states the truth, and both fail. A row naming a metric the run
+    did not produce is stale, on the terms every exception file of the tree
+    keeps. A metric with no row is simply not ratcheted.
+    """
+    now = produced(receipt)
+    rows: list[JsonObject] = []
+    problems: list[str] = []
+    for baseline in read_ratchet(root):
+        value = now.get((baseline.check, baseline.metric))
+        rows.append({'check': baseline.check, 'metric': baseline.metric,
+                     'baseline': baseline.value, 'value': value})
+        name = f'{baseline.check}.{baseline.metric}'
+        if value is None:
+            problems.append(baseline.row.stale_line('ratchet'))
+        elif value > baseline.value:
+            problems.append(f'ratchet: {name} {value} > {baseline.value}')
+        elif value < baseline.value:
+            problems.append(f'ratchet: {name} {value} < {baseline.value}, lower it')
+    return {'rows': rows, 'problems': problems, 'passed': not problems}
+
+
+def rewrite(root: Path, receipt: JsonObject) -> list[str]:
+    """Write the run's values into ratchet.tsv, keeping comments and notes."""
+    path = root / RATCHET
+    read_ratchet(root)  # the format is validated before the file is touched
+    now = produced(receipt)
+    changed: list[str] = []
+    lines: list[str] = []
+    for number, raw in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if not raw.strip() or raw.lstrip().startswith('#'):
+            lines.append(raw)
+            continue
+        check, metric, value, note = (p.strip() for p in raw.split('\t'))
+        current = now.get((check, metric))
+        if current is None:
+            raise ValueError(f'{path.name}:{number}: {check}.{metric} '
+                             'was not produced by this run')
+        if str(current) != value:
+            changed.append(f'{check}.{metric} {value} -> {current}')
+        lines.append('\t'.join([check, metric, str(current), note]))
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    return changed
+
+
+def newest(root: Path) -> Path:
+    """The receipt directory of the last run under tmp/checks."""
+    directories = [p for p in (root / 'tmp/checks').glob('*')
+                   if (p / 'receipt.json').is_file()]
+    if not directories:
+        raise ValueError('no receipt under tmp/checks; run the checks first')
+    return max(directories, key=lambda p: (p / 'receipt.json').stat().st_mtime)
 
 
 def execute(root: Path, out: Path) -> JsonObject:
@@ -174,10 +295,19 @@ def execute(root: Path, out: Path) -> JsonObject:
             row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
             save(out / 'receipt.json', receipt)
             print(f"{name}: {row['status']} {row.get('metrics', row.get('error', ''))}", flush=True)
+        try:
+            receipt['ratchet'] = ratchet(root, receipt)
+        except (OSError, ValueError) as error:
+            receipt['ratchet'] = {'rows': [], 'problems': [f'ratchet: {error}'],
+                                  'passed': False}
+        for problem in receipt['ratchet']['problems']:
+            print(problem, flush=True)
         after = basis(root)
         receipt['changed_inputs'] = sorted(p for p in receipt['basis'].keys() | after.keys()
                                           if receipt['basis'].get(p) != after.get(p))
-        receipt['passed'] = all(r['passed'] for r in receipt['checks']) and not receipt['changed_inputs']
+        receipt['passed'] = (all(r['passed'] for r in receipt['checks'])
+                             and receipt['ratchet']['passed']
+                             and not receipt['changed_inputs'])
         receipt['status'] = 'passed' if receipt['passed'] else 'failed'
     except BaseException:
         receipt['status'] = 'interrupted'
@@ -216,11 +346,23 @@ def main() -> int:
     options = parser.add_mutually_exclusive_group()
     options.add_argument('--out', type=Path, help='new receipt directory')
     options.add_argument('--status', type=Path, help='inspect existing receipt without running checks')
+    options.add_argument('--ratchet', nargs='?', const='', metavar='RECEIPT',
+                         help='write the values of a receipt (default: the last '
+                              'run under tmp/checks) into ratchet.tsv')
     args = parser.parse_args()
     try:
         if args.status:
             result = inspect(ROOT, args.status.resolve())
             print(json.dumps(result, ensure_ascii=False, indent=2))
+        elif args.ratchet is not None:
+            directory = Path(args.ratchet).resolve() if args.ratchet else newest(ROOT)
+            receipt = json.loads((directory / 'receipt.json').read_text())
+            changed = rewrite(ROOT, receipt)
+            print(f"ratchet: {len(changed)} values rewritten from "
+                  f"{directory / 'receipt.json'}")
+            for line in changed:
+                print(f'  {line}')
+            result = {'passed': True}
         else:
             directory = args.out or ROOT / 'tmp/checks' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
             lock_path = ROOT / 'tmp/pass6-checks.lock'

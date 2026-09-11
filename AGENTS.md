@@ -73,5 +73,7 @@ are never edited by a script.
   DECISIONS.md, GUIDELINES.md, README.md or justfile.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
-- Before a commit: `just lint` name rows 0 and `just links` 0, `just typecheck` 0, `just
-  build`, `just spell` 0. See the commit rule above.
+- Before a commit: `sh scripts/pass6/checks.sh` all passed (lint, typecheck,
+  build, spell, variety, links, topic-graph, topics, coverage, dupes, and the
+  ratchet). `just hooks` installs the pre-commit hook that runs it. See the
+  commit rule above.

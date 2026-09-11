@@ -1,0 +1,48 @@
+#!/bin/sh
+# Run the check set before a commit that touches anything the checks read.
+#
+# Install: git config core.hooksPath .githooks   (or `just hooks`)
+#
+# A docs-only commit (*.md, scratch/, docs/, voice/, data/) is not measured
+# by the checks, so it prints one line and exits 0. Everything else runs
+# `sh scripts/pass6/checks.sh`, plus the unit tests when scripts/ or tests/
+# are staged. `SKIP_CHECKS=1 git commit` bypasses the hook with a warning.
+#
+# The hook reads the staged tree against HEAD, so `git commit --amend` of a
+# docs-only change is a docs-only commit here too. It adds no requirement
+# of its own: if `nix` is missing, checks.sh fails the spell check, and that
+# failure is the hook's failure.
+set -eu
+
+if [ "${SKIP_CHECKS:-}" = "1" ]; then
+    echo "pre-commit: SKIP_CHECKS=1, the check set did not run"
+    exit 0
+fi
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+if git rev-parse --verify -q HEAD >/dev/null; then
+    staged=$(git diff --cached --name-only)
+else
+    staged=$(git diff --cached --name-only "$(git hash-object -t tree /dev/null)")
+fi
+
+# Everything the checks read: the source tree, the scripts and their tests,
+# the terminology store, the ini text, the root exception and ratchet files,
+# and the justfile that spells the commands.
+checked=$(printf '%s\n' "$staged" | grep -E \
+    '^(src/|scripts/|terms/|ini/|tests/|justfile$|[^/]+\.(tsv|txt)$)' || true)
+
+if [ -z "$checked" ]; then
+    echo "pre-commit: nothing the checks read is staged; skipping the check set"
+    exit 0
+fi
+
+if printf '%s\n' "$checked" | grep -qE '^(scripts/|tests/)'; then
+    echo "pre-commit: python3 -m unittest discover -s tests"
+    python3 -m unittest discover -s tests
+fi
+
+echo "pre-commit: sh scripts/pass6/checks.sh"
+sh scripts/pass6/checks.sh

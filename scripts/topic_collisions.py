@@ -250,7 +250,8 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
 
     A topic still unpaired falls back to an identical English id, which is
     what a topic named after a place has ("Vas"). With `report`, the ties
-    and the live topics left unpaired are counted on stderr.
+    and the live topics left unpaired are listed on stderr and counted on
+    a summary line of their own (`topic-pairing: N tied, M unpaired`).
     """
     _en, en_topics, in_topic = align.scan(align.json_files(en_paths))
     names: dict[str, str] = {}
@@ -315,6 +316,9 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         if unpaired:
             print(f"topic-pairing: {len(unpaired)} live topics unpaired: "
                   + ", ".join(sorted(unpaired)), file=sys.stderr)
+        # Unconditional summary, so the check runner can ratchet the counts.
+        print(f"topic-pairing: {len(ties)} tied, {len(unpaired)} unpaired",
+              file=sys.stderr)
     return {topic: sorted(labels.values(), key=str.lower)
             for topic, labels in origins.items()}
 

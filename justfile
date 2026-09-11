@@ -224,6 +224,15 @@ spell-batch +args:
 run-checks *args:
     python3 scripts/pass6/checks.py "$@"
 
+# Install the repository's git hooks (.githooks/pre-commit runs the check set)
+hooks:
+    git config core.hooksPath .githooks
+
+# Rewrite ratchet.tsv from a check receipt (default: the last run), keeping the notes
+[positional-arguments]
+ratchet *args:
+    @python3 scripts/pass6/checks.py --ratchet "$@"
+
 # Pull the records a variety report flags into a JSON batch for translation
 batch-extract report out *args:
     mkdir -p "$(dirname "{{out}}")"

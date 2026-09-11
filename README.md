@@ -115,6 +115,8 @@ is free-form text for people, not something the scripts read. Notes live only in
     nix develop -c just spell-batch tmp/batches/b.verified.json   # spellcheck proposed text
     sh scripts/pass6/checks.sh                                    # the pre-commit check set
     just run-checks --out tmp/checks/run32-1   # the whole check set, with a receipt
+    just hooks                # install .githooks: the check set runs before a commit
+    just ratchet              # lower ratchet.tsv to the last run's values
 
     python3 -m unittest discover -s tests -v   # the tooling's behavioral fixtures
 
@@ -198,6 +200,33 @@ a decision that no longer describes the tree. `variety-keep.txt` and
 `spell-nofix.txt` are the exception: they are `Type:id  # reason` lists that also
 serve as the registry of records no script may rewrite, so `just variety` reports
 a row with no peninsular usage left but does not fail on it (TOOLING 181).
+
+Not every count a check reports can be zero yet, and a number nothing gates is
+a number that can rise unseen. `ratchet.tsv` at the root (check, metric, value,
+note, read by `scripts/keeps.py` like every other exception file) is the
+baseline for exactly the metrics it lists: today `lint` prose findings, the
+`variety` rows with no peninsular usage left, the `topics` heuristic warnings
+and the live Spanish topics the pairing cannot place. After a run,
+`scripts/pass6/checks.py` compares each row and records the comparison in the
+receipt: a value above the baseline fails, and a value below it fails too, with
+`lower it`, so the file always states the truth and an improvement is a visible
+diff rather than slack nobody spends. A row naming a metric the run did not
+produce is stale and fails like any other exception row; a metric with no row
+is simply not ratcheted. `just ratchet` (`checks.py --ratchet`) writes the last
+run's values back into the file, keeping the notes, so lowering a baseline is
+one command (TOOLING 182).
+
+`.githooks/pre-commit` runs the check set before a commit, and `git config
+core.hooksPath .githooks` (or `just hooks`) installs it. It runs
+`sh scripts/pass6/checks.sh` when the staged tree touches anything the checks
+read -- `src/`, `scripts/`, `terms/`, `ini/`, `tests/`, the root `*.tsv` and
+`*.txt` files, `justfile` -- and `python3 -m unittest discover -s tests` first
+when `scripts/` or `tests/` are staged. A docs-only commit (`*.md`, `scratch/`,
+`docs/`, `voice/`, `data/`) prints one line and exits 0. The staged tree is
+read against HEAD, so amending a docs-only commit is docs-only here too.
+`SKIP_CHECKS=1 git commit` bypasses the hook and says so. The hook needs
+nothing `checks.sh` does not: without `nix` on PATH the spell check fails, and
+that failure is the hook's.
 
 `terms/` is the single authority for current terminology. Each stable concept
 ID carries English forms and sense, preferred and accepted Spanish, rationale,

@@ -48,6 +48,8 @@ What `check` reports (one line each, exit 1 if any):
 With `--heuristics` (the default) the four pairing stages are run once more
 with an empty registry and every pair they would assign differently is
 printed as a warning; warnings are not problems and do not fail the check.
+Their count is always on stderr (`topics: N heuristic warnings`), so the
+check runner can ratchet it.
 """
 
 from __future__ import annotations
@@ -500,8 +502,9 @@ def check(terms: str, path: str, out: str, heuristics: bool) -> int:
             stream.write("\t".join([problem.kind, problem.master, problem.dialogue,
                                     problem.topic_en, problem.topic_es,
                                     problem.detail]) + "\n")
-    if warnings:
-        print(f"topics: {len(warnings)} heuristic warnings", file=sys.stderr)
+    # Unconditional, so the count is always on the line the check runner
+    # ratchets: a warning that appears is a number that has to move.
+    print(f"topics: {len(warnings)} heuristic warnings", file=sys.stderr)
     print(f"topics: {len(problems)} problems (rows {len(registry)}) -> {out}",
           file=sys.stderr)
     return 1 if problems else 0

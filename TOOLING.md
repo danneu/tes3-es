@@ -983,6 +983,16 @@ Rejected: moving the files or renaming their columns (the notes are the value, a
 
 Consequences: stale is 0 everywhere -- the one `link-keep.tsv` row went (DECISIONS 173 rewrote the line, so the topic links again) and 44 term exceptions did, 43 dropped because the Spanish now carries the term or because DECISIONS 178 deleted the record, one re-keyed to its renamed topic; lint 50 prose findings, name rows 0. `just variety` reports 10 stale rows of 71 and `spell-nofix.txt` has 16 of 28 that no unknown word is left in, both owner calls; 514 of the 8249 words of `spell-allow.txt` no longer occur in any Spanish text, a sweep of its own. Tests in `tests/test_keeps.py`; 381 tests.
 
+## 182. Numbers that cannot be zero yet are ratcheted, and the check set runs on commit (2026-09-11)
+
+Context: four counts the check set records are gated by nothing -- lint `prose_issues` 50, variety `stale` 10, the `topics` heuristic warnings 18 and the live Spanish topics the pairing cannot place 1 -- so each could rise unseen; and the check set only ran when someone remembered to run it.
+
+Decision: (1) `ratchet.tsv` at the root (check, metric, value, note), read by `scripts/keeps.py` on the terms of TOOLING 181, is the baseline for exactly the metrics it lists. `scripts/pass6/checks.py` compares every row after the run and records the comparison in receipt.json: above the baseline fails (`ratchet: <check>.<metric> <now> > <baseline>`), below it fails too (`..., lower it`), so the file always states the truth and an improvement is a visible diff; a row naming a metric the run did not produce is stale and fails, a metric with no row is not ratcheted. `checks.py --ratchet` (`just ratchet`) writes the last receipt's values back, keeping the notes. `topics.py` prints its warning count unconditionally and `topic_collisions.pair_topics` gained `topic-pairing: N tied, M unpaired`, so both counts come off a summary line like every other metric. (2) `.githooks/pre-commit` (installed with `git config core.hooksPath .githooks`, `just hooks`) runs `sh scripts/pass6/checks.sh` when the staged tree touches `src/`, `scripts/`, `terms/`, `ini/`, `tests/`, a root `*.tsv`/`*.txt` or the `justfile`, and the unit tests as well when `scripts/` or `tests/` are staged; a docs-only commit prints one line and exits 0, and `SKIP_CHECKS=1` bypasses it with a warning. The staged tree is read against HEAD, so an amend of a docs-only change is docs-only here too, and the hook adds no dependency of its own: a missing `nix` still fails the spell check.
+
+Rejected: gating the four counts at 0 (three of them are pass-6 work and an owner call, one is a diagnostic); a ratchet that only fails upwards (slack nobody spends is a baseline that lies); a `pre-push` hook (the commit is where the tree is measured); making the hook re-run `just align` or skip the spell check to be faster.
+
+Consequences: a full hook run costs 2:34 (2:28 of check set, 6 s of tests) and a docs-only one 0.05 s; the four seeded rows are the ones above. Tests in `tests/test_ratchet.py`, the hook's branches in the throwaway-repo fixture `scratch/hook-check.sh`; 389 tests.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -1039,3 +1049,5 @@ improvements in scripts/align.py.
 | infra-38 | alignment coverage sidecar (`tmp/aligned.coverage.tsv`), `scripts/coverage.py check`, `coverage-keep.tsv`, `align.rename_stubs` (+160 rows); first reading 122 en-only / 46 es-only; 337 tests; TOOLING 177 | | | | | 3180d8f6 |
 | infra-39 | duplicate-dialogue gate: `scripts/dupes.py check`/`report` replaying the load order as OpenMW does, `dupes-keep.tsv`; first reading 7 line / 335 topic; 359 tests; TOOLING 179 | | | | | (next commit fills) |
 | infra-40 | one reader and one policy for the exception files (`scripts/keeps.py`): stale fails links, topic-graph, lint, coverage, dupes; 1 link-keep row and 44 term exceptions cleared; variety reports stale (10) without gating; 381 tests; TOOLING 181 | | | | | (next commit fills) |
+| infra-41 | `ratchet.tsv` baseline for the four ungated counts (lint prose 50, variety stale 10, topics warnings 18, unpaired topics 1), compared and recorded by checks.py, `just ratchet`; TOOLING 182 | | | | | (next commit fills) |
+| infra-42 | `.githooks/pre-commit` runs the check set (and the tests when scripts/tests are staged) on commits that touch what the checks read; `just hooks`; 389 tests; TOOLING 182 | | | | | (next commit fills) |
