@@ -1838,3 +1838,48 @@ row); `scratch/20260904-book-disputes.md` and
 
 
 Status: applied (brief and STATUS); the record fixes land with their runs.
+
+## 189. "killing" is not "asesinato": matar and dar muerte for the neutral verbs, asesinato for murder (2026-09-11)
+
+Context: Run 21 deferred a note that the Redoran, Hlaalu and Temple lines
+about law and honor rendered plain English "killing" as `asesinato`. A sweep
+of `tmp/aligned.tsv` found the conflation was general: 224 rows said
+`asesin*` where the English said no "murder", and 34 said `matar` where the
+English said "murder". The English is careful about the difference, and the
+game's law turns on it: the player kills Bolvyn Venim in a legal duel, the
+Morag Tong kills under a writ for honorable execution, the Redoran rules
+forbid murdering a kinsman but not fighting one, and a Redoran councilor says
+"I do not care if it was a fair fight or foul" in the same breath as
+"You have killed".
+
+Decision: "Murder" and "assassin*" are `asesinato` / `asesinar` /
+`asesino`. Plain "kill", "killed", "slay", "slain" is `matar` in the plain
+register, `dar muerte` in the formal one (councilors, priests, the writ
+journals), and `murió` / `muerto a manos de` where the English is passive and
+the agent is incidental. A Morag Tong writ killing is an execution, never an
+`asesinato`. Where the English word is "kill" but the narrated deed is plainly
+a criminal murder -- the Vivec seven-victims quest, the Black Dart Gang, the
+murder of Nerevar, Almalexia's killing of Sotha Sil, Llethan's death --
+`asesinato` stays: the register, not the dictionary, decides. Agent nouns are
+an exception in the other direction: Spanish has no neutral counterpart to
+"killer", so `asesino` renders it wherever the speaker is condemning the
+killing. 92 strings rewritten, 153 fields across 68 files.
+
+Rejected: (1) Rendering every "kill" as `matar` mechanically: it would
+have flattened the Vivec murder mystery and the Nerevar betrayal in the other
+direction, and Spanish `matar` in "vengar su muerte" is weaker than what those
+lines carry. (2) Renaming the topic ids that encode the old reading
+(`Drerel fue asesinado`, `asesinado por los de tu clase`, `alguien
+asesinado`): a topic rename rewrites every line that links it and is a
+separate piece of work; the ids stay verbatim and the lines that carry them
+stay in class (a). (3) Renaming the 12 `-slayer` weapon names in this run
+(a naming-pass item, now in STATUS deferred).
+
+Consequences: `matar` / `dar muerte` / `morir` is the default for the
+English's neutral verbs; a reviewer who sees `asesinato` for a plain "kill"
+should read the surrounding English before accepting it. The Morag Tong writ
+journals now read "Le di muerte a X conforme al mandato de ejecución
+honorable", first person like the rest of the entry. The three topic ids above
+remain the one place the tree still says `asesinado` for `killed`.
+
+Status: applied.
