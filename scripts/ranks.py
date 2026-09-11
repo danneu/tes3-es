@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lower-case ranks, offices, posts and member nouns in Spanish prose.
 
-ROADMAP pass 6, decided in scratch/20260904-rank-words.md. Standard Spanish
+ROADMAP pass 6, decided in docs/rank-words.md. Standard Spanish
 writes titles, dignities, posts and ranks as common nouns, in lower case, even
 before a personal name and in the vocative ("el adalid", "el maestro Aryon",
 "la desaparición del capitán Carius", "Sí, capitán"). Names and rank_names
@@ -12,8 +12,8 @@ Usage:
                           [--skip <ids.txt>]
 
     --apply          write the files; without it nothing is written
-    --proper <tsv>   proper-noun table (default scratch/20260904-proper-nouns.tsv)
-    --except <tsv>   exception table   (default scratch/20260904-case-exceptions.tsv);
+    --proper <tsv>   proper-noun table (default tables/proper-nouns.tsv)
+    --except <tsv>   exception table   (default tables/case-exceptions.tsv);
                      its `record` rows name whole records this pass never touches
     --skip <file>    records never edited; repeatable
                      (default spell-nofix.txt and variety-keep.txt)
@@ -57,7 +57,7 @@ import spell  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_PROPER = demonyms.DEF_PROPER
-DEF_EXCEPT = os.path.join(HERE, "scratch", "20260904-case-exceptions.tsv")
+DEF_EXCEPT = os.path.join(HERE, "tables", "case-exceptions.tsv")
 DEF_SKIP = [os.path.join(HERE, "spell-nofix.txt"),
             os.path.join(HERE, "variety-keep.txt")]
 

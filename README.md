@@ -319,12 +319,12 @@ model writes and the strong one reviews on the pilot's evidence, DECISIONS
 brief: "scratch/20260904-variety-brief.md", what: "dialogue lines"}`.
 
 In `scripts/pass6/`, `make_units.sh` re-extracts a range of plan units (plan
-frozen in `scratch/20260904-prose-plan.tsv`) and dedupes cross-unit twins,
+frozen in `tables/prose-plan.tsv`) and dedupes cross-unit twins,
 `apply_run.sh` dry-runs then applies a run's verified chunks, and `checks.sh`
 forwards to `just run-checks`. `apply_run.sh` takes arbitrary file lists; the
 run's coverage is the owner's to track. The two halves of the casing pass
 (ROADMAP pass 4) both read
-`scratch/20260904-proper-nouns.tsv` (the words that keep their capital), print
+`tables/proper-nouns.tsv` (the words that keep their capital), print
 a before/after TSV and write only with `--apply`. `fetch-references` moves its
 ignored `references/openmw/` checkout to the current upstream `stable` tag,
 printing the commit for citations; local edits block the update.

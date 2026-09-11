@@ -123,8 +123,8 @@ respect the batch's scope.
 - Faction, Region and Birthsign names keep their capitals: they are proper
   names of organizations, places and constellations. So do the five coined
   artifact names and any name carrying an `_`, both listed in
-  `scratch/20260904-case-exceptions.tsv`, and every word and phrase in
-  `scratch/20260904-proper-nouns.tsv` ("Sexta Casa", "Legión Imperial",
+  `tables/case-exceptions.tsv`, and every word and phrase in
+  `tables/proper-nouns.tsv` ("Sexta Casa", "Legión Imperial",
   "Ciudad Imperial"). A proper noun the tables do not know is added there,
   never special-cased in a script.
 - Demonyms and race adjectives are lower case, in names and in prose:
@@ -145,7 +145,7 @@ respect the batch's scope.
   señora). The capital survives in four places only: the first word of a
   sentence; a word kept in English (Lord, Lady, Armiger); a fixed treatment
   formula (Su Majestad, Su Alteza, Su Excelencia, Su Señoría); and a phrase
-  in `scratch/20260904-proper-nouns.tsv`, which protects organization names
+  in `tables/proper-nouns.tsv`, which protects organization names
   ("Gremio de Magos", "Guardia Real", "Boyante Armiger"), god names and
   epithets ("Señora de la Misericordia", "Príncipe Daedra", "Rey Sombrío"),
   the office phrase "Mujer Sabia", and the epithets Nerevarine and Encarnado.
@@ -153,7 +153,7 @@ respect the batch's scope.
   with its title keeps that capital as the first word of a label, so prose and
   label diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
   Dren" in what people say about him. `scripts/ranks.py` runs the prose side
-  (ROADMAP pass 6, `scratch/20260904-rank-words.md`).
+  (ROADMAP pass 6, `docs/rank-words.md`).
 - One English name gets one Spanish name within its terminology scope.
   `terms/` is the authoritative store of decided concepts; `just term`
   retrieves them and `just lint` reports fields that disagree. Different

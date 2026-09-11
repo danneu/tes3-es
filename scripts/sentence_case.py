@@ -10,8 +10,8 @@ Usage:
     sentence_case.py [options] <src_dir>...
 
     --apply             write the files; without it nothing is written
-    --proper <tsv>      proper-noun table   (default scratch/20260904-proper-nouns.tsv)
-    --exceptions <tsv>  exception table     (default scratch/20260904-case-exceptions.tsv)
+    --proper <tsv>      proper-noun table   (default tables/proper-nouns.tsv)
+    --exceptions <tsv>  exception table     (default tables/case-exceptions.tsv)
     --demonyms          also lowercase the `demonym` rows of the proper-noun
                         table ("espada dwemer", "casco nordico"). Off by
                         default: GUIDELINES leaves that to its own decision.
@@ -63,8 +63,8 @@ SMALL = {"de", "del", "la", "las", "el", "los", "y", "e", "en", "con", "a",
 WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*", re.UNICODE)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEF_PROPER = os.path.join(HERE, "scratch", "20260904-proper-nouns.tsv")
-DEF_EXCEPT = os.path.join(HERE, "scratch", "20260904-case-exceptions.tsv")
+DEF_PROPER = os.path.join(HERE, "tables", "proper-nouns.tsv")
+DEF_EXCEPT = os.path.join(HERE, "tables", "case-exceptions.tsv")
 
 
 def read_tsv(path):

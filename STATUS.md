@@ -159,14 +159,14 @@ so the pass is closed. The books remain the required queue.
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
-`scratch/20260904-prose-plan.tsv` (written once by `just prose-report
+`tables/prose-plan.tsv` (written once by `just prose-report
 --write-plan`); do not regenerate it mid-pass, unit membership would shift.
 
 ## Queue and recorded completions
 
 ### Remaining units
 
-Hand-kept: `scratch/20260904-prose-plan.tsv` minus the runs in the run log
+Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
 Required units remaining: 579. Optional units remaining: 189.

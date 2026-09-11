@@ -4,11 +4,11 @@
 set -e
 cd /Users/dan/Code/tes3-es
 prefix=$1; from=$2; to=$3; width=${4:-2}
-head -1 scratch/20260904-prose-plan.tsv > tmp/prose-plan-run.tsv
+head -1 tables/prose-plan.tsv > tmp/prose-plan-run.tsv
 i=$from
 while [ "$i" -le "$to" ]; do
   u=$(printf "%s-%0${width}d" "$prefix" "$i")
-  grep "^$u	" scratch/20260904-prose-plan.tsv >> tmp/prose-plan-run.tsv || true
+  grep "^$u	" tables/prose-plan.tsv >> tmp/prose-plan-run.tsv || true
   i=$((i+1))
 done
 just prose-report --plan tmp/prose-plan-run.tsv --out-dir tmp/prose > tmp/prose-report-run.log 2>&1

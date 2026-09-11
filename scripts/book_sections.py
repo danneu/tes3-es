@@ -14,7 +14,7 @@ Usage:
                      [--all]
 
     --apply         write the files; without it nothing is written
-    --except <tsv>  the ruling table (default scratch/20260904-book-sections.tsv)
+    --except <tsv>  the ruling table (default tables/book-sections.tsv)
     --skip <file>   records never edited; repeatable
                     (default spell-nofix.txt and variety-keep.txt)
     --all           report every candidate, including the ones the detector
@@ -66,7 +66,7 @@ import demonyms  # noqa: E402
 import spell  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEF_EXCEPT = os.path.join(HERE, "scratch", "20260904-book-sections.tsv")
+DEF_EXCEPT = os.path.join(HERE, "tables", "book-sections.tsv")
 DEF_SKIP = [os.path.join(HERE, "spell-nofix.txt"),
             os.path.join(HERE, "variety-keep.txt")]
 

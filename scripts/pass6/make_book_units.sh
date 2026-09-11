@@ -5,8 +5,8 @@
 set -e
 cd /Users/dan/Code/tes3-es
 from=$1; to=$2
-head -1 scratch/20260904-prose-plan.tsv > tmp/prose-plan-run.tsv
-grep "^book-" scratch/20260904-prose-plan.tsv | sed -n "${from},${to}p" >> tmp/prose-plan-run.tsv
+head -1 tables/prose-plan.tsv > tmp/prose-plan-run.tsv
+grep "^book-" tables/prose-plan.tsv | sed -n "${from},${to}p" >> tmp/prose-plan-run.tsv
 just prose-report --plan tmp/prose-plan-run.tsv --out-dir tmp/prose > tmp/prose-report-run.log 2>&1
 units=$(tail -n +2 tmp/prose-plan-run.tsv | cut -f1)
 for u in $units; do

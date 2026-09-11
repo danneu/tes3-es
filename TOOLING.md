@@ -993,6 +993,16 @@ Rejected: gating the four counts at 0 (three of them are pass-6 work and an owne
 
 Consequences: a full hook run costs 2:34 (2:28 of check set, 6 s of tests) and a docs-only one 0.05 s; the four seeded rows are the ones above. Tests in `tests/test_ratchet.py`, the hook's branches in the throwaway-repo fixture `scratch/hook-check.sh`; 389 tests.
 
+## 190. The tables scripts read live in `tables/`, not in `scratch/` (2026-09-11)
+
+Context: `scratch/` is the directory of throwaway working notes (briefs, run reviews, probes), yet seven files in it were load-bearing: four tables read by ten scripts and the pass-6 unit extractors (proper nouns, case exceptions, the prose plan, the book section rulings) and three notes those scripts cite as their rationale (rank words, leismo, dialogue case). A reader could not tell a table the check set depends on from a note nobody would miss, and the September 4 date prefixes gave the tables a shelf life they do not have.
+
+Decision: the four tables move to `tables/` without their date prefixes (`tables/README.md` names each one and its readers); the three cited notes move to `docs/`. Every path in scripts, tests, the justfile, README, GUIDELINES and STATUS is updated; ROADMAP, DECISIONS and this file keep the old paths as history. Briefs stay in `scratch/`: a brief is an argument to one workflow run, not a standing input. Rule from here: a file a script or the check set reads never lives in `scratch/`.
+
+Rejected: moving the tables to the repository root beside the eleven exception registries (fifteen root files is the clutter TOOLING 181 was cutting, and the registries are the next thing to gather under a directory); keeping the date prefixes (they record when a table was seeded, which `git log` already does).
+
+Consequences: 7 renames, 10 scripts and 3 docs edited, `tables/README.md` added; 407 tests and the check set pass unchanged. The debt board's next registry item can move the root exception files into the same directory.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,

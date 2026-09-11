@@ -11,7 +11,7 @@ Usage:
     demonyms.py <src_dir>... [--apply] [--proper <tsv>] [--skip <ids.txt>]
 
     --apply         write the files; without it nothing is written
-    --proper <tsv>  proper-noun table (default scratch/20260904-proper-nouns.tsv)
+    --proper <tsv>  proper-noun table (default tables/proper-nouns.tsv)
     --skip <file>   records never edited (default spell-nofix.txt)
     --words         print the word list and exit
 
@@ -58,7 +58,7 @@ import align  # noqa: E402
 import spell  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEF_PROPER = os.path.join(HERE, "scratch", "20260904-proper-nouns.tsv")
+DEF_PROPER = os.path.join(HERE, "tables", "proper-nouns.tsv")
 DEF_SKIP = os.path.join(HERE, "spell-nofix.txt")
 
 # Demonyms and race words the `name` fields never carried, so the proper-noun

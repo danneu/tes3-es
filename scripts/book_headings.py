@@ -29,7 +29,7 @@ already lower case and a dateline is not a title.
 Which words keep their capital:
   * the first word of the line, ALL-CAPS tokens and tokens with an internal
     capital;
-  * scratch/20260904-proper-nouns.tsv, its multiword phrases, and the extra
+  * tables/proper-nouns.tsv, its multiword phrases, and the extra
     words and phrases below (book prose names people and places the name-field
     tables never saw);
   * the capitalized *non-initial* words of the book's own `name`, which pass 4
@@ -86,7 +86,7 @@ def read_proper(path):
 
 HERE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(HERE)
-PROPER,PHRASES=read_proper('scratch/20260904-proper-nouns.tsv')
+PROPER,PHRASES=read_proper('tables/proper-nouns.tsv')
 PROPER|=EXTRA_WORDS
 KEPT_BY_ATTESTATION=set()
 PHRASES=sorted(set(PHRASES)|set(EXTRA_PHRASES),key=len,reverse=True)

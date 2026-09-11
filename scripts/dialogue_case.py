@@ -53,7 +53,7 @@ solo    "solo" carries no accent (2010 orthography, DECISIONS 49 item 6).
 What keeps its capital in `case` and `titles`
 ---------------------------------------------
 The first word of a sentence (demonyms.sentence_start); an engine placeholder
-(%PCRank); every word row of scratch/20260904-proper-nouns.tsv; every phrase of
+(%PCRank); every word row of tables/proper-nouns.tsv; every phrase of
 that table plus demonyms.PROSE_PHRASES; every Cell
 name, matched case-insensitively as scripts/protect.py matches it; an ALL-CAPS
 token. Dialogue topic ids are NOT protected: the engine matches a topic
@@ -93,7 +93,7 @@ NAME_SKIP_TYPES = {"Cell", "Dialogue", "DialogueInfo", "Script",
 PERSON_TYPES = {"Npc", "Creature", "Faction", "Region"}
 
 # `name` fields pass 4 lower-cased a proper noun in. Prose must not copy them,
-# and they are listed in scratch/20260904-dialogue-case.md to be fixed by hand.
+# and they are listed in docs/dialogue-case.md to be fixed by hand.
 NAME_BUGS = {
     "Molag mar": "the town Molag Mar (three Activator signposts)",
     "Sotha sil": "the god Sotha Sil (an Activator signpost)",

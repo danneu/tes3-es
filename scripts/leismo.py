@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replace leísmo (le/les as a direct object) with lo/la/los/las in prose.
 
-ROADMAP pass 6, brief in scratch/20260904-leismo.md. Peninsular Spanish
+ROADMAP pass 6, brief in docs/leismo.md. Peninsular Spanish
 tolerates "le" for a masculine singular person as a direct object ("voy a
 matarle"); neutral Latin American Spanish, the target of DECISIONS 39, uses
 the etymological lo/la/los/las for every direct object and keeps le/les for

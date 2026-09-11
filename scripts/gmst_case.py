@@ -11,8 +11,8 @@ Usage:
     gmst_case.py [options] <src_dir>...
 
     --apply             write the files; without it nothing is written
-    --proper <tsv>      proper-noun table   (default scratch/20260904-proper-nouns.tsv)
-    --exceptions <tsv>  exception table     (default scratch/20260904-case-exceptions.tsv)
+    --proper <tsv>      proper-noun table   (default tables/proper-nouns.tsv)
+    --exceptions <tsv>  exception table     (default tables/case-exceptions.tsv)
     --terms <directory> also case the current Spanish forms in the term store
     --limit <n>         stop after n changed strings (for sampling)
 
