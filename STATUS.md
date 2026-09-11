@@ -149,7 +149,7 @@ so the pass is closed. The books remain the required queue.
 | infra-40 | Uniform exception files (TOOLING 181): `scripts/keeps.py` is the one reader and the one policy for the TSV exception files -- `#` comments, a `# col1<TAB>col2...` header line the reader checks against the columns the checker asks for, every field required and stripped, a `*` only in the column the file allows it, duplicate rows refused, keys compared case-folded -- plus `Keeps.match`, `Keeps.stale(used)` and the standard `K stale (J kept)` summary fragment. `links`, `topic-graph`, `coverage` and `dupes` read their files through it, print one line per stale row (`<check>: stale <file>:<line> <key> <note>`) and exit 1 on one; `glossary.py check` keeps its JSON term exceptions but prints and fails the same way. `scripts/pass6/checks.py` requires stale 0 for links, topic-graph and lint. Brought to zero: the one `link-keep.tsv` row (the line was rewritten in DECISIONS 173, so the topic links again) and 44 stale term exceptions (43 whose Spanish now carries the term or whose record DECISIONS 178 deleted; `recall.legacy` 20813494252707603 re-keyed to the renamed topic `regreso a la Ciudad Imperial`). `just variety` gained the notion and reports it without gating (10 rows, see the owner call); 381 tests | 45 | | | | 47993090 |
 | infra-41 | Ratchet baseline for the counts that cannot be zero yet (TOOLING 182): `ratchet.tsv` at the root (check, metric, value, note), read through `scripts/keeps.py`, names the metrics that are recorded but not gated and the value each may report: lint `prose_issues` 50, variety `stale` 10, topics `warnings` 18, topic-graph `unpaired` 1. `scripts/pass6/checks.py` compares every row after the run -- above the baseline fails, below it fails too with `lower it`, a row naming a metric the run did not produce is stale -- records the comparison in receipt.json and rewrites the values from the last receipt with `--ratchet`, keeping the notes. `scripts/topics.py` prints its heuristic-warning count unconditionally and `topic_collisions.pair_topics` gained `topic-pairing: N tied, M unpaired`, so both counts are parsed from a summary line; the topics and topic-graph metrics branches read them. Checks pass with the ratchet in the receipt; `tests/test_ratchet.py`, 389 tests | 4 | | | | d36db478 |
 | infra-42 | Pre-commit hook (TOOLING 182): `.githooks/pre-commit` (sh, executable) runs `sh scripts/pass6/checks.sh` when the staged tree touches anything the checks read (`src/`, `scripts/`, `terms/`, `ini/`, `tests/`, the root `*.tsv`/`*.txt`, `justfile`) and `python3 -m unittest discover -s tests` as well when `scripts/` or `tests/` are staged; a docs-only commit (`*.md`, `scratch/`, `docs/`, `voice/`, `data/`) prints one line and exits 0, and `SKIP_CHECKS=1 git commit` bypasses it with a warning. The staged tree is read against HEAD, so `git commit --amend` of a docs-only change is docs-only here too, and the hook adds no requirement of its own (a missing `nix` still fails the spell check). Installed with `git config core.hooksPath .githooks` (`just hooks`); 2:34 on a full run (2:28 of check set, 6 s of tests), 0.05 s on a docs-only one; the branches are exercised in a throwaway repository by `scratch/hook-check.sh` | | | | | d36db478 |
-| infra-43 | `spell-allow.txt` pruned of rows whose word no longer occurs: recomputed by reusing `align.load_src_dirs`/`spell.record_texts`/`spell.tokens`/`spell.fold` directly against `src/*/` and `ini`, skipping records named by `spell-allow.txt`'s own `id:` rows and `spell-nofix.txt` exactly as `scripts/spell.py` does, instead of trusting the earlier `tmp/keeps-allow-unused.txt` measurement (514 words), which had not applied that skip and so undercounted; 717 rows (688 distinct words, duplicate case/accent rows counted separately) removed, kept in `tmp/allow-clean/removed.tsv`; `just spell` 0 unknown, checks and 389 tests pass | | | | | (next commit fills) |
+| infra-43 | `spell-allow.txt` pruned of rows whose word no longer occurs: recomputed by reusing `align.load_src_dirs`/`spell.record_texts`/`spell.tokens`/`spell.fold` directly against `src/*/` and `ini`, skipping records named by `spell-allow.txt`'s own `id:` rows and `spell-nofix.txt` exactly as `scripts/spell.py` does, instead of trusting the earlier `tmp/keeps-allow-unused.txt` measurement (514 words), which had not applied that skip and so undercounted; 717 rows (688 distinct words, duplicate case/accent rows counted separately) removed, kept in `tmp/allow-clean/removed.tsv`; `just spell` 0 unknown, checks and 389 tests pass | | | | | 261fcea4 |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -238,16 +238,13 @@ are also the tree's registry of records no script may rewrite (`just replace
 --exclude`, `lint-fix`, the book, case and rank scripts all read them), so a
 row can stop excusing a hit and still be earning its place:
 
-- `variety-keep.txt`: 10 of 71 rows name a record with no peninsular usage
-  left (`just variety` now prints them; all ten are 36 Lessons volumes
-  raised in DECISIONS 158). Remove the rows, or keep them as sermon
-  protection?
-- `spell-nofix.txt`: 16 of 28 rows name a record hunspell no longer rejects
-  a word in -- the deliberate misspelling is now covered by
-  `spell-allow.txt` or was normalized. Same question.
-- `spell-allow.txt`: 514 of its 8249 words no longer occur anywhere in the
-  Spanish text of `src/` or `ini/`. Too many to sweep by eye in this run
-  (TOOLING 181); a sweep is its own commit.
+- `variety-keep.txt`: closed (owner call, 2026-09-11). The 10 rows on 36
+  Lessons volumes with no peninsular usage left stay as sermon protection;
+  `just variety` keeps printing them and that is expected.
+- `spell-nofix.txt`: closed. The 16 rows counted as no longer needed were
+  stale only because `spell-allow.txt` also carried their misspellings;
+  after the allow-list sweep (261fcea4) the nofix rows are again the only
+  thing keeping those records quiet, so all 28 rows stay.
 
 Noted, not a call: nothing in the release sets `preferred locales`, so a
 player installing it picks "español" once from the Language dropdown, which
