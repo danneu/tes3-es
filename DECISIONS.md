@@ -1717,3 +1717,13 @@ Decision: (1) Topic ids take sentence case and follow the English id's own first
 Rejected: "Asaltantes" for Reavers (literal, already the raider word, and the gloss became its own topic id); recasing the topic ids by hand (every rename goes through `rename_topic.py`).
 
 Consequences: 9 renames through `scripts/rename_topic.py`, 9 registry rows, 3 AddTopic call sites, 21 dialogue lines recased or reworded plus the gloss line; `topic-graph-keep.tsv` loses the `Last Living Dwarf` row and `topic-collisions-ok.tsv` the two `lanza` rows, the Reavers row re-keyed; new term `reaver.npc`; topic-graph 0/0, topics 0 problems, dupes 0/0/0, coverage 0/0/0, 406 tests.
+
+## 186. Small wording cleanup: willpower, major and minor skills, wise women, the cilicio, two mistranslations, Sermon 13 (2026-09-11)
+
+Context: owner calls collected during the GameSetting casing sweep (entry 184) and the leftovers of entries 63(3) and 173.
+
+Decision: (1) Willpower is "Fuerza de voluntad" (the label had dropped the preposition; the effect descriptions already had it); sEditNote, still English, is "Editar nota"; Major and Minor Skills are "Habilidades mayores" and "menores" on the four labels and the two slot-assignment messages, the usual Spanish pair, replacing "primarias/secundarias". (2) "mujer sabia" follows the English's own case per line, as entry 63(3) said: 13 records lowercased where the English writes "wise woman", one of them a line that mixes both. The other direction is empty: every lowercase Spanish line has a lowercase English one, and the two Class records stay "Mujer sabia" as class names in sentence case. The item is closed. (3) Cilicio is masculine: "el cilicio de San Aralor" in the three TT_HairShirt journal lines. (4) "The one-time pledge of 50 gold" is "el donativo único de 50 de oro", matching the sibling line; "taken their toll on you" is "te ha pasado factura" on the line and its identical twin. (5) Sermon 13 takes the single-quote shape of the other 36 Lessons volumes (entry 158); the edit was made by hand because the sermons sit in `variety-keep.txt`. (6) The "armor eater" item was stale: the spell is already "Comearmaduras" (entry 152).
+
+Rejected: keeping "primarias/secundarias" for consistency with the old labels (the wording was upstream's, not a decision); rewording "Fuerza voluntad" to a one-word attribute (nothing natural exists).
+
+Consequences: 31 field edits in 16 files (8 GameSettings, 14 wise-woman lines across Morrowind and Correccion Quests, 5 cilicio lines, 3 mistranslation lines, 1 book); no term edits; checks green.
