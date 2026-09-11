@@ -1044,6 +1044,32 @@ Consequences: the same gates, metrics, per-check logs, ratchet comparison and
 source binding remain. The full warm check set passes in 65.61 s, down from
 140.4 s (53%); 412 tests pass.
 
+## 197. Variety rejects impossible lexicon fields before the exact rules (2026-09-11)
+
+Context: `just variety` took 14.5 s. A function profile attributed 9.6 s to
+lexicon matching, 4.8 s to the vosotros rules and 2.6 s to loading JSON. The
+47 lexicon regexes traversed each of 54,461 text fields even when no relevant
+stem occurred, producing most of the run's 3.2 million regex scans.
+
+Decision: one deliberately broad, case-insensitive candidate regex contains a
+stem consumed by every current lexicon rule. A field with no candidate skips
+the lexicon rules; a candidate still runs all 47 authoritative regexes, so the
+prefilter can add work through false positives but cannot decide that text is
+a hit. The prefilter is enabled only when the ordered source-pattern hash
+matches the checked-in lexicon; an edited or alternate lexicon falls back to
+the exact matcher until its coverage is reviewed. Tests cover every candidate
+family, contextual and named-group rules, a non-candidate field against the
+exact matcher, and that fail-safe fallback.
+
+Rejected: combining the 47 full rules into one alternation (behavioral fixtures
+passed, but regex backtracking raised the run to 23.8 s); combining the
+vosotros rules (about 1 s in isolation and no repeatable whole-run gain).
+
+Consequences: the report is byte-equivalent apart from its output pathname;
+`just variety` falls from 14.5 s to 11.3 s (22%). The fresh profile makes the
+remaining costs explicit: 5.6 s lexicon, 4.8 s vosotros, 1.5 s JSON loading;
+415 tests pass.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -1103,3 +1129,4 @@ improvements in scripts/align.py.
 | infra-41 | `ratchet.tsv` baseline for the four ungated counts (lint prose 50, variety stale 10, topics warnings 18, unpaired topics 1), compared and recorded by checks.py, `just ratchet`; TOOLING 182 | | | | | d36db478 |
 | infra-42 | `.githooks/pre-commit` runs the check set (and the tests when scripts/tests are staged) on commits that touch what the checks read; `just hooks`; 389 tests; TOOLING 182 | | | | | d36db478 |
 | infra-43 | check runner aligns once and invokes each gate once; public recipes retain standalone dependencies; 412 tests and the live check set pass in 65.61 s, down from 140.4 s; TOOLING 196 | | | | | (next commit fills) |
+| infra-44 | variety lexicon candidate prefilter skips 47 exact regexes on impossible fields; changed lexicons fail safe to the exact matcher; failed combined-regex and vosotros prototypes rejected; 14.5 s -> 11.2 s, 415 tests pass; TOOLING 197 | | | | | (next commit fills) |

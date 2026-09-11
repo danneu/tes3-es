@@ -48,9 +48,11 @@ records touched. This is a report, not a gate: the exit status is always 0.
 
 import argparse
 import collections
+import hashlib
 import os
 import re
 import sys
+from typing import Pattern
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spell  # noqa: E402
@@ -190,9 +192,35 @@ def vosotros_hits(text):
 
 # --- lexicon ----------------------------------------------------------------
 
-def read_lexicon(path):
+# A deliberately broad union of text every lexicon rule must consume. It is
+# only a rejection filter: candidate fields still run all authoritative rules
+# below. Keep stems broad so false positives cost time but never hide a hit.
+LEXICON_CANDIDATE = re.compile(
+    r"cog|coj|vale|venga|enfad|apete|chaval|ech|gilip|hostia|joder|capullo|"
+    r"mol|guay|maj|chul|curr|pill|flip|cutre|coche|ordenador|vídeo|patata|"
+    r"zumo|cerilla|melocot|jud[ií]a|alubia|aparc|foll|cabre|mosque|chorrada|"
+    r"narices|tomar\s+por\s+culo|coste|camarer|cuneta|a\s+por|"
+    r"hasta\s+que\s+no|(?:he|has|ha|hemos|han|había|habías|habían|habré|"
+    r"habrás|habrá|habrán|habría|habrían)\s+de|raz[oó]n|por\s+libre|"
+    r"enhorabuena|alg[uú]n|cuanto\s+antes", re.I)
+LEXICON_CANDIDATE_SOURCE_SHA256 = \
+    "1bfd6df5615e3bf12644dacf0fef5330d7c0a8bc3519e70b6668cffe6ca2798d"
+
+LexiconRule = tuple[Pattern[str], str, str]
+
+
+class Lexicon(list[LexiconRule]):
+    """Compiled rules plus whether the checked-in prefilter covers them."""
+
+    def __init__(self, rules: list[LexiconRule], candidate_safe: bool) -> None:
+        super().__init__(rules)
+        self.candidate_safe = candidate_safe
+
+
+def read_lexicon(path: str) -> Lexicon:
     """-> [(compiled regex, note, replacement)] from variety-lexicon.tsv."""
-    out = []
+    out: list[LexiconRule] = []
+    sources: list[str] = []
     with open(path, encoding="utf-8") as f:
         for lineno, line in enumerate(f, 1):
             line = line.rstrip("\n")
@@ -208,10 +236,14 @@ def read_lexicon(path):
             except re.error as e:
                 sys.exit(f"{path}:{lineno}: bad regex: {e}")
             out.append((rx, row[1], row[2] if len(row) > 2 else ""))
-    return out
+            sources.append(row[0])
+    source_sha = hashlib.sha256("\n".join(sources).encode()).hexdigest()
+    return Lexicon(out, source_sha == LEXICON_CANDIDATE_SOURCE_SHA256)
 
 
-def lexicon_hits(text, lexicon):
+def lexicon_hits(text: str, lexicon: Lexicon):
+    if lexicon.candidate_safe and LEXICON_CANDIDATE.search(text) is None:
+        return
     seen = set()
     for rx, _, _ in lexicon:
         for m in rx.finditer(text):
