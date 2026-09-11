@@ -7,6 +7,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 import topic_collisions  # noqa: E402
 import topic_graph  # noqa: E402
+import topics as topic_registry  # noqa: E402
 
 Record = dict[str, object]
 
@@ -263,11 +264,13 @@ class TopicPairingTest(unittest.TestCase):
                 f.write("\t".join(["DialogueInfo", iid, "text", en, "", "id",
                                    es_topic, "core", "core", "[]", "[]"]) + "\n")
 
-    def names(self) -> dict[str, list[str]]:
+    def names(self, registry: topic_registry.Registry | None = None
+              ) -> dict[str, list[str]]:
         _topics, _lines, es_topics, dead = topic_collisions.scan_src([self.src])
         return topic_collisions.english_ids(
             [self.en_path], es_topics, dead=dead,
-            aligned=self.aligned if os.path.exists(self.aligned) else None)
+            aligned=self.aligned if os.path.exists(self.aligned) else None,
+            registry=registry)
 
     def test_a_deleted_rename_stub_does_not_claim_the_english_topic(self) -> None:
         """The stub is not a topic of the built game, so it pairs with nothing."""
@@ -307,6 +310,35 @@ class TopicPairingTest(unittest.TestCase):
             "peregrinaje", "Topic", info("p1", "Topic", "Un camino duro.")))
         self.assertEqual(self.names().get("peregrinaje"),
                          ["pilgrimage", "pligrimage"])
+
+    def test_the_registry_pairs_directly_and_keeps_an_entry_alias(self) -> None:
+        """The authority avoids heuristics; duplicate English entries still attach."""
+        self.english([
+            *topic("pilgrimage", "Topic", info("p1", "Topic", "A hard road.")),
+            *topic("pligrimage", "Topic", info("p1", "Topic", "A hard road.")),
+            *topic("snow", "Topic", info("s1", "Topic", "Much snow.")),
+            *topic("tumbas", "Topic", info("z1", "Topic", "Other tombs."))])
+        self.write("topics", [
+            *topic("peregrinaje", "Topic", info("p1", "Topic", "Un camino.")),
+            *topic("nieve", "Topic", info("x1", "Topic", "Mucha nieve.")),
+            *topic("tumbas", "Topic", info("t1", "Topic", "Tumbas."))])
+        registry = topic_registry.Registry([
+            topic_registry.Row("Morrowind", "Topic", "pilgrimage", "",
+                               "duplicate English alias"),
+            topic_registry.Row("Morrowind", "Topic", "pligrimage",
+                               "peregrinaje", ""),
+            topic_registry.Row("Morrowind", "Topic", "snow", "nieve", ""),
+            topic_registry.Row("Morrowind", "Topic", "", "tumbas",
+                               "Spanish-only topic")])
+        # If the registry path fell through to the aligned-row vote, this
+        # deliberately malformed snapshot would fail to parse.
+        with open(self.aligned, "w", encoding="utf-8") as f:
+            f.write("not an alignment\n")
+        names = self.names(registry)
+        self.assertEqual(names.get("peregrinaje"),
+                         ["pilgrimage", "pligrimage"])
+        self.assertEqual(names.get("nieve"), ["snow"])
+        self.assertIsNone(names.get("tumbas"))
 
 
 if __name__ == "__main__":

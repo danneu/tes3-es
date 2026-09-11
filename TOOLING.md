@@ -1108,6 +1108,38 @@ work (`links` 3.4 s, `topics` 7.0 s, `dupes` 6.3 s). Structural edits and the
 full manual check set retain the topic registry, coverage, link graph and
 load-order guarantees.
 
+## 199. Reuse the authoritative topic graph inputs (2026-09-11)
+
+Context: `topic-graph` is essential and recently caught 26 real link
+regressions, but its warm 8.7 s runtime repeated work its inputs had already
+settled. It walked each English and Spanish line twice to obtain the
+whole-word and engine-prefix views, opened every source JSON including about
+124 MB of unrelated Cell files, parsed the 209 MB English masters once for
+links and again for topic pairing, and scanned `aligned.tsv` again because it
+called the pre-registry heuristic path. That path called the Spanish-only
+`tumbas de skaalara` unpaired even though `topics.tsv` explicitly settles it.
+
+Decision: retain the complete bidirectional graph and its speaker,
+self-echo, prefix and exception behavior. Compute both link views from one
+trie walk, cache compatibility by topic and speaker-filter signature, and
+skip unescaping the 99.8% of English dialogue rows with no escape character.
+Read only the split `*_Dialogue` source directories. The one English parse
+now builds both the link side and the topic snapshot. When the committed
+registry is present, `topic_collisions.english_ids` unions its rows directly
+instead of re-running heuristic pairing and the aligned-row vote; its existing
+entry-owner rule still discovers an unregistered duplicated English alias.
+Callers without a registry retain the old fallbacks. A registry-declared
+Spanish-only topic is settled, so remove its obsolete `unpaired` ratchet.
+
+Rejected: removing or narrowing the check; caching results across runs, which
+would add invalidation state; replacing speaker compatibility with a looser
+test; hard-coding the one duplicated `pilgrimage` alias instead of retaining
+the general entry-owner rule.
+
+Consequences: the live report is byte-identical at 0 missing, 0 stray and 0
+stale with 2421 reviewed findings kept. Warm runtime is 4.0 s, down from 8.7 s
+(54%), and the pairing summary now truthfully reports 0 unpaired topics.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,

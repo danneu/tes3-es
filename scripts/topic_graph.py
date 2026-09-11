@@ -49,13 +49,13 @@ reported missing, and a topic the English links only as a prefix does not
 make the Spanish link stray).
 
 Spanish topic ids are mapped to English ones through
-`topic_collisions.english_ids`: aligned.tsv carries no Dialogue rows
-(`align.FIELDS` has no "Dialogue" entry), so `align.pair_topics` -- minus
-the `DELETED` rename stubs, plus the per-line vote over aligned.tsv that
-places a topic whose entry ids were all regenerated -- is the project's one
-answer to "which English topic is this translated topic". A Spanish topic
-the pairing cannot place falls back to an identical English id, and the
-topics left unpaired are counted on stderr.
+`topic_collisions.english_ids`, with committed `topics.tsv` as the authority.
+English topics absent from the registry but carrying the same entries are
+attached as aliases (Bethesda's duplicate `pilgrimage`/`pligrimage` case).
+Callers without a registry retain the older structural and aligned-row
+fallbacks. A genuinely unpaired Spanish topic falls back to an identical
+English id and is counted on stderr; a registry row declaring a Spanish-only
+topic is already settled and is not counted as unpaired.
 
 Only the dialogue kinds the engine draws in the dialogue window are walked
 (Topic, Greeting, Voice, Persuasion -- `topic_collisions.LINE_TYPES`), and
@@ -142,6 +142,7 @@ class Side:
         self.names: dict[str, str] = {}            # lower -> as written
         self.responses: dict[str, list[Speaker]] = {}  # lower -> filters
         self._trie: protect.Trie | None = None
+        self._compatible: dict[tuple[str, tuple[str, ...]], bool] = {}
 
     def add_topic(self, tid: str) -> None:
         self.names.setdefault(tid.lower(), tid)
@@ -150,57 +151,111 @@ class Side:
 
     def add_response(self, tid: str, who: Speaker) -> None:
         self.responses.setdefault(tid.lower(), []).append(who)
+        self._compatible.clear()
 
     def trie(self) -> protect.Trie:
         if self._trie is None:
             self._trie = protect.build_trie(self.names)
         return self._trie
 
-    def links(self, text: str, who: Speaker, whole_word: bool) -> set[str]:
-        """Lowercased topic ids this speaker's line hyperlinks in `text`."""
+    def link_sets(self, text: str, who: Speaker) -> tuple[set[str], set[str]]:
+        """(whole-word links, all engine links) for one speaker's line.
+
+        Both graph directions need both views of the same keyword walk. Build
+        them together so each language's text traverses its topic trie once,
+        and remember speaker compatibility because many dialogue lines share
+        the same filter set.
+        """
         if not text:
-            return set()
+            return set(), set()
         found = protect.resolve_overlaps(protect.trie_matches(text, self.trie()))
-        if whole_word:
-            found = protect.whole_word_only(text, found)
-        hits: set[str] = set()
+        signature = tuple(who[field] for field in topic_collisions.SPEAKER_FIELDS)
+        all_hits: set[str] = set()
         for _beg, _end, phrase in found:
-            answers = self.responses.get(phrase, ())
-            if any(topic_collisions.compatible(who, r) for r in answers):
-                hits.add(phrase)
-        return hits
+            key = (phrase, signature)
+            compatible = self._compatible.get(key)
+            if compatible is None:
+                compatible = any(topic_collisions.compatible(who, response)
+                                 for response in self.responses.get(phrase, ()))
+                self._compatible[key] = compatible
+            if compatible:
+                all_hits.add(phrase)
+        whole_hits = {phrase for _beg, _end, phrase in
+                      protect.whole_word_only(text, found)
+                      if phrase in all_hits}
+        return whole_hits, all_hits
 
 
-def scan_english(en_paths: list[str]) -> Side:
-    """Topic ids and response filters of the English masters."""
+def scan_english(en_paths: list[str], structural: bool = True) -> tuple[
+        Side, list[align.Topic], dict[tuple[int, str], dict[str, str]]]:
+    """Link data plus the topic snapshot used by topic pairing.
+
+    Building both views in one pass avoids parsing the large English master
+    dumps again inside `topic_collisions.english_ids`. `structural=False`
+    omits signatures that direct registry pairing does not consume.
+    """
     side = Side()
+    topics: list[align.Topic] = []
+    in_topic: dict[tuple[int, str], dict[str, str]] = {}
     for records in align.json_files(en_paths):
         current: str | None = None
         kind: str | None = None
+        sig: align.Topic | None = None
         for rec in records:
             t = rec.get("type")
             if t == "Dialogue":
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
+                sig = (current, kind, [])
+                topics.append(sig)
                 if align.deleted(rec):
                     current, kind = None, None
                 elif kind == "Topic" and current.strip():
                     side.add_topic(current)
-            elif t == "DialogueInfo" and current is not None:
-                if align.deleted(rec) or kind != "Topic":
+            elif t == "DialogueInfo":
+                if align.deleted(rec):
                     continue
-                side.add_response(current, topic_collisions.speaker(rec))
-    return side
+                iid = str(rec.get("id") or "").lower()
+                if sig is not None:
+                    sig[2].append((iid, align.info_sig(rec) if structural else "",
+                                   str(rec.get("speaker_id") or ""),
+                                   str(rec.get("script_text") or "")))
+                    text = rec.get("text")
+                    if isinstance(text, str):
+                        in_topic.setdefault((len(topics) - 1, iid),
+                                            {"text": text})
+                if current is not None and kind == "Topic":
+                    side.add_response(current, topic_collisions.speaker(rec))
+    return side, topics, in_topic
 
 
-def scan_spanish(src_dirs: list[str]) -> tuple[Side, list[Line],
-                                               list[align.Topic], set[int]]:
-    """(Spanish side, spoken lines, topics in align.scan's shape, deleted)."""
+def spanish_dialogue_files(src_dirs: list[str]) -> list[str]:
+    """The repo's split Dialogue JSON files, excluding unrelated record trees."""
+    paths: list[str] = []
+    for directory in src_dirs:
+        for entry in sorted(os.listdir(directory)):
+            group = os.path.join(directory, entry)
+            if not os.path.isdir(group) or not entry.endswith("_Dialogue"):
+                continue
+            paths.extend(
+                os.path.join(group, name) for name in sorted(os.listdir(group))
+                if name.endswith(".json"))
+    return paths
+
+
+def scan_spanish(src_dirs: list[str], structural: bool = True
+                 ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
+    """(Spanish side, spoken lines, topics in align.scan's shape, deleted).
+
+    Only split Dialogue directories are read; other record groups cannot
+    contribute topics, lines, responses or rename stubs. `structural=False`
+    omits signatures that direct registry pairing does not consume.
+    """
     side = Side()
     lines: list[Line] = []
     es_topics: list[align.Topic] = []
     dead: set[int] = set()
-    for records in align.src_files(src_dirs):
+    for records in align.json_files(spanish_dialogue_files(src_dirs)):
         current: str | None = None
         kind: str | None = None
         sig: align.Topic | None = None
@@ -223,7 +278,7 @@ def scan_spanish(src_dirs: list[str]) -> tuple[Side, list[Line],
                     continue
                 if sig is not None:
                     sig[2].append((str(rec.get("id") or "").lower(),
-                                   align.info_sig(rec),
+                                   align.info_sig(rec) if structural else "",
                                    str(rec.get("speaker_id") or ""),
                                    str(rec.get("script_text") or "")))
                 who = topic_collisions.speaker(rec)
@@ -266,6 +321,8 @@ def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[st
 
 def unescape(text: str) -> str:
     """aligned.tsv escaping back to the text the engine walks."""
+    if "\\" not in text:
+        return text
     out: list[str] = []
     i = 0
     while i < len(text):
@@ -289,10 +346,8 @@ def compare(line: Line, en_text: str, english: Side, spanish: Side,
     own_en = {n.lower() for n in en_of.get(own_es, [own_es])}
     echo = line.dialogue_type == "Topic"
 
-    en_ref = english.links(en_text, line.who, whole_word=True)
-    en_all = english.links(en_text, line.who, whole_word=False)
-    es_ref = spanish.links(line.text, line.who, whole_word=True)
-    es_all = spanish.links(line.text, line.who, whole_word=False)
+    en_ref, en_all = english.link_sets(en_text, line.who)
+    es_ref, es_all = spanish.link_sets(line.text, line.who)
     if echo:
         en_ref -= own_en
         en_all -= own_en
@@ -320,11 +375,12 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     that builds its own tiny tree is not told the repository's rows are
     stale against it.
     """
-    english = scan_english(en_paths)
-    spanish, lines, es_topics, dead = scan_spanish(src_dirs)
+    structural = registry is None
+    english, en_topics, in_topic = scan_english(en_paths, structural)
+    spanish, lines, es_topics, dead = scan_spanish(src_dirs, structural)
     en_of = topic_collisions.english_ids(
         en_paths, es_topics, dead=dead, aligned=aligned, report=True,
-        registry=registry)
+        registry=registry, en_snapshot=(en_topics, in_topic))
     es_of: dict[str, list[str]] = {}
     for es_id, en_ids in en_of.items():
         for en_id in en_ids:

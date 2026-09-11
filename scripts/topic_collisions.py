@@ -212,7 +212,10 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
                 dead: set[int] | None = None,
                 aligned: str | os.PathLike[str] | None = None,
                 report: bool = False,
-                registry: "Registry | None" = None) -> dict[str, list[str]]:
+                registry: "Registry | None" = None,
+                en_snapshot: tuple[list[align.Topic],
+                                   dict[tuple[int, str], dict[str, str]]]
+                | None = None) -> dict[str, list[str]]:
     """Spanish topic id (lower) -> all paired English topic names.
 
     align.py already pairs the two dialogue trees -- by shared entry id, by
@@ -240,20 +243,26 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         `wolves`/`lobos` among them, which `MIN_TOPIC_OVERLAP` never
         reaches.
 
-      * `registry` is the committed `topics.tsv` (`align.read_topics`),
-        which settles what neither the pairing nor the vote can: two English
-        topics with byte-identical entries, "the power of the Skaal" against
-        "restore the power of the Skaal". This caller has no master for
-        either tree, so a row whose id names a record in more than one
-        master cannot be resolved here and is left to the stages, exactly as
-        it was before the registry (see `align.forced_pairs`).
+      * `registry` is the committed `topics.tsv` (`align.read_topics`) and is
+        read directly as the authority. Rows for the same Spanish id across
+        masters are unioned. Only callers without a registry use the older
+        heuristic stages and aligned-row vote.
 
-    A topic still unpaired falls back to an identical English id, which is
-    what a topic named after a place has ("Vas"). With `report`, the ties
-    and the live topics left unpaired are listed on stderr and counted on
-    a summary line of their own (`topic-pairing: N tied, M unpaired`).
+      * `en_snapshot` lets a caller that already read the English masters
+        provide their topics and text index. It changes no pairing result.
+
+    An English topic absent from the registry whose entries all belong to
+    one Spanish topic is still attached as an alias (Bethesda's duplicate
+    `pilgrimage`/`pligrimage` entries). A topic still unpaired falls back to
+    an identical English id, which is what a topic named after a place has
+    ("Vas"). A registry row with an empty English side is settled, not
+    unpaired. With `report`, actual ties and unpaired live topics are listed
+    on stderr and counted on a summary line of their own.
     """
-    _en, en_topics, in_topic = align.scan(align.json_files(en_paths))
+    if en_snapshot is None:
+        _en, en_topics, in_topic = align.scan(align.json_files(en_paths))
+    else:
+        en_topics, in_topic = en_snapshot
     names: dict[str, str] = {}
     for tid, dtype, _infos in en_topics:
         if dtype == "Topic" and tid.strip():
@@ -263,14 +272,34 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
     live = [n for n in range(len(es_topics)) if n not in dropped]
     subset = [es_topics[n] for n in live]
     origins: dict[str, dict[str, str]] = {}
-    # The committed registry too: two English topics with byte-identical
-    # entries ("the power of the Skaal" and "restore the power of the
-    # Skaal") are the case `vote_pairs` below cannot decide.
-    for i, j in align.pair_topics(en_topics, subset, failures,
-                                  registry=registry):
-        es_id, en_id = subset[i][0].lower(), en_topics[j][0]
-        if es_id and en_id:
-            origins.setdefault(es_id, {}).setdefault(en_id.lower(), en_id)
+    if registry is not None:
+        # The committed registry is the answer, and unlike pair_topics it can
+        # be read without reparsing master metadata or guessing through the
+        # merged three-master tree. Unioning rows with the same Spanish id is
+        # intentional: the id can patch the same topic in several masters.
+        live_ids = {tid.lower() for tid, kind, _infos in subset
+                    if kind == "Topic" and tid.strip()}
+        for row in registry.rows:
+            es_id = row.topic_es.lower()
+            if (row.kind == "Topic" and es_id in live_ids
+                    and row.topic_en):
+                origins.setdefault(es_id, {}).setdefault(
+                    row.topic_en.lower(), row.topic_en)
+    else:
+        for i, j in align.pair_topics(en_topics, subset, failures):
+            es_id, en_id = subset[i][0].lower(), en_topics[j][0]
+            if es_id and en_id:
+                origins.setdefault(es_id, {}).setdefault(en_id.lower(), en_id)
+
+    settled_without_english: set[str] = set()
+    if registry is not None:
+        paired_names = {row.topic_es.lower() for row in registry.rows
+                        if row.kind == "Topic" and row.topic_es and row.topic_en}
+        settled_without_english = {
+            row.topic_es.lower() for row in registry.rows
+            if row.kind == "Topic" and row.topic_es and not row.topic_en
+            and row.topic_es.lower() not in paired_names
+        }
 
     # An English topic no Spanish topic claimed, all of whose entries live in
     # one live Spanish topic, is another name for that topic rather than a
@@ -291,11 +320,13 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
             continue
         owners = [owner.get(iid) for iid, _s, _sp, _st in infos]
         if all(o and o == owners[0] for o in owners) and len(owners[0]) == 1:
-            origins.setdefault(next(iter(owners[0])), {})[tid.lower()] = tid
-
+            es_id = next(iter(owners[0]))
+            if es_id not in settled_without_english:
+                origins.setdefault(es_id, {})[tid.lower()] = tid
     unpaired = {es_topics[n][0].lower() for n in live
                 if es_topics[n][1] == "Topic" and es_topics[n][0].strip()
-                and not origins.get(es_topics[n][0].lower())}
+                and not origins.get(es_topics[n][0].lower())
+                and es_topics[n][0].lower() not in settled_without_english}
     ties: dict[str, list[str]] = {}
     if aligned and unpaired and os.path.exists(aligned):
         by_entry, by_text = english_topic_index(en_topics, in_topic)
@@ -306,7 +337,8 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
 
     for n in live:  # a topic that kept its English id needs no pairing
         tid = es_topics[n][0]
-        if not origins.get(tid.lower()) and tid.lower() in names:
+        if (not origins.get(tid.lower()) and tid.lower() in names
+                and tid.lower() not in settled_without_english):
             origins[tid.lower()] = {tid.lower(): names[tid.lower()]}
             unpaired.discard(tid.lower())
     if report:
