@@ -1718,11 +1718,6 @@ Morrowind	Topic	Zainab camp	campamento Zainab
 Morrowind	Topic	Zainab Nerevarine	Nerevarine Zainab	
 Morrowind	Topic	Zallay Subaddamael	Zallay Subaddamael	
 Morrowind	Topic	Zenithar	Zenithar	
-Tribunal	Journal		HH_BuriedTreaClaro	id mangled by a "sure" -> "claro" replace; the English is HH_BuriedTreasure, so the record never fires (STATUS deferred)
-Tribunal	Journal		HH_SunkenTreaClaro	id mangled by a "sure" -> "claro" replace; the English is HH_SunkenTreasure, so the record never fires (STATUS deferred)
-Tribunal	Topic		proteger a Barenziah	unpaired by the seed: decide by reading both topics
-Tribunal	Topic		Sacerdotes Disidentes	unpaired by the seed: decide by reading both topics
-Tribunal	Topic		Servicios	unpaired by the seed: decide by reading both topics
 Tribunal	Topic	adamantium armor	armadura de adamantio	
 Tribunal	Topic	adamantium ore	mineral de adamantio	
 Tribunal	Topic	add fire	añadir fuego	
@@ -1789,7 +1784,7 @@ Tribunal	Topic	Dark Brotherhood	Hermandad Oscura
 Tribunal	Topic	Dilborn	Dilborn	
 Tribunal	Topic	discontent in the Temple	descontento en el Templo	
 Tribunal	Topic	disloyalty among the Guards	deslealtad entre los guardias	
-Tribunal	Topic	Dissident Priests		no Spanish record of its own
+Tribunal	Topic	Dissident Priests	Sacerdotes Disidentes	the third English entry is the Morrowind-master line 17568169682769322190, translated in the Morrowind layer
 Tribunal	Topic	disturbing information	información perturbadora	
 Tribunal	Topic	divine powers	poderes divinos	
 Tribunal	Topic	don't belong here	no pertenezco a este lugar	
@@ -1931,7 +1926,7 @@ Tribunal	Topic	sell something	vender algo
 Tribunal	Topic	selling off	liquidación	
 Tribunal	Topic	service to our Lady	servicio a nuestra señora	
 Tribunal	Topic	service to your king	al servicio de tu rey	
-Tribunal	Topic	Services		no Spanish record of its own
+Tribunal	Topic	Services	Servicios	the fourth English entry is the Morrowind-master line 9706194263037723833, translated in the Morrowind layer
 Tribunal	Topic	Sevil	Sevil	
 Tribunal	Topic	sewers and ruins	cloacas y ruinas	
 Tribunal	Topic	shrine has been corrupted	altar está corrupto	
@@ -1987,13 +1982,7 @@ Tribunal	Topic	what you should know	lo que deberías saber
 Tribunal	Topic	whom you may trust	a quién puedes creer	
 Tribunal	Topic	women	mujeres	
 Tribunal	Topic	you are the one	eres el Elegido	
-Bloodmoon	Topic		armadura de Stalhrim	unpaired by the seed: decide by reading both topics
-Bloodmoon	Topic		Botas del apóstol	unpaired by the seed: decide by reading both topics
-Bloodmoon	Topic		Fuerte Frostmoth	unpaired by the seed: no stage pairs it, though the link graph votes it Fort Frostmoth; read both topics
-Bloodmoon	Topic		fuertes de la Legión	unpaired by the seed: decide by reading both topics
-Bloodmoon	Topic		Risi Ice-Mane	unpaired by the seed: the English Risi Ice-Mane is paired with Risi Melena-Helada; this looks like an untranslated leftover
 Bloodmoon	Topic		Tumbas de Skaalara	a Spanish-only addition, one Korst Wind-Eye line; deferred since TOOLING 167
-Bloodmoon	Topic		últimos rumores	unpaired by the seed: decide by reading both topics
 Bloodmoon	Topic	absurd notion	noción absurda	
 Bloodmoon	Topic	Advancement		no Spanish record of its own
 Bloodmoon	Topic	Aesliip	Aesliip	
@@ -2018,7 +2007,7 @@ Bloodmoon	Topic	bit of help	un poco de ayuda
 Bloodmoon	Topic	Blades		no Spanish record of its own
 Bloodmoon	Topic	Bloodmoon Prophecy	profecía de la Luna Sangrienta	
 Bloodmoon	Topic	bonewolves	Lobos óseos	
-Bloodmoon	Topic	Boots of the Apostle		no Spanish record of its own
+Bloodmoon	Topic	Boots of the Apostle	Botas del apóstol	the other three English entries repeat Morrowind-master lines the Morrowind layer translates
 Bloodmoon	Topic	booze	alcohol	
 Bloodmoon	Topic	boring	aburrido	
 Bloodmoon	Topic	Brodir Grove	Arboleda Brodir	
@@ -2069,8 +2058,8 @@ Bloodmoon	Topic	find our way	buscar nuestro camino
 Bloodmoon	Topic	find the Captain	encontrar al capitán	
 Bloodmoon	Topic	Fire and Faith		no Spanish record of its own
 Bloodmoon	Topic	Fort business	asuntos del Fuerte	
-Bloodmoon	Topic	Fort Frostmoth		no Spanish record of its own
-Bloodmoon	Topic	Forts		no Spanish record of its own
+Bloodmoon	Topic	Fort Frostmoth	Fuerte Frostmoth	
+Bloodmoon	Topic	Forts	fuertes de la Legión	the second English entry is the Morrowind-master line 11705217681361130035, translated in the Morrowind layer
 Bloodmoon	Topic	four more pieces	cuatro piezas más	
 Bloodmoon	Topic	fryse hags	arpías glaciales	
 Bloodmoon	Topic	future rewards		no Spanish record of its own
@@ -2101,7 +2090,7 @@ Bloodmoon	Topic	keep me from my task	distraerme de mi tarea
 Bloodmoon	Topic	Korst Wind-Eye	Korst Ojo-de-Viento	
 Bloodmoon	Topic	Lake Fjalding	lago Fjalding	
 Bloodmoon	Topic	Larrius Varro		no Spanish record of its own; the translation carries the id in Morrowind
-Bloodmoon	Topic	latest rumors		no Spanish record of its own
+Bloodmoon	Topic	latest rumors	últimos rumores	the 34th English entry is the Morrowind-master line 16325102782849326701, translated in the Morrowind layer
 Bloodmoon	Topic	little advice	pequeño consejo	
 Bloodmoon	Topic	little secret	pequeño secreto	
 Bloodmoon	Topic	local savages	salvajes locales	
@@ -2214,4 +2203,3 @@ Bloodmoon	Topic	wolf creatures	criaturas lobunas
 Bloodmoon	Topic	wolves	lobos	
 Bloodmoon	Topic	your business here	tus asuntos aquí	
 Bloodmoon	Topic	your quarters	tu alojamiento	
-Correccion Quests	Journal		HH_SunkenTreaClaro	id mangled by a "sure" -> "claro" replace; the English is HH_SunkenTreasure, so the record never fires (STATUS deferred)

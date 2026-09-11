@@ -287,8 +287,10 @@ def seed_rows(en_files: list[SourceFile], es_files: list[SourceFile],
             j = pairs.get(n)
             if j is not None and en_records[j].topic.strip():
                 claimed.add(j)
-                rows.append(Row(en_records[j].master, TOPIC,
-                                en_records[j].topic, record.topic, ""))
+                row = Row(en_records[j].master, TOPIC,
+                          en_records[j].topic, record.topic, "")
+                rows.append(Row(row.master, row.kind, row.topic_en, row.topic_es,
+                                note_for(row, "")))
                 continue
             row = Row(record.master, TOPIC, "", record.topic, "")
             rows.append(Row(row.master, row.kind, row.topic_en, row.topic_es,
