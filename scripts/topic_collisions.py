@@ -5,24 +5,33 @@ Usage:
     topic_collisions.py <aligned.tsv> <src_dir>...
         --en <english.json>... [--out <report.tsv>] [--ok <exceptions.tsv>]
 
-The engine turns a topic id into a hyperlink wherever it occurs whole-word
-and case-insensitively in a line the speaker can say and that speaker has a
-response on the topic (vanilla Morrowind and OpenMW's KeywordSearch both
-match this way, on non-alphanumeric edges, after lowercasing). English topic
-ids are proper nouns, so this never bites; a translated id can be an ordinary
-Spanish word. "Vas" is a Dwemer ruin answered by Ulyne Henim and Percius
-Mercius, and it is also the verb: every line they can say with "vas a" in it
-links to the ruin.
+The engine turns a topic id into a hyperlink case-insensitively in a line
+the speaker can say and that speaker has a response on the topic, but not
+on whole-word edges: in openmw f4bec41444214a7903bebd178389ca22ca13f646,
+apps/openmw/mwdialogue/keywordsearch.cpp:36-64
+`KeywordSearch::highlightKeywords` only requires a separator from the set
+"\n\r \t'\"([" (`wordSeparators`) *before* a candidate match; nothing is
+required after it, so a topic id also links as the prefix of a longer word
+("guard" inside "guardia"). English topic ids are proper nouns, so this
+never bites; a translated id can be an ordinary Spanish word. "Vas" is a
+Dwemer ruin answered by Ulyne Henim and Percius Mercius, and it is also the
+verb: every line they can say with "vas a" in it links to the ruin. This
+module shares that engine model with `protect.py`
+(`protect.trie_matches`/`protect.resolve_overlaps`) rather than
+re-approximating it with a whole-word regex.
 
 The check is data-driven, so it also covers Tamriel Rebuilt:
 
   * a topic is a candidate when its id is a single word whose lowercase form
     hunspell es_ES knows (the candidates are listed on stderr to eyeball;
     multi-word ids are skipped, an accidental phrase match is not realistic);
-  * a line is reported when its Spanish contains the topic id whole-word, its
-    English does NOT contain the English topic id whole-word (so a real,
-    deliberate link is not reported), and the line's speaker filters are
-    compatible with at least one response of the topic.
+  * a line is reported when its Spanish contains the topic id the way the
+    engine would link it (leading separator, no trailing check, overlaps
+    resolved longest-first), its English does NOT already spell the English
+    topic id as a deliberate whole-word link (a reporting filter -- project
+    policy via `protect.whole_word_only`, not the engine's own rule -- so a
+    real, deliberate link is not reported), and the line's speaker filters
+    are compatible with at least one response of the topic.
 
 Compatibility is field by field over speaker_id, race, class, faction and
 sex: compatible when either side is empty or the two are equal. Rank, cell,
@@ -58,8 +67,8 @@ from typing import TYPE_CHECKING, Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
+import protect  # noqa: E402
 import spell  # noqa: E402
-import variety  # noqa: E402
 from aligned import read_aligned  # noqa: E402
 
 if TYPE_CHECKING:
@@ -76,10 +85,6 @@ SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
                   "speaker_faction", "sex")
 
 SNIPPET = 120
-
-
-def word_re(term):
-    return re.compile(variety.BEG + re.escape(term) + variety.END, re.I)
 
 
 def esc(s):
@@ -432,24 +437,28 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     cands = {}
     for t in words:
         origins = en_of.get(t.lower(), [])
-        cands[t.lower()] = (t, "; ".join(origins),
-                            [word_re(origin) for origin in origins], topics[t])
+        # The English side is a reporting filter, not the engine model: a
+        # deliberate whole-word link in the English line means the Spanish
+        # occurrence is a real, intended translation of it, so it is
+        # narrowed with protect.whole_word_only rather than left as an
+        # engine-true (prefix-permitting) match.
+        origin_trie = protect.build_trie(o.lower() for o in origins) if origins else None
+        cands[t.lower()] = (t, "; ".join(origins), origin_trie, topics[t])
     if not cands:
         return 0, 0
-    rx = re.compile(variety.BEG + "(?:"
-                    + "|".join(re.escape(w) for w in
-                               sorted(cands, key=lambda s: (-len(s), s)))
-                    + ")" + variety.END, re.I)
+    topic_trie = protect.build_trie(cands)
 
     allowed, used = read_ok(ok_path), set()
     rows, seen = [], set()
     for iid, topic, who, es in lines:
-        for m in rx.finditer(es):
-            key = m.group(0).lower()
+        # The engine model: a separator required before a match, nothing
+        # required after it, longest match wins on overlap.
+        matches = protect.resolve_overlaps(protect.trie_matches(es, topic_trie))
+        for beg, end, key in matches:
             hit = cands.get(key)
             if hit is None:
                 continue
-            t_es, t_en, en_patterns, responses = hit
+            t_es, t_en, origin_trie, responses = hit
             row_key, rule_key = (t_es.lower(), iid.lower()), (t_es.lower(), "*")
             if row_key in allowed or rule_key in allowed:
                 used.add(row_key if row_key in allowed else rule_key)
@@ -461,15 +470,19 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
             en = en_by_key.get((iid.lower(), topic.lower()))
             if en is None:
                 en = en_by_id.get(iid.lower(), "")
-            if any(pattern.search(en.replace("\\n", " ")) for pattern in en_patterns):
-                continue
+            en = en.replace("\\n", " ")
+            if origin_trie is not None:
+                en_matches = protect.resolve_overlaps(
+                    protect.trie_matches(en, origin_trie))
+                if protect.whole_word_only(en, en_matches):
+                    continue
             if not any(compatible(who, r) for r in responses):
                 continue
             seen.add(copy_key)
             rows.append((t_es, t_en, "DialogueInfo", iid, "text",
                          ";".join(v for v in
                                   (who[f] for f in SPEAKER_FIELDS) if v),
-                         snippet(es, m.start(), m.end()), topic))
+                         snippet(es, beg, end), topic))
 
     rows.sort(key=lambda r: (r[0].lower(), r[3]))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)

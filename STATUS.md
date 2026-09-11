@@ -192,6 +192,13 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
+- Prefix strays (TOOLING 201): `just topic-collisions` now uses the engine's
+  prefix-anchored match and reports 2478 hits on 100 topics, 2054 of them
+  prefix links the old whole-word model could not see (`deber` 308, `servir`
+  232, `fe` 227, `guardia` 187, `salud` 164...). `just topic-graph` reads 0
+  stray with the same engine walk, so either its speaker-filter test hides
+  them or they are real in-game links; reconcile the two reports, then
+  decide whether short-word topic ids (`fe`, `plan`, `ley`) want renaming.
 - Invented info ids: closed by run C06; `just dupes` is the gate and reads
   0 line, 0 topic, 0 stale. The two shapes it deliberately leaves standing
   are a Correccion Quests twin beside a DELETED stub of the master's id (559

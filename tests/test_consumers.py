@@ -193,5 +193,64 @@ class ConsumersTest(unittest.TestCase):
         self.assertNotIn("\tfirst\t", text)
         self.assertNotIn("\tsecond\t", text)
 
+    def test_topic_collisions_report_a_prefix_only_engine_link(self) -> None:
+        """A topic id linked only as the prefix of a longer word is still
+        reported: the engine (keywordsearch.cpp:36-64) checks nothing after
+        a match, so "sanador" links inside "sanadora" the same as on its
+        own. The old whole-word regex missed this case entirely."""
+        plugin = self.root / "plugin"
+        plugin.mkdir()
+        english = self.root / "english.json"
+        english.write_text(json.dumps([
+            {"type": "Dialogue", "id": "sanador", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "resp", "text": "Healer response"}]))
+        (plugin / "topic.json").write_text(json.dumps([
+            {"type": "Dialogue", "id": "sanador", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "resp", "text": "respuesta"},
+            {"type": "Dialogue", "id": "Greeting", "dialogue_type": "Greeting"},
+            {"type": "DialogueInfo", "id": "g1", "text": "Ella es sanadora"}]))
+        self.table([{"id": "g1", "topic": "Greeting", "en": "She helps travelers"}])
+        report = self.root / "collisions.tsv"
+        with patch.object(topic_collisions.spell, "hunspell", return_value=set()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            result = topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
+                                           str(report), str(self.root / "none.tsv"))
+        self.assertEqual(result, (1, 1))
+        self.assertIn("\tg1\t", report.read_text())
+
+    def test_topic_collisions_require_a_leading_separator_not_trailing(self) -> None:
+        """A match needs a separator (space, "(", ...) before it, per
+        keywordsearch.cpp's `wordSeparators`; a keyword preceded by a
+        letter or a comma is not a match, since neither is in that set."""
+        plugin = self.root / "plugin"
+        plugin.mkdir()
+        english = self.root / "english.json"
+        english.write_text(json.dumps([
+            {"type": "Dialogue", "id": "guardia", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "resp", "text": "Guard response"}]))
+        (plugin / "topic.json").write_text(json.dumps([
+            {"type": "Dialogue", "id": "guardia", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "resp", "text": "respuesta"},
+            {"type": "Dialogue", "id": "Greeting", "dialogue_type": "Greeting"},
+            {"type": "DialogueInfo", "id": "letter", "text": "elguardia dice hola"},
+            {"type": "DialogueInfo", "id": "comma", "text": "hola,guardia dice hola"},
+            {"type": "DialogueInfo", "id": "space", "text": "hola guardia dice hola"},
+            {"type": "DialogueInfo", "id": "paren", "text": "hola (guardia) dice hola"}]))
+        self.table([
+            {"id": "letter", "topic": "Greeting", "en": "First line"},
+            {"id": "comma", "topic": "Greeting", "en": "Second line"},
+            {"id": "space", "topic": "Greeting", "en": "Third line"},
+            {"id": "paren", "topic": "Greeting", "en": "Fourth line"}])
+        report = self.root / "collisions.tsv"
+        with patch.object(topic_collisions.spell, "hunspell", return_value=set()), \
+                contextlib.redirect_stderr(io.StringIO()):
+            topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
+                                   str(report), str(self.root / "none.tsv"))
+        text = report.read_text()
+        self.assertNotIn("\tletter\t", text)
+        self.assertNotIn("\tcomma\t", text)
+        self.assertIn("\tspace\t", text)
+        self.assertIn("\tparen\t", text)
+
 if __name__ == "__main__":
     unittest.main()

@@ -1201,3 +1201,11 @@ improvements in scripts/align.py.
 | infra-43 | check runner aligns once and invokes each gate once; public recipes retain standalone dependencies; 412 tests and the live check set pass in 65.61 s, down from 140.4 s; TOOLING 196 | | | | | 45a5006a |
 | infra-44 | variety lexicon candidate prefilter skips 47 exact regexes on impossible fields; changed lexicons fail safe to the exact matcher; failed combined-regex and vosotros prototypes rejected; 14.5 s -> 11.2 s, 415 tests pass; TOOLING 197 | | | | | 3e328cd4 |
 | infra-45 | redundant links gate culled; staged JSON comparison skips topics/dupes only for irrelevant prose, full runner retained; TOOLING 198 | | | | | (next commit fills) |
+
+## 201. `topic_collisions.py` models the engine's prefix match, not a whole word (2026-09-11)
+
+Context: the script's docstring said a topic id links "whole-word, on non-alphanumeric edges", and its regex enforced that on both edges. The engine requires a separator from `"\n\r \t'\"(["` before a keyword and checks nothing after it (`apps/openmw/mwdialogue/keywordsearch.cpp:36-64`, f4bec414), so `guardia` links wherever "guardia" starts a word, and `¡` or `-` is not a boundary. `protect.py`, `topic_graph.py` and `link_marks.py` already had this right; `topic_collisions.py` was the one model left over from before TOOLING 142.
+
+Decision: `check()` finds matches with `protect.trie_matches` and `protect.resolve_overlaps`, and applies `protect.whole_word_only` only as the reporting filter over the English side (whether the English line already spells a deliberate whole-word link). Two tests in `tests/test_consumers.py` pin the prefix hit and the leading-separator rule. The report is still a diagnostic (`just topic-collisions`), not a gate.
+
+Consequences: 429 hits on 56 topics became 2478 on 100; 8 rows were false positives on `¡` and `-` boundaries, 2054 are prefix links the old model could not see (`deber` 308, `servir` 232, `fe` 227, `guardia` 187, `salud` 164, `lanza` 128, `forastero` 112...). Whether the engine actually paints those in game depends on the speaker filters `topic_graph` applies and that check reads 0 stray; the reconciliation between the two reports is a deferred item in STATUS.md.
