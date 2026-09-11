@@ -35,7 +35,7 @@ the spell names (run S01, DECISIONS 152), absorbed the deferred naming
 items (D02, DECISIONS 153) and continued with the creature names (C01,
 DECISIONS 154) and the NPC epithets, bynames and labels (N01, DECISIONS
 155), the artifact and unique item names (I01, DECISIONS 156), the book titles (T01, DECISIONS 157) the 36 Lessons register (V01, DECISIONS 158) and the closing terms check (X01, DECISIONS 159). The loop: a brief in `scratch/` (the spells one
-is `scratch/20260909-spells-brief.md`), alphabetical slices reviewed by Opus
+is `scratch/archive/20260909-spells-brief.md`), alphabetical slices reviewed by Opus
 agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
@@ -53,8 +53,8 @@ The surface is smaller than the key counts suggest: the engine's own
 `files/data-mw/l10n/*/gmst.yaml` maps 127 of the 456 keys to GameSettings,
 which win while `gmst overrides l10n` is true, so 329 keys are real work and
 those 127 are copied from the ESP rather than translated. Terms are settled in
-`scratch/20260909-l10n-term-table.md`, the spec in
-`scratch/20260909-l10n-brief.md`, and `just l10n` checks a written file
+`scratch/archive/20260909-l10n-term-table.md`, the spec in
+`scratch/archive/20260909-l10n-brief.md`, and `just l10n` checks a written file
 (TOOLING 146). All eight contexts are written (DECISIONS 147), the release
 recipe ships `data/l10n`, and the two open calls are decided (DECISIONS 148),
 so the pass is closed. The books remain the required queue.
@@ -72,8 +72,8 @@ so the pass is closed. The books remain the required queue.
 | ui-l10n-close | the pass's two owner calls (DECISIONS 148): `sDifficulty`/`sEasy`/`sHard` added to `src/Espanol - Morrowind` so the Difficulty row is Spanish, and `WindowModeWindowedFullscreen` shortened to "Ventana sin bordes" (18 chars against a 200px box; the literal was 28, upstream's longest is 24); term table and brief revised | 1 | | 5 | 0 | |
 | ui-l10n-rest | the remaining seven contexts: OMWControls (97), Interface (58), OMWShaders (39), OMWCamera (36), Calendar (35), OMWCombat (9); OMWControls takes Morrowind's own key-binding vocabulary, Calendar the Tamrielic weekdays (DECISIONS 147); `data/l10n` added to the release recipe; l10n 0 errors, 10 accounted-for warnings across 8 files | 6 | | | | |
 | ui-l10n-engine | OMWEngine, all 177 keys: 112 written against the brief, 65 copied from the GameSettings they are mapped to; `Difficulty`/`DifficultyEasy`/`DifficultyHard` map to GameSettings the Spanish Morrowind.esm does not carry, so the menu shows OpenMW's English fallback there (see Open owner calls); l10n 0 errors, 4 expected warnings | 1 | | | | |
-| ui-l10n-tools | `scripts/l10n_check.py` and `just l10n`: key parity, order, duplicates, ICU placeholder and plural identity against the pinned `en.yaml`, GMST-drift and untranslated-line warnings (TOOLING 146); brief in `scratch/20260909-l10n-brief.md`; OMWMusic (5 keys) written as the first unit; 18 new tests, 179 pass, l10n 0 errors | 1 | | | | |
-| ui-l10n-prep | engine UI dialect split decided (DECISIONS 145, TOOLING 146); term table in `scratch/20260909-l10n-term-table.md`; two "vídeo" GameSettings fixed with a lexicon row; variety/spell/typecheck 0, lint name rows 0, build clean | 2 | | 2 | 0 | |
+| ui-l10n-tools | `scripts/l10n_check.py` and `just l10n`: key parity, order, duplicates, ICU placeholder and plural identity against the pinned `en.yaml`, GMST-drift and untranslated-line warnings (TOOLING 146); brief in `scratch/archive/20260909-l10n-brief.md`; OMWMusic (5 keys) written as the first unit; 18 new tests, 179 pass, l10n 0 errors | 1 | | | | |
+| ui-l10n-prep | engine UI dialect split decided (DECISIONS 145, TOOLING 146); term table in `scratch/archive/20260909-l10n-term-table.md`; two "vídeo" GameSettings fixed with a lexicon row; variety/spell/typecheck 0, lint name rows 0, build clean | 2 | | 2 | 0 | |
 | ini | the 60 Morrowind.ini strings: class quiz and level-up messages as one batch, Opus writer and verifier (DECISIONS 139); variety 0, spell 0, 144 tests | 1 | 53 | 7 | 0 | 1283cfcc |
 | terms-follow-up | reconcile eight Bloodmoon journal titles with approved terms and live Tribunal copies (DECISIONS 81); lint/typecheck/spell 0, build clean | | | 8 | 0 | 6bdc145b |
 | 1 | main quest mw-mq-01..14 | 14 | | | | beb71769 |
@@ -158,7 +158,7 @@ so the pass is closed. The books remain the required queue.
 | infra-43 | `spell-allow.txt` pruned of rows whose word no longer occurs: recomputed by reusing `align.load_src_dirs`/`spell.record_texts`/`spell.tokens`/`spell.fold` directly against `src/*/` and `ini`, skipping records named by `spell-allow.txt`'s own `id:` rows and `spell-nofix.txt` exactly as `scripts/spell.py` does, instead of trusting the earlier `tmp/keeps-allow-unused.txt` measurement (514 words), which had not applied that skip and so undercounted; 717 rows (688 distinct words, duplicate case/accent rows counted separately) removed, kept in `tmp/allow-clean/removed.tsv`; `just spell` 0 unknown, checks and 389 tests pass | | | | | 261fcea4 |
 
 Runs 1-8 predate the counts in the run headers; their details are in
-`scratch/20260904-prose-disputes.md`. The unit partition is frozen in
+`scratch/archive/20260904-prose-disputes.md`. The unit partition is frozen in
 `tables/prose-plan.tsv` (written once by `just prose-report
 --write-plan`); do not regenerate it mid-pass, unit membership would shift.
 

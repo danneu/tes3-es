@@ -1003,6 +1003,16 @@ Rejected: moving the tables to the repository root beside the eleven exception r
 
 Consequences: 7 renames, 10 scripts and 3 docs edited, `tables/README.md` added; 407 tests and the check set pass unchanged. The debt board's next registry item can move the root exception files into the same directory.
 
+## 191. Finished working notes live in `scratch/archive/` (2026-09-11)
+
+Context: after TOOLING 190 `scratch/` still held 87 tracked files, 77 of them briefs, run reviews and probes of passes already closed, beside the three briefs that are still inputs and the current week's reports. A reader opening the directory could not tell the live books brief from a September 4 dispute list without checking STATUS.
+
+Decision: the finished files move flat into `scratch/archive/` with their names unchanged; `scratch/` top level holds only the briefs a workflow still runs against (`20260909-books-brief.md`, the `20260904-prose-brief.md` it supplements, `20260904-variety-brief.md` as the model AGENTS.md and README.md cite) and the current week's reports, which move to the archive once their pass closes. `scratch/README.md` states the split. DECISIONS, ROADMAP and this file keep the old `scratch/` paths as history; STATUS, the only live document that named archived files, is updated. Untracked files in `scratch/` are another session's and are not touched.
+
+Rejected: deleting the uncited files (29 of the 77; git keeps them, but which citations are load-bearing is the owner's call, and the move costs nothing); a per-pass subdirectory layout (the date prefix already sorts them).
+
+Consequences: 77 renames, 4 path edits in STATUS.md, `scratch/README.md` added; tests and the check set unchanged.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
