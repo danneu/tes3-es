@@ -1687,3 +1687,13 @@ Rejected: exception rows for the renamed topics (a second live topic is a bug, n
 
 Consequences: `just dupes` 0/0/0, aligned.tsv unchanged at 45534 rows (7 keys added, 7 removed, none changed partner), the `ropa` stray exception re-keyed to the new `berserkers` id, topic-graph 0/0, coverage 0/0/0, 359 tests. The build round trip finds 1662 DELETED Dialogue records in the four plugins and none followed by an info. What stays by design: the 559 Correccion Quests twins that sit beside a DELETED stub of the master's id, and the 3073 entries of renamed topics whose English original is now erased.
 
+
+## 183. The flame ammunition family says "de llamas" on every rung (2026-09-11)
+
+Context: DECISIONS 156(2) and 161 moved the Cruel, Dire and Wild rungs of the Flame weapons to "de llamas" and noted that the three base records still said "de fuego": Flame Bolt "Virote de fuego", Flame Arrow "Flecha de fuego", Flamestar "Estrella de fuego". Nine records said one thing and three the other.
+
+Decision: the base rungs follow the family: "Virote de llamas", "Flecha de llamas", "Estrella de llamas". The English keeps Flame and Fire apart, and so does the Spanish: Fireblade stays "Cuchilla de fuego". The Spell `flamebolt` "Llamarada" and the three Flamebolt rings that cast it are a different family (entry 35) and stay.
+
+Rejected: moving every rung to "de fuego" (three records against nine, and it would erase the Flame/Fire distinction the English draws).
+
+Consequences: 3 Weapon names in `14_Weapon.json` plus the `_note` on `flame_bolt`; `flamebolt.legacy` accepts "Virote de llamas" and rejects "Virote de fuego"; the one prose hit, "hechizos de flecha de fuego de Barenziah" in the Barenziah biography, is a spell in a story and stays; lint name rows 0, checks green; the deferred item is closed.

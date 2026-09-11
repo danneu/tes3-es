@@ -63,6 +63,7 @@ so the pass is closed. The books remain the required queue.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| flamebolt-family | owner decision (DECISIONS 183): the flame ammunition family uses "de llamas" on every rung, including the base; `flame_bolt` "Virote de fuego" -> "Virote de llamas", `flame arrow` "Flecha de fuego" -> "Flecha de llamas", `flamestar` "Estrella de fuego" -> "Estrella de llamas" in `14_Weapon.json`; `flamebolt.legacy` term updated (old form moved to rejected, new form accepted); lint name rows 0 | 3 | | 3 | 0 | (next commit fills) |
 | ui-l10n-close | the pass's two owner calls (DECISIONS 148): `sDifficulty`/`sEasy`/`sHard` added to `src/Espanol - Morrowind` so the Difficulty row is Spanish, and `WindowModeWindowedFullscreen` shortened to "Ventana sin bordes" (18 chars against a 200px box; the literal was 28, upstream's longest is 24); term table and brief revised | 1 | | 5 | 0 | |
 | ui-l10n-rest | the remaining seven contexts: OMWControls (97), Interface (58), OMWShaders (39), OMWCamera (36), Calendar (35), OMWCombat (9); OMWControls takes Morrowind's own key-binding vocabulary, Calendar the Tamrielic weekdays (DECISIONS 147); `data/l10n` added to the release recipe; l10n 0 errors, 10 accounted-for warnings across 8 files | 6 | | | | |
 | ui-l10n-engine | OMWEngine, all 177 keys: 112 written against the brief, 65 copied from the GameSettings they are mapped to; `Difficulty`/`DifficultyEasy`/`DifficultyHard` map to GameSettings the Spanish Morrowind.esm does not carry, so the menu shows OpenMW's English fallback there (see Open owner calls); l10n 0 errors, 4 expected warnings | 1 | | | | |
@@ -199,9 +200,6 @@ entry's status with a new entry (never edit an old one) and removing the row.
   of the topic itself do write "Reavers" (one of them glosses it as
   "asaltantes"), and run C04 made the three `ultimos rumores` lines match.
   A rename to a Spanish id is a topic-level decision for a later pass.
-- Flamebolt family: the base Flamebolt "Virote de fuego" and Flamearrow
-  "Flecha de fuego" while every Cruel and Dire rung says "de llamas"
-  (DECISIONS 156(2), 161); one family sweep with the `flamebolt.legacy` forms.
 - English-named cell files that are not deletion records (92 with content, 17
   empty without the DELETED flag; DECISIONS 162): worth a look in a cell-name
   pass. The deletion records themselves (1196 files) are the rename mechanism
