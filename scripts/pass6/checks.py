@@ -11,6 +11,7 @@ visible diff. `checks.py --ratchet` writes the last run's values back into
 the file, keeping the notes.
 """
 import argparse
+import copy
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import fcntl
@@ -20,9 +21,11 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from collections.abc import Callable
 from typing import Any, TypeAlias
 
 JsonObject: TypeAlias = dict[str, Any]
+BlobReader: TypeAlias = Callable[[str, str], bytes | None]
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -38,12 +41,103 @@ COMMANDS: dict[str, list[str]] = {
     'build': ['just', 'build'],
     'spell': ['nix', 'develop', '-c', 'just', 'spell'],
     'variety': ['just', 'variety'],
-    'links': ['just', '_links'],
     'topic-graph': ['just', '_topic-graph'],
     'topics': ['just', '_topics'],
     'coverage': ['just', '_coverage'],
     'dupes': ['just', '_dupes'],
 }
+
+STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes')
+DIALOGUE_PATH = re.compile(r'^src/[^/]+/\d+_Dialogue/.*\.json$')
+SOURCE_KEYS: tuple[str, ...] = ('version', 'id', 'parent', 'en', 'es')
+
+
+def git_blob(root: Path, side: str, path: str) -> bytes | None:
+    """Read one path from HEAD or the index; a missing blob returns None."""
+    revision = f':{path}' if side == 'index' else f'HEAD:{path}'
+    result = subprocess.run(['git', 'show', revision], cwd=root,
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    return result.stdout if result.returncode == 0 else None
+
+
+def staged_paths(root: Path) -> list[str]:
+    """The paths in the index relative to HEAD."""
+    result = subprocess.run(['git', 'diff', '--cached', '--name-only', '-z'],
+                            cwd=root, stdout=subprocess.PIPE, check=True)
+    return [p.decode('utf-8') for p in result.stdout.split(b'\0') if p]
+
+
+def json_value(blob: bytes | None) -> Any | None:
+    """Decode a JSON blob, returning None when it is absent or malformed."""
+    if blob is None:
+        return None
+    try:
+        return json.loads(blob)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+
+
+def dialogue_shape(blob: bytes | None, check: str) -> Any | None:
+    """Dialogue JSON with only changes irrelevant to `check` erased."""
+    value = json_value(blob)
+    if not isinstance(value, list):
+        return None
+    shaped = copy.deepcopy(value)
+    for record in shaped:
+        if not isinstance(record, dict) or record.get('type') != 'DialogueInfo':
+            continue
+        if 'text' not in record:
+            continue
+        if check == 'topics':
+            record['text'] = ('prose',)
+        elif check == 'dupes':
+            text_value = str(record.get('text') or '').strip()
+            sound_value = str(record.get('sound_path') or '').strip()
+            record['text'] = ('speaks', bool(text_value or sound_value))
+    return shaped
+
+
+def source_shape(blob: bytes | None) -> tuple[Any, ...] | None:
+    """The collection fields that choose the English and Spanish sources."""
+    value = json_value(blob)
+    if not isinstance(value, dict):
+        return None
+    return tuple(value.get(key) for key in SOURCE_KEYS)
+
+
+def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bool:
+    """Whether staged paths can change the invariant guarded by `check`."""
+    for path in paths:
+        if path == 'justfile' or path.startswith(('scripts/', 'tests/')):
+            return True
+        if path == 'topics.tsv' or (check == 'topics' and path == RATCHET):
+            return True
+        if check == 'dupes' and path == 'dupes-keep.tsv':
+            return True
+        if path.startswith('terms/') and path.endswith('/collection.json'):
+            before = source_shape(read_blob('head', path))
+            after = source_shape(read_blob('index', path))
+            if before is None or after is None or before != after:
+                return True
+        if DIALOGUE_PATH.match(path):
+            before = dialogue_shape(read_blob('head', path), check)
+            after = dialogue_shape(read_blob('index', path), check)
+            if before is None or after is None or before != after:
+                return True
+    return False
+
+
+def staged_commands(root: Path) -> tuple[dict[str, list[str]], JsonObject]:
+    """Select checks from staged content, failing safe to structural checks."""
+    paths = staged_paths(root)
+    reader: BlobReader = lambda side, path: git_blob(root, side, path)
+    skipped = [name for name in STRUCTURAL_CHECKS
+               if not affects_structure(name, paths, reader)]
+    commands = {name: command for name, command in COMMANDS.items()
+                if name not in skipped}
+    selection: JsonObject = {'mode': 'staged', 'paths': paths,
+                             'checks': list(commands), 'skipped': skipped}
+    return commands, selection
 
 
 def sha(path: Path) -> str:
@@ -117,14 +211,6 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return ({'missing': missing, 'stray': stray, 'stale': stale,
                  'tied': int(paired.group(1)), 'unpaired': int(paired.group(2))},
                 missing == 0 and stray == 0 and stale == 0)
-    if name == 'links':
-        found = re.search(r'^links: (\d+) lines lose a topic to an inverted mark, '
-                          r'(\d+) stale \(\d+ kept\) -> .+$',
-                          stdout + '\n' + stderr, re.MULTILINE)
-        if found is None:
-            raise ValueError('links summary line not found')
-        lines, stale = int(found.group(1)), int(found.group(2))
-        return {'lines': lines, 'stale': stale}, lines == 0 and stale == 0
     if name == 'variety':
         found = re.search(r'^variety: (\d+) hits in \d+ records '
                           r'\(\d+ records skipped\), (\d+) stale \(\d+ kept\) -> .+$',
@@ -211,7 +297,8 @@ def produced(receipt: JsonObject) -> dict[tuple[str, str], int]:
             for metric, value in row.get('metrics', {}).items()}
 
 
-def ratchet(root: Path, receipt: JsonObject) -> JsonObject:
+def ratchet(root: Path, receipt: JsonObject,
+            only: set[str] | None = None) -> JsonObject:
     """Compare the run against every ratchet row.
 
     Above the baseline is a regression; below it is a baseline that no
@@ -223,6 +310,8 @@ def ratchet(root: Path, receipt: JsonObject) -> JsonObject:
     rows: list[JsonObject] = []
     problems: list[str] = []
     for baseline in read_ratchet(root):
+        if only is not None and baseline.check not in only:
+            continue
         value = now.get((baseline.check, baseline.metric))
         rows.append({'check': baseline.check, 'metric': baseline.metric,
                      'baseline': baseline.value, 'value': value})
@@ -238,6 +327,8 @@ def ratchet(root: Path, receipt: JsonObject) -> JsonObject:
 
 def rewrite(root: Path, receipt: JsonObject) -> list[str]:
     """Write the run's values into ratchet.tsv, keeping comments and notes."""
+    if receipt.get('selection', {}).get('mode') == 'staged':
+        raise ValueError('cannot ratchet from a staged subset; run the full check set')
     path = root / RATCHET
     read_ratchet(root)  # the format is validated before the file is touched
     now = produced(receipt)
@@ -268,15 +359,19 @@ def newest(root: Path) -> Path:
     return max(directories, key=lambda p: (p / 'receipt.json').stat().st_mtime)
 
 
-def execute(root: Path, out: Path) -> JsonObject:
+def execute(root: Path, out: Path, commands: dict[str, list[str]] | None = None,
+            selection: JsonObject | None = None) -> JsonObject:
     """New directory only. Failures retain logs; an interrupted receipt never passes."""
+    active = commands if commands is not None else COMMANDS
+    selected = selection or {'mode': 'full', 'checks': list(active), 'skipped': []}
     out.mkdir(parents=True, exist_ok=False)
     receipt: JsonObject = {'version': 1, 'root': str(root), 'status': 'running',
                'started': datetime.now(timezone.utc).isoformat(),
-               'basis': basis(root), 'checks': [], 'passed': False}
+               'basis': basis(root), 'selection': selected,
+               'checks': [], 'passed': False}
     save(out / 'receipt.json', receipt)
     try:
-        for name, command in COMMANDS.items():
+        for name, command in active.items():
             row: JsonObject = {'name': name, 'command': command, 'status': 'running',
                    'exit_code': None, 'passed': False}
             receipt['checks'].append(row)
@@ -301,7 +396,8 @@ def execute(root: Path, out: Path) -> JsonObject:
             save(out / 'receipt.json', receipt)
             print(f"{name}: {row['status']} {row.get('metrics', row.get('error', ''))}", flush=True)
         try:
-            receipt['ratchet'] = ratchet(root, receipt)
+            only = set(active) if selected['mode'] == 'staged' else None
+            receipt['ratchet'] = ratchet(root, receipt, only=only)
         except (OSError, ValueError) as error:
             receipt['ratchet'] = {'rows': [], 'problems': [f'ratchet: {error}'],
                                   'passed': False}
@@ -328,7 +424,14 @@ def inspect(root: Path, out: Path) -> JsonObject:
     if receipt['version'] != 1 or receipt['root'] != str(root):
         raise ValueError('unsupported receipt version or different checkout')
     checks = receipt['checks']
-    complete = ([r['name'] for r in checks] == list(COMMANDS)
+    selection = receipt.get('selection', {'mode': 'full', 'checks': list(COMMANDS),
+                                           'skipped': []})
+    expected = selection.get('checks', [])
+    valid_selection = (selection.get('mode') in ('full', 'staged')
+                       and expected == [name for name in COMMANDS if name in expected]
+                       and set(expected) | set(selection.get('skipped', [])) == set(COMMANDS)
+                       and not set(expected) & set(selection.get('skipped', [])))
+    complete = (valid_selection and [r['name'] for r in checks] == expected
                 and all(r['command'] == COMMANDS[r['name']] and r['passed']
                         and r['exit_code'] == 0 and r['status'] == 'passed' for r in checks))
     current = basis(root)
@@ -353,13 +456,19 @@ def main() -> int:
     options.add_argument('--status', type=Path, help='inspect existing receipt without running checks')
     options.add_argument('--ratchet', nargs='?', const='', metavar='RECEIPT',
                          help='write the values of a receipt (default: the last '
-                              'run under tmp/checks) into ratchet.tsv')
+                         'run under tmp/checks) into ratchet.tsv')
+    parser.add_argument('--staged', action='store_true',
+                        help='skip structural checks unaffected by staged content')
     args = parser.parse_args()
     try:
         if args.status:
+            if args.staged:
+                raise ValueError('--staged cannot be combined with --status')
             result = inspect(ROOT, args.status.resolve())
             print(json.dumps(result, ensure_ascii=False, indent=2))
         elif args.ratchet is not None:
+            if args.staged:
+                raise ValueError('--staged cannot be combined with --ratchet')
             directory = Path(args.ratchet).resolve() if args.ratchet else newest(ROOT)
             receipt = json.loads((directory / 'receipt.json').read_text())
             changed = rewrite(ROOT, receipt)
@@ -370,6 +479,10 @@ def main() -> int:
             result = {'passed': True}
         else:
             directory = args.out or ROOT / 'tmp/checks' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+            commands, selection = (staged_commands(ROOT) if args.staged
+                                   else (COMMANDS, None))
+            if selection and selection['skipped']:
+                print('Checks: staged content skips ' + ', '.join(selection['skipped']))
             lock_path = ROOT / 'tmp/pass6-checks.lock'
             lock_path.parent.mkdir(parents=True, exist_ok=True)
             with lock_path.open('a') as lock:
@@ -377,7 +490,7 @@ def main() -> int:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise ValueError('another checks runner is active')
-                result = execute(ROOT, directory.resolve())
+                result = execute(ROOT, directory.resolve(), commands, selection)
             print(f"Checks {result['status']}; receipt: {directory / 'receipt.json'}")
             if result.get('changed_inputs'):
                 print('Inputs changed during checks: ' + ', '.join(result['changed_inputs']))

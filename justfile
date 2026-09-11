@@ -145,7 +145,7 @@ term-index:
 
 # Report Spanish text that diverges from its field's term scope; a stale term exception fails it
 [positional-arguments]
-lint *args: align links topic-graph topics coverage dupes
+lint *args: align topic-graph topics coverage dupes
     just _lint "$@"
 
 [positional-arguments]

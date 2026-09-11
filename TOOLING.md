@@ -1070,6 +1070,44 @@ Consequences: the report is byte-equivalent apart from its output pathname;
 remaining costs explicit: 5.6 s lexicon, 4.8 s vosotros, 1.5 s JSON loading;
 415 tests pass.
 
+## 198. Gate player-visible links once; structural checks follow staged structure (2026-09-11)
+
+Context: the post-optimization audit measured the topic cluster after one
+shared alignment: `links` 3.4 s, `topic-graph` 8.7 s, `topics` 7.0 s,
+`coverage` 0.07 s and `dupes` 6.3 s. `links` recognizes one cause of a missing
+link, an inverted mark touching a topic, while `topic-graph` checks the actual
+English-versus-Spanish link result for every cause. All six current `links`
+exceptions are deliberately not missing player-visible links. The registry
+and load-order checks remain distinct, but ordinary nonblank prose rewrites
+cannot change either invariant.
+
+Decision: (1) `links` leaves `just lint` and `scripts/pass6/checks.py`; `just
+links`, its tests, report and reviewed exceptions remain as an optional narrow
+diagnostic. `topic-graph` remains the link gate -- it caught 26 real misses in
+the J01 voice rewrite. (2) The hook invokes `checks.py --staged`. The selector
+compares each indexed Dialogue JSON file to its `HEAD` blob after erasing only
+the values irrelevant to the selected invariant: every `DialogueInfo.text`
+value for `topics`, and a text value for `dupes` only when the entry's
+text-or-sound speaking state is unchanged. Any malformed, added, deleted or
+otherwise changed record runs the checks. Changes to checker code, tests,
+`justfile`, `topics.tsv`, `dupes-keep.tsv`, the topics ratchet or a term
+collection's source-selection fields also run their affected structural
+checks. (3) A partial receipt records its selected and skipped checks and
+ratchets only metrics it produced; `just ratchet` refuses a partial receipt.
+The runner without `--staged` remains unconditional.
+
+Rejected: deleting the specialized diagnostic (it remains useful when
+researching punctuation); dropping `topic-graph` (recent evidence shows it
+catches prose regressions); dropping coverage (distinct and effectively
+free); trusting filenames or diff lines without comparing parsed staged JSON;
+merging three full-corpus parsers before removing work that does not need to
+run.
+
+Consequences: an ordinary dialogue prose commit omits 16.7 s of audited warm
+work (`links` 3.4 s, `topics` 7.0 s, `dupes` 6.3 s). Structural edits and the
+full manual check set retain the topic registry, coverage, link graph and
+load-order guarantees.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -1128,5 +1166,6 @@ improvements in scripts/align.py.
 | infra-40 | one reader and one policy for the exception files (`scripts/keeps.py`): stale fails links, topic-graph, lint, coverage, dupes; 1 link-keep row and 44 term exceptions cleared; variety reports stale (10) without gating; 381 tests; TOOLING 181 | | | | | (next commit fills) |
 | infra-41 | `ratchet.tsv` baseline for the four ungated counts (lint prose 50, variety stale 10, topics warnings 18, unpaired topics 1), compared and recorded by checks.py, `just ratchet`; TOOLING 182 | | | | | d36db478 |
 | infra-42 | `.githooks/pre-commit` runs the check set (and the tests when scripts/tests are staged) on commits that touch what the checks read; `just hooks`; 389 tests; TOOLING 182 | | | | | d36db478 |
-| infra-43 | check runner aligns once and invokes each gate once; public recipes retain standalone dependencies; 412 tests and the live check set pass in 65.61 s, down from 140.4 s; TOOLING 196 | | | | | (next commit fills) |
-| infra-44 | variety lexicon candidate prefilter skips 47 exact regexes on impossible fields; changed lexicons fail safe to the exact matcher; failed combined-regex and vosotros prototypes rejected; 14.5 s -> 11.2 s, 415 tests pass; TOOLING 197 | | | | | (next commit fills) |
+| infra-43 | check runner aligns once and invokes each gate once; public recipes retain standalone dependencies; 412 tests and the live check set pass in 65.61 s, down from 140.4 s; TOOLING 196 | | | | | 45a5006a |
+| infra-44 | variety lexicon candidate prefilter skips 47 exact regexes on impossible fields; changed lexicons fail safe to the exact matcher; failed combined-regex and vosotros prototypes rejected; 14.5 s -> 11.2 s, 415 tests pass; TOOLING 197 | | | | | 3e328cd4 |
+| infra-45 | redundant links gate culled; staged JSON comparison skips topics/dupes only for irrelevant prose, full runner retained; TOOLING 198 | | | | | (next commit fills) |

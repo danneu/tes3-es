@@ -64,6 +64,13 @@ class RatchetTests(unittest.TestCase):
                           'registry against the stages'])
         self.assertIsNone(result['rows'][1]['value'])
 
+    def test_a_staged_subset_ignores_baselines_for_skipped_checks(self) -> None:
+        self.write(['lint\tprose_issues\t50\tprose findings',
+                    'topics\twarnings\t18\tregistry against the stages'])
+        result = checks.ratchet(self.root, self.receipt(), only={'lint', 'build'})
+        self.assertTrue(result['passed'])
+        self.assertEqual(len(result['rows']), 1)
+
     def test_a_produced_metric_with_no_row_is_not_ratcheted(self) -> None:
         run = self.receipt(extra={'name': 'topics',
                                   'metrics': {'problems': 0, 'warnings': 99}})

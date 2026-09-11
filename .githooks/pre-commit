@@ -44,5 +44,5 @@ if printf '%s\n' "$checked" | grep -qE '^(scripts/|tests/)'; then
     python3 -m unittest discover -s tests
 fi
 
-echo "pre-commit: sh scripts/pass6/checks.sh"
-sh scripts/pass6/checks.sh
+echo "pre-commit: sh scripts/pass6/checks.sh --staged"
+sh scripts/pass6/checks.sh --staged

@@ -93,7 +93,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     nix develop -c just spell # hunspell es_ES report -> tmp/spell.tsv
     just variety              # peninsular usages report -> tmp/variety.tsv
     nix develop -c just topic-collisions   # lines that accidentally hyperlink a topic
-    just links                # lines where "¿" or "¡" hides a topic link -> tmp/link-marks.tsv
+    just links                # optional narrow diagnostic for an inverted-mark link
     just topic-graph          # links the Spanish misses or adds against the English -> tmp/topic-graph.tsv
     just topics               # the committed topic registry vs the records -> tmp/topics.tsv
     just coverage             # fields of either language with no partner in the aligned table -> tmp/coverage.tsv
@@ -113,7 +113,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     .claude/workflows/translate-batches.js                        # Sonnet writes, Opus verifies
     sh scripts/pass6/apply_run.sh                                 # dry-run, then apply a run
     nix develop -c just spell-batch tmp/batches/b.verified.json   # spellcheck proposed text
-    sh scripts/pass6/checks.sh                                    # the pre-commit check set
+    sh scripts/pass6/checks.sh                                    # the full check set
     just run-checks --out tmp/checks/run32-1   # the whole check set, with a receipt
     just hooks                # install .githooks: the check set runs before a commit
     just ratchet              # lower ratchet.tsv to the last run's values
@@ -210,7 +210,7 @@ English dialogue topic each Spanish one translates.
 | --- | --- | --- | --- | --- |
 | `coverage-keep.tsv` | side, type, id, field, note (`*` field) | a field `align` reports en-only/es-only that is not a real gap | `scripts/coverage.py` via `keeps.py` | `just coverage` (in `just lint`): `coverage: stale coverage-keep.tsv:<line> <key> <note>`; must be 0 en-only, 0 es-only, 0 stale |
 | `dupes-keep.tsv` | kind, topic, id, note (`*` id) | a duplicate Spanish line, or a renamed topic's live English twin, the owner accepted | `scripts/dupes.py` via `keeps.py` | `just dupes` (in `just lint`): `dupes: stale dupes-keep.tsv:<line> <key> <note>`; must be 0 line, 0 topic, 0 stale |
-| `link-keep.tsv` | id, topic, note | a dialogue line whose hidden link (an inverted `¿`/`¡`) the owner accepted | `scripts/link_marks.py` via `keeps.py` | `just links`: `links: stale link-keep.tsv:<line> <key> <note>`; must be 0 lines, 0 stale |
+| `link-keep.tsv` | id, topic, note | a dialogue line whose hidden link (an inverted `¿`/`¡`) the owner accepted | `scripts/link_marks.py` via `keeps.py` | `just links`, an optional narrow diagnostic now that `topic-graph` gates the resulting link behavior: `links: stale link-keep.tsv:<line> <key> <note>` |
 | `ratchet.tsv` | check, metric, value, note | the accepted baseline for a count that is not a gate yet (lint prose findings, variety hits with no usage left, topics warnings, unpaired topics) | `scripts/pass6/checks.py` via `keeps.py` | `just run-checks` / `sh scripts/pass6/checks.sh`: above the baseline is `ratchet: <check>.<metric> <value> > <baseline>`, below it is `... < <baseline>, lower it`, and a row whose metric the run did not produce is `ratchet: stale ratchet.tsv:<line> <key> <note>`. `just ratchet` rewrites the values |
 | `spell-allow.txt` | `word  # reason` (case-insensitive, accent-sensitive), or `id:Type:id  # reason` to skip a record's spellcheck | a Spanish word hunspell es_ES does not know but is correct, or a record exempt from spellcheck | `scripts/spell.py`, and `scripts/pass6/spell_batch.py` for proposed text | `just spell` (inside `nix develop`): the word/record reappears in `tmp/spell.tsv`, `spell: N unknown words...` nonzero. Not a "never edit" list like spell-nofix.txt: no script refuses to rewrite a record for being listed here |
 | `spell-nofix.txt` | `Type:id  # reason` | a record with a deliberate misspelling | `scripts/spell.py` (skips its check) | listed records are never rewritten by `just replace` (`--exclude`), `scripts/glossary.py lint-fix`, `scripts/batch.py`, the book scripts, the case scripts, `scripts/ranks.py`, `scripts/leismo.py` or `scripts/prose_report.py`; a stale row (a fix already applied but still listed) silently keeps protecting a record that no longer needs it |
@@ -220,16 +220,20 @@ English dialogue topic each Spanish one translates.
 | `variety-keep.txt` | `Type:id  # reason` | a record that deliberately keeps vosotros/vos (36 Lessons, Tribunal/Daedric speech, prophecies, quoted ancient books) | `scripts/variety.py` (skips it; also its own keep file) | `just variety`: a row with no peninsular usage left is reported but does not fail (`hits` must be 0). Listed records are never rewritten by `scripts/glossary.py lint-fix`, `scripts/batch.py`, the book scripts, the case scripts, `scripts/ranks.py`, `scripts/leismo.py` or `scripts/prose_report.py` (not by `just replace`, which only excludes spell-nofix.txt) |
 | `variety-lexicon.tsv` | pattern, note, replacement (tab separated) | one peninsular usage `variety` flags and its neutral Latin American replacement | `scripts/variety.py` | not read by `keeps.py`, no staleness rule; a wrong pattern shows up as wrong or missing hits in `tmp/variety.tsv` under `just variety` |
 
-`.githooks/pre-commit` runs the check set before a commit, and `git config
-core.hooksPath .githooks` (or `just hooks`) installs it. It runs
-`sh scripts/pass6/checks.sh` when the staged tree touches anything the checks
-read -- `src/`, `scripts/`, `terms/`, `ini/`, `tests/`, the root `*.tsv` and
-`*.txt` files, `justfile` -- and `python3 -m unittest discover -s tests` first
-when `scripts/` or `tests/` are staged. A docs-only commit (`*.md`, `scratch/`,
-`docs/`, `voice/`, `data/`) prints one line and exits 0. The staged tree is
-read against HEAD, so amending a docs-only commit is docs-only here too.
-`SKIP_CHECKS=1 git commit` bypasses the hook and says so. The hook needs
-nothing `checks.sh` does not: without `nix` on PATH the spell check fails, and
+`.githooks/pre-commit` runs the staged check subset before a commit, and `git
+config core.hooksPath .githooks` (or `just hooks`) installs it. It runs
+`sh scripts/pass6/checks.sh --staged` when the staged tree touches anything the
+checks read -- `src/`, `scripts/`, `terms/`, `ini/`, `tests/`, the root `*.tsv`
+and `*.txt` files, `justfile` -- and `python3 -m unittest discover -s tests`
+first when `scripts/` or `tests/` are staged. The selector compares staged
+Dialogue JSON with `HEAD`: `topics` ignores only changes to existing
+`DialogueInfo.text` values, while `dupes` additionally requires the record to
+remain speaking. Added or deleted records, changed ids, filters or deletion
+flags, blank/nonblank transitions, source-manifest changes and checker changes
+run the structural checks. A docs-only commit (`*.md`, `scratch/`, `docs/`,
+`voice/`, `data/`) prints one line and exits 0. Run `sh scripts/pass6/checks.sh`
+without `--staged` for every check unconditionally. `SKIP_CHECKS=1 git commit`
+bypasses the hook and says so. Without `nix` on PATH the spell check fails, and
 that failure is the hook's.
 
 `terms/` is the single authority for current terminology. Each stable concept

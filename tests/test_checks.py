@@ -34,8 +34,6 @@ class ChecksTests(unittest.TestCase):
             'spell': 'spell: 0 unknown words, 0 occurrences, 0 accent-only -> report.tsv',
             'variety': 'variety: 0 hits in 0 records (0 records skipped), '
                        '0 stale (0 kept) -> report.tsv',
-            'links': 'links: 0 lines lose a topic to an inverted mark, '
-                     '0 stale (0 kept) -> report.tsv',
         }
         # `lint` keeps a JSON stdout, so its summary line -- and the stale
         # count the runner reads from it -- arrives on stderr.
@@ -65,7 +63,7 @@ class ChecksTests(unittest.TestCase):
     def test_production_commands_align_once_then_use_leaf_recipes(self) -> None:
         self.assertEqual(checks.COMMANDS['align'], ['just', 'align'])
         self.assertEqual(list(checks.COMMANDS).count('align'), 1)
-        for name in ('lint', 'typecheck', 'links', 'topic-graph', 'topics',
+        for name in ('lint', 'typecheck', 'topic-graph', 'topics',
                      'coverage', 'dupes'):
             self.assertTrue(checks.COMMANDS[name][1].startswith('_'))
         self.assertEqual(checks.metrics('align', '', ''), ({}, True))
@@ -74,7 +72,7 @@ class ChecksTests(unittest.TestCase):
         receipt, status = self.run_checks()
         self.assertTrue(receipt['passed'])
         self.assertTrue(status['passed'])
-        self.assertEqual(len(receipt['checks']), 6)
+        self.assertEqual(len(receipt['checks']), 5)
         self.assertIn('full diagnostic', (self.out / 'lint.stderr.log').read_text())
         before = (self.out / 'receipt.json').read_bytes()
         with patch.object(checks, 'COMMANDS', self.commands()):
@@ -93,7 +91,6 @@ class ChecksTests(unittest.TestCase):
             'typecheck': 'typecheck: 2 kind mismatches',
             'spell': 'spell: 1 unknown words, 3 occurrences, 0 accent-only -> report.tsv',
             'variety': 'variety: 1 hits in 1 records (0 records skipped) -> report.tsv',
-            'links': 'links: 1 lines lose a topic to an inverted mark (0 kept) -> report.tsv',
         }
         for name, text in failures.items():
             with self.subTest(name=name):
@@ -195,6 +192,60 @@ class ChecksTests(unittest.TestCase):
                 with patch.object(sys, 'argv', ['checks', '--out', str(other)]):
                     self.assertEqual(checks.main(), 1)
                 self.assertFalse(other.exists())
+
+    def test_dialogue_prose_does_not_run_structural_checks(self) -> None:
+        path = 'src/core/31_Dialogue/0001_topic.json'
+        before = json.dumps([{'type': 'Dialogue', 'id': 'topic'},
+                             {'type': 'DialogueInfo', 'id': '1',
+                              'text': 'Before', 'speaker_id': 'npc'}]).encode()
+        after = json.dumps([{'type': 'Dialogue', 'id': 'topic'},
+                            {'type': 'DialogueInfo', 'id': '1',
+                             'text': 'After', 'speaker_id': 'npc'}]).encode()
+        blobs = {('head', path): before, ('index', path): after}
+        reader = lambda side, name: blobs.get((side, name))
+        self.assertFalse(checks.affects_structure('topics', [path], reader))
+        self.assertFalse(checks.affects_structure('dupes', [path], reader))
+
+    def test_blank_or_structural_dialogue_edits_fail_safe(self) -> None:
+        path = 'src/core/31_Dialogue/0001_topic.json'
+        before = json.dumps([{'type': 'DialogueInfo', 'id': '1',
+                             'text': '', 'speaker_id': 'npc'}]).encode()
+        speaking = json.dumps([{'type': 'DialogueInfo', 'id': '1',
+                               'text': 'Now speaks', 'speaker_id': 'npc'}]).encode()
+        filtered = json.dumps([{'type': 'DialogueInfo', 'id': '1',
+                               'text': '', 'speaker_id': 'other'}]).encode()
+
+        def changed(after: bytes) -> checks.BlobReader:
+            blobs = {('head', path): before, ('index', path): after}
+            return lambda side, name: blobs.get((side, name))
+
+        self.assertFalse(checks.affects_structure('topics', [path], changed(speaking)))
+        self.assertTrue(checks.affects_structure('dupes', [path], changed(speaking)))
+        for name in checks.STRUCTURAL_CHECKS:
+            self.assertTrue(checks.affects_structure(name, [path], changed(filtered)))
+
+    def test_registry_checker_and_source_changes_force_their_checks(self) -> None:
+        empty: checks.BlobReader = lambda side, path: b'{}'
+        self.assertTrue(checks.affects_structure('topics', ['topics.tsv'], empty))
+        self.assertTrue(checks.affects_structure('dupes', ['topics.tsv'], empty))
+        self.assertFalse(checks.affects_structure('topics', ['dupes-keep.tsv'], empty))
+        self.assertTrue(checks.affects_structure('dupes', ['dupes-keep.tsv'], empty))
+        path = 'terms/core/collection.json'
+        before = json.dumps({'version': 1, 'id': 'core', 'parent': None,
+                             'en': ['en'], 'es': ['es'], 'terms': []}).encode()
+        term_only = json.dumps({'version': 1, 'id': 'core', 'parent': None,
+                                'en': ['en'], 'es': ['es'],
+                                'terms': [{'id': 'new'}]}).encode()
+        source = json.dumps({'version': 1, 'id': 'core', 'parent': None,
+                             'en': ['different'], 'es': ['es'], 'terms': []}).encode()
+
+        def reader(after: bytes) -> checks.BlobReader:
+            blobs = {('head', path): before, ('index', path): after}
+            return lambda side, name: blobs.get((side, name))
+
+        for name in checks.STRUCTURAL_CHECKS:
+            self.assertFalse(checks.affects_structure(name, [path], reader(term_only)))
+            self.assertTrue(checks.affects_structure(name, [path], reader(source)))
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for build failure fixture')
     def test_existing_build_recipe_stops_on_first_plugin_failure(self) -> None:

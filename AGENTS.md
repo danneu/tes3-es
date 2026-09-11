@@ -26,8 +26,8 @@ when using it as evidence.
 
     just build                      # src/ -> out/*.esp
     nix develop -c just spell       # must report 0 unknown words
-    just lint                       # glossary divergences; name rows must be 0 (runs `just links` first)
-    just links                      # dialogue lines where an inverted mark hides a topic link; must be 0
+    just lint                       # glossary and structural gates; name rows must be 0
+    just links                      # optional diagnostic for inverted-mark topic links
     just typecheck                  # 0 mismatches
     just variety                    # peninsular usages left (pass 5)
     just en <type> <id>             # the English of a record
@@ -74,6 +74,7 @@ are never edited by a script.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
 - Before a commit: `sh scripts/pass6/checks.sh` all passed (lint, typecheck,
-  build, spell, variety, links, topic-graph, topics, coverage, dupes, and the
-  ratchet). `just hooks` installs the pre-commit hook that runs it. See the
-  commit rule above.
+  build, spell, variety, topic-graph, topics, coverage, dupes, and the ratchet).
+  `just hooks` installs the pre-commit hook; it runs the staged subset and
+  omits structural topic checks only for changes that cannot affect them. See
+  the commit rule above.
