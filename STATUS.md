@@ -63,7 +63,8 @@ so the pass is closed. The books remain the required queue.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| flamebolt-family | owner decision (DECISIONS 183): the flame ammunition family uses "de llamas" on every rung, including the base; `flame_bolt` "Virote de fuego" -> "Virote de llamas", `flame arrow` "Flecha de fuego" -> "Flecha de llamas", `flamestar` "Estrella de fuego" -> "Estrella de llamas" in `14_Weapon.json`; `flamebolt.legacy` term updated (old form moved to rejected, new form accepted); lint name rows 0 | 3 | | 3 | 0 | (next commit fills) |
+| gmst-case | GameSetting string values to sentence case (owner decision 2026-09-11, DECISIONS 184): `scripts/gmst_case.py` walks `value.data` with the pass-4 proper-noun and exception tables, splitting a value into sentences first so every sentence keeps its own first word; 318 strings converted in `01_GameSetting.json` (314 Morrowind, 4 Bloodmoon), including `sDefaultCellname` "Tierra Salvaje" -> "Tierra salvaje" (a common-noun map label, not a place name). Exempt: the 142 `sKeyName_*` key caps and `sStartCell`/`sStartCellError` (new `gmst` rows in the exception table), the 28 engine ids with an underscore, and 18 upstream placeholders whose value is their own setting id. `Xbox` and `Warnings` added to the proper-noun table. Prose sweep: 13 quotations of a converted label fixed in `06_Skill.json` (6), `28_Book.json` (6) and `03_Class.json` (1); 17 left alone because they carry a live topic id or a case-insensitive cell filter (see Deferred). 17 new tests, 406 pass, checks all passed | 318 | | 331 | 0 | (next commit fills) |
+| flamebolt-family | owner decision (DECISIONS 183): the flame ammunition family uses "de llamas" on every rung, including the base; `flame_bolt` "Virote de fuego" -> "Virote de llamas", `flame arrow` "Flecha de fuego" -> "Flecha de llamas", `flamestar` "Estrella de fuego" -> "Estrella de llamas" in `14_Weapon.json`; `flamebolt.legacy` term updated (old form moved to rejected, new form accepted); lint name rows 0 | 3 | | 3 | 0 | d031de10 |
 | ui-l10n-close | the pass's two owner calls (DECISIONS 148): `sDifficulty`/`sEasy`/`sHard` added to `src/Espanol - Morrowind` so the Difficulty row is Spanish, and `WindowModeWindowedFullscreen` shortened to "Ventana sin bordes" (18 chars against a 200px box; the literal was 28, upstream's longest is 24); term table and brief revised | 1 | | 5 | 0 | |
 | ui-l10n-rest | the remaining seven contexts: OMWControls (97), Interface (58), OMWShaders (39), OMWCamera (36), Calendar (35), OMWCombat (9); OMWControls takes Morrowind's own key-binding vocabulary, Calendar the Tamrielic weekdays (DECISIONS 147); `data/l10n` added to the release recipe; l10n 0 errors, 10 accounted-for warnings across 8 files | 6 | | | | |
 | ui-l10n-engine | OMWEngine, all 177 keys: 112 written against the brief, 65 copied from the GameSettings they are mapped to; `Difficulty`/`DifficultyEasy`/`DifficultyHard` map to GameSettings the Spanish Morrowind.esm does not carry, so the menu shows OpenMW's English fallback there (see Open owner calls); l10n 0 errors, 4 expected warnings | 1 | | | | |
@@ -179,6 +180,16 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
+- Title Case that survives inside a topic id (gmst-case sweep, DECISIONS 184):
+  five topic ids quote a converted label (`pociones de Restaurar Salud`,
+  `poción de Curar Enfermedad Común`, `pergaminos de Intervención Divina`,
+  `Intervención Divina`, `Armadura Ligera sanguínea`), so the 11 dialogue
+  lines and one `AddTopic` script call that mention them keep the old casing
+  to keep the link alive. Fixing them means `scripts/rename_topic.py`, which
+  is its own decision. The `speaker_cell` filter "Tierra Salvaje" in
+  `24_Dialogue/0832_Hello.json` is left too: OpenMW compares it
+  case-insensitively (`ciStartsWith`, `mwdialogue/filter.cpp:201`), so it
+  still matches the new `sDefaultCellname`.
 - `Tumbas de Skaalara` (Bloodmoon, one Korst Wind-Eye line) has no English
   topic: a Spanish-only addition; decide whether to keep it, and if so pair
   or delete it (TOOLING 167).
