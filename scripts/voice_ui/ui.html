@@ -114,14 +114,16 @@ a { color: var(--accent); }
 .failed { color: var(--bad); font-size: 11px; margin-top: 4px; white-space: pre-wrap; }
 
 /* Filters + list */
+/* Header, filters and sample bar stay pinned so the voice controls are always reachable */
+#top { position: sticky; top: 0; z-index: 10; background: var(--bg2); }
 #filters {
   padding: 7px 14px; border-bottom: 1px solid var(--line);
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
-  position: sticky; top: 0; background: var(--bg2); z-index: 10;
+  background: var(--bg2);
 }
 #filters input[type=search] { width: 240px; }
 #rows { padding: 0 6px 200px; }
-.row { border-bottom: 1px solid var(--line); padding: 6px 8px; }
+.row { border-bottom: 1px solid var(--line); padding: 6px 8px; scroll-margin-top: calc(var(--top-h, 0px) + 4px); }
 .row.cursor { background: #1f2733; box-shadow: inset 3px 0 0 var(--accent); }
 .row.notext { opacity: 0.55; }
 .row.skipped { opacity: 0.55; }
@@ -216,6 +218,7 @@ a { color: var(--accent); }
     <div id="grouplist"></div>
   </div>
   <div id="main">
+    <div id="top">
     <div id="header"><div class="sub">Loading groups...</div></div>
     <div id="filters" hidden>
       <input type="search" id="ffilter" placeholder="Search path or text">
@@ -228,6 +231,7 @@ a { color: var(--accent); }
       <span class="dur" id="help">keys: j/k row, e EN, s ES, g generate, x select, n no speech, 1-9 candidate, p promote last played, Esc stop</span>
     </div>
     <div id="sample" hidden></div>
+    </div>
     <div id="rows"></div>
     <div id="sentinel"></div>
     <div id="more"></div>
@@ -2032,6 +2036,15 @@ document.getElementById("fmismatch").addEventListener("change", onFilterChange);
 window.addEventListener("hashchange", function () {
   applyHash().catch(function (e) { toast(errText(e)); });
 });
+
+/* the pinned block's height varies with the panel; expose it so scrollIntoView clears it */
+(function trackTopHeight() {
+  var top = document.getElementById("top");
+  var main = document.getElementById("main");
+  function update() { main.style.setProperty("--top-h", top.offsetHeight + "px"); }
+  if (window.ResizeObserver) { new ResizeObserver(update).observe(top); }
+  update();
+}());
 
 (async function init() {
   await loadStatus();
