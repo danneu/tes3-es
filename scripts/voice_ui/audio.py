@@ -124,15 +124,10 @@ def make_silence(destination: Path, seconds: float) -> None:
     )
 
 
-def _concat_line(path: Path) -> str:
-    """Return one line of an ffmpeg concat list, quoting the path safely."""
-    return "file '" + str(path).replace("'", "'\\''") + "'\n"
-
-
 def concat_with_gaps(
     sources: list[Path], destination: Path, gap: float = GAP_SECONDS
 ) -> None:
-    """Join mp3 files in order with a silent gap between them, re-encoding cleanly."""
+    """Join audio files with gaps after decoding each input independently."""
     if not sources:
         raise ValueError("concat_with_gaps needs at least one source")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -145,12 +140,24 @@ def concat_with_gaps(
             if index:
                 ordered.append(silence)
             ordered.append(source)
-        listing = work / "concat.txt"
-        listing.write_text("".join(_concat_line(item) for item in ordered), encoding="utf-8")
+        inputs: list[str] = []
+        filters: list[str] = []
+        labels: list[str] = []
+        for index, source in enumerate(ordered):
+            inputs.extend(["-i", str(source)])
+            label = f"a{index}"
+            filters.append(
+                f"[{index}:a]aresample={SAMPLE_RATE},"
+                f"aformat=sample_fmts=fltp:channel_layouts=mono,"
+                f"asetpts=PTS-STARTPTS[{label}]"
+            )
+            labels.append(f"[{label}]")
+        filters.append(f"{''.join(labels)}concat=n={len(labels)}:v=0:a=1[out]")
         _run(
             [
                 "ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-y",
-                "-f", "concat", "-safe", "0", "-i", str(listing),
+                *inputs,
+                "-filter_complex", ";".join(filters), "-map", "[out]",
                 "-ac", "1", "-ar", str(SAMPLE_RATE),
                 "-c:a", "libmp3lame", "-b:a", BITRATE,
                 str(destination),

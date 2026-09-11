@@ -10,7 +10,7 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import voice_progress
-from voice_ui import backfill_voices, catalog, eleven, server, store
+from voice_ui import audio, backfill_voices, catalog, eleven, server, store
 
 
 class NormalizationTests(unittest.TestCase):
@@ -597,6 +597,33 @@ class SampleLimitTests(unittest.TestCase):
         with self.assertRaises(server.ApiError) as caught:
             server.check_sample_limits(3, 600.5)
         self.assertIn("10 minutes", str(caught.exception))
+
+
+class VoiceSampleAudioTests(unittest.TestCase):
+    """Voice samples decode every selected file as a separate ffmpeg input."""
+
+    def test_each_source_and_gap_is_an_independent_filter_input(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sources = [root / "one.mp3", root / "two.mp3", root / "three.mp3"]
+            destination = root / "sample.mp3"
+            seen: list[str] = []
+
+            def fake_run(command: list[str], what: str) -> None:
+                del what
+                seen.extend(command)
+                destination.write_bytes(b"sample")
+
+            with mock.patch.object(audio, "make_silence") as make_silence:
+                with mock.patch.object(audio, "_run", fake_run):
+                    audio.concat_with_gaps(sources, destination)
+
+            make_silence.assert_called_once()
+            self.assertEqual(seen.count("-i"), 5)
+            complex_filter = seen[seen.index("-filter_complex") + 1]
+            self.assertIn("[0:a]aresample=44100", complex_filter)
+            self.assertIn("[4:a]aresample=44100", complex_filter)
+            self.assertIn("concat=n=5:v=0:a=1[out]", complex_filter)
 
 
 class VoiceMismatchTests(unittest.TestCase):
