@@ -137,7 +137,7 @@ term-index:
 
 # Report Spanish text that diverges from its field's term scope
 [positional-arguments]
-lint *args: align links topic-graph topics
+lint *args: align links topic-graph topics coverage
     python3 scripts/glossary.py check terms "{{tmp}}/aligned.tsv" "$@"
 
 # Report dialogue lines where "¿" or "¡" hides a topic link (the engine's
@@ -172,7 +172,7 @@ topics: align
     python3 scripts/topics.py check
 
 # Exceptions: coverage-keep.tsv. English or Spanish fields with no partner in
-# the aligned table; must report 0 en-only, 0 es-only, 0 stale (not on `lint` yet, TOOLING 177)
+# the aligned table; must report 0 en-only, 0 es-only, 0 stale (TOOLING 177, DECISIONS 178)
 coverage: align
     python3 scripts/coverage.py check
 

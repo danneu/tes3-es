@@ -1377,7 +1377,7 @@
     "flags": "",
     "id": "3214628176238462343",
     "prev_id": "672721013212133451",
-    "next_id": "2240222414862428342",
+    "next_id": "26046267772728426298",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1411,8 +1411,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2240222414862428342",
+    "id": "26046267772728426298",
     "prev_id": "3214628176238462343",
+    "next_id": "2240222414862428342",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Crees que satisfaces las profecías Nerevarine. Deseas que te pongan a prueba para ver si eres el Nerevarine. Ningún forastero puede unirse al culto Nerevarine. Si fueras amigo del clan, un miembro adoptado de las tribus ashlander, entonces quizá. Tengo un ritual de iniciación en mente. Si pasas el ritual, te adoptaré como amigo del clan de los ashlanders. Y entonces te presentaré ante Nibani Maesa, nuestra mujer sabia, que es experta en oráculos y misterios, y que te pondrá a prueba frente a las profecías.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2240222414862428342",
+    "prev_id": "26046267772728426298",
     "next_id": "20967225143047710150",
     "data": {
       "dialogue_type": "Topic",
@@ -1428,21 +1464,9 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Crees que satisfaces las profecías Nerevarine. Deseas que te pongan a prueba para ver si eres el Nerevarine. Ningún extranjero puede unirse al culto Nerevarine. Si fueses un amigo del clan, un miembro adoptado de las tribus ashlander, entonces quizás tendría un ritual de iniciación en mente. Si pasas el ritual, te adoptaré como amigo del clan de los ashlander. Y verás a Nibani Maesa, nuestra mujer sabia, que es experta en oráculos y misterios, y que te pondrá a prueba frente a las profecías.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "A2_1_MeetSulMatuul",
-        "value": {
-          "type": "Integer",
-          "data": 30
-        }
-      }
-    ],
-    "script_text": ""
+    "text": "Conozco esas profecías. Pero te metiste aquí sin ser bienvenido. Sal de mi yurta. Ahora.",
+    "filters": [],
+    "script_text": "Goodbye"
   },
   {
     "type": "DialogueInfo",

@@ -70,7 +70,7 @@
     "flags": "",
     "id": "14108226602918829242",
     "prev_id": "148659523103917485",
-    "next_id": "3187114932196617376",
+    "next_id": "15288236602867123314",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -92,9 +92,9 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "3187114932196617376",
+    "id": "15288236602867123314",
     "prev_id": "14108226602918829242",
-    "next_id": "109678321094027428",
+    "next_id": "27297279481221126977",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -128,8 +128,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "109678321094027428",
-    "prev_id": "3187114932196617376",
+    "id": "27297279481221126977",
+    "prev_id": "15288236602867123314",
     "next_id": "97781470879530159",
     "data": {
       "dialogue_type": "Topic",
@@ -165,7 +165,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "97781470879530159",
-    "prev_id": "109678321094027428",
+    "prev_id": "27297279481221126977",
     "next_id": "29113209461956825528",
     "data": {
       "dialogue_type": "Topic",
@@ -202,7 +202,7 @@
     "flags": "",
     "id": "29113209461956825528",
     "prev_id": "97781470879530159",
-    "next_id": "1486930267545827349",
+    "next_id": "271657617423732024",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -236,45 +236,9 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1486930267545827349",
+    "id": "271657617423732024",
     "prev_id": "29113209461956825528",
-    "next_id": "175431150120332693",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "aryon",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Ahora eres magíster de la Casa Telvanni. Derrota a Gothren y serás archimagíster.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "Choice",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 3
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "175431150120332693",
-    "prev_id": "1486930267545827349",
-    "next_id": "90982837642815098",
+    "next_id": "1486930267545827349",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -299,6 +263,42 @@
         "id": "",
         "value": {
           "type": "Integer",
+          "data": 3
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1486930267545827349",
+    "prev_id": "271657617423732024",
+    "next_id": "90982837642815098",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres magíster de la Casa Telvanni. Derrota a Gothren y serás archimagíster.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
           "data": 4
         }
       }
@@ -309,7 +309,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "90982837642815098",
-    "prev_id": "175431150120332693",
+    "prev_id": "1486930267545827349",
     "next_id": "6003260711229824663",
     "data": {
       "dialogue_type": "Topic",
@@ -423,6 +423,6 @@
     "sound_path": "",
     "text": "Puedo concederte el rango de maestro ahora. Eso te dará una posición equitativa en el Consejo Telvanni. Pero si aspiras a algo más, también puedo concederte el título de magíster. Al aceptar el título de magíster, anuncias que mereces el título de archimagíster más que Gothren que actualmente ostenta ese rango. ¿Cuál quieres?",
     "filters": [],
-    "script_text": "Choice \"Concédeme el título de maestro. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame archimagíster.\" 2 \"Necesito pensarlo.\" 3"
+    "script_text": "Choice \"Concédeme el título de maestro. No está entre mis planes luchar con Gothren.\" 1 \"Destronaré a Gothren de su torre. Proclámame magíster.\" 2 \"Necesito pensarlo.\" 3"
   }
 ]

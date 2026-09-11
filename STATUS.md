@@ -142,7 +142,8 @@ so the pass is closed. The books remain the required queue.
 | C03 | Topic graph to zero: 3507 dialogue lines through the reviewed-batch workflow (92 chunks, Opus writer and verifier), 1503 rewritten, 2451 English-accident and same-concept links accepted per line, 24 residue rows by hand; Hands topic id corrected to "las Manos", Gudling el Granuja, close-combat term; `just topic-graph` 0/0 and in the gate; DECISIONS 173, TOOLING 174 | 3507 | 0 | 1515 | 0 | 16606b77 |
 | infra-37 | `topics.tsv`, the committed topic registry, and `scripts/topics.py seed`/`check`: 2195 rows (2192 Topic, 3 Journal), 13 without an English topic and 39 without a Spanish one, each with a note; stage 0 of `align.pair_topics` (the four stages now only run for what the registry does not name), `topic-pairs.tsv` retired into it, `rename_topic.py` rewrites the row it renames; `just topics` in `just lint` and the check set at 0 problems; aligned.tsv byte-identical, topic-graph 0/0, 320 tests; TOOLING 175 | 2195 | | | | c1078e01 |
 | C04 | Topic-registry residue (TOOLING 175, DECISIONS 176): the nine unsettled pairings settled by reading both topics -- six rows filled, the `Risi Ice-Mane` leftover folded into `Risi Melena-Helada` and the split `armadura de Stalhrim` / `proteger a Barenziah` records merged; two lost Tribunal `Services` lines translated; the three mangled `HH_...TreaClaro` journal ids renamed to `HH_BuriedTreasure` / `HH_SunkenTreasure` and restored as overrides of the English Name entries (the Correccion Quests duplicate dropped); seven dialogue lines rewritten and four exception rows added for the links the new pairs exposed; registry 2195 -> 2183 rows, 1 without an English topic and 33 without a Spanish one; `just topic-graph` 0/0, checks and 320 tests pass | 9 | 0 | 9 | 0 | 16bcac72 |
-| infra-38 | Alignment coverage gate: `scripts/align.py` writes `tmp/aligned.coverage.tsv`, the two remainders the pair table cannot hold (a live English field no Spanish record translates, a live Spanish field with no English original), and `scripts/coverage.py check` gates on it against `coverage-keep.tsv` (side, type, id, field, note; `*` for every field), a stale row counting as its own problem class; `align.rename_stubs` reads the vanilla id off the DELETED stub a rename left beside a regenerated entry, which paired 160 journal and quest-name lines (aligned.tsv additions only, no row changed, 45485 -> 45645); first reading 122 en-only, 46 es-only, 0 stale, 2 kept; `coverage` command and metrics branch in `scripts/pass6/checks.py`; lint name rows 0, topic-graph 0/0, topics 0, 337 tests | 168 | | | | (next commit fills) |
+| infra-38 | Alignment coverage gate: `scripts/align.py` writes `tmp/aligned.coverage.tsv`, the two remainders the pair table cannot hold (a live English field no Spanish record translates, a live Spanish field with no English original), and `scripts/coverage.py check` gates on it against `coverage-keep.tsv` (side, type, id, field, note; `*` for every field), a stale row counting as its own problem class; `align.rename_stubs` reads the vanilla id off the DELETED stub a rename left beside a regenerated entry, which paired 160 journal and quest-name lines (aligned.tsv additions only, no row changed, 45485 -> 45645); first reading 122 en-only, 46 es-only, 0 stale, 2 kept; `coverage` command and metrics branch in `scripts/pass6/checks.py`; lint name rows 0, topic-graph 0/0, topics 0, 337 tests | 168 | | | | 3180d8f6 |
+| C05 | Coverage gate closed (TOOLING 177, DECISIONS 178): 122 en-only and 46 es-only to 0. Translated 21 GameSettings never overridden (persuasion result titles, the refusal titles, `sand`, `sLoadingMessage5` in the Bloodmoon plugin, the launcher leftovers), 73 Voice grunts added to the Hit/Attack/Hello/Idle records under the English ids, 9 vampire `Greeting 2` lines with their Spanish cell filters, and 16 Topic/Journal lines. Three records had a text sitting on its neighbour's id (`archimagíster` choices 3/4, `profecías Nerevarine`, `lugar específico`), now restored to their English originals, and `archimagíster` choices 5 and 6 took their English ids too. Es-only side: the Spanish Tribunal `últimos rumores` record carried 311 invented ids -- the 266 that re-translate Morrowind rumours the Spanish Morrowind plugin already overrides were deleted and the 45 Tribunal-only ones took the English ids; the museum's two "GUARDS!" lines took theirs back and regained the `bipolarblade`/`iceblade` local the Spanish had turned into a nonexistent `active`; four phantom `A1_6_AddhiranirrInformant 70` twins folded back onto the vanilla ids; four Correccion Quests duplicates dropped, and the four corrected quest names given the wording the Tribunal and Bloodmoon plugins already use, which is what lets `align.rename_stubs` pair them through the DELETED stub that plugin leaves under the master's id (a Name on the stub itself would be dropped by `Dialogue::postLoad`). `just coverage` 0/0/0 (2 kept), aligned.tsv 45645 -> 45534 (173 keys added, 284 removed, 2 corrected, none changed partner), topic-graph 0/0, lint 44 stale after five term exceptions retired, checks and 337 tests pass | 168 | 0 | 168 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -174,16 +175,21 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - `Tumbas de Skaalara` (Bloodmoon, one Korst Wind-Eye line) has no English
   topic: a Spanish-only addition; decide whether to keep it, and if so pair
   or delete it (TOOLING 167).
-- Alignment coverage (TOOLING 177, run infra-38): `just coverage` reports 122
-  en-only and 46 es-only fields, so the check cannot join `just lint` at 0
-  yet. 121 of the en-only are untranslated English records the Spanish
-  plugins never override (21 GameSettings, 73 Voice grunts, 10 vampire
-  Greeting 2 lines, 18 Topic/Journal entries) -- a translation run, sized in
-  the report, not an exception file. The 46 es-only are alignment residue:
-  29 `ultimos rumores` lines the Spanish Tribunal plugin re-ids while the
-  Spanish Morrowind plugin already translates the same English, and 17 others
-  (two topic pairs the stages never matched, `HT_DwemerLaw` triplets). The
-  gate goes on the `lint` line once both are closed.
+- Invented info ids that add a line instead of overriding one, found while
+  closing coverage (run C05) and left alone because the pairing already
+  covers them: the Spanish Bloodmoon `ultimos rumores` record (33 entries)
+  and the two museum blade records in the Spanish Tribunal plugin (8 entries
+  each). Each puts a second Spanish info in the topic beside the master's;
+  giving them the English ids is the same fix run C05 made for the Tribunal
+  rumours. Not in this class: a Correccion Quests twin that sits beside a
+  DELETED stub of the master's id is the plugin's own correction shape, and
+  `align.rename_stubs` pairs it as long as the two texts agree. A probe
+  against OpenMW's loader (tmp/probe/, 2026-09-11) found the wider defect:
+  7 live duplicate lines (`berserkers`, one `Greeting 5` line) and 335
+  renamed topics whose English original is never deleted, so both topics
+  are live in game (175 Tribunal, 152 Bloodmoon, 8 Morrowind; the Spanish
+  Morrowind plugin deleted 1324 English topics, the other plugins almost
+  none). Next: `scripts/dupes.py check` with both rules, then the fix.
 - The Bloodmoon topic `Reavers` keeps the untranslated English id, so no
   Spanish line can link it without writing the English word; the four lines
   of the topic itself do write "Reavers" (one of them glosses it as

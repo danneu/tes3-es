@@ -8325,6 +8325,42 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "31545203571203032565",
+    "prev_id": "2114480271617914707",
+    "next_id": "15827205672489310505",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Atk_OM002.mp3",
+    "text": "Arrrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": ";PCRace=9[Redguard]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "15827205672489310505",
     "prev_id": "31545203571203032565",
     "next_id": "96732069221237565",
@@ -10421,6 +10457,78 @@
       }
     ],
     "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19114115812838226881",
+    "prev_id": "20807165811377520341",
+    "next_id": "1153120084233788699",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\m\\Atk_HM010.mp3",
+    "text": "AAAAAAYYYY.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      }
+    ],
+    "script_text": ";PCRace=10[WoodElf]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1153120084233788699",
+    "prev_id": "19114115812838226881",
+    "next_id": "177166795736520417",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\m\\Atk_HM009.mp3",
+    "text": "JUHHH.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";PCRace=1;[argonian]"
   },
   {
     "type": "DialogueInfo",
@@ -13680,6 +13788,42 @@
       }
     ],
     "script_text": ";PCRace=5[Imperial]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8125110461110130183",
+    "prev_id": "12797263282071010453",
+    "next_id": "10368155265827327",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Atk_WM005.mp3",
+    "text": "ARRRRGH.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      }
+    ],
+    "script_text": ";PCRace=6[Khajiit]"
   },
   {
     "type": "DialogueInfo",

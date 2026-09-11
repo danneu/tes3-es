@@ -2787,7 +2787,7 @@
     "flags": "",
     "id": "446421464219175108",
     "prev_id": "1005432275282263484",
-    "next_id": "27258312461302722029",
+    "next_id": "124908687156984366",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2832,9 +2832,45 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "27258312461302722029",
+    "id": "124908687156984366",
     "prev_id": "446421464219175108",
-    "next_id": "124908687156984366",
+    "next_id": "27258312461302722029",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "viatrix petilia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya me hiciste perder demasiado tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_RichPilgrim",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27258312461302722029",
+    "prev_id": "124908687156984366",
+    "next_id": "1722320983117396478",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2869,7 +2905,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1722320983117396478",
-    "prev_id": "124908687156984366",
+    "prev_id": "27258312461302722029",
     "next_id": "10553263031520607",
     "data": {
       "dialogue_type": "Greeting",

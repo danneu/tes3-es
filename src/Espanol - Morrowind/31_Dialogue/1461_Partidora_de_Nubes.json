@@ -165,7 +165,7 @@
     "flags": "",
     "id": "9126137691851022437",
     "prev_id": "307149423293015607",
-    "next_id": "30762243651249824115",
+    "next_id": "17661150863116919945",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -199,8 +199,55 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "30762243651249824115",
+    "id": "17661150863116919945",
     "prev_id": "9126137691851022437",
+    "next_id": "30762243651249824115",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlormar wine-sot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, deja que la sostenga entre las manos. Ah, preciosa mía, te he extrañado tanto...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "sosia caristiana",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "cloudcleaver_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hlormar Wine-Sot\r\nChoice \"Aquí tienes tu hacha, Hlormar.\" 6 \"Pertenece a un verdadero guerrero. Yo.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30762243651249824115",
+    "prev_id": "17661150863116919945",
     "next_id": "80832147577017222",
     "data": {
       "dialogue_type": "Topic",

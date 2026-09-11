@@ -8368,17 +8368,6 @@
           "direction": "forward",
           "scope": "core",
           "type": "DialogueInfo",
-          "id": "68024636103772753",
-          "field": "text",
-          "topic": "últimos rumores",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
           "id": "733229981219630379",
           "field": "text",
           "topic": "Greeting 1",
@@ -10558,6 +10547,17 @@
           "direction": "forward",
           "scope": "core",
           "type": "DialogueInfo",
+          "id": "299342755425514106",
+          "field": "text",
+          "topic": "palabras de despedida",
+          "reason": "\"master those gifts\": the verb, not the title",
+          "status": "accepted"
+        },
+        {
+          "term_id": "master.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
           "id": "3050776952842713146",
           "field": "text",
           "topic": "hechizos de invocación",
@@ -10657,6 +10657,17 @@
           "direction": "forward",
           "scope": "core",
           "type": "GameSetting",
+          "id": "sGeneralMastPlugMismatchMsg",
+          "field": "value",
+          "topic": "",
+          "reason": "master file is the .esm a plugin depends on, the loader's word, not the Maestro title.",
+          "status": "accepted"
+        },
+        {
+          "term_id": "master.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "GameSetting",
           "id": "schangedmastersmsg",
           "field": "value",
           "topic": "",
@@ -10694,17 +10705,6 @@
           "field": "value",
           "topic": "",
           "reason": "master as a common noun (jefe de seguridad, amo, experto), not the Maestro title.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "master.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "299342755425514106",
-          "field": "text",
-          "topic": "palabras de despedida",
-          "reason": "\"master those gifts\": the verb, not the title",
           "status": "accepted"
         }
       ],
@@ -13162,17 +13162,6 @@
           "direction": "forward",
           "scope": "core",
           "type": "DialogueInfo",
-          "id": "15280320733034725509",
-          "field": "text",
-          "topic": "últimos rumores",
-          "reason": "recall the verb (recordar, hacer volver), not the Retorno spell.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "recall.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
           "id": "20813494252707603",
           "field": "text",
           "topic": "reclamado",
@@ -14982,29 +14971,7 @@
           "direction": "forward",
           "scope": "core",
           "type": "DialogueInfo",
-          "id": "299026003397629688",
-          "field": "text",
-          "topic": "últimos rumores",
-          "reason": "staff as personnel (el personal), not the weapon Bastón.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "staff.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
           "id": "40192555194542875",
-          "field": "text",
-          "topic": "últimos rumores",
-          "reason": "staff as personnel (el personal), not the weapon Bastón.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "staff.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "49302058555553541",
           "field": "text",
           "topic": "últimos rumores",
           "reason": "staff as personnel (el personal), not the weapon Bastón.",
@@ -17280,19 +17247,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "yurt.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2240222414862428342",
-          "field": "text",
-          "topic": "profecías Nerevarine",
-          "reason": "the line is a paraphrase that never names the tent.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "The Ashlander tent; plural yurtas. Cell names carry it too."
       ],

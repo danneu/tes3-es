@@ -454,7 +454,7 @@
     "flags": "",
     "id": "14485278413252712632",
     "prev_id": "59169665234742575",
-    "next_id": "2852529902886128917",
+    "next_id": "111953247520498920",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -499,9 +499,56 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2852529902886128917",
+    "id": "111953247520498920",
     "prev_id": "14485278413252712632",
-    "next_id": "111953247520498920",
+    "next_id": "2852529902886128917",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Preferiría que a Arethan Mandas lo curaran de su locura, y no que lo mataran. Quizá te convenga ir a Ebonheart y hablar con Llerar Mandas, el padre de Arethan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Shurinbaal",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal HR_MadMilk 10\r\nShowMap \"Maar Gan\"\r\nShowMap \"Ebonheart\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2852529902886128917",
+    "prev_id": "111953247520498920",
+    "next_id": "",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,

@@ -1589,7 +1589,7 @@
     "flags": "",
     "id": "67952379338665913",
     "prev_id": "197219382651621066",
-    "next_id": "1260326378171063732",
+    "next_id": "13405161733617114",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1634,9 +1634,9 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1260326378171063732",
+    "id": "13405161733617114",
     "prev_id": "67952379338665913",
-    "next_id": "13405161733617114",
+    "next_id": "18776315443231526622",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1692,67 +1692,9 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "13405161733617114",
-    "prev_id": "1260326378171063732",
-    "next_id": "2178783619852271",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "caius cosades",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Tengo tu informe y haré copias de las notas de Huleeya y \"El progreso de la verdad\". Dame tiempo para leer y digerir todo esto. Mientras tanto, te asciendo a oficial. Haces un buen trabajo. Y aquí tienes 200 draques. Sal y regálate un nuevo par de zapatos. Y haz trabajos para los gremios o uno que otro trabajo por cuenta propia, solo para mantener tu tapadera. O consigue algo de entrenamiento. Entonces, cuando estés en forma y descansado, vuelve, y tendré nuevas órdenes para ti.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Equal",
-        "id": "A1_6_AddhiranirrInformant",
-        "value": {
-          "type": "Integer",
-          "data": 70
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "A1_7HuleeyaInformant",
-        "value": {
-          "type": "Integer",
-          "data": 50
-        }
-      },
-      {
-        "index": 2,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "A1_10_MehraMilo",
-        "value": {
-          "type": "Integer",
-          "data": 50
-        }
-      }
-    ],
-    "script_text": "Journal \"A1_V_VivecInformants\" 50\r\nmoddisposition 10\r\nPCRaiseRank\r\nplayer->additem gold_001 200"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "2178783619852271",
+    "id": "18776315443231526622",
     "prev_id": "13405161733617114",
-    "next_id": "18776315443231526622",
+    "next_id": "2452072631834729659",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1789,53 +1731,6 @@
         "value": {
           "type": "Integer",
           "data": 60
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "18776315443231526622",
-    "prev_id": "2178783619852271",
-    "next_id": "2452072631834729659",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "caius cosades",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "¿Ya hablaste con Addhiranirr? Asegúrate de que te cuente todo lo que pueda decirme sobre el culto de la Sexta Casa y el culto Nerevarine. Después vuelve a informarme.",
-    "filters": [
-      {
-        "index": 2,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "A1_V_VivecInformants",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Equal",
-        "id": "A1_6_AddhiranirrInformant",
-        "value": {
-          "type": "Integer",
-          "data": 70
         }
       }
     ],

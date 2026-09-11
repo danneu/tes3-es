@@ -319,7 +319,7 @@
     "flags": "",
     "id": "28131227231632925176",
     "prev_id": "17098122791121329328",
-    "next_id": "1328358151231324457",
+    "next_id": "622121088244833816",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -353,8 +353,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1328358151231324457",
+    "id": "622121088244833816",
     "prev_id": "28131227231632925176",
+    "next_id": "1328358151231324457",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien pensado, %PCRank, pero no tienes el oro para cubrir eso. Vuelve a verme cuando lo tengas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1328358151231324457",
+    "prev_id": "622121088244833816",
     "next_id": "234512316206927033",
     "data": {
       "dialogue_type": "Topic",

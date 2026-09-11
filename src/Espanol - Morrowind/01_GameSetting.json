@@ -3107,6 +3107,24 @@
   {
     "type": "GameSetting",
     "flags": "",
+    "id": "s3dHardware",
+    "value": {
+      "type": "String",
+      "data": "Acelerado por hardware"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "s3dSoftware",
+    "value": {
+      "type": "String",
+      "data": "Modo software"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
     "id": "sAIDistance",
     "value": {
       "type": "String",
@@ -3165,6 +3183,24 @@
     "value": {
       "type": "String",
       "data": "Adular"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sAdmireFail",
+    "value": {
+      "type": "String",
+      "data": "Adulación fallida"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sAdmireSuccess",
+    "value": {
+      "type": "String",
+      "data": "Adulación exitosa"
     }
   },
   {
@@ -3417,6 +3453,15 @@
     "value": {
       "type": "String",
       "data": "Audio"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sAuto_Run",
+    "value": {
+      "type": "String",
+      "data": "Correr automáticamente"
     }
   },
   {
@@ -3714,6 +3759,24 @@
     "value": {
       "type": "String",
       "data": "Soborno: 1000 de Oro"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sBribeFail",
+    "value": {
+      "type": "String",
+      "data": "Soborno fallido"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sBribeSuccess",
+    "value": {
+      "type": "String",
+      "data": "Soborno exitoso"
     }
   },
   {
@@ -4128,6 +4191,15 @@
     "value": {
       "type": "String",
       "data": "Tendrás un +10 para cada uno de tus atributos favoritos."
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sCreateClassMenuWarning",
+    "value": {
+      "type": "String",
+      "data": "¿Volver a elegir tu clase?"
     }
   },
   {
@@ -6158,6 +6230,15 @@
   {
     "type": "GameSetting",
     "flags": "",
+    "id": "sGeneralMastPlugMismatchMsg",
+    "value": {
+      "type": "String",
+      "data": "Uno o más plugins no pudieron encontrar las versiones correctas de los archivos master de los que dependen. Pueden ocurrir errores al cargar o durante el juego. Consulta el archivo \"Warnings.txt\" para más información."
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
     "id": "sGold",
     "value": {
       "type": "String",
@@ -6293,6 +6374,15 @@
   {
     "type": "GameSetting",
     "flags": "",
+    "id": "sInfoRefusal",
+    "value": {
+      "type": "String",
+      "data": "Información denegada"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
     "id": "sIngredients",
     "value": {
       "type": "String",
@@ -6324,6 +6414,24 @@
     "value": {
       "type": "String",
       "data": "Intimidar"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sIntimidateFail",
+    "value": {
+      "type": "String",
+      "data": "Intimidación fallida"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sIntimidateSuccess",
+    "value": {
+      "type": "String",
+      "data": "Intimidación exitosa"
     }
   },
   {
@@ -9767,6 +9875,15 @@
   {
     "type": "GameSetting",
     "flags": "",
+    "id": "sMaximumSaveGameMessage",
+    "value": {
+      "type": "String",
+      "data": "Alcanzaste el límite de partidas guardadas de Morrowind. Borra una partida guardada de Morrowind e inténtalo de nuevo."
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
     "id": "sMedium",
     "value": {
       "type": "String",
@@ -10149,6 +10266,24 @@
     "value": {
       "type": "String",
       "data": "Cerca"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sNeedOneSkill",
+    "value": {
+      "type": "String",
+      "data": "Necesita una habilidad en"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sNeedTwoSkills",
+    "value": {
+      "type": "String",
+      "data": "dos habilidades en"
     }
   },
   {
@@ -11846,6 +11981,15 @@
   {
     "type": "GameSetting",
     "flags": "",
+    "id": "sSaveGameNoMemory",
+    "value": {
+      "type": "String",
+      "data": "No se pudo crear la partida guardada. Libera 100 bloques e inténtalo de nuevo."
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
     "id": "sSaveGameTooBig",
     "value": {
       "type": "String",
@@ -12048,6 +12192,15 @@
     "value": {
       "type": "String",
       "data": "Servicio"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sServiceRefusal",
+    "value": {
+      "type": "String",
+      "data": "Servicio denegado"
     }
   },
   {
@@ -12828,6 +12981,24 @@
   {
     "type": "GameSetting",
     "flags": "",
+    "id": "sTauntFail",
+    "value": {
+      "type": "String",
+      "data": "Burla fallida"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sTauntSuccess",
+    "value": {
+      "type": "String",
+      "data": "Burla exitosa"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
     "id": "sTeleportDisabled",
     "value": {
       "type": "String",
@@ -13374,6 +13545,15 @@
     "value": {
       "type": "String",
       "data": "TU ORO"
+    }
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "sand",
+    "value": {
+      "type": "String",
+      "data": "y"
     }
   },
   {

@@ -249,7 +249,7 @@
     "flags": "",
     "id": "17551309881956830497",
     "prev_id": "992166221107817690",
-    "next_id": "3247855861755325863",
+    "next_id": "149368167362757",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -283,8 +283,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "3247855861755325863",
+    "id": "149368167362757",
     "prev_id": "17551309881956830497",
+    "next_id": "3247855861755325863",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El propio duque Vedam Dren nos dio un contrato para resolver el problema. Ve a la Granja de Alof, al noreste de Pelagiad... ¿Cómo que Alof está muerto? ¿En qué estabas pensando, %PCRank? Bueno, el contrato sigue en pie. Por lo visto nuestra única fuente de información está muerta, así que vas a tener que registrar la zona hasta descubrir de qué orcos hay que deshacerse. Fíjate si hay ruinas cerca; sería un buen sitio para esconderse.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "alof the easterner",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_AlofsFarm 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3247855861755325863",
+    "prev_id": "149368167362757",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

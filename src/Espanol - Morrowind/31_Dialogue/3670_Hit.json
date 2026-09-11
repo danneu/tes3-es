@@ -5520,6 +5520,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "30423152543022047",
+    "prev_id": "2464111502543824601",
+    "next_id": "320295021871218416",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Hit_RF003.mp3",
+    "text": "Ungh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "320295021871218416",
     "prev_id": "30423152543022047",
     "next_id": "26656644610613789",
@@ -5559,6 +5606,42 @@
         "value": {
           "type": "Integer",
           "data": 20
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26656644610613789",
+    "prev_id": "320295021871218416",
+    "next_id": "5712168572029225213",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Hit_RF001.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
         }
       }
     ],
@@ -6203,6 +6286,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "2086720512140121692",
+    "prev_id": "21957133713204385",
+    "next_id": "120321745778263263",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\f\\Hit_KF002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "120321745778263263",
     "prev_id": "2086720512140121692",
     "next_id": "29251246421353912722",
@@ -6781,6 +6911,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "185827136332615815",
+    "prev_id": "1818418124142572451",
+    "next_id": "250452696499765957",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\k\\m\\Hit_KM002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "250452696499765957",
     "prev_id": "185827136332615815",
     "next_id": "2095185172206811089",
@@ -7355,6 +7532,53 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40; todd - NOT 'Fetcher'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "123863762267212302",
+    "prev_id": "2302014900430613297",
+    "next_id": "27215976195944922",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\i\\f\\Hit_IF002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
   },
   {
     "type": "DialogueInfo",
@@ -7984,6 +8208,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "165893155064797026",
+    "prev_id": "5892150961511729755",
+    "next_id": "258118379213503178",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Hit_RM003.mp3",
+    "text": "Ungh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "258118379213503178",
     "prev_id": "165893155064797026",
     "next_id": "122102080441114224",
@@ -8027,6 +8298,42 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "122102080441114224",
+    "prev_id": "258118379213503178",
+    "next_id": "3104723595253582399",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Hit_RM001.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
   },
   {
     "type": "DialogueInfo",
@@ -8396,6 +8703,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "27286126722799512038",
+    "prev_id": "2070531320674426103",
+    "next_id": "1068518610505223907",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Hit_OM007.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "1068518610505223907",
     "prev_id": "27286126722799512038",
     "next_id": "19594175171001715335",
@@ -8569,6 +8923,53 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26156321741132913750",
+    "prev_id": "30882229291003425233",
+    "next_id": "28370276722158717047",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\m\\Hit_OM002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
   },
   {
     "type": "DialogueInfo",
@@ -8974,6 +9375,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "300912655364426162",
+    "prev_id": "135353266165374082",
+    "next_id": "3186416795271982796",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Hit_OF007.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "3186416795271982796",
     "prev_id": "300912655364426162",
     "next_id": "2975025715407120600",
@@ -9147,6 +9595,53 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40; todd - not 'Fetcher!'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10970200981204317624",
+    "prev_id": "1469926922318909927",
+    "next_id": "24706190962153129806",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Orc",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\o\\f\\Hit_OF002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
   },
   {
     "type": "DialogueInfo",
@@ -9729,6 +10224,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "23348299632027216570",
+    "prev_id": "32252289461399432566",
+    "next_id": "165826634185366915",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Hit_NF003.mp3",
+    "text": "Ungh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "165826634185366915",
     "prev_id": "23348299632027216570",
     "next_id": "7048109552745919964",
@@ -9772,6 +10314,42 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7048109552745919964",
+    "prev_id": "165826634185366915",
+    "next_id": "255084471847625698",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\Hit_NF001.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
   },
   {
     "type": "DialogueInfo",
@@ -10271,6 +10849,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "15549203993186013314",
+    "prev_id": "1599363941504215366",
+    "next_id": "13903208921014616720",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Hit_NM003.mp3",
+    "text": "Ungh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "13903208921014616720",
     "prev_id": "15549203993186013314",
     "next_id": "1893030097520728113",
@@ -10314,6 +10939,89 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1893030097520728113",
+    "prev_id": "13903208921014616720",
+    "next_id": "189067862279905461",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\n\\m\\Hit_NM001.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "189067862279905461",
+    "prev_id": "1893030097520728113",
+    "next_id": "2830817932215482130",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Hit_IM001.mp3",
+    "text": "Uggh",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcHealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
   },
   {
     "type": "DialogueInfo",
@@ -10601,6 +11309,30 @@
         }
       }
     ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "174421161839674014",
+    "prev_id": "20838288181841311622",
+    "next_id": "9772118981414541",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Hit_IM010.mp3",
+    "text": "Umphf.",
+    "filters": [],
     "script_text": ""
   },
   {
@@ -11640,6 +12372,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "17330290842396612179",
+    "prev_id": "535423269352310731",
+    "next_id": "197751326349379691",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "High Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\h\\f\\Hit_HF002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "197751326349379691",
     "prev_id": "17330290842396612179",
     "next_id": "1317984601670831320",
@@ -12171,6 +12950,183 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "2971320602038625522",
+    "prev_id": "2182274270324714",
+    "next_id": "74135533779825642",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hit_DF004.mp3",
+    "text": "Ughn",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "74135533779825642",
+    "prev_id": "2971320602038625522",
+    "next_id": "1014712935322483477",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hit_DF003.mp3",
+    "text": "Oooff.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1014712935322483477",
+    "prev_id": "74135533779825642",
+    "next_id": "21460153862684717352",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hit_DF002.mp3",
+    "text": "Iiik",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21460153862684717352",
+    "prev_id": "1014712935322483477",
+    "next_id": "1163494592119719880",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hit_DF001.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "1163494592119719880",
     "prev_id": "21460153862684717352",
     "next_id": "2646728986103633023",
@@ -12619,6 +13575,100 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "8222397276989848",
+    "prev_id": "27950236673030013932",
+    "next_id": "25425144551288432",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Hit_DM004.mp3",
+    "text": "Ughn",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25425144551288432",
+    "prev_id": "8222397276989848",
+    "next_id": "2654821365503220601",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Hit_DM003.mp3",
+    "text": "Oooff.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "2654821365503220601",
     "prev_id": "25425144551288432",
     "next_id": "2098429973123916938",
@@ -12662,6 +13712,42 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2098429973123916938",
+    "prev_id": "2654821365503220601",
+    "next_id": "99416555748718237",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\m\\Hit_DM001.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
   },
   {
     "type": "DialogueInfo",
@@ -13251,6 +14337,53 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12896125261258525602",
+    "prev_id": "2868119018838818555",
+    "next_id": "226314586247318309",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\f\\Hit_BF002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
   },
   {
     "type": "DialogueInfo",
@@ -13880,6 +15013,53 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "16192408437015565",
+    "prev_id": "976980263199715088",
+    "next_id": "27261172282299414307",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\b\\m\\Hit_BM002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "27261172282299414307",
     "prev_id": "16192408437015565",
     "next_id": "2499332082229629472",
@@ -14412,6 +15592,183 @@
   {
     "type": "DialogueInfo",
     "flags": "",
+    "id": "20646224198548797",
+    "prev_id": "30296141122756419159",
+    "next_id": "86069935725910106",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Hit_WM004.mp3",
+    "text": "Ughn",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "86069935725910106",
+    "prev_id": "20646224198548797",
+    "next_id": "1356313504238359148",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Hit_WM003.mp3",
+    "text": "Oooff.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1356313504238359148",
+    "prev_id": "86069935725910106",
+    "next_id": "1007757721941423557",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Hit_WM002.mp3",
+    "text": "Iiik",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1007757721941423557",
+    "prev_id": "1356313504238359148",
+    "next_id": "238547255302312025",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\m\\Hit_WM001.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
     "id": "238547255302312025",
     "prev_id": "1007757721941423557",
     "next_id": "4376245332223528043",
@@ -14903,6 +16260,183 @@
       }
     ],
     "script_text": ";Health Percent>=50;Random>=80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29110150972695727977",
+    "prev_id": "51094922166184975",
+    "next_id": "471224164575424003",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Hit_WF004.mp3",
+    "text": "Ughn",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "471224164575424003",
+    "prev_id": "29110150972695727977",
+    "next_id": "1056370721011910554",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Hit_WF003.mp3",
+    "text": "Oooff.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1056370721011910554",
+    "prev_id": "471224164575424003",
+    "next_id": "26831242531107331184",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Hit_WF002.mp3",
+    "text": "Iiik",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26831242531107331184",
+    "prev_id": "1056370721011910554",
+    "next_id": "1616740972919624423",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\w\\f\\Hit_WF001.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      }
+    ],
+    "script_text": ""
   },
   {
     "type": "DialogueInfo",
@@ -15445,6 +16979,53 @@
       }
     ],
     "script_text": ";Health Percent>=80;Random>=40; not 'Fetcher.'"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2369416067880228411",
+    "prev_id": "3129520123112069811",
+    "next_id": "1454194013118126798",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Argonian",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\a\\f\\Hit_AF002.mp3",
+    "text": "Arrgh.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=80;Random>=60"
   },
   {
     "type": "DialogueInfo",

@@ -8,8 +8,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "244242601612171461",
+    "id": "85572479156276788",
     "prev_id": "",
+    "next_id": "244242601612171461",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "volrina quarra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No hace falta seguir hablando de esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampAmulet",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "244242601612171461",
+    "prev_id": "85572479156276788",
     "next_id": "20583187613273223117",
     "data": {
       "dialogue_type": "Topic",

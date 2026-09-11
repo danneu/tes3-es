@@ -1150,7 +1150,7 @@
     "flags": "",
     "id": "19269241621017322079",
     "prev_id": "254174067178316328",
-    "next_id": "130116713146619075",
+    "next_id": "14350201462720024778",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1195,44 +1195,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "130116713146619075",
-    "prev_id": "19269241621017322079",
-    "next_id": "14350201462720024778",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "addhiranirr",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Sí, Addhiranirr sabe que este culto Nerevarine no es más que una estúpida superstición. Así que díselo a Caius. Nadie en su sano juicio presta atención alguna a este aullido a la luna. Profecías, antiguos héroes renacidos y demás tonterías. Cuentos confusos para pequeños gatitos.",
-    "filters": [
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Equal",
-        "id": "A1_6_AddhiranirrInformant",
-        "value": {
-          "type": "Integer",
-          "data": 45
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
     "id": "14350201462720024778",
-    "prev_id": "130116713146619075",
+    "prev_id": "19269241621017322079",
     "next_id": "12658279681169618925",
     "data": {
       "dialogue_type": "Topic",
@@ -1258,7 +1222,7 @@
         "id": "A1_6_AddhiranirrInformant",
         "value": {
           "type": "Integer",
-          "data": 70
+          "data": 45
         }
       }
     ],
