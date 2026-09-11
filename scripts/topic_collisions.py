@@ -54,13 +54,16 @@ import os
 import re
 import sys
 from collections import Counter
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import spell  # noqa: E402
 import variety  # noqa: E402
 from aligned import read_aligned  # noqa: E402
+
+if TYPE_CHECKING:
+    from topics import Registry
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -209,7 +212,7 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
                 dead: set[int] | None = None,
                 aligned: str | os.PathLike[str] | None = None,
                 report: bool = False,
-                overrides: dict[str, str] | None = None) -> dict[str, list[str]]:
+                registry: "Registry | None" = None) -> dict[str, list[str]]:
     """Spanish topic id (lower) -> all paired English topic names.
 
     align.py already pairs the two dialogue trees -- by shared entry id, by
@@ -237,10 +240,13 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         `wolves`/`lobos` among them, which `MIN_TOPIC_OVERLAP` never
         reaches.
 
-      * `overrides` are the owner's `topic-pairs.tsv` rows
-        (`align.read_topic_pairs`), which settle what neither the pairing
-        nor the vote can: two English topics with byte-identical entries,
-        "the power of the Skaal" against "restore the power of the Skaal".
+      * `registry` is the committed `topics.tsv` (`align.read_topics`),
+        which settles what neither the pairing nor the vote can: two English
+        topics with byte-identical entries, "the power of the Skaal" against
+        "restore the power of the Skaal". This caller has no master for
+        either tree, so a row whose id names a record in more than one
+        master cannot be resolved here and is left to the stages, exactly as
+        it was before the registry (see `align.forced_pairs`).
 
     A topic still unpaired falls back to an identical English id, which is
     what a topic named after a place has ("Vas"). With `report`, the ties
@@ -256,11 +262,11 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
     live = [n for n in range(len(es_topics)) if n not in dropped]
     subset = [es_topics[n] for n in live]
     origins: dict[str, dict[str, str]] = {}
-    # The owner's topic-pairs.tsv rows too: two English topics with
-    # byte-identical entries ("the power of the Skaal" and "restore the
-    # power of the Skaal") are the case `vote_pairs` below cannot decide.
+    # The committed registry too: two English topics with byte-identical
+    # entries ("the power of the Skaal" and "restore the power of the
+    # Skaal") are the case `vote_pairs` below cannot decide.
     for i, j in align.pair_topics(en_topics, subset, failures,
-                                  overrides=overrides):
+                                  registry=registry):
         es_id, en_id = subset[i][0].lower(), en_topics[j][0]
         if es_id and en_id:
             origins.setdefault(es_id, {}).setdefault(en_id.lower(), en_id)
@@ -381,7 +387,7 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     en_by_key, en_by_id = read_english(aligned)
     topics, lines, es_topics, dead = scan_src(src_dirs)
     en_of = english_ids(en_paths, es_topics, dead=dead, aligned=aligned,
-                        report=True, overrides=align.read_topic_pairs())
+                        report=True, registry=align.read_topics())
 
     words = common_words(topics)
     print("topic-collisions: %d common-word topics: %s"

@@ -95,6 +95,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     nix develop -c just topic-collisions   # lines that accidentally hyperlink a topic
     just links                # lines where "¿" or "¡" hides a topic link -> tmp/link-marks.tsv
     just topic-graph          # links the Spanish misses or adds against the English -> tmp/topic-graph.tsv
+    just topics               # the committed topic registry vs the records -> tmp/topics.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     just batch-extract tmp/variety.tsv tmp/batches/b.json --chunk 25
                               # a variety-style report -> JSON batches to translate
@@ -204,9 +205,19 @@ links a topic the Spanish does not) and `stray` (the reverse). Stray rows
 the owner accepts go in `topic-collisions-ok.tsv`, missing rows in
 `topic-graph-keep.tsv` (topic, id, note; `*` as the id covers a topic whose
 English links a common word in every sense, like "need"). Both counts must
-be 0 (TOOLING 167). The alignment it reads pairs renamed topics in four
-stages, the last by master, entry count and cell-insensitive filter
-sequence; `topic-pairs.tsv` settles by hand the ties no rule can.
+be 0 (TOOLING 167). The alignment it reads pairs renamed topics from
+`topics.tsv`, the committed registry of which English topic each Spanish
+one translates: one row per Topic record of either language (`master, kind,
+topic_en, topic_es, note`), an empty side for an English topic with no
+Spanish record or a Spanish topic with no English original, and a note
+saying why. `just topics` checks it -- a record with no row, a row naming a
+topic that is gone, a duplicate, a Spanish id of another kind the English
+does not carry -- and must report 0 problems; it runs inside `just lint`.
+`python3 scripts/topics.py seed` rewrites the registry from the pairing
+(for a new master), keeping the notes; `scripts/rename_topic.py` updates
+the row it renames. Only what the registry does not name reaches the four
+heuristic stages, the last of which pairs by master, entry count and
+cell-insensitive filter sequence (TOOLING 175).
 
 `batch-extract` turns a variety-style report into JSON batches: one object per
 flagged field, with the English, the current Spanish, the flags, the speaker

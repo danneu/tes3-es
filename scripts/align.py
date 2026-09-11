@@ -33,7 +33,9 @@ by id alone leaves them without English. Those entries still carry every field
 the translator never touched -- speaker, race, class, faction, cell, the data
 block and the whole filter list -- so a record has a structural signature that
 survives translation. The fallback pairs topics first, then entries inside a
-paired topic:
+paired topic. Stage 0 is `topics.tsv`, the committed registry (see
+scripts/topics.py): a topic it names is paired, or held apart, as the file
+says, and the stages below only run for what the registry does not cover:
 
   1. topics by shared entry id, one-to-one: the English topic that most of
      the Spanish topic's entries already live in, and no English topic twice.
@@ -74,6 +76,7 @@ from atomic import atomic_text
 
 if TYPE_CHECKING:
     from provenance import FieldView, RecordIdentity, SourceFile
+    from topics import Registry
 
 Topic = tuple[str, str, list[tuple[str, str, str, str]]]
 Spare = dict[str, list[tuple[str, str]]]
@@ -260,7 +263,19 @@ def index(records):
 # --- stage 4 evidence -----------------------------------------------------
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEF_TOPIC_PAIRS = os.path.join(HERE, "topic-pairs.tsv")
+DEF_TOPICS = os.path.join(HERE, "topics.tsv")
+
+# The Bethesda masters, in load order. Any other plugin patches them (today
+# `Correccion Quests`), and a registry row for one of its records names the
+# master it patches, so such a record matches a row of any master.
+MASTERS = ("Morrowind", "Tribunal", "Bloodmoon")
+PATCH = "*"
+
+# The dialogue kinds the registry steers the pairing for. Greeting, Voice,
+# Persuasion and Journal ids are identical in both languages -- stage 2
+# pairs them by id -- so a row of one of those kinds records a divergence
+# for `scripts/topics.py check` and is never used as a pairing.
+REGISTRY_KINDS = ("Topic",)
 
 # The filter fields stage 4 compares. `speaker_cell` is deliberately absent:
 # cell names are translated (scripts/rename_cell.py), so "Skaal Village"
@@ -339,29 +354,14 @@ def topic_meta(files: Iterable[SourceFile]) -> list[TopicMeta]:
     return [(master, tuple(shapes), tokens) for master, shapes, tokens in out]
 
 
-def read_topic_pairs(path: str | os.PathLike[str] = DEF_TOPIC_PAIRS
-                     ) -> dict[str, str]:
-    """Spanish topic id (lower) -> English topic id (lower), from a TSV.
+def read_topics(path: str | os.PathLike[str] = DEF_TOPICS) -> Registry:
+    """The committed topic registry (`topics.tsv`); see scripts/topics.py.
 
-    The owner's answer to the pairs no rule can decide: two topics with the
-    same speaker, the same journal gate and no shared proper noun are a coin
-    flip, and a guess there would silently give a line the wrong English.
-    Rows are `topic_es<TAB>topic_en<TAB>note`, `#` comments allowed.
+    Imported lazily so that `topics.py`, which builds on this module, can
+    own the file format without a circular import at module level.
     """
-    out: dict[str, str] = {}
-    if not path or not os.path.exists(path):
-        return out
-    with open(path, encoding="utf-8") as stream:
-        for number, raw in enumerate(stream, 1):
-            body = raw.rstrip("\n")
-            if not body.strip() or body.lstrip().startswith("#"):
-                continue
-            parts = body.split("\t")
-            if len(parts) < 3 or not all(p.strip() for p in parts[:3]):
-                raise ValueError(
-                    f"{path}:{number}: need topic_es<TAB>topic_en<TAB>note")
-            out[parts[0].strip().lower()] = parts[1].strip().lower()
-    return out
+    from topics import read_registry
+    return read_registry(path)
 
 
 def topic_names(topics):
@@ -411,82 +411,135 @@ def topic_score(es_topic, en_topic, shared):
             es_topic[0].lower() == en_topic[0].lower())
 
 
+def topic_index(topics: list[Topic], meta: list[TopicMeta] | None
+                ) -> dict[tuple[str, str, str], list[int]]:
+    """(master, kind, id) -> the topic indices that carry it, in record order.
+
+    Without `meta` there is no master to key on and every topic lands under
+    the empty master, which is how a caller that reads one language out of
+    context (`topic_collisions.english_ids`) sees the tree. A plugin that
+    only patches the masters is filed under `PATCH`, because a registry row
+    for one of its records names the master it patches.
+    """
+    out: dict[tuple[str, str, str], list[int]] = {}
+    for i, (tid, dtype, _infos) in enumerate(topics):
+        if dtype not in REGISTRY_KINDS or not tid.strip():
+            continue
+        master = meta[i][0] if meta else ""
+        if master and master not in MASTERS:
+            master = PATCH
+        out.setdefault((master, dtype or "", tid.lower()), []).append(i)
+    return out
+
+
 def forced_pairs(en_topics: list[Topic], es_topics: list[Topic],
-                 overrides: dict[str, str],
+                 registry: Registry,
                  en_meta: list[TopicMeta] | None = None,
                  es_meta: list[TopicMeta] | None = None,
-                 ) -> tuple[list[tuple[int, int]], list[str]]:
-    """(pairs the override file dictates, one message per row it cannot use).
+                 ) -> tuple[list[tuple[int, int]], list[str],
+                            set[int], set[int]]:
+    """Stage 0: (the registry's pairs, stale-row messages, the topics it
+    takes out of the running on each side).
 
     A topic id names one record per master, not one record: `Advancement` is
     a Morrowind topic of 164 entries and a Tribunal and a Bloodmoon topic of
-    4 each. A row is therefore resolved inside the Spanish topic's own
-    master, and a row whose English id exists only elsewhere is refused
-    rather than pointed at the wrong record -- claiming the Morrowind
-    `Advancement` for the Tribunal `Avance` would take that topic away from
-    the Spanish `Ascenso`, whose entries the fallback places through it.
+    4 each. A row is therefore resolved inside its own master, and a row
+    whose id exists only elsewhere is stale rather than pointed at the wrong
+    record -- claiming the Morrowind `Advancement` for the Tribunal `Avance`
+    would take that topic away from the Spanish `Ascenso`, whose entries the
+    fallback places through it.
 
-    Without `en_meta`/`es_meta` there is no master to compare, so a row is
-    used only when the English id names exactly one record; an id that
-    several masters share is skipped in silence there, because the row is
-    not stale -- the caller simply cannot resolve it.
+    A row with one side empty blocks the topic it names: an English topic
+    the translation does not carry, or a Spanish topic with no English
+    original, must not be guessed into a pair by the stages below. Blocking
+    needs `en_meta`/`es_meta`, because without a master the row cannot be
+    resolved to one record; `topic_collisions.english_ids`, which runs the
+    pairing over one merged tree and has its own evidence (a vote over the
+    aligned lines) for what is left unpaired, therefore keeps its stages.
+
+    Two records of one master can share an id (the Spanish plugin gave
+    `Empire` and `the Empire` the same name, `Imperio`), and so can two rows.
+    Such a row cannot say which record it means, so it is skipped in silence
+    and the stages decide, exactly as they did before the registry. The same
+    holds for every row when the caller supplies no `en_meta`/`es_meta`: the
+    master is unknown there, so only an id unique in both trees resolves.
     """
-    def key(index: int, topics: list[Topic],
-            meta: list[TopicMeta] | None) -> tuple[str, str]:
-        return (topics[index][0].lower(), meta[index][0] if meta else "")
+    en_by = topic_index(en_topics, en_meta)
+    es_by = topic_index(es_topics, es_meta)
 
-    en_by: dict[tuple[str, str], list[int]] = {}
-    for j, (tid, dtype, _infos) in enumerate(en_topics):
-        if dtype == "Topic" and tid.strip():
-            en_by.setdefault(key(j, en_topics, en_meta), []).append(j)
-    es_by: dict[str, list[int]] = {}
-    for n, (tid, dtype, _infos) in enumerate(es_topics):
-        if dtype == "Topic" and tid.strip():
-            es_by.setdefault(tid.lower(), []).append(n)
+    def look(index: dict[tuple[str, str, str], list[int]], master: str,
+             kind: str, topic: str) -> list[int]:
+        key = topic.lower()
+        return index.get((master, kind, key), []) + index.get((PATCH, kind, key), [])
+
+    def elsewhere(index: dict[tuple[str, str, str], list[int]], kind: str,
+                  topic: str) -> list[str]:
+        return sorted({m for (m, k, t) in index
+                       if k == kind and t == topic.lower() and m})
 
     pairs: list[tuple[int, int]] = []
     stale: list[str] = []
-    used: set[int] = set()
-    for es_id, en_id in sorted(overrides.items()):
-        rows = es_by.get(es_id, [])
-        if not rows:
-            stale.append(f"{es_id} -> {en_id}: no Spanish topic {es_id!r}")
+    blocked_es: set[int] = set()
+    blocked_en: set[int] = set()
+    used_es: set[int] = set()
+    used_en: set[int] = set()
+    known = bool(en_meta) and bool(es_meta)
+    for row in registry.rows:
+        if row.kind not in REGISTRY_KINDS:
             continue
-        for n in rows:
-            master = es_meta[n][0] if es_meta else ""
-            cols = [j for j in en_by.get((en_id, master), []) if j not in used]
-            if not cols:
-                elsewhere = sorted({m for (t, m) in en_by if t == en_id})
-                stale.append(
-                    f"{es_id} -> {en_id}: no English topic {en_id!r} in "
-                    + (f"{master}; it exists in {', '.join(elsewhere)}"
-                       if elsewhere else "any master"))
-                continue
-            if en_meta is None and len(en_by[(en_id, master)]) > 1:
-                continue  # several masters hold the id and none is named
-            used.add(cols[0])
-            pairs.append((n, cols[0]))
-    return pairs, stale
+        master = row.master if known else ""
+        named = f"{row.topic_en or '(none)'} / {row.topic_es or '(none)'}"
+        es_rows = look(es_by, master, row.kind, row.topic_es) if row.topic_es else []
+        en_rows = look(en_by, master, row.kind, row.topic_en) if row.topic_en else []
+        if row.topic_es and not es_rows:
+            where = elsewhere(es_by, row.kind, row.topic_es)
+            stale.append(f"{named}: no Spanish {row.kind} {row.topic_es!r}"
+                         + (f" in {row.master}; it exists in {', '.join(where)}"
+                            if where and known else ""))
+            continue
+        if row.topic_en and not en_rows:
+            where = elsewhere(en_by, row.kind, row.topic_en)
+            stale.append(f"{named}: no English {row.kind} {row.topic_en!r}"
+                         + (f" in {row.master}; it exists in {', '.join(where)}"
+                            if where and known else ""))
+            continue
+        if not row.topic_en:  # a Spanish topic with no English original
+            if known and len(es_rows) == 1:
+                blocked_es.add(es_rows[0])
+            continue
+        if not row.topic_es:  # an English topic the translation does not carry
+            if known and len(en_rows) == 1:
+                blocked_en.add(en_rows[0])
+            continue
+        free_es = [n for n in es_rows if n not in used_es]
+        free_en = [j for j in en_rows if j not in used_en]
+        if len(es_rows) != 1 or len(en_rows) != 1 or not free_es or not free_en:
+            continue  # the row cannot name one record: leave it to the stages
+        used_es.add(free_es[0])
+        used_en.add(free_en[0])
+        pairs.append((free_es[0], free_en[0]))
+    return pairs, stale, blocked_es, blocked_en
 
 
 def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
                 failures: list[dict[str, Any]] | None = None,
                 en_meta: list[TopicMeta] | None = None,
                 es_meta: list[TopicMeta] | None = None,
-                overrides: dict[str, str] | None = None,
+                registry: Registry | None = None,
                 ) -> list[tuple[int, int]]:
     """Pair topics; optionally append structural refusals without changing matches.
 
     Candidate indices address the supplied topic snapshots, including copies.
     The pre-structural candidate pool stays fixed throughout stage 3.
 
-    `overrides` (see `read_topic_pairs`) is applied before every stage and
-    is never contradicted: a topic the owner named is out of the running for
-    all four stages. `en_meta`/`es_meta` (see `topic_meta`) switch on stage
-    4, which pairs the renamed topics whose entry ids were all regenerated
-    and whose entries are cell-filtered, where the signature of stage 3
-    cannot see through the translated cell names. Without them the function
-    behaves exactly as before.
+    `registry` (see scripts/topics.py) is stage 0 and is never contradicted:
+    a topic the registry names -- paired, dropped or Spanish-only -- is out
+    of the running for all four stages, which then only run for what the
+    registry does not cover. `en_meta`/`es_meta` (see `topic_meta`) switch on
+    stage 4, which pairs the renamed topics whose entry ids were all
+    regenerated and whose entries are cell-filtered, where the signature of
+    stage 3 cannot see through the translated cell names. Without them the
+    function behaves exactly as before.
     """
     by_entry, by_name = {}, {}
     for i, (tid, dtype, infos) in enumerate(en_topics):
@@ -494,17 +547,17 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
         for iid, _s, _sp, _st in infos:
             by_entry.setdefault(iid, []).append(i)
 
-    # 0. the owner's answers, before anything is guessed.
+    # 0. the committed registry, before anything is guessed.
     pairs: list[tuple[int, int]] = []
     done_es: set[int] = set()
     done_en: set[int] = set()
-    if overrides:
-        pairs, stale = forced_pairs(en_topics, es_topics, overrides,
-                                    en_meta, es_meta)
-        done_es = {n for n, _ in pairs}
-        done_en = {j for _, j in pairs}
+    if registry is not None and len(registry):
+        pairs, stale, blocked_es, blocked_en = forced_pairs(
+            en_topics, es_topics, registry, en_meta, es_meta)
+        done_es = {n for n, _ in pairs} | blocked_es
+        done_en = {j for _, j in pairs} | blocked_en
         for message in stale:
-            print(f"topic-pairs: stale row, {message}", file=sys.stderr)
+            print(f"topics: stale row, {message}", file=sys.stderr)
 
     # 1. shared entry ids, matched one-to-one: the best-scoring pair is
     # taken first, and neither of its two topics can be claimed again.
@@ -547,7 +600,7 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
             rest2.append(n)
 
     refused: list[dict[str, Any]] = []
-    taken = {i for _, i in pairs}
+    taken = {i for _, i in pairs} | done_en
     by_sig = {}
     for i, (_, _, infos) in enumerate(en_topics):
         if i in taken:
@@ -582,7 +635,7 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
     # names more than one English topic, the hard tokens of the text.
     if en_meta and es_meta:
         pairs.extend(pair_by_shape(en_topics, es_topics, en_meta, es_meta,
-                                   {i for _, i in pairs}, refused))
+                                   {i for _, i in pairs} | done_en, refused))
     if failures is not None:
         failures.extend(refused)
     return pairs
@@ -661,7 +714,7 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
                       scoped: bool = False,
                       en_meta: list[TopicMeta] | None = None,
                       es_meta: list[TopicMeta] | None = None,
-                      overrides: dict[str, str] | None = None) -> tuple[
+                      registry: Registry | None = None) -> tuple[
                           dict[str | tuple[int, str], str], Spare, dict[int, int]]:
     """({Spanish entry id: English entry id}, {Spanish topic: [(id, speaker)]},
     {Spanish topic index: English topic index}).
@@ -675,7 +728,7 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
     out: dict[str | tuple[int, str], str] = {}
     clash: set[str | tuple[int, str]] = set()
     spare: Spare = {}
-    pairs = pair_topics(en_topics, es_topics, None, en_meta, es_meta, overrides)
+    pairs = pair_topics(en_topics, es_topics, None, en_meta, es_meta, registry)
     for n, i in pairs:
         topic = es_topics[n]
         en_infos = en_topics[i][2]
@@ -782,7 +835,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
     fallback, spare, paired = dialogue_fallback(
         en_topics, es_topics, scoped=True,
         en_meta=topic_meta(en_files), es_meta=topic_meta(es_files),
-        overrides=read_topic_pairs())
+        registry=read_topics())
     copies = list(provenance.records(es_files))
     fields, effective = provenance.resolve_fields(copies, layer, parent_fields)
 

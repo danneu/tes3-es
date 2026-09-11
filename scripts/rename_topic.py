@@ -26,6 +26,11 @@ corrupts the filter: renaming the topic "guard" once rewrote 230 NotClass
 filters naming the Guard class. Filters whose id equals the old topic are
 reported and left alone.
 
+The registry row is rewritten too: `topics.tsv` says which English topic each
+Spanish one translates (scripts/topics.py), so a rename that left it alone
+would make the row stale and `just topics` fail. Only the rows of the masters
+whose Dialogue record was actually renamed are touched.
+
 The topic's file under NN_Dialogue/ is renamed too, keeping the SSSS_ order
 prefix and deriving the slug with split.safe_name, so that a fresh unpack
 produces the same filename. Files are written with rename_cell.dump: the
@@ -41,8 +46,12 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import align
 import rename_cell
 import split
+import topics
 
 # Word characters for the purposes of a topic id: letters (including accented
 # ones), digits and the apostrophe that Morrowind ids use.
@@ -185,6 +194,29 @@ def rename_in_dir(
     return counts
 
 
+def master_of_dir(src_dir: str) -> str:
+    """The master a plugin directory translates; `align.master_of` names a file."""
+    return align.master_of(os.path.join(src_dir, "_"))
+
+
+def update_registry(old: str, new: str, masters: set[str],
+                    path: str = topics.DEF_REGISTRY,
+                    dry_run: bool = False) -> int:
+    """Point the registry rows of `masters` at the new Spanish topic id."""
+    registry = topics.read_registry(path)
+    rows: list[topics.Row] = []
+    changed = 0
+    for row in registry.rows:
+        if (row.kind == topics.TOPIC and row.master in masters
+                and row.topic_es.lower() == old.lower()):
+            row = topics.Row(row.master, row.kind, row.topic_en, new, row.note)
+            changed += 1
+        rows.append(row)
+    if changed and not dry_run:
+        topics.write_registry(path, rows)
+    return changed
+
+
 def main(argv: list[str]) -> None:
     dry_run = "--dry-run" in argv[1:]
     argv = [a for a in argv if a != "--dry-run"]
@@ -204,11 +236,23 @@ def main(argv: list[str]) -> None:
     print(f"{old!r} -> {new!r}")
     if dry_run:
         print("dry run: nothing will be written")
+    masters: set[str] = set()
     for d in dirs:
         if not os.path.isdir(d):
             sys.exit(f"rename_topic: not a directory: {d}")
-        for k, v in rename_in_dir(old, new, d, dry_run).items():
+        counts = rename_in_dir(old, new, d, dry_run)
+        if counts["dialogue"]:
+            masters.add(master_of_dir(d))
+        for k, v in counts.items():
             total[k] += v
+
+    if masters:
+        rows = update_registry(old, new, masters, dry_run=dry_run)
+        print(f"  topics.tsv rows {'to update' if dry_run else 'updated'}: "
+              f"{rows} ({', '.join(sorted(masters))})")
+        if not rows:
+            print("  warning: no registry row named that topic; "
+                  "run `python3 scripts/topics.py check`")
 
     print(
         f"  Dialogue records: {total['dialogue']}, "

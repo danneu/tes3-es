@@ -1,0 +1,2217 @@
+# The topic registry: which English dialogue topic each Spanish one
+# translates. Read by scripts/align.py as stage 0 of `pair_topics` (a topic
+# named here is never guessed at) and checked by `just topics`, which is part
+# of `just lint`. Written by `python3 scripts/topics.py seed`; edited by hand
+# for the rows the pairing cannot settle, and by scripts/rename_topic.py when
+# a Spanish topic id changes.
+#
+# Columns: master<TAB>kind<TAB>topic_en<TAB>topic_es<TAB>note
+#   master   the English master the pairing belongs to (Morrowind, Tribunal,
+#            Bloodmoon); a row for a record of a plugin that only patches
+#            them ("Correccion Quests") names the master it patches.
+#   kind     the dialogue type. Only Topic ids differ between the two
+#            languages, so Topic rows are required for every record on both
+#            sides; a row of another kind records a divergence that should
+#            not exist (a mangled Journal id).
+#   topic_en empty: the Spanish topic has no English original -- a
+#            Spanish-only addition, or a pairing nobody has settled yet.
+#   topic_es empty: the English topic has no Spanish record of its own.
+#   note     required whenever one of the two sides is empty; says why.
+#
+# Sorted by master (load order), kind, topic_en case-folded, topic_es.
+# `#` comments and blank lines are allowed anywhere.
+Morrowind	Topic	1000-drake pledge	1000 draques prometidos	
+Morrowind	Topic	Abebaal Egg Mine	Mina de Huevos Abebaal	
+Morrowind	Topic	Abolitionists	Abolicionistas	
+Morrowind	Topic	about my family	sobre mi familia	
+Morrowind	Topic	absorption spells	hechizos de absorción	
+Morrowind	Topic	accompany you	acompañar	
+Morrowind	Topic	accomplishments are few	hazañas son pocas	
+Morrowind	Topic	acrobatics	acrobacias	
+Morrowind	Topic	Addhiranirr	Addhiranirr	
+Morrowind	Topic	Adraria Vandacia	Adraria Vandacia	
+Morrowind	Topic	Adusamsi	Adusamsi	
+Morrowind	Topic	Advancement	Ascenso	
+Morrowind	Topic	Aengoth the Jeweler	Aengoth el Joyero	
+Morrowind	Topic	affairs of honor	asuntos de honor	
+Morrowind	Topic	agility	agilidad	
+Morrowind	Topic	Agrippina Herrenia	Agrippina Herrenia	
+Morrowind	Topic	Aharasaplit camp	campamento Aharasaplit	
+Morrowind	Topic	Ahaz	Ahaz	
+Morrowind	Topic	Ahemmusa	Ahemmusa	
+Morrowind	Topic	Ahemmusa camp	campamento Ahemmusa	
+Morrowind	Topic	Ahemmusa Nerevarine	Nerevarine Ahemmusa	
+Morrowind	Topic	Ahnassi	Ahnassi	
+Morrowind	Topic	aid a poor Argonian	ayudar a un pobre argoniano	
+Morrowind	Topic	Airan's Teeth	Dientes de Airan	
+Morrowind	Topic	Akatosh	Akatosh	
+Morrowind	Topic	alchemical formulas	fórmulas alquímicas	
+Morrowind	Topic	alchemy	alquimia	
+Morrowind	Topic	Ald Daedroth	Ald Daedroth	
+Morrowind	Topic	Ald Redaynia	Ald Redaynia	
+Morrowind	Topic	Ald Sotha	Ald Sotha	
+Morrowind	Topic	Ald Velothi	Ald Velothi	
+Morrowind	Topic	Ald'ruhn	Ald'ruhn	
+Morrowind	Topic	Aldmeri	Aldmeri	
+Morrowind	Topic	Aldmeris	Aldmeris	
+Morrowind	Topic	Alembic	Alambique	
+Morrowind	Topic	Alfe Fyr	Alfe Fyr	
+Morrowind	Topic	alit	alit	
+Morrowind	Topic	alit hide	piel de alit	
+Morrowind	Topic	all my fault	todo culpa mía	
+Morrowind	Topic	allies	aliados	
+Morrowind	Topic	Almalexia	Almalexia	
+Morrowind	Topic	almoners	asistentes	
+Morrowind	Topic	alms for the poor	limosnas para los pobres	
+Morrowind	Topic	alteration	alteración	
+Morrowind	Topic	alteration potions	pociones de alteración	
+Morrowind	Topic	alteration spells	hechizos de alteración	
+Morrowind	Topic	Altmer	Altmer	
+Morrowind	Topic	Alveleg	Alveleg	
+Morrowind	Topic	Alynu Aralen	Alynu Aralen	
+Morrowind	Topic	ampoule pod	vaina de ampolla	
+Morrowind	Topic	Amulet of Ashamanu	Amuleto de Ashamanu	
+Morrowind	Topic	Amulet of Unity	Amuleto de Unidad	
+Morrowind	Topic	an errand for you	un encargo para ti	
+Morrowind	Topic	Anareren's Devil Tanto	Tanto Maligno de Anareren	
+Morrowind	Topic	ancestor ghost	fantasmas ancestrales	
+Morrowind	Topic	ancestors	antepasados	
+Morrowind	Topic	ancestral burial tombs	tumbas mortuorias ancestrales	
+Morrowind	Topic	Ancestral Tomb	Tumba Ancestral	
+Morrowind	Topic	Andasreth	Andasreth	
+Morrowind	Topic	Andrano Ancestral Tomb	Tumba Ancestral Andrano	
+Morrowind	Topic	Anes Vendu	Anes Vendu	
+Morrowind	Topic	animal products	productos animales	
+Morrowind	Topic	annoying fool	tonto majadero	
+Morrowind	Topic	Antecedents of Dwemer Law	Antecedentes de la Ley dwemer	
+Morrowind	Topic	Anumidium	Anumidium	
+Morrowind	Topic	any advice	algún consejo	
+Morrowind	Topic	Apographa	Apographa	
+Morrowind	Topic	Apologies	Disculpas	
+Morrowind	Topic	apology from Gadayn	disculpa de Gadayn	
+Morrowind	Topic	apparatus	aparejo	
+Morrowind	Topic	appeal to fairness	apelación a la ecuanimidad	
+Morrowind	Topic	aquatic potions	pociones acuáticas	
+Morrowind	Topic	Arch-Mage	archimago	
+Morrowind	Topic	Archmagister Gothren	archimagíster Gothren	
+Morrowind	Topic	Arena	Coliseo	
+Morrowind	Topic	Arethan Mandas	Arethan Mandas	
+Morrowind	Topic	Argonian	Argonian	
+Morrowind	Topic	Argonian Mission	Misión argoniana	
+Morrowind	Topic	Argonian neighbors	vecinos argonianos	
+Morrowind	Topic	Argonians	Argonianos	
+Morrowind	Topic	Arkay	Arkay	
+Morrowind	Topic	Arkngthand	Arkngthand	
+Morrowind	Topic	armed escort	escolta armada	
+Morrowind	Topic	armor repair	reparación de armadura	
+Morrowind	Topic	armor repair debts	deudas de reparación de armadura	
+Morrowind	Topic	armor styles	estilos de armadura	
+Morrowind	Topic	armor types	tipos de armadura	
+Morrowind	Topic	armorer	armero	
+Morrowind	Topic	Arobar Manor	Feudo Arobar	
+Morrowind	Topic	arrange a meeting	concertar una reunión	
+Morrowind	Topic	Arvama Rathri	Arvama Rathri	
+Morrowind	Topic	Arvel family	familia Arvel	
+Morrowind	Topic	Arvel Manor	Feudo Arvel	
+Morrowind	Topic	Ascadian Isles	Islas Ascadian	
+Morrowind	Topic	ascended sleeper	durmientes ascendidos	
+Morrowind	Topic	ash ghoul	ghoul de ceniza	
+Morrowind	Topic	ash salts	sales de ceniza	
+Morrowind	Topic	ash slave	Esclavo de ceniza	
+Morrowind	Topic	ash statue	estatua de ceniza	
+Morrowind	Topic	ash storm	tormenta de ceniza	
+Morrowind	Topic	ash vampire	vampiros de ceniza	
+Morrowind	Topic	Ash woe	Mal de ceniza	
+Morrowind	Topic	ash yam	batata de ceniza	
+Morrowind	Topic	Ash Yams	Batatas de Ceniza	
+Morrowind	Topic	Ash Zombie	Zombi de Ceniza	
+Morrowind	Topic	Ash-chancre	Chancro de ceniza	
+Morrowind	Topic	Asha-Ahhe Egg Mine	Mina de Huevos Asha-Ahhe	
+Morrowind	Topic	Ashalmawia	Ashalmawia	
+Morrowind	Topic	Ashalmimilkala	Ashalmimilkala	
+Morrowind	Topic	Ashimanu Mine	Mina Ashimanu	
+Morrowind	Topic	Ashkhan Kaushad	ashkhan Kaushad	
+Morrowind	Topic	Ashlander challenges	desafíos ashlander	
+Morrowind	Topic	Ashlander courtesy	cortesía ashlander	
+Morrowind	Topic	Ashlander culture	cultura ashlander	
+Morrowind	Topic	Ashlander customs	costumbres ashlander	
+Morrowind	Topic	Ashlander gifts	obsequios ashlander	
+Morrowind	Topic	Ashlander nomadic camp style	campamento nómada ashlander	
+Morrowind	Topic	Ashlander worship	culto ashlander	
+Morrowind	Topic	Ashlanders	Ashlanders	
+Morrowind	Topic	Ashlanders and foreigners	Ashlanders y los extranjeros	
+Morrowind	Topic	Ashlanders hate foreigners	Ashlanders odian a los extranjeros	
+Morrowind	Topic	Ashlanders in war	Ashlanders en guerra	
+Morrowind	Topic	Ashlands	Ashlands	
+Morrowind	Topic	Ashu-Ahhe	Ashu-Ahhe	
+Morrowind	Topic	aspect and uncertain parents	aspecto y padres desconocidos	
+Morrowind	Topic	Assaba-Bentus	Assaba-Bentus	
+Morrowind	Topic	Assantus Hansar	Assantus Hansar	
+Morrowind	Topic	Assemanu	Assemanu	
+Morrowind	Topic	Assernerairan	Assernerairan	
+Morrowind	Topic	Ataxia	Ataxia	
+Morrowind	Topic	athletics	atletismo	
+Morrowind	Topic	Athyn Sarethi	Athyn Sarethi	
+Morrowind	Topic	atrocities of war	atrocidades de la guerra	
+Morrowind	Topic	atronachs	atronachs	
+Morrowind	Topic	attack on a guar hide trader	asalto a mercader de piel de guar	
+Morrowind	Topic	Attack on guar hide trader	Ataque a mercader de piel de guar	
+Morrowind	Topic	attacked while sleeping	atacado mientras dormías	
+Morrowind	Topic	attract more settlers	atraer más colonos	
+Morrowind	Topic	attractive skirt	falda atractiva	
+Morrowind	Topic	attribute-damaging	daño a atributos	
+Morrowind	Topic	attribute-draining	drenaje de atributos	
+Morrowind	Topic	Audenian Valius	Audenian Valius	
+Morrowind	Topic	Aundae	Aundae	
+Morrowind	Topic	Aurane Frernis	Aurane Frernis	
+Morrowind	Topic	Auriel's Bow	Arco de Auriel	
+Morrowind	Topic	avoid confrontations	evitar confrontaciones	
+Morrowind	Topic	Avon Oran	Avon Oran	
+Morrowind	Topic	axe	hacha	
+Morrowind	Topic	axes	hachas	
+Morrowind	Topic	Azura's Coast	Costa de Azura	
+Morrowind	Topic	Azura's Fool	Engaño de Azura	
+Morrowind	Topic	Background	Trasfondo	
+Morrowind	Topic	backup plan	plan alternativo	
+Morrowind	Topic	Bacola Closcius	Bacola Closcius	
+Morrowind	Topic	Bad Daedra	Malos Daedra	
+Morrowind	Topic	bad dreams	pesadillas	
+Morrowind	Topic	bad people	mala gente	
+Morrowind	Topic	Bal Fell	Bal Fell	
+Morrowind	Topic	Bal Molagmer	Bal Molagmer	
+Morrowind	Topic	Bal Ur region	región de Bal Ur	
+Morrowind	Topic	Baladas	Baladas	
+Morrowind	Topic	Balen Andrano	Balen Andrano	
+Morrowind	Topic	Balmora	Balmora	
+Morrowind	Topic	Balmora Fighters Guild	Gremio de Luchadores de Balmora	
+Morrowind	Topic	Balmora Mages Guild	Gremio de Magos de Balmora	
+Morrowind	Topic	Balmora Temple	Templo de Balmora	
+Morrowind	Topic	Balur Salvu	Balur Salvu	
+Morrowind	Topic	Banden Indarys	Banden Indarys	
+Morrowind	Topic	bandit nearby	bandido cercano	
+Morrowind	Topic	bandits	bandidos	
+Morrowind	Topic	bandits in Suran	bandidos en Suran	
+Morrowind	Topic	Barracks	Barracones	
+Morrowind	Topic	bastard Ashlanders	bastardos ashlanders	
+Morrowind	Topic	Bastards	Bastardos	
+Morrowind	Topic	battle axe	hacha de batalla	
+Morrowind	Topic	be of some use	de alguna utilidad	
+Morrowind	Topic	because of my son	por mi hijo	
+Morrowind	Topic	becoming a lich	convertirse en liche	
+Morrowind	Topic	Beden Giladren	Beden Giladren	
+Morrowind	Topic	Beds	Camas	
+Morrowind	Topic	Belan makes the leaflets	Belan hace los panfletos	
+Morrowind	Topic	Beluelle's silver bowl	cuenco de plata de Beluelle	
+Morrowind	Topic	Berne	Berne	
+Morrowind	Topic	bet with Galbedir	apuesta con Galbedir	
+Morrowind	Topic	Bethamez	Bethamez	
+Morrowind	Topic	Betmeri	Betmeri	
+Morrowind	Topic	betty netch	Netch vaca	
+Morrowind	Topic	Beyte Fyr	Beyte Fyr	
+Morrowind	Topic	Big Helende	Helende la Grande	
+Morrowind	Topic	big orders	pedidos grandes	
+Morrowind	Topic	birthsign	signo de nacimiento	
+Morrowind	Topic	Bitter Coast	Costa Amarga	
+Morrowind	Topic	Bitter Coast region	región de la Costa Amarga	
+Morrowind	Topic	Bitter Cup	Copa Amarga	
+Morrowind	Topic	bitter recriminations	agrias recriminaciones	
+Morrowind	Topic	bittergreen petals	pétalos de verdeamarga	
+Morrowind	Topic	Bivale Teneran	Bivale Teneran	
+Morrowind	Topic	black anther	antera negra	
+Morrowind	Topic	Black Jinx	Maleficio Negro	
+Morrowind	Topic	black lichen	liquen negro	
+Morrowind	Topic	Black Marsh	Pantano Negro	
+Morrowind	Topic	Black-heart	Corazón-negro	
+Morrowind	Topic	Blades	Espadas	
+Morrowind	Topic	Blades Apprentice	aprendiz de los Espadas	
+Morrowind	Topic	Blades Trainers	Instructores Espadas	
+Morrowind	Topic	blasphemy	blasfemia	
+Morrowind	Topic	bleak existence	triste existencia	
+Morrowind	Topic	blessings	bendición	
+Morrowind	Topic	blight disease	enfermedad de plaga	
+Morrowind	Topic	blight diseases	enfermedades de plaga	
+Morrowind	Topic	blight monsters	monstruos de plaga	
+Morrowind	Topic	blight storms	tormentas de plaga	
+Morrowind	Topic	blight-sick animals	animales enfermos de plaga	
+Morrowind	Topic	blighted creatures	criaturas infestadas	
+Morrowind	Topic	bloat	pulpa	
+Morrowind	Topic	block	bloqueo	
+Morrowind	Topic	bloodbath	baño de sangre	
+Morrowind	Topic	bloody lies	mentiras sangrientas	
+Morrowind	Topic	blueprints	anteproyectos	
+Morrowind	Topic	blunt weapon	arma contundente	
+Morrowind	Topic	blunt weapons	armas contundentes	
+Morrowind	Topic	boast	alarde	
+Morrowind	Topic	body armor	armadura corporal	
+Morrowind	Topic	Boethiah's Pillow Book	Libro de alcoba de Boethiah	
+Morrowind	Topic	Bologra	Bologra	
+Morrowind	Topic	Bolvyn Venim	Bolvyn Venim	
+Morrowind	Topic	bonelord	señores de los huesos	
+Morrowind	Topic	Bonemeal	Harina de Hueso	
+Morrowind	Topic	Bonewalker	Andahuesos	
+Morrowind	Topic	Boots of Blinding Speed	Botas de Velocidad Cegadora	
+Morrowind	Topic	Boots of the Apostle	Botas del apóstol	
+Morrowind	Topic	Bosmer	Bosmer	
+Morrowind	Topic	bound armor spells	hechizos de armadura vinculada	
+Morrowind	Topic	bound weapons spells	hechizos de arma vinculada	
+Morrowind	Topic	bounty	precio a su cabeza	
+Morrowind	Topic	Bralen Carvaren	Bralen Carvaren	
+Morrowind	Topic	Brallion	Brallion	
+Morrowind	Topic	Brallion's Ring	Anillo de Brallion	
+Morrowind	Topic	Brara Morvayn	Brara Morvayn	
+Morrowind	Topic	Braynas Hlervu	Braynas Hlervu	
+Morrowind	Topic	break my oath	rompí mi promesa	
+Morrowind	Topic	breeding netch	netch reproductores	
+Morrowind	Topic	Breton	Bretón	
+Morrowind	Topic	Brilnosu Llarys	Brilnosu Llarys	
+Morrowind	Topic	broadsword	espada ancha	
+Morrowind	Topic	broken axe	hacha rota	
+Morrowind	Topic	Brood of Lord Irarak	Progenie de Lord Irarak	
+Morrowind	Topic	brother in need	hermano necesitado	
+Morrowind	Topic	Brown Rot	Podredumbre parda	
+Morrowind	Topic	Bthuand	Bthuand	
+Morrowind	Topic	bull netch	netch toro	
+Morrowind	Topic	bungler's bane	champiñón traicionero	
+Morrowind	Topic	Buoyant Armigers	Boyantes Armiger	
+Morrowind	Topic	bureaucracy	burocracia	
+Morrowind	Topic	business	negocio	
+Morrowind	Topic	business partner	socio de negocios	
+Morrowind	Topic	Caius Cosades	Caius Cosades	
+Morrowind	Topic	Calcinator	Calcinador	
+Morrowind	Topic	Caldera	Caldera	
+Morrowind	Topic	Caldera ebony mines	minas de ébano de Caldera	
+Morrowind	Topic	Caldera Mining Company	Compañía Minera de Caldera	
+Morrowind	Topic	Caldera mining contracts	contratos mineros de Caldera	
+Morrowind	Topic	Calvario	Calvario	
+Morrowind	Topic	Camonna Tong	Camonna Tong	
+Morrowind	Topic	can be reached	puede alcanzarse	
+Morrowind	Topic	Canctunian Ponius	Canctunian Ponius	
+Morrowind	Topic	cantons	cantones	
+Morrowind	Topic	Carecalmo	Carecalmo	
+Morrowind	Topic	careless travelers	viajeros incautos	
+Morrowind	Topic	Caryarel	Caryarel	
+Morrowind	Topic	Cassius Olcinius	Cassius Olcinius	
+Morrowind	Topic	cast that spell	lanzar ese hechizo	
+Morrowind	Topic	catch some slaughterfish	pescar algún pez carnicero	
+Morrowind	Topic	cause others to suffer	causé sufrimiento a otros	
+Morrowind	Topic	cave rat	ratas de gruta	
+Morrowind	Topic	Census and Excise agent	agente del Censo e Impuestos	
+Morrowind	Topic	centurion sphere	centurión esfera	
+Morrowind	Topic	centurion spider	centuriones araña	
+Morrowind	Topic	ceramic bowl	cuenco de cerámica	
+Morrowind	Topic	Chair of Dwemer Studies	Silla de Estudios dwemer	
+Morrowind	Topic	challenge my station	disputar mi puesto	
+Morrowind	Topic	challenges	desafíos	
+Morrowind	Topic	change her luck	cambiar su suerte	
+Morrowind	Topic	Chanthrax	Chanthrax	
+Morrowind	Topic	Chapel Limeware Bowl	Cuenco de Barro de Capilla	
+Morrowind	Topic	childish notions	nociones infantiles	
+Morrowind	Topic	Chills	Escalofríos	
+Morrowind	Topic	Chimarvamidium	Chimarvamidium	
+Morrowind	Topic	Chimer	Chimer	
+Morrowind	Topic	chitin	quitina	
+Morrowind	Topic	chokeweed	malahierba	
+Morrowind	Topic	choose a Hortator	elegir un adalid	
+Morrowind	Topic	choosing a Great House	elegir una Gran Casa	
+Morrowind	Topic	chores	recados	
+Morrowind	Topic	Chronicles of Nchuleft	Crónicas de Nchuleft	
+Morrowind	Topic	Chrysamere	Chrysamere	
+Morrowind	Topic	Ciralinde	Ciralinde	
+Morrowind	Topic	citizens of the Empire	ciudadanos del Imperio	
+Morrowind	Topic	clanfriend	amigo del clan	
+Morrowind	Topic	clannfear	clannfear	
+Morrowind	Topic	claymore	mandoble	
+Morrowind	Topic	clear your name	limpiar tu nombre	
+Morrowind	Topic	Cleaver of St. Felms	Hacha de San Felms	
+Morrowind	Topic	cliff racer	riscazor	
+Morrowind	Topic	clothes	ropa	
+Morrowind	Topic	Cloudcleaver	Partidora de Nubes	
+Morrowind	Topic	club	garrote	
+Morrowind	Topic	coda flower	flor de coda	
+Morrowind	Topic	code book	libro en clave	
+Morrowind	Topic	coded message	mensaje codificado	
+Morrowind	Topic	Collywobbles	Temblequera	
+Morrowind	Topic	comberry	baya	
+Morrowind	Topic	come to die	vienes a morir	
+Morrowind	Topic	come to submit	venido a rendirte	
+Morrowind	Topic	come unprepared	no vinieses preparado	
+Morrowind	Topic	commercial potions	pociones comerciales	
+Morrowind	Topic	common disease	enfermedad común	
+Morrowind	Topic	compassion	compasión	
+Morrowind	Topic	compensation	compensación	
+Morrowind	Topic	competition	competencia	
+Morrowind	Topic	conjuration	conjuración	
+Morrowind	Topic	Conjuration expert	experto en Conjuración	
+Morrowind	Topic	conjuration spells	hechizos de conjuración	
+Morrowind	Topic	conspiracy against the Emperor	complot contra el emperador	
+Morrowind	Topic	construction contract	contrato de construcción	
+Morrowind	Topic	control the Ordinators	controlar a los ordenanzas	
+Morrowind	Topic	convinced my son	convencido a mi hijo	
+Morrowind	Topic	corkbulb	bulbo de corcho	
+Morrowind	Topic	corkbulb root	raíz de bulbo de corcho	
+Morrowind	Topic	Corky	Corky	
+Morrowind	Topic	Corprus	Corprus	
+Morrowind	Topic	corprus disease	enfermedad de corprus	
+Morrowind	Topic	corprus in Ald'ruhn	corprus en Ald'ruhn	
+Morrowind	Topic	Corprus Stalker	Acechador Corprus	
+Morrowind	Topic	corprus victims	víctimas de corprus	
+Morrowind	Topic	corprus weepings	lágrimas corprus	
+Morrowind	Topic	Corprusarium	Corprusarium	
+Morrowind	Topic	corruption	corrupción	
+Morrowind	Topic	Council Club	Club del Consejo	
+Morrowind	Topic	Counsel	mi consejo	
+Morrowind	Topic	counsel of Sul-Matuul	consejo de Sul-Matuul	
+Morrowind	Topic	courtesy	cortesía	
+Morrowind	Topic	crab meat	carne de cangrejo	
+Morrowind	Topic	Crassius Curio	Crassius Curio	
+Morrowind	Topic	crater citadels	ciudadelas del cráter	
+Morrowind	Topic	credentials	credenciales	
+Morrowind	Topic	Crosier of St. Llothis	Báculo de San Llothis	
+Morrowind	Topic	cross the water	cruzar el agua	
+Morrowind	Topic	crossbow	ballesta	
+Morrowind	Topic	Cunius Pelelius	Cunius Pelelius	
+Morrowind	Topic	Cure Blight	Curar Plaga	
+Morrowind	Topic	Cure Disease potion	poción de Curar Enfermedad	
+Morrowind	Topic	cure potions	pociones curativas	
+Morrowind	Topic	cure skooma addict	curar al adicto al skooma	
+Morrowind	Topic	cure spells	hechizos curativos	
+Morrowind	Topic	current events	últimos acontecimientos	
+Morrowind	Topic	curse of Dagoth Ur	maldición de Dagoth Ur	
+Morrowind	Topic	Cyrodiil	Cyrodiil	
+Morrowind	Topic	Cyrodiilic brandy	brandy cyrodílico	
+Morrowind	Topic	Daedra	Daedra	
+Morrowind	Topic	Daedra cults	cultos daedra	
+Morrowind	Topic	Daedra Lords	señores daedra	
+Morrowind	Topic	Daedra Skin	Piel de daedra	
+Morrowind	Topic	Daedra worship	culto daedra	
+Morrowind	Topic	Daedra's heart	corazón de daedra	
+Morrowind	Topic	Daedra's Pawn	Peón de los daedra	
+Morrowind	Topic	Daedric	Daédrico	
+Morrowind	Topic	Daedric sites	lugares daédricos	
+Morrowind	Topic	Daedric summonings	invocaciones daédricas	
+Morrowind	Topic	daedroth	daedroth	
+Morrowind	Topic	dagger	daga	
+Morrowind	Topic	Dagon Fel	Dagon Fel	
+Morrowind	Topic	Dagoth brandy	aguardiente de Dagoth	
+Morrowind	Topic	Dagoth Tanis	Dagoth Tanis	
+Morrowind	Topic	Dagoth Ur	Dagoth Ur	
+Morrowind	Topic	Dagoth Ur winning	Dagoth Ur ganando	
+Morrowind	Topic	Dagoth Ur's defenses	defensas de Dagoth Ur	
+Morrowind	Topic	Dagoth Ur's plans	planes de Dagoth Ur	
+Morrowind	Topic	Dagoth Ur's powers	poderes de Dagoth Ur	
+Morrowind	Topic	Dagoth Ur's servants	sirvientes de Dagoth Ur	
+Morrowind	Topic	Dahrk Mezalf	Dahrk Mezalf	
+Morrowind	Topic	dai-katana	dai-katana	
+Morrowind	Topic	Dampworm	Gusano Húmedo	
+Morrowind	Topic	Danar Uvelas	Danar Uvelas	
+Morrowind	Topic	dance	el baile	
+Morrowind	Topic	Dandsa	Dandsa	
+Morrowind	Topic	dangerous trip	viaje peligroso	
+Morrowind	Topic	Daric Bielle	Daric Bielle	
+Morrowind	Topic	Darius	Darius	
+Morrowind	Topic	Dark Brotherhood	Hermandad Oscura	
+Morrowind	Topic	Darl Elf savant	sabio elfo oscuro	
+Morrowind	Topic	dart	dardo	
+Morrowind	Topic	Darts of Judgement	Dardos del Juicio	
+Morrowind	Topic	daughters	hijas	
+Morrowind	Topic	Davina	Davina	
+Morrowind	Topic	debt money	deuda monetaria	
+Morrowind	Topic	debt to pay	deuda por pagar	
+Morrowind	Topic	defeat Dagoth Ur	derrotar a Dagoth Ur	
+Morrowind	Topic	deliver the payment	entregar el pago	
+Morrowind	Topic	deliver the potion	entregar la poción	
+Morrowind	Topic	deliver this slave	entregar a este esclavo	
+Morrowind	Topic	delivery for Llaalam Dredil	entrega para Llaalam Dredil	
+Morrowind	Topic	Delte Fyr	Delte Fyr	
+Morrowind	Topic	Delvam Andarys	Delvam Andarys	
+Morrowind	Topic	Delyna Mandas	Delyna Mandas	
+Morrowind	Topic	destination	destino	
+Morrowind	Topic	destruction	destrucción	
+Morrowind	Topic	destruction spells	hechizos de destrucción	
+Morrowind	Topic	Detect Creatures Potion	Poción de Detectar Criaturas	
+Morrowind	Topic	detect potions	pociones de detección	
+Morrowind	Topic	diamond	diamante	
+Morrowind	Topic	Dibella	Dibella	
+Morrowind	Topic	die like a warrior	morir como un guerrero	
+Morrowind	Topic	Disappearance of the Dwarves	Desaparición de los enanos	
+Morrowind	Topic	discerning eye	punto de mira	
+Morrowind	Topic	discuss	discutir	
+Morrowind	Topic	disease	enfermedad	
+Morrowind	Topic	diseased creatures	criaturas enfermas	
+Morrowind	Topic	disintegration	desintegración	
+Morrowind	Topic	Dissapla Mine	Mina Dissapla	
+Morrowind	Topic	Dissident Priests	Sacerdotes Disidentes	
+Morrowind	Topic	disturbing dreams	sueños perturbadores	
+Morrowind	Topic	Divayth Fyr	Divayth Fyr	
+Morrowind	Topic	Divine Intervention	Intervención Divina	
+Morrowind	Topic	Divine Intervention scrolls	pergaminos de Intervención Divina	
+Morrowind	Topic	Divine Metaphysics	Metafísica Divina	
+Morrowind	Topic	do me a favor	hacerme un favor	
+Morrowind	Topic	do you for	hacer por ti	
+Morrowind	Topic	doing some business	hacer algunos negocios	
+Morrowind	Topic	domination spells	hechizos de dominación	
+Morrowind	Topic	donate 500 drakes	donar 500 draques	
+Morrowind	Topic	donate Cyrodilic brandy	donar brandy cyrodílico	
+Morrowind	Topic	dragons	dragones	
+Morrowind	Topic	Drake's Pride	Orgullo del Draque	
+Morrowind	Topic	Dram Bero	Dram Bero	
+Morrowind	Topic	Dranas Sarathram	Dranas Sarathram	
+Morrowind	Topic	Draramu Hloran	Draramu Hloran	
+Morrowind	Topic	Dratha	Dratha	
+Morrowind	Topic	dream of verse	sueño en verso	
+Morrowind	Topic	dreams and visions	sueños y visiones	
+Morrowind	Topic	dremora	dremora	
+Morrowind	Topic	Dren Plantation	Plantación Dren	
+Morrowind	Topic	Drerel was killed	Drerel fue asesinado	
+Morrowind	Topic	dreugh	dreugh	
+Morrowind	Topic	dreugh wax	cera de dreugh	
+Morrowind	Topic	Drinar Varyon	Drinar Varyon	
+Morrowind	Topic	Dro'Sakhar	Dro'Sakhar	
+Morrowind	Topic	Dro'Zhirr	Dro'Zhirr	
+Morrowind	Topic	Droops	Blanduras	
+Morrowind	Topic	Drulene Falen	Drulene Falen	
+Morrowind	Topic	duel	duelo	
+Morrowind	Topic	Dumac	Dumac	
+Morrowind	Topic	Dunirai Caverns	Cavernas Dunirai	
+Morrowind	Topic	Dunmer	Dunmer	
+Morrowind	Topic	Dunmer metropolitan style	estilo metropolitano dunmer	
+Morrowind	Topic	Dunmer savant	sabio dunmer	
+Morrowind	Topic	Dunmer scout	explorador dunmer	
+Morrowind	Topic	Dunmer urban style	estilo urbano dunmer	
+Morrowind	Topic	Dunmer village style	estilo rural dunmer	
+Morrowind	Topic	Dura gra-Bol	Dura gra-Bol	
+Morrowind	Topic	duties	tareas	
+Morrowind	Topic	duty	deber	
+Morrowind	Topic	Duvianus Platorius	Duvianus Platorius	
+Morrowind	Topic	Dwarven	Enano	
+Morrowind	Topic	dwarven ghost	fantasma enano	
+Morrowind	Topic	dwarven limeware	cerámica enana	
+Morrowind	Topic	Dwemer	Dwemer	
+Morrowind	Topic	Dwemer Animunculi	Animunculi dwemer	
+Morrowind	Topic	Dwemer artifact	artefacto dwemer	
+Morrowind	Topic	Dwemer artifacts	artefactos dwemer	
+Morrowind	Topic	Dwemer boots	botas dwemer	
+Morrowind	Topic	Dwemer centurions	centuriones dwemer	
+Morrowind	Topic	Dwemer goblet	cáliz dwemer	
+Morrowind	Topic	Dwemer language	lenguaje dwemer	
+Morrowind	Topic	Dwemer piece	pieza dwemer	
+Morrowind	Topic	Dwemer puzzle box	caja puzle dwemer	
+Morrowind	Topic	Dwemer ruins	ruinas dwemer	
+Morrowind	Topic	Dwemer sites	lugares dwemer	
+Morrowind	Topic	Dwemer Tube	Tubo dwemer	
+Morrowind	Topic	Dwemer's sin	pecado de los dwemer	
+Morrowind	Topic	East Empire Company	Compañía del Imperio del Este	
+Morrowind	Topic	Ebonheart	Ebonheart	
+Morrowind	Topic	ebony	ébano	
+Morrowind	Topic	Ebony Mail	Cota de Malla de Ébano	
+Morrowind	Topic	ebony trade	comercio de ébano	
+Morrowind	Topic	echo of souls	eco de las almas	
+Morrowind	Topic	ectoplasm	ectoplasma	
+Morrowind	Topic	Edryno Arethi	Edryno Arethi	
+Morrowind	Topic	egg mining	extracción de huevos	
+Morrowind	Topic	Egg of Time	Huevo del Tiempo	
+Morrowind	Topic	egg poachers	ladrones de huevos	
+Morrowind	Topic	Eggmine	Mina de Huevos	
+Morrowind	Topic	eggmines	minas de huevos	
+Morrowind	Topic	elemental damage	daño elemental	
+Morrowind	Topic	Elf-Skerring	Columbrete-élfico	
+Morrowind	Topic	Elith-Pal Mine	Mina Elith-Pal	
+Morrowind	Topic	Elmussa Damori	Elmussa Damori	
+Morrowind	Topic	Elone	Elone	
+Morrowind	Topic	Elsweyr	Elsweyr	
+Morrowind	Topic	embezzled funds	malversado fondos	
+Morrowind	Topic	emerald	esmeralda	
+Morrowind	Topic	Emperor Crab	Cangrejo emperador	
+Morrowind	Topic	Empire	Imperio	
+Morrowind	Topic	Enamor	Enamor	
+Morrowind	Topic	enchant	encantar	
+Morrowind	Topic	enchanted weapons	armas encantadas	
+Morrowind	Topic	enchanters	encantadores	
+Morrowind	Topic	enchanting items	encantar objetos	
+Morrowind	Topic	enchantment	encantamiento	
+Morrowind	Topic	enchantments	encantamientos	
+Morrowind	Topic	endurance	resistencia	
+Morrowind	Topic	endure their attacks	resistir sus ataques	
+Morrowind	Topic	Engaer	Engaer	
+Morrowind	Topic	equipment chest	cofre de equipo	
+Morrowind	Topic	Erabenimsun	Erabenimsun	
+Morrowind	Topic	Erabenimsun camp	campamento Erabenimsun	
+Morrowind	Topic	Erabenimsun Nerevarine	Nerevarine Erabenimsun	
+Morrowind	Topic	Errand	un encargo	
+Morrowind	Topic	erroneous documents	documentos erróneos	
+Morrowind	Topic	escape	escapa	
+Morrowind	Topic	escape from cultists	escapar de los cultistas	
+Morrowind	Topic	escort	escolta	
+Morrowind	Topic	essential supplies	suministros esenciales	
+Morrowind	Topic	Ethal Seloth	Ethal Seloth	
+Morrowind	Topic	Ethes Evos	Ethes Evos	
+Morrowind	Topic	evidence of corruption	evidencias de corrupción	
+Morrowind	Topic	excavation report	informe de excavación	
+Morrowind	Topic	exotic armor types	tipos de armadura exótica	
+Morrowind	Topic	exotic items	objetos exóticos	
+Morrowind	Topic	exotic products	productos exóticos	
+Morrowind	Topic	explanations	explicaciones	
+Morrowind	Topic	explore together	exploraremos juntos	
+Morrowind	Topic	exquisite clothes	ropas exquisitas	
+Morrowind	Topic	exquisite shoes	zapatos exquisitos	
+Morrowind	Topic	Eydis Fire-Eye	Eydis Ojo-de-Fuego	
+Morrowind	Topic	eye of the needle	ojo de la aguja	
+Morrowind	Topic	factions	facciones	
+Morrowind	Topic	faith	fe	
+Morrowind	Topic	fake soul gem	gema de alma falsa	
+Morrowind	Topic	Falensarano	Falensarano	
+Morrowind	Topic	fallen brother	hermano caído	
+Morrowind	Topic	False Gods	Falsos Dioses	
+Morrowind	Topic	False Incarnate	Falso Encarnado	
+Morrowind	Topic	Falura Llervu	Falura Llervu	
+Morrowind	Topic	family crest	blasón familiar	
+Morrowind	Topic	family heirlooms	reliquias familiares	
+Morrowind	Topic	Fargoth's hiding place	escondrijo de Fargoth	
+Morrowind	Topic	Farvyn Oreyn	Farvyn Oreyn	
+Morrowind	Topic	Fast Eddie	Eddie el Rápido	
+Morrowind	Topic	father's amulet	amuleto de padre	
+Morrowind	Topic	fatigue	fatiga	
+Morrowind	Topic	Favel Tomb	Tumba Favel	
+Morrowind	Topic	Favor	un favor	
+Morrowind	Topic	Fedris Tharen	Fedris Tharen	
+Morrowind	Topic	feel ill	estoy enfermo	
+Morrowind	Topic	Felen Maryon's staff	bastón de Felen Maryon	
+Morrowind	Topic	Felsen Sethandus	Felsen Sethandus	
+Morrowind	Topic	Fen Madach	Fenas Madach	
+Morrowind	Topic	Feruren Oran	Feruren Oran	
+Morrowind	Topic	festering witch	bruja supurante	
+Morrowind	Topic	Fevyn Ralen	Fevyn Ralen	
+Morrowind	Topic	Fields of Kummu	Campos de Kummu	
+Morrowind	Topic	Fifth trial	Quinta prueba	
+Morrowind	Topic	fight together	luchar juntos	
+Morrowind	Topic	fighter disciplines	disciplinas de luchador	
+Morrowind	Topic	Fighters Guild	Gremio de Luchadores	
+Morrowind	Topic	filthy lizard	lagarto asqueroso	
+Morrowind	Topic	final questions	preguntas finales	
+Morrowind	Topic	fines	multas	
+Morrowind	Topic	fines and compensation	multas y compensación	
+Morrowind	Topic	Fire and Faith	La Pasión y la Fe	
+Morrowind	Topic	fire petals	pétalos de fuego	
+Morrowind	Topic	fire salts	sales de fuego	
+Morrowind	Topic	First trial	Primera prueba	
+Morrowind	Topic	flame atronach	atronach de fuego	
+Morrowind	Topic	Flesh Made Whole	carne restaurada	
+Morrowind	Topic	flin	flin	
+Morrowind	Topic	flowers	flores	
+Morrowind	Topic	flying creatures	criaturas voladoras	
+Morrowind	Topic	Food	Comida	
+Morrowind	Topic	food and drink	comida y bebida	
+Morrowind	Topic	food in Morrowind	comida en Morrowind	
+Morrowind	Topic	Foreign Quarter	Cuartel Extranjero	
+Morrowind	Topic	foreigners	extranjeros	
+Morrowind	Topic	forged land deed	escritura falsificada	
+Morrowind	Topic	Fork of Horripilation	Tenedor de la horripilación	
+Morrowind	Topic	Fort Buckmoth	Fuerte Buckmoth	
+Morrowind	Topic	Fort Darius	Fuerte Darius	
+Morrowind	Topic	Fort Moonmoth	Fuerte Moonmoth	
+Morrowind	Topic	fortify potions	pociones fortalecedoras	
+Morrowind	Topic	fortify spells	hechizos fortalecedores	
+Morrowind	Topic	Forts	fuertes de la Legión	
+Morrowind	Topic	fortune	fortuna	
+Morrowind	Topic	Fothyna Herothran	Fothyna Herothran	
+Morrowind	Topic	Founder's Helm	Casco del Fundador	
+Morrowind	Topic	Four Corners	Cuatro Esquinas	
+Morrowind	Topic	four smugglers	cuatro contrabandistas	
+Morrowind	Topic	Fourth trial	Cuarta prueba	
+Morrowind	Topic	foyada	foyada	
+Morrowind	Topic	Foyada Mamaea	Foyada Mamaea	
+Morrowind	Topic	Frald the White	Frald el Blanco	
+Morrowind	Topic	freelance work	trabajo por cuenta propia	
+Morrowind	Topic	friend's bookstore	librería de mi amigo	
+Morrowind	Topic	frost atronach	atronach de hielo	
+Morrowind	Topic	frost centurion	centurión de hielo	
+Morrowind	Topic	frost salts	sales de hielo	
+Morrowind	Topic	fund for the widow	fondo para la viuda	
+Morrowind	Topic	fundamental attributes	atributos fundamentales	
+Morrowind	Topic	Furius Acilius	Furius Acilius	
+Morrowind	Topic	further assistance	más ayuda	
+Morrowind	Topic	future rewards	futuros incentivos	
+Morrowind	Topic	Gadayn Andarys	Gadayn Andarys	
+Morrowind	Topic	Galasa Uvayn	Galasa Uvayn	
+Morrowind	Topic	Galmis Dren	Galmis Dren	
+Morrowind	Topic	Galom Daeus	Galom Daeus	
+Morrowind	Topic	Galur Rithari's papers	escritos de Galur Rithari	
+Morrowind	Topic	Gambolpuddy	Batiburrillo	
+Morrowind	Topic	Game Pieces	Piezas del Juego	
+Morrowind	Topic	game rats	ratas de pelea	
+Morrowind	Topic	Gang War	Guerra de Bandas	
+Morrowind	Topic	Garisa Llethri	Garisa Llethri	
+Morrowind	Topic	Gateway	Portal	
+Morrowind	Topic	Gateway haunting	aparición del Portal	
+Morrowind	Topic	generous pledge	generoso donativo	
+Morrowind	Topic	Gentleman Jim Stacey	gentilhombre Jim Stacey	
+Morrowind	Topic	geographic regions	regiones geográficas	
+Morrowind	Topic	geography of Morrowind	geografía de Morrowind	
+Morrowind	Topic	geography of Vvardenfell	geografía de Vvardenfell	
+Morrowind	Topic	get cured	ser curado	
+Morrowind	Topic	get me killed	que me maten	
+Morrowind	Topic	get me out	liberarme	
+Morrowind	Topic	get on with it	sigue tu camino	
+Morrowind	Topic	get that contract	conseguir ese contrato	
+Morrowind	Topic	Ghostfence	Vallado Espiritual	
+Morrowind	Topic	Ghostgate	Puerta Espiritual	
+Morrowind	Topic	Ghoul heart	corazón de Ghoul	
+Morrowind	Topic	giant bull netch	netch toro gigante	
+Morrowind	Topic	Gildan	Gildan	
+Morrowind	Topic	Girith's guar hides	pieles de guar de Athanden Girith	
+Morrowind	Topic	glass	vidrio	
+Morrowind	Topic	Glathel	Glathel	
+Morrowind	Topic	Gnaar Mok	Gnaar Mok	
+Morrowind	Topic	Gnisis	Gnisis	
+Morrowind	Topic	Gnisis Temple	Templo de Gnisis	
+Morrowind	Topic	go fishing	ir de pesca	
+Morrowind	Topic	go free	en libertad	
+Morrowind	Topic	gold kanet	kanet dorada	
+Morrowind	Topic	gold kanet flower	flor de kanet dorada	
+Morrowind	Topic	golden saints	santos dorados	
+Morrowind	Topic	gone missing	esposo desaparecido	
+Morrowind	Topic	good Daedra	buenos daedra	
+Morrowind	Topic	Gothren	Gothren	
+Morrowind	Topic	gracious keeper	cortés guardián	
+Morrowind	Topic	Grandmaster	gran maestro	
+Morrowind	Topic	Grandmaster's Retort	Retorta de gran maestro	
+Morrowind	Topic	gravedust	polvo de sepulcro	
+Morrowind	Topic	Grazelands	Grazelands	
+Morrowind	Topic	Great Houses	Grandes Casas	
+Morrowind	Topic	greater bonewalker	andahuesos mayores	
+Morrowind	Topic	greater saints	santos mayores	
+Morrowind	Topic	greef	greef	
+Morrowind	Topic	green lichen	liquen verde	
+Morrowind	Topic	Greenspore	Espora Verde	
+Morrowind	Topic	Grytewake	Grytewake	
+Morrowind	Topic	guar	guar	
+Morrowind	Topic	guar hide	piel de guar	
+Morrowind	Topic	guar hide shipment	cargamento de piel de guar	
+Morrowind	Topic	guar hides	pieles de guar	
+Morrowind	Topic	guard	guardia	
+Morrowind	Topic	guard against bandits	protegerte contra los bandidos	
+Morrowind	Topic	guarskin drum	tambor de piel de guar	
+Morrowind	Topic	Guild disciplines	disciplinas de Gremio	
+Morrowind	Topic	Guild Dues	Cuotas del Gremio	
+Morrowind	Topic	guild guide	guía del gremio	
+Morrowind	Topic	Guildmaster	maestro del Gremio	
+Morrowind	Topic	guilds and factions	gremios y facciones	
+Morrowind	Topic	gulakhan	gulakhan	
+Morrowind	Topic	Gurak gro-Bagrat	Gurak gro-Bagrat	
+Morrowind	Topic	Guril Retheran	Guril Retheran	
+Morrowind	Topic	hackle-lo leaf	hoja de palma-lo	
+Morrowind	Topic	Haj-Ei	Haj-Ei	
+Morrowind	Topic	halberd	alabarda	
+Morrowind	Topic	Hall of Justice	Sala de la Justicia	
+Morrowind	Topic	Hall of Wisdom	Sala de la Sabiduría	
+Morrowind	Topic	Halls of the Dead	Salas de los Muertos	
+Morrowind	Topic	halt the mining	cesar la minería	
+Morrowind	Topic	Hammerfell	Hammerfell	
+Morrowind	Topic	Han-Ammu	Han-Ammu	
+Morrowind	Topic	hand to hand	cuerpo a cuerpo	
+Morrowind	Topic	Hanging Gardens	Jardines Colgantes	
+Morrowind	Topic	Hannat Zainsubani	Hannat Zainsubani	
+Morrowind	Topic	Harrowing	Horripilación	
+Morrowind	Topic	Hasphat Antabolis	Hasphat Antabolis	
+Morrowind	Topic	Hassour	Hassour	
+Morrowind	Topic	Hassour Zainsubani	Hassour Zainsubani	
+Morrowind	Topic	haunted house	casa encantada	
+Morrowind	Topic	head the Blades	dirigirás a los Espadas	
+Morrowind	Topic	healer	sanador	
+Morrowind	Topic	healing altar	altar de curación	
+Morrowind	Topic	health	salud	
+Morrowind	Topic	heather	brezo	
+Morrowind	Topic	heavy armor	armadura pesada	
+Morrowind	Topic	heavy armor styles	estilos de armadura pesada	
+Morrowind	Topic	Helljoint	Articulación Maldita	
+Morrowind	Topic	help a poor pilgrim	ayudar a un pobre peregrino	
+Morrowind	Topic	help in a fight	ayuda en una lucha	
+Morrowind	Topic	help me	ayudarme	
+Morrowind	Topic	help us fight	ayudarnos a luchar	
+Morrowind	Topic	Her profession	Su profesión	
+Morrowind	Topic	herd animals	animales de granja	
+Morrowind	Topic	Hetman Abelmawia	cacique Abelmawia	
+Morrowind	Topic	Hides His Eyes	Oculta Sus Ojos	
+Morrowind	Topic	Hides His Eyes is Haj-Ei	Oculta Sus Ojos es Haj-Ei	
+Morrowind	Topic	High Fane	Gran Catedral	
+Morrowind	Topic	high places	altos cargos	
+Morrowind	Topic	High Rock	Roca Alta	
+Morrowind	Topic	hire a wizard	contratar un mago	
+Morrowind	Topic	hire guards	contratar guardias	
+Morrowind	Topic	history books	libros de historia	
+Morrowind	Topic	history of the Ashlanders	historia de los ashlanders	
+Morrowind	Topic	Hla Oad	Hla Oad	
+Morrowind	Topic	Hlaalu Compound	Complejo Hlaalu	
+Morrowind	Topic	Hlaalu councilors	consejeros Hlaalu	
+Morrowind	Topic	Hlaalu Hortator	adalid Hlaalu	
+Morrowind	Topic	Hlaalu Treasury	Tesorería Hlaalu	
+Morrowind	Topic	Hlaren Ramoran	Hlaren Ramoran	
+Morrowind	Topic	Hlervu Locket	Medallón de Hlervu	
+Morrowind	Topic	Hlireni Indavel	Hlireni Indavel	
+Morrowind	Topic	Hlormar	Hlormar	
+Morrowind	Topic	Holamayan	Holamayan	
+Morrowind	Topic	holy place	lugar sagrado	
+Morrowind	Topic	homemade potions	pociones caseras	
+Morrowind	Topic	Honthjolf	Honthjolf	
+Morrowind	Topic	hope of escape	esperanza de escapar	
+Morrowind	Topic	horses	caballos	
+Morrowind	Topic	Hortator	adalid	
+Morrowind	Topic	Hortator and Nerevarine	adalid y Nerevarine	
+Morrowind	Topic	Hortator's duty	deber del adalid	
+Morrowind	Topic	hospitality	hospitalidad	
+Morrowind	Topic	Hospitality Papers	Papeles de hospitalidad	
+Morrowind	Topic	hostile mudcrabs	cangrejos de fango hostiles	
+Morrowind	Topic	hound meat	carne de sabueso	
+Morrowind	Topic	House Dagoth	Casa Dagoth	
+Morrowind	Topic	House Dres	Casa Dres	
+Morrowind	Topic	House Hlaalu	Casa Hlaalu	
+Morrowind	Topic	House Indoril	Casa Indoril	
+Morrowind	Topic	House Redoran	Casa Redoran	
+Morrowind	Topic	House Telvanni	Casa Telvanni	
+Morrowind	Topic	House Wars	Guerras entre Casas	
+Morrowind	Topic	household slaves	esclavos caseros	
+Morrowind	Topic	Hrordis	Hrordis	
+Morrowind	Topic	Hrundi's woman	mujer de Hrundi	
+Morrowind	Topic	Huleen's hut	cabaña de Huleen	
+Morrowind	Topic	Huleeya	Huleeya	
+Morrowind	Topic	Humanoid Races	Razas Humanoides	
+Morrowind	Topic	Humans	Humanos	
+Morrowind	Topic	hunger	devorador	
+Morrowind	Topic	husband was murdered	esposo fue asesinado	
+Morrowind	Topic	hypha facia	hypha facia	
+Morrowind	Topic	Ice Blade of the Monarch	Espada de Hielo del Monarca	
+Morrowind	Topic	Idroso Vendu	Idroso Vendu	
+Morrowind	Topic	Ienas Sarandas	Ienas Sarandas	
+Morrowind	Topic	Ienith	Ienith	
+Morrowind	Topic	Ihinipalit	Ihinipalit	
+Morrowind	Topic	illusion	ilusión	
+Morrowind	Topic	illusion potions	pociones de ilusión	
+Morrowind	Topic	illusion spells	hechizos de ilusión	
+Morrowind	Topic	Ilmeni Dren	Ilmeni Dren	
+Morrowind	Topic	Ilunibi	Ilunibi	
+Morrowind	Topic	Ilunibi shrine	santuario Ilunibi	
+Morrowind	Topic	Imperial	Imperial	
+Morrowind	Topic	Imperial Blades	Espadas imperiales	
+Morrowind	Topic	Imperial corruption	corrupción imperial	
+Morrowind	Topic	Imperial cult	culto imperial	
+Morrowind	Topic	Imperial cult doctrine	doctrina del culto imperial	
+Morrowind	Topic	Imperial cult ranks	rangos del culto imperial	
+Morrowind	Topic	Imperial culture	cultura imperial	
+Morrowind	Topic	Imperial Guard	Guardia Imperial	
+Morrowind	Topic	Imperial guilds	gremios imperiales	
+Morrowind	Topic	Imperial law	ley imperial	
+Morrowind	Topic	Imperial Legion	Legión Imperial	
+Morrowind	Topic	Imperial neighbors	vecinos imperiales	
+Morrowind	Topic	Imperial Office of Census and Excise	Oficina Imperial del Censo e Impuestos	
+Morrowind	Topic	Imperial provinces	provincias imperiales	
+Morrowind	Topic	Imperial urban style	estilo urbano imperial	
+Morrowind	Topic	Imsin the Dreamer	Imsin la Soñadora	
+Morrowind	Topic	Inanius egg mine	mina de huevos Inanius	
+Morrowind	Topic	Indrele Rathryon	Indrele Rathryon	
+Morrowind	Topic	information gathering	recabar información	
+Morrowind	Topic	ingredients	ingredientes	
+Morrowind	Topic	initiation rite	ritual de iniciación	
+Morrowind	Topic	Inner Sea	Mar Interior	
+Morrowind	Topic	inside the Ghostfence	interior del Vallado Espiritual	
+Morrowind	Topic	intelligence	inteligencia	
+Morrowind	Topic	invitation	invitación	
+Morrowind	Topic	Irgola	Irgola	
+Morrowind	Topic	iron	hierro	
+Morrowind	Topic	Itermerel's notes	notas de Itermerel	
+Morrowind	Topic	J'Saddha	J'Saddha	
+Morrowind	Topic	Jadier Mannick	Jadier Mannick	
+Morrowind	Topic	Jeanne	Jeanne	
+Morrowind	Topic	jewels	joyas	
+Morrowind	Topic	Jobasha	Jobasha	
+Morrowind	Topic	Jobasha's Rare Books	Libros Raros de Jobasha	
+Morrowind	Topic	jobs	trabajos	
+Morrowind	Topic	Jocien Ancois	Jocien Ancois	
+Morrowind	Topic	join House Hlaalu	unirte a la Casa Hlaalu	
+Morrowind	Topic	join House Redoran	unirte a la Casa Redoran	
+Morrowind	Topic	join House Telvanni	unirte a la Casa Telvanni	
+Morrowind	Topic	join our cause	a nuestra causa	
+Morrowind	Topic	join the Council	unirte al Consejo	
+Morrowind	Topic	join the Fighters Guild	unirte al Gremio de Luchadores	
+Morrowind	Topic	join the Imperial Cult	unirte al Culto Imperial	
+Morrowind	Topic	join the Imperial Legion	unirte a la Legión Imperial	
+Morrowind	Topic	join the Mages Guild	unirte al Gremio de Magos	
+Morrowind	Topic	join the Morag Tong	unirte a la Morag Tong	
+Morrowind	Topic	join the Temple	unirte al Templo	
+Morrowind	Topic	join the Thieves Guild	unirte al Gremio de Ladrones	
+Morrowind	Topic	join us	unirse a nosotros	
+Morrowind	Topic	joining Great Houses	unirse a las Grandes Casas	
+Morrowind	Topic	Joncis Dalomax	Joncis Dalomax	
+Morrowind	Topic	Juicedaw Feather Ring	Anillo de pluma de Juicedaw	
+Morrowind	Topic	Julianos	Julianos	
+Morrowind	Topic	Julielle's amulet	amuleto de Julielle	
+Morrowind	Topic	justice	justicia	
+Morrowind	Topic	Justice Offices	Oficinas de Justicia	
+Morrowind	Topic	kagouti	kagouti	
+Morrowind	Topic	Kagouti den	guarida de Kagouti	
+Morrowind	Topic	kagouti hide	piel de kagouti	
+Morrowind	Topic	Kagrenac's enchantments	encantamientos de Kagrenac	
+Morrowind	Topic	Kagrenac's Journals	Diarios de Kagrenac	
+Morrowind	Topic	Kagrenac's Planbook	Libro de planos de Kagrenac	
+Morrowind	Topic	Kagrenac's Tools	Herramientas de Kagrenac	
+Morrowind	Topic	Karpal	Karpal	
+Morrowind	Topic	katana	katana	
+Morrowind	Topic	Keening	hoja Lamento	
+Morrowind	Topic	Khajiit	Khajiita	
+Morrowind	Topic	Kharag gro-Khar	Kharag gro-Khar	
+Morrowind	Topic	Khartag Point	Punta Khartag	
+Morrowind	Topic	Khuul	Khuul	
+Morrowind	Topic	kill me	matarme	
+Morrowind	Topic	killed by your kind	asesinado por los de tu clase	
+Morrowind	Topic	killing and murder	asesinato y el crimen	
+Morrowind	Topic	kindly Redguard	bondadoso guardia rojo	
+Morrowind	Topic	kiss	beso	
+Morrowind	Topic	Kjeld	Kjeld	
+Morrowind	Topic	know you	te conozco	
+Morrowind	Topic	Koal Cave	Cueva Koal	
+Morrowind	Topic	Kogoruhn	Kogoruhn	
+Morrowind	Topic	kresh fiber	fibra de kresh	
+Morrowind	Topic	kwama	kwama	
+Morrowind	Topic	kwama cuttle	saliva de kwama	
+Morrowind	Topic	kwama egg	huevo de kwama	
+Morrowind	Topic	kwama forager	explorador kwama	
+Morrowind	Topic	kwama queen	reina kwama	
+Morrowind	Topic	kwama warrior	guerrero kwama	
+Morrowind	Topic	kwama worker	obrero kwama	
+Morrowind	Topic	Kynareth	Kynareth	
+Morrowind	Topic	lady in distress	dama en apuros	
+Morrowind	Topic	Lake Amaya	Lago Amaya	
+Morrowind	Topic	lame corprus	tullido corprus	
+Morrowind	Topic	land deed	escritura	
+Morrowind	Topic	large bipedal predators	grandes depredadores bípedos	
+Morrowind	Topic	Larrius Varro	Larrius Varro	
+Morrowind	Topic	Last Living Dwarf	Ultimo enano Vivo	
+Morrowind	Topic	latest rumors	últimos rumores	
+Morrowind	Topic	law	ley	
+Morrowind	Topic	law in Morrowind	ley en Morrowind	
+Morrowind	Topic	lay healers	sanadores seglares	
+Morrowind	Topic	lay member	miembro seglar	
+Morrowind	Topic	lay servant	sirviente seglar	
+Morrowind	Topic	leaflet	folleto	
+Morrowind	Topic	leave immediately	vas inmediatamente	
+Morrowind	Topic	leave Vivec City	dejar la Ciudad de Vivec	
+Morrowind	Topic	lesser saints	santos menores	
+Morrowind	Topic	Lette	Lette	
+Morrowind	Topic	Library of Vivec	Biblioteca de Vivec	
+Morrowind	Topic	life as a trader	vida como mercader	
+Morrowind	Topic	lifeless one	el sin vida	
+Morrowind	Topic	light armor	armadura ligera	
+Morrowind	Topic	light armor styles	estilos de armadura ligera	
+Morrowind	Topic	limitations to our power	limitaciones de nuestro poder	
+Morrowind	Topic	line of work	línea de trabajo	
+Morrowind	Topic	Linus Iulus	Linus Iulus	
+Morrowind	Topic	Lirielle Stoine	Lirielle Stoine	
+Morrowind	Topic	literacy	alfabetización	
+Morrowind	Topic	little advice	pequeño consejo	
+Morrowind	Topic	little secret	pequeño secreto	
+Morrowind	Topic	little story	pequeña historia	
+Morrowind	Topic	little suggestion	pequeña sugerencia	
+Morrowind	Topic	Llethri Manor	Feudo Llethri	
+Morrowind	Topic	Llevule Andrano	Llevule Andrano	
+Morrowind	Topic	Llovyn Andus	Llovyn Andus	
+Morrowind	Topic	Llunela Hleran	Llunela Hleran	
+Morrowind	Topic	local brews	brebajes locales	
+Morrowind	Topic	lockpicks	ganzúas	
+Morrowind	Topic	long blade	espada de hoja larga	
+Morrowind	Topic	long blades	espadas largas	
+Morrowind	Topic	long bow	arco largo	
+Morrowind	Topic	longsword	espada larga	
+Morrowind	Topic	Lorbumol gro-Aglakh	Lorbumol gro-Aglakh	
+Morrowind	Topic	Lord Irarak	Lord Irarak	
+Morrowind	Topic	Lord's friendship	amistad del Lord	
+Morrowind	Topic	Lord's Mail	Cota de malla del señor	
+Morrowind	Topic	Lost Kogoruhn	Kogoruhn Perdido	
+Morrowind	Topic	lost prophecies	profecías perdidas	
+Morrowind	Topic	love letter	carta de amor	
+Morrowind	Topic	lover feels	sentimientos del amante	
+Morrowind	Topic	Lucan's shipment	cargamento de Lucan	
+Morrowind	Topic	luck	suerte	
+Morrowind	Topic	Lugrub gro-Ogdum	Lugrub gro-Ogdum	
+Morrowind	Topic	luminous russula	russula luminosa	
+Morrowind	Topic	Maar Gan	Maar Gan	
+Morrowind	Topic	mabrigash	mabrigash	
+Morrowind	Topic	mace	maza	
+Morrowind	Topic	mad hermit	ermitaño loco	
+Morrowind	Topic	made invisible	hecho invisible	
+Morrowind	Topic	Madstone	Piedra Insana	
+Morrowind	Topic	Madura Seran	Madura Seran	
+Morrowind	Topic	Maelkashishi	Maelkashishi	
+Morrowind	Topic	mage disciplines	disciplinas de mago	
+Morrowind	Topic	Mages Guild	Gremio de Magos	
+Morrowind	Topic	Mages Guild monopoly	monopolio del Gremio de Magos	
+Morrowind	Topic	magicka	magicka	
+Morrowind	Topic	Magister	archimagíster	
+Morrowind	Topic	maiden's token	símbolo de la doncella	
+Morrowind	Topic	make amends	expiar	
+Morrowind	Topic	make it safe	hacerlo seguro	
+Morrowind	Topic	make your submission	ríndete	
+Morrowind	Topic	making a deal	hacer un trato	
+Morrowind	Topic	Mallapi	Mallapi	
+Morrowind	Topic	Manat Varnan-Adda	Manat Varnan-Adda	
+Morrowind	Topic	Manilian Scerius	Manilian Scerius	
+Morrowind	Topic	Mara	Mara	
+Morrowind	Topic	marksman	tirador	
+Morrowind	Topic	marksman weapons	armas de tirador	
+Morrowind	Topic	marshmerrow	pantanera	
+Morrowind	Topic	Marsus Tullius	Marsus Tullius	
+Morrowind	Topic	Marsus Tullius' hides	pieles de Marsus Tullius	
+Morrowind	Topic	martial arts	artes marciales	
+Morrowind	Topic	Mask of Vivec	Máscara de Vivec	
+Morrowind	Topic	Masque of Clavicus Vile	Máscara de Clavicus Vile	
+Morrowind	Topic	Master Aryon	maestro Aryon	
+Morrowind	Topic	Master Barelo	maestro Barelo	
+Morrowind	Topic	Master Neloth	maestro Neloth	
+Morrowind	Topic	master thief	ladrón maestro	
+Morrowind	Topic	material and craft	material y manufactura	
+Morrowind	Topic	material gains	bienes materiales	
+Morrowind	Topic	Mathis Dalobar	Mathis Dalobar	
+Morrowind	Topic	Mathyn Bemis	Mathyn Bemis	
+Morrowind	Topic	Maurrie and Nelos	Maurrie y Nelos	
+Morrowind	Topic	Maurrie Aurmine	Maurrie Aurmine	
+Morrowind	Topic	Maurrie's glove	guante de Maurrie	
+Morrowind	Topic	Maurrie's jewels	joyas de Maurrie	
+Morrowind	Topic	Mavon Drenim	Mavon Drenim	
+Morrowind	Topic	mazte	mazte	
+Morrowind	Topic	medium armor	armadura media	
+Morrowind	Topic	medium armor styles	estilos de armadura media	
+Morrowind	Topic	meet the archcanon	reunirte con el canónigo	
+Morrowind	Topic	Mehra Drora	Mehra Drora	
+Morrowind	Topic	Mehra Milo	Mehra Milo	
+Morrowind	Topic	Mehrunes Dagon	Mehrunes Dagon	
+Morrowind	Topic	Menelras	Menelras	
+Morrowind	Topic	Meow	Miau	
+Morrowind	Topic	mercantile	mercantil	
+Morrowind	Topic	mercantile skills	habilidades mercantiles	
+Morrowind	Topic	mercenaries	mercenarios	
+Morrowind	Topic	Merta	Merta	
+Morrowind	Topic	Miner Arobar	Miner Arobar	
+Morrowind	Topic	mineral products	productos minerales	
+Morrowind	Topic	Ministry of Truth	Ministerio de la Verdad	
+Morrowind	Topic	missing silver bowl	cuenco de plata perdido	
+Morrowind	Topic	Mistress Dratha	maestra Dratha	
+Morrowind	Topic	Mistress Therana	maestra Therana	
+Morrowind	Topic	Molag Amur	Molag Amur	
+Morrowind	Topic	Molag Mar	Molag Mar	
+Morrowind	Topic	moon sugar	azúcar lunar	
+Morrowind	Topic	Moon-and-Star	Luna-y-Estrella	
+Morrowind	Topic	Morag Tong	Morag Tong	
+Morrowind	Topic	More Ashlander raids	Mas Asaltos ashlander	
+Morrowind	Topic	More Blight Storms	Más Tormentas de Plaga	
+Morrowind	Topic	Moroni Uvelas	Moroni Uvelas	
+Morrowind	Topic	Morrowind	Morrowind	
+Morrowind	Topic	Morrowind cultures	culturas de Morrowind	
+Morrowind	Topic	Morrowind history	historia de Morrowind	
+Morrowind	Topic	Morrowind lore	tradiciones de Morrowind	
+Morrowind	Topic	Morrowind's economy	economía de Morrowind	
+Morrowind	Topic	Morrowind's neighbors	vecinos de Morrowind	
+Morrowind	Topic	Mortar and Pestle	Maja y Mortero	
+Morrowind	Topic	Morvayn Manor	Feudo Morvayn	
+Morrowind	Topic	Mossanon	Mossanon	
+Morrowind	Topic	mother's heart	corazón de madre	
+Morrowind	Topic	Mount Kand	Monte Kand	
+Morrowind	Topic	mounts	monturas	
+Morrowind	Topic	Mouth	vocal	
+Morrowind	Topic	mouth of the cave	boca de la cueva	
+Morrowind	Topic	moving corpses	cadáveres que se mueven	
+Morrowind	Topic	Movis Darys	Movis Darys	
+Morrowind	Topic	much to do	mucho por hacer	
+Morrowind	Topic	muck	cieno	
+Morrowind	Topic	Mudan-Mul Egg Mine	Mina de Huevos Mudan-Mul	
+Morrowind	Topic	Mudcrab	Cangrejo de Fango	
+Morrowind	Topic	muddled	embarullado	
+Morrowind	Topic	multiplayer	multijugador	
+Morrowind	Topic	murder Nerevar	asesino de Nerevar	
+Morrowind	Topic	murder of Processus Vitellius	asesinato de Processus Vitellius	
+Morrowind	Topic	murderer's description	descripción del asesino	
+Morrowind	Topic	murderous outlaws	forajidos homicidas	
+Morrowind	Topic	Murudius Flaeus	Murudius Flaeus	
+Morrowind	Topic	mushrooms	hongos	
+Morrowind	Topic	must get home	debo llegar a casa	
+Morrowind	Topic	my bridegroom	mi prometido	
+Morrowind	Topic	my friend	mi amigo	
+Morrowind	Topic	my glove	mi guante	
+Morrowind	Topic	my gulakhans	mis gulakhans	
+Morrowind	Topic	my imprisonment	mi reclusión	
+Morrowind	Topic	My judgement	Mi decisión	
+Morrowind	Topic	my library	mi biblioteca	
+Morrowind	Topic	my locket	mi dije	
+Morrowind	Topic	my race	mi raza	
+Morrowind	Topic	my story	mi historia	
+Morrowind	Topic	my trade	mi oficio	
+Morrowind	Topic	Mystery of the Dwarves	Misterio de los enanos	
+Morrowind	Topic	mysticism	misticismo	
+Morrowind	Topic	mysticism potions	pociones místicas	
+Morrowind	Topic	mysticism spells	hechizos místicos	
+Morrowind	Topic	mythopoeic enchantments	encantamientos creadores de mitos	
+Morrowind	Topic	n'wah must die	n'wah debe morir	
+Morrowind	Topic	Nads Tharen	Nads Tharen	
+Morrowind	Topic	naked liches	liches desnudos	
+Morrowind	Topic	Nalcarya of White Haven	Nalcarya de Puerto Blanco	
+Morrowind	Topic	Nalvilie Saren	Nalvilie Saren	
+Morrowind	Topic	Nalvyna Sarinith	Nalvyna Sarinith	
+Morrowind	Topic	name is unimportant	nombre es irrelevante	
+Morrowind	Topic	name you Nerevarine	nombrarte Nerevarine	
+Morrowind	Topic	naming the Nerevarine	nombrar al Nerevarine	
+Morrowind	Topic	native creatures	criaturas nativas	
+Morrowind	Topic	native Dunmer culture	cultura dunmer nativa	
+Morrowind	Topic	Nchuleft	Nchuleft	
+Morrowind	Topic	Nchuleftingth	Nchuleftingth	
+Morrowind	Topic	Nchurdamz	Nchurdamz	
+Morrowind	Topic	necromancers	nigromantes	
+Morrowind	Topic	necromancy	necromancia	
+Morrowind	Topic	Nedhelas	Nedhelas	
+Morrowind	Topic	need	necesidad	
+Morrowind	Topic	need wives	necesitan esposas	
+Morrowind	Topic	Nelos Onmar	Nelos Onmar	
+Morrowind	Topic	Neloth	Neloth	
+Morrowind	Topic	Nels Llendo	Nels Llendo	
+Morrowind	Topic	Nerano Ancestral Tomb	Tumba Ancestral Nerano	
+Morrowind	Topic	Nerano Manor	Feudo Nerano	
+Morrowind	Topic	Nerer Beneran	Nerer Beneran	
+Morrowind	Topic	Nerevar	Nerevar	
+Morrowind	Topic	Nerevarine	Nerevarine	
+Morrowind	Topic	Nerevarine cult	culto Nerevarine	
+Morrowind	Topic	Nerevarine prophecies	profecías Nerevarine	
+Morrowind	Topic	netch leather	cuero de netch	
+Morrowind	Topic	Nevena Ules	Nevena Ules	
+Morrowind	Topic	new clothes	ropas nuevas	
+Morrowind	Topic	new friend	nuevo amigo	
+Morrowind	Topic	new play	nueva obra	
+Morrowind	Topic	New-Shoes Bragor	Bragor Zapatos-Nuevos	
+Morrowind	Topic	news	noticias	
+Morrowind	Topic	nice present	bonito regalo	
+Morrowind	Topic	Nine Divines	Nueve Divinos	
+Morrowind	Topic	Nine-Toes	Nueve-Dedos	
+Morrowind	Topic	nix-hound	Sabueso nix	
+Morrowind	Topic	Nord	Nórdico	
+Morrowind	Topic	Nord neighbors	vecinos nórdicos	
+Morrowind	Topic	Nord woman	Mujer nórdica	
+Morrowind	Topic	Nordic	acero nórdico	
+Morrowind	Topic	Nords	Nórdicos	
+Morrowind	Topic	Not his real name	No es su nombre real	
+Morrowind	Topic	not the one	no era yo	
+Morrowind	Topic	note from Bashuk	nota de Bashuk	
+Morrowind	Topic	note from Bugrol	nota de Bugrol	
+Morrowind	Topic	Note From Ernil	Nota De Ernil	
+Morrowind	Topic	note from Nelos	nota de Nelos	
+Morrowind	Topic	nothing could be better	nada podría ir mejor	
+Morrowind	Topic	nothing left	nada más	
+Morrowind	Topic	nudity	desnudez	
+Morrowind	Topic	Odai	Odai	
+Morrowind	Topic	Odaishah Yasalmibaal	Odaishah Yasalmibaal	
+Morrowind	Topic	Odirniran	Odirniran	
+Morrowind	Topic	ogrim	ogrim	
+Morrowind	Topic	Okur	Okur	
+Morrowind	Topic	Old Blue Fin	Viejo aleta azul	
+Morrowind	Topic	Ondres Nerano	Ondres Nerano	
+Morrowind	Topic	One destiny	Un destino	
+Morrowind	Topic	one thing further	una cosa más	
+Morrowind	Topic	opportunities	oportunidades	
+Morrowind	Topic	Optio Bologra	Optio Bologra	
+Morrowind	Topic	Oracle's Quests	Búsquedas del oráculo	
+Morrowind	Topic	Orc	Orco	
+Morrowind	Topic	Orcs at a Daedric ruin	Orcos en una ruina daédrica	
+Morrowind	Topic	Order of the Watch	Orden de los Vigías	
+Morrowind	Topic	Orders	Órdenes	
+Morrowind	Topic	Ordinators	ordenanzas	
+Morrowind	Topic	Ordinators have failed	ordenanzas han fallado	
+Morrowind	Topic	Oreyn Bearclaw	Oreyn Garra-de-Oso	
+Morrowind	Topic	Oritius Maro	Oritius Maro	
+Morrowind	Topic	Orphan of Arnesia	Huérfano de Arnesia	
+Morrowind	Topic	Orvas Dren	Orvas Dren	
+Morrowind	Topic	other cults	otros cultos	
+Morrowind	Topic	other mysticism spells	otros hechizos místicos	
+Morrowind	Topic	Ouada Samsi	Ouada Samsi	
+Morrowind	Topic	our business	nuestro asunto	
+Morrowind	Topic	our collection	nuestra colección	
+Morrowind	Topic	our dark powers	nuestros poderes oscuros	
+Morrowind	Topic	our enemy	nuestro enemigo	
+Morrowind	Topic	outlander	forastero	
+Morrowind	Topic	overdue payment	pago atrasado	
+Morrowind	Topic	pack of nix-hounds	jauría de sabuesos nix	
+Morrowind	Topic	Padomaic Ocean	Océano Padomaico	
+Morrowind	Topic	Palace of Vivec	Palacio de Vivec	
+Morrowind	Topic	pants	pantalones	
+Morrowind	Topic	parting words	palabras de despedida	
+Morrowind	Topic	pass the test	pasar la prueba	
+Morrowind	Topic	patron	patrón	
+Morrowind	Topic	Peace in Black Marsh	Paz en el Pantano Negro	
+Morrowind	Topic	peace-loving Erabenimsun	pacíficos Erabenimsun	
+Morrowind	Topic	Peakstar	Estrella de la Cumbre	
+Morrowind	Topic	pearl	perla	
+Morrowind	Topic	Pelagiad	Pelagiad	
+Morrowind	Topic	Pemenie the trader	Pemenie la mercader	
+Morrowind	Topic	people cannot read	gente no sabe leer	
+Morrowind	Topic	people of Morrowind	gente de Morrowind	
+Morrowind	Topic	persecute the Dissident Priests	perseguir a los Sacerdotes Disidentes	
+Morrowind	Topic	persecuted by the Temple	perseguidos por el Templo	
+Morrowind	Topic	persecution of the Nerevarine	persecución del Nerevarine	
+Morrowind	Topic	personal vengeance	venganza personal	
+Morrowind	Topic	personality	personalidad	
+Morrowind	Topic	pilgrimage		Bethesda shipped the same single entry under the typo 'pligrimage', which 'peregrinaje' translates; topic_collisions reads this one as a second name for it (TOOLING 167)
+Morrowind	Topic	pilgrimages	peregrinaciones	
+Morrowind	Topic	pillow shipment	cargamento de almohadas	
+Morrowind	Topic	plan	plan	
+Morrowind	Topic	plan to serve me	planeas servirme	
+Morrowind	Topic	Player of the Game	Jugador del Juego	
+Morrowind	Topic	pligrimage	peregrinaje	
+Morrowind	Topic	plunder the dungeon	saquear la mazmorra	
+Morrowind	Topic	politics and religion	política y religión	
+Morrowind	Topic	poor old Emperor	pobre y viejo emperador	
+Morrowind	Topic	popular potions	pociones populares	
+Morrowind	Topic	popular scrolls	pergaminos populares	
+Morrowind	Topic	potion	poción	
+Morrowind	Topic	potion of Cure Common Disease	poción de Curar Enfermedad Común	
+Morrowind	Topic	potion recipe	fórmula de poción	
+Morrowind	Topic	potions	pociones	
+Morrowind	Topic	powers all vampires possess	poderes que todo vampiro posee	
+Morrowind	Topic	practice your skills	practicar tus habilidades	
+Morrowind	Topic	Prelude	Preludio	
+Morrowind	Topic	prepare for battle	prepararme para la batalla	
+Morrowind	Topic	present	regalo	
+Morrowind	Topic	preserve the peace	preservar la paz	
+Morrowind	Topic	pressing business	negocios acuciantes	
+Morrowind	Topic	price on your head	precio a tu cabeza	
+Morrowind	Topic	prices are a bit high	precios son un poco altos	
+Morrowind	Topic	private back entrance	entrada trasera privada	
+Morrowind	Topic	private quarters	aposentos privados	
+Morrowind	Topic	probes	sondas	
+Morrowind	Topic	Processus' Ring	Anillo de Processus	
+Morrowind	Topic	profane tools	herramientas profanas	
+Morrowind	Topic	Progress of Truth	El Progreso de la Verdad	
+Morrowind	Topic	promoted to Operative	ascendido a Operativo	
+Morrowind	Topic	proof	pruebas	
+Morrowind	Topic	proper authorization	autorización apropiada	
+Morrowind	Topic	proposition	propuesta	
+Morrowind	Topic	Protector of Morrowind	protector de Morrowind	
+Morrowind	Topic	provide comfort	proporcionan comodidad	
+Morrowind	Topic	Pudai Egg Mine	Mina de Huevos Pudai	
+Morrowind	Topic	punabi	punabi	
+Morrowind	Topic	punishment	castigo	
+Morrowind	Topic	Puzzle Canal	Canal Puzle	
+Morrowind	Topic	Quarra	Quarra	
+Morrowind	Topic	Quarra Blood Potion	Poción de Sangre Quarra	
+Morrowind	Topic	questions	preguntas	
+Morrowind	Topic	Ra'Gruzgob	Ra'Gruzgob	
+Morrowind	Topic	Rabinna	Rabinna	
+Morrowind	Topic	racer plumes	plumas de riscazor	
+Morrowind	Topic	races	razas	
+Morrowind	Topic	Ragash gra-Shuzgub	Ragash gra-Shuzgub	
+Morrowind	Topic	Ralen Hlaalo	Ralen Hlaalo	
+Morrowind	Topic	Ralen Tilvur	Ralen Tilvur	
+Morrowind	Topic	Ranabi	Ranabi	
+Morrowind	Topic	Rasha's shirts	camisas de Rasha	
+Morrowind	Topic	rat	rata	
+Morrowind	Topic	rat infestation	plaga de ratas	
+Morrowind	Topic	rat meat	carne de rata	
+Morrowind	Topic	Rattles	Traqueteo	
+Morrowind	Topic	raw ebony	ébano en bruto	
+Morrowind	Topic	raw glass	vidrio en bruto	
+Morrowind	Topic	raw materials	materias primas	
+Morrowind	Topic	Raynasa Rethan	Raynasa Rethan	
+Morrowind	Topic	rebuilding the Temple	reconstruir el Templo	
+Morrowind	Topic	Recall the Legions	Hacer volver a las Legiones	
+Morrowind	Topic	recalled	regreso a la Ciudad Imperial	
+Morrowind	Topic	recover some gold	recuperar algo de oro	
+Morrowind	Topic	recruit some miners	reclutar algunos mineros	
+Morrowind	Topic	Red Book of Riddles	Libro Rojo de las Adivinanzas	
+Morrowind	Topic	red lichen	liquen rojo	
+Morrowind	Topic	Red Mountain	Montaña Roja	
+Morrowind	Topic	Redas Tomb	Tumba Redas	
+Morrowind	Topic	Redguard	Guardia Rojo	
+Morrowind	Topic	Redoran Compound	Complejo Redoran	
+Morrowind	Topic	Redoran Cooking Secrets	Secretos de Cocina Redoran	
+Morrowind	Topic	Redoran councilors	consejeros Redoran	
+Morrowind	Topic	Redoran Hortator	adalid Redoran	
+Morrowind	Topic	Redoran Master Helm	Casco de maestro Redoran	
+Morrowind	Topic	Reeh-Jah	Reeh-Jah	
+Morrowind	Topic	regret this mistake	lamentar este error	
+Morrowind	Topic	Relam Arinith	Relam Arinith	
+Morrowind	Topic	Relmerea Saram	Relmerea Saram	
+Morrowind	Topic	Rels Tenim	Rels Tenim	
+Morrowind	Topic	remarkable hat	sombrero distinguido	
+Morrowind	Topic	remember being mortal	recuerdo ser mortal	
+Morrowind	Topic	Renda's Dower	Dote de Renda	
+Morrowind	Topic	rent and taxes	renta y tributos	
+Morrowind	Topic	Repeal of the War Tax	Anular el Impuesto de Guerra	
+Morrowind	Topic	Report to Caius Cosades	Informar a Caius Cosades	
+Morrowind	Topic	require aid	necesitas ayuda	
+Morrowind	Topic	Requirements	Requisitos	
+Morrowind	Topic	resin	resina	
+Morrowind	Topic	resist potions	pociones de resistencia	
+Morrowind	Topic	resist spells	hechizos de resistencia	
+Morrowind	Topic	respect House Hlaalu	respetar a la Casa Hlaalu	
+Morrowind	Topic	restoration	restauración	
+Morrowind	Topic	restoration spells	hechizos de restauración	
+Morrowind	Topic	Restore Health potions	pociones de Restaurar Salud	
+Morrowind	Topic	restore potions	pociones restauradoras	
+Morrowind	Topic	restore spells	hechizos restauradores	
+Morrowind	Topic	Retort	Retorta	
+Morrowind	Topic	return to Vivec	regreso a Vivec	
+Morrowind	Topic	return your favor	devolverte el favor	
+Morrowind	Topic	reward	gratificación	
+Morrowind	Topic	Reynel Uvirith	Reynel Uvirith	
+Morrowind	Topic	rid me of this unlife	librarme de esta no-vida	
+Morrowind	Topic	riddle	acertijo	
+Morrowind	Topic	Rimintil	Rimintil	
+Morrowind	Topic	ring	anillo	
+Morrowind	Topic	Ring in Darkness	Anillo en la Oscuridad	
+Morrowind	Topic	Ring of Equity	Anillo de Equidad	
+Morrowind	Topic	Ring of the Wind	Anillo del Viento	
+Morrowind	Topic	Rithleen	Rithleen	
+Morrowind	Topic	robbed me	mis pieles de guar	
+Morrowind	Topic	Rockjoint	Articulación de Piedra	
+Morrowind	Topic	Rogue Telvanni	Pícaros Telvanni	
+Morrowind	Topic	Rolasa Oren	Rolasa Oren	
+Morrowind	Topic	Rollie	Rollie	
+Morrowind	Topic	roobrush	zarzarrú	
+Morrowind	Topic	rope climbing	trepar cuerdas	
+Morrowind	Topic	Rothan Tomb	Tumba Rothan	
+Morrowind	Topic	Rotheran	Rotheran	
+Morrowind	Topic	Rovone Arvel	Rovone Arvel	
+Morrowind	Topic	ruby	rubí	
+Morrowind	Topic	Rufinus Alleius	Rufinus Alleius	
+Morrowind	Topic	rules	reglas	
+Morrowind	Topic	run of bad luck	racha de mala suerte	
+Morrowind	Topic	runaway slave	esclavo fugitivo	
+Morrowind	Topic	running an errand	hacer un recado	
+Morrowind	Topic	Ruran Stoine	Ruran Stoine	
+Morrowind	Topic	Rust Chancre	Chancro de herrumbre	
+Morrowind	Topic	S'Bakha	S'Bakha	
+Morrowind	Topic	saber	sable	
+Morrowind	Topic	Sadrith Mora	Sadrith Mora	
+Morrowind	Topic	safe place	lugar seguro	
+Morrowind	Topic	Saint Aralor	San Aralor	
+Morrowind	Topic	Saint Delyn	San Delyn	
+Morrowind	Topic	Saint Felms	San Felms	
+Morrowind	Topic	Saint Llothis	San Lhothis	
+Morrowind	Topic	Saint Meris	Santa Meris	
+Morrowind	Topic	Saint Nerevar	San Nerevar	
+Morrowind	Topic	Saint Olms	San Olms	
+Morrowind	Topic	Saint Rilms	Santa Rilms	
+Morrowind	Topic	Saint Roris	San Roris	
+Morrowind	Topic	Saint Seryn	Santa Seryn	
+Morrowind	Topic	Saint Veloth	San Veloth	
+Morrowind	Topic	saints	santos	
+Morrowind	Topic	saltrice	arroz salado	
+Morrowind	Topic	Salyn Sarethi	Salyn Sarethi	
+Morrowind	Topic	Sanctus Shrine	Santuario Sagrado	
+Morrowind	Topic	Sanguine Balanced Armor	Armadura media sanguínea	
+Morrowind	Topic	Sanguine Deep Biting	Mordisco Profundo sanguíneo	
+Morrowind	Topic	Sanguine Denial	Negativa sanguínea	
+Morrowind	Topic	Sanguine Enterprise	Iniciativa sanguínea	
+Morrowind	Topic	Sanguine Fleetness	Ligereza sanguínea	
+Morrowind	Topic	Sanguine Fluid Evasion	Evasión Fluida sanguínea	
+Morrowind	Topic	Sanguine Glib Speech	Discurso Locuaz sanguíneo	
+Morrowind	Topic	Sanguine Golden Wisdom	Saber Áureo sanguíneo	
+Morrowind	Topic	Sanguine Green Wisdom	Saber Verde sanguíneo	
+Morrowind	Topic	Sanguine Hewing	Tajo sanguíneo	
+Morrowind	Topic	Sanguine Horny Fist	Puño Córneo sanguíneo	
+Morrowind	Topic	Sanguine Impaling Thrust	Empalamiento sanguíneo	
+Morrowind	Topic	Sanguine Leaping	Salto sanguíneo	
+Morrowind	Topic	Sanguine Martial Craft	Artes Marciales sanguíneas	
+Morrowind	Topic	Sanguine Nimble Armor	Armadura Ligera sanguínea	
+Morrowind	Topic	Sanguine Red Wisdom	Saber Rojo sanguíneo	
+Morrowind	Topic	Sanguine Safekeeping	Custodia sanguínea	
+Morrowind	Topic	Sanguine Silver Wisdom	Saber Argénteo sanguíneo	
+Morrowind	Topic	Sanguine Smiting	Impacto sanguíneo	
+Morrowind	Topic	Sanguine Stalking	Acecho sanguíneo	
+Morrowind	Topic	Sanguine Stolid Armor	Armadura Impasible sanguínea	
+Morrowind	Topic	Sanguine Sublime Wisdom	Saber Sublime sanguíneo	
+Morrowind	Topic	Sanguine Sureflight	Tiro firme sanguíneo	
+Morrowind	Topic	Sanguine Swiftblade	Hoja Veloz sanguínea	
+Morrowind	Topic	Sanguine Transcendence	Saber Transcendente sanguíneo	
+Morrowind	Topic	Sanguine Transfiguring	Saber Transfigurante sanguíneo	
+Morrowind	Topic	Sanguine Unseen Wisdom	Saber Oculto sanguíneo	
+Morrowind	Topic	Saprius Entius	Saprius Entius	
+Morrowind	Topic	Sarano Tomb	Tumba Sarano	
+Morrowind	Topic	Sarayn Sadus	Sarayn Sadus	
+Morrowind	Topic	Sargon	Sargon	
+Morrowind	Topic	Sathasa Nerothren	Sathasa Nerothren	
+Morrowind	Topic	Savile Imayn	Savile Imayn	
+Morrowind	Topic	say that again	dilo otra vez	
+Morrowind	Topic	scales	escamas	
+Morrowind	Topic	Scamp	Bribón	
+Morrowind	Topic	Scamp skin	piel de Bribón	
+Morrowind	Topic	scathecraw	quemabuche	
+Morrowind	Topic	scrap metal	chatarra metálica	
+Morrowind	Topic	scrib	scrib	
+Morrowind	Topic	scrib jelly	jalea de scrib	
+Morrowind	Topic	scrib jerky	cecina de scrib	
+Morrowind	Topic	scroll	pergamino	
+Morrowind	Topic	sculptor	escultor	
+Morrowind	Topic	scuttle	scuttle	
+Morrowind	Topic	Sea of Ghosts	Mar de Fantasmas	
+Morrowind	Topic	sealed Daedric ruin	ruina daédrica sellada	
+Morrowind	Topic	sealed orders	órdenes selladas	
+Morrowind	Topic	sealed report	informe sellado	
+Morrowind	Topic	Second trial	Segunda prueba	
+Morrowind	Topic	secret order	orden secreta	
+Morrowind	Topic	security	seguridad	
+Morrowind	Topic	seen him get angry	visto enojarse	
+Morrowind	Topic	Seizing of the Erabenimsun	Agarre de los Erabenimsun	
+Morrowind	Topic	sensitive matters	asuntos delicados	
+Morrowind	Topic	Serpiginous dementia	Demencia serpiginosa	
+Morrowind	Topic	serve me	servirme	
+Morrowind	Topic	Services	Servicios	
+Morrowind	Topic	services and hospitality	servicios y hospitalidad	
+Morrowind	Topic	serving Great Houses	servir a Las Grandes Casas	
+Morrowind	Topic	setting the prices	fijando los precios	
+Morrowind	Topic	settlements in Morrowind	asentamientos en Morrowind	
+Morrowind	Topic	seven curses	siete maldiciones	
+Morrowind	Topic	Seven Graces	Siete Gracias	
+Morrowind	Topic	Seven trials	Siete pruebas	
+Morrowind	Topic	seven victims	siete víctimas	
+Morrowind	Topic	Seventh trial	Séptima prueba	
+Morrowind	Topic	Seyda Neen	Seyda Neen	
+Morrowind	Topic	Shal	Shal	
+Morrowind	Topic	shalk	shalk	
+Morrowind	Topic	shalk resin	resina de shalk	
+Morrowind	Topic	shame House Redoran	deshonrar a la Casa Redoran	
+Morrowind	Topic	share a care	compartir un querer	
+Morrowind	Topic	share a gift	compartir un regalo	
+Morrowind	Topic	Sharn gra-Muzgob	Sharn gra-Muzgob	
+Morrowind	Topic	shein	shein	
+Morrowind	Topic	Sheogorad	Sheogorad	
+Morrowind	Topic	Sheogorath	Sheogorath	
+Morrowind	Topic	shield potions	pociones de escudo	
+Morrowind	Topic	shields	escudos	
+Morrowind	Topic	shipment of ebony	cargamento de ébano	
+Morrowind	Topic	shirt and vest	camisa y chaleco	
+Morrowind	Topic	Shishi	Shishi	
+Morrowind	Topic	Shishi report	informe de Shishi	
+Morrowind	Topic	Shoes of St. Rilms	Zapatos de Santa Rilms	
+Morrowind	Topic	short blade	espada de hoja corta	
+Morrowind	Topic	short blades	espadas cortas	
+Morrowind	Topic	short bow	arco corto	
+Morrowind	Topic	shortsword	espada corta	
+Morrowind	Topic	Shrine of Boethiah	Santuario de Boethiah	
+Morrowind	Topic	shrine sergeant	sargento de santuario	
+Morrowind	Topic	shrines	santuarios	
+Morrowind	Topic	Shulk Egg Mine	Mina de Huevos Shulk	
+Morrowind	Topic	Shurdan-Raplay	Shurdan-Raplay	
+Morrowind	Topic	Shurinbaal	Shurinbaal	
+Morrowind	Topic	silly pilgrims	peregrinos bobos	
+Morrowind	Topic	silt strider	zancador de ciénagas	
+Morrowind	Topic	silt strider service	servicio de zancador de ciénagas	
+Morrowind	Topic	silver	plata	
+Morrowind	Topic	silver longsword	espada larga de plata	
+Morrowind	Topic	Silver Staff of Shaming	Bastón de Plata de la Deshonra	
+Morrowind	Topic	Sinyaramen	Sinyaramen	
+Morrowind	Topic	Sixth House	Sexta Casa	
+Morrowind	Topic	Sixth House base	base de la Sexta Casa	
+Morrowind	Topic	Sixth House cult	culto de la Sexta Casa	
+Morrowind	Topic	Sixth House references	referencias a la Sexta Casa	
+Morrowind	Topic	Sixth House servants	sirvientes de la Sexta Casa	
+Morrowind	Topic	Sixth trial	Sexta prueba	
+Morrowind	Topic	Sjoring Hard-Heart	Sjoring Corazón-de-Piedra	
+Morrowind	Topic	Sjorvar Horse-Mouth	Sjorvar Boca-de-Caballo	
+Morrowind	Topic	Skar	Skar	
+Morrowind	Topic	skeleton	esqueleto	
+Morrowind	Topic	skin of the pearl	cáscara de la perla	
+Morrowind	Topic	skooma	skooma	
+Morrowind	Topic	Skooma pipe	Pipa de skooma	
+Morrowind	Topic	Skull-Crusher	Rompecráneos	
+Morrowind	Topic	Skyrim	Skyrim	
+Morrowind	Topic	Skyrim Mission	Misión de Skyrim	
+Morrowind	Topic	slander	calumnia	
+Morrowind	Topic	slaughterfish	pez carnicero	
+Morrowind	Topic	slaughterfish bite	mordisco de pez carnicero	
+Morrowind	Topic	slave	esclavo	
+Morrowind	Topic	slave rebellion	rebelión de esclavos	
+Morrowind	Topic	slavehunters	caza-esclavos	
+Morrowind	Topic	slavery	esclavitud	
+Morrowind	Topic	slaves	esclavos	
+Morrowind	Topic	Sleeper attacks	ataques de Durmientes	
+Morrowind	Topic	Sleepers	Durmientes	
+Morrowind	Topic	Sload Soap	Jabón Sload	
+Morrowind	Topic	small predators	pequeños depredadores	
+Morrowind	Topic	smooth moves	movimientos suaves	
+Morrowind	Topic	Smuggling	Contrabando	
+Morrowind	Topic	smuggling raw ebony	contrabando de ébano en bruto	
+Morrowind	Topic	sneak	ocultación	
+Morrowind	Topic	sneak past	pasar sin ser visto	
+Morrowind	Topic	some notorious thieves	varios ladrones célebres	
+Morrowind	Topic	some presents	algunos regalos	
+Morrowind	Topic	someone in particular	alguien en particular	
+Morrowind	Topic	someone killed	alguien asesinado	
+Morrowind	Topic	something special	algo especial	
+Morrowind	Topic	Sondaale of Shimmerene	Sondaale de Shimmerene	
+Morrowind	Topic	Sorkvild the Raven	Sorkvild el Cuervo	
+Morrowind	Topic	Sosia's offer	oferta de Sosia	
+Morrowind	Topic	Sotha Sil	Sotha Sil	
+Morrowind	Topic	Sottilde	Sottilde	
+Morrowind	Topic	Soul sickness	enfermedad del Alma	
+Morrowind	Topic	South Wall	Muro Sur	
+Morrowind	Topic	Sovor Trandel	Sovor Trandel	
+Morrowind	Topic	spear	lanza	
+Morrowind	Topic	spears	lanzas	
+Morrowind	Topic	special duties	tareas especiales	
+Morrowind	Topic	specific place	lugar específico	
+Morrowind	Topic	Spectator	Espectador	
+Morrowind	Topic	speechcraft	dialogar	
+Morrowind	Topic	speed	velocidad	
+Morrowind	Topic	Spell Breaker	Rompehechizos	
+Morrowind	Topic	spell to Cure Disease	hechizo de Curar Enfermedad	
+Morrowind	Topic	spoken to Eraldil	hablado con Eraldil	
+Morrowind	Topic	spore pod	vaina de esporas	
+Morrowind	Topic	St. Delyn Canton	Cantón de San Delyn	
+Morrowind	Topic	St. Olms Canton	Cantón de San Olms	
+Morrowind	Topic	staff	bastón	
+Morrowind	Topic	Staff of Magnus	Bastón de Magnus	
+Morrowind	Topic	Staff of the Silver Dawn	Bastón del Alba de Plata	
+Morrowind	Topic	statue book	libro de estatuas	
+Morrowind	Topic	stealth disciplines	disciplinas de sigilo	
+Morrowind	Topic	steam centurion	centurión de vapor	
+Morrowind	Topic	steel	acero	
+Morrowind	Topic	Stendarr	Stendarr	
+Morrowind	Topic	Sterdecan's Farm	Granja de Sterdecan	
+Morrowind	Topic	stole all my goods	robaron todas mis mercancías	
+Morrowind	Topic	stolen reports	informes robados	
+Morrowind	Topic	stoneflower petals	pétalos de flor de piedra	
+Morrowind	Topic	storm atronach	atronach de tormenta	
+Morrowind	Topic	strange man	hombre extraño	
+Morrowind	Topic	strength	fuerza	
+Morrowind	Topic	strong souls	almas fuertes	
+Morrowind	Topic	stronghold	fortaleza	
+Morrowind	Topic	study for the priesthood	estudiar para el sacerdocio	
+Morrowind	Topic	Stupid slaves	Esclavos estúpidos	
+Morrowind	Topic	submit myself	me someto a tu voluntad	
+Morrowind	Topic	Sud	Sud	
+Morrowind	Topic	Sudanit mine	mina Sudanit	
+Morrowind	Topic	Sugar-Lips Habasi	Habasi Labios-de-Azúcar	
+Morrowind	Topic	suits of armor	armaduras completas	
+Morrowind	Topic	sujamma	sujamma	
+Morrowind	Topic	Sulipund	Sulipund	
+Morrowind	Topic	Summerset Isle	Isla Summerset	
+Morrowind	Topic	summoning spells	hechizos de invocación	
+Morrowind	Topic	support on the Council	respaldo en el Consejo	
+Morrowind	Topic	suppress the Apographa	suprimir el Apographa	
+Morrowind	Topic	Suran	Suran	
+Morrowind	Topic	Surane Leoriane	Surane Leoriane	
+Morrowind	Topic	surrender	rendición	
+Morrowind	Topic	Swamp Fever	Fiebre de pantano	
+Morrowind	Topic	taken by cultists	secuestrada por cultistas	
+Morrowind	Topic	taking Cloudcleaver	llevar la Partidora de Nubes	
+Morrowind	Topic	tales of your exploits	relatos de tus gestas	
+Morrowind	Topic	Talk	habla conmigo	
+Morrowind	Topic	talk me to death	hablarme hasta la muerte	
+Morrowind	Topic	talking mudcrab merchant	mercader cangrejo parlante	
+Morrowind	Topic	Talos	Talos	
+Morrowind	Topic	Talos Cult	Culto de Talos	
+Morrowind	Topic	tanto	tanto akaviriano	
+Morrowind	Topic	Tanusea Veloth	Tanusea Veloth	
+Morrowind	Topic	Tarvyn Faren	Tarvyn Faren	
+Morrowind	Topic	Tashpi Ashibael	Tashpi Ashibael	
+Morrowind	Topic	taunt the Daedra	mofarse de los daedra	
+Morrowind	Topic	taxes from Gnisis	impuestos de Gnisis	
+Morrowind	Topic	Tear	Tear	
+Morrowind	Topic	teeth of the wind	dientes del viento	
+Morrowind	Topic	Tel Aruhn	Tel Aruhn	
+Morrowind	Topic	Tel Branora	Tel Branora	
+Morrowind	Topic	Tel Fyr	Tel Fyr	
+Morrowind	Topic	Tel Mora	Tel Mora	
+Morrowind	Topic	Tel Vos	Tel Vos	
+Morrowind	Topic	Telvanni agents	agentes Telvanni	
+Morrowind	Topic	Telvanni bride	prometida Telvanni	
+Morrowind	Topic	Telvanni bug musk	almizcle de insectos Telvanni	
+Morrowind	Topic	Telvanni Compound	Complejo Telvanni	
+Morrowind	Topic	Telvanni Council Hall	Sala del Consejo Telvanni	
+Morrowind	Topic	Telvanni councilors	consejeros Telvanni	
+Morrowind	Topic	Telvanni Hortator	adalid Telvanni	
+Morrowind	Topic	Telvanni hospitality	hospitalidad Telvanni	
+Morrowind	Topic	Telvanni Mouths 	vocales Telvanni	
+Morrowind	Topic	Telvanni spy	espía Telvanni	
+Morrowind	Topic	Telvanni tower	torre Telvanni	
+Morrowind	Topic	Telvanni tower urban style	estilo urbano de torre Telvanni	
+Morrowind	Topic	Temple	Templo	
+Morrowind	Topic	Temple Compound	Complejo del Templo	
+Morrowind	Topic	Temple's doctrine	doctrina del Templo	
+Morrowind	Topic	Tenyeminwe	Tenyeminwe	
+Morrowind	Topic	terrible haunting	terrible aparición	
+Morrowind	Topic	the Blight	la Plaga	
+Morrowind	Topic	the choice I give you	la opción que te doy	
+Morrowind	Topic	the crime	el crimen	
+Morrowind	Topic	the Curse's Bane	el Castigo de la Maldición	
+Morrowind	Topic	the Dark Elven Curse	la Maldición de los elfos oscuros	
+Morrowind	Topic	the divine disease	la enfermedad divina	
+Morrowind	Topic	the dream is the door	el sueño es la puerta	
+Morrowind	Topic	the Dwemer	los dwemer	
+Morrowind	Topic	the Empire	Imperio	
+Morrowind	Topic	The Lost Prophecy	La Profecía Perdida	
+Morrowind	Topic	the moon-and-star	el luna-y-estrella	
+Morrowind	Topic	the rules	las reglas	
+Morrowind	Topic	The Seven Curses	Las Siete Maldiciones	
+Morrowind	Topic	the Seven Visions	las Siete Visiones	
+Morrowind	Topic	the star is the key	la estrella es la llave	
+Morrowind	Topic	the Stranger	el Extraño	
+Morrowind	Topic	theater troupe	compañía teatral	
+Morrowind	Topic	thefts and disappearances	robos y desapariciones	
+Morrowind	Topic	Theldyn Virith	Theldyn Virith	
+Morrowind	Topic	Thelsa Dral	Thelsa Dral	
+Morrowind	Topic	theories	teorías	
+Morrowind	Topic	Therana	Therana	
+Morrowind	Topic	Thieves Guild	Gremio de Ladrones	
+Morrowind	Topic	Thieves Guild bosses	jefes del Gremio de Ladrones	
+Morrowind	Topic	Thieves Guild job	trabajo del Gremio de Ladrones	
+Morrowind	Topic	thieving Ashlanders	Ashlanders robando	
+Morrowind	Topic	Third trial	Tercera prueba	
+Morrowind	Topic	thoughtful gift	regalo adecuado	
+Morrowind	Topic	three main cultures	tres culturas principales	
+Morrowind	Topic	three questions	tres preguntas	
+Morrowind	Topic	throwing knife	cuchillo arrojadizo	
+Morrowind	Topic	throwing star	estrella arrojadiza	
+Morrowind	Topic	Tiber Septim	Tiber Septim	
+Morrowind	Topic	tip	propina	
+Morrowind	Topic	Tiram Gadar	Tiram Gadar	
+Morrowind	Topic	Tirer Belvayn	Tirer Belvayn	
+Morrowind	Topic	to be a god	ser un dios	
+Morrowind	Topic	to serve	servir	
+Morrowind	Topic	tokens	símbolos	
+Morrowind	Topic	Tongue-Toad	Lengua-de-Sapo	
+Morrowind	Topic	Toris Saren	Toris Saren	
+Morrowind	Topic	toxic potions	pociones tóxicas	
+Morrowind	Topic	trade goods wanted	mercancías comerciales queridas	
+Morrowind	Topic	trader	mercader	
+Morrowind	Topic	Training	Entrenamiento	
+Morrowind	Topic	trama root	raíz de trama	
+Morrowind	Topic	transport spells	hechizos de transporte	
+Morrowind	Topic	trap door	trampilla	
+Morrowind	Topic	travel together	viajar juntos	
+Morrowind	Topic	Trebonius	Trebonius	
+Morrowind	Topic	Tribe Unmourned	Tribu no Compungida	
+Morrowind	Topic	Tribunal	Tribunal	
+Morrowind	Topic	Tribunal fight Dagoth Ur	Tribunal lucha contra Dagoth Ur	
+Morrowind	Topic	Tribunal Temple	Templo del Tribunal	
+Morrowind	Topic	trouble with bandits	problema con bandidos	
+Morrowind	Topic	Troubles for House Hlaalu	Problemas para la Casa Hlaalu	
+Morrowind	Topic	Troubles for House Redoran	Problemas para la Casa Redoran	
+Morrowind	Topic	Troubles for House Telvanni	Problemas para la Casa Telvanni	
+Morrowind	Topic	troublesome fools	tontos problemáticos	
+Morrowind	Topic	troubling times	tiempos inquietantes	
+Morrowind	Topic	true and good friend	verdadero y buen amigo	
+Morrowind	Topic	Twin Lamps	Lámparas Gemelas	
+Morrowind	Topic	Tyermaillin	Tyermaillin	
+Morrowind	Topic	Ulath-Pal	Ulath-Pal	
+Morrowind	Topic	Uleni Heleran	Uleni Heleran	
+Morrowind	Topic	ultimatum	ultimátum	
+Morrowind	Topic	Ulyne Henim	Ulyne Henim	
+Morrowind	Topic	unarmored	desprotegido	
+Morrowind	Topic	undead creatures	criaturas no-muertas	
+Morrowind	Topic	understand nothing	no entienden nada	
+Morrowind	Topic	underworks	planta subterránea	
+Morrowind	Topic	unholy ritual	ritual impío	
+Morrowind	Topic	unique dwemer artifact	artefacto dwemer único	
+Morrowind	Topic	Unrest in Cyrodiil City	Intranquilidad en Cyrodiil	
+Morrowind	Topic	unsanctioned training	entrenamiento no autorizado	
+Morrowind	Topic	Uriel Septim	Uriel Septim	
+Morrowind	Topic	Urjorad	Urjorad	
+Morrowind	Topic	Urshilaku	Urshilaku	
+Morrowind	Topic	Urshilaku burial caverns	cavernas mortuorias Urshilaku	
+Morrowind	Topic	Urshilaku camp	campamento Urshilaku	
+Morrowind	Topic	Urshilaku Nerevarine	Nerevarine Urshilaku	
+Morrowind	Topic	use to me	útil para mí	
+Morrowind	Topic	using enchantments	usando encantamientos	
+Morrowind	Topic	Uupse Fyr	Uupse Fyr	
+Morrowind	Topic	Valenwood	Bosque de Valen	
+Morrowind	Topic	Valley of the Wind	Valle del Viento	
+Morrowind	Topic	Vampire dust	cenizas de vampiro	
+Morrowind	Topic	vampire hunter	cazavampiros	
+Morrowind	Topic	vampires	vampiros	
+Morrowind	Topic	Vampires of Vvardenfell	Vampiros de Vvardenfell	
+Morrowind	Topic	vampirism	vampirismo	
+Morrowind	Topic	vampirism cure	cura del vampirismo	
+Morrowind	Topic	Vanjirra	Vanjirra	
+Morrowind	Topic	Varus Vantinius	Varus Vantinius	
+Morrowind	Topic	Varvur Sarethi	Varvur Sarethi	
+Morrowind	Topic	Varyon family	familia Varyon	
+Morrowind	Topic	Vas	ruinas de Vas	
+Morrowind	Topic	Vassir Didanat Mine	Mina Vassir Didanat	
+Morrowind	Topic	Vedam Dren	Vedam Dren	
+Morrowind	Topic	vegetable products	productos vegetales	
+Morrowind	Topic	Velanda Omani	Velanda Omani	
+Morrowind	Topic	Velfred the Outlaw	Velfred el Forajido	
+Morrowind	Topic	Venim Manor	Feudo Venim	
+Morrowind	Topic	Verethi Gang	Banda Verethi	
+Morrowind	Topic	VERY special friend	amigo MUY especial	
+Morrowind	Topic	Vilandon	Vilandon	
+Morrowind	Topic	Vintage Brandy	Brandy Añejo	
+Morrowind	Topic	violet coprinus	coprinus violeta	
+Morrowind	Topic	vision of Azura	visión de Azura	
+Morrowind	Topic	visit anyone	visitar a alguien	
+Morrowind	Topic	visiting an Ashlander camp	visites un campamento ashlander	
+Morrowind	Topic	Vivec	Vivec	
+Morrowind	Topic	Vodunius Nuccius	Vodunius Nuccius	
+Morrowind	Topic	void salts	sales vacuas	
+Morrowind	Topic	Vorar Helas	Vorar Helas	
+Morrowind	Topic	Vorar's moon sugar	azúcar lunar de Vorar	
+Morrowind	Topic	Vos	Vos	
+Morrowind	Topic	vulnerability	vulnerabilidad	
+Morrowind	Topic	Vvardenfell	Vvardenfell	
+Morrowind	Topic	Vvardenfell District	Distrito de Vvardenfell	
+Morrowind	Topic	wakizashi	wakizashi	
+Morrowind	Topic	want to be ashkhan	quiero ser ashkhan	
+Morrowind	Topic	wanted to know	quería saber	
+Morrowind	Topic	war axe	hacha de guerra	
+Morrowind	Topic	War Leader	jefe de guerra	
+Morrowind	Topic	War of the First Council	Guerra del Primer Consejo	
+Morrowind	Topic	war on the Nerevarine	guerra al Nerevarine	
+Morrowind	Topic	war-loving Erabenimsun	belicosos Erabenimsun	
+Morrowind	Topic	Warden	alcaide	
+Morrowind	Topic	warhammer	martillo de guerra	
+Morrowind	Topic	Warlock's Ring	Anillo del brujo	
+Morrowind	Topic	watched by Ordinators	vigilada por ordenanzas	
+Morrowind	Topic	water creatures	criaturas acuáticas	
+Morrowind	Topic	way to escape	modo de escapar	
+Morrowind	Topic	we have survived	hemos sobrevivido	
+Morrowind	Topic	We see you	Te vemos	
+Morrowind	Topic	weapon repair	reparar arma	
+Morrowind	Topic	weapon types	tipos de armas	
+Morrowind	Topic	weresharks	hombres tiburón	
+Morrowind	Topic	West Gash	Cuchilla del Oeste	
+Morrowind	Topic	what Manirai says	lo que diga Manirai	
+Morrowind	Topic	what you've learned	lo que has aprendido	
+Morrowind	Topic	where is Dagoth Ur	dónde está Dagoth Ur	
+Morrowind	Topic	white guar	guar blanco	
+Morrowind	Topic	who are you	quién eres tú	
+Morrowind	Topic	who can help	quién puede ayudar	
+Morrowind	Topic	who to talk to	con quién hablar	
+Morrowind	Topic	wickwheat	trigo de mecha	
+Morrowind	Topic	Widow Vabdas	viuda Vabdas	
+Morrowind	Topic	Widowmaker	Enviudadora	
+Morrowind	Topic	wife of Divayth Fyr	esposa de Divayth Fyr	
+Morrowind	Topic	wild nix hounds	sabuesos nix salvajes	
+Morrowind	Topic	will not submit	claudicar	
+Morrowind	Topic	willow anther	antera de sauce	
+Morrowind	Topic	willpower	fuerza de voluntad	
+Morrowind	Topic	winged twilight	penumbra alada	
+Morrowind	Topic	wisdom guides me	sabiduría me guía	
+Morrowind	Topic	Witbane	Atontamiento	
+Morrowind	Topic	witch nearby	bruja cerca	
+Morrowind	Topic	Wither	Marchitamiento	
+Morrowind	Topic	Withershins	A contrapelo	
+Morrowind	Topic	witnesses	testigos	
+Morrowind	Topic	wizard spells	hechizos de mago	
+Morrowind	Topic	Wizard's Staff	Bastón de mago	
+Morrowind	Topic	woman with a dagger	mujer dunmer con una daga	
+Morrowind	Topic	work	trabajo	
+Morrowind	Topic	worn armor	armadura estropeada	
+Morrowind	Topic	worn weapons	armas deterioradas	
+Morrowind	Topic	worthy enough	bastante digno	
+Morrowind	Topic	wraith	aparición	
+Morrowind	Topic	Wraithguard's powers	poderes del Guardamano Espectral	
+Morrowind	Topic	Writ	mandato	
+Morrowind	Topic	Wulf	Wulf	
+Morrowind	Topic	Yagrum Bagarn	Yagrum Bagarn	
+Morrowind	Topic	Yakin	Yakin	
+Morrowind	Topic	Yellow Tick	Garrapata Amarilla	
+Morrowind	Topic	yield	rendirse	
+Morrowind	Topic	Yngling Half-Troll	Yngling Medio-Troll	
+Morrowind	Topic	Yngling Manor	Feudo Yngling	
+Morrowind	Topic	your plan	tu plan	
+Morrowind	Topic	Zainab	Zainab	
+Morrowind	Topic	Zainab camp	campamento Zainab	
+Morrowind	Topic	Zainab Nerevarine	Nerevarine Zainab	
+Morrowind	Topic	Zallay Subaddamael	Zallay Subaddamael	
+Morrowind	Topic	Zenithar	Zenithar	
+Tribunal	Journal		HH_BuriedTreaClaro	id mangled by a "sure" -> "claro" replace; the English is HH_BuriedTreasure, so the record never fires (STATUS deferred)
+Tribunal	Journal		HH_SunkenTreaClaro	id mangled by a "sure" -> "claro" replace; the English is HH_SunkenTreasure, so the record never fires (STATUS deferred)
+Tribunal	Topic		proteger a Barenziah	unpaired by the seed: decide by reading both topics
+Tribunal	Topic		Sacerdotes Disidentes	unpaired by the seed: decide by reading both topics
+Tribunal	Topic		Servicios	unpaired by the seed: decide by reading both topics
+Tribunal	Topic	adamantium armor	armadura de adamantio	
+Tribunal	Topic	adamantium ore	mineral de adamantio	
+Tribunal	Topic	add fire	añadir fuego	
+Tribunal	Topic	Advancement	Avance	
+Tribunal	Topic	Ahnia	Ahnia	
+Tribunal	Topic	Ald Daedroth		no Spanish record of its own; the translation carries the id in Morrowind
+Tribunal	Topic	all the problems out there	todos los problemas de ahí fuera	
+Tribunal	Topic	Almalexia	Almalexia	
+Tribunal	Topic	Altmer trainers	entrenadores altmer	
+Tribunal	Topic	anonymous writer	escritor anónimo	
+Tribunal	Topic	Antecedents of Dwemer Law		no Spanish record of its own
+Tribunal	Topic	Apelles Matius	Apelles Matius	
+Tribunal	Topic	Arnsa Thendas	Arnsa Thendas	
+Tribunal	Topic	Asciene Rane	Asciene Rane	
+Tribunal	Topic	Ashstorms in Mournhold	Tormentas de Ceniza en Mournhold	
+Tribunal	Topic	assassin would attack	asesino podía atacar	
+Tribunal	Topic	assist	asistir	
+Tribunal	Topic	Athyn Llethan	Athyn Llethan	
+Tribunal	Topic	Auriel's Bow	Arco de Auriel	
+Tribunal	Topic	Auriel's Shield	Escudo de Auriel	
+Tribunal	Topic	author	autor	
+Tribunal	Topic	available for hire	disponible para alquilar	
+Tribunal	Topic	back for another round	vuelves por otra ronda	
+Tribunal	Topic	Background	Trasfondo	
+Tribunal	Topic	Barenziah	Barenziah	
+Tribunal	Topic	Barilzar's Mazed Band	Sortija laberíntica de Barilzar	
+Tribunal	Topic	become an adventurer	ser un aventurero	
+Tribunal	Topic	Bedal Alen	Bedal Alen	
+Tribunal	Topic	Beds	Camas	
+Tribunal	Topic	beliefs	creencias	
+Tribunal	Topic	Bels Uvenim	Bels Uvenim	
+Tribunal	Topic	biography	biografía	
+Tribunal	Topic	BiPolar Blade	Espada bipolar	
+Tribunal	Topic	bit of misinformation	pequeña falta de información	
+Tribunal	Topic	Black Dart Gang	Pandilla del Dardo Negro	
+Tribunal	Topic	blessings of Almalexia	Bendiciones de Almalexia	
+Tribunal	Topic	Bloodworm Helm	Casco del Gusano de Sangre	
+Tribunal	Topic	Boots of Blinding Speed	Botas de Velocidad Cegadora	
+Tribunal	Topic	Boots of the Apostle	Botas del apóstol	
+Tribunal	Topic	Bow of Shadows	Arco de las Sombras	
+Tribunal	Topic	brandy	brandy	
+Tribunal	Topic	business	asuntos	
+Tribunal	Topic	busy	ocupado	
+Tribunal	Topic	Camonna Tong		no Spanish record of its own; the translation carries the id in Morrowind
+Tribunal	Topic	caused some damage	causé algunos daños	
+Tribunal	Topic	causing problems	causando problemas	
+Tribunal	Topic	change the plan	cambio de planes	
+Tribunal	Topic	chores		no Spanish record of its own
+Tribunal	Topic	Chronicles of Nchuleft		no Spanish record of its own
+Tribunal	Topic	Chrysamere	Chrysamere	
+Tribunal	Topic	clay-brained Nord	Nórdico de cabeza de barro	
+Tribunal	Topic	Clockwork City	Ciudad Mecánica	
+Tribunal	Topic	clutter	cacharro	
+Tribunal	Topic	collector	coleccionista	
+Tribunal	Topic	compensation	compensación	
+Tribunal	Topic	contract	contrato	
+Tribunal	Topic	craftsmen	artesanos	
+Tribunal	Topic	Crimson Plague	Plaga Carmesí	
+Tribunal	Topic	Cuirass of the Savior's Hide	Coraza de la piel del salvador	
+Tribunal	Topic	Cure Disease potion	poción de curar enfermedad	
+Tribunal	Topic	custom armor	armadura a medida	
+Tribunal	Topic	Dagger of Symmachus	Daga de Symmachus	
+Tribunal	Topic	Dark Brotherhood	Hermandad Oscura	
+Tribunal	Topic	Dilborn	Dilborn	
+Tribunal	Topic	discontent in the Temple	descontento en el Templo	
+Tribunal	Topic	disloyalty among the Guards	deslealtad entre los guardias	
+Tribunal	Topic	Dissident Priests		no Spanish record of its own
+Tribunal	Topic	disturbing information	información perturbadora	
+Tribunal	Topic	divine powers	poderes divinos	
+Tribunal	Topic	don't belong here	no pertenezco a este lugar	
+Tribunal	Topic	Dragonbone Cuirass	Coraza de Hueso de Dragón	
+Tribunal	Topic	Dram Bero		no Spanish record of its own; the translation carries the id in Morrowind
+Tribunal	Topic	drink away	echa un trago	
+Tribunal	Topic	Droth Dagger	Daga Droth	
+Tribunal	Topic	Durzogs	Durzogs	
+Tribunal	Topic	duties		no Spanish record of its own
+Tribunal	Topic	Dwemer Battle Shield	escudo de batalla dwemer	
+Tribunal	Topic	ebony armor	armadura de ébano	
+Tribunal	Topic	Ebony Mail	Cota de Malla de Ébano	
+Tribunal	Topic	Elanande	Elanande	
+Tribunal	Topic	Elbert Nermarc	Elbert Nermarc	
+Tribunal	Topic	Eleidon's Ward	Protección de Eleidon	
+Tribunal	Topic	End of Times	Final de los Tiempos	
+Tribunal	Topic	Eno Romari	Eno Romari	
+Tribunal	Topic	epidemic	epidemia	
+Tribunal	Topic	Estate Sale	Venta de la Propiedad	
+Tribunal	Topic	evidence of conspiracy	evidencia de conspiración	
+Tribunal	Topic	Fang of Haynekhtnamet	Colmillo de Haynekhtnamet	
+Tribunal	Topic	Favor	un favor	
+Tribunal	Topic	Fedris Hler	Fedris Hler	
+Tribunal	Topic	fight my champion	luchar contra mi campeón	
+Tribunal	Topic	Fire and Faith		no Spanish record of its own
+Tribunal	Topic	Fons Beren	Fons Beren	
+Tribunal	Topic	foolishness	imprudencia	
+Tribunal	Topic	forge the blade	forjar la espada	
+Tribunal	Topic	Forven Berano	Forven Berano	
+Tribunal	Topic	found dead	encontrada muerta	
+Tribunal	Topic	friendly wager	apuesta amistosa	
+Tribunal	Topic	future rewards		no Spanish record of its own
+Tribunal	Topic	game of shells	juego de conchas	
+Tribunal	Topic	Gates of Symmachus		no Spanish record of its own
+Tribunal	Topic	Gavas Drin	Gavas Drin	
+Tribunal	Topic	Gedna Relvel	Gedna Relvel	
+Tribunal	Topic	Geon Auline	Geon Auline	
+Tribunal	Topic	glass armor	armadura de vidrio	
+Tribunal	Topic	goblin army	ejército goblin	
+Tribunal	Topic	goblins	goblins	
+Tribunal	Topic	Godsreach	Barrio Paraíso	
+Tribunal	Topic	Goldbrand	Tizona Dorada	
+Tribunal	Topic	Golena Sadri	Golena Sadri	
+Tribunal	Topic	Goval Ralen	Goval Ralen	
+Tribunal	Topic	grace of the lady	Gracias de la Dama	
+Tribunal	Topic	Great Bazaar	Gran Bazar	
+Tribunal	Topic	great horror	gran horror	
+Tribunal	Topic	greater honor	grandísimo honor	
+Tribunal	Topic	guard	guardia	
+Tribunal	Topic	had my revenge	tenido mi venganza	
+Tribunal	Topic	Hands	las Manos	
+Tribunal	Topic	Hands of Almalexia	Manos de Almalexia	
+Tribunal	Topic	heavy loads	cargas pesadas	
+Tribunal	Topic	Helm of Oreyn Bearclaw	Casco de Oreyn Garra-de-Oso	
+Tribunal	Topic	help Shunari	ayuda a Shunari	
+Tribunal	Topic	Helseth	Helseth	
+Tribunal	Topic	Her Hands	Sus Manos	
+Tribunal	Topic	High Ordinators	altos ordenanzas	
+Tribunal	Topic	his madness	su locura	
+Tribunal	Topic	Hloggar the Bloody	Hloggar el Sangriento	
+Tribunal	Topic	Ice Blade of the Monarch	Espada de Hielo del Monarca	
+Tribunal	Topic	Ilnori Faustus	Ilnori Faustus	
+Tribunal	Topic	improve my effectiveness	mejorar mi efectividad	
+Tribunal	Topic	investigate the disturbance	investigar la alteración	
+Tribunal	Topic	its own drama	sus propios dramas	
+Tribunal	Topic	join the Royal Guards	unirte a la Guardia Real	
+Tribunal	Topic	Karrod	Karrod	
+Tribunal	Topic	Karstangz-Bcharn	Karstangz-Bcharn	
+Tribunal	Topic	keep me healthy	mantenme con vida	
+Tribunal	Topic	King Llethan's death	muerte del rey Llethan	
+Tribunal	Topic	know my husband	conocías a mi marido	
+Tribunal	Topic	Lady of Mercy	Señora de la Misericordia	
+Tribunal	Topic	Larrius Varro		no Spanish record of its own; the translation carries the id in Morrowind
+Tribunal	Topic	latest rumors	últimos rumores	
+Tribunal	Topic	learn more about the attacks	averiguar más sobre los ataques	
+Tribunal	Topic	lesson in power	lección de poder	
+Tribunal	Topic	little advice	pequeño consejo	
+Tribunal	Topic	little secret	pequeño secreto	
+Tribunal	Topic	Living Gods	Dioses Vivientes	
+Tribunal	Topic	locked door	puerta cerrada	
+Tribunal	Topic	looks like Tarvus	se parece a Tarvus	
+Tribunal	Topic	Lord's Mail	Cota de malla del señor	
+Tribunal	Topic	losing a new customer	perder un nuevo cliente	
+Tribunal	Topic	Mace of Molag Bal	Maza de Molag Bal	
+Tribunal	Topic	Mace of Slurring	Maza del balbuceo	
+Tribunal	Topic	Maelkashishi		no Spanish record of its own; the translation carries the id in Morrowind
+Tribunal	Topic	making ourselves ready	nos estamos preparando	
+Tribunal	Topic	man he once was	hombre que fue una vez	
+Tribunal	Topic	Marena Gilnith	Marena Gilnith	
+Tribunal	Topic	matters to discuss	materias que discutir	
+Tribunal	Topic	Meet someone new	conocer a alguien nuevo	
+Tribunal	Topic	Meralyn Othan	Meralyn Othan	
+Tribunal	Topic	message	mensaje	
+Tribunal	Topic	missing Hand	Mano desaparecida	
+Tribunal	Topic	Mistress Therana		no Spanish record of its own
+Tribunal	Topic	Morrowind lore	Conocimiento de Morrowind	
+Tribunal	Topic	Mournhold	Mournhold	
+Tribunal	Topic	Museum of Artifacts	Museo de los Artefactos	
+Tribunal	Topic	must be cleansed	debe ser purificado	
+Tribunal	Topic	must be stopped	debe ser detenido	
+Tribunal	Topic	my collection	mi colección	
+Tribunal	Topic	my trade	mi ocupación	
+Tribunal	Topic	my unfortunate brother	mi desafortunado hermano	
+Tribunal	Topic	Myn Dhrur	Myn Dhrur	
+Tribunal	Topic	Nerevarine	Nerevarine	
+Tribunal	Topic	new recruits	nuevos reclutas	
+Tribunal	Topic	no public appearance	ninguna aparición pública	
+Tribunal	Topic	official matter	materia oficial	
+Tribunal	Topic	one piece	un pedazo	
+Tribunal	Topic	other matters	otros problemas	
+Tribunal	Topic	owe me money	me debe dinero	
+Tribunal	Topic	particular item	objeto en particular	
+Tribunal	Topic	pieces of the blade	piezas de la espada	
+Tribunal	Topic	plans for you	planes para ti	
+Tribunal	Topic	Plaza Brindisi Dorom	Plaza Brindisi Dorom	
+Tribunal	Topic	Plitinius Mero	Plitinius Mero	
+Tribunal	Topic	plot	complot	
+Tribunal	Topic	profit	beneficio	
+Tribunal	Topic	Progress of Truth		no Spanish record of its own
+Tribunal	Topic	protect Barenziah	proteger a Barenziah	
+Tribunal	Topic	prove yourself	probar tu valía	
+Tribunal	Topic	Pyroil Tar	Alquitrán de Pyroil	
+Tribunal	Topic	Queen Mother	reina madre	
+Tribunal	Topic	recent events	sucesos recientes	
+Tribunal	Topic	reclaim your station	reclamar tu posición	
+Tribunal	Topic	reorganize the Temple	reorganizar el Templo	
+Tribunal	Topic	repair my bots	reparar mis robots	
+Tribunal	Topic	Ring of Phynaster	Anillo de Phynaster	
+Tribunal	Topic	Robe of the Lich	Túnica del Liche	
+Tribunal	Topic	Robot Arena	Arena Robot	
+Tribunal	Topic	Royal Guard	Guardia Real	
+Tribunal	Topic	Salas Valor	Salas Valor	
+Tribunal	Topic	Saryoni's Sermons	Sermones de Saryoni	
+Tribunal	Topic	scared	asustado	
+Tribunal	Topic	secret passage	pasaje secreto	
+Tribunal	Topic	see my husband	visto a mi marido	
+Tribunal	Topic	see us dead	vernos muertos	
+Tribunal	Topic	sell something	vender algo	
+Tribunal	Topic	selling off	liquidación	
+Tribunal	Topic	service to our Lady	servicio a nuestra señora	
+Tribunal	Topic	service to your king	al servicio de tu rey	
+Tribunal	Topic	Services		no Spanish record of its own
+Tribunal	Topic	Sevil	Sevil	
+Tribunal	Topic	sewers and ruins	cloacas y ruinas	
+Tribunal	Topic	shrine has been corrupted	altar está corrupto	
+Tribunal	Topic	Shrine of the Dead	Sepulcro de los Muertos	
+Tribunal	Topic	Skull-Crusher	Rompecráneos	
+Tribunal	Topic	slight inconvenience	ligero inconveniente	
+Tribunal	Topic	some understanding	alguna idea	
+Tribunal	Topic	some work	algún trabajo	
+Tribunal	Topic	someone in particular	alguien en particular	
+Tribunal	Topic	Soscean	Soscean	
+Tribunal	Topic	Sotha Sil	Sotha Sil	
+Tribunal	Topic	speak with her directly	hablar con ella directamente	
+Tribunal	Topic	Spear of Bitter Mercy	Lanza de la Piedad Amarga	
+Tribunal	Topic	Special Offers	Ofertas Especiales	
+Tribunal	Topic	specific place	lugar específico	
+Tribunal	Topic	Spell Breaker	Rompehechizos	
+Tribunal	Topic	splendid armor	armadura espléndida	
+Tribunal	Topic	Staff of Hasedoki	Bastón de Hasedoki	
+Tribunal	Topic	Staff of Magnus	Bastón de Magnus	
+Tribunal	Topic	Stendarr's Hammer	Martillo de Stendarr	
+Tribunal	Topic	stolen book	libro robado	
+Tribunal	Topic	strange devices	extraños mecanismos	
+Tribunal	Topic	Suldreni Salandas	Suldreni Salandas	
+Tribunal	Topic	Sunel Hlas	Sunel Hlas	
+Tribunal	Topic	Talen Vandas	Talen Vandas	
+Tribunal	Topic	talk to a Dwemer	hablar con un dwemer	
+Tribunal	Topic	task	tarea	
+Tribunal	Topic	Temple informant	informante del Templo	
+Tribunal	Topic	Ten Pace Boots	Botas de diez pasos	
+Tribunal	Topic	Ten-Tongues Weerhat	Diez-Lenguas Weerhat	
+Tribunal	Topic	the Cleansing	la Purificación	
+Tribunal	Topic	The Common Tongue	La Lengua Común	
+Tribunal	Topic	the mainland	tierra firme	
+Tribunal	Topic	this matter	esta materia	
+Tribunal	Topic	threat to our monarchy	amenaza para nuestra monarquía	
+Tribunal	Topic	Tienius Delitian	Tienius Delitian	
+Tribunal	Topic	trained scribs and rats	scribs y ratas entrenadas	
+Tribunal	Topic	transport to Mournhold	transporte a Mournhold	
+Tribunal	Topic	transport to Vvardenfell	transporte a Vvardenfell	
+Tribunal	Topic	travel together	viajar juntos	
+Tribunal	Topic	Trels Varis	Trels Varis	
+Tribunal	Topic	Trueflame	Llama Verdadera	
+Tribunal	Topic	twin blades	sables gemelos	
+Tribunal	Topic	Umbra Sword	Espada de Umbra	
+Tribunal	Topic	uncle's farm	granja del tío	
+Tribunal	Topic	unstable	el Mecánico se ha vuelto inestable	
+Tribunal	Topic	vampire hunter		no Spanish record of its own
+Tribunal	Topic	Vampiric Ring	Anillo Vampírico	
+Tribunal	Topic	Variner's ghost	fantasma de Variner	
+Tribunal	Topic	Veloth's Judgement	Juicio de Veloth	
+Tribunal	Topic	Warlock's Ring	Anillo del brujo	
+Tribunal	Topic	what you should know	lo que deberías saber	
+Tribunal	Topic	whom you may trust	a quién puedes creer	
+Tribunal	Topic	women	mujeres	
+Tribunal	Topic	you are the one	eres el Elegido	
+Bloodmoon	Topic		armadura de Stalhrim	unpaired by the seed: decide by reading both topics
+Bloodmoon	Topic		Botas del apóstol	unpaired by the seed: decide by reading both topics
+Bloodmoon	Topic		Fuerte Frostmoth	unpaired by the seed: no stage pairs it, though the link graph votes it Fort Frostmoth; read both topics
+Bloodmoon	Topic		fuertes de la Legión	unpaired by the seed: decide by reading both topics
+Bloodmoon	Topic		Risi Ice-Mane	unpaired by the seed: the English Risi Ice-Mane is paired with Risi Melena-Helada; this looks like an untranslated leftover
+Bloodmoon	Topic		Tumbas de Skaalara	a Spanish-only addition, one Korst Wind-Eye line; deferred since TOOLING 167
+Bloodmoon	Topic		últimos rumores	unpaired by the seed: decide by reading both topics
+Bloodmoon	Topic	absurd notion	noción absurda	
+Bloodmoon	Topic	Advancement		no Spanish record of its own
+Bloodmoon	Topic	Aesliip	Aesliip	
+Bloodmoon	Topic	aiding me	auxiliarme	
+Bloodmoon	Topic	Almalexia	Almalexia	
+Bloodmoon	Topic	Antecedents of Dwemer Law		no Spanish record of its own
+Bloodmoon	Topic	Antonius Nuncius	Antonius Nuncius	
+Bloodmoon	Topic	Apelles Matius	Apelles Matius	
+Bloodmoon	Topic	assassinated	asesinato de Falco	
+Bloodmoon	Topic	assignment	asignación	
+Bloodmoon	Topic	assist you	asistirte	
+Bloodmoon	Topic	attack on the Imperial fort	ataque al Fuerte imperial	
+Bloodmoon	Topic	barbarian's sad tale	cuento triste del Bárbaro	
+Bloodmoon	Topic	Baro Egnatius	Baro Egnatius	
+Bloodmoon	Topic	Baslod	Baslod	
+Bloodmoon	Topic	bears	osos	
+Bloodmoon	Topic	beast must be stopped	la bestia debe morir	
+Bloodmoon	Topic	Beds	Camas	
+Bloodmoon	Topic	been infected	sido infectado	
+Bloodmoon	Topic	berserkers	berserkers	
+Bloodmoon	Topic	bit of help	un poco de ayuda	
+Bloodmoon	Topic	Blades		no Spanish record of its own
+Bloodmoon	Topic	Bloodmoon Prophecy	profecía de la Luna Sangrienta	
+Bloodmoon	Topic	bonewolves	Lobos óseos	
+Bloodmoon	Topic	Boots of the Apostle		no Spanish record of its own
+Bloodmoon	Topic	booze	alcohol	
+Bloodmoon	Topic	boring	aburrido	
+Bloodmoon	Topic	Brodir Grove	Arboleda Brodir	
+Bloodmoon	Topic	Camonna Tong		no Spanish record of its own; the translation carries the id in Morrowind
+Bloodmoon	Topic	candy treats	delicias de caramelo	
+Bloodmoon	Topic	Captain Carius	capitán Carius	
+Bloodmoon	Topic	Carnius Magius	Carnius Magius	
+Bloodmoon	Topic	Castle Karstaag	Castillo Karstaag	
+Bloodmoon	Topic	chores		no Spanish record of its own
+Bloodmoon	Topic	Chronicles of Nchuleft		no Spanish record of its own
+Bloodmoon	Topic	crew has failed me	tripulación me ha fallado	
+Bloodmoon	Topic	crossroads	cruce de caminos	
+Bloodmoon	Topic	custom fur armor	armadura de pieles a medida	
+Bloodmoon	Topic	Dark Brotherhood	Hermandad Oscura	
+Bloodmoon	Topic	dark business	asuntos oscuros	
+Bloodmoon	Topic	death of the horkers	muerte de los Horkers	
+Bloodmoon	Topic	decision	decisión	
+Bloodmoon	Topic	defiled these lands	mancillado estas tierras	
+Bloodmoon	Topic	destroy my people	destruir a mi gente	
+Bloodmoon	Topic	discovery	descubrimiento	
+Bloodmoon	Topic	distract the guard	distraer a la guardia	
+Bloodmoon	Topic	disturbance on the lake	perturbación en el lago	
+Bloodmoon	Topic	disturbing trends	tendencias perturbadoras	
+Bloodmoon	Topic	Dram Bero		no Spanish record of its own; the translation carries the id in Morrowind
+Bloodmoon	Topic	drastic measures	medidas drásticas	
+Bloodmoon	Topic	draugr	draugr	
+Bloodmoon	Topic	dry fort	fuerte seco	
+Bloodmoon	Topic	duties		no Spanish record of its own
+Bloodmoon	Topic	East Empire Company	Compañía del Imperio del Este	
+Bloodmoon	Topic	edgy	nerviosos	
+Bloodmoon	Topic	Elberoth	Elberoth	
+Bloodmoon	Topic	Elven ancestry	ancestros elfos	
+Bloodmoon	Topic	Engar Ice-Mane	Engar Melena-Helada	
+Bloodmoon	Topic	ensure our success	asegurar nuestro éxito	
+Bloodmoon	Topic	enter the mead hall	entrar al Salón del Aguamiel	
+Bloodmoon	Topic	equipment	equipamiento	
+Bloodmoon	Topic	Erich the Unworthy	Erich el Indigno	
+Bloodmoon	Topic	estate	finca	
+Bloodmoon	Topic	eternal wakefulness	desvelo eterno	
+Bloodmoon	Topic	exile	exilio	
+Bloodmoon	Topic	explanation	explicación	
+Bloodmoon	Topic	extra payment	pago extra	
+Bloodmoon	Topic	failed in our quest	fracasado en nuestra búsqueda	
+Bloodmoon	Topic	Falco Galenus	Falco Galenus	
+Bloodmoon	Topic	fight me	luchar contra mi	
+Bloodmoon	Topic	fight through	abrirnos paso	
+Bloodmoon	Topic	find our way	buscar nuestro camino	
+Bloodmoon	Topic	find the Captain	encontrar al capitán	
+Bloodmoon	Topic	Fire and Faith		no Spanish record of its own
+Bloodmoon	Topic	Fort business	asuntos del Fuerte	
+Bloodmoon	Topic	Fort Frostmoth		no Spanish record of its own
+Bloodmoon	Topic	Forts		no Spanish record of its own
+Bloodmoon	Topic	four more pieces	cuatro piezas más	
+Bloodmoon	Topic	fryse hags	arpías glaciales	
+Bloodmoon	Topic	future rewards		no Spanish record of its own
+Bloodmoon	Topic	Gaea Artoria	Gaea Artoria	
+Bloodmoon	Topic	get rid of him	deshazte de él	
+Bloodmoon	Topic	get upstairs	ir arriba	
+Bloodmoon	Topic	go with you	ir contigo	
+Bloodmoon	Topic	Grahl	Grahl	
+Bloodmoon	Topic	Graring	Graring	
+Bloodmoon	Topic	greater purpose	propósito mayor	
+Bloodmoon	Topic	grew old	envejecí	
+Bloodmoon	Topic	grove	arboleda	
+Bloodmoon	Topic	held prisoner	mantienen presa	
+Bloodmoon	Topic	hire an explorer	contratar un explorador	
+Bloodmoon	Topic	hire guards	reclutar guardias	
+Bloodmoon	Topic	his saber	su sable	
+Bloodmoon	Topic	horkers	horkers	
+Bloodmoon	Topic	Hroldar the Strange	Hroldar el Extraño	
+Bloodmoon	Topic	Hrothmund's Barrow	Túmulo de Hrothmund	
+Bloodmoon	Topic	Hunter's Game	Juego del Cazador	
+Bloodmoon	Topic	Hunter's plan	plan del Cazador	
+Bloodmoon	Topic	Imperial law	Imperial @ley#	
+Bloodmoon	Topic	Imperial matter	asunto imperial	
+Bloodmoon	Topic	important cult matter	importante asunto de Culto	
+Bloodmoon	Topic	investigate a crime	investigar un crimen	
+Bloodmoon	Topic	join the East Empire Company	unirte a la Compañía del Imperio del Este	
+Bloodmoon	Topic	keep me from my task	distraerme de mi tarea	
+Bloodmoon	Topic	Korst Wind-Eye	Korst Ojo-de-Viento	
+Bloodmoon	Topic	Lake Fjalding	lago Fjalding	
+Bloodmoon	Topic	Larrius Varro		no Spanish record of its own; the translation carries the id in Morrowind
+Bloodmoon	Topic	latest rumors		no Spanish record of its own
+Bloodmoon	Topic	little advice	pequeño consejo	
+Bloodmoon	Topic	little secret	pequeño secreto	
+Bloodmoon	Topic	local savages	salvajes locales	
+Bloodmoon	Topic	M'nashi	M'nashi	
+Bloodmoon	Topic	make a deal	hacer un trato	
+Bloodmoon	Topic	Mantle of Woe	Manto de la Tragedia	
+Bloodmoon	Topic	master is gone	maestro se ha ido	
+Bloodmoon	Topic	mead	Aguamiel	
+Bloodmoon	Topic	mead hall business	asuntos del Salón del Aguamiel	
+Bloodmoon	Topic	messenger	mensajero	
+Bloodmoon	Topic	Mirisa never returned	Mirisa nunca volvió	
+Bloodmoon	Topic	missionary work	trabajo de misionero	
+Bloodmoon	Topic	Mistress Therana		no Spanish record of its own
+Bloodmoon	Topic	misuse it	darían mal uso	
+Bloodmoon	Topic	moon sugar investigation	investigación del Azúcar Lunar	
+Bloodmoon	Topic	morale has been low	moral por los suelos	
+Bloodmoon	Topic	More Ashlander raids		no Spanish record of its own
+Bloodmoon	Topic	Mortrag Glacier	Glaciar de Mortrag	
+Bloodmoon	Topic	much to atone for	mucho que compensar	
+Bloodmoon	Topic	must act	debía actuar	
+Bloodmoon	Topic	my airship	mi barco volador	
+Bloodmoon	Topic	my husband	mi marido	
+Bloodmoon	Topic	my only friend	mi única amiga	
+Bloodmoon	Topic	my own problems	mis propios problemas	
+Bloodmoon	Topic	my story	mi historia	
+Bloodmoon	Topic	my tale		no Spanish record of its own
+Bloodmoon	Topic	my trade	mi ocupación	
+Bloodmoon	Topic	Nerevarine	Nerevarine	
+Bloodmoon	Topic	Nord village	poblado nórdico	
+Bloodmoon	Topic	old man's anguish	angustia de un viejo	
+Bloodmoon	Topic	ominous signs	señales siniestras	
+Bloodmoon	Topic	one more task	una tarea más	
+Bloodmoon	Topic	Oneness	Unicidad	
+Bloodmoon	Topic	Orders	Órdenes	
+Bloodmoon	Topic	pick axes	picos de minero	
+Bloodmoon	Topic	please the All-Maker	satisfacer al Creador	
+Bloodmoon	Topic	Progress of Truth		no Spanish record of its own
+Bloodmoon	Topic	promotion	ascenso	
+Bloodmoon	Topic	protect these people	proteger a esta gente	
+Bloodmoon	Topic	prove your strength	probar tu fuerza	
+Bloodmoon	Topic	prove your wisdom	probar tu sabiduría	
+Bloodmoon	Topic	Raven Rock	Roca del Cuervo	
+Bloodmoon	Topic	re-hire	recontratar	
+Bloodmoon	Topic	ready to go	listo para partir	
+Bloodmoon	Topic	Reavers	Reavers	
+Bloodmoon	Topic	recover the amulet	recuperar el amuleto	
+Bloodmoon	Topic	report	informe	
+Bloodmoon	Topic	restore the power of the Skaal	restaurar el poder de los skaal	
+Bloodmoon	Topic	revolt	revuelta	
+Bloodmoon	Topic	Rieklings	Rieklings	
+Bloodmoon	Topic	Rigmor Halfhand	Rigmor Mediamano	
+Bloodmoon	Topic	Risi Ice-Mane	Risi Melena-Helada	
+Bloodmoon	Topic	Ristaag	Ristaag	
+Bloodmoon	Topic	Ritual of the Gifts	Ritual de los Presentes	
+Bloodmoon	Topic	roots	raíces	
+Bloodmoon	Topic	sacred	sagrado	
+Bloodmoon	Topic	sacrifice to the wolves	sacrificarlo a los lobos	
+Bloodmoon	Topic	Saenus Lusius	Saenus Lusius	
+Bloodmoon	Topic	seen anything	visto nada	
+Bloodmoon	Topic	Seler Favelnim	Seler Favelnim	
+Bloodmoon	Topic	Services	Servicios	
+Bloodmoon	Topic	shipments stopped arriving	cargamento retenido antes de llegar	
+Bloodmoon	Topic	Sigvatr the Strong	Sigvatr el Fuerte	
+Bloodmoon	Topic	silly song	canción estúpida	
+Bloodmoon	Topic	Skaal	Skaal	
+Bloodmoon	Topic	Skaal attack	ataque skaal	
+Bloodmoon	Topic	slaughter	matanza	
+Bloodmoon	Topic	Smuggling	Contrabando	
+Bloodmoon	Topic	snow	nieve	
+Bloodmoon	Topic	snow bear armor	armadura de oso de las nieves	
+Bloodmoon	Topic	snow bears	osos de las nieves	
+Bloodmoon	Topic	snow wolf armor	armadura de lobo de las nieves	
+Bloodmoon	Topic	snow wolves	lobos de la nieve	
+Bloodmoon	Topic	Solstheim	Solstheim	
+Bloodmoon	Topic	some research	algo de investigación	
+Bloodmoon	Topic	someone in particular	alguien en particular	
+Bloodmoon	Topic	Sovngarde	Sovngarde	
+Bloodmoon	Topic	Sovngarde, a Reexamination	Sovngarde, un reexamen	
+Bloodmoon	Topic	specific place	lugar específico	
+Bloodmoon	Topic	Spriggans	Spriggans	
+Bloodmoon	Topic	Stalhrim	Stalhrim	
+Bloodmoon	Topic	Stalhrim armor	armadura de Stalhrim	
+Bloodmoon	Topic	Stalhrim weapons	armas de Stalhrim	
+Bloodmoon	Topic	stock certificate	certificado de acciones	
+Bloodmoon	Topic	survivor	superviviente	
+Bloodmoon	Topic	take over	hacerse cargo	
+Bloodmoon	Topic	tell your future	contarte tu futuro	
+Bloodmoon	Topic	Tharsten Heart-Fang	Tharsten Corazón-Colmillo	
+Bloodmoon	Topic	that night at sea	esa noche en el mar	
+Bloodmoon	Topic	the power of the Skaal	el Poder de los skaal	
+Bloodmoon	Topic	the Udyrfrykte	el Udyrfrykte	
+Bloodmoon	Topic	Thirsk	Thirsk	
+Bloodmoon	Topic	Thirsk, a History	Thirsk, una Historia	
+Bloodmoon	Topic	three signs	Tres Señales	
+Bloodmoon	Topic	Toralf	Toralf	
+Bloodmoon	Topic	Totem of Claw and Fang	Tótem de la Garra y el Colmillo	
+Bloodmoon	Topic	travel together	viajar juntos	
+Bloodmoon	Topic	Tusked Bristleback	jabalí colmilludo	
+Bloodmoon	Topic	Uncle Sweetshare	Tío Repartedulces	
+Bloodmoon	Topic	Uryn Maren	Uryn Maren	
+Bloodmoon	Topic	Valbrandr draugr	draugr de Valbrandr	
+Bloodmoon	Topic	vampire hunter		no Spanish record of its own
+Bloodmoon	Topic	verdict is yours	veredicto es tuyo	
+Bloodmoon	Topic	was cast out	fui expulsado	
+Bloodmoon	Topic	weapons being smuggled	armas de contrabando	
+Bloodmoon	Topic	werewolves	hombres lobo	
+Bloodmoon	Topic	wergild	wergild	
+Bloodmoon	Topic	who are you		no Spanish record of its own
+Bloodmoon	Topic	wolf creatures	criaturas lobunas	
+Bloodmoon	Topic	wolves	lobos	
+Bloodmoon	Topic	your business here	tus asuntos aquí	
+Bloodmoon	Topic	your quarters	tu alojamiento	
+Correccion Quests	Journal		HH_SunkenTreaClaro	id mangled by a "sure" -> "claro" replace; the English is HH_SunkenTreasure, so the record never fires (STATUS deferred)

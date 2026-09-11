@@ -943,6 +943,16 @@ Rejected: wildcard rules per topic (DECISIONS 173).
 
 Consequences: the check set has seven checks; `just lint` takes about twenty seconds longer.
 
+## 175. The topic pairing is a committed registry, checked by `just topics` (2026-09-10)
+
+Context: `align.pair_topics` guessed the English-Spanish topic pairing on every run -- four heuristic stages behind a 15-row `topic-pairs.tsv` (TOOLING 167) -- so a rename, a lost entry or a changed filter could silently re-pair a topic and nothing failed.
+
+Decision: (1) `topics.tsv` at the root is the registry: `master, kind, topic_en, topic_es, note`, one row per Topic record of either language, sorted by master in load order, kind, then `topic_en` case-folded; an empty side (no Spanish record of its own, or no English original) needs a note. Only `Topic` rows are required: Greeting, Voice, Persuasion and Journal ids are identical in both languages, so a row of another kind records a divergence that should not exist (the three `HH_...TreaClaro` journals). (2) `scripts/topics.py seed` writes the registry from the current pairing, keeping the notes already written; `check` reports a live record with no row on either side, a stale row (including one naming another kind or master), an over-claimed id and a Spanish id of another kind that no English master carries, exits 1 on any, and warns when the stages would pair a topic differently. (3) `pair_topics` takes the registry as stage 0: a row's pair is forced, an empty-sided row takes its topic out of the running, and the four stages only run for what the registry does not name; an id naming two records in one master (`Imperio`) stays with the stages, and `topic_collisions.english_ids`, which has no master, keeps them too. (4) `topic-pairs.tsv` is retired into it, `rename_topic.py` rewrites the row of every master it renames in, and `just topics` joins `just lint` and the check set at 0 problems.
+
+Rejected: rows for Journal/Greeting/Voice/Persuasion (identical ids; a rule is cheaper than 3200 rows); requiring every English Journal or Greeting record to have a Spanish one (a plugin need not override a record); blocking one-sided rows in `english_ids`, which lost the `Fuerte Frostmoth` links its own vote recovers.
+
+Consequences: 2195 rows (2192 Topic, 3 Journal), 13 without an English topic and 39 without a Spanish one, notes on all of them; `tmp/aligned.tsv` byte-identical, `just topic-graph` 0/0, `just lint` name rows 0; `check` costs about seven seconds. Nine unsettled pairings and the three mangled journal ids are STATUS deferred items. Tests in `tests/test_topics.py` and `tests/test_topic_pairs.py`; 320 tests.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -994,4 +1004,5 @@ improvements in scripts/align.py.
 | infra-33 | voice cloning from selected English lines in the voice UI (`POST /api/samples`, `/api/voices`, `/audio/sample/...`, row checkboxes, sample bar, clone modal) and voice provenance on every file (`voice_id`, `voice_name`, `voice_mismatch`, amber row and chip marks, "voice mismatch only" filter); `scripts/voice_ui/backfill_voices.py` resolved 29 of 32 manual entries; live sample build probed mono/44100/64k at the expected duration, the clone request verified against a local stub, 293 tests pass; TOOLING 172 | | | | | |
 | infra-34 | Topic graph checked both ways (`just topic-graph`, scripts/topic_graph.py); topic pairing: stubs excluded, duplicated English topics as second names, stage 4 by master + count + cell-insensitive filter shape, `topic-pairs.tsv` overrides (13 rows); aligned.tsv +257 rows, 0 changed, unpaired live topics 70 -> 1; graph 2046 missing / 1995 stray before the rewrites; 222 tests; TOOLING 167 | | | | | 2a54aa46 |
 | infra-35 | batch items may unprotect the stray links they lose; 227 tests; TOOLING 168 | | | | | 7f526b20 |
-| infra-36 | topic graph in `just lint` and the check set at 0 missing / 0 stray; TOOLING 174 | | | | | (next commit fills) |
+| infra-36 | topic graph in `just lint` and the check set at 0 missing / 0 stray; TOOLING 174 | | | | | 16606b77 |
+| infra-37 | `topics.tsv` topic registry, `scripts/topics.py seed`/`check`, stage 0 of `align.pair_topics`, `topic-pairs.tsv` retired, `just topics` in `just lint` and the check set; aligned.tsv byte-identical, 320 tests; TOOLING 175 | | | | | (next commit fills) |

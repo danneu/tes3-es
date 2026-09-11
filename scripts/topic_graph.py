@@ -85,13 +85,16 @@ Exit code is always 0; the counts are the report.
 import argparse
 import os
 import sys
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import protect  # noqa: E402
 import topic_collisions  # noqa: E402
 from aligned import read_aligned  # noqa: E402
+
+if TYPE_CHECKING:
+    from topics import Registry
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_OUT = os.path.join(HERE, "tmp", "topic-graph.tsv")
@@ -316,18 +319,18 @@ def compare(line: Line, en_text: str, english: Side, spanish: Side,
 
 def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
           ok_path: str, keep_path: str,
-          overrides: dict[str, str] | None = None) -> tuple[int, int, int, int]:
+          registry: "Registry | None" = None) -> tuple[int, int, int, int]:
     """Write the report; return (missing, stray, kept, stale exceptions).
 
-    `overrides` are the owner's topic-pairs.tsv rows; `main` reads them, so
-    a caller that builds its own tiny tree is not told the repository's rows
-    are stale against it.
+    `registry` is the committed `topics.tsv`; `main` reads it, so a caller
+    that builds its own tiny tree is not told the repository's rows are
+    stale against it.
     """
     english = scan_english(en_paths)
     spanish, lines, es_topics, dead = scan_spanish(src_dirs)
     en_of = topic_collisions.english_ids(
         en_paths, es_topics, dead=dead, aligned=aligned, report=True,
-        overrides=overrides)
+        registry=registry)
     es_of: dict[str, list[str]] = {}
     for es_id, en_ids in en_of.items():
         for en_id in en_ids:
@@ -404,7 +407,7 @@ def main(argv: list[str]) -> int:
     args = p.parse_args(argv)
     missing, stray, kept, stale = check(args.aligned, args.src_dirs, args.en,
                                         args.out, args.ok, args.keep,
-                                        align.read_topic_pairs())
+                                        align.read_topics())
     if stale:
         print(f"topic-graph: {stale} exceptions matched nothing", file=sys.stderr)
     print(f"topic-graph: {missing} missing, {stray} stray ({kept} kept) "

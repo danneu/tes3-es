@@ -137,7 +137,7 @@ term-index:
 
 # Report Spanish text that diverges from its field's term scope
 [positional-arguments]
-lint *args: align links topic-graph
+lint *args: align links topic-graph topics
     python3 scripts/glossary.py check terms "{{tmp}}/aligned.tsv" "$@"
 
 # Report dialogue lines where "¿" or "¡" hides a topic link (the engine's
@@ -166,6 +166,10 @@ topic-graph: align
         --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" \
              "{{tmp}}/en/Bloodmoon.json" \
         --out "{{tmp}}/topic-graph.tsv"
+
+# The committed English<->Spanish topic pairing (topics.tsv); must report 0 problems
+topics: align
+    python3 scripts/topics.py check
 
 clean:
     rm -rf "{{tmp}}" out

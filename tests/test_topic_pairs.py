@@ -1,21 +1,21 @@
-"""Stage 4 of the topic pairing, and the owner's override file.
+"""Stage 4 of the topic pairing, and the registry that precedes every stage.
 
 Stage 3 compares `align.info_sig`, which carries `speaker_cell`, and cell
 names are translated, so a topic whose entries are filtered per settlement
 never matches its English original. Stage 4 compares the same filters minus
 the cell name, in record order, inside one master and at equal entry count.
+Stage 0 is `topics.tsv` (scripts/topics.py): what it names is never guessed.
 """
 import io
-import json
 import os
 import sys
-import tempfile
 import unittest
 from contextlib import redirect_stderr
 from typing import Any
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 import align  # noqa: E402
+import topics  # noqa: E402
 
 Record = dict[str, Any]
 
@@ -43,8 +43,15 @@ def plugins(english: list[list[Record]], spanish: list[list[Record]],
               [r for recs in spanish for r in recs])])
 
 
+def registry(*rows: tuple[str, str, str], master: str = "Bloodmoon"
+             ) -> topics.Registry:
+    """A registry of (topic_en, topic_es, note) rows, all of one master."""
+    return topics.Registry([topics.Row(master, "Topic", en, es, note)
+                            for en, es, note in rows])
+
+
 def pair(english: list[list[Record]], spanish: list[list[Record]],
-         overrides: dict[str, str] | None = None,
+         rows: topics.Registry | None = None,
          failures: list[dict[str, Any]] | None = None) -> dict[str, str]:
     """Run the whole pairing over in-memory plugins; {topic_es: topic_en}."""
     en_files, es_files = plugins(english, spanish)
@@ -52,19 +59,19 @@ def pair(english: list[list[Record]], spanish: list[list[Record]],
     _j, es_topics, _u = align.scan(items for _, items in es_files)
     pairs = align.pair_topics(en_topics, es_topics, failures,
                               align.topic_meta(en_files),
-                              align.topic_meta(es_files), overrides)
+                              align.topic_meta(es_files), rows)
     return {es_topics[n][0]: en_topics[j][0] for n, j in pairs}
 
 
 def entries(english: list[list[Record]], spanish: list[list[Record]],
-            overrides: dict[str, str] | None = None) -> dict[str, str]:
+            rows: topics.Registry | None = None) -> dict[str, str]:
     """The entry-level fallback: {Spanish entry id: English entry id}."""
     en_files, es_files = plugins(english, spanish)
     _i, en_topics, _t = align.scan(items for _, items in en_files)
     _j, es_topics, _u = align.scan(items for _, items in es_files)
     out, _spare, _paired = align.dialogue_fallback(
         en_topics, es_topics, False, align.topic_meta(en_files),
-        align.topic_meta(es_files), overrides)
+        align.topic_meta(es_files), rows)
     return out
 
 
@@ -144,17 +151,8 @@ class StageFourTest(unittest.TestCase):
         self.assertEqual(align.pair_topics(en_topics, es_topics), [])
 
 
-class OverrideFileTest(unittest.TestCase):
-    def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.path = os.path.join(self.temp.name, "topic-pairs.tsv")
-
-    def tearDown(self) -> None:
-        self.temp.cleanup()
-
-    def write(self, body: str) -> None:
-        with open(self.path, "w", encoding="utf-8") as f:
-            f.write(body)
+class RegistryStageTest(unittest.TestCase):
+    """Stage 0: `topics.tsv` decides before the four stages guess."""
 
     def coin_flip(self) -> tuple[list[list[Record]], list[list[Record]]]:
         english = [dialogue("Hunter's Game", info("s1", "It is a hunt.", speaker="korst")),
@@ -163,46 +161,50 @@ class OverrideFileTest(unittest.TestCase):
                    dialogue("plan del Cazador", info("x2", "Es un plan.", speaker="korst"))]
         return english, spanish
 
-    def test_comments_and_blank_lines_are_ignored(self) -> None:
-        self.write("# a comment\n\n  \nJuego del Cazador\tHunter's Game\tread both\n")
-        self.assertEqual(align.read_topic_pairs(self.path),
-                         {"juego del cazador": "hunter's game"})
-
-    def test_a_row_without_a_note_is_rejected(self) -> None:
-        self.write("Juego del Cazador\tHunter's Game\n")
-        with self.assertRaises(ValueError):
-            align.read_topic_pairs(self.path)
-
-    def test_a_missing_file_is_empty_not_an_error(self) -> None:
-        self.assertEqual(align.read_topic_pairs(self.path + ".nope"), {})
-
-    def test_an_override_settles_the_coin_flip_and_its_partner(self) -> None:
+    def test_a_row_settles_the_coin_flip_and_its_partner(self) -> None:
         english, spanish = self.coin_flip()
         named = pair(english, spanish,
-                     overrides={"juego del cazador": "hunter's plan"})
+                     registry(("Hunter's plan", "Juego del Cazador", "read")))
         self.assertEqual(named, {"Juego del Cazador": "Hunter's plan",
                                  "plan del Cazador": "Hunter's Game"})
 
-    def test_an_override_wins_against_every_stage(self) -> None:
+    def test_a_row_wins_against_every_stage(self) -> None:
         """Even an identical topic id yields to the row the owner wrote."""
         english = [dialogue("snow", info("s1", "Snow.", speaker="npc")),
                    dialogue("nieve", info("s2", "Nieve.", speaker="npc"))]
         spanish = [dialogue("nieve", info("s1", "Nieve.", speaker="npc"))]
-        self.assertEqual(pair(english, spanish, overrides={"nieve": "snow"}),
+        self.assertEqual(pair(english, spanish,
+                              registry(("snow", "nieve", "read"))),
                          {"nieve": "snow"})
+
+    def test_a_row_with_no_english_keeps_the_topic_out_of_the_stages(self) -> None:
+        """A Spanish-only topic is not guessed into the free English one."""
+        english = [dialogue("snow", info("s1", "Snow.", speaker="npc"))]
+        spanish = [dialogue("nieve", info("x1", "Nieve.", speaker="npc"))]
+        self.assertEqual(pair(english, spanish), {"nieve": "snow"})
+        self.assertEqual(pair(english, spanish,
+                              registry(("", "nieve", "Spanish-only"))), {})
+
+    def test_a_row_with_no_spanish_reserves_the_english_topic(self) -> None:
+        """An English topic the translation dropped is claimed by nobody."""
+        english = [dialogue("snow", info("s1", "Snow.", cell="Skaal Village"))]
+        spanish = [dialogue("nieve", info("x1", "Nieve.", cell="Poblado Skaal"))]
+        self.assertEqual(pair(english, spanish), {"nieve": "snow"})
+        self.assertEqual(pair(english, spanish,
+                              registry(("snow", "", "dropped"))), {})
 
     def test_a_row_naming_a_missing_topic_is_reported_stale(self) -> None:
         english, spanish = self.coin_flip()
         stderr = io.StringIO()
         with redirect_stderr(stderr):
             named = pair(english, spanish,
-                         overrides={"no existe": "hunter's plan",
-                                    "juego del cazador": "tampoco existe"})
+                         registry(("Hunter's plan", "no existe", "x"),
+                                  ("tampoco existe", "Juego del Cazador", "y")))
         self.assertEqual(named, {})
-        self.assertIn("no Spanish topic 'no existe'", stderr.getvalue())
-        self.assertIn("no English topic 'tampoco existe'", stderr.getvalue())
+        self.assertIn("no Spanish Topic 'no existe'", stderr.getvalue())
+        self.assertIn("no English Topic 'tampoco existe'", stderr.getvalue())
 
-    def test_a_row_resolves_inside_the_spanish_topic_s_own_master(self) -> None:
+    def test_a_row_resolves_inside_its_own_master(self) -> None:
         """`Advancement` is a topic in three masters; the row means one of them.
 
         Taking the Morrowind record for a Tribunal row would also take it
@@ -224,7 +226,8 @@ class OverrideFileTest(unittest.TestCase):
         pairs = align.pair_topics(en_topics, es_topics, None,
                                   align.topic_meta(en_files),
                                   align.topic_meta(es_files),
-                                  {"avance": "advancement"})
+                                  registry(("Advancement", "Avance", "read"),
+                                           master="Tribunal"))
         named = {(es_topics[n][0], align.topic_meta(en_files)[j][0])
                  for n, j in pairs}
         self.assertIn(("Avance", "Tribunal"), named)
@@ -242,12 +245,13 @@ class OverrideFileTest(unittest.TestCase):
             pairs = align.pair_topics(en_topics, es_topics, None,
                                       align.topic_meta(en_files),
                                       align.topic_meta(es_files),
-                                      {"avance": "advancement"})
+                                      registry(("Advancement", "Avance", "read"),
+                                               master="Tribunal"))
         self.assertEqual(pairs, [])
-        self.assertIn("no English topic 'advancement' in Tribunal", stderr.getvalue())
+        self.assertIn("no English Topic 'Advancement' in Tribunal", stderr.getvalue())
         self.assertIn("it exists in Morrowind", stderr.getvalue())
 
-    def test_an_ambiguous_english_id_is_skipped_not_called_stale(self) -> None:
+    def test_an_ambiguous_id_is_skipped_not_called_stale(self) -> None:
         """A caller with no master (topic_collisions) cannot resolve the row."""
         english = [dialogue("Advancement", info("m1", "One.", speaker="npc")),
                    dialogue("Advancement", info("m2", "Two.", speaker="otro"))]
@@ -256,10 +260,39 @@ class OverrideFileTest(unittest.TestCase):
         _j, es_topics, _u = align.scan([[r for recs in spanish for r in recs]])
         stderr = io.StringIO()
         with redirect_stderr(stderr):
-            pairs = align.pair_topics(en_topics, es_topics, None,
-                                      overrides={"avance": "advancement"})
+            pairs = align.pair_topics(
+                en_topics, es_topics, None,
+                registry=registry(("Advancement", "Avance", "read")))
         self.assertEqual(pairs, [])
         self.assertEqual(stderr.getvalue(), "")
+
+    def test_two_records_of_one_master_share_an_id_and_the_stages_decide(self) -> None:
+        """The plugin named both `Empire` and `the Empire` "Imperio".
+
+        Neither row can say which record it means, so stage 0 steps aside
+        instead of pairing the first row with the first record.
+        """
+        english = [dialogue("Empire", info("s1", "The Empire rules.", speaker="npc")),
+                   dialogue("the Empire", info("s2", "Long live it.", speaker="otro"))]
+        spanish = [dialogue("Imperio", info("s1", "El Imperio manda.", speaker="npc")),
+                   dialogue("Imperio", info("s2", "Viva.", speaker="otro"))]
+        rows = topics.Registry([topics.Row("Bloodmoon", "Topic", "Empire", "Imperio", ""),
+                                topics.Row("Bloodmoon", "Topic", "the Empire", "Imperio", "")])
+        en_files, es_files = plugins(english, spanish)
+        _i, en_topics, _t = align.scan(items for _, items in en_files)
+        _j, es_topics, _u = align.scan(items for _, items in es_files)
+        pairs = align.pair_topics(en_topics, es_topics, None,
+                                  align.topic_meta(en_files),
+                                  align.topic_meta(es_files), rows)
+        self.assertEqual({(es_topics[n][0], en_topics[j][0]) for n, j in pairs},
+                         {("Imperio", "Empire"), ("Imperio", "the Empire")})
+
+    def test_a_row_of_another_kind_never_steers_the_pairing(self) -> None:
+        """Journal ids are identical in both languages; a row only records one."""
+        english = [dialogue("snow", info("s1", "Snow.", speaker="npc"))]
+        spanish = [dialogue("nieve", info("x1", "Nieve.", speaker="npc"))]
+        rows = topics.Registry([topics.Row("Bloodmoon", "Journal", "", "nieve", "n/a")])
+        self.assertEqual(pair(english, spanish, rows), {"nieve": "snow"})
 
     def test_an_overridden_topic_places_the_entries_it_rewrote(self) -> None:
         """Avance holds 2 of Advancement's 4 entries; both sides keep the rest.
@@ -280,7 +313,8 @@ class OverrideFileTest(unittest.TestCase):
                                  filters=[{"index": 0, "id": "TR_rank"}]),
                             info("es2", "Vuelve mas tarde.", cell="Ciudad Real",
                                  filters=[{"index": 0, "id": "TR_wait"}]))]
-        self.assertEqual(entries(english, spanish, {"avance": "advancement"}),
+        self.assertEqual(entries(english, spanish,
+                                 registry(("Advancement", "Avance", "read"))),
                          {"es1": "en1", "es2": "en2"})
 
     def test_an_ambiguous_leftover_group_is_left_unmatched(self) -> None:
@@ -290,13 +324,8 @@ class OverrideFileTest(unittest.TestCase):
         spanish = [dialogue("Avance",
                             info("es1", "Rango ganado.", cell="Ciudad Real"),
                             info("es2", "Rango ganado otra vez.", cell="Ciudad Real"))]
-        self.assertEqual(entries(english, spanish, {"avance": "advancement"}), {})
-
-    def test_the_repository_file_parses(self) -> None:
-        rows = align.read_topic_pairs(align.DEF_TOPIC_PAIRS)
-        self.assertTrue(all(isinstance(a, str) and isinstance(b, str) and a and b
-                            for a, b in rows.items()))
-        self.assertEqual(rows, {k.lower(): v.lower() for k, v in rows.items()})
+        self.assertEqual(entries(english, spanish,
+                                 registry(("Advancement", "Avance", "read"))), {})
 
 
 if __name__ == "__main__":

@@ -139,7 +139,8 @@ so the pass is closed. The books remain the required queue.
 | H01 | Held pass 7 rows applied after the legacy freeze was retired (TOOLING 160): 40 names, 225 sweeps, 8 topic renames, 12 legacy terms retargeted, 8 duplicate terms removed; DECISIONS 161 | 44 | 0 | 44 | 0 | 760e4fbd |
 | C01 | Topic-collision triage, renames: 175 topics triaged (Opus), 23 ids renamed with every English link rewritten to carry the new id (235 records, 188 of them Writ -> mandato), terms writ.concept and bounty.crime; collision report 2819 -> 1943 hits; DECISIONS 163(1) | 235 | 0 | 235 | 0 | 68f85b3e |
 | C02 | Magicka as a loanword: 177 fields across six record types, the topic magia -> magicka with its links rewritten, 6 terms; collision report 1943 -> 1860; DECISIONS 164 | 177 | 0 | 177 | 0 | 5ff1ffcd |
-| C03 | Topic graph to zero: 3507 dialogue lines through the reviewed-batch workflow (92 chunks, Opus writer and verifier), 1503 rewritten, 2451 English-accident and same-concept links accepted per line, 24 residue rows by hand; Hands topic id corrected to "las Manos", Gudling el Granuja, close-combat term; `just topic-graph` 0/0 and in the gate; DECISIONS 173, TOOLING 174 | 3507 | 0 | 1515 | 0 | (next commit fills) |
+| C03 | Topic graph to zero: 3507 dialogue lines through the reviewed-batch workflow (92 chunks, Opus writer and verifier), 1503 rewritten, 2451 English-accident and same-concept links accepted per line, 24 residue rows by hand; Hands topic id corrected to "las Manos", Gudling el Granuja, close-combat term; `just topic-graph` 0/0 and in the gate; DECISIONS 173, TOOLING 174 | 3507 | 0 | 1515 | 0 | 16606b77 |
+| infra-37 | `topics.tsv`, the committed topic registry, and `scripts/topics.py seed`/`check`: 2195 rows (2192 Topic, 3 Journal), 13 without an English topic and 39 without a Spanish one, each with a note; stage 0 of `align.pair_topics` (the four stages now only run for what the registry does not name), `topic-pairs.tsv` retired into it, `rename_topic.py` rewrites the row it renames; `just topics` in `just lint` and the check set at 0 problems; aligned.tsv byte-identical, topic-graph 0/0, 320 tests; TOOLING 175 | 2195 | | | | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -171,6 +172,21 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - `Tumbas de Skaalara` (Bloodmoon, one Korst Wind-Eye line) has no English
   topic: a Spanish-only addition; decide whether to keep it, and if so pair
   or delete it (TOOLING 167).
+- Nine registry rows carry no English topic because the seed could not
+  settle them, and 39 English topics carry no Spanish record (TOOLING 175):
+  `armadura de Stalhrim`, `Fuerte Frostmoth`, `ultimos rumores`, `Botas del
+  apostol`, `fuertes de la Legion`, `Risi Ice-Mane` (Bloodmoon),
+  `Sacerdotes Disidentes`, `proteger a Barenziah`, `Servicios` (Tribunal).
+  Each needs both topics read once; `Risi Ice-Mane` looks like an
+  untranslated leftover beside `Risi Melena-Helada`, and the English side of
+  the list holds its likely partners (`latest rumors`, `Boots of the
+  Apostle`, `Forts`, `Dissident Priests`, `Services`).
+- Three Spanish `Journal` records carry a mangled id -- `HH_SunkenTreaClaro`
+  (Tribunal, Correccion Quests) and `HH_BuriedTreaClaro` (Tribunal), from a
+  "sure" -> "claro" replace: the English id is `HH_SunkenTreasure` /
+  `HH_BuriedTreasure`, and a journal id is what a script names, so those
+  records never fire. Registry rows record them (TOOLING 175); fixing them
+  is a rename in `src/`.
 - Flamebolt family: the base Flamebolt "Virote de fuego" and Flamearrow
   "Flecha de fuego" while every Cruel and Dire rung says "de llamas"
   (DECISIONS 156(2), 161); one family sweep with the `flamebolt.legacy` forms.

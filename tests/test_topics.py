@@ -1,0 +1,291 @@
+"""The topic registry: its file format, the seed, and what `check` reports.
+
+`topics.tsv` is the committed pairing of English and Spanish dialogue topics
+(scripts/topics.py). The pairing itself is exercised in test_topic_pairs.py;
+here the subject is the file and the checker that keeps it true.
+"""
+import os
+import sys
+import tempfile
+import unittest
+from typing import Any
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import align  # noqa: E402
+import topics  # noqa: E402
+
+Record = dict[str, Any]
+SourceFile = tuple[str, list[Record]]
+
+
+def info(iid: str, text: str = "", speaker: str = "", cell: str = "") -> Record:
+    return {"type": "DialogueInfo", "id": iid, "flags": "", "text": text,
+            "speaker_id": speaker, "speaker_race": "", "speaker_class": "",
+            "speaker_faction": "", "speaker_cell": cell, "player_faction": "",
+            "data": {"dialogue_type": "Topic", "speaker_sex": "Any",
+                     "disposition": 0, "speaker_rank": -1, "player_rank": -1},
+            "filters": [], "script_text": ""}
+
+
+def dialogue(name: str, *infos: Record, kind: str = "Topic",
+             deleted: bool = False) -> list[Record]:
+    return [{"type": "Dialogue", "id": name,
+             "flags": "DELETED" if deleted else "", "dialogue_type": kind},
+            *infos]
+
+
+def english(*groups: list[Record], master: str = "Bloodmoon") -> list[SourceFile]:
+    return [(f"/tree/tmp/en/{master}.json", [r for g in groups for r in g])]
+
+
+def spanish(*groups: list[Record], master: str = "Bloodmoon") -> list[SourceFile]:
+    return [(f"/tree/src/Espanol - {master}/24_Dialogue/t.json",
+             [r for g in groups for r in g])]
+
+
+def rows(*values: tuple[str, str, str, str, str]) -> topics.Registry:
+    return topics.Registry([topics.Row(*v) for v in values])
+
+
+def problems(registry: topics.Registry, en_files: list[SourceFile],
+             es_files: list[SourceFile]) -> list[str]:
+    found, _warnings = topics.check_files(registry, en_files, es_files, False)
+    return [f"{p.kind}: {p.detail}" for p in found]
+
+
+def kinds(registry: topics.Registry, en_files: list[SourceFile],
+          es_files: list[SourceFile]) -> list[str]:
+    found, _warnings = topics.check_files(registry, en_files, es_files, False)
+    return sorted(p.kind for p in found)
+
+
+class FileFormatTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self.temp.name, "topics.tsv")
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def write(self, body: str) -> None:
+        with open(self.path, "w", encoding="utf-8") as stream:
+            stream.write(body)
+
+    def test_comments_and_blank_lines_are_ignored(self) -> None:
+        self.write("# a comment\n\n  \nBloodmoon\tTopic\tsnow\tnieve\t\n")
+        registry = topics.read_registry(self.path)
+        self.assertEqual([r.key for r in registry.rows],
+                         [("Bloodmoon", "Topic", "snow", "nieve")])
+
+    def test_a_missing_file_is_empty_not_an_error(self) -> None:
+        self.assertEqual(len(topics.read_registry(self.path + ".nope")), 0)
+
+    def test_a_row_with_an_empty_side_needs_a_note(self) -> None:
+        self.write("Bloodmoon\tTopic\t\tnieve\t\n")
+        with self.assertRaises(ValueError):
+            topics.read_registry(self.path)
+        self.write("Bloodmoon\tTopic\t\tnieve\tSpanish-only\n")
+        self.assertEqual(len(topics.read_registry(self.path)), 1)
+
+    def test_a_row_without_five_columns_is_rejected(self) -> None:
+        self.write("Bloodmoon\tTopic\tsnow\tnieve\n")
+        with self.assertRaises(ValueError):
+            topics.read_registry(self.path)
+
+    def test_a_row_with_no_topic_at_all_is_rejected(self) -> None:
+        self.write("Bloodmoon\tTopic\t\t\tnothing\n")
+        with self.assertRaises(ValueError):
+            topics.read_registry(self.path)
+
+    def test_a_round_trip_keeps_the_rows_and_the_spaces_in_an_id(self) -> None:
+        """Bethesda shipped a topic whose id ends in a space."""
+        written = [topics.Row("Tribunal", "Topic", "duties", "deberes", ""),
+                   topics.Row("Morrowind", "Topic", "Telvanni Mouths ",
+                              "vocales Telvanni", "")]
+        topics.write_registry(self.path, written)
+        back = topics.read_registry(self.path)
+        self.assertEqual([r.topic_en for r in back.rows],
+                         ["Telvanni Mouths ", "duties"])  # Morrowind sorts first
+        self.assertEqual(back.rows[0].topic_es, "vocales Telvanni")
+
+    def test_the_repository_registry_parses_and_is_sorted(self) -> None:
+        registry = topics.read_registry(topics.DEF_REGISTRY)
+        self.assertTrue(len(registry) > 0)
+        self.assertEqual([r.key for r in registry.rows],
+                         [r.key for r in sorted(registry.rows,
+                                                key=topics.sort_key)])
+        for row in registry.rows:
+            self.assertTrue(row.topic_en or row.note,
+                            f"{row} needs a note")
+            self.assertTrue(row.topic_es or row.note,
+                            f"{row} needs a note")
+
+
+class SeedTest(unittest.TestCase):
+    def test_seed_then_check_reports_nothing(self) -> None:
+        en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")),
+                     dialogue("duties", info("s2", "Sweep.", speaker="npc")))
+        es = spanish(dialogue("nieve", info("s1", "Nieve.", speaker="npc")))
+        seeded = topics.Registry(topics.seed_rows(en, es, topics.Registry([])))
+        self.assertEqual({(r.topic_en, r.topic_es) for r in seeded.rows},
+                         {("snow", "nieve"), ("duties", "")})
+        self.assertEqual(problems(seeded, en, es), [])
+
+    def test_the_seed_keeps_a_note_already_written(self) -> None:
+        en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")))
+        es = spanish(dialogue("nieve", info("s1", "Nieve.", speaker="npc")),
+                     dialogue("Tumbas", info("x9", "Solo en espanol.")))
+        old = rows(("Bloodmoon", "Topic", "", "Tumbas", "a Spanish-only addition"))
+        seeded = topics.seed_rows(en, es, old)
+        note = next(r.note for r in seeded if r.topic_es == "Tumbas")
+        self.assertEqual(note, "a Spanish-only addition")
+
+    def test_a_deleted_rename_stub_gets_no_row(self) -> None:
+        """`rename_topic.py` leaves a DELETED record where the old id was."""
+        en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")))
+        es = spanish(dialogue("snow", deleted=True),
+                     dialogue("nieve", info("s1", "Nieve.", speaker="npc")))
+        seeded = topics.seed_rows(en, es, topics.Registry([]))
+        self.assertEqual([(r.topic_en, r.topic_es) for r in seeded],
+                         [("snow", "nieve")])
+
+
+class CheckTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")))
+        self.es = spanish(dialogue("nieve", info("s1", "Nieve.", speaker="npc")))
+        self.good = rows(("Bloodmoon", "Topic", "snow", "nieve", ""))
+
+    def test_a_complete_registry_reports_nothing(self) -> None:
+        self.assertEqual(problems(self.good, self.en, self.es), [])
+
+    def test_a_spanish_topic_with_no_row_is_reported(self) -> None:
+        es = spanish(dialogue("nieve", info("s1", "Nieve.", speaker="npc")),
+                     dialogue("lluvia", info("s2", "Lluvia.", speaker="npc")))
+        self.assertEqual(kinds(self.good, self.en, es), ["no-row"])
+
+    def test_an_english_topic_with_no_row_is_reported(self) -> None:
+        en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")),
+                     dialogue("rain", info("s2", "Rain.", speaker="npc")))
+        self.assertEqual(kinds(self.good, en, self.es), ["no-row"])
+
+    def test_a_row_naming_a_topic_that_is_gone_is_stale(self) -> None:
+        registry = rows(("Bloodmoon", "Topic", "snow", "nevada", "renamed"))
+        found = problems(registry, self.en, self.es)
+        self.assertIn("stale", found[0])
+        self.assertEqual(kinds(registry, self.en, self.es), ["no-row", "stale"])
+
+    def test_a_row_in_the_wrong_master_is_stale_and_says_where(self) -> None:
+        registry = rows(("Tribunal", "Topic", "snow", "nieve", ""))
+        found = problems(registry, self.en, self.es)
+        self.assertTrue(any("Bloodmoon Topic" in f for f in found), found)
+
+    def test_a_duplicated_row_is_reported_as_over_claimed(self) -> None:
+        registry = rows(("Bloodmoon", "Topic", "snow", "nieve", ""),
+                        ("Bloodmoon", "Topic", "snow", "nieve", ""))
+        self.assertEqual(kinds(registry, self.en, self.es),
+                         ["over-claimed", "over-claimed"])
+
+    def test_a_row_of_the_wrong_kind_is_stale(self) -> None:
+        """The ids exist, but as Topic records, not as a Journal."""
+        registry = rows(("Bloodmoon", "Journal", "snow", "nieve", ""))
+        found = problems(registry, self.en, self.es)
+        self.assertEqual(kinds(registry, self.en, self.es),
+                         ["no-row", "no-row", "stale", "stale"])
+        self.assertTrue(any("Bloodmoon Topic" in f for f in found), found)
+
+    def test_a_deleted_spanish_topic_needs_no_row(self) -> None:
+        es = spanish(dialogue("snow", deleted=True),
+                     dialogue("nieve", info("s1", "Nieve.", speaker="npc")))
+        self.assertEqual(problems(self.good, self.en, es), [])
+
+    def test_identical_ids_of_another_kind_need_no_row(self) -> None:
+        en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")),
+                     dialogue("MS_Liar", info("j1", "Journal."), kind="Journal"))
+        es = spanish(dialogue("nieve", info("s1", "Nieve.", speaker="npc")),
+                     dialogue("MS_Liar", info("j1", "Diario."), kind="Journal"))
+        self.assertEqual(problems(self.good, en, es), [])
+
+    def test_a_spanish_journal_id_the_english_lacks_is_reported(self) -> None:
+        """The mangled ids (`HH_SunkenTreaClaro`) must not pass in silence."""
+        es = spanish(dialogue("nieve", info("s1", "Nieve.", speaker="npc")),
+                     dialogue("HH_SunkenTreaClaro", info("j1", "Diario."),
+                              kind="Journal"))
+        self.assertEqual(kinds(self.good, self.en, es), ["no-row"])
+        registry = rows(("Bloodmoon", "Topic", "snow", "nieve", ""),
+                        ("Bloodmoon", "Journal", "", "HH_SunkenTreaClaro",
+                         "id mangled by a replace pass"))
+        self.assertEqual(problems(registry, self.en, es), [])
+
+    def test_an_english_record_of_another_kind_needs_no_row(self) -> None:
+        """A master may declare a Journal the Spanish plugin never overrides."""
+        en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")),
+                     dialogue("MS_Liar", info("j1", "Journal."), kind="Journal"))
+        self.assertEqual(problems(self.good, en, self.es), [])
+
+    def test_a_patch_plugin_is_checked_against_every_master(self) -> None:
+        en = english(dialogue("MS_Liar", info("j1", "Journal."), kind="Journal"),
+                     master="Morrowind")
+        es = spanish(dialogue("MS_Liar", info("j1", "Diario."), kind="Journal"),
+                     master="Correccion Quests")
+        self.assertEqual(problems(topics.Registry([]), en, es), [])
+
+    def test_the_stages_disagreeing_is_a_warning_not_a_problem(self) -> None:
+        en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")),
+                     dialogue("nieve", info("s2", "Nieve.", speaker="npc")))
+        es = spanish(dialogue("nieve", info("x1", "Nieve.", speaker="npc")))
+        registry = rows(("Bloodmoon", "Topic", "snow", "nieve", "read both"),
+                        ("Bloodmoon", "Topic", "nieve", "", "dropped"))
+        found, warnings = topics.check_files(registry, en, es, True)
+        self.assertEqual(found, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("the stages say 'nieve'", warnings[0])
+
+
+class RenameTest(unittest.TestCase):
+    """scripts/rename_topic.py keeps the registry row in step with a rename."""
+
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self.temp.name, "topics.tsv")
+        topics.write_registry(self.path, [
+            topics.Row("Bloodmoon", "Topic", "snow", "nieve", ""),
+            topics.Row("Tribunal", "Topic", "snow", "nieve", "")])
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def test_only_the_renamed_master_s_row_moves(self) -> None:
+        import rename_topic
+        changed = rename_topic.update_registry("nieve", "nevada",
+                                               {"Bloodmoon"}, self.path)
+        self.assertEqual(changed, 1)
+        back = topics.read_registry(self.path)
+        self.assertEqual({(r.master, r.topic_es) for r in back.rows},
+                         {("Bloodmoon", "nevada"), ("Tribunal", "nieve")})
+
+    def test_a_dry_run_writes_nothing(self) -> None:
+        import rename_topic
+        changed = rename_topic.update_registry("nieve", "nevada", {"Bloodmoon"},
+                                               self.path, dry_run=True)
+        self.assertEqual(changed, 1)
+        back = topics.read_registry(self.path)
+        self.assertEqual({r.topic_es for r in back.rows}, {"nieve"})
+
+    def test_the_plugin_directory_names_its_master(self) -> None:
+        import rename_topic
+        self.assertEqual(rename_topic.master_of_dir("src/Espanol - Bloodmoon"),
+                         "Bloodmoon")
+        self.assertEqual(rename_topic.master_of_dir("src/Espanol - Bloodmoon/"),
+                         "Bloodmoon")
+
+
+class AlignTest(unittest.TestCase):
+    def test_align_reads_the_repository_registry(self) -> None:
+        registry = align.read_topics()
+        self.assertTrue(len(registry) > 0)
+        self.assertIn("Topic", registry.kinds)
+
+
+if __name__ == "__main__":
+    unittest.main()
