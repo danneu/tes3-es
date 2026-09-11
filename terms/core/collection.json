@@ -12635,6 +12635,107 @@
       ]
     },
     {
+      "id": "reaver.npc",
+      "english": {
+        "canonical": "Reaver",
+        "aliases": [
+          "Reavers"
+        ],
+        "inflections": [],
+        "sense": "The raider bands that harry Solstheim in Bloodmoon: the topic \"Reavers\", the bm_reaver_* NPCs and the lines that name them. Owner call 2026-09-11: the topic id is Spanish, so the word is translated everywhere."
+      },
+      "spanish": {
+        "preferred": "Asolador",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "Segador",
+            "reason": "Rank 7 of the vampire clan ladder (Clan Aundae, Berne, Quarra), a different sense of the English word; the raiders of Solstheim are Asoladores."
+          }
+        ],
+        "unclassified": [
+          "Asoladores"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Reaver",
+          "Reavers"
+        ],
+        "forward_spanish_forms": [
+          "Asolador",
+          "Asoladores",
+          "Segador"
+        ]
+      },
+      "rationale": "Owner call 2026-09-11: the Bloodmoon topic id \"Reavers\" is renamed \"Asoladores\", so every line that links it writes the Spanish word. Asolador keeps the menace the English carries; raider is a separate term (raider.legacy, Saqueador, for the Riekling Raider).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Asaltantes",
+          "reason": "Literal, and already the corpus's word for raider; it also made the Spanish gloss its own topic id."
+        }
+      ],
+      "decision_refs": [
+        185
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "reaver.npc",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Class",
+          "id": "barbarian",
+          "field": "description",
+          "topic": "",
+          "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction.",
+          "status": "accepted"
+        },
+        {
+          "term_id": "reaver.npc",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "2851582567448671",
+          "field": "text",
+          "topic": "pequeño secreto",
+          "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction.",
+          "status": "accepted"
+        },
+        {
+          "term_id": "reaver.npc",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "456720023181477534",
+          "field": "text",
+          "topic": "pequeño secreto",
+          "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction.",
+          "status": "accepted"
+        },
+        {
+          "term_id": "reaver.npc",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "6404234940546818",
+          "field": "text",
+          "topic": "Greeting 5",
+          "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction.",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": [
+        "Owner call of 2026-09-11 (topic-id cleanup, run C07); its DECISIONS entry is not written yet, so no decision reference is recorded."
+      ]
+    },
+    {
       "id": "recall.legacy",
       "english": {
         "canonical": "Recall",

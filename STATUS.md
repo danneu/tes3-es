@@ -63,7 +63,8 @@ so the pass is closed. The books remain the required queue.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| gmst-case | GameSetting string values to sentence case (owner decision 2026-09-11, DECISIONS 184): `scripts/gmst_case.py` walks `value.data` with the pass-4 proper-noun and exception tables, splitting a value into sentences first so every sentence keeps its own first word; 318 strings converted in `01_GameSetting.json` (314 Morrowind, 4 Bloodmoon), including `sDefaultCellname` "Tierra Salvaje" -> "Tierra salvaje" (a common-noun map label, not a place name). Exempt: the 142 `sKeyName_*` key caps and `sStartCell`/`sStartCellError` (new `gmst` rows in the exception table), the 28 engine ids with an underscore, and 18 upstream placeholders whose value is their own setting id. `Xbox` and `Warnings` added to the proper-noun table. Prose sweep: 13 quotations of a converted label fixed in `06_Skill.json` (6), `28_Book.json` (6) and `03_Class.json` (1); 17 left alone because they carry a live topic id or a case-insensitive cell filter (see Deferred). 17 new tests, 406 pass, checks all passed | 318 | | 331 | 0 | (next commit fills) |
+| C07 | Topic-id cleanup (owner decisions 2026-09-11, DECISIONS 185): nine ids renamed through `scripts/rename_topic.py`. Title Case left by the gmst-case sweep goes to sentence case (`pociones de restaurar salud`, `poción de curar enfermedad común`, `pergaminos de intervención divina`, `Intervención divina`, `Armadura ligera sanguínea` -- the first capital follows the English id's own); the two accent-less ids are fixed (`luchar contra mí`, `Último enano vivo`); `Lanza de la Piedad Amarga` takes the Weapon records' name `Lanza de la amarga piedad` (the `spear-of-bitter-mercy.legacy` term already said so); the Bloodmoon `Reavers` becomes `Asoladores`. Two `AddTopic` calls followed (`08_Script.json`, Tribunal `04_Script.json`) and one result script (`2455_encantamiento.json`). Prose sweep: 21 dialogue lines recased or reworded, plus the Reavers gloss line (80362073947489036) rewritten so no gloss is needed now that the id is Spanish. New term `reaver.npc` (Asolador; rejected "Asaltantes"), which turned up the rest of the English word: the six `bm_reaver_*` NPCs are renamed "Asolador" (same faction), the vampire clan rank 7 keeps "Segador" as a qualified alternative (a different sense), and four "sea reaver" prose rows take term exceptions. Renaming the topic left the English `Reavers` Dialogue record alive beside it, so `24_Dialogue/0996_Reavers.json` deletes it, the shape every earlier rename uses. Four keep rows that named the old ids are resolved: `topic-graph-keep.tsv` loses the `Last Living Dwarf` row and `topic-collisions-ok.tsv` the two `lanza` rows (the rename is exactly the fix they asked for); the `Reavers` collision row is re-keyed to `Asoladores`. `Tumbas de Skaalara` kept as a Spanish-only topic, its registry note updated; the `Hands` deferral was already stale. The `speaker_cell` filter "Tierra Salvaje" in `24_Dialogue/0832_Hello.json` stays: OpenMW compares it case-insensitively. 40 fields touched in all (9 Dialogue ids, 3 AddTopic calls, 21 dialogue texts, 6 NPC names, 1 deletion record). Checks all passed, 406 tests pass | 9 | | 40 | 0 | (next commit fills) |
+| gmst-case | GameSetting string values to sentence case (owner decision 2026-09-11, DECISIONS 184): `scripts/gmst_case.py` walks `value.data` with the pass-4 proper-noun and exception tables, splitting a value into sentences first so every sentence keeps its own first word; 318 strings converted in `01_GameSetting.json` (314 Morrowind, 4 Bloodmoon), including `sDefaultCellname` "Tierra Salvaje" -> "Tierra salvaje" (a common-noun map label, not a place name). Exempt: the 142 `sKeyName_*` key caps and `sStartCell`/`sStartCellError` (new `gmst` rows in the exception table), the 28 engine ids with an underscore, and 18 upstream placeholders whose value is their own setting id. `Xbox` and `Warnings` added to the proper-noun table. Prose sweep: 13 quotations of a converted label fixed in `06_Skill.json` (6), `28_Book.json` (6) and `03_Class.json` (1); 17 left alone because they carry a live topic id or a case-insensitive cell filter (see Deferred). 17 new tests, 406 pass, checks all passed | 318 | | 331 | 0 | 5f6e631c |
 | flamebolt-family | owner decision (DECISIONS 183): the flame ammunition family uses "de llamas" on every rung, including the base; `flame_bolt` "Virote de fuego" -> "Virote de llamas", `flame arrow` "Flecha de fuego" -> "Flecha de llamas", `flamestar` "Estrella de fuego" -> "Estrella de llamas" in `14_Weapon.json`; `flamebolt.legacy` term updated (old form moved to rejected, new form accepted); lint name rows 0 | 3 | | 3 | 0 | d031de10 |
 | ui-l10n-close | the pass's two owner calls (DECISIONS 148): `sDifficulty`/`sEasy`/`sHard` added to `src/Espanol - Morrowind` so the Difficulty row is Spanish, and `WindowModeWindowedFullscreen` shortened to "Ventana sin bordes" (18 chars against a 200px box; the literal was 28, upstream's longest is 24); term table and brief revised | 1 | | 5 | 0 | |
 | ui-l10n-rest | the remaining seven contexts: OMWControls (97), Interface (58), OMWShaders (39), OMWCamera (36), Calendar (35), OMWCombat (9); OMWControls takes Morrowind's own key-binding vocabulary, Calendar the Tamrielic weekdays (DECISIONS 147); `data/l10n` added to the release recipe; l10n 0 errors, 10 accounted-for warnings across 8 files | 6 | | | | |
@@ -180,19 +181,6 @@ Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
-- Title Case that survives inside a topic id (gmst-case sweep, DECISIONS 184):
-  five topic ids quote a converted label (`pociones de Restaurar Salud`,
-  `poción de Curar Enfermedad Común`, `pergaminos de Intervención Divina`,
-  `Intervención Divina`, `Armadura Ligera sanguínea`), so the 11 dialogue
-  lines and one `AddTopic` script call that mention them keep the old casing
-  to keep the link alive. Fixing them means `scripts/rename_topic.py`, which
-  is its own decision. The `speaker_cell` filter "Tierra Salvaje" in
-  `24_Dialogue/0832_Hello.json` is left too: OpenMW compares it
-  case-insensitively (`ciStartsWith`, `mwdialogue/filter.cpp:201`), so it
-  still matches the new `sDefaultCellname`.
-- `Tumbas de Skaalara` (Bloodmoon, one Korst Wind-Eye line) has no English
-  topic: a Spanish-only addition; decide whether to keep it, and if so pair
-  or delete it (TOOLING 167).
 - Invented info ids: closed by run C06; `just dupes` is the gate and reads
   0 line, 0 topic, 0 stale. The two shapes it deliberately leaves standing
   are a Correccion Quests twin beside a DELETED stub of the master's id (559
@@ -206,23 +194,17 @@ entry's status with a new entry (never edit an old one) and removing the row.
   from the same reading: a deletion file carries one DELETED Dialogue record
   and no infos, because the engine sends an INFO after a DELETED DIAL into
   the previous topic.
-- The Bloodmoon topic `Reavers` keeps the untranslated English id, so no
-  Spanish line can link it without writing the English word; the four lines
-  of the topic itself do write "Reavers" (one of them glosses it as
-  "asaltantes"), and run C04 made the three `ultimos rumores` lines match.
-  A rename to a Spanish id is a topic-level decision for a later pass.
 - English-named cell files that are not deletion records (92 with content, 17
   empty without the DELETED flag; DECISIONS 162): worth a look in a cell-name
   pass. The deletion records themselves (1196 files) are the rename mechanism
   and stay.
 
 
-- Left by the topic-graph run (DECISIONS 173, consequences): rename the topic
-  `Lanza de la Piedad Amarga` to the weapon's name; the Spell "armor eater" as
-  "Comearmaduras"; "la cilicio" in the TT_HairShirt journal; two mistranslations
-  outside the run's rows (25257250481672719256, 12088220111058631751); the ids
-  `luchar contra mi` and `Ultimo enano Vivo` lack accents; the English `Hands`
-  topic pairs to nothing.
+- Left by the topic-graph run (DECISIONS 173, consequences): the Spell "armor
+  eater" as "Comearmaduras"; "la cilicio" in the TT_HairShirt journal; two
+  mistranslations outside the run's rows (25257250481672719256,
+  12088220111058631751). The topic rename, the two missing accents and the
+  `Hands` pairing are closed by run C07.
 - "mujer sabia" casing (DECISIONS 63): follow the English's own case; the
   corpus has 91 lowercase to 41 capitalized to reconcile.
 - "killing" versus "asesinato" in the law and honor lines (run 21): the
