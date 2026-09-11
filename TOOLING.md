@@ -933,6 +933,16 @@ Rejected: professional voice cloning (needs 30 minutes of audio and a verificati
 
 Consequences: `tests/test_voice_catalog.py` grew multipart, sample-limit, mismatch, name-resolution and sample-id tests (293 tests). The backfill resolved 29 of the 32 manual entries; the three `chargenwalk` files keep a name-less entry because the old notes never recorded their voice. No voice was cloned against the account yet: the request builder is unit-tested and the HTTP layer was verified against a local stub. The spec is `scratch/20260910-voice-ui-spec.md`.
 
+## 174. The topic graph is a gate: `just lint` and the check set require 0 missing and 0 stray (2026-09-10)
+
+Context: TOOLING 167 said the check would join the gate once the DECISIONS 163 rewrites landed; DECISIONS 173 landed them.
+
+Decision: `just lint` depends on `topic-graph` beside `links`; `scripts/pass6/checks.py` runs `just topic-graph` and requires both counts at 0, reading the summary line on stderr. Exceptions stay per line in `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` with a note each; a stale row is reported and should be removed in the commit that made it stale. `topic-collisions` (hunspell, nix) is kept as the wider single-word probe but is no longer the measure.
+
+Rejected: wildcard rules per topic (DECISIONS 173).
+
+Consequences: the check set has seven checks; `just lint` takes about twenty seconds longer.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -977,9 +987,11 @@ improvements in scripts/align.py.
 | infra-26 | `just release` and `scripts/fallback.py`: one-line `config=` install with the ini questions as fallback lines; TOOLING 137; 139 tests pass | | | | | 1f28c48d |
 | infra-27 | `ini/Morrowind.json` mirror of the Morrowind.ini text, `scripts/ini_text.py`, Ini in align.FIELDS and protect.UNLINKED_TYPES; TOOLING 138; 144 tests pass | | | | | 1283cfcc |
 | infra-28 | legacy migration ledger demoted to provenance; `tests/test_term_migration.py` archive check; TOOLING 160 | | | | | c5f85e2b |
-| infra-29 | Topic graph checked both ways (`just topic-graph`, scripts/topic_graph.py); topic pairing: stubs excluded, duplicated English topics as second names, stage 4 by master + count + cell-insensitive filter shape, `topic-pairs.tsv` overrides (13 rows); aligned.tsv +257 rows, 0 changed, unpaired live topics 70 -> 1; graph 2046 missing / 1995 stray before the rewrites; 222 tests; TOOLING 167 | | | | | (next commit fills) |
-| infra-29 | `just lint` 2m33s to 21s: English forms indexed by first word in `scripts/glossary.py`, identical report, 188 tests pass; TOOLING 165 | | | | | |
 | infra-30 | `just voice-ui`: ElevenLabs voice tool (scripts/voice_ui/, voice/voices.json, voice/provenance.json); catalog 94 groups, one live candidate generated and promoted then removed, 256 tests pass; TOOLING 169 | | | | | |
 | infra-31 | "no speech" marks for wordless voice files (`POST/DELETE /api/skip`, `/api/skip-group`, `voice_progress.py --provenance`); UI tag, filter and `n` key; skip/unskip round trip verified live on `ww/scrm.mp3` and in the browser, 263 tests pass; TOOLING 170 | | | | | |
+| infra-29 | `just lint` 2m33s to 21s: English forms indexed by first word in `scripts/glossary.py`, identical report, 188 tests pass; TOOLING 165 | | | | | |
 | infra-32 | UUIDv7 candidate ids in the voice UI (`store.uuid7`, `migrate_candidates`, `?v=<created>` cache-buster, 400 on a malformed id); a per-row Generate autoplays its candidate through the chip's play path; 3 numbered candidates and one provenance entry migrated, live API and Chrome checks pass, 269 tests pass; TOOLING 171 | | | | | |
 | infra-33 | voice cloning from selected English lines in the voice UI (`POST /api/samples`, `/api/voices`, `/audio/sample/...`, row checkboxes, sample bar, clone modal) and voice provenance on every file (`voice_id`, `voice_name`, `voice_mismatch`, amber row and chip marks, "voice mismatch only" filter); `scripts/voice_ui/backfill_voices.py` resolved 29 of 32 manual entries; live sample build probed mono/44100/64k at the expected duration, the clone request verified against a local stub, 293 tests pass; TOOLING 172 | | | | | |
+| infra-34 | Topic graph checked both ways (`just topic-graph`, scripts/topic_graph.py); topic pairing: stubs excluded, duplicated English topics as second names, stage 4 by master + count + cell-insensitive filter shape, `topic-pairs.tsv` overrides (13 rows); aligned.tsv +257 rows, 0 changed, unpaired live topics 70 -> 1; graph 2046 missing / 1995 stray before the rewrites; 222 tests; TOOLING 167 | | | | | 2a54aa46 |
+| infra-35 | batch items may unprotect the stray links they lose; 227 tests; TOOLING 168 | | | | | 7f526b20 |
+| infra-36 | topic graph in `just lint` and the check set at 0 missing / 0 stray; TOOLING 174 | | | | | (next commit fills) |

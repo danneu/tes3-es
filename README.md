@@ -187,7 +187,7 @@ single-word ids hunspell es_ES knows are checked, and only in lines whose
 English does not already use the English id, so deliberate links stay quiet.
 Accepted rows go in `topic-collisions-ok.tsv` -> `tmp/topic-collisions.tsv`.
 
-`links` (also run by `just lint`) reports the opposite failure: a topic that
+`links` and `topic-graph` are both run by `just lint`. `links` reports the opposite failure: a topic that
 should link and does not. OpenMW only starts a keyword match at the text
 start or after newline, space, tab, apostrophe, straight quote, "(" or "["
 (TOOLING 142), so "¿Drulene Falen sigue...?" never links the name and the

@@ -20,6 +20,7 @@ COMMANDS: dict[str, list[str]] = {
     'spell': ['nix', 'develop', '-c', 'just', 'spell'],
     'variety': ['just', 'variety'],
     'links': ['just', 'links'],
+    'topic-graph': ['just', 'topic-graph'],
 }
 
 
@@ -70,6 +71,13 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                 else:
                     prose += 1
         return {'name_issues': names, 'prose_issues': prose}, names == 0
+    if name == 'topic-graph':
+        found = re.search(r'^topic-graph: (\d+) missing, (\d+) stray \(\d+ kept\) -> .+$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('topic-graph summary line not found')
+        missing, stray = int(found.group(1)), int(found.group(2))
+        return {'missing': missing, 'stray': stray}, missing == 0 and stray == 0
     if name == 'build':
         return {}, True  # just uses bash -euo pipefail; every build command must succeed.
     patterns = {

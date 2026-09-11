@@ -40,7 +40,7 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). Next: the rest of DECISIONS 163 (magicka, the stray-line rewrites, the gate), then books run 03,
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run 03,
 or the small sweeps under deferred items.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
@@ -139,6 +139,7 @@ so the pass is closed. The books remain the required queue.
 | H01 | Held pass 7 rows applied after the legacy freeze was retired (TOOLING 160): 40 names, 225 sweeps, 8 topic renames, 12 legacy terms retargeted, 8 duplicate terms removed; DECISIONS 161 | 44 | 0 | 44 | 0 | 760e4fbd |
 | C01 | Topic-collision triage, renames: 175 topics triaged (Opus), 23 ids renamed with every English link rewritten to carry the new id (235 records, 188 of them Writ -> mandato), terms writ.concept and bounty.crime; collision report 2819 -> 1943 hits; DECISIONS 163(1) | 235 | 0 | 235 | 0 | 68f85b3e |
 | C02 | Magicka as a loanword: 177 fields across six record types, the topic magia -> magicka with its links rewritten, 6 terms; collision report 1943 -> 1860; DECISIONS 164 | 177 | 0 | 177 | 0 | 5ff1ffcd |
+| C03 | Topic graph to zero: 3507 dialogue lines through the reviewed-batch workflow (92 chunks, Opus writer and verifier), 1503 rewritten, 2451 English-accident and same-concept links accepted per line, 24 residue rows by hand; Hands topic id corrected to "las Manos", Gudling el Granuja, close-combat term; `just topic-graph` 0/0 and in the gate; DECISIONS 173, TOOLING 174 | 3507 | 0 | 1515 | 0 | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -179,15 +180,12 @@ entry's status with a new entry (never edit an old one) and removing the row.
   and stay.
 
 
-- Topic-collision triage (DECISIONS 64): `nix develop -c just
-  topic-collisions` lists lines that hyperlink a common-word topic id. Policy:
-  a proper name or item that is a Spanish word gets a qualified id ("ruinas
-  de Vas" done; "tanto" the Akaviri dagger and "ceder" (English "yield", entry 68) are the next candidates), a verb or
-  function-word topic takes a noun form when the English allows ("servir",
-  "encanta"), content words that link their own concept are accepted in
-  `topic-collisions-ok.tsv`. "Fondo" for Background is also a poor rendering
-  and should become "Antecedentes" or similar in the same triage. About 175
-  topics to look at; an Opus agent pass.
+- Left by the topic-graph run (DECISIONS 173, consequences): rename the topic
+  `Lanza de la Piedad Amarga` to the weapon's name; the Spell "armor eater" as
+  "Comearmaduras"; "la cilicio" in the TT_HairShirt journal; two mistranslations
+  outside the run's rows (25257250481672719256, 12088220111058631751); the ids
+  `luchar contra mi` and `Ultimo enano Vivo` lack accents; the English `Hands`
+  topic pairs to nothing.
 - "mujer sabia" casing (DECISIONS 63): follow the English's own case; the
   corpus has 91 lowercase to 41 capitalized to reconcile.
 - "killing" versus "asesinato" in the law and honor lines (run 21): the

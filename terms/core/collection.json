@@ -28057,7 +28057,7 @@
         "sense": "Npc name."
       },
       "spanish": {
-        "preferred": "Gudling el Bribón",
+        "preferred": "Gudling el Granuja",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -28068,10 +28068,10 @@
           "Gudling the Rascal"
         ],
         "forward_spanish_forms": [
-          "Gudling el Bribón"
+          "Gudling el Granuja"
         ]
       },
-      "rationale": "'Canalla' is a villain; the dialogue recommends him warmly ('If you're interested in the hunter's craft, he's worth talking to'), so the English register is playful. 'Bribon' is taken by Scamp (DECISIONS 35). Quoted in prose (1).",
+      "rationale": "'Canalla' is a villain; the dialogue recommends him warmly ('If you're interested in the hunter's craft, he's worth talking to'), so the English register is playful. 'Bribon' is taken by Scamp (DECISIONS 35). Quoted in prose (1). Renamed to Granuja in DECISIONS 173: Bribón is the Scamp.",
       "provenance": "documented",
       "rejected": [
         {
@@ -28081,10 +28081,15 @@
         {
           "form": "Gudling el Pillo",
           "reason": "pillo is on the peninsular list (variety)"
+        },
+        {
+          "form": "Gudling el Bribón",
+          "reason": "Bribón is the Scamp creature's name (DECISIONS 173)"
         }
       ],
       "decision_refs": [
-        155
+        155,
+        173
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -47538,6 +47543,50 @@
       ],
       "decision_refs": [
         164
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "close-combat.concept",
+      "english": {
+        "canonical": "close combat",
+        "aliases": [
+          "melee"
+        ],
+        "inflections": [],
+        "sense": "fighting at arm's length with weapons, as opposed to spells and missiles; not the Hand-to-hand skill"
+      },
+      "spanish": {
+        "preferred": "combate cercano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "close combat"
+        ],
+        "forward_spanish_forms": [
+          "combate cercano"
+        ]
+      },
+      "rationale": "\"cuerpo a cuerpo\" is the Hand-to-hand skill and topic, so the general melee sense needs its own phrase; introduced in the topic-graph rewrite (three lines) and recorded so it recurs.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "cuerpo a cuerpo",
+          "reason": "the Hand-to-hand skill and topic id"
+        }
+      ],
+      "decision_refs": [
+        173
       ],
       "historical_decision_refs": [],
       "reservations": [],

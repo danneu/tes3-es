@@ -137,7 +137,7 @@ term-index:
 
 # Report Spanish text that diverges from its field's term scope
 [positional-arguments]
-lint *args: align links
+lint *args: align links topic-graph
     python3 scripts/glossary.py check terms "{{tmp}}/aligned.tsv" "$@"
 
 # Report dialogue lines where "¿" or "¡" hides a topic link (the engine's
