@@ -65,6 +65,15 @@ def voice_mismatch(has_spanish: bool, file_voice_id: str | None, group_voice_id:
     return (file_voice_id or "") != (group_voice_id or "")
 
 
+def voice_stale(has_spanish: bool, current_text: str, generated_text: object) -> bool:
+    """Report whether promoted audio was generated from older dialogue text."""
+    if not has_spanish or not isinstance(generated_text, str):
+        return False
+    return catalog.normalize_voice_text(current_text) != catalog.normalize_voice_text(
+        generated_text
+    )
+
+
 class Job:
     """A background generate-missing run."""
 
@@ -180,6 +189,8 @@ class State:
         made = self.store.provenance_for(path) or {}
         made_voice_id = made.get("voice_id") or None
         made_voice_name = made.get("voice_name") or None
+        generated_text = made.get("text")
+        source_text = made.get("source_text", generated_text)
         duration_en: float | None = None
         duration_es: float | None = None
         if with_duration:
@@ -202,6 +213,8 @@ class State:
             "skip_reason": skip_reason,
             "voice_id": made_voice_id,
             "voice_name": made_voice_name,
+            "voice_stale": voice_stale(has_spanish, entry["spanish"] or "", source_text),
+            "generated_text": generated_text if isinstance(generated_text, str) else None,
             "voice_mismatch": voice_mismatch(
                 has_spanish, made_voice_id, config.get("voice_id") or None
             ),
@@ -235,6 +248,7 @@ class State:
             "model_id": model_id,
             "settings": settings,
             "text": spoken,
+            "source_text": entry["spanish"] or "",
             "seed": seed,
             "created": store.now_stamp(),
             "candidate": candidate_id,
@@ -390,11 +404,25 @@ class State:
         meta = store.read_json(meta_path, {})
         self.store.promote(real_path, candidate_id, self.spanish_root)
         record = {key: value for key, value in meta.items() if key != "created"}
+        record.setdefault("source_text", entry["spanish"] or "")
         record["candidate"] = candidate_id
         record["promoted"] = store.now_stamp()
         self.store.set_provenance(real_path, record)
         self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
         self.run_voice_progress()
+        return self.file_json(entry)
+
+    def accept_current_text(self, path: str) -> dict[str, Any]:
+        """Acknowledge that existing audio still represents the current line."""
+        entry = self.entry(path)
+        real_path = entry["path"]
+        if not (self.spanish_root / real_path).is_file():
+            raise ApiError(f"no Spanish audio to keep for {real_path}", status=409)
+        made = self.store.provenance_for(real_path)
+        if made is None or not isinstance(made.get("text"), str):
+            raise ApiError(f"no generated-text provenance for {real_path}", status=409)
+        made["source_text"] = entry["spanish"] or ""
+        self.store.set_provenance(real_path, made)
         return self.file_json(entry)
 
     def remove_spanish(self, path: str) -> dict[str, Any]:
@@ -664,6 +692,10 @@ class Handler(BaseHTTPRequestHandler):
             text = body.get("text")
             self.send_json(state.generate(path, str(text) if text is not None else None))
             return
+        if raw == ["api", "accept-current-text"]:
+            body = self.body()
+            self.send_json(state.accept_current_text(str(body.get("path") or "")))
+            return
         if raw == ["api", "generate-missing"]:
             body = self.body()
             key = str(body.get("key") or "")
@@ -824,6 +856,7 @@ class Handler(BaseHTTPRequestHandler):
         spanish = state.spanish_paths()
         candidates = state.candidate_paths()
         skipped = {path.casefold() for path in state.store.skipped_paths()}
+        provenance = state.store.provenance()
         voices = state.store.voices()
         counts: dict[str, dict[str, int]] = {
             group["key"]: {
@@ -832,6 +865,7 @@ class Handler(BaseHTTPRequestHandler):
                 "with_spanish": 0,
                 "with_candidates": 0,
                 "skipped": 0,
+                "stale": 0,
             }
             for group in built.groups
         }
@@ -847,6 +881,10 @@ class Handler(BaseHTTPRequestHandler):
                 row["with_candidates"] += 1
             if folded in skipped:
                 row["skipped"] += 1
+            made = provenance.get(entry["path"]) or {}
+            source_text = made.get("source_text", made.get("text"))
+            if voice_stale(folded in spanish, entry["spanish"] or "", source_text):
+                row["stale"] += 1
         return [
             {
                 "key": group["key"],
@@ -877,6 +915,7 @@ class Handler(BaseHTTPRequestHandler):
             "voice": voices.get(key),
             "skipped": sum(1 for entry in files if entry["skipped"]),
             "mismatched": sum(1 for entry in files if entry["voice_mismatch"]),
+            "stale": sum(1 for entry in files if entry["voice_stale"]),
             "files": files,
         }
 

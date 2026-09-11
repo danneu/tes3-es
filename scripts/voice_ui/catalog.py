@@ -52,6 +52,13 @@ _NUMERIC_PREFIX = re.compile(r"^[0-9]+_")
 # --- path normalization ---------------------------------------------------
 
 
+def normalize_voice_text(text: str) -> str:
+    """Normalize synthesis-only spelling and punctuation for stale checks."""
+    letters = re.sub(r"[^a-záéíóúüñ' ]", "", text.lower().replace("-", ""))
+    collapsed = re.sub(r"(.)\1+", r"\1", letters)
+    return " ".join(collapsed.split())
+
+
 def normalize_sound_path(raw: str) -> str:
     """Return a sound_path in canonical form: forward slashes, no `vo/`, folded."""
     text = raw.replace("\\", "/").strip().strip("/")

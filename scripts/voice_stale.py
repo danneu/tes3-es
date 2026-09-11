@@ -9,9 +9,10 @@ from __future__ import annotations
 import argparse
 import glob
 import json
-import re
 import sys
 from pathlib import Path
+
+from voice_ui.catalog import normalize_voice_text
 
 
 def clip_key(sound_path: str) -> str:
@@ -19,18 +20,6 @@ def clip_key(sound_path: str) -> str:
     if parts and parts[0].lower() == "vo":
         parts = parts[1:]
     return "/".join(parts)
-
-
-def normalize(text: str) -> str:
-    """Ignore what a synthesis script changes for the voice, not the meaning.
-
-    Clip texts carry *emphasis*, pause dots, prosody punctuation, doubled
-    letters ("Mueree") and respellings ("duunmer"); none of that makes the
-    clip stale. Compare lowercase letters only, with runs collapsed.
-    """
-    letters = re.sub(r"[^a-záéíóúüñ' ]", "", text.lower().replace("-", ""))
-    collapsed = re.sub(r"(.)\1+", r"\1", letters)
-    return " ".join(collapsed.split())
 
 
 def main() -> int:
@@ -42,8 +31,8 @@ def main() -> int:
 
     with args.provenance.open(encoding="utf-8") as stream:
         provenance: dict[str, dict[str, object]] = json.load(stream)
-    by_key: dict[str, str] = {
-        key.lower(): str(entry["text"])
+    by_key: dict[str, tuple[str, str]] = {
+        key.lower(): (str(entry.get("source_text", entry["text"])), str(entry["text"]))
         for key, entry in provenance.items()
         if "text" in entry
     }
@@ -61,8 +50,11 @@ def main() -> int:
                 if key.lower() not in by_key:
                     continue
                 current = record["text"]
-                generated = by_key[key.lower()]
-                if normalize(current) != normalize(generated) and key not in seen:
+                compared, generated = by_key[key.lower()]
+                if (
+                    normalize_voice_text(current) != normalize_voice_text(compared)
+                    and key not in seen
+                ):
                     seen.add(key)
                     stale.append((key, record["id"], generated, current))
 

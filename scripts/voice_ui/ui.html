@@ -129,6 +129,7 @@ a { color: var(--accent); }
 .row.skipped { opacity: 0.55; }
 .row.mismatch { box-shadow: inset -3px 0 0 var(--warn); }
 .row.mismatch.cursor { box-shadow: inset 3px 0 0 var(--accent), inset -3px 0 0 var(--warn); }
+.row.stale { border-left: 3px solid var(--bad); padding-left: 5px; }
 
 /* Voice sample bar */
 #sample {
@@ -140,6 +141,7 @@ a { color: var(--accent); }
 #sample .sep { color: var(--line); }
 .skiplbl { color: var(--fg2); font-size: 11px; }
 .skiplbl b { color: var(--good); font-weight: 600; }
+.stalelbl { color: var(--bad); font-size: 11px; margin-top: 4px; white-space: pre-wrap; }
 .rowmain { display: grid; grid-template-columns: 20px 210px 1fr 1fr 300px; gap: 10px; align-items: start; }
 .csel { padding-top: 2px; }
 .csel input { margin: 0; }
@@ -227,6 +229,7 @@ a { color: var(--accent); }
       <label class="fld"><input type="checkbox" id="fcands"> has candidates only</label>
       <label class="fld"><input type="checkbox" id="fskipped"> skipped only</label>
       <label class="fld"><input type="checkbox" id="fmismatch"> voice mismatch only</label>
+      <label class="fld"><input type="checkbox" id="fstale"> stale audio only</label>
       <span class="dur" id="fcount"></span>
       <span class="dur" id="help">keys: j/k row, e EN, s ES, g generate, x select, n no speech, 1-9 candidate, p promote last played, Esc stop</span>
     </div>
@@ -509,9 +512,10 @@ function groupRow(g) {
   var withText = g.with_text || 0;
   var withEs = g.with_spanish || 0;
   var skipped = g.skipped || 0;
+  var stale = g.stale || 0;
   var files = g.files || 0;
   var done = withEs + skipped;
-  lbl.appendChild(el("span", "n", done + "/" + files));
+  lbl.appendChild(el("span", "n", done + "/" + files + (stale ? " / " + stale + " stale" : "")));
   row.appendChild(lbl);
   var bar = el("div", "bar");
   var i = el("i");
@@ -520,7 +524,7 @@ function groupRow(g) {
   row.appendChild(bar);
   row.title = g.key + " -- " + files + " files, " + withText + " with text, " +
     withEs + " with Spanish audio, " + skipped + " skipped, " +
-    (g.with_candidates || 0) + " with candidates";
+    (g.with_candidates || 0) + " with candidates, " + stale + " stale";
   row.addEventListener("click", function () { selectGroup(g.key); });
   return row;
 }
@@ -532,7 +536,7 @@ function refreshGroupsSoon() {
 /* ---------- hash router ---------- */
 
 /* The URL carries the selected group and the file-list filters:
-     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1]
+     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&stale=1]
    so a refresh or a shared link restores the view. pushState/replaceState do
    not fire hashchange, and applying a hash is done under hashGuard, so the
    router never writes a hash it is in the middle of reading. */
@@ -546,7 +550,8 @@ function currentFilters() {
     spanish: document.getElementById("fspanish").checked,
     cands: document.getElementById("fcands").checked,
     skipped: document.getElementById("fskipped").checked,
-    mismatch: document.getElementById("fmismatch").checked
+    mismatch: document.getElementById("fmismatch").checked,
+    stale: document.getElementById("fstale").checked
   };
 }
 
@@ -557,6 +562,7 @@ function setFilterWidgets(f) {
   document.getElementById("fcands").checked = !!f.cands;
   document.getElementById("fskipped").checked = !!f.skipped;
   document.getElementById("fmismatch").checked = !!f.mismatch;
+  document.getElementById("fstale").checked = !!f.stale;
 }
 
 function buildHash(key, f) {
@@ -569,6 +575,7 @@ function buildHash(key, f) {
   if (f.cands) { parts.push("cands=1"); }
   if (f.skipped) { parts.push("skipped=1"); }
   if (f.mismatch) { parts.push("mismatch=1"); }
+  if (f.stale) { parts.push("stale=1"); }
   if (parts.length) { h += "?" + parts.join("&"); }
   return h;
 }
@@ -590,7 +597,7 @@ function parseHash(raw) {
   var key = decodeOr(rest, null);
   if (!key) { return null; }
   var f = { q: "", missing: false, spanish: false, cands: false, skipped: false,
-            mismatch: false };
+            mismatch: false, stale: false };
   var pairs = qs ? qs.split("&") : [];
   for (var i = 0; i < pairs.length; i++) {
     if (!pairs[i]) { continue; }
@@ -604,6 +611,7 @@ function parseHash(raw) {
     else if (name === "cands") { f.cands = on; }
     else if (name === "skipped") { f.skipped = on; }
     else if (name === "mismatch") { f.mismatch = on; }
+    else if (name === "stale") { f.stale = on; }
   }
   return { key: key, filters: f };
 }
@@ -723,7 +731,7 @@ function renderHeader() {
   var sub = el("div", "sub");
   header.appendChild(sub);
   state.updateCounts = function () {
-    var wt = 0, we = 0, wc = 0, sk = 0, mm = 0;
+    var wt = 0, we = 0, wc = 0, sk = 0, mm = 0, stale = 0;
     for (var j = 0; j < state.files.length; j++) {
       var f = state.files[j];
       if (f.spanish) { wt++; }
@@ -731,10 +739,11 @@ function renderHeader() {
       if (f.candidates && f.candidates.length) { wc++; }
       if (f.skipped) { sk++; }
       if (f.voice_mismatch) { mm++; }
+      if (f.voice_stale) { stale++; }
     }
     var counts = state.files.length + " files, " + wt + " with text, " +
       we + " with Spanish audio, " + sk + " skipped, " + wc + " with candidates, " +
-      mm + " mismatched, done " +
+      mm + " mismatched, " + stale + " stale, done " +
       (we + sk) + "/" + state.files.length;
     if (g && g.key) { counts += "  --  key " + g.key; }
     sub.textContent = counts;
@@ -1499,6 +1508,7 @@ function applyFilters() {
   var cands = document.getElementById("fcands").checked;
   var onlySkipped = document.getElementById("fskipped").checked;
   var onlyMismatch = document.getElementById("fmismatch").checked;
+  var onlyStale = document.getElementById("fstale").checked;
   var out = [];
   for (var i = 0; i < state.files.length; i++) {
     var f = state.files[i];
@@ -1506,6 +1516,7 @@ function applyFilters() {
     if (onlySpanish && !f.has_spanish) { continue; }
     if (onlySkipped && !f.skipped) { continue; }
     if (onlyMismatch && !f.voice_mismatch) { continue; }
+    if (onlyStale && !f.voice_stale) { continue; }
     if (cands && !(f.candidates && f.candidates.length)) { continue; }
     if (q) {
       var hay = ((f.path || "") + " " + (f.english || "") + " " + (f.spanish || "")).toLowerCase();
@@ -1589,7 +1600,7 @@ function isPromoted(f, c) {
 
 function buildRow(f, index) {
   var row = el("div", "row" + (f.spanish ? "" : " notext") + (f.skipped ? " skipped" : "") +
-    (f.voice_mismatch ? " mismatch" : ""));
+    (f.voice_mismatch ? " mismatch" : "") + (f.voice_stale ? " stale" : ""));
   row.addEventListener("mousedown", function () { setCursor(index); });
 
   var main = el("div", "rowmain");
@@ -1624,6 +1635,7 @@ function buildRow(f, index) {
   if (f.spanish || state.edits[f.path] !== undefined) {
     var ta = el("textarea");
     ta.value = textFor(f);
+    ta.title = "Temporary ElevenLabs pronunciation text; this does not edit the source line";
     ta.addEventListener("input", function () {
       state.edits[f.path] = ta.value;
       if (state.updateEst) { state.updateEst(); }
@@ -1637,6 +1649,16 @@ function buildRow(f, index) {
     tag.appendChild(el("b", null, "no speech"));
     tag.appendChild(el("span", null, " -- " + (f.skip_reason || "no speech")));
     ces.appendChild(tag);
+  }
+  if (f.voice_stale) {
+    var stale = el("div", "stalelbl");
+    stale.appendChild(el("span", null, "stale audio -- generated from: " +
+      (f.generated_text || "unknown text") + " "));
+    var keep = el("button", "linkbtn", "Audio still matches");
+    keep.title = "Keep this audio and acknowledge the current source text";
+    keep.addEventListener("click", function () { acceptCurrentText(f, keep); });
+    stale.appendChild(keep);
+    ces.appendChild(stale);
   }
   main.appendChild(ces);
 
@@ -1781,6 +1803,20 @@ async function generateOne(f, btn) {
   } catch (e) {
     toast(errText(e));
     if (btn) { btn.disabled = false; btn.textContent = "Generate"; }
+  }
+}
+
+async function acceptCurrentText(f, btn) {
+  if (btn) { btn.disabled = true; }
+  try {
+    var entry = await api("POST", "/api/accept-current-text", { path: f.path });
+    replaceFile(f.path, entry);
+    applyFilters();
+    afterCountsChanged();
+    toast("kept existing audio for " + f.path, "info");
+  } catch (e) {
+    toast(errText(e));
+    if (btn) { btn.disabled = false; }
   }
 }
 
@@ -2032,6 +2068,7 @@ document.getElementById("fspanish").addEventListener("change", onFilterChange);
 document.getElementById("fcands").addEventListener("change", onFilterChange);
 document.getElementById("fskipped").addEventListener("change", onFilterChange);
 document.getElementById("fmismatch").addEventListener("change", onFilterChange);
+document.getElementById("fstale").addEventListener("change", onFilterChange);
 
 window.addEventListener("hashchange", function () {
   applyHash().catch(function (e) { toast(errText(e)); });

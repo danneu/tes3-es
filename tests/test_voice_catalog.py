@@ -649,6 +649,24 @@ class VoiceMismatchTests(unittest.TestCase):
         self.assertFalse(server.voice_mismatch(True, "", None))
 
 
+class VoiceStaleTests(unittest.TestCase):
+    """Promoted audio is stale only when its underlying words changed."""
+
+    def test_changed_dialogue_is_stale(self) -> None:
+        self.assertTrue(server.voice_stale(True, "Lo único que pido", "Todo lo que pido"))
+
+    def test_synthesis_punctuation_and_emphasis_are_ignored(self) -> None:
+        self.assertFalse(server.voice_stale(True, "¡Muere, dunmer!", "Mueree... duunmer!"))
+
+    def test_audio_or_generation_text_must_exist(self) -> None:
+        self.assertFalse(server.voice_stale(False, "Texto nuevo", "Texto viejo"))
+        self.assertFalse(server.voice_stale(True, "Texto nuevo", None))
+
+    def test_pronunciation_override_can_have_a_matching_source_text(self) -> None:
+        self.assertFalse(server.voice_stale(True, "dunmer", "dunmer"))
+        self.assertTrue(server.voice_stale(True, "dunmer", "doon-mer"))
+
+
 class BackfillVoiceNameTests(unittest.TestCase):
     """Resolving the hand-written voice names against the account's voice list."""
 
