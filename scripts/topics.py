@@ -17,8 +17,7 @@ Columns, one row per topic the translation carries:
     master  kind  topic_en  topic_es  note
 
 `master` is the English master the pairing belongs to (Morrowind, Tribunal,
-Bloodmoon); a row for a record of a plugin that only patches those masters
-(`Correccion Quests`) names the master it patches. `kind` is the dialogue
+Bloodmoon). `kind` is the dialogue
 type. `topic_es` empty means the English topic has no Spanish record of its
 own; `topic_en` empty means the Spanish topic has no English original --
 either a Spanish-only addition or a pairing still unsettled. Both cases need
@@ -91,8 +90,7 @@ HEADER = """\
 #
 # Columns: master<TAB>kind<TAB>topic_en<TAB>topic_es<TAB>note
 #   master   the English master the pairing belongs to (Morrowind, Tribunal,
-#            Bloodmoon); a row for a record of a plugin that only patches
-#            them ("Correccion Quests") names the master it patches.
+#            Bloodmoon).
 #   kind     the dialogue type. Only Topic ids differ between the two
 #            languages, so Topic rows are required for every record on both
 #            sides; a row of another kind records a divergence that should
@@ -355,15 +353,9 @@ class Problem:
 
 def resolve(ids: collections.Counter[tuple[str, str, str]], master: str,
             kind: str, topic: str) -> tuple[int, list[str]]:
-    """(records with that id in that master, where else the id occurs).
-
-    A row of a patch plugin ("Correccion Quests") names the master it
-    patches, so its records are looked for in every master.
-    """
+    """(records with that id in that master, where else the id occurs)."""
     low = topic.lower()
     here = ids.get((master, kind, low), 0)
-    if master not in MASTERS:
-        here = sum(n for (m, k, t), n in ids.items() if k == kind and t == low)
     elsewhere = sorted({f"{m} {k}" for (m, k, t), n in ids.items()
                         if t == low and n and (m, k) != (master, kind)})
     return here, elsewhere
@@ -410,9 +402,6 @@ def check_files(registry: Registry, en_files: list[SourceFile],
     for (master, kind, topic), count in sorted(es_ids.items()):
         if kind == TOPIC:
             rows = len(registry.by_es.get((master, kind, topic), ()))
-            if master not in MASTERS:
-                rows = sum(len(v) for (m, k, t), v in registry.by_es.items()
-                           if k == kind and t == topic)
             if rows < count:
                 problems.append(Problem(
                     "no-row", master, kind, "",

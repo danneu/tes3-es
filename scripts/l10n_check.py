@@ -54,8 +54,7 @@ DEF_GMST = os.path.join(HERE, "references/openmw/files/data-mw/l10n")
 DEF_L10N = os.path.join(HERE, "data/l10n")
 # openmw.cfg order: a later plugin's GameSetting wins.
 DEF_SRC = [os.path.join(HERE, "src", name) for name in (
-    "Espanol - Morrowind", "Espanol - Tribunal", "Espanol - Bloodmoon",
-    "Espanol - Correccion Quests")]
+    "Espanol - Morrowind", "Espanol - Tribunal", "Espanol - Bloodmoon")]
 
 KEY_RE = re.compile(r"^([A-Za-z0-9_]+):")
 GMST_TOKEN_RE = re.compile(r"\{gmst:([A-Za-z0-9_]+)\}")

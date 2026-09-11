@@ -31,8 +31,8 @@ Selectors (combined with AND; repeatable ones take several values)
                               lands in exactly one unit)
     --topic <topic id>...     DialogueInfo living under that Dialogue topic
                               (a Journal topic id selects its journal text)
-    --plugin <name>           Morrowind | Tribunal | Bloodmoon | Correccion,
-                              matched against the src/ folder name
+    --plugin <name>           Morrowind | Tribunal | Bloodmoon, matched
+                              against the src/ folder name
     --type <kind>...          Topic | Greeting | Voice | Persuasion | Journal
     --unattached              only lines with no Journal filter: greetings,
                               topic explanations, services, voice lines
@@ -87,7 +87,7 @@ MAIN_QUEST_RE = re.compile(
     r"^(A1|A2|B1|B2|B2a|B2b|B2c|B3|B4|B5|B6|B7|B8|C0|C1|C2|C3|CX)_", re.I)
 
 PLUGIN_KEYS = {"morrowind": "Morrowind", "tribunal": "Tribunal",
-               "bloodmoon": "Bloodmoon", "correccion": "Correccion"}
+               "bloodmoon": "Bloodmoon"}
 
 
 # --- corpus ---------------------------------------------------------------
@@ -108,7 +108,7 @@ class Line:
 
 
 def plugin_of(path):
-    """Morrowind | Tribunal | Bloodmoon | Correccion, from the src/ folder."""
+    """Morrowind | Tribunal | Bloodmoon, from the src/ folder."""
     rel = os.path.relpath(os.path.abspath(path), os.path.join(HERE, "src"))
     folder = rel.split(os.sep)[0].lower()
     for needle, name in PLUGIN_KEYS.items():
@@ -336,9 +336,9 @@ def plan_rows(lines, target, minimum, maximum):
             if ln.plugin == "Morrowind" and MAIN_QUEST_RE.match(ln.topic or "")]
     emit("mw-mq-journal", group_buckets(mq_j, lambda l: l.topic),
          ["--plugin", "Morrowind", "--type", "Journal"], "--topic")
-    # Every journal selector carries its plugin: the Correccion Quests
-    # plugin re-adds entries under journal topic ids the other three also
-    # hold, so a bare --topic would select the same quest twice.
+    # Every journal selector carries its plugin: a journal topic id can be
+    # held by more than one plugin, so a bare --topic would select the same
+    # quest twice.
 
     # 2. Morrowind faction and side quests, grouped by journal id family.
     side = [ln for ln in mw_spoken
@@ -377,12 +377,6 @@ def plan_rows(lines, target, minimum, maximum):
                  group_buckets([ln for ln in sp if not ln.quest and ln.ttype == kind],
                                lambda l: l.topic),
                  ["--plugin", plugin, "--unattached", "--type", kind], "--topic")
-
-    # 5b. Correccion Quests: journal text only, and its own units because its
-    # topic ids repeat the other plugins'.
-    emit("cq-journal", group_buckets(by_plugin(journal, "Correccion"),
-                                     lambda l: l.topic),
-         ["--plugin", "Correccion", "--type", "Journal"], "--topic")
 
     # 6. Books, one unit per book: a book is far longer than a dialogue line,
     # so the unit is the record, and Opus writes them (DECISIONS 40 note).

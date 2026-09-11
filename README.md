@@ -357,7 +357,6 @@ openmw.cfg points at this repo directly, after the game's own data directory:
     content=Espanol - Morrowind.esp
     content=Espanol - Tribunal.esp
     content=Espanol - Bloodmoon.esp
-    content=Espanol - Correccion Quests.esp
 
 So `just build` is all that is needed; restart OpenMW or reload the save to
 pick up the new plugins. `OPENMW_DATA` is only for copying `out/` somewhere

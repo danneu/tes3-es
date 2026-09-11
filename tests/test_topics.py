@@ -223,13 +223,6 @@ class CheckTest(unittest.TestCase):
                      dialogue("MS_Liar", info("j1", "Journal."), kind="Journal"))
         self.assertEqual(problems(self.good, en, self.es), [])
 
-    def test_a_patch_plugin_is_checked_against_every_master(self) -> None:
-        en = english(dialogue("MS_Liar", info("j1", "Journal."), kind="Journal"),
-                     master="Morrowind")
-        es = spanish(dialogue("MS_Liar", info("j1", "Diario."), kind="Journal"),
-                     master="Correccion Quests")
-        self.assertEqual(problems(topics.Registry([]), en, es), [])
-
     def test_the_stages_disagreeing_is_a_warning_not_a_problem(self) -> None:
         en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")),
                      dialogue("nieve", info("s2", "Nieve.", speaker="npc")))

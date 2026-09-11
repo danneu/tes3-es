@@ -291,7 +291,6 @@ release: build
         echo 'content=Espanol - Morrowind.esp'; \
         echo 'content=Espanol - Tribunal.esp'; \
         echo 'content=Espanol - Bloodmoon.esp'; \
-        echo 'content=Espanol - Correccion Quests.esp'; \
         python3 scripts/fallback.py data/Morrowind.ini; \
     } > release/tes3-es/openmw.cfg
     (cd release && rm -f tes3-es.zip && zip -qr tes3-es.zip tes3-es)

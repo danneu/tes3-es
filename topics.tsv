@@ -7,8 +7,7 @@
 #
 # Columns: master<TAB>kind<TAB>topic_en<TAB>topic_es<TAB>note
 #   master   the English master the pairing belongs to (Morrowind, Tribunal,
-#            Bloodmoon); a row for a record of a plugin that only patches
-#            them ("Correccion Quests") names the master it patches.
+#            Bloodmoon).
 #   kind     the dialogue type. Only Topic ids differ between the two
 #            languages, so Topic rows are required for every record on both
 #            sides; a row of another kind records a divergence that should

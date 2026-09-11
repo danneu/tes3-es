@@ -368,7 +368,7 @@ def migrate(directory: Path, aligned: Path, source_root: Path | None = None) -> 
     collection: JSON = {
         "version": 1, "id": "core", "parent": None,
         "en": [f"../../tmp/en/{name}.json" for name in ("Morrowind", "Tribunal", "Bloodmoon")],
-        "es": [f"../../src/Espanol - {name}" for name in ("Bloodmoon", "Correccion Quests", "Morrowind", "Tribunal")],
+        "es": [f"../../src/Espanol - {name}" for name in ("Bloodmoon", "Morrowind", "Tribunal")],
         "legacy_notes": comments, "terms": sorted(terms.values(), key=lambda term: term["id"]),
     }
     report: JSON = {

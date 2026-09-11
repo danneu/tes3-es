@@ -198,16 +198,13 @@ class SidecarTests(unittest.TestCase):
         self.assertEqual([(r['side'], r['id']) for r in rows],
                          [('en', 'vanilla'), ('es', 'regenerated')])
 
-    def test_a_deleted_stub_names_the_english_id_the_pairing_missed(self) -> None:
+    def test_a_deleted_stub_is_not_a_pairing(self) -> None:
+        """A DELETED record names no English original; the gap stays."""
         rows = self.dialogue('regenerated', [
             {'type': 'DialogueInfo', 'id': 'vanilla', 'flags': 'DELETED',
              'speaker_id': 'spanish', 'text': 'Linea espanola'}])
-        self.assertEqual(rows, [])
-        table = self.table.read_text(encoding='utf-8').splitlines()
-        row = [line.split('\t') for line in table[1:]][0]
-        self.assertEqual(row[:6], ['DialogueInfo', 'regenerated', 'text',
-                                   'English line', 'Linea espanola',
-                                   align.MATCH_FALLBACK])
+        self.assertEqual([(r['side'], r['id']) for r in rows],
+                         [('en', 'vanilla'), ('es', 'regenerated')])
 
     def test_an_ambiguous_stub_is_not_guessed(self) -> None:
         rows = self.dialogue('regenerated', [

@@ -338,11 +338,9 @@ def index(records):
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_TOPICS = os.path.join(HERE, "topics.tsv")
 
-# The Bethesda masters, in load order. Any other plugin patches them (today
-# `Correccion Quests`), and a registry row for one of its records names the
-# master it patches, so such a record matches a row of any master.
+# The Bethesda masters, in load order. Every Spanish plugin translates one
+# of them, so a registry row is always resolved inside a named master.
 MASTERS = ("Morrowind", "Tribunal", "Bloodmoon")
-PATCH = "*"
 
 # The dialogue kinds the registry steers the pairing for. Greeting, Voice,
 # Persuasion and Journal ids are identical in both languages -- stage 2
@@ -490,17 +488,13 @@ def topic_index(topics: list[Topic], meta: list[TopicMeta] | None
 
     Without `meta` there is no master to key on and every topic lands under
     the empty master, which is how a caller that reads one language out of
-    context (`topic_collisions.english_ids`) sees the tree. A plugin that
-    only patches the masters is filed under `PATCH`, because a registry row
-    for one of its records names the master it patches.
+    context (`topic_collisions.english_ids`) sees the tree.
     """
     out: dict[tuple[str, str, str], list[int]] = {}
     for i, (tid, dtype, _infos) in enumerate(topics):
         if dtype not in REGISTRY_KINDS or not tid.strip():
             continue
         master = meta[i][0] if meta else ""
-        if master and master not in MASTERS:
-            master = PATCH
         out.setdefault((master, dtype or "", tid.lower()), []).append(i)
     return out
 
@@ -543,7 +537,7 @@ def forced_pairs(en_topics: list[Topic], es_topics: list[Topic],
     def look(index: dict[tuple[str, str, str], list[int]], master: str,
              kind: str, topic: str) -> list[int]:
         key = topic.lower()
-        return index.get((master, kind, key), []) + index.get((PATCH, kind, key), [])
+        return index.get((master, kind, key), [])
 
     def elsewhere(index: dict[tuple[str, str, str], list[int]], kind: str,
                   topic: str) -> list[str]:
@@ -864,38 +858,6 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
     return out, spare, dict(pairs)
 
 
-def rename_stubs(files: Iterable[SourceFile]) -> dict[tuple[str, str, str], str]:
-    """(source, topic lower, live entry id) -> the id its DELETED twin carries.
-
-    A Spanish plugin that regenerated a DialogueInfo id left the vanilla
-    record behind as a DELETED stub with the translated text still in it
-    (TOOLING 167 calls them the rename stubs). Where exactly one live entry
-    and exactly one stub of one topic in one file carry the very same text,
-    the stub names that entry's original id -- which is the English id the
-    topic pairing could not reach, because the English journal is split
-    across the three masters and a Spanish topic pairs with only one of
-    them. Ambiguity (two live entries or two stubs of the same text) is left
-    alone rather than guessed.
-    """
-    live: dict[tuple[str, str, str], list[str]] = {}
-    dead: dict[tuple[str, str, str], list[str]] = {}
-    for source, records in files:
-        topic = ""
-        for rec in records:
-            if rec.get("type") == "Dialogue":
-                topic = str(rec.get("id") or "").lower()
-            elif rec.get("type") == "DialogueInfo":
-                key = (source, topic, str(rec.get("text") or ""))
-                side = dead if deleted(rec) else live
-                side.setdefault(key, []).append(str(rec.get("id") or "").lower())
-    out: dict[tuple[str, str, str], str] = {}
-    for (source, topic, _text), ids in live.items():
-        stubs = dead.get((source, topic, _text), [])
-        if len(ids) == 1 and len(stubs) == 1 and ids[0] != stubs[0]:
-            out[(source, topic, ids[0])] = stubs[0]
-    return out
-
-
 def reused_rows(en, en_in, es_in, es_topics, paired, fallback):
     """{("DialogueInfo", id): [(topic id, es fields, en fields, match)]}.
 
@@ -947,7 +909,6 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
         en_meta=topic_meta(en_files), es_meta=topic_meta(es_files),
         registry=read_topics())
     copies = list(provenance.records(es_files))
-    stubs = rename_stubs(es_files)
     fields, effective = provenance.resolve_fields(copies, layer, parent_fields)
 
     # English masters have an explicit load order, as in the legacy scanner.
@@ -984,14 +945,6 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 en_id = fallback[(ti, k[1])]
                 en_fields = en_in.get((j, en_id))
                 how = MATCH_FALLBACK
-            # The vanilla id, read off the DELETED stub the rename left in
-            # the same topic; only ever consulted where nothing else found
-            # an English text, so it cannot move an existing row.
-            stub = stubs.get((source, identity[2], k[1]))
-            if en_fields is None and stub is not None and j is not None:
-                en_fields = en_in.get((j, stub))
-                if en_fields is not None:
-                    en_id, how = stub, MATCH_FALLBACK
             if en_fields is not None and j is not None:
                 # Multiple masters may carry the same English topic. Use its
                 # last declared copy, regardless of which copy paired first.
@@ -1001,9 +954,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 en_keys = [en_key]
             else:
                 # Without a topic pairing only a unique English value is safe.
-                loose = (k if k in en else
-                         ("DialogueInfo", stub) if stub and ("DialogueInfo", stub) in en
-                         else None)
+                loose = k if k in en else None
                 en_fields = None
                 if loose is not None:
                     unpaired_copies = en_copies[loose]

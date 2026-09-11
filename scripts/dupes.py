@@ -93,8 +93,7 @@ DEF_EN = [os.path.join(HERE, "tmp", "en", f"{name}.json")
           for name in align.MASTERS]
 # Load order, as release/openmw.cfg lists them.
 DEF_ES = [os.path.join(HERE, "src", name) for name in (
-    "Espanol - Morrowind", "Espanol - Tribunal", "Espanol - Bloodmoon",
-    "Espanol - Correccion Quests")]
+    "Espanol - Morrowind", "Espanol - Tribunal", "Espanol - Bloodmoon")]
 DEF_REGISTRY = os.path.join(HERE, "topics.tsv")
 DEF_KEEP = os.path.join(HERE, "dupes-keep.tsv")
 DEF_OUT = os.path.join(HERE, "tmp", "dupes.tsv")
@@ -366,6 +365,37 @@ def check(en_paths: list[str], es_dirs: list[str], registry: str,
     return 1 if lines or topics or stale else 0
 
 
+def rename_stubs(files: list[tuple[str, list[Record]]]
+                 ) -> dict[tuple[str, str, str], str]:
+    """(source, topic lower, live entry id) -> the id its DELETED twin carries.
+
+    A plugin that regenerates a DialogueInfo id can leave the record it
+    replaces behind as a DELETED stub with the same text still in it. Where
+    exactly one live entry and exactly one stub of one topic in one file
+    carry the very same text, the stub names that entry's original id, which
+    is what makes the pair a delete-and-add (class `a`) rather than new
+    content. Ambiguity (two live entries or two stubs of the same text) is
+    left alone rather than guessed.
+    """
+    live: dict[tuple[str, str, str], list[str]] = {}
+    dead: dict[tuple[str, str, str], list[str]] = {}
+    for source, records in files:
+        topic = ""
+        for rec in records:
+            if rec.get("type") == "Dialogue":
+                topic = str(rec.get("id") or "").lower()
+            elif rec.get("type") == "DialogueInfo":
+                key = (source, topic, str(rec.get("text") or ""))
+                side = dead if align.deleted(rec) else live
+                side.setdefault(key, []).append(str(rec.get("id") or "").lower())
+    out: dict[tuple[str, str, str], str] = {}
+    for (source, topic, _text), ids in live.items():
+        stubs = dead.get((source, topic, _text), [])
+        if len(ids) == 1 and len(stubs) == 1 and ids[0] != stubs[0]:
+            out[(source, topic, ids[0])] = stubs[0]
+    return out
+
+
 def classify(state: Replay, stubs: dict[tuple[str, str, str], str]
              ) -> list[tuple[str, str, str, str, str]]:
     """(plugin, class, topic, info id, source) for the probe's four classes."""
@@ -397,9 +427,9 @@ def classify(state: Replay, stubs: dict[tuple[str, str, str], str]
 def report(en_paths: list[str], es_dirs: list[str]) -> int:
     files = content_files(en_paths, es_dirs)
     state = replay(files)
-    stubs = align.rename_stubs([(path, records)
-                                for side, _p, path, records in files
-                                if side == "es"])
+    stubs = rename_stubs([(path, records)
+                          for side, _p, path, records in files
+                          if side == "es"])
     rows = classify(state, stubs)
     tally: dict[tuple[str, str], int] = collections.Counter(
         (plugin, cls) for plugin, cls, _t, _i, _s in rows)

@@ -328,7 +328,7 @@ class ReportTests(TreeTest):
             # c: a topic the English does not have
             '0001_propio.json': [dial('propio'), info('901', 'Renombrado')],
         })
-        self.tree.plugin('Correccion Quests', {
+        self.tree.plugin('Bloodmoon', {
             # a: the English id is a DELETED stub of the same file and text
             '0000_shared.json': [dial('shared'), info('902', 'Corregido'),
                                  info('2', 'Corregido', deleted=True)],
@@ -342,7 +342,7 @@ class ReportTests(TreeTest):
         table = out.getvalue()
         self.assertIn('Espanol - Morrowind              a=    0 b=    1 '
                       'c=    1 d=    0 total=2', table)
-        self.assertIn('Espanol - Correccion Quests      a=    1 b=    0 '
+        self.assertIn('Espanol - Bloodmoon              a=    1 b=    0 '
                       'c=    0 d=    1 total=2', table)
         self.assertIn('all                              a=    1 b=    1 '
                       'c=    1 d=    1', table)
