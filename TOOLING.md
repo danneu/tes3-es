@@ -1013,6 +1013,16 @@ Rejected: deleting the uncited files (29 of the 77; git keeps them, but which ci
 
 Consequences: 77 renames, 4 path edits in STATUS.md, `scratch/README.md` added; tests and the check set unchanged.
 
+## 193. `just voice-stale`: the clips whose record text moved after they were voiced (2026-09-11)
+
+Context: `voice/provenance.json` records, per generated clip, the text it was synthesized from. A translation fix to a voiced record silently invalidates its clip, and nothing listed those. The voiced text is also not the record text: the voice UI carries respellings for pronunciation ("duunmer", "doon-mer"), doubled letters ("Mueree"), pause dots and `*emphasis*`, so a plain comparison reports intentional differences.
+
+Decision: `scripts/voice_stale.py` walks every `DialogueInfo` with a `sound_path`, looks up its clip in the provenance (entries without a `text`, i.e. `tool: none`, are skipped), and reports the record when the two texts differ after normalising to lowercase letters and apostrophes with runs collapsed, so only a change of words counts. `just voice-stale` prints a TSV (clip, id, generated text, current text) with the count on stderr; `--out` writes it to a file. It is a report, not a gate: the voice work is the owner's queue.
+
+Rejected: storing the record text in the provenance beside the voiced text (the right fix, but a voice UI change; can follow); an exact comparison (25 false positives on the first run against 7 real drifts); adding it to the check set (a stale clip is not a defect of the tree).
+
+Consequences: first run 7 clips, 5 of them real drifts where a record was fixed after voicing (bIdl_AM001, Atk_OF004, Hlo_AM056, Hlo_AM022, Hlo_BM000e) and 2 respellings the normaliser cannot see through ("doon-mer", "Arrhgh"). Run it after every pass that touches voiced records.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,

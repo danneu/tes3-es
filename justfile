@@ -87,6 +87,11 @@ export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/ThElderScr
 voice-progress:
     python3 scripts/voice_progress.py "$MW_DATA/Sound/Vo" data/Sound/Vo README.md --provenance voice/provenance.json
 
+# List generated clips whose record text no longer matches what was voiced
+# (letters-only compare, so synthesis respellings and *emphasis* do not count).
+voice-stale *args:
+    python3 scripts/voice_stale.py voice/provenance.json src/*/ {{args}}
+
 # Local UI for generating and promoting Spanish voice files (ElevenLabs).
 voice-ui:
     python3 scripts/voice_ui/server.py

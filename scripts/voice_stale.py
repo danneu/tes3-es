@@ -1,0 +1,80 @@
+"""List generated voice clips whose source text no longer matches the record.
+
+voice/provenance.json records, per clip path (e.g. "a/m/Atk_AM009.mp3"),
+the Spanish text the clip was synthesized from. A dialogue record whose
+current text differs from that has a stale clip that must be regenerated.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import re
+import sys
+from pathlib import Path
+
+
+def clip_key(sound_path: str) -> str:
+    parts = sound_path.replace("\\", "/").split("/")
+    if parts and parts[0].lower() == "vo":
+        parts = parts[1:]
+    return "/".join(parts)
+
+
+def normalize(text: str) -> str:
+    """Ignore what a synthesis script changes for the voice, not the meaning.
+
+    Clip texts carry *emphasis*, pause dots, prosody punctuation, doubled
+    letters ("Mueree") and respellings ("duunmer"); none of that makes the
+    clip stale. Compare lowercase letters only, with runs collapsed.
+    """
+    letters = re.sub(r"[^a-záéíóúüñ' ]", "", text.lower().replace("-", ""))
+    collapsed = re.sub(r"(.)\1+", r"\1", letters)
+    return " ".join(collapsed.split())
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("provenance", type=Path)
+    parser.add_argument("src_globs", nargs="+", help="src/*/ directories")
+    parser.add_argument("--out", type=Path, help="write a TSV instead of stdout")
+    args = parser.parse_args()
+
+    with args.provenance.open(encoding="utf-8") as stream:
+        provenance: dict[str, dict[str, object]] = json.load(stream)
+    by_key: dict[str, str] = {
+        key.lower(): str(entry["text"])
+        for key, entry in provenance.items()
+        if "text" in entry
+    }
+
+    stale: list[tuple[str, str, str, str]] = []
+    seen: set[str] = set()
+    for src_dir in args.src_globs:
+        for file in sorted(glob.glob(str(Path(src_dir) / "*Dialogue" / "*.json"))):
+            with open(file, encoding="utf-8") as stream:
+                records = json.load(stream)
+            for record in records:
+                if record.get("type") != "DialogueInfo" or not record.get("sound_path"):
+                    continue
+                key = clip_key(record["sound_path"])
+                if key.lower() not in by_key:
+                    continue
+                current = record["text"]
+                generated = by_key[key.lower()]
+                if normalize(current) != normalize(generated) and key not in seen:
+                    seen.add(key)
+                    stale.append((key, record["id"], generated, current))
+
+    lines = ["clip\tid\tgenerated_text\tcurrent_text"]
+    lines += ["\t".join(row) for row in stale]
+    if args.out:
+        args.out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    else:
+        print("\n".join(lines))
+    print(f"voice-stale: {len(stale)} clips whose text changed since generation", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
