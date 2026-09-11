@@ -953,6 +953,16 @@ Rejected: rows for Journal/Greeting/Voice/Persuasion (identical ids; a rule is c
 
 Consequences: 2195 rows (2192 Topic, 3 Journal), 13 without an English topic and 39 without a Spanish one, notes on all of them; `tmp/aligned.tsv` byte-identical, `just topic-graph` 0/0, `just lint` name rows 0; `check` costs about seven seconds. Nine unsettled pairings and the three mangled journal ids are STATUS deferred items. Tests in `tests/test_topics.py` and `tests/test_topic_pairs.py`; 320 tests.
 
+## 177. Alignment coverage is a gate: every live field of either language is in a pair (2026-09-10)
+
+Context: `tmp/aligned.tsv` holds pairs, so the two remainders are invisible in it -- a live English field no Spanish record translates, and a live Spanish field with no English original. `just align` printed "931 unclaimed English lines listed for review" for the first, which overcounts (a topic paired twice reports its own claims as spare), and counted the second not at all.
+
+Decision: (1) `align.Coverage` collects both while the records are in memory -- every live English field, the ones a Spanish field claimed, and every Spanish field dropped for want of English -- and `align.py` writes them to `<out>.coverage.tsv` (side, type, id, topic, field, layer, source, text) beside the table; `just align` stays the only producer and nothing parses `src/` twice. Live means what the alignment means: `align.FIELDS` types and fields only, no DELETED record, no blank field; Cell names and Dialogue topic ids are identity, not fields, and are gated by `just topics` and rename_cell.py. (2) `scripts/coverage.py check` reads the sidecar against `coverage-keep.tsv` (side, type, id, field, note; `*` for every field of a record), reports `en-only`, `es-only` and `stale` one line each, writes `tmp/coverage.tsv` with the first 80 characters of the text, and exits 1 on any. A stale row is its own problem class: an exception that excuses nothing is a decision that no longer describes the tree. (3) `align.rename_stubs`: where one live entry and one DELETED stub of a topic in a file carry the identical text, the stub names that entry's vanilla id. It is consulted only where nothing else found English, so it cannot move a row. (4) `just coverage` runs it; `scripts/pass6/checks.py` gains the command and a metrics branch requiring all three counts 0.
+
+Rejected: adding rows to `aligned.tsv` for the unpaired side (every consumer reads it as pairs); re-running the pairing inside `coverage.py` (a second parse for data align already has); exception rows for untranslated lines (that is a translation run, not a note).
+
+Consequences: the stub rule paired 160 journal and quest-name lines, additions only (45485 -> 45645 rows, no row changed); the first reading is 122 en-only, 46 es-only, 0 stale, 2 kept, so `coverage` is not on the `lint` line yet -- the en-only side is a 121-record translation run and the es-only side is alignment residue, both STATUS deferred items. Tests in `tests/test_coverage.py`; 337 tests.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -1006,3 +1016,4 @@ improvements in scripts/align.py.
 | infra-35 | batch items may unprotect the stray links they lose; 227 tests; TOOLING 168 | | | | | 7f526b20 |
 | infra-36 | topic graph in `just lint` and the check set at 0 missing / 0 stray; TOOLING 174 | | | | | 16606b77 |
 | infra-37 | `topics.tsv` topic registry, `scripts/topics.py seed`/`check`, stage 0 of `align.pair_topics`, `topic-pairs.tsv` retired, `just topics` in `just lint` and the check set; aligned.tsv byte-identical, 320 tests; TOOLING 175 | | | | | c1078e01 |
+| infra-38 | alignment coverage sidecar (`tmp/aligned.coverage.tsv`), `scripts/coverage.py check`, `coverage-keep.tsv`, `align.rename_stubs` (+160 rows); first reading 122 en-only / 46 es-only; 337 tests; TOOLING 177 | | | | | (next commit fills) |

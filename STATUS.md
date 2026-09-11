@@ -141,7 +141,8 @@ so the pass is closed. The books remain the required queue.
 | C02 | Magicka as a loanword: 177 fields across six record types, the topic magia -> magicka with its links rewritten, 6 terms; collision report 1943 -> 1860; DECISIONS 164 | 177 | 0 | 177 | 0 | 5ff1ffcd |
 | C03 | Topic graph to zero: 3507 dialogue lines through the reviewed-batch workflow (92 chunks, Opus writer and verifier), 1503 rewritten, 2451 English-accident and same-concept links accepted per line, 24 residue rows by hand; Hands topic id corrected to "las Manos", Gudling el Granuja, close-combat term; `just topic-graph` 0/0 and in the gate; DECISIONS 173, TOOLING 174 | 3507 | 0 | 1515 | 0 | 16606b77 |
 | infra-37 | `topics.tsv`, the committed topic registry, and `scripts/topics.py seed`/`check`: 2195 rows (2192 Topic, 3 Journal), 13 without an English topic and 39 without a Spanish one, each with a note; stage 0 of `align.pair_topics` (the four stages now only run for what the registry does not name), `topic-pairs.tsv` retired into it, `rename_topic.py` rewrites the row it renames; `just topics` in `just lint` and the check set at 0 problems; aligned.tsv byte-identical, topic-graph 0/0, 320 tests; TOOLING 175 | 2195 | | | | c1078e01 |
-| C04 | Topic-registry residue (TOOLING 175, DECISIONS 176): the nine unsettled pairings settled by reading both topics -- six rows filled, the `Risi Ice-Mane` leftover folded into `Risi Melena-Helada` and the split `armadura de Stalhrim` / `proteger a Barenziah` records merged; two lost Tribunal `Services` lines translated; the three mangled `HH_...TreaClaro` journal ids renamed to `HH_BuriedTreasure` / `HH_SunkenTreasure` and restored as overrides of the English Name entries (the Correccion Quests duplicate dropped); seven dialogue lines rewritten and four exception rows added for the links the new pairs exposed; registry 2195 -> 2183 rows, 1 without an English topic and 33 without a Spanish one; `just topic-graph` 0/0, checks and 320 tests pass | 9 | 0 | 9 | 0 | (next commit fills) |
+| C04 | Topic-registry residue (TOOLING 175, DECISIONS 176): the nine unsettled pairings settled by reading both topics -- six rows filled, the `Risi Ice-Mane` leftover folded into `Risi Melena-Helada` and the split `armadura de Stalhrim` / `proteger a Barenziah` records merged; two lost Tribunal `Services` lines translated; the three mangled `HH_...TreaClaro` journal ids renamed to `HH_BuriedTreasure` / `HH_SunkenTreasure` and restored as overrides of the English Name entries (the Correccion Quests duplicate dropped); seven dialogue lines rewritten and four exception rows added for the links the new pairs exposed; registry 2195 -> 2183 rows, 1 without an English topic and 33 without a Spanish one; `just topic-graph` 0/0, checks and 320 tests pass | 9 | 0 | 9 | 0 | 16bcac72 |
+| infra-38 | Alignment coverage gate: `scripts/align.py` writes `tmp/aligned.coverage.tsv`, the two remainders the pair table cannot hold (a live English field no Spanish record translates, a live Spanish field with no English original), and `scripts/coverage.py check` gates on it against `coverage-keep.tsv` (side, type, id, field, note; `*` for every field), a stale row counting as its own problem class; `align.rename_stubs` reads the vanilla id off the DELETED stub a rename left beside a regenerated entry, which paired 160 journal and quest-name lines (aligned.tsv additions only, no row changed, 45485 -> 45645); first reading 122 en-only, 46 es-only, 0 stale, 2 kept; `coverage` command and metrics branch in `scripts/pass6/checks.py`; lint name rows 0, topic-graph 0/0, topics 0, 337 tests | 168 | | | | (next commit fills) |
 
 Runs 1-8 predate the counts in the run headers; their details are in
 `scratch/20260904-prose-disputes.md`. The unit partition is frozen in
@@ -173,6 +174,16 @@ entry's status with a new entry (never edit an old one) and removing the row.
 - `Tumbas de Skaalara` (Bloodmoon, one Korst Wind-Eye line) has no English
   topic: a Spanish-only addition; decide whether to keep it, and if so pair
   or delete it (TOOLING 167).
+- Alignment coverage (TOOLING 177, run infra-38): `just coverage` reports 122
+  en-only and 46 es-only fields, so the check cannot join `just lint` at 0
+  yet. 121 of the en-only are untranslated English records the Spanish
+  plugins never override (21 GameSettings, 73 Voice grunts, 10 vampire
+  Greeting 2 lines, 18 Topic/Journal entries) -- a translation run, sized in
+  the report, not an exception file. The 46 es-only are alignment residue:
+  29 `ultimos rumores` lines the Spanish Tribunal plugin re-ids while the
+  Spanish Morrowind plugin already translates the same English, and 17 others
+  (two topic pairs the stages never matched, `HT_DwemerLaw` triplets). The
+  gate goes on the `lint` line once both are closed.
 - The Bloodmoon topic `Reavers` keeps the untranslated English id, so no
   Spanish line can link it without writing the English word; the four lines
   of the topic itself do write "Reavers" (one of them glosses it as

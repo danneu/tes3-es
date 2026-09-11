@@ -57,6 +57,12 @@ What is left over is written next to the table as <out>.candidates.tsv
 (topic, id, speaker, en): the English entries of a paired topic that no
 Spanish entry claimed. ctx.py offers them to a reviewer when an entry ended
 up with no English of its own.
+
+<out>.coverage.tsv (side, type, id, topic, field, layer, source, text) is
+the other remainder: the table only ever holds pairs, so a live English
+field the Spanish never translates and a live Spanish field with no English
+original are both invisible in it. Both are collected here while the records
+are in memory; `scripts/coverage.py` gates on them. See `Coverage`.
 """
 
 from __future__ import annotations
@@ -94,6 +100,73 @@ class CandidateRow(TypedDict):
     en: str
     layer: str
     en_sources: list[str]
+
+
+class CoverageRow(TypedDict):
+    """One live translatable field that ended up with no partner."""
+    side: str    # "en" (no Spanish text) or "es" (no English original)
+    type: str
+    id: str
+    topic: str   # the Dialogue topic, empty for every other type
+    field: str
+    layer: str
+    source: str
+    text: str
+
+
+# The key of a field on one side: type, id, topic (lower), field.
+FieldKey = tuple[str, str, str, str]
+
+
+class Coverage:
+    """What the alignment saw on each side, so a gap can be named.
+
+    `align_layer` drops a record it found no English for and a field the
+    English record does not carry; both are invisible in `aligned.tsv`,
+    which only ever holds pairs. This collects the two remainders while the
+    records are already in memory, so `scripts/coverage.py` can gate on
+    them without parsing `src/` a second time.
+
+    The English side is layer-wide: a child layer inherits its parent's
+    masters, so an English field is only unpaired when no layer paired it.
+    The Spanish side is per copy, and one row per field is kept -- a record
+    a second plugin re-declares is one gap, not two.
+    """
+
+    def __init__(self) -> None:
+        self.en_live: dict[FieldKey, tuple[str, str, str]] = {}  # -> layer, source, text
+        self.en_used: set[FieldKey] = set()
+        self.es_gaps: dict[FieldKey, CoverageRow] = {}
+
+    def saw_english(self, identity: RecordIdentity, field: str, text: str,
+                    layer: str, source: str) -> None:
+        if text.strip():
+            self.en_live.setdefault((identity[0], identity[1], identity[2], field),
+                                    (layer, source, text))
+
+    def used_english(self, identity: RecordIdentity, field: str) -> None:
+        self.en_used.add((identity[0], identity[1], identity[2], field))
+
+    def spanish_gap(self, identity: RecordIdentity, field: str, text: str,
+                    layer: str, source: str) -> None:
+        if not text.strip():
+            return
+        key: FieldKey = (identity[0], identity[1], identity[2], field)
+        self.es_gaps.setdefault(key, CoverageRow(
+            side="es", type=identity[0], id=identity[1], topic=identity[2],
+            field=field, layer=layer, source=source, text=text))
+
+    def rows(self) -> list[CoverageRow]:
+        out: list[CoverageRow] = []
+        for key in sorted(self.en_live.keys() - self.en_used):
+            layer, source, text = self.en_live[key]
+            out.append(CoverageRow(side="en", type=key[0], id=key[1], topic=key[2],
+                                   field=key[3], layer=layer, source=source, text=text))
+        out.extend(self.es_gaps[key] for key in sorted(self.es_gaps))
+        return out
+
+COVERAGE_COLUMNS = ("side", "type", "id", "topic", "field", "layer",
+                    "source", "text")
 
 # type -> (id field, [text fields])
 FIELDS = {
@@ -791,6 +864,38 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
     return out, spare, dict(pairs)
 
 
+def rename_stubs(files: Iterable[SourceFile]) -> dict[tuple[str, str, str], str]:
+    """(source, topic lower, live entry id) -> the id its DELETED twin carries.
+
+    A Spanish plugin that regenerated a DialogueInfo id left the vanilla
+    record behind as a DELETED stub with the translated text still in it
+    (TOOLING 167 calls them the rename stubs). Where exactly one live entry
+    and exactly one stub of one topic in one file carry the very same text,
+    the stub names that entry's original id -- which is the English id the
+    topic pairing could not reach, because the English journal is split
+    across the three masters and a Spanish topic pairs with only one of
+    them. Ambiguity (two live entries or two stubs of the same text) is left
+    alone rather than guessed.
+    """
+    live: dict[tuple[str, str, str], list[str]] = {}
+    dead: dict[tuple[str, str, str], list[str]] = {}
+    for source, records in files:
+        topic = ""
+        for rec in records:
+            if rec.get("type") == "Dialogue":
+                topic = str(rec.get("id") or "").lower()
+            elif rec.get("type") == "DialogueInfo":
+                key = (source, topic, str(rec.get("text") or ""))
+                side = dead if deleted(rec) else live
+                side.setdefault(key, []).append(str(rec.get("id") or "").lower())
+    out: dict[tuple[str, str, str], str] = {}
+    for (source, topic, _text), ids in live.items():
+        stubs = dead.get((source, topic, _text), [])
+        if len(ids) == 1 and len(stubs) == 1 and ids[0] != stubs[0]:
+            out[(source, topic, ids[0])] = stubs[0]
+    return out
+
+
 def reused_rows(en, en_in, es_in, es_topics, paired, fallback):
     """{("DialogueInfo", id): [(topic id, es fields, en fields, match)]}.
 
@@ -826,8 +931,13 @@ def reused_rows(en, en_in, es_in, es_topics, paired, fallback):
 
 
 def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFile],
-                parent_fields: FieldView) -> tuple[list[AlignedRow], FieldView, list[CandidateRow]]:
-    """Align one content layer without collapsing Spanish plugin copies."""
+                parent_fields: FieldView, coverage: Coverage | None = None
+                ) -> tuple[list[AlignedRow], FieldView, list[CandidateRow]]:
+    """Align one content layer without collapsing Spanish plugin copies.
+
+    `coverage`, when given, also collects the fields that end up on neither
+    side of a pair; see `Coverage`. It does not change a single aligned row.
+    """
     import provenance
 
     en, en_topics, en_in = scan(items for _, items in en_files)
@@ -837,6 +947,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
         en_meta=topic_meta(en_files), es_meta=topic_meta(es_files),
         registry=read_topics())
     copies = list(provenance.records(es_files))
+    stubs = rename_stubs(es_files)
     fields, effective = provenance.resolve_fields(copies, layer, parent_fields)
 
     # English masters have an explicit load order, as in the legacy scanner.
@@ -844,6 +955,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
     en_sources: dict[tuple[str, str], str] = {}
     en_effective: dict[RecordIdentity, tuple[dict[str, str], str]] = {}
     en_copies: dict[tuple[str, str], list[tuple[dict[str, str], str]]] = collections.defaultdict(list)
+    en_identities: dict[tuple[str, str], list[RecordIdentity]] = collections.defaultdict(list)
     for identity, source, _ti, rec in provenance.records(en_files):
         values = dict(texts(rec))
         if not values:
@@ -851,6 +963,11 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
         en_sources[identity[:2]] = source
         en_effective[identity] = (values, source)
         en_copies[identity[:2]].append((values, source))
+        en_identities[identity[:2]].append(identity)
+    if coverage is not None:
+        for identity, (values, source) in en_effective.items():
+            for field, text in values.items():
+                coverage.saw_english(identity, field, text, layer, source)
 
     rows: dict[tuple[str, ...], AlignedRow] = {}
     for identity, source, ti, rec in copies:
@@ -858,6 +975,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
         how = MATCH_ID
         en_fields: dict[str, str] | None = None
         sources: list[str] = []
+        en_keys: list[RecordIdentity] = []
         if k[0] == "DialogueInfo":
             j = paired.get(ti)
             en_fields = en_in.get((j, k[1]))
@@ -866,27 +984,54 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 en_id = fallback[(ti, k[1])]
                 en_fields = en_in.get((j, en_id))
                 how = MATCH_FALLBACK
+            # The vanilla id, read off the DELETED stub the rename left in
+            # the same topic; only ever consulted where nothing else found
+            # an English text, so it cannot move an existing row.
+            stub = stubs.get((source, identity[2], k[1]))
+            if en_fields is None and stub is not None and j is not None:
+                en_fields = en_in.get((j, stub))
+                if en_fields is not None:
+                    en_id, how = stub, MATCH_FALLBACK
             if en_fields is not None and j is not None:
                 # Multiple masters may carry the same English topic. Use its
                 # last declared copy, regardless of which copy paired first.
-                en_fields, en_source = en_effective[(k[0], en_id, en_topics[j][0].lower())]
+                en_key = (k[0], en_id, en_topics[j][0].lower())
+                en_fields, en_source = en_effective[en_key]
                 sources = [en_source]
-            elif k in en:
+                en_keys = [en_key]
+            else:
                 # Without a topic pairing only a unique English value is safe.
-                unpaired_copies = en_copies[k]
-                if len({json.dumps(v, sort_keys=True) for v, _ in unpaired_copies}) == 1:
-                    en_fields = unpaired_copies[0][0]
-                    sources = sorted({s for _, s in unpaired_copies})
+                loose = (k if k in en else
+                         ("DialogueInfo", stub) if stub and ("DialogueInfo", stub) in en
+                         else None)
+                en_fields = None
+                if loose is not None:
+                    unpaired_copies = en_copies[loose]
+                    if len({json.dumps(v, sort_keys=True) for v, _ in unpaired_copies}) == 1:
+                        en_fields = unpaired_copies[0][0]
+                        sources = sorted({s for _, s in unpaired_copies})
+                        en_keys = list(en_identities[loose])
+                        if loose != k:
+                            how = MATCH_FALLBACK
         else:
             en_fields = en.get(k)
             if en_fields is not None:
                 sources = [en_sources[k]]
+                en_keys = list(en_identities[k])
         if en_fields is None:
+            if coverage is not None:
+                for field, es_text in texts(rec):
+                    coverage.spanish_gap(identity, field, es_text, layer, source)
             continue
         topic = es_topics[ti][0] if k[0] == "DialogueInfo" else ""
         for field, es_text in texts(rec):
             if field not in en_fields:
+                if coverage is not None:
+                    coverage.spanish_gap(identity, field, es_text, layer, source)
                 continue
+            if coverage is not None:
+                for en_key in en_keys:
+                    coverage.used_english(en_key, field)
             resolved = next(v for v in fields[(*identity, field)] if v["value"] == es_text)
             en_text = en_fields[field]
             row_key = (*identity, field, en_text, es_text, how, resolved["scope"])
@@ -947,6 +1092,7 @@ def main(argv: list[str]) -> None:
         rows: list[AlignedRow] = []
         candidates: list[CandidateRow] = []
         owned_sources: dict[str, str] = {}
+        coverage = Coverage()
         for layer in layers:
             name, parent = layer["id"], layer["parent"]
             en_files = list(english_files[parent] if parent else []) + [
@@ -957,7 +1103,7 @@ def main(argv: list[str]) -> None:
                     raise ValueError(f"ambiguous source {path}: {owned_sources[path]} and {name}")
                 owned_sources[path] = name
             aligned, effective, spare = align_layer(
-                name, en_files, es_files, views[parent] if parent else {})
+                name, en_files, es_files, views[parent] if parent else {}, coverage)
             views[name], english_files[name] = effective, en_files
             rows.extend(aligned)
             candidates.extend(spare)
@@ -991,6 +1137,16 @@ def main(argv: list[str]) -> None:
             sidecar.write("\t".join([esc(v) for v in values] + [
                 json.dumps(candidate["en_sources"], ensure_ascii=False),
                 table_hash.hexdigest()]) + "\n")
+    # The coverage sidecar is a diagnostic, not part of the table's contract,
+    # so it is published on its own after the pair of bound files above.
+    unpaired = coverage.rows()
+    with atomic_text(coverage_path(args.out)) as gaps:
+        gaps.write("\t".join(COVERAGE_COLUMNS) + "\n")
+        for gap in unpaired:
+            gaps.write("\t".join(esc(value) for value in (
+                gap["side"], gap["type"], gap["id"], gap["topic"], gap["field"],
+                gap["layer"], gap["source"], gap["text"])) + "\n")
+
     fell = sum(r["match"] == MATCH_FALLBACK for r in rows)
     print(f"align: {len(rows)} fields written to {args.out} "
           f"({fell} matched by {MATCH_FALLBACK}, "
@@ -999,8 +1155,17 @@ def main(argv: list[str]) -> None:
 
 def candidates_path(out_path: str) -> str:
     """The sidecar next to <out.tsv> holding the unclaimed English lines."""
+    return sidecar_path(out_path, "candidates")
+
+
+def coverage_path(out_path: str) -> str:
+    """The sidecar next to <out.tsv> holding the fields that found no partner."""
+    return sidecar_path(out_path, "coverage")
+
+
+def sidecar_path(out_path: str, name: str) -> str:
     stem = out_path[:-4] if out_path.endswith(".tsv") else out_path
-    return stem + ".candidates.tsv"
+    return f"{stem}.{name}.tsv"
 
 
 

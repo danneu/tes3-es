@@ -1,0 +1,17 @@
+# Fields scripts/coverage.py reports as unpaired but that are not gaps: an
+# entry the English master ships twice, a record the translation adds on its
+# own, a dead entry. Read by `just coverage`, which is part of `just lint`.
+#
+# Columns: side<TAB>type<TAB>id<TAB>field<TAB>note
+#   side   en  a live English field with no Spanish text
+#          es  a live Spanish field with no English original
+#   type   the record type, as align.FIELDS names it
+#   id     the record id, compared case-folded
+#   field  the field name, or `*` for every field of that record
+#   note   required; says why this is not a gap.
+#
+# A row is never for a line nobody has translated yet: that is a translation
+# run, not a note. A row that excuses nothing is stale and fails the check,
+# so it is removed in the commit that makes it stale.
+en	DialogueInfo	389879302635925829	*	Bethesda ships this one entry under both `pilgrimage` and its typo `pligrimage`; the Spanish translates it once, as `peregrinaje`, which pairs with the typo. topics.tsv carries the matching row for the English `pilgrimage` topic (TOOLING 167).
+es	DialogueInfo	1287921638283156835	*	`Tumbas de Skaalara` is a Spanish-only topic: no English master carries it, so no entry of it can have an English original. topics.tsv carries the row with the empty English side (TOOLING 167).

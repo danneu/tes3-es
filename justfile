@@ -171,6 +171,11 @@ topic-graph: align
 topics: align
     python3 scripts/topics.py check
 
+# Exceptions: coverage-keep.tsv. English or Spanish fields with no partner in
+# the aligned table; must report 0 en-only, 0 es-only, 0 stale (not on `lint` yet, TOOLING 177)
+coverage: align
+    python3 scripts/coverage.py check
+
 clean:
     rm -rf "{{tmp}}" out
 

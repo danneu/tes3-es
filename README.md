@@ -96,6 +96,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     just links                # lines where "¿" or "¡" hides a topic link -> tmp/link-marks.tsv
     just topic-graph          # links the Spanish misses or adds against the English -> tmp/topic-graph.tsv
     just topics               # the committed topic registry vs the records -> tmp/topics.tsv
+    just coverage             # fields of either language with no partner in the aligned table -> tmp/coverage.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     just batch-extract tmp/variety.tsv tmp/batches/b.json --chunk 25
                               # a variety-style report -> JSON batches to translate
@@ -147,6 +148,21 @@ candidates. The table also carries `layer` (the plugin copy's owner), `scope`
 (the field's terminology scope) and `en_sources` / `es_sources`, and keeps
 conflicting Spanish copies as separate rows; `--terms <dir>` and `--layers
 <manifest.json>` serve a mixed corpus (TOOLING 79, 100).
+
+`coverage` gates the other side of the table. `aligned.tsv` only ever holds
+pairs, so a live English field the Spanish never translates and a live Spanish
+field with no English original are both invisible in it; `align` collects them
+while the records are in memory and writes them to `tmp/aligned.coverage.tsv`,
+and `just coverage` reports them as `en-only` and `es-only` against
+`coverage-keep.tsv` (side, type, id, field, note, with `*` for every field of a
+record), writing `tmp/coverage.tsv` with the first 80 characters of each text.
+An exception row is for a gap that is not one -- an entry the English master
+ships twice, a Spanish-only record, a dead entry -- never for a line nobody has
+translated yet; a row that excuses nothing is stale and fails the check like
+any other problem. "Live" is what the alignment means by it: the types and
+fields in `align.FIELDS`, no DELETED record and no blank field, with Cell names
+and Dialogue topic ids left to `just topics` and `rename_cell.py` because they
+are a record's identity rather than a field of it (TOOLING 177).
 
 `terms/` is the single authority for current terminology. Each stable concept
 ID carries English forms and sense, preferred and accepted Spanish, rationale,
