@@ -1836,3 +1836,5 @@ STATUS "Books" deferred bullet shrinks to the two open owner calls
 row); `scratch/20260904-book-disputes.md` and
 `scratch/20260904-book-oneoffs.md` are history, not a queue.
 
+
+Status: applied (brief and STATUS); the record fixes land with their runs.
