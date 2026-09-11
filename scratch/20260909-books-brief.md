@@ -211,6 +211,42 @@ list covers most of these; the additions are marked.
 - `solo` and the demonstratives never carry an accent.
 - Thousands take a point: `10.000`.
 
+## Carried over from the September 4 pass
+
+Open items the earlier book pass recorded and left for this one
+(`scratch/20260904-book-disputes.md`, `scratch/20260904-book-oneoffs.md`,
+triaged in `scratch/20260911-book-notes-triage.md`). Each names the record
+that carries it; fix it when that record comes up in a run.
+
+- **Item lines in invoices, contracts, recipes and shopping lists** are not
+  headings and the 2026-09-04 heading script deliberately skipped them:
+  `bk_clientlist`, `bk_contract_ralen`, `bk_bartendersguide`,
+  `bk_bartendersguide_01`, `bk_letterfromllaalam`, `bk_letterfromllaalam2`,
+  `bk_notefrombildren`, `bk_notefromferele`, `bk_pillowinvoice`. They still
+  carry the English Title Case (`Espada Centella de Acero`, `2 Partes de
+  Sangre de Traidores`). Each line takes the item's own record name verbatim
+  where the item exists (`just term`, or `rg` the name in `src/*/`); the rest
+  of the line is ordinary sentence case (`2 partes de sangre de traidores`).
+- **`bk_Dagoth_Urs_Plans`** writes `seres del corazón` twice for
+  "heartwights": both become `espectros del Corazón` (DECISIONS 66). The
+  record carries a deferred `terms/legacy/prose-ok.tsv` allowance that this
+  closes.
+- **`bk_a1_1_packagedecoded`** is rank-pass residue: six lower-case
+  `su Majestad` and `caballero-Errante de la Orden imperial` (DECISIONS 46
+  gives `Su Majestad`, a lower-case rank and a capitalized organization).
+- **`bk_InvocationOfAzura`** is the last month-name residue in the books:
+  `el 3 del Fuego de la Chimenea` is `Fuego del Hogar`.
+- **Defects the September 4 pass recorded and could not fix in scope**, to
+  fix now: `bk_RealBarenziah5`, `Puso los ojos en blanco` for English "His
+  eyes turned blank" (he did not roll his eyes) and `¿Sentimientos?  Si.
+  Sentimiento.` for "Regret? Yes. Regret."; `BookSkill_Destruction5_open`,
+  `un simple camiseta` (agreement) and `Sus caballos` for English "Their
+  horse".
+- **`bk_Artifacts_Tamriel` and `bk_Yagrum's_Book`** are 15 characters apart
+  today. Under DECISIONS 50 the two intro paragraphs stay different (the
+  English intros differ) and everything from the artifact list on is one
+  text: whichever comes up second copies the first from the list on.
+
 ## Output and checks
 
 Same as the prose brief: `es_new` is the full text; one entry per item; JSON

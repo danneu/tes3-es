@@ -201,10 +201,18 @@ entry's status with a new entry (never edit an old one) and removing the row.
   murder" but still render "killing" as "asesinato"; "homicidio" or "matar"
   is the distinction the English draws. Revisit when `mw-topic-151..255`
   reaches the murder topics, or as a small sweep.
-- Books: the two heartwight books (DECISIONS 66, prose-ok rows), the
-  Helseth dinner address, "glorifica" versus "honra", epithets, month
-  names, truncated books (earlier book-pass notes in
-  `scratch/20260904-book-disputes.md` and `scratch/20260904-book-oneoffs.md`).
+- Books: two owner calls left from the September 4 book pass, both in
+  `scratch/20260911-book-notes-triage.md`, class (c). (1) "glorifica"
+  versus "honra" for English "honors": the dialogue pass kept "glorifica"
+  in the sixth trial (15906308612994716580) and deferred the verse's book
+  twin `bk_a2_1_sevenvisions` to this decision; 11 Book records use
+  "glorificar" for "honors". (2) `bk_vivecs_plan` carries one of the two
+  deferred Heartwight `prose-ok` rows but sits in `variety-keep.txt`, so no
+  books run reaches it; the other row (`bk_Dagoth_Urs_Plans`) is now a brief
+  rule. Everything else in the two earlier book-pass notes is settled: the
+  triage sorts all 30 items, and the six live rules moved into
+  `scratch/20260909-books-brief.md` ("Carried over from the September 4
+  pass"), with a draft DECISIONS entry in the triage, now 188.
 - Voice units: optional, not planned.
 
 ## Open owner calls

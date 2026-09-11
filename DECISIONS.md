@@ -1797,3 +1797,42 @@ items removed ("English-named cell files", "Cell casing"). Evidence in
 `sh scripts/pass6/checks.sh` all passed.
 
 Status: applied.
+
+## 188. The September 4 book notes are closed into the books brief (2026-09-11)
+
+Context: the two notes of the September 4 book pass
+(`scratch/20260904-book-disputes.md`, `scratch/20260904-book-oneoffs.md`)
+were the last thing the STATUS "Books" deferred bullet pointed at. Their
+13 disputes and 67 corrections were applied under entry 42, and the three
+scripted one-offs under entry 49 (6), (7) and (8), but six items were
+explicitly parked "for the books batch" and had no home once books run 03
+resumed: the invoice and recipe list lines (owner question 3), the two
+deferred Heartwight `prose-ok` rows, the rank residue in
+`bk_a1_1_packagedecoded`, a month residue, two recorded-but-unfixed
+meaning errors, and the unfinished `bk_Artifacts_Tamriel` /
+`bk_Yagrum's_Book` unification.
+
+Decision: the six become rules of `scratch/20260909-books-brief.md`
+("Carried over from the September 4 pass"), each naming the records that
+carry it, and are fixed as those records reach a run. Two of them settle a
+rule rather than a record: a list line in an invoice, contract or recipe
+is not a heading, so the item part follows the item record's name verbatim
+and the rest of the line is sentence case (9 books, 28 lines); and the
+`bk_Artifacts_Tamriel` / `bk_Yagrum's_Book` pair shares one text only from
+the artifact list on, the two intro paragraphs staying different as entry
+50 wrote, so the brief's blanket "identical Spanish" is corrected. The
+`atracar` -> `asaltar` lexicon row entry 42 announced is dropped: the one
+robbery use was fixed by hand and the six survivors are all the nautical
+sense. Triage in `scratch/20260911-book-notes-triage.md`.
+
+Rejected: leaving the notes as the standing reference, which had a
+resuming run read two September 4 working files to find six live rules;
+and adding the `atracar` row for symmetry with entry 42, which would flag
+six correct sentences and nothing else.
+
+Consequences: `scratch/20260909-books-brief.md` gains one section; the
+STATUS "Books" deferred bullet shrinks to the two open owner calls
+("glorifica" versus "honra", and `bk_vivecs_plan`'s keep-listed Heartwight
+row); `scratch/20260904-book-disputes.md` and
+`scratch/20260904-book-oneoffs.md` are history, not a queue.
+
