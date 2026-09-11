@@ -337,22 +337,6 @@
   {
     "type": "Container",
     "flags": "",
-    "id": "com_sack_03_ingredients",
-    "name": "Saco",
-    "script": "",
-    "mesh": "o\\Contain_Com_Sack_03.NIF",
-    "encumbrance": 50.0,
-    "container_flags": "IS_BASE",
-    "inventory": [
-      [
-        7,
-        "random_ingredient"
-      ]
-    ]
-  },
-  {
-    "type": "Container",
-    "flags": "",
     "id": "contain_corpse_Teran",
     "name": "Cadáver de un navegante perdido",
     "script": "",
@@ -373,22 +357,6 @@
   {
     "type": "Container",
     "flags": "",
-    "id": "crate_01_eggs10",
-    "name": "Caja",
-    "script": "",
-    "mesh": "o\\Contain_crate_01.NIF",
-    "encumbrance": 200.0,
-    "container_flags": "IS_BASE",
-    "inventory": [
-      [
-        10,
-        "food_kwama_egg_02"
-      ]
-    ]
-  },
-  {
-    "type": "Container",
-    "flags": "",
     "id": "crate_01_float1",
     "name": "Caja",
     "script": "floatAboveStartHeight",
@@ -399,38 +367,6 @@
       [
         15,
         "random gold"
-      ]
-    ]
-  },
-  {
-    "type": "Container",
-    "flags": "",
-    "id": "crate_01_food",
-    "name": "Caja",
-    "script": "",
-    "mesh": "o\\Contain_crate_01.NIF",
-    "encumbrance": 200.0,
-    "container_flags": "IS_BASE",
-    "inventory": [
-      [
-        4,
-        "random_food"
-      ]
-    ]
-  },
-  {
-    "type": "Container",
-    "flags": "",
-    "id": "crate_02_food",
-    "name": "Caja",
-    "script": "",
-    "mesh": "o\\Contain_crate_02.NIF",
-    "encumbrance": 200.0,
-    "container_flags": "IS_BASE",
-    "inventory": [
-      [
-        3,
-        "random_food"
       ]
     ]
   },
@@ -1332,22 +1268,6 @@
   },
   {
     "type": "Container",
-    "flags": "BLOCKED",
-    "id": "sack_small_(scale)00",
-    "name": "Pequeño saco de tela",
-    "script": "",
-    "mesh": "o\\Contain_Com_Sack_02.NIF",
-    "encumbrance": 20.0,
-    "container_flags": "IS_BASE",
-    "inventory": [
-      [
-        1,
-        "random gold_lev_05"
-      ]
-    ]
-  },
-  {
-    "type": "Container",
     "flags": "",
     "id": "urn_02_food",
     "name": "Urna",
@@ -1359,22 +1279,6 @@
       [
         4,
         "random_de_cheapfood_01_ne"
-      ]
-    ]
-  },
-  {
-    "type": "Container",
-    "flags": "",
-    "id": "urn_03_ingred",
-    "name": "Urna",
-    "script": "",
-    "mesh": "o\\Contain_urn_03.NIF",
-    "encumbrance": 100.0,
-    "container_flags": "IS_BASE",
-    "inventory": [
-      [
-        4,
-        "random_ingredient"
       ]
     ]
   },
