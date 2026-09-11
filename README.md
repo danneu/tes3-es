@@ -182,6 +182,23 @@ duplicates, renamed topics and new content, which is how the classes above
 were found. The OpenMW lines it depends on are cited in the module docstring
 (TOOLING 179).
 
+Every checker that accepts a reviewed finding keeps its exceptions in a file,
+and they all keep one policy (`scripts/keeps.py`): `link-keep.tsv` (id, topic,
+note), `topic-graph-keep.tsv` (topic_en, id, note) and `topic-collisions-ok.tsv`
+(topic_es, id, note), `coverage-keep.tsv` (side, type, id, field, note) and
+`dupes-keep.tsv` (kind, topic, id, note), plus the `exceptions` arrays inside
+`terms/<layer>/collection.json` that `lint` reads. A file is a TSV whose comment
+lines start with `#`, one of which names the columns separated by tabs; every
+field is required, the last is the note that says why, and `*` stands for a
+whole record or a whole topic where the file allows it. A row names what it
+excuses, and a row that excuses nothing is stale: the checker prints it as
+`<check>: stale <file>:<line> <key> <note>` and exits 1, so an exception is
+removed in the commit that makes it stale rather than surviving as the record of
+a decision that no longer describes the tree. `variety-keep.txt` and
+`spell-nofix.txt` are the exception: they are `Type:id  # reason` lists that also
+serve as the registry of records no script may rewrite, so `just variety` reports
+a row with no peninsular usage left but does not fail on it (TOOLING 181).
+
 `terms/` is the single authority for current terminology. Each stable concept
 ID carries English forms and sense, preferred and accepted Spanish, rationale,
 rejections, decision references and an explicit matching policy. Use `just

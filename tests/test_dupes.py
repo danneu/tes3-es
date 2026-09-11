@@ -49,7 +49,8 @@ class Tree:
         self.keep = root / 'dupes-keep.tsv'
         self.out = root / 'dupes.tsv'
         self.registry.write_text(REGISTRY_HEADER, encoding='utf-8')
-        self.keep.write_text('', encoding='utf-8')
+        self.keep.write_text('# ' + '\t'.join(dupes.KEEP_COLUMNS) + '\n',
+                             encoding='utf-8')
 
     def master(self, name: str, records: list[Record]) -> None:
         path = self.root / f'{name}.json'
@@ -72,7 +73,8 @@ class Tree:
         self.registry.write_text(REGISTRY_HEADER + body, encoding='utf-8')
 
     def exceptions(self, text: str) -> None:
-        self.keep.write_text(text, encoding='utf-8')
+        header = '# ' + '\t'.join(dupes.KEEP_COLUMNS) + '\n'
+        self.keep.write_text(header + text, encoding='utf-8')
 
     def replay(self) -> dupes.Replay:
         return dupes.replay(dupes.content_files(self.en, self.es))
@@ -296,7 +298,8 @@ class ExceptionTests(TreeTest):
         code, errors = self.tree.check()
         self.assertEqual(code, 1)
         self.assertIn('dupes: 0 line, 0 topic, 1 stale (2 kept)', errors)
-        self.assertIn('excuses no line finding', errors)
+        self.assertIn('dupes: stale dupes-keep.tsv:4 line gone 7 '
+                      'nothing left to excuse', errors)
         self.assertEqual([r['problem'] for r in self.tree.report()], ['stale'])
 
     def test_a_row_without_a_note_or_with_an_unknown_kind_is_an_error(self) -> None:

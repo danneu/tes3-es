@@ -135,13 +135,14 @@ term *args:
 term-index:
     @python3 scripts/term.py --index > terms/decisions.md
 
-# Report Spanish text that diverges from its field's term scope
+# Report Spanish text that diverges from its field's term scope; a stale term exception fails it
 [positional-arguments]
 lint *args: align links topic-graph topics coverage dupes
     python3 scripts/glossary.py check terms "{{tmp}}/aligned.tsv" "$@"
 
-# Report dialogue lines where "¿" or "¡" hides a topic link (the engine's
-# separators do not include them). Summary on stderr; must report 0 lines.
+# Exceptions: link-keep.tsv (id, topic, note). Report dialogue lines where "¿"
+# or "¡" hides a topic link (the engine's separators do not include them).
+# Summary on stderr; must report 0 lines, 0 stale
 links: align
     python3 scripts/link_marks.py src/*/ --aligned "{{tmp}}/aligned.tsv" \
         --out "{{tmp}}/link-marks.tsv"
@@ -160,7 +161,7 @@ topic-collisions: align
         --out "{{tmp}}/topic-collisions.tsv"
 
 # Exceptions: topic-collisions-ok.tsv (stray), topic-graph-keep.tsv (missing)
-# Report dialogue lines whose links differ from the English; must report 0 missing, 0 stray
+# Report dialogue lines whose links differ from the English; must report 0 missing, 0 stray, 0 stale
 topic-graph: align
     python3 scripts/topic_graph.py "{{tmp}}/aligned.tsv" src/*/ \
         --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" \
@@ -190,6 +191,9 @@ spell:
     mkdir -p "{{tmp}}"
     python3 scripts/spell.py "{{tmp}}/spell.tsv" spell-allow.txt src/*/ ini --skip spell-nofix.txt
 
+# Exceptions: variety-keep.txt, which is also read as the report's own keep
+# file: a listed record with no peninsular usage left is reported as stale.
+# Not a gate -- the file is the tree's never-edited registry (TOOLING 181).
 # Report peninsular Spanish (vosotros, coger, vale...) -> tmp/variety.tsv
 variety *args:
     mkdir -p "{{tmp}}"

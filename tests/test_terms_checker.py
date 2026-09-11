@@ -198,6 +198,27 @@ class TermsCheckerTest(unittest.TestCase):
         self.assertEqual(next(hit.exception for hit in report.findings if hit.status == "allowed"), exception)
         self.assertEqual(self.report([self.row(spanish="Anillo")]).stale_exceptions, [exception])
 
+    def test_a_stale_term_exception_is_reported_and_fails_the_check(self) -> None:
+        """The policy of every exception file: a row that excuses nothing fails."""
+        ring = term()
+        exception: ExceptionRule = {
+            "term_id": "ring", "direction": "forward", "status": "accepted",
+            "scope": "core", "type": "DialogueInfo", "id": "gone",
+            "field": "text", "topic": "one",
+            "reason": "The record this excused is no longer there."}
+        ring["exceptions"] = [exception]
+        self.collection("core", [ring])
+        self.table([self.row(spanish="Anillo")])
+        errors = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(errors):
+            code = glossary.main(["glossary.py", "check", str(self.terms),
+                                  str(self.tsv)])
+        self.assertEqual(code, 1)
+        self.assertIn("lint: stale", errors.getvalue())
+        self.assertIn('"id": "gone"', errors.getvalue())
+        self.assertIn("0 divergences", errors.getvalue())
+
     def test_missing_or_forged_provenance_fails_closed(self) -> None:
         self.collection("core", [term()])
         self.collection("mod", [], "core")

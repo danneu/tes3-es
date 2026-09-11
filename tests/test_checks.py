@@ -32,14 +32,24 @@ class ChecksTests(unittest.TestCase):
             'typecheck': 'typecheck: 0 kind mismatches',
             'build': 'built successfully',
             'spell': 'spell: 0 unknown words, 0 occurrences, 0 accent-only -> report.tsv',
-            'variety': 'variety: 0 hits in 0 records (0 records skipped) -> report.tsv',
-            'links': 'links: 0 lines lose a topic to an inverted mark (0 kept) -> report.tsv',
+            'variety': 'variety: 0 hits in 0 records (0 records skipped), '
+                       '0 stale (0 kept) -> report.tsv',
+            'links': 'links: 0 lines lose a topic to an inverted mark, '
+                     '0 stale (0 kept) -> report.tsv',
+        }
+        # `lint` keeps a JSON stdout, so its summary line -- and the stale
+        # count the runner reads from it -- arrives on stderr.
+        self.errors = {
+            'lint': 'check: 0 divergences, 0 reserved-word misuses, '
+                    '0 allowed by term exceptions, 0 stale, 0 non-enforcement',
         }
 
     def commands(self, exit_codes: dict[str, int] | None = None,
                  extra: dict[str, str] | None = None) -> dict[str, list[str]]:
         return {name: [sys.executable, '-c',
-                       f'import sys; print({text!r}); print("full diagnostic", file=sys.stderr); '
+                       f'import sys; print({text!r}); '
+                       'print("full diagnostic", file=sys.stderr); '
+                       f'print({self.errors.get(name, "")!r}, file=sys.stderr); '
                        + (extra or {}).get(name, '')
                        + f'sys.exit({(exit_codes or {}).get(name, 0)})']
                 for name, text in self.outputs.items()}

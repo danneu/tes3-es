@@ -59,8 +59,11 @@ class TopicGraphTest(unittest.TestCase):
         self.rows.append((iid, es_topic, en))
 
     def write_exceptions(self, path: str, rows: list[tuple[str, str, str]]) -> None:
+        columns = (topic_graph.KEEP_COLUMNS if path == self.keep
+                   else topic_graph.OK_COLUMNS)
         with open(path, "w", encoding="utf-8") as f:
             f.write("# note required\n")
+            f.write("# " + "\t".join(columns) + "\n")
             for row in rows:
                 f.write("\t".join(row) + "\n")
 
@@ -83,7 +86,7 @@ class TopicGraphTest(unittest.TestCase):
         self.assertEqual((missing, stray), (
             sum(1 for r in found if r["kind"] == "missing"),
             sum(1 for r in found if r["kind"] == "stray")))
-        return found, kept, stale
+        return found, kept, len(stale)
 
     def smuggling(self, *, speaker: str = "") -> None:
         """One paired topic: English "smuggling", Spanish "contrabando"."""
@@ -179,10 +182,11 @@ class TopicGraphTest(unittest.TestCase):
         self.assertEqual((found, kept, stale), ([], 0, 2))
 
     def test_an_exception_row_without_a_note_is_rejected(self) -> None:
-        with open(self.keep, "w", encoding="utf-8") as f:
+        self.write_exceptions(self.keep, [])
+        with open(self.keep, "a", encoding="utf-8") as f:
             f.write("smuggling\tg1\n")
         with self.assertRaises(ValueError):
-            topic_graph.read_exceptions(self.keep, "topic_en")
+            topic_graph.read_exceptions(self.keep, topic_graph.KEEP_COLUMNS)
 
     # --- per-topic "*" rules ----------------------------------------------
 

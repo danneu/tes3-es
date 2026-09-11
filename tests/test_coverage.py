@@ -17,6 +17,7 @@ import align  # noqa: E402
 import coverage  # noqa: E402
 
 GAP_HEADER = "\t".join(align.COVERAGE_COLUMNS) + "\n"
+KEEP_HEADER = "# " + "\t".join(coverage.KEEP_COLUMNS) + "\n"
 
 
 def gap(side: str, rtype: str, rid: str, field: str = "text", topic: str = "",
@@ -38,7 +39,7 @@ class ReviewTests(unittest.TestCase):
 
     def run_check(self, gaps: str, keep: str = "") -> tuple[int, str]:
         self.gaps.write_text(GAP_HEADER + gaps, encoding='utf-8')
-        self.keep.write_text(keep, encoding='utf-8')
+        self.keep.write_text(KEEP_HEADER + keep, encoding='utf-8')
         with patch('sys.stderr', new=io.StringIO()) as errors:
             code = coverage.check(str(self.gaps), str(self.keep), str(self.out))
         return code, errors.getvalue()
@@ -96,7 +97,8 @@ class ReviewTests(unittest.TestCase):
         code, errors = self.run_check("", 'es\tBook\tbk_one\t*\tno longer true\n')
         self.assertEqual(code, 1)
         self.assertIn('coverage: 0 en-only, 0 es-only, 1 stale (0 kept)', errors)
-        self.assertIn('excuses no es gap: no longer true', errors)
+        self.assertIn('coverage: stale coverage-keep.tsv:2 '
+                      'es Book bk_one * no longer true', errors)
 
     def test_the_report_truncates_the_text(self) -> None:
         self.run_check(gap('en', 'Book', 'bk_one', 'text', text='x' * 200))
@@ -113,7 +115,8 @@ class ReviewTests(unittest.TestCase):
     def test_comments_and_blank_lines_are_allowed(self) -> None:
         keep = coverage.read_keep(self.write_keep(
             '# a comment\n\n  \nen\tBook\tbk_one\t*\tnote\n'))
-        self.assertEqual(keep, {('en', 'book', 'bk_one', '*'): 'note'})
+        self.assertEqual({key: row.note for key, row in keep.rows.items()},
+                         {('en', 'book', 'bk_one', '*'): 'note'})
 
     def test_a_missing_sidecar_is_an_error_not_a_pass(self) -> None:
         with patch('sys.stderr', new=io.StringIO()) as errors:
@@ -124,7 +127,7 @@ class ReviewTests(unittest.TestCase):
         self.assertIn('run `just align` first', errors.getvalue())
 
     def write_keep(self, body: str) -> str:
-        self.keep.write_text(body, encoding='utf-8')
+        self.keep.write_text(KEEP_HEADER + body, encoding='utf-8')
         return str(self.keep)
 
 

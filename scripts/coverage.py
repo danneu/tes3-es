@@ -31,7 +31,8 @@ What it reports (one line each on stderr, exit 1 if any):
     that has stopped applying is a problem of its own: it is the record of a
     decision that no longer describes the tree.
 
-Exceptions (TSV, `#` comments allowed, note required):
+Exceptions are read by `scripts/keeps.py`, on the terms every exception file
+of the tree keeps (see its docstring):
 
     coverage-keep.tsv    side<TAB>type<TAB>id<TAB>field<TAB>note
 
@@ -54,6 +55,7 @@ from dataclasses import dataclass
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import align  # noqa: E402
+import keeps  # noqa: E402
 from atomic import atomic_text  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,8 +64,10 @@ DEF_KEEP = os.path.join(HERE, "coverage-keep.tsv")
 DEF_OUT = os.path.join(HERE, "tmp", "coverage.tsv")
 
 COLUMNS = ("problem", "type", "id", "field", "topic", "layer", "source", "text")
+KEEP_COLUMNS = ("side", "type", "id", "field", "note")
+KEEP_WILDCARD = ("field",)
 SIDES = ("en", "es")
-ANY_FIELD = "*"
+ANY_FIELD = keeps.ANY
 TEXT_WIDTH = 80
 
 # (side, type lower, id lower, field lower); the field may be ANY_FIELD.
@@ -81,8 +85,11 @@ class Problem:
     layer: str
     source: str
     text: str
+    keep: keeps.Row | None = None   # the exception row, on a `stale` problem
 
     def line(self) -> str:
+        if self.keep is not None:
+            return self.keep.stale_line("coverage")
         where = f" in {self.topic}" if self.topic else ""
         return (f"coverage: {self.kind}: {self.type} {self.id} "
                 f"{self.field}{where}: {self.text}")
@@ -118,47 +125,25 @@ def read_gaps(path: str) -> list[dict[str, str]]:
     return out
 
 
-def read_keep(path: str) -> dict[Key, str]:
-    """(side, type, id, field) -> note. A missing file excuses nothing."""
-    out: dict[Key, str] = {}
-    if not path or not os.path.exists(path):
-        return out
-    with open(path, encoding="utf-8") as stream:
-        for number, raw in enumerate(stream, 1):
-            body = raw.rstrip("\n")
-            if not body.strip() or body.lstrip().startswith("#"):
-                continue
-            parts = body.split("\t")
-            if len(parts) != 5:
-                raise ValueError(
-                    f"{path}:{number}: need side<TAB>type<TAB>id<TAB>field<TAB>note")
-            side, rtype, rid, field, note = (p.strip() for p in parts)
-            if side not in SIDES:
-                raise ValueError(f"{path}:{number}: side must be en or es")
-            if not rtype or not rid or not field:
-                raise ValueError(f"{path}:{number}: type, id and field are required")
-            if not note:
-                raise ValueError(f"{path}:{number}: a row needs a note")
-            out[(side, rtype.lower(), rid.lower(), field.lower())] = note
-    return out
+def read_keep(path: str) -> keeps.Keeps:
+    """The exception rows, on the shared terms of scripts/keeps.py."""
+    return keeps.read(path, KEEP_COLUMNS, KEEP_WILDCARD, {"side": SIDES})
 
 
-def keys_for(row: dict[str, str]) -> tuple[Key, Key]:
-    """The exact key of a gap row and the whole-record rule that covers it."""
-    side, rtype, rid = row["side"], row["type"].lower(), row["id"].lower()
-    return ((side, rtype, rid, row["field"].lower()),
-            (side, rtype, rid, ANY_FIELD))
+def keys_for(row: dict[str, str]) -> Key:
+    """The exact key of a gap row; `Keeps.match` adds the whole-record rule."""
+    return (row["side"], row["type"].lower(), row["id"].lower(),
+            row["field"].lower())
 
 
-def review(gaps: list[dict[str, str]], keep: dict[Key, str]
+def review(gaps: list[dict[str, str]], keep: keeps.Keeps
            ) -> tuple[list[Problem], int]:
     """(the problems, how many gaps the exceptions excused)."""
     problems: list[Problem] = []
-    used: set[Key] = set()
+    used: set[keeps.Key] = set()
     kept = 0
     for row in gaps:
-        exact, rule = keys_for(row)
-        excuse = exact if exact in keep else rule if rule in keep else None
+        excuse = keep.match(keys_for(row))
         if excuse is not None:
             used.add(excuse)
             kept += 1
@@ -167,11 +152,12 @@ def review(gaps: list[dict[str, str]], keep: dict[Key, str]
             kind=f"{row['side']}-only", type=row["type"], id=row["id"],
             field=row["field"], topic=row["topic"], layer=row["layer"],
             source=row["source"], text=short(row["text"])))
-    for key in sorted(keep.keys() - used):
-        side, rtype, rid, field = key
+    for row in keep.stale(used):
+        side, rtype, rid, field = row.values
         problems.append(Problem(
             kind="stale", type=rtype, id=rid, field=field, topic="",
-            layer="", source="", text=f"excuses no {side} gap: {short(keep[key])}"))
+            layer="", source=row.where(),
+            text=f"excuses no {side} gap: {short(row.note)}", keep=row))
     problems.sort(key=lambda p: (p.kind, p.type, p.topic, p.id, p.field))
     return problems, kept
 
@@ -197,7 +183,7 @@ def check(gaps_path: str, keep_path: str, out: str) -> int:
     write_report(out, problems)
     en_only, es_only, stale = counts(problems)
     print(f"coverage: {en_only} en-only, {es_only} es-only, "
-          f"{stale} stale ({kept} kept) -> {out}", file=sys.stderr)
+          f"{keeps.summary(stale, kept)} -> {out}", file=sys.stderr)
     return 1 if en_only or es_only or stale else 0
 
 

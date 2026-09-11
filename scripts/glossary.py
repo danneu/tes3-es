@@ -7,6 +7,12 @@ Usage: glossary.py check <terms-dir> <aligned.tsv> [--explain] [--json]
 
 Only explicit legacy-v1 form lists enforce terms; linguistic knowledge is
 not an implicit matching rule. Ambiguous senses are reported, never combined.
+
+The term exceptions live in the `exceptions` array of each term of
+`terms/<layer>/collection.json`, not in a TSV, but they keep the policy
+every other exception file of the tree keeps (see `scripts/keeps.py`): a row
+names what it excuses, and a row that excuses nothing is stale. `check`
+prints one line per stale row and exits 1.
 """
 
 import argparse
@@ -97,6 +103,23 @@ class Diagnostic:
     explanation: str = ""
     expected_forms: list[str] = field(default_factory=list)
     exception: ExceptionRule | None = None
+
+
+def collection_path(store: Store, scope: str) -> str:
+    """Where the exceptions of one layer are written, relative to the tree."""
+    for path, document in store.documents.items():
+        if document["id"] == scope:
+            try:
+                return str(Path(path).resolve().relative_to(HERE))
+            except ValueError:
+                return str(path)
+    return f"terms/{scope}/collection.json"
+
+
+def stale_line(store: Store, exception: ExceptionRule) -> str:
+    """One stale term exception, in the style every checker prints."""
+    return (f"lint: stale {collection_path(store, exception['scope'])} "
+            + json.dumps(exception, ensure_ascii=False))
 
 
 @dataclass
@@ -252,7 +275,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
 
 def check(terms: str, aligned: str, explain: bool = False,
           machine: bool = False) -> CheckReport:
-    report = analyze(Store.load(terms), read_aligned(aligned))
+    store = Store.load(terms)
+    report = analyze(store, read_aligned(aligned))
     if machine:
         print(json.dumps(asdict(report), ensure_ascii=False, indent=2))
     else:
@@ -270,10 +294,8 @@ def check(terms: str, aligned: str, explain: bool = False,
                             json.dumps(item.expected_forms, ensure_ascii=False),
                             json.dumps(item.exception, ensure_ascii=False)]
             print("\t".join(columns))
-        if explain:
-            for exception in report.stale_exceptions:
-                print("stale exception: " + json.dumps(exception, ensure_ascii=False),
-                      file=sys.stderr)
+    for exception in report.stale_exceptions:
+        print(stale_line(store, exception), file=sys.stderr)
     print(f"check: {report.count('divergence', 'forward')} divergences, "
           f"{report.count('divergence', 'reverse')} reserved-word misuses, "
           f"{report.used_exceptions} allowed by term exceptions, "
@@ -437,7 +459,8 @@ def fix(terms: str, aligned: str, src_dirs: list[str], dry: bool = False,
           f"{too_long} too long, {unresolved} with no rule, {skipped} protected", file=sys.stderr)
 
 
-def main(argv: list[str]) -> None:
+def main(argv: list[str]) -> int:
+    """The exit status: 1 on a stale term exception, 0 otherwise."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     candidate = commands.add_parser("candidates")
@@ -457,12 +480,15 @@ def main(argv: list[str]) -> None:
         if args.command == "candidates":
             candidates(args.aligned, args.min_count)
         elif args.command == "check":
-            check(args.terms, args.aligned, args.explain, args.machine)
+            report = check(args.terms, args.aligned, args.explain, args.machine)
+            if report.stale_exceptions:
+                return 1
         else:
             fix(args.terms, args.aligned, args.src_dirs, args.dry_run)
     except (ValueError, OSError) as error:
         parser.exit(1, f"glossary: {error}\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv)
+    sys.exit(main(sys.argv))

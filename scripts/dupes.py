@@ -53,7 +53,8 @@ The signature is `align.entry_shape`: speaker, sex, ranks, disposition, the
 whole filter list, and whether a cell filter is present -- cell names are
 translated, so only their presence survives translation.
 
-Exceptions (TSV, `#` comments allowed, note required):
+Exceptions are read by `scripts/keeps.py`, on the terms every exception file
+of the tree keeps (see its docstring):
 
     dupes-keep.tsv    kind<TAB>topic<TAB>id<TAB>note
 
@@ -83,6 +84,7 @@ from dataclasses import dataclass, field
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import align  # noqa: E402
+import keeps  # noqa: E402
 import provenance  # noqa: E402
 from atomic import atomic_text  # noqa: E402
 
@@ -98,8 +100,10 @@ DEF_KEEP = os.path.join(HERE, "dupes-keep.tsv")
 DEF_OUT = os.path.join(HERE, "tmp", "dupes.tsv")
 
 COLUMNS = ("problem", "topic", "id", "plugin", "source", "detail", "text")
+KEEP_COLUMNS = ("kind", "topic", "id", "note")
+KEEP_WILDCARD = ("id",)
 KINDS = ("line", "topic")
-ANY_ID = "*"
+ANY_ID = keeps.ANY
 TEXT_WIDTH = 80
 
 # (kind, topic lower, id lower); the id may be ANY_ID in a `topic` row.
@@ -246,8 +250,11 @@ class Problem:
     source: str
     detail: str
     text: str
+    keep: "keeps.Row | None" = None   # the exception row, on a `stale` problem
 
     def line(self) -> str:
+        if self.keep is not None:
+            return self.keep.stale_line("dupes")
         return (f"dupes: {self.kind}: {self.topic} {self.id} "
                 f"({self.detail}): {self.text}")
 
@@ -256,30 +263,9 @@ class Problem:
                 self.detail, self.text]
 
 
-def read_keep(path: str) -> dict[Key, str]:
-    """(kind, topic, id) -> note. A missing file excuses nothing."""
-    out: dict[Key, str] = {}
-    if not path or not os.path.exists(path):
-        return out
-    with open(path, encoding="utf-8") as stream:
-        for number, raw in enumerate(stream, 1):
-            body = raw.rstrip("\n")
-            if not body.strip() or body.lstrip().startswith("#"):
-                continue
-            parts = body.split("\t")
-            if len(parts) != 4:
-                raise ValueError(
-                    f"{path}:{number}: need kind<TAB>topic<TAB>id<TAB>note")
-            kind, topic, rid, note = (p.strip() for p in parts)
-            if kind not in KINDS:
-                raise ValueError(f"{path}:{number}: kind must be "
-                                 + " or ".join(KINDS))
-            if not topic or not rid:
-                raise ValueError(f"{path}:{number}: topic and id are required")
-            if not note:
-                raise ValueError(f"{path}:{number}: a row needs a note")
-            out[(kind, topic.lower(), rid.lower())] = note
-    return out
+def read_keep(path: str) -> keeps.Keeps:
+    """The exception rows, on the shared terms of scripts/keeps.py."""
+    return keeps.read(path, KEEP_COLUMNS, KEEP_WILDCARD, {"kind": KINDS})
 
 
 def duplicate_lines(state: Replay) -> list[Problem]:
@@ -328,26 +314,26 @@ def renamed_topics(state: Replay, registry_path: str) -> list[Problem]:
     return out
 
 
-def review(found: list[Problem], keep: dict[Key, str]
+def review(found: list[Problem], keep: keeps.Keeps
            ) -> tuple[list[Problem], int]:
     """(the problems, how many findings the exceptions excused)."""
     problems: list[Problem] = []
-    used: set[Key] = set()
+    used: set[keeps.Key] = set()
     kept = 0
     for problem in found:
-        exact: Key = (problem.kind, problem.topic.lower(), problem.id.lower())
-        rule: Key = (problem.kind, problem.topic.lower(), ANY_ID)
-        excuse = exact if exact in keep else rule if rule in keep else None
+        key: Key = (problem.kind, problem.topic.lower(), problem.id.lower())
+        excuse = keep.match(key)
         if excuse is not None:
             used.add(excuse)
             kept += 1
             continue
         problems.append(problem)
-    for key in sorted(keep.keys() - used):
-        kind, topic, rid = key
+    for row in keep.stale(used):
+        kind, topic, rid = row.values
         problems.append(Problem(
-            kind="stale", topic=topic, id=rid, plugin="", source="",
-            detail=f"excuses no {kind} finding", text=short(keep[key])))
+            kind="stale", topic=topic, id=rid, plugin="", source=row.where(),
+            detail=f"excuses no {kind} finding", text=short(row.note),
+            keep=row))
     problems.sort(key=lambda p: (p.kind, p.topic.lower(), p.id.lower()))
     return problems, kept
 
@@ -375,8 +361,8 @@ def check(en_paths: list[str], es_dirs: list[str], registry: str,
         print(problem.line(), file=sys.stderr)
     write_report(out, problems)
     lines, topics, stale = counts(problems)
-    print(f"dupes: {lines} line, {topics} topic, {stale} stale "
-          f"({kept} kept) -> {out}", file=sys.stderr)
+    print(f"dupes: {lines} line, {topics} topic, "
+          f"{keeps.summary(stale, kept)} -> {out}", file=sys.stderr)
     return 1 if lines or topics or stale else 0
 
 

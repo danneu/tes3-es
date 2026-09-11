@@ -30,17 +30,18 @@ Output (TSV, --out, default tmp/link-marks.tsv):
 tmp/aligned.tsv when it is given and has the line; `just ctx DialogueInfo
 <id>` opens the rest.
 
-Exceptions (TSV, `#` comments allowed), default link-keep.tsv at the root:
+Exceptions are read by `scripts/keeps.py`, on the terms every exception file
+of the tree keeps (see its docstring); default link-keep.tsv at the root:
     id<TAB>topic<TAB>note
 One row per reviewed line the owner accepted (the topic is granted by
 another line, or the mark is the natural wording and the link does not
-matter). Exceptions that matched nothing are counted on stderr, so a stale
-one shows up.
+matter). A row that excuses nothing is stale: it is printed one line per
+row and the check exits 1, as it does for every exception file.
 
 Summary on stderr, so `just lint --json` keeps a JSON stdout:
-    links: N lines lose a topic to an inverted mark (K kept) -> <out>
+    links: N lines lose a topic to an inverted mark, K stale (J kept) -> <out>
 
-Exit code is always 0; the count is the report.
+Exit code is 1 on a stale row; the line count is the report.
 """
 
 import argparse
@@ -50,11 +51,13 @@ from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
+import keeps  # noqa: E402
 import protect  # noqa: E402
 from aligned import read_aligned  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_KEEP = os.path.join(HERE, "link-keep.tsv")
+KEEP_COLUMNS = ("id", "topic", "note")
 DEF_OUT = os.path.join(HERE, "tmp", "link-marks.tsv")
 MARKS = "¿¡"
 SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
@@ -90,21 +93,9 @@ def speaker(rec: Record) -> str:
                     if rec.get(f))
 
 
-def read_keep(path: str) -> dict[tuple[str, str], str]:
-    """(id lower, topic lower) -> note."""
-    out: dict[tuple[str, str], str] = {}
-    if not os.path.exists(path):
-        return out
-    with open(path, encoding="utf-8") as f:
-        for number, line in enumerate(f, 1):
-            body = line.split("#", 1)[0].rstrip("\n")
-            if not body.strip():
-                continue
-            parts = body.split("\t")
-            if len(parts) < 3 or not parts[2].strip():
-                raise ValueError(f"{path}:{number}: expected id<TAB>topic<TAB>note")
-            out[(parts[0].strip().lower(), parts[1].strip().lower())] = parts[2].strip()
-    return out
+def read_keep(path: str) -> keeps.Keeps:
+    """The exception rows, on the shared terms of scripts/keeps.py."""
+    return keeps.read(path, KEEP_COLUMNS)
 
 
 def read_english(path: str) -> dict[str, str]:
@@ -124,15 +115,15 @@ def read_english(path: str) -> dict[str, str]:
 
 
 def check(src_dirs: list[str], aligned: str | None, out: str, keep_path: str
-          ) -> tuple[list[Finding], int, int]:
-    """Write the report; return (reported findings, kept count, stale exceptions)."""
+          ) -> tuple[list[Finding], int, list[keeps.Row]]:
+    """Write the report; return (reported findings, kept count, stale rows)."""
     files = list(align.src_files(src_dirs))
     records = [rec for recs in files for rec in recs]
     voc = protect.Vocabulary().add_all(records)
     trie = voc.topic_trie()
     english = read_english(aligned) if aligned and os.path.exists(aligned) else {}
     keep = read_keep(keep_path)
-    used: set[tuple[str, str]] = set()
+    used: set[keeps.Key] = set()
     findings: list[Finding] = []
     kept = 0
     for recs in files:
@@ -151,9 +142,9 @@ def check(src_dirs: list[str], aligned: str | None, out: str, keep_path: str
             for topic in lost_links(text, trie):
                 if topic == own and dialogue_type == "Topic":
                     continue  # the player clicked this topic to hear the line
-                key = (rid.lower(), topic)
-                if key in keep:
-                    used.add(key)
+                excuse = keep.match((rid.lower(), topic))
+                if excuse is not None:
+                    used.add(excuse)
                     kept += 1
                     continue
                 findings.append({
@@ -168,7 +159,7 @@ def check(src_dirs: list[str], aligned: str | None, out: str, keep_path: str
         f.write("\t".join(columns) + "\n")
         for finding in findings:
             f.write("\t".join(finding[c] for c in columns) + "\n")
-    return findings, kept, len(set(keep) - used)
+    return findings, kept, keep.stale(used)
 
 
 def main(argv: list[str]) -> int:
@@ -179,11 +170,11 @@ def main(argv: list[str]) -> int:
     p.add_argument("--keep", default=DEF_KEEP, help="accepted lines (id, topic, note)")
     args = p.parse_args(argv)
     findings, kept, stale = check(args.src_dirs, args.aligned, args.out, args.keep)
-    if stale:
-        print(f"links: {stale} exceptions in {args.keep} matched nothing", file=sys.stderr)
-    print(f"links: {len(findings)} lines lose a topic to an inverted mark "
-          f"({kept} kept) -> {args.out}", file=sys.stderr)
-    return 0
+    for row in stale:
+        print(row.stale_line("links"), file=sys.stderr)
+    print(f"links: {len(findings)} lines lose a topic to an inverted mark, "
+          f"{keeps.summary(len(stale), kept)} -> {args.out}", file=sys.stderr)
+    return 1 if stale else 0
 
 
 if __name__ == "__main__":

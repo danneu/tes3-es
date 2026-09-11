@@ -21,8 +21,22 @@ literals in scripts.
 
 Records named in spell-nofix.txt (deliberate misspellings) and in
 variety-keep.txt (deliberate archaic vosotros: 36 Lessons, Tribunal and
-Daedric speech, prophecies) are skipped. Both files are
-`Type:id<TAB># reason`, one record per line.
+Daedric speech, prophecies) are not reported (`--skip`, both by default).
+Both files are `Type:id<TAB># reason`, one record per line.
+
+variety-keep.txt is this report's own exception file, so `--keep` reads it a
+second time: a skipped record it names is still scanned, its hits are counted
+as kept, and a row whose record has no peninsular usage left -- or names a
+record that is no longer in the tree -- is reported as stale, one line per
+row:
+
+    variety: stale variety-keep.txt:<line> <Type:id> <reason>
+
+Unlike the TSV exception files of `scripts/keeps.py`, a stale row here does
+not fail the run. The same file is the tree's registry of records no script
+may rewrite (`just replace`, `lint-fix`, the book and case scripts all read
+it), so a row that no longer excuses a variety hit may still be earning its
+place; it is a question for the owner, not a finding.
 
 Output is a TSV, one row per hit:
 
@@ -45,6 +59,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_LEXICON = os.path.join(HERE, "variety-lexicon.tsv")
 DEF_SKIP = [os.path.join(HERE, "spell-nofix.txt"),
             os.path.join(HERE, "variety-keep.txt")]
+DEF_KEEP = os.path.join(HERE, "variety-keep.txt")
 
 # Word edges that count accented letters as word characters, unlike \b.
 BEG = r"(?<![^\W\d_])"
@@ -243,6 +258,24 @@ def read_skip(paths):
     return ids
 
 
+def read_keep(path):
+    """`Type:id` lowered -> (line number, the `# reason` as written).
+
+    Same file shape as the skip lists; the reason is what a stale row prints.
+    """
+    rows = {}
+    if not path or not os.path.exists(path):
+        return rows
+    with open(path, encoding="utf-8") as f:
+        for number, line in enumerate(f, 1):
+            location, _, note = line.partition("#")
+            location = location.strip()
+            if not location:
+                continue
+            rows[location.lower()] = (number, location, note.strip())
+    return rows
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(
         description=__doc__.split("\n\n")[0],
@@ -253,27 +286,40 @@ def main(argv=None):
     p.add_argument("--lexicon", default=DEF_LEXICON,
                    help=f"peninsular word list (default {DEF_LEXICON})")
     p.add_argument("--skip", action="append", metavar="FILE",
-                   help="records to leave unchecked; repeatable "
+                   help="records to leave unreported; repeatable "
                         "(default spell-nofix.txt and variety-keep.txt)")
+    p.add_argument("--keep", default=DEF_KEEP, metavar="FILE",
+                   help="records whose peninsular usage is deliberate; a row "
+                        f"with none left is stale (default {DEF_KEEP})")
     p.add_argument("--category", choices=("vosotros", "lexicon"),
                    help="report only this category")
     args = p.parse_args(argv)
 
     lexicon = read_lexicon(args.lexicon)
     skip = read_skip(args.skip if args.skip else DEF_SKIP)
+    keep = read_keep(args.keep)
 
     rows = []
     skipped = 0
+    used = set()
     for rec in spell.align.load_src_dirs(args.src_dirs):
         loc = spell.location(rec)
-        if loc.lower() in skip:
+        low = loc.lower()
+        rtype, _, rid = loc.partition(":")
+        found = []
+        if low not in skip or low in keep:
+            for field, text in spell.record_texts(rec):
+                for a, b, word, category in hits(text, lexicon, args.category):
+                    found.append((rtype, rid, field, category, word,
+                                  snippet(text, a, b)))
+        if low in keep and found:
+            used.add(low)
+        if low in skip:
             skipped += 1
             continue
-        rtype, _, rid = loc.partition(":")
-        for field, text in spell.record_texts(rec):
-            for a, b, word, category in hits(text, lexicon, args.category):
-                rows.append((rtype, rid, field, category, word,
-                             snippet(text, a, b)))
+        rows.extend(found)
+
+    stale = [keep[key] for key in keep if key not in used]
 
     rows.sort(key=lambda r: (r[3], r[4].lower(), r[0], r[1]))
     with open(args.report, "w", encoding="utf-8") as f:
@@ -284,8 +330,12 @@ def main(argv=None):
     by_cat = collections.Counter(r[3] for r in rows)
     by_type = collections.Counter(r[0] for r in rows)
     records = {(r[0], r[1]) for r in rows}
+    for number, location, note in sorted(stale):
+        print(f"variety: stale {os.path.basename(args.keep)}:{number} "
+              f"{location} {note}", file=sys.stderr)
     print(f"variety: {len(rows)} hits in {len(records)} records "
-          f"({skipped} records skipped) -> {args.report}")
+          f"({skipped} records skipped), {len(stale)} stale "
+          f"({len(used)} kept) -> {args.report}")
     print("  by category:")
     for k, n in by_cat.most_common():
         print(f"    {n:6d}  {k}")

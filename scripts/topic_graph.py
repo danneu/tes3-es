@@ -68,18 +68,19 @@ Spanish id(s) that carry that English topic (empty when the pairing found
 none), for a stray row `topic_en` names the English id(s) the Spanish topic
 pairs with. `en` and `es` are escaped like aligned.tsv (\\n, \\r, \\t).
 
-Exceptions (TSV, `#` comments allowed):
+Exceptions are read by `scripts/keeps.py`, on the terms every exception file
+of the tree keeps (see its docstring):
     --ok   topic-collisions-ok.tsv   topic_es<TAB>id<TAB>note   (stray rows)
     --keep topic-graph-keep.tsv      topic_en<TAB>id<TAB>note   (missing rows)
 An id of "*" is a per-topic rule: it accepts every row of that topic, which
 is how a topic the English itself over-links is settled in one reviewed
-line. Exceptions that matched nothing are counted on stderr, so a stale one
-shows up. Neither file is written by this script.
+line. A row that excuses nothing is stale: it is printed one line per row
+and the check exits 1. Neither file is written by this script.
 
 Summary on stderr, so `just lint --json` keeps a JSON stdout:
-    topic-graph: N missing, M stray (K kept) -> <out>
+    topic-graph: N missing, M stray, K stale (J kept) -> <out>
 
-Exit code is always 0; the counts are the report.
+Exit code is 1 on a stale row; the counts are the report.
 """
 
 import argparse
@@ -89,6 +90,7 @@ from typing import TYPE_CHECKING, Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
+import keeps  # noqa: E402
 import protect  # noqa: E402
 import topic_collisions  # noqa: E402
 from aligned import read_aligned  # noqa: E402
@@ -100,6 +102,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_OUT = os.path.join(HERE, "tmp", "topic-graph.tsv")
 DEF_OK = os.path.join(HERE, "topic-collisions-ok.tsv")
 DEF_KEEP = os.path.join(HERE, "topic-graph-keep.tsv")
+OK_COLUMNS = ("topic_es", "id", "note")
+KEEP_COLUMNS = ("topic_en", "id", "note")
+KEEP_WILDCARD = ("id",)
 
 COLUMNS = ["kind", "topic_en", "topic_es", "type", "id", "dialogue_type",
            "speaker", "en", "es"]
@@ -229,8 +234,8 @@ def scan_spanish(src_dirs: list[str]) -> tuple[Side, list[Line],
     return side, lines, es_topics, dead
 
 
-def read_exceptions(path: str, label: str) -> dict[tuple[str, str], str]:
-    """(first column lower, id lower) -> note.
+def read_exceptions(path: str, columns: tuple[str, ...]) -> keeps.Keeps:
+    """The exception rows, on the shared terms of scripts/keeps.py.
 
     An id of "*" is a per-topic rule: it accepts every row of that topic,
     which is how a topic the English itself over-links ("Talk", answered by
@@ -238,19 +243,7 @@ def read_exceptions(path: str, label: str) -> dict[tuple[str, str], str]:
     links) is accepted without listing its hundreds of lines. A "*" rule is
     stale on the same terms as any other row: it matched nothing.
     """
-    out: dict[tuple[str, str], str] = {}
-    if not path or not os.path.exists(path):
-        return out
-    with open(path, encoding="utf-8") as f:
-        for number, raw in enumerate(f, 1):
-            body = raw.rstrip("\n")
-            if not body.strip() or body.lstrip().startswith("#"):
-                continue
-            parts = body.split("\t")
-            if len(parts) < 3 or not parts[2].strip():
-                raise ValueError(f"{path}:{number}: need {label}<TAB>id<TAB>note")
-            out[(parts[0].strip().lower(), parts[1].strip().lower())] = parts[2].strip()
-    return out
+    return keeps.read(path, columns, KEEP_WILDCARD)
 
 
 def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
@@ -319,8 +312,9 @@ def compare(line: Line, en_text: str, english: Side, spanish: Side,
 
 def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
           ok_path: str, keep_path: str,
-          registry: "Registry | None" = None) -> tuple[int, int, int, int]:
-    """Write the report; return (missing, stray, kept, stale exceptions).
+          registry: "Registry | None" = None
+          ) -> tuple[int, int, int, list[keeps.Row]]:
+    """Write the report; return (missing, stray, kept, stale rows).
 
     `registry` is the committed `topics.tsv`; `main` reads it, so a caller
     that builds its own tiny tree is not told the repository's rows are
@@ -337,9 +331,9 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
             es_of.setdefault(en_id.lower(), []).append(es_id)
 
     by_key, by_id = read_english_text(aligned)
-    ok = read_exceptions(ok_path, "topic_es")
-    keep = read_exceptions(keep_path, "topic_en")
-    used: set[tuple[str, str]] = set()
+    ok = read_exceptions(ok_path, OK_COLUMNS)
+    keep = read_exceptions(keep_path, KEEP_COLUMNS)
+    used: set[tuple[str, keeps.Key]] = set()
 
     findings: list[Finding] = []
     seen: set[tuple[str, ...]] = set()
@@ -365,9 +359,9 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
                     topic_en = "; ".join(en_of.get(topic, []))
                     key = (topic_es.lower(), line.id.lower())
                     exceptions = ok
-                rule = (key[0], "*")
-                if key in exceptions or rule in exceptions:
-                    used.add(key if key in exceptions else rule)
+                excuse = exceptions.match(key)
+                if excuse is not None:
+                    used.add((kind, excuse))
                     kept += 1
                     continue
                 row: Finding = {
@@ -390,7 +384,8 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         for row in findings:
             f.write("\t".join(row[c] for c in COLUMNS) + "\n")
 
-    stale = len((set(ok) | set(keep)) - used)
+    stale = (keep.stale({k for kind, k in used if kind == "missing"})
+             + ok.stale({k for kind, k in used if kind == "stray"}))
     missing_n = sum(1 for f in findings if f["kind"] == "missing")
     return missing_n, len(findings) - missing_n, kept, stale
 
@@ -408,11 +403,11 @@ def main(argv: list[str]) -> int:
     missing, stray, kept, stale = check(args.aligned, args.src_dirs, args.en,
                                         args.out, args.ok, args.keep,
                                         align.read_topics())
-    if stale:
-        print(f"topic-graph: {stale} exceptions matched nothing", file=sys.stderr)
-    print(f"topic-graph: {missing} missing, {stray} stray ({kept} kept) "
-          f"-> {args.out}", file=sys.stderr)
-    return 0
+    for row in stale:
+        print(row.stale_line("topic-graph"), file=sys.stderr)
+    print(f"topic-graph: {missing} missing, {stray} stray, "
+          f"{keeps.summary(len(stale), kept)} -> {args.out}", file=sys.stderr)
+    return 1 if stale else 0
 
 
 if __name__ == "__main__":

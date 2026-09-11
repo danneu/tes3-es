@@ -66,10 +66,14 @@ class LinkMarksTest(unittest.TestCase):
         self.write("Vivec", topic("Vivec"))
         self.write("Greeting 1", topic("Greeting 1",
             ("g1", "Greeting", "¿Vivec? Nunca he estado.")))
+        header = "# " + "\t".join(link_marks.KEEP_COLUMNS) + "\n"
         with open(self.keep, "w", encoding="utf-8") as f:
-            f.write("# comment\ng1\tvivec\tgranted by g0\nzz\tvivec\tstale\n")
+            f.write("# comment\n" + header
+                    + "g1\tvivec\tgranted by g0\nzz\tvivec\tstale\n")
         findings, kept, stale = link_marks.check([self.src], None, self.out, self.keep)
-        self.assertEqual((findings, kept, stale), ([], 1, 1))
+        self.assertEqual((findings, kept, len(stale)), ([], 1, 1))
+        self.assertEqual(stale[0].stale_line("links"),
+                         "links: stale link-keep.tsv:4 zz vivec stale")
 
     def test_report_escapes_newlines(self) -> None:
         self.write("Vivec", topic("Vivec"))

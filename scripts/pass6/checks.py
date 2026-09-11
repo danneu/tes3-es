@@ -73,14 +73,41 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                     names += 1
                 else:
                     prose += 1
-        return {'name_issues': names, 'prose_issues': prose}, names == 0
+        # The stale count comes from the summary line on stderr, as it does
+        # for every other exception file: a term exception that excuses
+        # nothing is a decision that no longer describes the tree.
+        stale = one_count(r'^check: \d+ divergences, \d+ reserved-word misuses, '
+                          r'\d+ allowed by term exceptions, (\d+) stale, '
+                          r'\d+ non-enforcement$', stdout + '\n' + stderr)
+        return ({'name_issues': names, 'prose_issues': prose, 'stale': stale},
+                names == 0 and stale == 0)
     if name == 'topic-graph':
-        found = re.search(r'^topic-graph: (\d+) missing, (\d+) stray \(\d+ kept\) -> .+$',
-                          stdout + '\n' + stderr, re.MULTILINE)
+        found = re.search(r'^topic-graph: (\d+) missing, (\d+) stray, (\d+) stale '
+                          r'\(\d+ kept\) -> .+$', stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
             raise ValueError('topic-graph summary line not found')
-        missing, stray = int(found.group(1)), int(found.group(2))
-        return {'missing': missing, 'stray': stray}, missing == 0 and stray == 0
+        missing, stray, stale = (int(found.group(n)) for n in (1, 2, 3))
+        return ({'missing': missing, 'stray': stray, 'stale': stale},
+                missing == 0 and stray == 0 and stale == 0)
+    if name == 'links':
+        found = re.search(r'^links: (\d+) lines lose a topic to an inverted mark, '
+                          r'(\d+) stale \(\d+ kept\) -> .+$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('links summary line not found')
+        lines, stale = int(found.group(1)), int(found.group(2))
+        return {'lines': lines, 'stale': stale}, lines == 0 and stale == 0
+    if name == 'variety':
+        found = re.search(r'^variety: (\d+) hits in \d+ records '
+                          r'\(\d+ records skipped\), (\d+) stale \(\d+ kept\) -> .+$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('variety summary line not found')
+        hits, stale = int(found.group(1)), int(found.group(2))
+        # `stale` is recorded, not required: variety-keep.txt is also the
+        # tree's registry of records no script may rewrite, so a row with no
+        # peninsular usage left is a question for the owner, not a failure.
+        return {'hits': hits, 'stale': stale}, hits == 0
     if name == 'topics':
         found = re.search(r'^topics: (\d+) problems \(rows \d+\) -> .+$',
                           stdout + '\n' + stderr, re.MULTILINE)
@@ -109,8 +136,6 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     patterns = {
         'typecheck': ('kind_mismatches', r'^typecheck: (\d+) kind mismatches$'),
         'spell': ('unknown_words', r'^spell: (\d+) unknown words, \d+ occurrences, \d+ accent-only -> .+$'),
-        'variety': ('hits', r'^variety: (\d+) hits in \d+ records \(\d+ records skipped\) -> .+$'),
-        'links': ('lines', r'^links: (\d+) lines lose a topic to an inverted mark \(\d+ kept\) -> .+$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)
