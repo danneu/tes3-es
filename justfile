@@ -129,6 +129,9 @@ glossary-candidates: align
 
 # Report names whose Spanish names a different item kind than the English
 typecheck: align
+    just _typecheck
+
+_typecheck:
     python3 scripts/typecheck.py "{{tmp}}/aligned.tsv"
 
 # Look up settled terminology by ID or English/Spanish form (supports --layer and --json)
@@ -143,12 +146,19 @@ term-index:
 # Report Spanish text that diverges from its field's term scope; a stale term exception fails it
 [positional-arguments]
 lint *args: align links topic-graph topics coverage dupes
+    just _lint "$@"
+
+[positional-arguments]
+_lint *args:
     python3 scripts/glossary.py check terms "{{tmp}}/aligned.tsv" "$@"
 
 # Exceptions: link-keep.tsv (id, topic, note). Report dialogue lines where "¿"
 # or "¡" hides a topic link (the engine's separators do not include them).
 # Summary on stderr; must report 0 lines, 0 stale
 links: align
+    just _links
+
+_links:
     python3 scripts/link_marks.py src/*/ --aligned "{{tmp}}/aligned.tsv" \
         --out "{{tmp}}/link-marks.tsv"
 
@@ -168,6 +178,9 @@ topic-collisions: align
 # Exceptions: topic-collisions-ok.tsv (stray), topic-graph-keep.tsv (missing)
 # Report dialogue lines whose links differ from the English; must report 0 missing, 0 stray, 0 stale
 topic-graph: align
+    just _topic-graph
+
+_topic-graph:
     python3 scripts/topic_graph.py "{{tmp}}/aligned.tsv" src/*/ \
         --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" \
              "{{tmp}}/en/Bloodmoon.json" \
@@ -175,17 +188,26 @@ topic-graph: align
 
 # The committed English<->Spanish topic pairing (topics.tsv); must report 0 problems
 topics: align
+    just _topics
+
+_topics:
     python3 scripts/topics.py check
 
 # Exceptions: coverage-keep.tsv. English or Spanish fields with no partner in
 # the aligned table; must report 0 en-only, 0 es-only, 0 stale (TOOLING 177, DECISIONS 178)
 coverage: align
+    just _coverage
+
+_coverage:
     python3 scripts/coverage.py check
 
 # Exceptions: dupes-keep.tsv. A Spanish line the English still says beside it,
 # and a renamed topic whose English original is still live; replays the load
 # order as OpenMW does. Must report 0 line, 0 topic, 0 stale (TOOLING 179)
 dupes: align
+    just _dupes
+
+_dupes:
     python3 scripts/dupes.py check
 
 clean:

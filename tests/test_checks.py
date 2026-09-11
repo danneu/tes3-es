@@ -62,6 +62,14 @@ class ChecksTests(unittest.TestCase):
             status = checks.inspect(self.root, self.out)
         return receipt, status
 
+    def test_production_commands_align_once_then_use_leaf_recipes(self) -> None:
+        self.assertEqual(checks.COMMANDS['align'], ['just', 'align'])
+        self.assertEqual(list(checks.COMMANDS).count('align'), 1)
+        for name in ('lint', 'typecheck', 'links', 'topic-graph', 'topics',
+                     'coverage', 'dupes'):
+            self.assertTrue(checks.COMMANDS[name][1].startswith('_'))
+        self.assertEqual(checks.metrics('align', '', ''), ({}, True))
+
     def test_success_retains_full_logs_and_readonly_status(self) -> None:
         receipt, status = self.run_checks()
         self.assertTrue(receipt['passed'])

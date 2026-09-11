@@ -1023,6 +1023,27 @@ Rejected: storing the record text in the provenance beside the voiced text (the 
 
 Consequences: first run 7 clips, 5 of them real drifts where a record was fixed after voicing (bIdl_AM001, Atk_OF004, Hlo_AM056, Hlo_AM022, Hlo_BM000e) and 2 respellings the normaliser cannot see through ("doon-mer", "Arrhgh"). Run it after every pass that touches voiced records.
 
+## 196. The check runner aligns once and invokes every gate once (2026-09-11)
+
+Context: `scripts/pass6/checks.py` invoked the public `just lint`, which already
+ran `links`, `topic-graph`, `topics`, `coverage` and `dupes`, then invoked each
+of those checks again. Every separate public recipe also regenerated
+`tmp/aligned.tsv`. A warm run took 140.4 s even though the checks themselves
+needed about half that time.
+
+Decision: the public recipes keep their alignment dependencies and `just lint`
+remains the convenient aggregate command. Each table-backed check also has a
+dependency-free private recipe. The check runner records one explicit `align`
+step, then invokes each private recipe exactly once.
+
+Rejected: caching alignment by timestamps (the source basis includes inputs
+outside `src/`, and a stale table would weaken standalone checks); removing
+checks from `just lint` (it is the documented human-facing aggregate).
+
+Consequences: the same gates, metrics, per-check logs, ratchet comparison and
+source binding remain. The full warm check set passes in 65.61 s, down from
+140.4 s (53%); 412 tests pass.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -1081,3 +1102,4 @@ improvements in scripts/align.py.
 | infra-40 | one reader and one policy for the exception files (`scripts/keeps.py`): stale fails links, topic-graph, lint, coverage, dupes; 1 link-keep row and 44 term exceptions cleared; variety reports stale (10) without gating; 381 tests; TOOLING 181 | | | | | (next commit fills) |
 | infra-41 | `ratchet.tsv` baseline for the four ungated counts (lint prose 50, variety stale 10, topics warnings 18, unpaired topics 1), compared and recorded by checks.py, `just ratchet`; TOOLING 182 | | | | | d36db478 |
 | infra-42 | `.githooks/pre-commit` runs the check set (and the tests when scripts/tests are staged) on commits that touch what the checks read; `just hooks`; 389 tests; TOOLING 182 | | | | | d36db478 |
+| infra-43 | check runner aligns once and invokes each gate once; public recipes retain standalone dependencies; 412 tests and the live check set pass in 65.61 s, down from 140.4 s; TOOLING 196 | | | | | (next commit fills) |

@@ -28,16 +28,21 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import keeps  # noqa: E402  (the one reader for the tree's TSV files, TOOLING 181)
 COMMANDS: dict[str, list[str]] = {
-    'lint': ['just', 'lint', '--json'],
-    'typecheck': ['just', 'typecheck'],
+    # Alignment is shared by every table-backed checker. Keep it in the
+    # receipt as an ordinary check, then call dependency-free leaf recipes;
+    # the public `just lint`, `just links`, etc. still align themselves for
+    # standalone use.
+    'align': ['just', 'align'],
+    'lint': ['just', '_lint', '--json'],
+    'typecheck': ['just', '_typecheck'],
     'build': ['just', 'build'],
     'spell': ['nix', 'develop', '-c', 'just', 'spell'],
     'variety': ['just', 'variety'],
-    'links': ['just', 'links'],
-    'topic-graph': ['just', 'topic-graph'],
-    'topics': ['just', 'topics'],
-    'coverage': ['just', 'coverage'],
-    'dupes': ['just', 'dupes'],
+    'links': ['just', '_links'],
+    'topic-graph': ['just', '_topic-graph'],
+    'topics': ['just', '_topics'],
+    'coverage': ['just', '_coverage'],
+    'dupes': ['just', '_dupes'],
 }
 
 
@@ -158,8 +163,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         lines, topics, stale = (int(found.group(n)) for n in (1, 2, 3))
         return ({'lines': lines, 'topics': topics, 'stale': stale},
                 lines == 0 and topics == 0 and stale == 0)
-    if name == 'build':
-        return {}, True  # just uses bash -euo pipefail; every build command must succeed.
+    if name in ('align', 'build'):
+        return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.
     patterns = {
         'typecheck': ('kind_mismatches', r'^typecheck: (\d+) kind mismatches$'),
         'spell': ('unknown_words', r'^spell: (\d+) unknown words, \d+ occurrences, \d+ accent-only -> .+$'),
