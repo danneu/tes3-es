@@ -1727,3 +1727,73 @@ Decision: (1) Willpower is "Fuerza de voluntad" (the label had dropped the prepo
 Rejected: keeping "primarias/secundarias" for consistency with the old labels (the wording was upstream's, not a decision); rewording "Fuerza voluntad" to a one-word attribute (nothing natural exists).
 
 Consequences: 31 field edits in 16 files (8 GameSettings, 14 wise-woman lines across Morrowind and Correccion Quests, 5 cilicio lines, 3 mistranslation lines, 1 book); no term edits; checks green.
+
+## 187. The English-named cells that are not deletion records are all correct: 92 door overrides and 17 no-op headers (2026-09-11)
+
+Context: DECISIONS 162 established that 1196 English-named cell files under
+`src/*/*_Cell/` are DELETED deletion records -- the mechanism that retires an
+English master interior so a Spanish-named twin replaces it -- and left the
+other two groups for a cell-name pass: 92 English-named cells that still carry
+references and 17 empty ones without the flag. Both were recomputed against
+`tmp/en/*.json` (1423 named master cells, 2813 Spanish Cell records) and the
+counts reproduce exactly.
+
+Finding: (1) Every one of the 92 is a cell whose name is a proper place name
+identical in Spanish -- 67 named exterior squares (Balmora, Vivec, Sadrith
+Mora, Seyda Neen, Ald-ruhn...) and 25 ruin interiors (Ainab, Tukushapal,
+Corprusarium, Norenen-dur...). They carry content because they are partial
+overrides that retarget doors: 84 hold nothing but references whose only
+difference from the master's is `destination.cell`, now naming the
+Spanish-renamed interior behind the door ("Ainab, Shrine" ->
+"Ainab, Santuario"), and the remaining 8 add a position nudge on a stronghold
+door (Marandus, Hlormaren) or doors the master keeps in a neighbouring square
+of the same named exterior (Ebonheart, Ald-ruhn, Seyda Neen, Khuul). Deleting
+or renaming any of them would unhook the Spanish interiors from their doors.
+(2) The 17 empty files are header-only overrides of cells the tree never
+renamed, so no twin exists for them to retire: 12 Bloodmoon interiors with
+bare Nordic names (Benkongerike, Bjorn, Fjell, Frossel, Frykte, Gronn, Legge,
+Rimhull, Sjobal, Skygge, Solvjord, Thirsk -- the Solstheim cells whose English
+name has a generic head noun did get translated, "Solstheim, Túmulo
+Bloodskal"), the two developer cells `Draugr Test` and `Mark's Script Testing
+Cell`, and the three vanilla dummies `Solstheim`, `Mournhold` and
+`Sotha Sil,`. 15 restate the master's header byte for byte; the two Tribunal
+dummies differ only in the unused interior grid field. They change nothing in
+game: `Store<ESM::Cell>::load` overwrites only `mName` and `mData` on an
+existing cell and `Cell::postLoad` appends the plugin's reference context to
+`mContextList`, so an override with no references adds none and hides none
+(`apps/openmw/mwworld/store.cpp:643-693`,
+`components/esm3/loadcell.cpp:187-192`, openmw-0.51.0 f4bec414). (3) There is
+no stray live duplicate: no exterior grid carries two live cell names, and no
+live English-named interior shares references with a Spanish-named one. (4) A
+sweep of all 1326 live cell names for English words returns only Spanish false
+positives (Interior, Exterior, Plaza, Canal), so no cell name in the tree is
+left untranslated.
+
+Decision: no cell is renamed and no deletion record is added; the 92 and the
+17 stay exactly as they are, and DECISIONS 162's two open groups are closed.
+A cell whose English name is a bare proper noun (a Nordic barrow, a Dunmer
+ruin, a settlement) keeps that name in Spanish; only a name with a generic
+head noun is translated. Separately, the casing item recorded in run 21 is
+settled by the tree's own convention: cell names are title case and the
+`de(l) + title-holder` shape keeps its capital (`del Ashkhan`, `del
+Gobernador`, `del Rey`, `del Canónigo`), so the cell stays "Vivec, Oficinas
+del Canónigo" and the seven prose lines that named it in lower case now carry
+it verbatim.
+
+Rejected: deleting the 17 empty overrides as no-ops (the same tidying
+DECISIONS 162 withdrew for the deletion records, and an unverifiable change to
+the plugin's record set for no player-visible gain); lowercasing the cell to
+"Vivec, Oficinas del canónigo" to match the prose (it would put cell names on
+the prose register and break with every other title-holder cell name);
+recasing "las oficinas del Censo e Impuestos" in two Seyda Neen lines to match
+its cell (the English prose is plural and lower case there too, so the Spanish
+is following its original).
+
+Consequences: 7 dialogue fields edited in 2 files
+(`31_Dialogue/2882_Mehra_Milo.json` x6, `31_Dialogue/2063_pequeño_consejo.json`
+x1); no cell record touched, `rename_cell.py` not needed. Two STATUS deferred
+items removed ("English-named cell files", "Cell casing"). Evidence in
+`tmp/cells/` and `scratch/20260911-cells-report.md`.
+`sh scripts/pass6/checks.sh` all passed.
+
+Status: applied.
