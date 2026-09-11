@@ -9151,27 +9151,31 @@
     "inventory": [
       [
         1,
-        "common_robe_05"
+        "common_skirt_06"
       ],
       [
         1,
-        "imperial right gauntlet"
+        "steel_gauntlet_right"
       ],
       [
         1,
-        "imperial left gauntlet"
+        "steel_gauntlet_left"
       ],
       [
         1,
-        "imperial boots"
+        "steel_boots"
       ],
       [
         1,
-        "imperial cuirass_armor"
+        "steel_pauldron_right"
       ],
       [
         1,
-        "imperial helmet armor"
+        "steel_pauldron_left"
+      ],
+      [
+        1,
+        "steel_cuirass"
       ],
       [
         50,
@@ -13415,11 +13419,11 @@
       ],
       [
         1,
-        "common_shoes_02"
+        "common_shoes_07"
       ],
       [
         1,
-        "common_pants_01"
+        "common_pants_03_c"
       ]
     ],
     "spells": [],
@@ -13451,7 +13455,7 @@
     "race": "Wood Elf",
     "class": "Herder",
     "faction": "",
-    "head": "b_n_wood elf_m_head_03",
+    "head": "B_N_Wood Elf_M_Head_07",
     "hair": "b_n_wood elf_m_hair_01",
     "npc_flags": "IS_BASE | AUTO_CALCULATE",
     "blood_type": 0,
@@ -27571,7 +27575,7 @@
   },
   {
     "type": "Npc",
-    "flags": "BLOCKED",
+    "flags": "",
     "id": "Sirollus Saccus",
     "name": "Sirollus Saccus",
     "script": "",
@@ -33295,7 +33299,7 @@
     "inventory": [
       [
         1,
-        "common_shirt_02"
+        "common_shirt_06"
       ],
       [
         1,
@@ -212638,54 +212642,10 @@
     "faction": "Fighters Guild",
     "head": "b_n_nord_m_head_03",
     "hair": "b_n_nord_m_hair04",
-    "npc_flags": "IS_BASE",
+    "npc_flags": "IS_BASE | AUTO_CALCULATE",
     "blood_type": 0,
     "data": {
       "level": 23,
-      "stats": {
-        "attributes": [
-          100,
-          58,
-          58,
-          75,
-          100,
-          70,
-          43,
-          40
-        ],
-        "skills": [
-          68,
-          23,
-          33,
-          50,
-          63,
-          58,
-          63,
-          58,
-          68,
-          7,
-          7,
-          7,
-          7,
-          7,
-          7,
-          7,
-          7,
-          40,
-          7,
-          7,
-          52,
-          7,
-          37,
-          7,
-          7,
-          7,
-          52
-        ],
-        "health": 239,
-        "magicka": 116,
-        "fatigue": 303
-      },
       "disposition": 50,
       "reputation": 20,
       "rank": 9,
