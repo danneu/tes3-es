@@ -1953,3 +1953,13 @@ Decision: (1) A record vanilla defines only in Morrowind.esm is overridden only 
 Rejected: teaching `coverage.py` that a record identical to its last master needs no override (loses the gate's only view of untranslated proper names); a reviewed-identical list (thousands of rows to say what the copies already say).
 
 Consequences: 5 files, 43 records removed, no shadowed copy with differing text remains in the three plugins, `check_esm_reverts.py` 0, all gates 0, 421 tests. STATUS run E04. This closes the seven-step format review: 1 (entry 200), 2 (202), 3 (203), 4 (180), 6 (this entry), 7 (TOOLING 201) done; 5 deferred here.
+
+## 205. The last master is the source on the text side too: DetectAnimal, the Dwemer sound props, LorkhanHeart (2026-09-11)
+
+Context: entry 200 rebased the data fields of 112 records onto their last expansion shape and left three text-side divergences to judge. `DetectAnimal`'s description translated Morrowind.esm's wrong list (humanoids, plants, vampires) that Bloodmoon.esm cut to "all classes of monsters". Six Dwemer machinery activators (`furn_dwrv_*`, `a_light_dw_neon`) kept "Extraño aparato de vapor" and the like although Tribunal.esm blanks their names: they are script props that only carry `Sound_Machinery`, `Sound_Steam` or `TelVosTeleport1`, and an unnamed activator shows no tooltip or crosshair highlight, which is what Bethesda wanted once the same props filled Bamz-Amschend. `LorkhanHeart` had lost the three `if ( CellChanged == 0 )` guards every master wraps around `PlayLoopSound3D`, since the initial import; without them the heart's loop can restart on the frame the player enters the chamber. The two loading messages Bloodmoon collapses to "Loading Area" are not read by OpenMW at all and stay "Cargando interior/exterior".
+
+Decision: the description translates the Bloodmoon sentence; the six names are blank; the script is the Bloodmoon text with the five Say lines and "Cámara de Akulakhan" ported into it, bytecode untouched. Rule for the future: when a master rewrites a text we translated, the rewrite is the source; when a master blanks a name, ours is blank.
+
+Rejected: keeping the fuller DetectAnimal text (it describes the effect wrongly); keeping the six tooltips as a courtesy (vanilla with the expansions has none, and no player with Tribunal can see ours).
+
+Consequences: 3 files, 8 fields; `check_esm_reverts.py` 0, all gates 0, 421 tests. STATUS run E05.
