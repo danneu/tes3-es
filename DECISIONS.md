@@ -1932,7 +1932,7 @@ Decision: (1) The overrides are applied to the record that already carries the i
 
 Rejected: keeping the titles in Bloodmoon.esp only (a Tribunal-only install would lose them); parking the A1_6 twin in the Bloodmoon plugin to avoid a coverage-keep row (it is a Morrowind quest).
 
-Consequences: proof by replay, `scratch/_cq_replay.py`: the per-topic live title text and every live non-title entry (id, state, index, filters, text) are identical before and after, diff empty. aligned.tsv 45533 -> 44971 (559 CQ-only keys gone, 33 rows changed text: the 32 titles and `VA_VampCountess`), topics.tsv unchanged, all gates 0, 421 tests. Three plugins ship. STATUS run E02.
+Consequences: proof by replay, `scratch/archive/20260911-cq-fold-replay.py`: the per-topic live title text and every live non-title entry (id, state, index, filters, text) are identical before and after, diff empty. aligned.tsv 45533 -> 44971 (559 CQ-only keys gone, 33 rows changed text: the 32 titles and `VA_VampCountess`), topics.tsv unchanged, all gates 0, 421 tests. Three plugins ship. STATUS run E02.
 
 ## 203. A renamed cell is emptied by its deleted references, and the Bloodmoon plugin now does that (2026-09-11)
 

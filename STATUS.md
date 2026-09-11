@@ -202,13 +202,14 @@ entry's status with a new entry (never edit an old one) and removing the row.
   deleting them fails `just coverage` (2727 en-only) and a gate that accepts
   absence would hide untranslated names. Revisit after coverage. Owner's
   call, 2026-09-11.
-- Prefix strays (TOOLING 201): `just topic-collisions` now uses the engine's
-  prefix-anchored match and reports 2478 hits on 100 topics, 2054 of them
-  prefix links the old whole-word model could not see (`deber` 308, `servir`
-  232, `fe` 227, `guardia` 187, `salud` 164...). `just topic-graph` reads 0
-  stray with the same engine walk, so either its speaker-filter test hides
-  them or they are real in-game links; reconcile the two reports, then
-  decide whether short-word topic ids (`fe`, `plan`, `ley`) want renaming.
+- Prefix strays (TOOLING 201, DECISIONS 205 follow-up): parity holds, the
+  Spanish prefix-link rate is 18.9% of engine hits against 15.5% in the
+  English masters (`scratch/archive/20260911-prefix-link-parity.md`), so the
+  class is accepted as engine behaviour. Eight ids run far above their
+  English partner: lanza/spear 38x, negocio 25x, fuerza 23x, salud 15x,
+  nieve 9x, fe 5x, ascenso 5x, imperial 4x. Owner call whether to reword
+  the lines of those eight through `topic-collisions-ok.tsv` triage; the
+  rest stay.
 - Invented info ids: closed by run C06; `just dupes` is the gate and reads
   0 line, 0 topic, 0 stale. The one shape it deliberately leaves standing is
   an entry of a renamed Spanish topic whose English original a DELETED
