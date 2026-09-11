@@ -23,6 +23,7 @@ COMMANDS: dict[str, list[str]] = {
     'topic-graph': ['just', 'topic-graph'],
     'topics': ['just', 'topics'],
     'coverage': ['just', 'coverage'],
+    'dupes': ['just', 'dupes'],
 }
 
 
@@ -95,6 +96,14 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         en_only, es_only, stale = (int(found.group(n)) for n in (1, 2, 3))
         return ({'en_only': en_only, 'es_only': es_only, 'stale': stale},
                 en_only == 0 and es_only == 0 and stale == 0)
+    if name == 'dupes':
+        found = re.search(r'^dupes: (\d+) line, (\d+) topic, (\d+) stale '
+                          r'\(\d+ kept\) -> .+$', stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('dupes summary line not found')
+        lines, topics, stale = (int(found.group(n)) for n in (1, 2, 3))
+        return ({'lines': lines, 'topics': topics, 'stale': stale},
+                lines == 0 and topics == 0 and stale == 0)
     if name == 'build':
         return {}, True  # just uses bash -euo pipefail; every build command must succeed.
     patterns = {

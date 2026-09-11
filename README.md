@@ -97,6 +97,7 @@ is free-form text for people, not something the scripts read. Notes live only in
     just topic-graph          # links the Spanish misses or adds against the English -> tmp/topic-graph.tsv
     just topics               # the committed topic registry vs the records -> tmp/topics.tsv
     just coverage             # fields of either language with no partner in the aligned table -> tmp/coverage.tsv
+    just dupes                # Spanish lines or topics the English still says beside them -> tmp/dupes.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     just batch-extract tmp/variety.tsv tmp/batches/b.json --chunk 25
                               # a variety-style report -> JSON batches to translate
@@ -163,6 +164,23 @@ any other problem. "Live" is what the alignment means by it: the types and
 fields in `align.FIELDS`, no DELETED record and no blank field, with Cell names
 and Dialogue topic ids left to `just topics` and `rename_cell.py` because they
 are a record's identity rather than a field of it (TOOLING 177).
+
+`just dupes` (`scripts/dupes.py`) is the duplicate-dialogue gate. It replays
+the four Spanish plugins over the three English masters the way OpenMW loads
+them -- topics shared by case-folded id, an info overriding a known id and
+re-assigning its deleted flag, deleted infos dropped once at the end, a
+DELETED Dialogue record erasing the whole topic -- and reports two ways the
+translation can add a line instead of replacing one: a live Spanish info that
+a surviving English info of the same topic still fires beside (the player
+hears it twice, once in English), and a renamed Spanish topic whose English
+original nobody deleted (both topic names show up in the same conversation).
+A third class, `stale`, is an exception in `dupes-keep.tsv` that excuses
+nothing. All three must be 0; `just dupes` is on the `lint` line and in the
+check set. `just dupes report` prints the per-plugin table of every Spanish
+entry whose id no master carries, sorted into delete-and-add overrides,
+duplicates, renamed topics and new content, which is how the classes above
+were found. The OpenMW lines it depends on are cited in the module docstring
+(TOOLING 179).
 
 `terms/` is the single authority for current terminology. Each stable concept
 ID carries English forms and sense, preferred and accepted Spanish, rationale,

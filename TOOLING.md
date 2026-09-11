@@ -963,6 +963,16 @@ Rejected: adding rows to `aligned.tsv` for the unpaired side (every consumer rea
 
 Consequences: the stub rule paired 160 journal and quest-name lines, additions only (45485 -> 45645 rows, no row changed); the first reading is 122 en-only, 46 es-only, 0 stale, 2 kept, so `coverage` is not on the `lint` line yet -- the en-only side is a 121-record translation run and the es-only side is alignment residue, both STATUS deferred items. Tests in `tests/test_coverage.py`; 337 tests.
 
+## 179. Duplicate dialogue is a gate: the loader replay, `just dupes` (2026-09-11)
+
+Context: a Spanish plugin translates a master by overriding its records, and DECISIONS 178 found it adding instead -- an invented info id puts a second line in the topic, and a renamed topic leaves the English one standing. Nothing measured either, because both are invisible in a table of pairs: the duplicate is a pair, and the English topic is a record nobody claims.
+
+Decision: (1) `scripts/dupes.py` replays the four Spanish plugins over the three English masters with the loader's dialogue semantics, cited in its docstring against references/openmw at openmw-0.51.0 (f4bec41): topics are shared by case-folded id and a plugin re-declaring one appends into the InfoOrder the masters filled (store.cpp:1062-1083); `insertInfo` overwrites a known id and re-assigns its deleted flag, so a later live record resurrects a deleted one (infoorder.hpp:20-59); `removeDeleted` runs once, in `Dialogue::setUp`, after the last content file (infoorder.hpp:72-85, loaddial.cpp:118-122, store.cpp:1007-1013); a DELETED Dialogue erases the whole topic with every info any master or earlier plugin gave it (esmstore.cpp:450-455, store.cpp:1087), and that branch continues without re-pointing `dialogue`, so an INFO after a DELETED DIAL lands in the previous topic -- the replay reproduces the bug and a deletion file therefore carries no infos. (2) `check` reports `line` (a live Spanish info a surviving English info of the topic still fires beside, on `align.entry_shape`; both the invented and the English id, and an entry with neither text nor sound file is not a line on either side), `topic` (a `topics.tsv` Topic row with both sides filled and differing whose English topic survives with infos) and `stale`, exits 1 on any, exceptions in `dupes-keep.tsv` (kind, topic, id, note; `*` id for a whole topic). (3) `report` prints the plugin x class table of the probe behind DECISIONS 178. (4) `just dupes` joins the `lint` line and the check set.
+
+Rejected: reading `tmp/aligned.tsv` (a duplicate is a pair, so the table cannot see it); trusting the topic pairing for the `line` rule (the firing signature is what the engine compares); an exception row for a line that is simply unfixed.
+
+Consequences: first reading 7 line, 335 topic, 0 stale, no exceptions; the check set has ten checks and `just dupes` costs about fifteen seconds. Tests in `tests/test_dupes.py`; 359 tests.
+
 ## Removed
 
 The run-state layer (`prepare-run`, `run-state`, `apply-reviewed`,
@@ -1016,4 +1026,5 @@ improvements in scripts/align.py.
 | infra-35 | batch items may unprotect the stray links they lose; 227 tests; TOOLING 168 | | | | | 7f526b20 |
 | infra-36 | topic graph in `just lint` and the check set at 0 missing / 0 stray; TOOLING 174 | | | | | 16606b77 |
 | infra-37 | `topics.tsv` topic registry, `scripts/topics.py seed`/`check`, stage 0 of `align.pair_topics`, `topic-pairs.tsv` retired, `just topics` in `just lint` and the check set; aligned.tsv byte-identical, 320 tests; TOOLING 175 | | | | | c1078e01 |
-| infra-38 | alignment coverage sidecar (`tmp/aligned.coverage.tsv`), `scripts/coverage.py check`, `coverage-keep.tsv`, `align.rename_stubs` (+160 rows); first reading 122 en-only / 46 es-only; 337 tests; TOOLING 177 | | | | | (next commit fills) |
+| infra-38 | alignment coverage sidecar (`tmp/aligned.coverage.tsv`), `scripts/coverage.py check`, `coverage-keep.tsv`, `align.rename_stubs` (+160 rows); first reading 122 en-only / 46 es-only; 337 tests; TOOLING 177 | | | | | 3180d8f6 |
+| infra-39 | duplicate-dialogue gate: `scripts/dupes.py check`/`report` replaying the load order as OpenMW does, `dupes-keep.tsv`; first reading 7 line / 335 topic; 359 tests; TOOLING 179 | | | | | (next commit fills) |

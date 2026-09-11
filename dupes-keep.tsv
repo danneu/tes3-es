@@ -1,0 +1,13 @@
+# Findings scripts/dupes.py reports as a duplicate line or a live English
+# twin of a renamed topic but that are not one: a line the English master
+# ships twice on the same filters, a topic the translation deliberately
+# leaves standing. Read by `just dupes`, which is part of `just lint`.
+#
+# Columns: kind<TAB>topic<TAB>id<TAB>note
+#   kind   line or topic
+#   topic  the Dialogue topic (a `line` row) or the English topic (a `topic` row)
+#   id     the Spanish info id (line) or the Spanish topic id (topic); `*` on a
+#          `topic` row covers every Spanish partner of that English topic
+#   note   why this is not a duplicate; required
+#
+# A row for a line nobody has fixed yet is not a note, it is a run.
