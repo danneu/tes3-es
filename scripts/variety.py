@@ -74,6 +74,8 @@ STOP = {
     "país", "países", "anís", "anises", "maíz", "raíz", "jabalís", "rubís",
     "esquís", "colibrís", "bisturís", "maravedís", "maniquís", "borceguís",
     "alhelís", "frenesís", "gris", "iris", "tenis", "lapsus",
+    # onomatopoeia
+    "achís",
     # -ais/-eis nouns
     "seis", "veintiséis", "dieciséis", "reis",
     # -aos/-eos/-íos nouns and adjectives (see IMP_REFLEX below)
