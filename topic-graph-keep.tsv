@@ -1715,3 +1715,9 @@ work	813514128246449545	keeps: English accident, 'work great magic' as perform m
 work	893342843147522349	keeps: English accident, 'we work hard' as labor
 work	93004518160364929	keeps: English accident, 'work here' as be employed
 yield	255821256820379574	keeps: English accident, "yield" here is giving in to intimidation, while the topic yield is Bolvyn Venim's duel (its only English info, bolvyn venim: "Knights and gentlemen do not yield to animals").
+# Prefix-link triage of the top 20 ids (DECISIONS 64, TOOLING 201): the five renamed topics.
+duty	*	keeps: the Spanish id is "deberes", not "deber", because the bare "deber" prefixed 309 lines of the modal "deberías"/"debería"; the English "duty" keeps linking every "duty" in the game and the Spanish deliberately does not, except in the lines Sul-Matuul -- its only responder -- speaks, which now say "deberes".
+faith	*	keeps: the Spanish id is "fe verdadera", not "fe", because a two-letter id prefixed 227 unrelated lines ("feudo", "fel", "feroces", "feliz"); the English "faith" keeps linking every "faith" and the Spanish links only the Ordinator lines that name the True Faith.
+to serve	*	keeps: the Spanish id is "servir a Lord Dagoth", not "servir", because the bare verb prefixed 232 lines of "servirte"/"serviré"; the English phrase "to serve" keeps linking and the Spanish links only Dagoth Odros's own offer, which is what the topic answers.
+plan	*	keeps: the Spanish id is "mi plan", not "plan", because "plan" prefixed 71 lines of "planta"/"plantación"/"plantaciones"; the English "plan" keeps linking every "plan" and the Spanish links only Tashpi Ashibael's, which is the topic.
+author	*	keeps: the Spanish id is "un autor", not "autor", because "autor" prefixed 65 lines of "autoridad"/"autorizado"; the English "author" keeps linking and the Spanish links only Barenziah's line naming Plitinius Mero as an author.
