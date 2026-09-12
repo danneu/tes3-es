@@ -1973,3 +1973,13 @@ Decision, under entry 64's policy. (1) Verb and short-word topics take the noun 
 Rejected: rewording the 59 "deberías" strings instead of renaming `deber`; `la fe` and `la ley` (they prefix "la feria" and "la leyenda"); renaming `encantar` to `encantamiento` (85 prefix hits of its own); sweeping "lanzador" out of skill descriptions and lines no `lanza` responder can speak.
 
 Consequences: `just topic-collisions` 2478 hits on 100 topics -> 1551 on 95; `topic-graph` 0/0 with five `*` keep rows for the English ids that keep linking where the Spanish no longer does (duty, faith, to serve, plan, author) and four stray rows; `plan` needed a DELETED stub for the English topic of the same name, which `rename_topic.py` did not emit (tooling follow-up). STATUS run E06.
+
+## 208. The folded journal flags reviewed against the English: four fixed, nine kept (2026-09-11)
+
+Context: entry 202 folded the upstream author's journal corrections into the plugins without judging the 69 that differ from vanilla. A replay of the load order against the last English master finds 14 live journal entries whose quest state or index differs (`scratch/archive/20260911-journal-flags-review.md`). The engine resolves a journal index to the first entry that carries it (`apps/openmw/mwdialogue/journalentry.cpp:87-99`, f4bec414), so a second entry at the same index never fires.
+
+Decision: (1) The A1_6_AddhiranirrInformant twin at index 45 is deleted; it could never fire, so no save can name it, and its coverage-keep row goes with it. The vanilla entry at 45 and the Tribunal copy at 60 take the Finished flag Bloodmoon.esm gives them. (2) MV_AbusedHealer 75 loses the flag the author added on a side note (the quest resolves at 80 or 85). (3) MV_RichTrader 25 regains the flag the author dropped. (4) The nine remaining differences stay: they close a decline branch Bethesda left open (EB_Bone, EB_Invisible, EB_Unrequited, HH_EggMine, MV_BountyHunter), drop a redundant title (HR_Shurinbaal) or add the one VA_VampChild lacked. The 81 quests with no title and the two with two are vanilla's own state and are not touched.
+
+Rejected: reverting all 69 to vanilla (most are real fixes); keeping the twin for save compatibility (it never fired).
+
+Consequences: 4 files, 5 records; 14 -> 9 differences, all listed as kept in the review; gates 0, 426 tests. STATUS run E07.

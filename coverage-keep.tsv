@@ -16,4 +16,3 @@
 # side	type	id	field	note
 en	DialogueInfo	389879302635925829	*	Bethesda ships this one entry under both `pilgrimage` and its typo `pligrimage`; the Spanish translates it once, as `peregrinaje`, which pairs with the typo. topics.tsv carries the matching row for the English `pilgrimage` topic (TOOLING 167).
 es	DialogueInfo	1287921638283156835	*	`Tumbas de Skaalara` is a Spanish-only topic: no English master carries it, so no entry of it can have an English original. topics.tsv carries the row with the empty English side (TOOLING 167).
-es	DialogueInfo	3227018532120027082	*	`A1_6_AddhiranirrInformant` carries two journal entries at index 45: this one and the vanilla 5594065291889243, which translate the same English entry. The English field pairs with the vanilla id, so this twin has no English original of its own; it stays live because a saved game may name either id.
