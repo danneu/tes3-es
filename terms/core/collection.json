@@ -4997,7 +4997,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "dwemer-coherer.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "40628024154631030",
+          "field": "text",
+          "topic": "Karstangz-Bcharn",
+          "reason": "the line must keep the topic id \"los dwemer\" verbatim for the hyperlink the English offers, so the name cannot contract to \"el cohesor dwemer\" (DECISIONS 163 and 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "Matches its sibling \"Powered Dwemer Coherer\" -> Cohesor Dwemer Alimentado."
       ],
@@ -8197,6 +8209,39 @@
           "field": "text",
           "topic": "",
           "reason": "the verb \"hide out\" (Alain Montrose hiding in Thirsk), not the Hide skill (books run 02)",
+          "status": "accepted"
+        },
+        {
+          "term_id": "hide.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "149368167362757",
+          "field": "text",
+          "topic": "Orcos en una ruina daédrica",
+          "reason": "the English verb \"hide out\" for where the orcs are hiding, not the Hide skill or hide the material (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "hide.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "1653215253471010588",
+          "field": "text",
+          "topic": "proteger a Barenziah",
+          "reason": "the English verb \"hide behind the screens\", not the Hide skill or hide the material (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "hide.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "32152301212691826536",
+          "field": "text",
+          "topic": "proteger a Barenziah",
+          "reason": "the English verb \"hide behind the screens\", not the Hide skill or hide the material (DECISIONS 214).",
           "status": "accepted"
         }
       ],
@@ -18331,7 +18376,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "chills.spell",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "13878525333612325",
+          "field": "text",
+          "topic": "Sortija laberíntica de Barilzar",
+          "reason": "the English verb \"the thought chills my bones\", not the disease Chills (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -25086,7 +25143,9 @@
       },
       "spanish": {
         "preferred": "Fantasma ancestral",
-        "inflections": [],
+        "inflections": [
+          "Fantasmas ancestrales"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -25096,10 +25155,11 @@
           "Ancestor Ghost"
         ],
         "forward_spanish_forms": [
-          "Fantasma ancestral"
+          "Fantasma ancestral",
+          "Fantasmas ancestrales"
         ]
       },
-      "rationale": "Family word unified: the pair's other half is 'Gran fantasma del ancestro' (ancestor_ghost_greater), a calqued ladder with a third word; 'ancestral' is the natural Spanish adjective and gives Greater -> 'Fantasma ancestral mayor'. Quoted in prose (9). The spell terms 'summon ancestral ghost' (Invocar fantasma antepasado) and 'ancestor guardian' should follow.",
+      "rationale": "Family word unified: the pair's other half is 'Gran fantasma del ancestro' (ancestor_ghost_greater), a calqued ladder with a third word; 'ancestral' is the natural Spanish adjective and gives Greater -> 'Fantasma ancestral mayor'. Quoted in prose (9). The spell terms 'summon ancestral ghost' (Invocar fantasma antepasado) and 'ancestor guardian' should follow. DECISIONS 214 adds the plural Spanish form, which the prose uses throughout.",
       "provenance": "documented",
       "rejected": [
         {
@@ -25108,7 +25168,8 @@
         }
       ],
       "decision_refs": [
-        154
+        154,
+        214
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -26094,7 +26155,9 @@
       },
       "spanish": {
         "preferred": "Centurión araña",
-        "inflections": [],
+        "inflections": [
+          "Centuriones araña"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -26104,10 +26167,11 @@
           "Spider Centurion"
         ],
         "forward_spanish_forms": [
-          "Centurión araña"
+          "Centurión araña",
+          "Centuriones araña"
         ]
       },
-      "rationale": "Same machine as Centurion Spider, which is \"Centurión araña\" on all six of its records; the two English orders keep one Spanish name, the accepted exception the brief names for Centurion Sphere / Sphere Centurion. The prose is already unanimous: the bestiary topic \"centuriones araña\", the Aengoth journal pair and the \"pequeño secreto\" line all say \"centurión araña\" even where the English says \"Spider Centurion\". Quoted in prose (9).",
+      "rationale": "Same machine as Centurion Spider, which is \"Centurión araña\" on all six of its records; the two English orders keep one Spanish name, the accepted exception the brief names for Centurion Sphere / Sphere Centurion. The prose is already unanimous: the bestiary topic \"centuriones araña\", the Aengoth journal pair and the \"pequeño secreto\" line all say \"centurión araña\" even where the English says \"Spider Centurion\". Quoted in prose (9). DECISIONS 214 adds the plural Spanish form, which the prose uses throughout.",
       "provenance": "documented",
       "rejected": [
         {
@@ -26116,7 +26180,8 @@
         }
       ],
       "decision_refs": [
-        154
+        154,
+        214
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -27592,7 +27657,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "guard-captain.npc",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "1823552023185513431",
+          "field": "text",
+          "topic": "alguien en particular",
+          "reason": "lower-case \"her guard captain\"; the possessive needs \"el capitán de su guardia\" (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -28945,7 +29022,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "ship-captain.npc",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_seniliasreport",
+          "field": "text",
+          "topic": "",
+          "reason": "lower-case \"the ship captain I hired\", the writer's own hire, not the Npc label (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -30833,7 +30922,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "maryon-s-staff.weapon",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "1225078603247526709",
+          "field": "text",
+          "topic": "Greeting 5",
+          "reason": "the English says \"Felen Maryon's Staff\"; the prose keeps the full personal name that the Weapon name drops for width (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "maryon-s-staff.weapon",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "19880206552472026882",
+          "field": "text",
+          "topic": "trabajos",
+          "reason": "the English says \"Felen Maryon's staff\"; the prose keeps the full personal name that the Weapon name drops for width (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -31043,7 +31155,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "spear-of-the-snow-prince.weapon",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_snowprince",
+          "field": "text",
+          "topic": "",
+          "reason": "prose about the armor and spear of the Snow Prince; the Weapon name is abbreviated for the inventory width (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -31214,7 +31338,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "sunder.weapon",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_bookofrestandendings",
+          "field": "text",
+          "topic": "",
+          "reason": "the English verb \"sunder\" in the ritual line \"Sunder the lifeweave\", not the hammer Sunder (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "sunder.weapon",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_short blade4",
+          "field": "text",
+          "topic": "",
+          "reason": "the English verb \"sunder\" (\"He will sunder the whole for the sake of a shingle\"), not the hammer Sunder; sermon register (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -34070,7 +34217,41 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "belt-of-sanguine-balanced-armor.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "42698712920931994",
+          "field": "text",
+          "topic": "Armadura media sanguínea",
+          "reason": "the Clothing name abbreviates \"arm. media\" for the inventory width; prose spells the belt out (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "belt-of-sanguine-balanced-armor.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "70495852196721631",
+          "field": "text",
+          "topic": "MT_S_BalancedArmor",
+          "reason": "the Clothing name abbreviates \"arm. media\" for the inventory width; prose spells the belt out (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "belt-of-sanguine-balanced-armor.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "760532696120096908",
+          "field": "text",
+          "topic": "Armadura media sanguínea",
+          "reason": "the Clothing name abbreviates \"arm. media\" for the inventory width; prose spells the belt out (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -34280,7 +34461,41 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "belt-of-sanguine-martial-craft.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "19449303251641231983",
+          "field": "text",
+          "topic": "Artes Marciales sanguíneas",
+          "reason": "the Clothing name abbreviates \"artes marc.\" for the inventory width; prose spells the belt out (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "belt-of-sanguine-martial-craft.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "206802147221039148",
+          "field": "text",
+          "topic": "Artes Marciales sanguíneas",
+          "reason": "the Clothing name abbreviates \"artes marc.\" for the inventory width; prose spells the belt out (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "belt-of-sanguine-martial-craft.clothing",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "29439180751115513648",
+          "field": "text",
+          "topic": "MT_S_MartialCraft",
+          "reason": "the Clothing name abbreviates \"artes marc.\" for the inventory width; prose spells the belt out (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -36509,7 +36724,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "scroll-of-almsivi-intervention.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_pilgrimspath",
+          "field": "text",
+          "topic": "",
+          "reason": "a generic reference to a scroll of ALMSIVI Intervention; the Book name is abbreviated for the inventory width (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -37055,7 +37282,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "scroll-of-divine-intervention.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "199701931547912601",
+          "field": "text",
+          "topic": "Intervención divina",
+          "reason": "a generic reference to a scroll of Divine Intervention; the Book name is abbreviated for the inventory width (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -42599,7 +42838,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "fighters-guild-charter.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "16586289352405617021",
+          "field": "text",
+          "topic": "unirte al Gremio de Luchadores",
+          "reason": "the Book name uses the \"Estatutos: X\" list form; speech says \"los Estatutos del Gremio de Luchadores\" (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "fighters-guild-charter.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "2739375643256517662",
+          "field": "text",
+          "topic": "unirte al Gremio de Luchadores",
+          "reason": "the Book name uses the \"Estatutos: X\" list form; speech says \"los Estatutos del Gremio de Luchadores\" (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -42851,7 +43113,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "great-houses-of-morrowind.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "247552725117468035",
+          "field": "text",
+          "topic": "Grandes Casas",
+          "reason": "plain prose about the other Great Houses of Morrowind, not the book of that name (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "great-houses-of-morrowind.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "294565382158103513",
+          "field": "text",
+          "topic": "Grandes Casas",
+          "reason": "plain prose about the Great Houses of Morrowind, not the book of that name (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -43061,7 +43346,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "kagouti-mating-habits.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_notes-kagouti mating habits",
+          "field": "text",
+          "topic": "",
+          "reason": "the book's own heading keeps \"Notas - hábitos de apareamiento del kagouti\"; the Book name is the 31-character form (DECISIONS 157 and 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -43775,7 +44072,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "on-morrowind.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_poisonsong4",
+          "field": "text",
+          "topic": "",
+          "reason": "the English preposition phrase \"a curse on Morrowind\", not the book \"On Morrowind\" (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "on-morrowind.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "64656832201369265",
+          "field": "text",
+          "topic": "vecinos de Morrowind",
+          "reason": "the English preposition phrase \"a greedy eye on Morrowind's borders\", not the book \"On Morrowind\" (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -45497,7 +45817,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "the-true-nature-of-orcs.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_truenatureoforcs",
+          "field": "text",
+          "topic": "",
+          "reason": "the book's own title line keeps \"La verdadera naturaleza de los orcos\" (36 characters); the Book name is the 31-character form (DECISIONS 157 and 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -46001,7 +46333,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "words-of-clan-mother-ahnissi.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_wordsclanmother",
+          "field": "text",
+          "topic": "",
+          "reason": "the title line inside the book keeps \"madre del clan\", which the Book name drops for width, as DECISIONS 157 records (DECISIONS 214).",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
