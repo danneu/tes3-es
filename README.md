@@ -7,6 +7,13 @@ Spanish text can be edited, diffed, and versioned in git, then rebuilt into
 Upstream: "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The
 untouched upstream plugins live in `original/`.
 
+## Credits
+
+The original Morrowind translation was created by Josseh and Eiduk, and the
+Tribunal and Bloodmoon translations by Clan DLAN. The upstream maintainers
+also created Spanish-localized artwork retained by this project, including
+maps, menu textures and journal buttons.
+
 ## Spanish voice acting
 
 <!-- voice-progress:start -->
