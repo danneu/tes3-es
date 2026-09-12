@@ -54,7 +54,7 @@
             packages = with pkgs; [
               just
               jq
-              python3
+              (python3.withPackages (ps: [ ps.pyyaml ]))
               hunspell
               hunspellDicts.es-es
               hunspellDicts.en-us
