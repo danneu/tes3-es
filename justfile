@@ -211,6 +211,15 @@ coverage: align
 _coverage:
     python3 scripts/coverage.py check
 
+# Records in src/ that revert an expansion patch to an earlier master's value
+# (DECISIONS 200); must report 0. Needs tmp/en (see `just align`).
+esm-reverts: align
+    just _esm-reverts
+
+[positional-arguments]
+_esm-reverts *args:
+    python3 scripts/check_esm_reverts.py "$@"
+
 # Exceptions: dupes-keep.tsv. A Spanish line the English still says beside it,
 # and a renamed topic whose English original is still live; replays the load
 # order as OpenMW does. Must report 0 line, 0 topic, 0 stale (TOOLING 179)

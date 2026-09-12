@@ -44,11 +44,13 @@ COMMANDS: dict[str, list[str]] = {
     'topic-graph': ['just', '_topic-graph'],
     'topics': ['just', '_topics'],
     'coverage': ['just', '_coverage'],
+    'esm-reverts': ['just', '_esm-reverts', '--json'],
     'dupes': ['just', '_dupes'],
 }
 
-STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes')
+STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts')
 DIALOGUE_PATH = re.compile(r'^src/[^/]+/\d+_Dialogue/.*\.json$')
+SRC_TYPE_PATH = re.compile(r'^src/[^/]+/\d+_[^/]+\.json$')
 SOURCE_KEYS: tuple[str, ...] = ('version', 'id', 'parent', 'en', 'es')
 
 
@@ -114,12 +116,15 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bo
             return True
         if check == 'dupes' and path == 'dupes-keep.tsv':
             return True
+        if check == 'esm-reverts' and SRC_TYPE_PATH.match(path) \
+                and not DIALOGUE_PATH.match(path):
+            return True
         if path.startswith('terms/') and path.endswith('/collection.json'):
             before = source_shape(read_blob('head', path))
             after = source_shape(read_blob('index', path))
             if before is None or after is None or before != after:
                 return True
-        if DIALOGUE_PATH.match(path):
+        if check in ('topics', 'dupes') and DIALOGUE_PATH.match(path):
             before = dialogue_shape(read_blob('head', path), check)
             after = dialogue_shape(read_blob('index', path), check)
             if before is None or after is None or before != after:
@@ -249,6 +254,12 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         lines, topics, stale = (int(found.group(n)) for n in (1, 2, 3))
         return ({'lines': lines, 'topics': topics, 'stale': stale},
                 lines == 0 and topics == 0 and stale == 0)
+    if name == 'esm-reverts':
+        report = json.loads(stdout)
+        reverts = report['reverts']
+        if not isinstance(reverts, int):
+            raise ValueError('invalid esm-reverts count')
+        return {'reverts': reverts}, reverts == 0
     if name in ('align', 'build'):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.
     patterns = {

@@ -9,11 +9,12 @@ last-loaded ESM's and matches an earlier ESM's -- that is, where we carry the
 pre-expansion shape.  Text fields are compared too, but only through the same
 rule, so a Spanish translation (which matches neither) never registers.
 
-Usage: python3 scripts/check_esm_reverts.py [src-layer ...]
+Usage: python3 scripts/check_esm_reverts.py [--json] [src-layer ...]
 Exit status 1 if any revert is left.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -100,7 +101,12 @@ def masters() -> list[dict[Key, Record]]:
 
 
 def main(argv: list[str]) -> int:
-    roots = argv[1:] or DEFAULT_ROOTS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--json', action='store_true',
+                         help='print {"reverts": N} instead of the prose summary')
+    parser.add_argument('roots', nargs='*', default=DEFAULT_ROOTS)
+    args = parser.parse_args(argv[1:])
+    roots = args.roots
     maps = masters()
     multi: dict[Key, list[int]] = {}
     for index, table in enumerate(maps):
@@ -138,10 +144,13 @@ def main(argv: list[str]) -> int:
                                 "patched_by": MASTERS[indexes[-1]],
                             })
 
-    for finding in findings:
-        print("{type} {id}: {field}\n  ours {ours!r}\n  {patched_by} {last!r}"
-              .format(**finding))
-    print(f"{len(findings)} reverts in {', '.join(roots)}")
+    if args.json:
+        print(json.dumps({"reverts": len(findings)}))
+    else:
+        for finding in findings:
+            print("{type} {id}: {field}\n  ours {ours!r}\n  {patched_by} {last!r}"
+                  .format(**finding))
+        print(f"{len(findings)} reverts in {', '.join(roots)}")
     return 1 if findings else 0
 
 

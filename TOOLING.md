@@ -1253,3 +1253,11 @@ ignored because local copies may contain secrets.
 Consequences: `nix develop` is the single explicit setup path, and direnv users
 enter the same shell automatically. Tool versions and transitive Rust
 dependencies are reproducible across supported systems.
+
+## 212. `check_esm_reverts.py` is a gate of the check set (2026-09-11)
+
+Context: DECISIONS 200 fixed 125 fields where a plugin re-declared a base-game record in its pre-expansion shape and so undid a Tribunal or Bloodmoon patch. The script that found them was left as a one-off, so nothing stopped the class from coming back with the next record edit.
+
+Decision: `just esm-reverts` (leaf `_esm-reverts`, which forwards its arguments) runs `scripts/check_esm_reverts.py` against `tmp/en`; `--json` prints `{"reverts": N}` for the receipt. `checks.py` runs it after `coverage` and passes only at 0; it is a gate, so no `ratchet.tsv` row. In `--staged` mode it runs whenever a non-Dialogue `src/*/NN_Type.json` is staged and is skipped for dialogue-only or docs-only commits, beside `topics` and `dupes`; the dialogue fail-safe that forces those two never forces it, since the script skips Dialogue records. Three tests in `tests/test_checks.py`.
+
+Consequences: 19 tests in that file; the receipt gains one line, `esm-reverts: passed {'reverts': 0}`.

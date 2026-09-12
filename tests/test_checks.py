@@ -64,7 +64,7 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(checks.COMMANDS['align'], ['just', 'align'])
         self.assertEqual(list(checks.COMMANDS).count('align'), 1)
         for name in ('lint', 'typecheck', 'topic-graph', 'topics',
-                     'coverage', 'dupes'):
+                     'coverage', 'esm-reverts', 'dupes'):
             self.assertTrue(checks.COMMANDS[name][1].startswith('_'))
         self.assertEqual(checks.metrics('align', '', ''), ({}, True))
 
@@ -193,6 +193,25 @@ class ChecksTests(unittest.TestCase):
                     self.assertEqual(checks.main(), 1)
                 self.assertFalse(other.exists())
 
+    def test_esm_reverts_metric_parses_json_receipt(self) -> None:
+        self.assertEqual(checks.metrics('esm-reverts', '{"reverts": 0}', ''), ({'reverts': 0}, True))
+        self.assertEqual(checks.metrics('esm-reverts', '{"reverts": 3}', ''), ({'reverts': 3}, False))
+
+    def test_esm_reverts_skipped_for_dialogue_only_staged_set(self) -> None:
+        path = 'src/core/31_Dialogue/0001_topic.json'
+        before = json.dumps([{'type': 'DialogueInfo', 'id': '1',
+                             'text': 'Before', 'speaker_id': 'npc'}]).encode()
+        after = json.dumps([{'type': 'DialogueInfo', 'id': '1',
+                            'text': 'After', 'speaker_id': 'npc'}]).encode()
+        blobs = {('head', path): before, ('index', path): after}
+        reader = lambda side, name: blobs.get((side, name))
+        self.assertFalse(checks.affects_structure('esm-reverts', [path], reader))
+
+    def test_esm_reverts_runs_for_staged_type_file(self) -> None:
+        path = 'src/core/13_MiscItem.json'
+        empty: checks.BlobReader = lambda side, name: b'{}'
+        self.assertTrue(checks.affects_structure('esm-reverts', [path], empty))
+
     def test_dialogue_prose_does_not_run_structural_checks(self) -> None:
         path = 'src/core/31_Dialogue/0001_topic.json'
         before = json.dumps([{'type': 'Dialogue', 'id': 'topic'},
@@ -221,8 +240,11 @@ class ChecksTests(unittest.TestCase):
 
         self.assertFalse(checks.affects_structure('topics', [path], changed(speaking)))
         self.assertTrue(checks.affects_structure('dupes', [path], changed(speaking)))
-        for name in checks.STRUCTURAL_CHECKS:
+        # esm-reverts never inspects DialogueInfo (SKIP_TYPES); only topics
+        # and dupes read dialogue shape, so only they must fail safe here.
+        for name in ('topics', 'dupes'):
             self.assertTrue(checks.affects_structure(name, [path], changed(filtered)))
+        self.assertFalse(checks.affects_structure('esm-reverts', [path], changed(filtered)))
 
     def test_registry_checker_and_source_changes_force_their_checks(self) -> None:
         empty: checks.BlobReader = lambda side, path: b'{}'

@@ -102,6 +102,7 @@ ignored `.envrc`, keep any private environment variables there, then run
     just topic-graph          # links the Spanish misses or adds against the English -> tmp/topic-graph.tsv
     just topics               # the committed topic registry vs the records -> tmp/topics.tsv
     just coverage             # fields of either language with no partner in the aligned table -> tmp/coverage.tsv
+    just esm-reverts          # records that revert an expansion master's patch to an earlier master (DECISIONS 200); must report 0
     just dupes                # Spanish lines or topics the English still says beside them -> tmp/dupes.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     just batch-extract tmp/variety.tsv tmp/batches/b.json --chunk 25
