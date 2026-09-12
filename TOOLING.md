@@ -1217,3 +1217,21 @@ Context: DECISIONS 206 renamed `plan` to `mi plan`. The Spanish id had been iden
 Decision: after a rename, if the old id still names a live English Topic in the master that owns it and no Spanish plugin deletes it, the script writes the DELETED Dialogue stub itself, one record in a new file numbered after the last file of that plugin's `NN_Dialogue` directory (DECISIONS 180's shape); a new id that equals a live English Topic id of any master is refused unless `--force`. Five tests in `tests/test_rename_topic.py`. The hand-made stub is renumbered to `3687_plan.json` to follow the rule.
 
 Consequences: 426 tests, checks green; a Spanish id that happens to equal its English id can now be renamed in one step.
+
+## 210. Build tracked asset overrides as a TES3 BSA (2026-09-11)
+
+Context: the custom engine consumes Morrowind-style layered archives, while
+the project kept its Bookart, Sound and Textures overrides only as loose files.
+Packing `data/` directly would also capture local junk such as `.DS_Store` and
+would mix the OpenMW-only `l10n` tree and generated `Morrowind.ini` into the
+engine asset archive.
+
+Decision: pin `dream_archivetool` Git tag 0.1.1 in `just setup`. `just bsa` stages only
+Git-tracked files below `data/Bookart`, `data/Sound` and `data/Textures`, creates
+`out/tes3-es.bsa` in TES3 format, then verifies every payload. `just build`
+depends on that recipe and installs the BSA beside the ESPs when `OPENMW_DATA`
+is set.
+
+Consequences: `out/` now contains one deterministic-scope asset archive for a
+custom engine to load after the upstream archives. The loose-file OpenMW
+release remains unchanged.

@@ -1,6 +1,6 @@
 # Morrowind English->Spanish translation, kept unpacked as JSON for editing.
 #
-#   just setup     build tes3conv into tools/ (needs cargo)
+#   just setup     build tes3conv and dream_archivetool into tools/ (needs cargo)
 #   just unpack    original/*.esp -> src/<plugin>/   (run once, or on upstream update)
 #   just build     src/<plugin>/  -> out/*.esp (openmw.cfg reads out/ and data/
 #                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
@@ -12,6 +12,7 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 tes3conv := justfile_directory() / "tools/bin/tes3conv"
+archive_tool := justfile_directory() / "tools/bin/dream_archivetool"
 tes3cmd  := justfile_directory() / "../tes3cmd/tes3cmd"
 split    := "python3 " + justfile_directory() / "scripts/split.py"
 tmp      := justfile_directory() / "tmp"
@@ -23,9 +24,11 @@ export OPENMW_DATA := env_var_or_default("OPENMW_DATA", "")
 default:
     @just --list
 
-# Build tes3conv from source into tools/
+# Build the ESP and TES3 BSA tools into tools/
 setup:
     cargo install --git https://github.com/Greatness7/tes3conv --root tools
+    cargo install --git https://github.com/DreamWeave-MP/dream_archivetool \
+        --tag 0.1.1 --locked --root tools
 
 # Fetch or refresh third-party source references (OpenMW stable)
 fetch-references:
@@ -41,9 +44,22 @@ unpack:
         {{split}} split "{{tmp}}/$name.json" "src/$name"; \
     done
 
-# Packs ini/Morrowind.json into data/Morrowind.ini first (see scripts/ini_text.py).
-# Join src/<plugin>/ back into out/<plugin>.esp and install to $OPENMW_DATA
-build:
+# Pack tracked game assets into a TES3 BSA. Staging prevents untracked files in
+# data/ (such as .DS_Store) and OpenMW-only l10n files from entering the archive.
+bsa:
+    test -x "{{archive_tool}}" || { echo 'missing {{archive_tool}}; run `just setup`' >&2; exit 1; }
+    rm -rf "{{tmp}}/bsa-data"
+    mkdir -p "{{tmp}}/bsa-data" out
+    (cd data && git ls-files -z Bookart Sound Textures) \
+        | rsync -a --from0 --files-from=- data/ "{{tmp}}/bsa-data/"
+    rm -f out/tes3-es.bsa
+    "{{archive_tool}}" create out/tes3-es.bsa "{{tmp}}/bsa-data" --format tes3
+    chmod 0644 out/tes3-es.bsa
+    "{{archive_tool}}" verify out/tes3-es.bsa --read-payloads
+
+# Packs ini/Morrowind.json into data/Morrowind.ini first (see scripts/ini_text.py),
+# joins src/<plugin>/ into out/<plugin>.esp, and builds out/tes3-es.bsa.
+build: bsa
     mkdir -p "{{tmp}}" out
     python3 scripts/ini_text.py pack ini/Morrowind.json data/Morrowind.ini
     # tes3conv keeps a numbered backup (name.000.esp) when it overwrites an
@@ -58,7 +74,7 @@ build:
     done
     if [ -n "$OPENMW_DATA" ]; then \
         echo "install: $OPENMW_DATA"; \
-        cp out/*.esp "$OPENMW_DATA/"; \
+        cp out/*.esp out/*.bsa "$OPENMW_DATA/"; \
     fi
 
 # Report record-level differences between original/ and out/ using tes3cmd.

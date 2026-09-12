@@ -42,7 +42,7 @@ mark counts as done in the progress bar.
         SSSS_<id>.json     followed by its DialogueInfo entries
     ini/Morrowind.json   the Morrowind.ini text (class quiz, level-up messages)
                          as `Ini` records; `just build` packs it into data/Morrowind.ini
-    out/                 built .esp files (ignored by git)
+    out/                 built .esp files and tes3-es.bsa (ignored by git)
     release/             `just release` output: a config directory players
                          point openmw.cfg at, plus its zip (ignored by git)
     tools/bin/tes3conv   esp <-> JSON converter (ignored by git, see `just setup`)
@@ -69,7 +69,8 @@ is free-form text for people, not something the scripts read. Notes live only in
     just unpack      # once: original/*.esp -> src/   (overwrites src/!)
     just find "text seen in game"
     # edit the JSON "text"/"name" fields in src/
-    just build       # src/ -> out/*.esp, and copies to $OPENMW_DATA if set
+    just build       # src/ + tracked assets -> out/*.esp + out/tes3-es.bsa
+    just bsa         # tracked Bookart/, Sound/, Textures/ -> out/tes3-es.bsa
     just check       # tes3cmd diff of out/ against a normalized original/
     just release     # release/tes3-es/ and release/tes3-es.zip for players
 
