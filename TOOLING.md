@@ -1209,3 +1209,11 @@ Context: the script's docstring said a topic id links "whole-word, on non-alphan
 Decision: `check()` finds matches with `protect.trie_matches` and `protect.resolve_overlaps`, and applies `protect.whole_word_only` only as the reporting filter over the English side (whether the English line already spells a deliberate whole-word link). Two tests in `tests/test_consumers.py` pin the prefix hit and the leading-separator rule. The report is still a diagnostic (`just topic-collisions`), not a gate.
 
 Consequences: 429 hits on 56 topics became 2478 on 100; 8 rows were false positives on `¡` and `-` boundaries, 2054 are prefix links the old model could not see (`deber` 308, `servir` 232, `fe` 227, `guardia` 187, `salud` 164, `lanza` 128, `forastero` 112...). Whether the engine actually paints those in game depends on the speaker filters `topic_graph` applies and that check reads 0 stray; the reconciliation between the two reports is a deferred item in STATUS.md.
+
+## 207. `rename_topic.py` deletes the English topic it uncovers and refuses a new id that is one (2026-09-11)
+
+Context: DECISIONS 206 renamed `plan` to `mi plan`. The Spanish id had been identical to the English one, so no Spanish plugin carried a DELETED stub for the English `plan` topic, and after the rename that topic went live again with its untranslated line; `just dupes` caught it and the stub was written by hand.
+
+Decision: after a rename, if the old id still names a live English Topic in the master that owns it and no Spanish plugin deletes it, the script writes the DELETED Dialogue stub itself, one record in a new file numbered after the last file of that plugin's `NN_Dialogue` directory (DECISIONS 180's shape); a new id that equals a live English Topic id of any master is refused unless `--force`. Five tests in `tests/test_rename_topic.py`. The hand-made stub is renumbered to `3687_plan.json` to follow the rule.
+
+Consequences: 426 tests, checks green; a Spanish id that happens to equal its English id can now be renamed in one step.

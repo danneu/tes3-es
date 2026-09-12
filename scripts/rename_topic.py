@@ -37,9 +37,27 @@ produces the same filename. Files are written with rename_cell.dump: the
 format split.py writes, so only the changed lines show up in a diff, but
 keeping editor-only "_note" keys instead of stripping them.
 
+When the old id names a live English Topic in the master that owns the
+topic (tmp/en/<Master>.json), renaming the Spanish Dialogue record alone
+would leave that English topic and its untranslated infos live in the load
+order: nothing deletes it. Per DECISIONS 180, the rename also writes a
+DELETED Dialogue stub for the old id -- one record, in a file of its own,
+numbered after the last file of the NN_Dialogue directory of the Spanish
+plugin that translates that master -- unless a Spanish plugin already
+carries one. This matters most when the old id was already identical to
+the English one (case-insensitively): then no other check catches the
+survivor, because `scripts/dupes.py`'s renamed-topic check only looks at
+rows where the English and Spanish ids of the registry differ.
+
+A new id that itself equals a live English Topic id (of any master) is
+refused, unless --force: this is the same trap in reverse, and letting it
+through would just relocate the bug to the next rename of that topic.
+
 Usage:
     rename_topic.py <old> <new> <src_dir>...
     rename_topic.py --dry-run <old> <new> <src_dir>...   report, write nothing
+    rename_topic.py --force <old> <new> <src_dir>...     allow new == a live
+                                                          English topic id
 """
 
 import os
@@ -56,6 +74,81 @@ import topics
 # Word characters for the purposes of a topic id: letters (including accented
 # ones), digits and the apostrophe that Morrowind ids use.
 _WORD = r"[0-9A-Za-zÀ-ɏ']"
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_DIALOGUE_DIR = re.compile(r"^(\d+)([A-Za-z]*)_")
+
+
+def en_master_records(master: str) -> list[dict[str, object]]:
+    """The English Dialogue tree of one master, cached across lookups."""
+    cached = _en_master_records_cache.get(master)
+    if cached is None:
+        path = os.path.join(HERE, "tmp", "en", f"{master}.json")
+        cached = align.read_json(path) if os.path.exists(path) else []
+        _en_master_records_cache[master] = cached
+    return cached
+
+
+_en_master_records_cache: dict[str, list[dict[str, object]]] = {}
+
+
+def live_english_topic(master: str, topic_id_low: str) -> bool:
+    """Whether `master`'s English tree still has a live Topic named this."""
+    for rec in en_master_records(master):
+        if (rec.get("type") == "Dialogue"
+                and rec.get("dialogue_type") == "Topic"
+                and isinstance(rec.get("id"), str)
+                and rec["id"].lower() == topic_id_low
+                and not align.deleted(rec)):
+            return True
+    return False
+
+
+def any_live_english_topic(topic_id_low: str) -> str | None:
+    """The first master (of all of them) whose English tree owns this id."""
+    for master in align.MASTERS:
+        if live_english_topic(master, topic_id_low):
+            return master
+    return None
+
+
+def has_deleted_stub(dirs: list[str], topic_id_low: str) -> bool:
+    """Whether some file already carries a DELETED Dialogue for this id."""
+    for d in dirs:
+        for path in json_files(d):
+            for rec in split.load(path) or []:
+                if (isinstance(rec, dict) and rec.get("type") == "Dialogue"
+                        and isinstance(rec.get("id"), str)
+                        and rec["id"].lower() == topic_id_low
+                        and align.deleted(rec)):
+                    return True
+    return False
+
+
+def next_stub_name(dialogue_dir: str, old: str) -> str:
+    """The SSSS_slug.json name for a new file, numbered after the last one."""
+    best_num, width = 0, 4
+    for entry in os.listdir(dialogue_dir):
+        m = _DIALOGUE_DIR.match(entry)
+        if not m:
+            continue
+        num = int(m.group(1))
+        if num >= best_num:
+            best_num, width = num, len(m.group(1))
+    return f"{best_num + 1:0{width}d}_{split.safe_name(old)}.json"
+
+
+def write_stub(dialogue_dir: str, old: str, dry_run: bool = False) -> str:
+    """Write the one-record DELETED Dialogue stub for `old`; return its path."""
+    name = next_stub_name(dialogue_dir, old)
+    path = os.path.join(dialogue_dir, name)
+    if not dry_run:
+        rename_cell.dump(
+            [{"type": "Dialogue", "flags": "DELETED", "id": old,
+              "dialogue_type": "Topic"}],
+            path,
+        )
+    return path
 
 
 def addtopic_patterns(old: str) -> list[re.Pattern[str]]:
@@ -96,7 +189,7 @@ def json_files(src_dir: str) -> list[str]:
 
 def rename_in_dir(
     old: str, new: str, src_dir: str, dry_run: bool = False
-) -> dict[str, int]:
+) -> tuple[dict[str, int], list[str]]:
     pats = addtopic_patterns(old)
     low = old.lower()
     counts = {
@@ -106,6 +199,7 @@ def rename_in_dir(
         "filter_skipped": 0,
         "files": 0,
     }
+    dialogue_dirs: list[str] = []
 
     skipped_types: set[str] = set()
 
@@ -162,6 +256,9 @@ def rename_in_dir(
         counts["files"] += 1
         print(f"  {path}")
 
+        if topic_here:
+            dialogue_dirs.append(os.path.dirname(path))
+
         if topic_here and not dry_run:
             base = os.path.basename(path)
             m = re.match(r"(\d+)_", base)
@@ -191,7 +288,7 @@ def rename_in_dir(
             f"equal to {old!r} alone (filter_type "
             f"{', '.join(sorted(skipped_types))}) -- filters never name a topic"
         )
-    return counts
+    return counts, dialogue_dirs
 
 
 def master_of_dir(src_dir: str) -> str:
@@ -219,12 +316,24 @@ def update_registry(old: str, new: str, masters: set[str],
 
 def main(argv: list[str]) -> None:
     dry_run = "--dry-run" in argv[1:]
-    argv = [a for a in argv if a != "--dry-run"]
+    force = "--force" in argv[1:]
+    argv = [a for a in argv if a not in ("--dry-run", "--force")]
     if len(argv) < 4:
         sys.exit(__doc__)
     old, new, dirs = argv[1], argv[2], argv[3:]
     if not old or not new:
         sys.exit("rename_topic: old and new ids must be non-empty")
+
+    if not force:
+        owner = any_live_english_topic(new.lower())
+        if owner is not None:
+            sys.exit(
+                f"rename_topic: new id {new!r} is already a live English "
+                f"Topic in {owner} -- renaming into it would leave that "
+                f"English topic and this Spanish one as two live topics "
+                f"sharing an id once the Spanish record picks it up; pass "
+                f"--force to do it anyway"
+            )
 
     total = {
         "dialogue": 0,
@@ -236,13 +345,21 @@ def main(argv: list[str]) -> None:
     print(f"{old!r} -> {new!r}")
     if dry_run:
         print("dry run: nothing will be written")
+    low = old.lower()
+    # Taken before any file is touched: renaming a live topic also renames
+    # the id of its own DELETED stub, if one already exists, so checking
+    # afterwards would find no stub and write a second one.
+    already_stubbed = has_deleted_stub(dirs, low)
     masters: set[str] = set()
+    master_dialogue_dirs: dict[str, list[str]] = {}
     for d in dirs:
         if not os.path.isdir(d):
             sys.exit(f"rename_topic: not a directory: {d}")
-        counts = rename_in_dir(old, new, d, dry_run)
+        counts, dialogue_dirs = rename_in_dir(old, new, d, dry_run)
         if counts["dialogue"]:
-            masters.add(master_of_dir(d))
+            master = master_of_dir(d)
+            masters.add(master)
+            master_dialogue_dirs.setdefault(master, []).extend(dialogue_dirs)
         for k, v in counts.items():
             total[k] += v
 
@@ -253,6 +370,21 @@ def main(argv: list[str]) -> None:
         if not rows:
             print("  warning: no registry row named that topic; "
                   "run `python3 scripts/topics.py check`")
+
+    for master in sorted(masters):
+        if not live_english_topic(master, low):
+            continue
+        if already_stubbed:
+            continue
+        dialogue_dirs = master_dialogue_dirs.get(master) or []
+        if not dialogue_dirs:
+            print(f"  warning: {old!r} is a live English Topic in {master} "
+                  f"but no NN_Dialogue directory was found to stub it in")
+            continue
+        path = write_stub(dialogue_dirs[0], old, dry_run)
+        print(f"  {'stub to write' if dry_run else 'wrote DELETED stub'} "
+              f"-> {path} (English {master} Topic {old!r} would otherwise "
+              f"stay live)")
 
     print(
         f"  Dialogue records: {total['dialogue']}, "

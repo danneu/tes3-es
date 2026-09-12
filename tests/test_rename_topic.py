@@ -1,0 +1,145 @@
+"""rename_topic.py: the DELETED-stub gap of DECISIONS 180 and its reverse trap."""
+
+from __future__ import annotations
+
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from typing import Any
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import rename_topic  # noqa: E402
+
+Record = dict[str, Any]
+
+
+def dial(topic: str, deleted: bool = False, kind: str = 'Topic') -> Record:
+    return {'type': 'Dialogue', 'flags': 'DELETED' if deleted else '',
+            'id': topic, 'dialogue_type': kind}
+
+
+class Tree:
+    """A throwaway repository: an English master and one Spanish plugin."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        self.dialogue_dir = (root / 'src' / 'Espanol - Morrowind'
+                             / '31_Dialogue')
+        self.dialogue_dir.mkdir(parents=True, exist_ok=True)
+        (root / 'tmp' / 'en').mkdir(parents=True, exist_ok=True)
+        self.registry = root / 'topics.tsv'
+        self.registry.write_text('master\tkind\ttopic_en\ttopic_es\tnote\n',
+                                 encoding='utf-8')
+
+    def en_master(self, master: str, records: list[Record]) -> None:
+        path = self.root / 'tmp' / 'en' / f'{master}.json'
+        path.write_text(json.dumps(records), encoding='utf-8')
+
+    def es_file(self, name: str, records: list[Record]) -> Path:
+        path = self.dialogue_dir / name
+        path.write_text(json.dumps(records), encoding='utf-8')
+        return path
+
+    def stub_files(self) -> list[str]:
+        return sorted(p.name for p in self.dialogue_dir.iterdir())
+
+
+class RenameTopicTest(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.tree = Tree(Path(temporary.name))
+        rename_topic._en_master_records_cache.clear()
+        self.addCleanup(rename_topic._en_master_records_cache.clear)
+        here_patch = patch('rename_topic.HERE', str(self.tree.root))
+        here_patch.start()
+        self.addCleanup(here_patch.stop)
+        # Never touch the real project topics.tsv from a test.
+        registry_patch = patch('rename_topic.update_registry',
+                               lambda *a, **k: 0)
+        registry_patch.start()
+        self.addCleanup(registry_patch.stop)
+
+    def run_main(self, *args: str) -> tuple[int | None, str]:
+        argv = ['rename_topic.py', *args]
+        with patch('sys.stdout', new=io.StringIO()) as out:
+            try:
+                rename_topic.main(argv)
+                code = None
+            except SystemExit as exit:
+                code = exit.code
+        return code, out.getvalue()
+
+
+class StubEmissionTests(RenameTopicTest):
+    def test_writes_a_deleted_stub_when_the_old_id_stays_live_in_english(
+            self) -> None:
+        self.tree.en_master('Morrowind', [dial('plan')])
+        self.tree.es_file('0002_plan.json', [dial('plan')])
+        code, out = self.run_main('plan', 'mi plan',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code)
+
+        names = self.tree.stub_files()
+        # The renamed file kept its number; the stub is numbered after it.
+        self.assertIn('0003_plan.json', names)
+        stub = json.loads((self.tree.dialogue_dir
+                           / '0003_plan.json').read_text(encoding='utf-8'))
+        self.assertEqual(stub, [{'type': 'Dialogue', 'flags': 'DELETED',
+                                 'id': 'plan', 'dialogue_type': 'Topic'}])
+        self.assertIn('wrote DELETED stub', out)
+
+    def test_no_stub_when_the_old_id_has_no_live_english_topic(self) -> None:
+        self.tree.en_master('Morrowind', [dial('plan', deleted=True)])
+        self.tree.es_file('0002_plan.json', [dial('plan')])
+        before = set(self.tree.stub_files())
+        code, out = self.run_main('plan', 'mi plan',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code)
+        after = set(self.tree.stub_files())
+        # Only the rename itself may have touched the filename, no new file.
+        self.assertEqual(len(after), len(before))
+        self.assertNotIn('wrote DELETED stub', out)
+
+
+class StubNoopTests(RenameTopicTest):
+    def test_no_new_stub_when_one_already_exists(self) -> None:
+        self.tree.en_master('Morrowind', [dial('plan')])
+        self.tree.es_file('0001_plan_delete.json', [dial('plan', deleted=True)])
+        self.tree.es_file('0002_plan.json', [dial('plan')])
+        code, out = self.run_main('plan', 'mi plan',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code)
+        # Both existing files are renamed in place (the DELETED stub's own
+        # id is a Dialogue Topic id too); no third, new stub is added.
+        self.assertEqual(self.tree.stub_files(),
+                         ['0001_mi_plan.json', '0002_mi_plan.json'])
+        self.assertNotIn('wrote DELETED stub', out)
+
+
+class ReverseTrapTests(RenameTopicTest):
+    def test_refuses_a_new_id_that_is_a_live_english_topic(self) -> None:
+        self.tree.en_master('Morrowind', [dial('duty')])
+        self.tree.es_file('0002_asunto.json', [dial('asunto')])
+        code, out = self.run_main('asunto', 'duty',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNotNone(code)
+        self.assertNotEqual(code, 0)
+        # Nothing was renamed: the refusal happens before any dir is touched.
+        self.assertEqual(self.tree.stub_files(), ['0002_asunto.json'])
+
+    def test_force_overrides_the_refusal(self) -> None:
+        self.tree.en_master('Morrowind', [dial('duty')])
+        self.tree.es_file('0002_asunto.json', [dial('asunto')])
+        code, out = self.run_main('--force', 'asunto', 'duty',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code)
+        self.assertIn('0002_duty.json', self.tree.stub_files())
+
+
+if __name__ == '__main__':
+    unittest.main()
