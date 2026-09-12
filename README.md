@@ -4,6 +4,12 @@ Morrowind English->Spanish translation plugins, kept unpacked as JSON so the
 Spanish text can be edited, diffed, and versioned in git, then rebuilt into
 .esp files for play in OpenMW.
 
+**OpenMW is required.** The translated plugins contain edited script source
+without regenerated compiled bytecode. OpenMW compiles that source when it
+loads the plugins, but the original Morrowind engine executes only the
+embedded `SCDT` bytecode, which still contains the old script strings and cell
+names. The plugins are therefore not compatible with the original engine.
+
 Upstream: "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The
 untouched upstream plugins live in `original/`.
 
