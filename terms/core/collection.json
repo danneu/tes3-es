@@ -47271,6 +47271,57 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "slayer-weapon-suffix.weapon",
+      "english": {
+        "canonical": "-slayer",
+        "aliases": [
+          "Flameslayer",
+          "Shardslayer",
+          "Sparkslayer",
+          "Viperslayer"
+        ],
+        "inflections": [],
+        "sense": "Weapon-shape suffix in the enchanted iron/silver/steel family (LongBladeTwoClose): it names the blade, a claymore, not an agent who slays."
+      },
+      "spanish": {
+        "preferred": "Mandoble",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "-slayer",
+          "Flameslayer",
+          "Shardslayer",
+          "Sparkslayer",
+          "Viperslayer"
+        ],
+        "forward_spanish_forms": [
+          "Mandoble"
+        ]
+      },
+      "rationale": "In this family the suffix names the weapon shape (sword, blade, cleaver, skewer, mauler, slayer), so '-slayer' is a claymore and takes the settled 'Mandoble' (claymore.legacy); 'Asesina' read it as an agent noun and broke the family shape '<weapon noun> de <material> <element>'.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Asesina",
+          "reason": "Reads slayer as an agent noun; the suffix names the weapon shape, not its wielder."
+        }
+      ],
+      "decision_refs": [
+        209
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

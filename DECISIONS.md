@@ -1983,3 +1983,13 @@ Decision: (1) The A1_6_AddhiranirrInformant twin at index 45 is deleted; it coul
 Rejected: reverting all 69 to vanilla (most are real fixes); keeping the twin for save compatibility (it never fired).
 
 Consequences: 4 files, 5 records; 14 -> 9 differences, all listed as kept in the review; gates 0, 426 tests. STATUS run E07.
+
+## 209. "-slayer" is a weapon shape, "honors" is honrar, the Heartwight rows close (2026-09-11)
+
+Context: the 12 `iron|silver|steel flameslayer|shardslayer|sparkslayer|viperslayer` weapons were "Asesina de ...", the kill/murder conflation of entry 188 carried into names. In the enchanted iron/silver/steel family the suffix names the weapon shape (Flamesword, Flameblade, Flamecleaver, Flameskewer, Flamemauler, Flameslayer), and every other member already reads "<weapon noun> de <material> <element>". The slayers are two-handed long blades and claymore is "Mandoble" (entry 19). Separately, 13 Book and Dialogue lines rendered English "honor(s)" with `glorificar`, which is to render glory to a god and inverts the sixth trial ("He honors blood of the tribe unmourned": the Incarnate pays a debt, the tribe is not glorified). And two `prose-ok.tsv` rows held Heartwight open "until the book pass" on records the pass never reaches.
+
+Decision: (1) The slayers are "Mandoble de <material> abrasador / de esquirlas / de rayos" and "Mandoble de víbora de <material>"; term `slayer-weapon-suffix.weapon`. In the same family the silver viper weapons take the "de víbora" word order the iron and steel ones already had, `iron shardcleaver` becomes Partidora like every other cleaver, and `iron flamemauler` Almaina like every other mauler. `silver shardskewer` keeps its vanilla-typo English name. (2) Where the English says honor/honors/honored the Spanish says honrar; `glorificar` stays only for glorify/exalt/glory. "Unmourned" is "no llorada". `bk_fellowshiptemple`'s "bring luster to the Temple" is "dar lustre al Templo". (3) `bk_vivecs_plan` takes "cualquier espectro del Corazón que sobreviva" by hand, its `variety-keep.txt` row untouched; `bk_dagoth_urs_plans` names heartwights twice as a noun, so "seres del corazón" becomes "espectros del Corazón". Both prose-ok rows go.
+
+Rejected: a Matalobos-style coinage (Mataserpientes, Matachispas); Viperslayer is a poison-enchanted blade, not a snake killer. Keeping `glorifica` for consistency with the one dialogue line that was itself deferred to this decision. Pulling `bk_vivecs_plan` off the keep list so a books run reaches it, which would hand Vivec's voice to a full rewrite for one phrase.
+
+Consequences: 18 Weapon names, 9 Book records, 1 DialogueInfo (13 honors changed, 8 glorify kept), 1 term, 2 prose-ok rows; no prose quoted the old names; gates 0. STATUS run W01.
