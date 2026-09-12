@@ -1,6 +1,6 @@
 # Morrowind English->Spanish translation, kept unpacked as JSON for editing.
 #
-#   just setup     build tes3conv and dream_archivetool into tools/ (needs cargo)
+#   nix develop    enter the shell with tes3conv and dream_archivetool
 #   just unpack    original/*.esp -> src/<plugin>/   (run once, or on upstream update)
 #   just build     src/<plugin>/  -> out/*.esp (openmw.cfg reads out/ and data/
 #                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
@@ -11,8 +11,8 @@
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-tes3conv := justfile_directory() / "tools/bin/tes3conv"
-archive_tool := justfile_directory() / "tools/bin/dream_archivetool"
+tes3conv := "tes3conv"
+archive_tool := "dream_archivetool"
 tes3cmd  := justfile_directory() / "../tes3cmd/tes3cmd"
 split    := "python3 " + justfile_directory() / "scripts/split.py"
 tmp      := justfile_directory() / "tmp"
@@ -23,12 +23,6 @@ export OPENMW_DATA := env_var_or_default("OPENMW_DATA", "")
 
 default:
     @just --list
-
-# Build the ESP and TES3 BSA tools into tools/
-setup:
-    cargo install --git https://github.com/Greatness7/tes3conv --root tools
-    cargo install --git https://github.com/DreamWeave-MP/dream_archivetool \
-        --tag 0.1.1 --locked --root tools
 
 # Fetch or refresh third-party source references (OpenMW stable)
 fetch-references:
@@ -47,7 +41,7 @@ unpack:
 # Pack tracked game assets into a TES3 BSA. Staging prevents untracked files in
 # data/ (such as .DS_Store) and OpenMW-only l10n files from entering the archive.
 bsa:
-    test -x "{{archive_tool}}" || { echo 'missing {{archive_tool}}; run `just setup`' >&2; exit 1; }
+    command -v "{{archive_tool}}" >/dev/null || { echo 'missing {{archive_tool}}; enter `nix develop`' >&2; exit 1; }
     rm -rf "{{tmp}}/bsa-data"
     mkdir -p "{{tmp}}/bsa-data" out
     (cd data && git ls-files -z Bookart Sound Textures) \

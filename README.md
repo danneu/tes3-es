@@ -45,7 +45,7 @@ mark counts as done in the progress bar.
     out/                 built .esp files and tes3-es.bsa (ignored by git)
     release/             `just release` output: a config directory players
                          point openmw.cfg at, plus its zip (ignored by git)
-    tools/bin/tes3conv   esp <-> JSON converter (ignored by git, see `just setup`)
+    flake.nix            reproducible shell with tes3conv and archive tooling
     scripts/split.py     splits a tes3conv JSON dump into src/ and joins it back
     terms/<layer>/      versioned JSON terminology collections and source inputs
     terms/legacy/       frozen migration inputs, not editable terminology
@@ -65,7 +65,7 @@ is free-form text for people, not something the scripts read. Notes live only in
 
 ## Workflow
 
-    just setup       # once: builds tes3conv into tools/ (needs cargo)
+    nix develop      # shell with all build and checking tools
     just unpack      # once: original/*.esp -> src/   (overwrites src/!)
     just find "text seen in game"
     # edit the JSON "text"/"name" fields in src/
@@ -73,6 +73,10 @@ is free-form text for people, not something the scripts read. Notes live only in
     just bsa         # tracked Bookart/, Sound/, Textures/ -> out/tes3-es.bsa
     just check       # tes3cmd diff of out/ against a normalized original/
     just release     # release/tes3-es/ and release/tes3-es.zip for players
+
+With direnv installed, copy `use flake` from `.envrc.example` into the local
+ignored `.envrc`, keep any private environment variables there, then run
+`direnv allow`. Entering the checkout will activate the same Nix shell.
 
 ## Consistency tools
 

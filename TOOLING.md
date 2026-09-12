@@ -1235,3 +1235,21 @@ is set.
 Consequences: `out/` now contains one deterministic-scope asset archive for a
 custom engine to load after the upstream archives. The loose-file OpenMW
 release remains unchanged.
+
+## 211. Nix owns the Rust CLI tools; direnv activates the shell (2026-09-11)
+
+Context: `just setup` installed mutable copies of `tes3conv` and
+`dream_archivetool` under the ignored `tools/` directory. A fresh checkout
+therefore depended on an imperative setup step and whatever dependency graph
+Cargo resolved at that time, despite the repository already having a Nix
+development shell.
+
+Decision: package both Rust CLIs in `flake.nix`, pinning their source revisions,
+source hashes and Cargo dependency hashes, and expose them on `PATH` from the
+development shell. The justfile calls those names directly and no longer has a
+setup recipe. `.envrc.example` contains `use flake`; the real `.envrc` remains
+ignored because local copies may contain secrets.
+
+Consequences: `nix develop` is the single explicit setup path, and direnv users
+enter the same shell automatically. Tool versions and transitive Rust
+dependencies are reproducible across supported systems.
