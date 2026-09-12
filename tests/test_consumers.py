@@ -15,7 +15,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import aligned
 import ctx
 import en
-import leismo
 import topic_collisions
 import typecheck
 
@@ -54,8 +53,7 @@ class ConsumersTest(unittest.TestCase):
 
     def test_legacy_checkers_refuse_mod_rows(self) -> None:
         self.table([{"layer": "mod", "scope": "core"}])
-        for reader in (typecheck.read_aligned, leismo.read_aligned,
-                       topic_collisions.read_english):
+        for reader in (typecheck.read_aligned, topic_collisions.read_english):
             with self.subTest(reader=reader.__module__):
                 with self.assertRaisesRegex(ValueError, "non-core"):
                     list(reader(self.tsv))
@@ -138,17 +136,6 @@ class ConsumersTest(unittest.TestCase):
                            None, str(self.tsv), "first")
         self.assertIn("same topic: second", output.getvalue())
         self.assertNotIn("topic: first", output.getvalue())
-
-    def test_leismo_uses_the_exact_topic_and_copy(self) -> None:
-        self.table([{"en": "him", "topic": "one", "es_sources": '["one.json"]'},
-                    {"en": "her", "topic": "two"},
-                    {"en": "them", "topic": "one", "es_sources": '["other.json"]'}])
-        rows = leismo.read_aligned(self.tsv)
-        self.assertEqual(leismo.english_for(rows, "DialogueInfo", "same", "text",
-                                            "one", "one.json"), "him")
-        self.assertEqual(leismo.english_for(rows, "DialogueInfo", "same", "text", "two"), "her")
-        with self.assertRaisesRegex(ValueError, "ambiguous"):
-            leismo.english_for(rows, "DialogueInfo", "same", "text", "one")
 
     def test_topic_collisions_do_not_fall_back_to_another_topic(self) -> None:
         self.table([{"topic": "one", "en": "One"}, {"topic": "two", "en": "Two"}])

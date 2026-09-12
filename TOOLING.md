@@ -1261,3 +1261,11 @@ Context: DECISIONS 200 fixed 125 fields where a plugin re-declared a base-game r
 Decision: `just esm-reverts` (leaf `_esm-reverts`, which forwards its arguments) runs `scripts/check_esm_reverts.py` against `tmp/en`; `--json` prints `{"reverts": N}` for the receipt. `checks.py` runs it after `coverage` and passes only at 0; it is a gate, so no `ratchet.tsv` row. In `--staged` mode it runs whenever a non-Dialogue `src/*/NN_Type.json` is staged and is skipped for dialogue-only or docs-only commits, beside `topics` and `dupes`; the dialogue fail-safe that forces those two never forces it, since the script skips Dialogue records. Three tests in `tests/test_checks.py`.
 
 Consequences: 19 tests in that file; the receipt gains one line, `esm-reverts: passed {'reverts': 0}`.
+
+## 213. Nine one-pass scripts retired (2026-09-11)
+
+Context: `ranks.py`, `leismo.py`, `dialogue_case.py`, `book_headings.py`, `book_incantation.py`, `book_solo.py`, `demonyms.py` and `migrate_terms.py` were tools of passes 3 to 5, which are closed. No recipe, check or live module imported any of them; `book_sections.py` imported two of them and had no caller either. A recipe and a test per script would be permanent maintenance for tools nobody runs.
+
+Decision: the nine scripts are deleted, not promoted to `just audit-*` recipes; git history at this commit's parent keeps them. `tests/test_term_migration.py` goes with `migrate_terms.py` except its ledger guard, which only reads `terms/migration-report.json` and the store and now lives standalone in `tests/test_legacy_ledger.py` (TOOLING 160 still holds: the legacy files are provenance). `tests/test_consumers.py` loses its leismo case. `docs/dialogue-case.md` and `docs/leismo.md`, output reports of two of the scripts, are deleted; `docs/rank-words.md` stays because GUIDELINES.md cites it as rationale. `tables/book-sections.tsv` stays as the record of the heading rulings.
+
+Consequences: 420 tests; checks green; README, GUIDELINES and tables/README no longer name the scripts.

@@ -134,8 +134,8 @@ respect the batch's scope.
   dunmer", "un nórdico"). "Sanguíneo/a" goes with them: it is the Daedric
   Prince's name used as a brand, not a title. A race word capitalized as
   part of an organization's name is protected by that phrase, not by the
-  word ("Legión Imperial", but "la ley imperial"). `scripts/demonyms.py`
-  runs the prose side; it never touches the first word of a sentence.
+  word ("Legión Imperial", but "la ley imperial"). The pass-4 demonym sweep
+  never touched the first word of a sentence.
 - Ranks, offices, posts and member nouns are common nouns and go lower case
   in prose as well as in names, including before a personal name and in the
   vocative: "el adalid", "los ordenanzas del Templo", "el maestro Aryon",
@@ -152,8 +152,7 @@ respect the batch's scope.
   San and Santa keep their capital by DECISIONS 30. An Npc name that begins
   with its title keeps that capital as the first word of a label, so prose and
   label diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
-  Dren" in what people say about him. `scripts/ranks.py` runs the prose side
-  (ROADMAP pass 6, `docs/rank-words.md`).
+  Dren" in what people say about him (the pass-6 rank sweep, `docs/rank-words.md`).
 - One English name gets one Spanish name within its terminology scope.
   `terms/` is the authoritative store of decided concepts; `just term`
   retrieves them and `just lint` reports fields that disagree. Different
