@@ -178,6 +178,12 @@ cell-refs: align
     python3 scripts/cell_refs.py --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \
         --src "src/Espanol - Morrowind" "src/Espanol - Tribunal" "src/Espanol - Bloodmoon"
 
+# Every Spanish cell filter and GetPCCell/ShowMap literal must cover the
+# cells its English covers (TOOLING 241); exceptions in cell-parity-keep.tsv
+cell-parity: align
+    python3 scripts/cell_parity.py --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \
+        --src "src/Espanol - Morrowind" "src/Espanol - Tribunal" "src/Espanol - Bloodmoon"
+
 # Rewrite the name fields `lint` reports to the glossary form (pass --dry-run first)
 [positional-arguments]
 lint-fix *args: align
