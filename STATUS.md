@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A14 | Review R1-D: doubled words removed: "docenas de de golpes" (bookskill_heavy armor4), "el el Collage" -> "es el Collage" per EN "is the" (bookskill_long blade5, variety-keep, hand edit), "sus sus" (bookskill_marksman5), "por la la altura" (MagicEffect sundamage). | 4 | 4 | 0 | 0 | this commit |
 | A13 | Owner decision 2026-09-23 (6): spell-nofix.txt drops DialogueInfo:32065163782607818 (no misspelled word; spell still 0 unknown); 27 rows remain. | 0 | 0 | 0 | 0 | this commit |
 | A12 | Owner decision 2026-09-23 (2): Birthsign Trollkin (The Lord) "El Lord" -> "El Señor" in name and description, and the 4 mentions of the sign in bk_firmament ("el Corcel y el Señor", heading "El Señor", "La Estación del Señor", "signo del Señor"). Other "Lord" uses (Lord Loco, Dagoth Ur) are titles, untouched. DECISIONS entry pending (orchestrator). | 2 | 2 | 0 | 0 | this commit |
 | A11 | Owner decision 2026-09-23 (1): Vivec signs follow their cells (DECISIONS 14): Ex_V_sign_fq_01 "Barrio extranjero" -> "Cuartel Extranjero", Ex_V_sign_hallj_01 "Sala de justicia" -> "Sala de la Justicia", Ex_V_sign_hallw_01 "Sala de sabiduría" -> "Sala de la Sabiduría". DECISIONS entry pending (orchestrator). | 3 | 3 | 0 | 0 | this commit |
