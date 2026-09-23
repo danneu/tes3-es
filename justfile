@@ -172,6 +172,12 @@ _links:
     python3 scripts/link_marks.py src/*/ --aligned "{{tmp}}/aligned.tsv" \
         --out "{{tmp}}/link-marks.tsv"
 
+# Every dialogue cell filter and script cell literal must name a live cell
+# (TOOLING 223); exceptions in cell-refs-keep.tsv
+cell-refs: align
+    python3 scripts/cell_refs.py --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \
+        --src "src/Espanol - Morrowind" "src/Espanol - Tribunal" "src/Espanol - Bloodmoon"
+
 # Rewrite the name fields `lint` reports to the glossary form (pass --dry-run first)
 [positional-arguments]
 lint-fix *args: align
