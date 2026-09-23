@@ -177,7 +177,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYuQMAcwAAAAYBAQkgWCAQID09IDEkAQkBAhAPY29uanVyYXRpb24gaGl0DAEGcGxheWVyBRAAAAFDAGChRAAALcMAACVDGlNvbHN0aGVpbSwgQ3VldmEgQnJpbGxhbnRlHBAVR2xlbm1vcmlsQ2F2ZVRlbGVwb3J0AQE=",
-    "text": "Begin GlenmorilCaveTeleport\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nplaysound \"conjuration hit\"\r\nPlayer->PositionCell 129 1291 -173 165 \"Solstheim, Cueva Brillante\"\r\n \r\n\r\nStopscript GlenmorilCaveTeleport\r\n\r\nEnd GlenmorilCaveTeleport"
+    "text": "Begin GlenmorilCaveTeleport\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nplaysound \"conjuration hit\"\r\nPlayer->PositionCell 129 1291 -173 165 \"Solstheim, Cueva Lóbrega\"\r\n \r\n\r\nStopscript GlenmorilCaveTeleport\r\n\r\nEnd GlenmorilCaveTeleport"
   },
   {
     "type": "Script",
