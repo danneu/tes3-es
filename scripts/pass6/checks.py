@@ -2,7 +2,8 @@
 
 Some of the counts a run records cannot be zero yet: the `variety` rows
 that no longer excuse a hit, the `topics` heuristic warnings, the live
-Spanish topics the pairing leaves unplaced. They are not gates, so nothing stopped them from rising. `ratchet.tsv` at the root
+Spanish topics the pairing leaves unplaced and the `twins` same-speaker
+drift groups. They are not gates, so nothing stopped them from rising. `ratchet.tsv` at the root
 (check, metric, value, note) is the baseline for exactly the metrics it
 lists: a run above its value fails, and a run below it fails too, with
 `lower it`, so the file always states the truth and an improvement is a
@@ -52,6 +53,11 @@ COMMANDS: dict[str, list[str]] = {
     'coverage': ['just', '_coverage'],
     'esm-reverts': ['just', '_esm-reverts', '--json'],
     'dupes': ['just', '_dupes'],
+    # One speaker saying one English line two ways (scripts/twin_drift.py);
+    # ratcheted in ratchet.tsv, not yet a gate.
+    'twins': ['python3', 'scripts/twin_drift.py', 'tmp/aligned.tsv',
+              'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
+              'src/Espanol - Bloodmoon'],
 }
 
 STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts')
@@ -269,6 +275,14 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         lines, topics, stale = (int(found.group(n)) for n in (1, 2, 3))
         return ({'lines': lines, 'topics': topics, 'stale': stale},
                 lines == 0 and topics == 0 and stale == 0)
+    if name == 'twins':
+        # Recorded, not required: ratchet.tsv holds the count down until
+        # the drift groups are swept and it becomes a gate at 0.
+        found = re.search(r'^twin-drift: (\d+) groups, \d+ records -> .+$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('twin-drift summary line not found')
+        return {'groups': int(found.group(1))}, True
     if name == 'esm-reverts':
         report = json.loads(stdout)
         reverts = report['reverts']

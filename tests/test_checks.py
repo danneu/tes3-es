@@ -119,6 +119,17 @@ class ChecksTests(unittest.TestCase):
             {'status': 'allowed', 'row': {'field': 'text'}}]})
         self.assertTrue(self.run_checks()[1]['passed'])
 
+    def test_twin_drift_is_recorded_not_gated(self) -> None:
+        self.outputs['twins'] = 'ok'
+        self.errors['twins'] = 'twin-drift: 7 groups, 20 records -> out.tsv'
+        receipt, status = self.run_checks()
+        self.assertTrue(status['passed'])
+        row = next(r for r in receipt['checks'] if r['name'] == 'twins')
+        self.assertEqual(row['metrics'], {'groups': 7})
+        self.out = self.root / 'no-summary'
+        self.errors['twins'] = ''
+        self.assertFalse(self.run_checks()[1]['passed'])
+
     def test_missing_malformed_and_duplicate_summaries_fail(self) -> None:
         for n, text in enumerate(['', 'typecheck: unknown',
                                   'typecheck: 0 kind mismatches\ntypecheck: 0 kind mismatches']):
