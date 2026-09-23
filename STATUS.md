@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A05 | Audit 2026-09-23 class 3: Creature draugr_valbrandr name "Valbrandr draugr" -> "Draugr de Valbrandr", the form the topic and all 11 prose mentions use. | 1 | 1 | 0 | 0 | this commit |
 | A04 | Audit 2026-09-23 class 5: "Los ghoul de ceniza" -> "Los ghouls de ceniza", the plural the rest of the corpus uses. | 2 | 2 | 0 | 0 | this commit |
 | A03 | Audit 2026-09-23 class 5: bk_seniliasreport "de las centuriones araña" -> "de los", "de la centurión araña" -> "del". | 1 | 1 | 0 | 0 | this commit |
 | A02 | Audit 2026-09-23 class 5: "las penumbra alada" -> "las penumbras aladas" (3 lines, Botas del apóstol) and "santos dorados o penumbra alada" -> "penumbras aladas" (almas fuertes). | 4 | 4 | 0 | 0 | this commit |
