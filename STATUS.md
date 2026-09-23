@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A31 | Owner decision 2026-09-23 (Q2), RAE thousands rule, books: BookSkill_Alteration2 "2.000 años" -> "2000"; bk_contract_ralen, bk_letterfromjzhirr, bk_ynglingletter "10.000/10,000/50,000" -> "10 000", "50 000"; bk_custom_armor's nine prices grouped ("24 500"). Plain space as in A30. | 5 | 5 | 0 | 0 | this commit |
 | A30 | Owner decision 2026-09-23 (Q2), RAE thousands rule, dialogue and journal: amounts up to 4 digits lose the separator ("1.000" -> "1000", 7 plus 5.000/3.000), 5+ digits are grouped with a plain space ("30000"/"30.000" -> "30 000"). A plain space, not U+00A0: OpenMW's bitmap-font loader (references/openmw f4bec41, components/fontloader/fontloader.cpp:550) notes the no-break space is unavailable in the Morrowind .fnt fonts. Years, ids and script code untouched. DECISIONS entry pending (orchestrator). | 80 | 80 | 0 | 0 | this commit |
 | A29 | Audit T11: the Telvanni Sorcerer banner (Activator furn_bannerd_alchemy_V_TS) "Brujo Telvanni" -> "Hechicero Telvanni": Sorcerer is the class Hechicero, and brujo is the Mages Guild Warlock. | 1 | 1 | 0 | 0 | this commit |
 | A28 | Review R2-3 / audit T11: Clothing mage_ring and thief_ring "Anillo del mago/del ladrón" -> "Anillo de mago" / "Anillo de ladrón", the form of the ~27 prose and choice lines each and of the sibling "Anillo de luchador". | 2 | 2 | 0 | 0 | this commit |
