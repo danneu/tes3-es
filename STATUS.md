@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A26 | Review R2-3: Clothing "mantle of woe" "Manto de aflicción" -> "Manto de la tragedia", the form of the topic and the 6 prose lines (record follows the prose majority, as for the tanto). | 1 | 1 | 0 | 0 | this commit |
 | A25 | Review R2-5: quest name MG_WiseWoman (Bloodmoon and Tribunal copies) "Reunirse con una Mujer Sabia" -> "Reunirse con una mujer sabia" (sentence case, EN "a Wise Woman" is generic). IC12_dinner_not and MS_Bouncer_Galms index-0 entries checked: no clear error, unchanged. | 2 | 2 | 0 | 0 | this commit |
 | A24 | Review R2-5: three Tribunal topic ids take the sentence case of their quest names via rename_topic.py: "Plaga Carmesí" -> "Plaga carmesí", "Arena Robot" -> "Arena robot", "Venta de la Propiedad" -> "Venta de la propiedad" (links are case-insensitive; prose casing untouched, left for the casing pass). | 3 | 3 | 0 | 0 | this commit |
 | A23 | Review R2-2: Tribunal Hello Morag Tong greetings: "el/del Morag Tong" -> "la/de la Morag Tong" (9; feminine as in 279 other lines and DECISIONS); thrall ranks "Siervo/Siervo Blanco/Siervo Ciego" -> "esclavo/esclavo blanco/esclavo ciego" (the record ranks, DECISIONS 72(3)); Pensador, Asociado lower case. The three thrall lines now touch the Falura topic "esclavo"; rows added to topic-collisions-ok.tsv. | 10 | 10 | 0 | 0 | this commit |
