@@ -110,7 +110,7 @@ ignored `.envrc`, keep any private environment variables there, then run
     just glossary-candidates  # English names with more than one Spanish rendering
     nix develop -c just spell # hunspell es_ES report -> tmp/spell.tsv
     just variety              # peninsular usages report -> tmp/variety.tsv
-    nix develop -c just topic-collisions   # lines that accidentally hyperlink a topic
+    just topic-collisions     # lines that accidentally hyperlink a topic
     just links                # optional narrow diagnostic for an inverted-mark link
     just topic-graph          # links the Spanish misses or adds against the English -> tmp/topic-graph.tsv
     just topics               # the committed topic registry vs the records -> tmp/topics.tsv
@@ -229,10 +229,10 @@ English dialogue topic each Spanish one translates.
 | `coverage-keep.tsv` | side, type, id, field, note (`*` field) | a field `align` reports en-only/es-only that is not a real gap | `scripts/coverage.py` via `keeps.py` | `just coverage` (in `just lint`): `coverage: stale coverage-keep.tsv:<line> <key> <note>`; must be 0 en-only, 0 es-only, 0 stale |
 | `dupes-keep.tsv` | kind, topic, id, note (`*` id) | a duplicate Spanish line, or a renamed topic's live English twin, the owner accepted | `scripts/dupes.py` via `keeps.py` | `just dupes` (in `just lint`): `dupes: stale dupes-keep.tsv:<line> <key> <note>`; must be 0 line, 0 topic, 0 stale |
 | `link-keep.tsv` | id, topic, note | a dialogue line whose hidden link (an inverted `¿`/`¡`) the owner accepted | `scripts/link_marks.py` via `keeps.py` | `just links`, an optional narrow diagnostic now that `topic-graph` gates the resulting link behavior: `links: stale link-keep.tsv:<line> <key> <note>` |
-| `ratchet.tsv` | check, metric, value, note | the accepted baseline for a count that is not a gate yet (lint prose findings, variety hits with no usage left, topics warnings, unpaired topics) | `scripts/pass6/checks.py` via `keeps.py` | `just run-checks` / `sh scripts/pass6/checks.sh`: above the baseline is `ratchet: <check>.<metric> <value> > <baseline>`, below it is `... < <baseline>, lower it`, and a row whose metric the run did not produce is `ratchet: stale ratchet.tsv:<line> <key> <note>`. `just ratchet` rewrites the values |
+| `ratchet.tsv` | check, metric, value, note | the accepted baseline for a count that is not a gate yet (variety-keep rows with no usage left, topics warnings, same-speaker twin groups) | `scripts/pass6/checks.py` via `keeps.py` | `just run-checks` / `sh scripts/pass6/checks.sh`: above the baseline is `ratchet: <check>.<metric> <value> > <baseline>`, below it is `... < <baseline>, lower it`, and a row whose metric the run did not produce is `ratchet: stale ratchet.tsv:<line> <key> <note>`. `just ratchet` rewrites the values |
 | `spell-allow.txt` | `word  # reason` (case-insensitive, accent-sensitive), or `id:Type:id  # reason` to skip a record's spellcheck | a Spanish word hunspell es_ES does not know but is correct, or a record exempt from spellcheck | `scripts/spell.py`, and `scripts/pass6/spell_batch.py` for proposed text | `just spell` (inside `nix develop`): the word/record reappears in `tmp/spell.tsv`, `spell: N unknown words...` nonzero. Not a "never edit" list like spell-nofix.txt: no script refuses to rewrite a record for being listed here |
 | `spell-nofix.txt` | `Type:id  # reason` | a record with a deliberate misspelling | `scripts/spell.py` (skips its check) | listed records are never rewritten by `just replace` (`--exclude`), `scripts/glossary.py lint-fix`, `scripts/batch.py`, the book scripts, the case scripts or `scripts/prose_report.py`; a stale row (a fix already applied but still listed) silently keeps protecting a record that no longer needs it |
-| `topic-collisions-ok.tsv` | topic_es, id, note (`*` id) | a line that accidentally hyperlinks a Spanish topic id, accepted as harmless | `scripts/topic_graph.py` (gates `stray`) and `scripts/topic_collisions.py` (diagnostic, ungated) via `keeps.py` | `just topic-graph` (in `just lint`): stray must be 0, `topic-graph: stale topic-collisions-ok.tsv:<line> <key> <note>`; `nix develop -c just topic-collisions` reports its own stale count but does not fail |
+| `topic-collisions-ok.tsv` | topic_es, id, note (`*` id) | a line that accidentally hyperlinks a Spanish topic id, accepted as harmless | `scripts/topic_graph.py` (gates `stray`) and `scripts/topic_collisions.py` (diagnostic, ungated) via `keeps.py` | `just topic-graph` (in `just lint`): stray must be 0, `topic-graph: stale topic-collisions-ok.tsv:<line> <key> <note>`; `just topic-collisions` only reads it to skip accepted lines and never fails |
 | `topic-graph-keep.tsv` | topic_en, id, note (`*` id) | an English link the Spanish rightly drops | `scripts/topic_graph.py` via `keeps.py` | `just topic-graph` (in `just lint`): missing must be 0, `topic-graph: stale topic-graph-keep.tsv:<line> <key> <note>` |
 | `topics.tsv` | master, kind, topic_en, topic_es, note | the registry row pairing one English topic to its Spanish translation (not an exception) | `scripts/align.py` (`pair_topics` stage 0), `scripts/topics.py check` | `just topics` (in `just lint`): `topics: N problems (rows M) -> ...`, must be 0. Maintained by `python3 scripts/topics.py seed` and `scripts/rename_topic.py`, hand-edited only for rows the pairing cannot settle |
 | `variety-keep.txt` | `Type:id  # reason` | a record that deliberately keeps vosotros/vos (36 Lessons, Tribunal/Daedric speech, prophecies, quoted ancient books) | `scripts/variety.py` (skips it; also its own keep file) | `just variety`: a row with no peninsular usage left is reported but does not fail (`hits` must be 0). Listed records are never rewritten by `scripts/glossary.py lint-fix`, `scripts/batch.py`, the book scripts, the case scripts or `scripts/prose_report.py` (not by `just replace`, which only excludes spell-nofix.txt) |
@@ -284,10 +284,12 @@ vosotros rules are in `scripts/variety.py`, the word list and the keep file
 are in the exceptions table above. It only reports.
 
 `topic-collisions` reports dialogue lines that accidentally hyperlink a topic:
-the engine links a topic id wherever it occurs whole-word, case-insensitively,
-in a line whose speaker answers that topic, and a translated id can be an
-ordinary Spanish word ("Vas", a Dwemer ruin, is also the verb). Only
-single-word ids hunspell es_ES knows are checked, and only in lines whose
+the engine links a topic id wherever it starts a word, case-insensitively and
+with no end-of-word check, in a line whose speaker answers that topic. So a
+translated id can be an ordinary Spanish word ("Vas", a Dwemer ruin, is also
+the verb) or the start of one (`guar` in "guarnición", `Mara` in
+"maravilla"). Every topic id is checked, against the speaker filters and the
+cell filter as the engine applies them (TOOLING 231), and only in lines whose
 English does not already use the English id, so deliberate links stay quiet.
 Output: `tmp/topic-collisions.tsv`.
 
