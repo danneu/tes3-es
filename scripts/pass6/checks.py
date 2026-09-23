@@ -1,9 +1,8 @@
 """Run the required checks sequentially and retain source-bound evidence.
 
-Some of the counts a run records cannot be zero yet: `lint` prose findings,
-the `variety` rows that no longer excuse a hit, the `topics` heuristic
-warnings and the live Spanish topics the pairing leaves unplaced. They are
-not gates, so nothing stopped them from rising. `ratchet.tsv` at the root
+Some of the counts a run records cannot be zero yet: the `variety` rows
+that no longer excuse a hit, the `topics` heuristic warnings, the live
+Spanish topics the pairing leaves unplaced. They are not gates, so nothing stopped them from rising. `ratchet.tsv` at the root
 (check, metric, value, note) is the baseline for exactly the metrics it
 lists: a run above its value fails, and a run below it fails too, with
 `lower it`, so the file always states the truth and an improvement is a
@@ -204,8 +203,10 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         stale = one_count(r'^check: \d+ divergences, \d+ reserved-word misuses, '
                           r'\d+ allowed by term exceptions, (\d+) stale, '
                           r'\d+ non-enforcement$', stdout + '\n' + stderr)
+        # Prose findings are a gate like the name rows since L02 closed the
+        # last of them; the ratchet row that held them down is gone.
         return ({'name_issues': names, 'prose_issues': prose, 'stale': stale},
-                names == 0 and stale == 0)
+                names == 0 and prose == 0 and stale == 0)
     if name == 'topic-graph':
         found = re.search(r'^topic-graph: (\d+) missing, (\d+) stray, (\d+) stale '
                           r'\(\d+ kept\) -> .+$', stdout + '\n' + stderr, re.MULTILINE)

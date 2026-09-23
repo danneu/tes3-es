@@ -104,16 +104,20 @@ class ChecksTests(unittest.TestCase):
                 self.assertEqual(row['exit_code'], 0)
                 self.assertFalse(row['passed'])
 
-    def test_prose_findings_are_visible_but_rank_issues_block(self) -> None:
+    def test_prose_and_rank_findings_both_block(self) -> None:
         self.outputs['lint'] = json.dumps({'findings': [
             {'status': 'divergence', 'row': {'field': 'text'}}]})
         receipt, status = self.run_checks()
-        self.assertTrue(status['passed'])
+        self.assertFalse(status['passed'])
         self.assertEqual(receipt['checks'][0]['metrics']['prose_issues'], 1)
         self.out = self.root / 'rank'
         self.outputs['lint'] = json.dumps({'findings': [
             {'status': 'non-enforcement', 'row': {'field': 'rank_names[0]'}}]})
         self.assertFalse(self.run_checks()[1]['passed'])
+        self.out = self.root / 'allowed'
+        self.outputs['lint'] = json.dumps({'findings': [
+            {'status': 'allowed', 'row': {'field': 'text'}}]})
+        self.assertTrue(self.run_checks()[1]['passed'])
 
     def test_missing_malformed_and_duplicate_summaries_fail(self) -> None:
         for n, text in enumerate(['', 'typecheck: unknown',
