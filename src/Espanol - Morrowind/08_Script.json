@@ -1842,7 +1842,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYlQUA5AncAAAABgEBHSBYzRAgZBFIUl9Db3dhcmREaXNncmFjZSA8IDEwJAEJAQYBBh4+PSA3MAYBAwkgWB8QID09IDEGAQEJIFjcMNsQCQEJAQUfIFgSESBjF1ZpdmVjLCBGb3NvIGRlbCBDb2xpc2VvAPDMEEYA//8FAUcKRHVlbEFjdGl2ZQIgMAwBDXJvdGhpcyBuZXRoYW4aEAkBCQEBAQYAFuMRBosSgyRhdjCvUbQoPQ==",
-    "text": "Begin brerasScript\r\n\r\nif ( GetJournalIndex HR_CowardDisgrace < 10 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex HR_CowardDisgrace >= 70 )\r\n\tif ( CellChanged == 1 )\r\n\t\tif ( GetDisabled == 0 )\r\n\t\t\tDisable\r\n\t\tendif\r\n\tendif\r\n\tReturn\r\nendif\r\n\r\nif ( GetPCCell \"Vivec, Coliseo, Foso\" )\r\n\tif ( OnDeath == 1 )\r\n\t\tJournal HR_CowardDisgrace 70\r\n\t\tSet DuelActive to 0\r\n\t\t\"Rothis Nethan\"->StopCombat\r\n\tendif\r\nendif\r\n\r\nEnd"
+    "text": "Begin brerasScript\r\n\r\nif ( GetJournalIndex HR_CowardDisgrace < 10 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex HR_CowardDisgrace >= 70 )\r\n\tif ( CellChanged == 1 )\r\n\t\tif ( GetDisabled == 0 )\r\n\t\t\tDisable\r\n\t\tendif\r\n\tendif\r\n\tReturn\r\nendif\r\n\r\nif ( GetPCCell \"Vivec, Coliseo\" )\r\n\tif ( OnDeath == 1 )\r\n\t\tJournal HR_CowardDisgrace 70\r\n\t\tSet DuelActive to 0\r\n\t\t\"Rothis Nethan\"->StopCombat\r\n\tendif\r\nendif\r\n\r\nEnd"
   },
   {
     "type": "Script",
@@ -2502,7 +2502,7 @@
     },
     "variables": "KLUv/QBYWQAABwAAAG5vTG9yZQA=",
     "bytecode": "KLUv/QBYhQcAwk41M3Br0gFWRJV/AcP//6+i1p9Ai+TUrBMhs0lIzs1FVfbMGaOdz+p05efTw27He4XZ8DeSdrbX681wtPY2mt8HPOZ16mQYJTuTpDOrkk4XlPknEl+B7KDDL38a8Qtg530GlaLSeqU6maQVAxaAh6TnyqoMJjE2kwgHjIw0zuv4eDOf1iIJbLiU8AiKn0xZL2xqjknrs07OGSrpuSgKqkeUeAUCr/eBwJD4tZ3lkvSHEL8SO/hwCXPg7LxegJZfLiuKWtRrY1EqY2qmCYnI+vOIr9iuNUMECAAZTxJhzyMMloxhEQQhSZgdzGsULUoP",
-    "text": "Begin rothisScript\r\n\r\nshort noLore\r\n\r\nif ( GetJournalIndex HR_CowardDisgrace < 10 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex HR_CowardDisgrace >= 70 )\r\n\tif ( CellChanged == 1 )\r\n\t\tif ( GetDisabled == 0 )\r\n\t\t\tDisable\r\n\t\tendif\r\n\tendif\r\n\treturn\r\nendif\r\n\r\nif ( GetPCCell \"Vivec, Coliseo, Foso\" == 1 )\r\n\r\n\tif ( GetFlee != 30 )\r\n\t\tSetFlee 30\r\n\tendif\r\n\r\n\tif ( OnDeath == 1 )\r\n\t\tJournal HR_CowardDisgrace 70\r\n\t\tSet DuelActive to 0\r\n\t\t\"Brethas Deras\"->StopCombat\r\n\tendif\r\n\r\n\tif ( GetHealth < 40 )\r\n\t\tif ( GetItemCount \"p_restore_health_s\" > 0 )\r\n\t\t\tRemoveItem \"p_restore_health_s\" 1\r\n\t\t\tModHealth 20\r\n\t\tendif\r\n\tendif\r\n\r\nendif\r\n\r\nEnd"
+    "text": "Begin rothisScript\r\n\r\nshort noLore\r\n\r\nif ( GetJournalIndex HR_CowardDisgrace < 10 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex HR_CowardDisgrace >= 70 )\r\n\tif ( CellChanged == 1 )\r\n\t\tif ( GetDisabled == 0 )\r\n\t\t\tDisable\r\n\t\tendif\r\n\tendif\r\n\treturn\r\nendif\r\n\r\nif ( GetPCCell \"Vivec, Coliseo\" == 1 )\r\n\r\n\tif ( GetFlee != 30 )\r\n\t\tSetFlee 30\r\n\tendif\r\n\r\n\tif ( OnDeath == 1 )\r\n\t\tJournal HR_CowardDisgrace 70\r\n\t\tSet DuelActive to 0\r\n\t\t\"Brethas Deras\"->StopCombat\r\n\tendif\r\n\r\n\tif ( GetHealth < 40 )\r\n\t\tif ( GetItemCount \"p_restore_health_s\" > 0 )\r\n\t\t\tRemoveItem \"p_restore_health_s\" 1\r\n\t\t\tModHealth 20\r\n\t\tendif\r\n\tendif\r\n\r\nendif\r\n\r\nEnd"
   },
   {
     "type": "Script",
@@ -3132,7 +3132,7 @@
     },
     "variables": "KLUv/QBYkQAADgAAAGRvT25jZQBub2xvcmUA",
     "bytecode": "KLUv/QBY3QQAooggKKA5Yw//b3IGAADATpsAWbK0KXZH4lS12kxHxuU6F+a2S2STsO1IkgG237Y5CS2/U2JRAoiR3jhfO9EbOzBT/QGmRrGLUWfmCEyHHuPtvLTaxuuUt9c+nrimRiGF6wSo+iFSfHHKxK41kZVmU2SiBvLwUt1gP35GSI/xzvfPfpxzlQcAFmtsYVp2lPEeWtEzqjn13hRXQQE=",
-    "text": "Begin treboniusScript\r\n\r\n;if you're both in the Arena\r\n;and if the guildmaster quest is active...\r\n;sets a journal and raises the player's rank\r\n;when trebonius dies.\r\n\r\nshort doOnce\r\nshort nolore\r\n\r\nif ( doOnce == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex MG_Guildmaster < 50 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetPCCell \"Vivec, Coliseo, Foso\" == 0 )\r\n\tReturn\r\nendif\r\n\r\nif ( duelActive == 0 )\r\n\tReturn\r\nendif\r\n\r\nif ( OnDeath == 1 )\r\n\tSet DuelActive to 0\r\n\tSet doOnce to 1\r\n\tPCRaiseRank \"Mages Guild\"\r\n\tPCRaiseRank \"Mages Guild\"\r\n\tJournal MG_Guildmaster 100\r\nendif\r\n\r\nEnd\r\n"
+    "text": "Begin treboniusScript\r\n\r\n;if you're both in the Arena\r\n;and if the guildmaster quest is active...\r\n;sets a journal and raises the player's rank\r\n;when trebonius dies.\r\n\r\nshort doOnce\r\nshort nolore\r\n\r\nif ( doOnce == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex MG_Guildmaster < 50 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetPCCell \"Vivec, Coliseo\" == 0 )\r\n\tReturn\r\nendif\r\n\r\nif ( duelActive == 0 )\r\n\tReturn\r\nendif\r\n\r\nif ( OnDeath == 1 )\r\n\tSet DuelActive to 0\r\n\tSet doOnce to 1\r\n\tPCRaiseRank \"Mages Guild\"\r\n\tPCRaiseRank \"Mages Guild\"\r\n\tJournal MG_Guildmaster 100\r\nendif\r\n\r\nEnd\r\n"
   },
   {
     "type": "Script",
