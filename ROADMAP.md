@@ -269,3 +269,19 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       (13 terms added for the hand-applied and skipped names, entries 153 and 158
       included; 7 common-word names recorded in the entry, 5 frozen behind
       their `.legacy` terms; DECISIONS 159)
+
+## Deferred
+
+- [ ] Split lines that gender the player by player sex (DECISIONS 243): a
+      female DialogueInfo with the PcSex filter placed right before each
+      masculine line, a pair list, and a lint so one half of a pair cannot
+      change without the other. Research and design:
+      `scratch/20260923-t58-gender-research.md`, candidates from
+      `scratch/20260923-t58-candidates.py` (about 2300 lines). Before
+      starting, solve the lost topic link: the feminine word often no
+      longer contains the topic id ("forastera" vs the topic "forastero",
+      459 lines; "mi amigo", "eres el Elegido", "ser curado"), so the
+      female line would lose its clickable link. Journals, script
+      MessageBoxes and game settings cannot be split and need another
+      answer. The female version says "señora"/"hermana" where the English
+      says "sir"/"brother" to either sex (owner, 2026-09-23).
