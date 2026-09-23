@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A13 | Owner decision 2026-09-23 (6): spell-nofix.txt drops DialogueInfo:32065163782607818 (no misspelled word; spell still 0 unknown); 27 rows remain. | 0 | 0 | 0 | 0 | this commit |
 | A12 | Owner decision 2026-09-23 (2): Birthsign Trollkin (The Lord) "El Lord" -> "El Señor" in name and description, and the 4 mentions of the sign in bk_firmament ("el Corcel y el Señor", heading "El Señor", "La Estación del Señor", "signo del Señor"). Other "Lord" uses (Lord Loco, Dagoth Ur) are titles, untouched. DECISIONS entry pending (orchestrator). | 2 | 2 | 0 | 0 | this commit |
 | A11 | Owner decision 2026-09-23 (1): Vivec signs follow their cells (DECISIONS 14): Ex_V_sign_fq_01 "Barrio extranjero" -> "Cuartel Extranjero", Ex_V_sign_hallj_01 "Sala de justicia" -> "Sala de la Justicia", Ex_V_sign_hallw_01 "Sala de sabiduría" -> "Sala de la Sabiduría". DECISIONS entry pending (orchestrator). | 3 | 3 | 0 | 0 | this commit |
 | A10 | Audit 2026-09-23 class 2(8): punctuation/accent-only twin groups aligned to the correct twin (qué, dónde, cómo, cuál, ¡ ! marks, vocative commas, medio muerto, doubled space, stray commas, "?."). 17 groups; skipped: bk_letterfromllaalam copies (book), Caramillo Dorado (epithet casing, owner call), Tos (a DECISIONS 194(1) sound, not punctuation). | 29 | 29 | 0 | 0 | this commit |
@@ -188,7 +189,9 @@ row can stop excusing a hit and still be earning its place:
 - `spell-nofix.txt`: closed. The 16 rows counted as no longer needed were
   stale only because `spell-allow.txt` also carried their misspellings;
   after the allow-list sweep (261fcea4) the nofix rows are again the only
-  thing keeping those records quiet, so all 28 rows stay.
+  thing keeping those records quiet, so all 28 rows stayed. Owner
+  2026-09-23: the row for DialogueInfo:32065163782607818 (no misspelled
+  word) is dropped; 30296141122756419159 stays. 27 rows.
 
 Noted, not a call: nothing in the release sets `preferred locales`, so a
 player installing it picks "español" once from the Language dropdown, which
