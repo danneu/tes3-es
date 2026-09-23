@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A08 | Audit 2026-09-23 class 2: DECISIONS 132(2) regression. Carnius Magius's "Very well. Here you are." reads "Muy bien. Aquí tienes." in all 17 twins again (10 "De acuerdo" lines). The Stalhrim smiths' "De acuerdo" twins are other speakers and were left. | 10 | 10 | 0 | 0 | this commit |
 | A07 | Audit 2026-09-23 class 2: DECISIONS 194(2) regression. The Bloodmoon Nord sneeze "Ah... ah... AH... CHOOOO!" is "¡Ah... ah... AH... ACHÍS!" again in the 5 Idle twins that read CHIIIIS or CHHHÍSSSS (voice clips stale). | 5 | 5 | 0 | 0 | this commit |
 | A06 | Audit 2026-09-23 class 2: A1_11_ZainsubaniInformant journal 2922011857243218023 "el cantinero" -> "la cantinera" (Boderi Farano is female; matches its ZainsubaniGift twin). | 1 | 1 | 0 | 0 | this commit |
 | A05 | Audit 2026-09-23 class 3: Creature draugr_valbrandr name "Valbrandr draugr" -> "Draugr de Valbrandr", the form the topic and all 11 prose mentions use. | 1 | 1 | 0 | 0 | this commit |
