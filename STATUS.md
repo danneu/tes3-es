@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A105 | T59 lead 11b and T29. Tiber Septim's byname (DECISIONS 244): English "Tiber Septim, Talos, the Dragonborn" in all 7 lines that say it (Tiber Septim 15428152652162430120 and its 5 twins; Culto de Talos 67035492232113243), a title each time: "el nacido de Dragón" -> "el Nacido de Dragón". No term or earlier decision covered it. Left for the book queue: bk_varietiesoffaithintheempire renders the same English "el Hijo del Dragón", and the Lost Prophecy's descriptive "un nacido de Dragón" (book and its dialogue quote 1900326399200225427) stays as it is. Lead 11a ("Escuela de X" casing): no rule in DECISIONS, GUIDELINES, terms or proper-nouns, so it goes to the owner. T29: the book-queue notes under Remaining units gain the R3 sample's book meaning errors, the book copies that differ, and the book uses of this run's and A103's epithets; no book edited. | 7 | 7 | 0 | 0 | this commit |
 | A104 | T59 4-6, 8-10 (review R16 of writer 12): race, class and skill descriptions and one Quinta prueba line, each checked against the English. Race Redguard "les hacen más aptos" -> "los hacen" (DECISIONS 47); Race Imperial "y haber erigido el monumento" -> "y erigir el monumento" ("have enabled them to subdue ... and to have erected"); Race Argonian restores the English life-phase idea ("The female life-phase is highly intelligent... The more aggressive male phase has the traits of the hunter"): "Las féminas son muy inteligentes... Los machos, más agresivos, poseen" -> "En su fase femenina son muy inteligentes y tienen un don especial para las artes mágicas. La fase masculina, más agresiva, posee los rasgos del cazador"; Class Crusader "una buena causa que le inspire" -> "lo inspire"; Skill Illusion "y vuelven invisible" -> "y vuelven invisible al sujeto" ("and render invisible", object implied); Quinta prueba 243942581231727101 "alguien que obra milagros" -> "obre" ("one who performs miracles", a nonspecific person). | 6 | 6 | 0 | 0 | this commit |
 | A103 | T59 1-3, 7 (review R16 of writer 12, DECISIONS 244): god epithets in the Nine Divines and Tribunal topic lines. Kynareth (6 lines, 279241671204724848 and twins): "A Kynareth, patrón de marineros" -> "patrona" (English "Patron of sailors and travelers"; a goddess); the id "patrón" (topic "patron", Aryon's sponsorship) no longer matches, so 6 topic-graph-keep.tsv rows record the English accident in the shape of the existing "patron saint/deity" rows. Zenithar (6 lines, 7797188573262924269 and twins): "Dios Mercader" -> "dios mercader" (English "Trader God", descriptive apposition); the tables/proper-nouns.tsv row "Dios Mercader" is removed: its seventh use is the list in bk_varietiesoffaithintheempire, "(Dios del Trabajo y el Comercio, Dios Mercader)", also descriptive, left for the book queue. Almalexia (23400124302873729725, 291698767214291631, 30950265203270317142, 1007510872923210445): "La bendita Almalexia, la guardiana, es una de" -> "La bendita Almalexia la Guardiana es una de" (English "Blessed Almalexia the Warden", a byname like "Sotha Sil el Mago"; lint needs no proper-nouns row). Dibella: the two twins at 3361_Dibella.json:124/:148 now say "a los artistas y a la estética" like the other four. topic-graph 0/0/0. | 22 | 22 | 0 | 0 | this commit |
 | A102 | T7 (DECISIONS draft with T6 in scratch/20260923-writer13-decisions.md): the passive topic ids A91 kept, each checked against its whole quest. Renamed with rename_topic.py: "esposo fue asesinado" -> "asesinato de mi esposo" (English "husband was murdered", IL_WidowLand): escritura 1512523839214441360 "El asesinato de mi esposo lo cometió un legionario, y ahora vienes a pedir sus tierras." and the topic's own 1290410833307288630 "Si tienes pruebas del asesinato de mi esposo, llévaselas a Darius..."; "sido infectado" -> "infectado" (English "been infected", Korst Wind-Eye): proteger a esta gente 1344232174148537055 "Tú, mi amigo, estás infectado.", Greeting 1 6991202761063622152 "tras quedar infectado", 4255228791889067 "Hace demasiado tiempo que estás infectado", 5459204642516532497 and Hello 3099267392146519194 "Sé que estos hombres lobo te dejaron infectado.", journal BM_WolfGiver 7404276241971531241 "¡El inocente vive de nuevo, infectado con mi licantropía!". Kept, with reasons in the draft: "fui expulsado" (idiomatic first-person Spanish, Aesliip's lines read naturally) and "secuestrada por cultistas" (the Spanish quest name; Sason's 13612846372145457 "¡Mi esposa ha sido secuestrada por cultistas!" is the ordinary Spanish exclamation). topic-graph 0/0/0. | 8 | 8 | 0 | 0 | this commit |
@@ -247,6 +248,38 @@ RAE split of run A95 (descriptive apposition lower case, bynames capital);
 the books still capitalize descriptive ones, most in
 bk_varietiesoffaithintheempire ("Dibella (Diosa de la Belleza)", "Dios de la
 Sabiduría y la Lógica") and bk_manyfacesmissinggod.
+The same book's list also reads "Zenithar (Dios del Trabajo y el
+Comercio, Dios Mercader)" (both descriptive; the proper-nouns row went in
+A103) and "Tiber Septim (Talos, el Hijo del Dragón)", where the dialogue
+says "el Nacido de Dragón" for the same English "the Dragonborn" (A105):
+one rendering for both. bk_thelostprophecy's "Sino un nacido de Dragón y
+marcado por la estrella" ("But Dragon-born and far-star-marked") is quoted
+verbatim by La Profecía Perdida 1900326399200225427, so the two change
+together.
+
+Book meaning errors seen in review R3's sample (T29; the English settles
+each, fix when the unit comes up): bk_briefhistoryempire4 "habían
+cuestionado lo incuestionable" for "had raged unchallenged";
+bookskill_blunt weapon4 "y parece que consume demasiado tiempo" for "and
+looks that linger too long" (miradas); bk_houseoftroubles_o "es el
+causante de la confrontación entre las facciones dunmer" for "he is called
+upon by one Dunmer faction against another", and "pueden confirmarlos como
+útiles aliados" for "might prove as useful allies"; bookskill_speechcraft2
+"una llamada de atención" (a rebuke) for "a call to action", and "Es
+popularmente conocido" for "is popularly believed"; bk_great_houses
+"tabernas y puestos de artesanía" for "tradehouses and craft guilds";
+bookskill_medium armor5 "visión infrarroja" for "red sight";
+bookskill_mercantile2 "Uriel, dándose cuenta" for "Uriel, on cue";
+bk_shalitjournal_deal "lugareños curiosos" for "meddlesome folk";
+bookskill_speechcraft5 "Por la palabra sugiero la muerte" for "By the word
+I mean the dead" (a variety-keep record: by hand). Book copies that differ
+(audit 2026-09-23 class 2, example 10): sc_icarianflight and sc_savagetyranny
+(same English heading, "DESDE LA TIERRA HASTA EL AIRE...Y VOLVER." against
+"DE LA TIERRA AL ÉTER... Y DE REGRESO."), bk_briefhistoryofwood/_01,
+bookskill_destruction5/_open, bk_corpsepreperation1_c/_o,
+bk_briefhistoryempire2/_oh, bk_bartendersguide/_01 and
+bk_aedra_tarer_unique/bk_aedraanddaedra: when a unit is reviewed, its copy
+takes the reviewed text.
 
 ## Deferred items
 
