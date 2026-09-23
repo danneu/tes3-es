@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A29 | Audit T11: the Telvanni Sorcerer banner (Activator furn_bannerd_alchemy_V_TS) "Brujo Telvanni" -> "Hechicero Telvanni": Sorcerer is the class Hechicero, and brujo is the Mages Guild Warlock. | 1 | 1 | 0 | 0 | this commit |
 | A28 | Review R2-3 / audit T11: Clothing mage_ring and thief_ring "Anillo del mago/del ladrón" -> "Anillo de mago" / "Anillo de ladrón", the form of the ~27 prose and choice lines each and of the sibling "Anillo de luchador". | 2 | 2 | 0 | 0 | this commit |
 | A27 | Review R2-3: Alchemy pyroil_tar_unique "Alquitrán Pyroil" -> "Alquitrán de Pyroil", the form of the 8 prose mentions (19 chars). | 1 | 1 | 0 | 0 | this commit |
 | A26 | Review R2-3: Clothing "mantle of woe" "Manto de aflicción" -> "Manto de la tragedia", the form of the topic and the 6 prose lines (record follows the prose majority, as for the tanto). | 1 | 1 | 0 | 0 | this commit |
