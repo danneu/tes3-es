@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A16 | Review R1-A: Book bk_BriefHistoryEmpire1_oh lacked its first 3340 characters; its English matches bk_BriefHistoryEmpire1 except the quote glyphs, so it takes that book's full Spanish text. | 1 | 1 | 0 | 0 | this commit |
 | A15 | Review R2-4: script strings: opening ¿ (hircine2Script 4 questions, hircineringScript, powerboxScript); sólo -> solo (WolfDoorScript, hircine1Script 3, DaedraMehrunes, vampdreamScript, playScript "solo estoy yo", Sotha_Alma "un solo dios"); mi -> mí as pronoun (Sotha_Alma 4, DaedraMehrunes 1), "Ni tu" -> "Ni tú"; playScript "??" -> "?"; WereChangeScript "te han dado"; WolfDoorScript "El Túmulo de Hrothmund estará". | 9 | 9 | 0 | 0 | this commit |
 | A14 | Review R1-D: doubled words removed: "docenas de de golpes" (bookskill_heavy armor4), "el el Collage" -> "es el Collage" per EN "is the" (bookskill_long blade5, variety-keep, hand edit), "sus sus" (bookskill_marksman5), "por la la altura" (MagicEffect sundamage). | 4 | 4 | 0 | 0 | this commit |
 | A13 | Owner decision 2026-09-23 (6): spell-nofix.txt drops DialogueInfo:32065163782607818 (no misspelled word; spell still 0 unknown); 27 rows remain. | 0 | 0 | 0 | 0 | this commit |
