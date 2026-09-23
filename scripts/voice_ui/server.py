@@ -26,7 +26,7 @@ else:
 
 HOST: str = "127.0.0.1"
 PORT: int = 8765
-DEFAULT_MW_DATA: str = "/Users/dan/Documents/ThElderScr3IIMoMorrowindGOTYGOG/Data Files"
+DEFAULT_MW_DATA: str = "/Users/dan/Documents/morrowind-goty/Data Files"
 JOB_WORKERS: int = 3
 MAX_SAMPLE_FILES: int = 25
 MAX_SAMPLE_SECONDS: float = 600.0

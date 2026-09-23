@@ -91,7 +91,7 @@ find phrase:
     grep -rn --include='*.json' -i -- "{{phrase}}" src
 
 # Directory holding the English Morrowind.esm / Tribunal.esm / Bloodmoon.esm
-export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/ThElderScr3IIMoMorrowindGOTYGOG/Data Files")
+export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/morrowind-goty/Data Files")
 
 # Regenerate README voice-porting progress from the English and Spanish audio.
 voice-progress:
