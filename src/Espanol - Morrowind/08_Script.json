@@ -882,7 +882,7 @@
     },
     "variables": "KLUv/QBYSQAABQAAAGRvbmUA",
     "bytecode": "KLUv/QBY5QYA4k0wL4Cp6fMCZoTFxEiMxIERqG0rmtyd2jbSGqFULoJxjoGefcRGBIB7GowIOCGbwUjumZADsOwMeGyEKz2Oev9a//rGt04j3FbRX9z1byXeoFKbnlU5js7vVqXBeF1bJddosQ9Xy/Wt8DF1dhy995d2uGBTpHKPhcdnKcRhBCXq5ihM4WgYSFCtiYpNYYUA38mAXpDJwL3UUjE5oPCH4VTkSScXw9g7mYhIHOkOBnRHQoMAYtnZJALkz3Pn0JtMhrE8CAkAVTPgg7MvLWEolAup6yAvsAaQIwmTCQ==",
-    "text": "Begin DagothTaunt_7\r\n\r\nshort done\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( done == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetStandingPC == 0 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex C3_DestroyDagoth >= 50 )\r\n\treturn\r\nendif\r\n\r\nif ( Player->GetItemCount \"wraithguard\" == 0 )\r\n\t;don't play if player doesn't have tools\r\n\treturn\r\nendif\r\n\r\nPlayer->Say  \"vo\\misc\\Dagoth Ur Taunt 7.mp3\" \"¿Así es como honras a la Sexta Casa y a la tribu no compungida? Ven a mí abiertamente y sin esconderte.\"\r\nset done to 1\r\n\r\nEnd\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+    "text": "Begin DagothTaunt_7\r\n\r\nshort done\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( done == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetStandingPC == 0 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex C3_DestroyDagoth >= 50 )\r\n\treturn\r\nendif\r\n\r\nif ( Player->GetItemCount \"wraithguard\" == 0 )\r\n\t;don't play if player doesn't have tools\r\n\treturn\r\nendif\r\n\r\nPlayer->Say  \"vo\\misc\\Dagoth Ur Taunt 7.mp3\" \"¿Así es como honras a la Sexta Casa y a la tribu no llorada? Ven a mí abiertamente y sin esconderte.\"\r\nset done to 1\r\n\r\nEnd\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
   },
   {
     "type": "Script",
