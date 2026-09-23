@@ -10,8 +10,8 @@ import twin_drift  # noqa: E402
 HEADER = "type\tid\tfield\ten\tes\tmatch\ttopic\tlayer\tscope\ten_sources\tes_sources\n"
 
 
-def row(iid: str, en: str, es: str) -> str:
-    return f"DialogueInfo\t{iid}\ttext\t{en}\t{es}\tid\tt\tcore\tcore\t\t\n"
+def row(iid: str, en: str, es: str, topic: str = "t") -> str:
+    return f"DialogueInfo\t{iid}\ttext\t{en}\t{es}\tid\t{topic}\tcore\tcore\t\t\n"
 
 
 class TwinDriftTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class TwinDriftTests(unittest.TestCase):
                                          encoding="utf-8") as f:
             f.write(HEADER + "".join(rows))
         self.addCleanup(os.unlink, f.name)
-        return twin_drift.groups(f.name, who)
+        return twin_drift.groups(f.name, who, {"hello", "hit"})
 
     def test_one_speaker_two_wordings_is_one_group(self) -> None:
         found = self.groups([
@@ -41,12 +41,33 @@ class TwinDriftTests(unittest.TestCase):
 
     def test_barks_and_gender_variants_are_deliberate(self) -> None:
         found = self.groups([
-            row("1", "Groan.", "¡Nnngh!"),
-            row("2", "Groan.", "¡Ugh!"),
+            row("1", "Groan.", "¡Nnngh!", "Hit"),
+            row("2", "Groan.", "¡Ugh!", "Hello"),
             row("3", "You look tired, friend.", "Pareces cansado, amigo."),
             row("4", "You look tired, friend.", "Pareces cansada, amiga."),
         ], {"1": "x", "2": "x", "3": "x", "4": "x"})
         self.assertEqual(found, [])
+
+    def test_short_answer_outside_a_voice_topic_counts(self) -> None:
+        found = self.groups([
+            row("1", "Very well.", "Muy bien."),
+            row("2", "Very well.", "De acuerdo."),
+        ], {"1": "x", "2": "x"})
+        self.assertEqual(len(found), 1)
+
+    def test_short_line_said_in_a_voice_and_a_spoken_topic_counts(self) -> None:
+        found = self.groups([
+            row("1", "Very well.", "Muy bien.", "Hello"),
+            row("2", "Very well.", "De acuerdo."),
+        ], {"1": "x", "2": "x"})
+        self.assertEqual(len(found), 1)
+
+    def test_tu_against_usted_is_not_a_gender_variant(self) -> None:
+        found = self.groups([
+            row("1", "Very well. Carry on.", "Muy bien. Continúa."),
+            row("2", "Very well. Carry on.", "Muy bien. Continúe."),
+        ], {"1": "x", "2": "x"})
+        self.assertEqual(len(found), 1)
 
     def test_accent_slips_count(self) -> None:
         found = self.groups([

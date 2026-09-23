@@ -20,12 +20,14 @@ differently is not drift a player compares.
 Two kinds of difference are deliberate and are not counted, following the
 audit's classification:
 
-  * barks (DECISIONS 194(1)): an English line of at most 16 characters and
-    two words with no `%` variable, such as "Groan." or "Hmph!". Sounds
-    are varied across sibling records on purpose.
+  * barks (DECISIONS 194(1)): in a Voice topic only, an English line of at
+    most 16 characters and two words with no `%` variable, such as "Groan."
+    or "Hmph!". Sounds are varied across sibling records on purpose; a
+    short answer in a spoken topic ("Very well.") is not a bark.
   * gender agreement: variants that differ only in gendered endings or
     articles (o/a, os/as, el/la, un/una ...), which follow a sex or item
-    filter rather than a choice of wording.
+    filter rather than a choice of wording. Only o/a endings are stems, so
+    tú against usted ("continúa"/"continúe") still counts.
 
 Output (TSV, --out): speaker, en, variants (" || "-joined), ids.
 Summary on stderr, so the check runner can ratchet it:
@@ -60,13 +62,19 @@ def fold(text: str) -> str:
     return re.sub(r"[^\w]+", " ", text.casefold()).strip()
 
 
-def is_bark(en: str) -> bool:
-    """A short sound line whose Spanish is varied on purpose (DECISIONS 194(1))."""
-    return len(en) <= 16 and len(en.split()) <= 2 and "%" not in en
+def is_bark(en: str, voice: bool) -> bool:
+    """A short sound line whose Spanish is varied on purpose (DECISIONS 194(1)).
+
+    Only a Voice topic has barks; a short line of a spoken topic ("Very
+    well.") is an answer and must read the same every time.
+    """
+    return voice and len(en) <= 16 and len(en.split()) <= 2 and "%" not in en
 
 
 def stem(word: str) -> str:
-    return re.sub(r"(os|as|o|a|e|es)$", "", word)
+    """The word without a gendered ending. Only o/a and os/as: stripping -e
+    too would make "continúa" and "continúe" (tú and usted) one word."""
+    return re.sub(r"(os|as|o|a)$", "", word)
 
 
 def gender_only(a: str, b: str) -> bool:
@@ -78,9 +86,9 @@ def gender_only(a: str, b: str) -> bool:
                for x, y in zip(ta, tb))
 
 
-def deliberate(en: str, variants: list[str]) -> bool:
+def deliberate(en: str, variants: list[str], voice: bool) -> bool:
     """Whether a group's differences are the kinds the docstring exempts."""
-    if is_bark(en):
+    if is_bark(en, voice):
         return True
     return all(gender_only(variants[0], v) for v in variants[1:])
 
@@ -96,13 +104,30 @@ def speakers(src_dirs: list[str]) -> dict[str, str]:
     return out
 
 
+def voice_topics(src_dirs: list[str]) -> set[str]:
+    """Lower-cased ids of the Dialogue records of type Voice."""
+    out: set[str] = set()
+    for records in align.src_files(src_dirs):
+        for rec in records:
+            if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Voice":
+                out.add(str(rec.get("id") or "").lower())
+    return out
+
+
 Group = tuple[str, str, dict[str, list[str]]]
 
 
-def groups(aligned: str, who: dict[str, str]) -> list[Group]:
-    """(speaker, English, {Spanish: [ids]}) for every drifting group."""
+def groups(aligned: str, who: dict[str, str],
+           voices: set[str] | None = None) -> list[Group]:
+    """(speaker, English, {Spanish: [ids]}) for every drifting group.
+
+    `voices` holds the lower-cased Voice topic ids, whose short lines are
+    barks; a group is a bark group when every one of its lines is voiced.
+    """
+    voices = voices or set()
     table: dict[tuple[str, str], dict[str, list[str]]] = defaultdict(
         lambda: defaultdict(list))
+    spoken: set[tuple[str, str]] = set()
     for row in read_aligned(aligned, core_only=True):
         if row["type"] != "DialogueInfo" or row["field"] != "text":
             continue
@@ -110,12 +135,15 @@ def groups(aligned: str, who: dict[str, str]) -> list[Group]:
         speaker = who.get(row["id"].lower(), "")
         if not en or not es or not speaker:
             continue
+        if row["topic"].lower() not in voices:
+            spoken.add((speaker, en))
         ids = table[(speaker, en)][es]
         if row["id"] not in ids:
             ids.append(row["id"])
     found: list[Group] = []
     for (speaker, en), variants in table.items():
-        if len(variants) > 1 and not deliberate(en, list(variants)):
+        voice = (speaker, en) not in spoken
+        if len(variants) > 1 and not deliberate(en, list(variants), voice):
             found.append((speaker, en, dict(variants)))
     found.sort(key=lambda g: (g[0], g[1]))
     return found
@@ -128,7 +156,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("src", nargs="+")
     parser.add_argument("--out", default=DEF_OUT)
     args = parser.parse_args(argv[1:])
-    found = groups(args.aligned, speakers(args.src))
+    found = groups(args.aligned, speakers(args.src), voice_topics(args.src))
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write("speaker\ten\tvariants\tids\n")

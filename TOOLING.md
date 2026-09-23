@@ -1327,3 +1327,11 @@ Decision: with the method of scratch/20260923-audit-parts/8_allow.py, spell-allo
 Kept on purpose: the 10 variety-keep rows (owner call 2026-09-11, entry 181(3)) and the 5 `record` rows of case-exceptions.tsv, protection notes with no reader.
 
 Consequences: `just spell` stays at 0. STATUS run A64.
+
+## 234. twin_drift.py: barks only in Voice topics, gender stems only o/a (2026-09-23)
+
+Context: R10 found two exemptions wider than DECISIONS 194(1) and the gender rule meant. `is_bark` excused any English line of at most 16 characters and two words, so a short answer in a spoken topic ("Very well.") said two ways was never counted. `stem` also stripped -e and -es, so "continúa" against "continúe" (tú against usted) passed as a gender variant.
+
+Decision: (1) A group is a bark group only when every one of its lines sits in a Dialogue record of type Voice (`voice_topics`); one spoken-topic line makes the whole group count. (2) A gender stem strips only o, a, os and as. "señores" against "señoras" now counts too; that pair is rare and is accepted as drift to read rather than a hole for tú/usted. Tests in tests/test_twin_drift.py.
+
+Consequences: the ratchet rises from 121 to 122 groups. The one new group is Holmar's "Wha?" (26 lines, "¿Qué?" against "¿Eh?"), outside a Voice topic; it goes to the twin sweep (T8). STATUS run A74.
