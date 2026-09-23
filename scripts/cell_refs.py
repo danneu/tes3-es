@@ -269,8 +269,11 @@ def unreplaced(masters: dict[str, list[Record]],
     infoorder.hpp). An info also goes when a Spanish plugin DELETEs its
     topic (DECISIONS 180), for good: the DELETE erases the Dialogue with
     the infos the masters gave it, and a later plugin that declares the
-    topic again starts it empty (apps/openmw/mwworld/store.cpp:1087-1093,
-    openmw f4bec414). A later master's record replaces an earlier master's.
+    topic again starts it empty: the loader erases a DELETED record at
+    load time (apps/openmw/mwworld/esmstore.cpp:450-454, openmw f4bec414),
+    and for a Dialogue that erase is Store<ESM::Dialogue>::eraseStatic
+    (apps/openmw/mwworld/store.cpp:1087-1093). A later master's record
+    replaces an earlier master's.
     """
     es_ids: set[tuple[str, ...]] = set()
     topic_dead: dict[str, bool] = {}

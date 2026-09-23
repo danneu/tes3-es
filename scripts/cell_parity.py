@@ -12,32 +12,43 @@ cells than the English it replaces: "Roca del Cuervo, Mina" covered the
 abandoned shaft and missed the entrance that the English "Raven Rock, Mine"
 covers (DECISIONS 239, 242).
 
-The check works on values, never on record ids: rename_topic.py gives the
-infos of a renamed topic new ids, so pairing records by id leaves them out.
+Records are compared one to one where the pairing is unambiguous, and by
+value where it is not: rename_topic.py gives the infos of a renamed topic
+new ids, so pairing those by id leaves them out.
 
 Cells are paired English -> Spanish from the tree itself: an exterior by its
 grid; an interior by its own name when the Spanish plugins keep it, else by
 the references the renamed Spanish cell carries over from the English one
-(object id and position, which a rename leaves untouched). An English
-interior that pairs with no Spanish cell, or ties, is reported only when a
-value covers it: then the check cannot say what that value covers.
+(object id and position, which a rename leaves untouched). A renamed Spanish
+interior two English interiors would claim goes to the one sharing more
+references with it. An English interior that pairs with no Spanish cell, or
+ties, is reported only when a value covers it: then the check cannot say
+what that value covers. ShowMap sees an exterior whose English cell carries
+a name, so a Spanish override that empties it loses the cell.
 
 With cover(V), the Spanish names of the English cells an English value V
-covers, three findings:
+covers, four findings:
 
-  spanish   a value in a live Spanish record whose Spanish cells are
-            cover(V) for no English value V of the same kind (filter or
-            GetPCCell, or ShowMap); reported against the nearest V;
+  record    a live Spanish Script, or an info whose (topic, id) the English
+            has, whose values' cells, as a multiset per kind (filter or
+            GetPCCell, or ShowMap), differ from the cover(V) of its English
+            record's values: a value swapped for a sibling value is caught
+            here, which the value checks below cannot see;
+  spanish   a value in any other live Spanish record whose Spanish cells are
+            cover(V) for no English value V of the same kind; reported
+            against the nearest V;
   running   a value in an English record the Spanish plugins leave running
             (cell_refs.unreplaced), whose Spanish cells are not cover(V) of
             that same value;
-  english   a value in an English record the Spanish plugins replace whose
-            cover(V) no Spanish value of the same kind reproduces.
+  english   a value in an English record the Spanish plugins replace with
+            no record of the same key, whose cover(V) no Spanish value of
+            the same kind reproduces.
 
+An English bare argument is read by its first word, as the engine reads it.
 A value that covers no cell at all is cell_refs.py's to report, and is
 skipped here. Exceptions: cell-parity-keep.tsv (kind, value, note), with
 the kind and the value as the report prints them ("ShowMap <value>" for a
-ShowMap literal).
+ShowMap literal; "<Type> <id>" for a record finding).
 
 Usage:
     cell_parity.py --en <master.json>... --src <plugin_dir>...
@@ -69,7 +80,7 @@ Cells = frozenset[str]
 
 KEEP = "cell-parity-keep.tsv"
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "value", "note")
-KINDS: tuple[str, ...] = ("spanish", "running", "english")
+KINDS: tuple[str, ...] = ("record", "spanish", "running", "english")
 
 
 def label(value: Value) -> str:
@@ -134,17 +145,21 @@ def pair_cells(en: World, es: World) -> tuple[list[Pair], dict[str, str]]:
     interiors it cannot pair, with the reason.
 
     An exterior pairs per grid, so a name shared by several grids appears
-    once per grid.
+    once per grid; ShowMap sees it when its English carries a name, so a
+    Spanish override that empties the name loses it. A renamed Spanish
+    interior that several English interiors would claim goes to the one
+    that shares the most references with it; the others, or all of them
+    on a tie, are unpaired.
     """
     pairs: list[Pair] = []
     unpaired: dict[str, str] = {}
     for grid in sorted(en.names.exteriors):
         if grid in es.names.exteriors:
             pairs.append(Pair(en.exterior(grid).lower(), es.exterior(grid).lower(),
-                              en.mapped(grid) and es.mapped(grid)))
+                              en.mapped(grid)))
     new = {low: es.refs.get(low, Counter()) for low in es.interiors
            if low not in en.interiors}
-    claimed: dict[str, str] = {}
+    best: dict[str, tuple[int, str]] = {}   # English lower -> (score, Spanish lower)
     for low, name in sorted(en.interiors.items()):
         if low in es.interiors:
             pairs.append(Pair(low, low, False))
@@ -157,12 +172,25 @@ def pair_cells(en: World, es: World) -> tuple[list[Pair], dict[str, str]]:
         elif len(scored) > 1 and scored[1][0] == scored[0][0]:
             unpaired[name] = (f"it shares as many references with {es.interiors[scored[0][1]]!r} "
                               f"as with {es.interiors[scored[1][1]]!r}")
-        elif scored[0][1] in claimed:
-            unpaired[name] = (f"{claimed[scored[0][1]]!r} already pairs with "
-                              f"{es.interiors[scored[0][1]]!r}")
         else:
-            claimed[scored[0][1]] = name
-            pairs.append(Pair(low, scored[0][1], False))
+            best[low] = scored[0]
+    claims: dict[str, list[tuple[int, str]]] = {}
+    for low, (score, cand) in best.items():
+        claims.setdefault(cand, []).append((score, low))
+    for cand, who in sorted(claims.items()):
+        who.sort(reverse=True)
+        top = who[0][0]
+        winners = [low for score, low in who if score == top]
+        if len(winners) == 1:
+            pairs.append(Pair(winners[0], cand, False))
+        for score, low in who:
+            if len(winners) == 1 and low == winners[0]:
+                continue
+            rivals = sorted(en.interiors[w] for w in winners if w != low)
+            unpaired[en.interiors[low]] = (
+                f"{es.interiors[cand]!r} is claimed as strongly by {rivals[0]!r}"
+                if score == top else
+                f"{rivals[0]!r} shares more references with {es.interiors[cand]!r}")
     return pairs, unpaired
 
 
@@ -202,11 +230,16 @@ class Cover:
         return sorted(self.shown_as.get(c, c) for c in cells)
 
 
-def values(corpus: dict[str, list[Record]]) -> dict[Value, list[str]]:
-    """Every prefix-matched cell value in the records -> the records naming it."""
+def values(corpus: dict[str, list[Record]], english: bool = False) -> dict[Value, list[str]]:
+    """Every prefix-matched cell value in the records -> the records naming it.
+
+    An unquoted multi-word argument is read by its first word; in an English
+    record that is what the engine matches, in a Spanish one cell_refs.py
+    reports it, so it is skipped here.
+    """
     out: dict[Value, list[str]] = {}
     for ref in cell_refs.refs(corpus):
-        if ref.exact or ref.multiword:
+        if ref.exact or (ref.multiword and not english):
             continue
         out.setdefault((ref.func == "showmap", ref.value), []).append(f"{ref.path}: {ref.record}")
     return out
@@ -219,6 +252,40 @@ def jaccard(a: Cells, b: Cells) -> float:
 def nearest(target: Cells, among: Iterable[Cells]) -> Cells:
     """The cell set closest to `target`; the empty set when there is none."""
     return max(among, key=lambda c: (jaccard(target, c), -len(target ^ c)), default=frozenset())
+
+
+RecKey = tuple[str, ...]
+
+
+def record_key(rec: Record, topic: str) -> RecKey | None:
+    """How a record pairs across languages: a Script by id, an info by
+    (topic, id), both lower case; None for other records."""
+    t, rid = rec.get("type"), str(rec.get("id", "")).lower()
+    if t == "Script":
+        return ("Script", rid)
+    if t == "DialogueInfo":
+        return ("DialogueInfo", topic, rid)
+    return None
+
+
+def keyed(corpus: dict[str, list[Record]]) -> dict[RecKey, tuple[str, Record]]:
+    """The last record of each key in load order, with its path."""
+    out: dict[RecKey, tuple[str, Record]] = {}
+    for path, records in corpus.items():
+        topic = ""
+        for rec in records:
+            if rec.get("type") == "Dialogue":
+                topic = str(rec.get("id", "")).lower()
+            key = record_key(rec, topic)
+            if key is not None:
+                out[key] = (path, rec)
+    return out
+
+
+def record_values(path: str, rec: Record, english: bool) -> list[Value]:
+    """The prefix-matched cell values of one record, as values() reads them."""
+    return [(ref.func == "showmap", ref.value) for ref in cell_refs.refs({path: [rec]})
+            if not ref.exact and (english or not ref.multiword)]
 
 
 def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
@@ -240,8 +307,24 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
     replaced = {path: [rec for rec in recs if id(rec) not in left]
                 for path, recs in effective.items()}
 
+    # Records that pair by key: a Spanish live Script or info whose English
+    # record of the same key it replaces. They are compared one to one; the
+    # rest (the infos rename_topic.py re-ids) only by value.
+    replaced_ids = {id(rec) for recs in replaced.values() for rec in recs}
+    en_keyed = {key: (path, rec) for key, (path, rec) in keyed(masters).items()
+                if id(rec) in replaced_ids}
+    es_keyed = {key: (path, rec) for key, (path, rec) in keyed(corpus).items()
+                if not cell_refs.deleted(rec)}
+    paired = sorted(set(en_keyed) & set(es_keyed))
+    en_paired = {id(en_keyed[k][1]) for k in paired}
+    es_paired = {id(es_keyed[k][1]) for k in paired}
+    replaced_loose = {path: [r for r in recs if id(r) not in en_paired]
+                      for path, recs in replaced.items()}
+    corpus_loose = {path: [r for r in recs if id(r) not in es_paired]
+                    for path, recs in corpus.items()}
+
     wanted: dict[bool, dict[Cells, list[str]]] = {False: {}, True: {}}
-    for value, where in sorted(values(effective).items()):
+    for value, where in sorted(values(effective, english=True).items()):
         for name in cover.lost(value):
             lines.append(f"cell-parity: {label(value)!r} covers {name!r}, which pairs with "
                          f"no Spanish cell: {unpaired[name]} (e.g. {where[0]})")
@@ -261,7 +344,52 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
         block += [f"  GAINED {s}" for s in cover.shown(got - want)]
         lines.append("\n".join(block))
 
-    spanish = values(corpus)
+    for key in paired:
+        en_path, en_rec = en_keyed[key]
+        es_path, es_rec = es_keyed[key]
+        rid = f"{es_rec.get('type')} {es_rec.get('id')}"
+        want_c: Counter[tuple[bool, Cells]] = Counter()
+        want_v: dict[tuple[bool, Cells], str] = {}
+        for value in record_values(en_path, en_rec, english=True):
+            cells = cover.english(value)
+            if cells:
+                want_c[(value[0], cells)] += 1
+                want_v.setdefault((value[0], cells), value[1])
+        got_c: Counter[tuple[bool, Cells]] = Counter()
+        got_v: dict[tuple[bool, Cells], str] = {}
+        for value in record_values(es_path, es_rec, english=False):
+            cells = cover.runtime(value)
+            if cells:
+                got_c[(value[0], cells)] += 1
+                got_v.setdefault((value[0], cells), value[1])
+        lost, gained = want_c - got_c, got_c - want_c
+        if not lost and not gained:
+            continue
+        hit = kept.match(("record", rid.lower()))
+        if hit is not None:
+            used.add(hit)
+            continue
+        block = [f"cell-parity: record {rid!r}: covers other cells than its English record "
+                 f"({es_path})"]
+        spare = list(gained.elements())
+        for ismap, want in sorted(lost.elements(), key=lambda c: (c[0], sorted(c[1]))):
+            label_en = label((ismap, want_v[(ismap, want)]))
+            same = [c for c in spare if c[0] == ismap]
+            near = max(same, key=lambda c: (jaccard(want, c[1]), -len(want ^ c[1])), default=None)
+            if near is None:
+                block.append(f"  english {label_en!r} has no Spanish counterpart")
+                block += [f"    LOST   {s}" for s in cover.shown(want)]
+                continue
+            spare.remove(near)
+            block.append(f"  english {label_en!r} is spanish {label((ismap, got_v[near]))!r}")
+            block += [f"    LOST   {s}" for s in cover.shown(want - near[1])]
+            block += [f"    GAINED {s}" for s in cover.shown(near[1] - want)]
+        for ismap, got in spare:
+            block.append(f"  spanish {label((ismap, got_v[(ismap, got)]))!r} has no English counterpart")
+            block += [f"    GAINED {s}" for s in cover.shown(got)]
+        lines.append("\n".join(block))
+
+    spanish = values(corpus_loose)
     for value, where in sorted(spanish.items()):
         got = cover.runtime(value)
         if not got or got in wanted[value[0]]:
@@ -270,16 +398,16 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
         hint = f"; nearest {sorted(wanted[value[0]][near])[0]!r}" if near else ""
         report("spanish", value, f"covers what no English value covers{hint}", near, got, where)
 
-    english_running = values(running)
+    english_running = values(running, english=True)
     for value, where in sorted(english_running.items()):
         want, got = cover.english(value), cover.runtime(value)
         if want and got and want != got:
             report("running", value, "English record left running", want, got, where)
 
     reproduced: dict[bool, set[Cells]] = {False: set(), True: set()}
-    for value in list(spanish) + list(english_running):
+    for value in list(values(corpus)) + list(english_running):
         reproduced[value[0]].add(cover.runtime(value))
-    for value, where in sorted(values(replaced).items()):
+    for value, where in sorted(values(replaced_loose, english=True).items()):
         want = cover.english(value)
         if want and want not in reproduced[value[0]]:
             report("english", value, "no Spanish value covers what it covers",

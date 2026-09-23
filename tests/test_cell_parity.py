@@ -112,7 +112,10 @@ class CellParityTest(unittest.TestCase):
         self.assertIn('  GAINED Roca del Cuervo, Mina abandonada', out)
         self.assertIn("cell-parity: english 'Raven Rock, Mine': no Spanish value "
                       "covers what it covers", out)
-        self.assertIn('cell-parity: 2 problems, 0 stale (0 kept)', out)
+        # The overridden script pairs by id and is compared with its own English.
+        self.assertIn("cell-parity: record 'Script Running': covers other cells than its "
+                      "English record", out)
+        self.assertIn('cell-parity: 3 problems, 0 stale (0 kept)', out)
 
     def test_names_that_keep_the_english_prefix_pass(self) -> None:
         code, out = self.run_gate(english(), spanish(FIXED, OVERRIDE))
@@ -126,8 +129,9 @@ class CellParityTest(unittest.TestCase):
         en = english() + [topic('lore'), info('12', script='if ( GetPCCell "Holamayan" )')]
         code, out = self.run_gate(en, es)
         self.assertEqual(code, 1)
-        self.assertIn("cell-parity: spanish 'Holamayan'", out)
-        self.assertIn('  LOST   Monasterio Holamayan', out)
+        self.assertIn("cell-parity: record 'DialogueInfo 12'", out)
+        self.assertIn("  english 'Holamayan' is spanish 'Holamayan'\n"
+                      "    LOST   Monasterio Holamayan", out)
         self.assertNotIn('ShowMap Holamayan', out)
 
     def test_an_english_record_left_running_is_checked_against_its_own_value(self) -> None:
@@ -155,14 +159,89 @@ class CellParityTest(unittest.TestCase):
 
     def test_keep_rows_excuse_a_finding_and_go_stale(self) -> None:
         keep = ('spanish\tRoca del Cuervo, Mina\ttest\n'
-                'english\tRaven Rock, Mine\ttest\n')
+                'english\tRaven Rock, Mine\ttest\n'
+                'record\tScript Running\ttest\n')
         code, out = self.run_gate(english(), spanish(BROKEN, OVERRIDE), keep)
         self.assertEqual(code, 0, out)
-        self.assertIn('cell-parity: 0 problems, 0 stale (2 kept)', out)
+        self.assertIn('cell-parity: 0 problems, 0 stale (3 kept)', out)
         code, out = self.run_gate(english(), spanish(FIXED, OVERRIDE), keep)
         self.assertEqual(code, 1)
-        self.assertIn('cell-parity: 0 problems, 2 stale (2 kept)', out)
+        self.assertIn('cell-parity: 0 problems, 3 stale (3 kept)', out)
 
+
+    def test_a_value_swapped_for_a_sibling_value_is_found_per_record(self) -> None:
+        # Every value the Spanish writes is some English value's cover, so
+        # only comparing the record with its own English record finds it.
+        cells = {'Vivec, Arena Pit': 'Vivec, Coliseo, Foso',
+                 'Vivec, Arena Storage': 'Vivec, Coliseo, Almacén'}
+        en: list[Record] = [interior(n, [n + ' obj']) for n in cells]
+        es: list[Record] = []
+        for n, s in cells.items():
+            es += [interior(n, deleted=True), interior(s, [n + ' obj'])]
+        literals = {'breras': ('Vivec, Arena', 'Vivec, Coliseo, Foso'),
+                    'rothis': ('Vivec, Arena', 'Vivec, Coliseo'),
+                    'pit': ('Vivec, Arena Pit', 'Vivec, Coliseo, Foso')}
+        for sid, (e, s) in literals.items():
+            en.append(script(sid, f'if ( GetPCCell "{e}" == 1 )'))
+            es.append(script(sid, f'if ( GetPCCell "{s}" == 1 )'))
+        code, out = self.run_gate(en, es)
+        self.assertEqual(code, 1)
+        self.assertIn("cell-parity: record 'Script breras': covers other cells than its "
+                      "English record", out)
+        self.assertIn("  english 'Vivec, Arena' is spanish 'Vivec, Coliseo, Foso'\n"
+                      "    LOST   Vivec, Coliseo, Almacén", out)
+        self.assertIn('cell-parity: 1 problems, 0 stale (0 kept)', out)
+
+    def test_showmap_loses_a_named_exterior_whose_name_moved_its_prefix(self) -> None:
+        # "Mzahnch Ruin" -> "Ruinas de Mzahnch": ShowMap Mzahnch no longer marks it.
+        en = english() + [exterior('Mzahnch Ruin', 3), topic('ruins'),
+                          info('20', script='ShowMap "Mzahnch"')]
+        es = spanish(FIXED, OVERRIDE + [exterior('Ruinas de Mzahnch', 3),
+                                        {'type': 'Dialogue', 'flags': 'DELETED', 'id': 'ruins'},
+                                        topic('ruinas'), info('21', script='ShowMap "Mzahnch"')])
+        code, out = self.run_gate(en, es)
+        self.assertEqual(code, 1)
+        self.assertIn("cell-parity: english 'ShowMap Mzahnch': no Spanish value covers "
+                      "what it covers", out)
+        self.assertIn('  LOST   Ruinas de Mzahnch', out)
+
+    def test_an_exterior_whose_spanish_name_is_emptied_is_lost_to_showmap(self) -> None:
+        emptied = {'type': 'Cell', 'flags': '', 'name': '', 'region': 'Costa',
+                   'data': {'flags': 'HAS_WATER', 'grid': [2, 0]}}
+        region = {'type': 'Region', 'flags': '', 'id': 'Costa', 'name': 'Costa de Azura'}
+        code, out = self.run_gate(english(), spanish(FIXED, OVERRIDE + [region, emptied]))
+        self.assertEqual(code, 1)
+        self.assertIn("cell-parity: record 'DialogueInfo 11'", out)
+        self.assertIn("  english 'ShowMap Holamayan' has no Spanish counterpart\n"
+                      "    LOST   Costa de Azura", out)
+
+    def test_an_english_bare_argument_is_read_by_its_first_word(self) -> None:
+        # The English "ShowMap Dren Plantation" marks what "Dren" marks.
+        en = english() + [exterior('Dren Plantation', 4), topic('lore'),
+                          info('14', script='ShowMap Dren Plantation')]
+        es = spanish(FIXED, OVERRIDE + [exterior('Plantación Dren', 4), topic('lore'),
+                                        info('14', script='ShowMap "Plantación Dren"')])
+        code, out = self.run_gate(en, es)
+        self.assertEqual(code, 0, out)
+
+    def test_a_contested_spanish_interior_goes_to_the_best_scoring_english(self) -> None:
+        en, es = cell_parity.World(), cell_parity.World()
+        english_cells = [interior('Cave A', ['x']), interior('Cave B', ['x', 'y'])]
+        en.load(english_cells)
+        es.load(english_cells + [interior('Cave A', deleted=True), interior('Cave B', deleted=True),
+                                 interior('Cueva B', ['x', 'y'])])
+        pairs, unpaired = cell_parity.pair_cells(en, es)
+        self.assertIn(cell_parity.Pair('cave b', 'cueva b', False), pairs)
+        self.assertEqual(unpaired, {'Cave A': "'Cave B' shares more references with 'Cueva B'"})
+        # A tie leaves both unpaired.
+        en, es = cell_parity.World(), cell_parity.World()
+        english_cells = [interior('Cave A', ['x']), interior('Cave B', ['x'])]
+        en.load(english_cells)
+        es.load(english_cells + [interior('Cave A', deleted=True), interior('Cave B', deleted=True),
+                                 interior('Cueva', ['x'])])
+        pairs, unpaired = cell_parity.pair_cells(en, es)
+        self.assertEqual(sorted(unpaired), ['Cave A', 'Cave B'])
+        self.assertNotIn('cueva', {p.spanish for p in pairs})
 
 if __name__ == '__main__':
     unittest.main()
