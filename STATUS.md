@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A10 | Audit 2026-09-23 class 2(8): punctuation/accent-only twin groups aligned to the correct twin (qué, dónde, cómo, cuál, ¡ ! marks, vocative commas, medio muerto, doubled space, stray commas, "?."). 17 groups; skipped: bk_letterfromllaalam copies (book), Caramillo Dorado (epithet casing, owner call), Tos (a DECISIONS 194(1) sound, not punctuation). | 29 | 29 | 0 | 0 | this commit |
 | A09 | Audit 2026-09-23 class 2: DECISIONS 56(4) regression. Greeting 5 "Very well. Carry on." -> "Muy bien. Continúa." (5 "De acuerdo" twins) and "Very well. Carry on, %Rank %PCName." -> "Muy bien. Continúa, %Rank %PCName." (6 "De acuerdo. Adelante" twins). The two "Carry on. And good luck." lines (malversado fondos, Mossanon) have other English and were left. | 11 | 11 | 0 | 0 | this commit |
 | A08 | Audit 2026-09-23 class 2: DECISIONS 132(2) regression. Carnius Magius's "Very well. Here you are." reads "Muy bien. Aquí tienes." in all 17 twins again (10 "De acuerdo" lines). The Stalhrim smiths' "De acuerdo" twins are other speakers and were left. | 10 | 10 | 0 | 0 | this commit |
 | A07 | Audit 2026-09-23 class 2: DECISIONS 194(2) regression. The Bloodmoon Nord sneeze "Ah... ah... AH... CHOOOO!" is "¡Ah... ah... AH... ACHÍS!" again in the 5 Idle twins that read CHIIIIS or CHHHÍSSSS (voice clips stale). | 5 | 5 | 0 | 0 | this commit |
