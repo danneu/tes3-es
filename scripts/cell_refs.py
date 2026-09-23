@@ -31,7 +31,8 @@ lines and trailing comments are skipped.
 
 The same is checked in the English Script and DialogueInfo records that
 still run because the Spanish plugins do not replace them: no Spanish record
-has their id, and an info's topic is not DELETED by a Spanish plugin. Their
+has their id (an info's, in the same topic), and no Spanish plugin DELETEs an
+info's topic, even one a later plugin declares again. Their
 English literals meet the Spanish cell names. A value that names no English
 cell either (a vanilla typo, already dead in English) is skipped; the fix
 for the rest is a Spanish override of the record. A bare (unquoted) argument counts
@@ -262,29 +263,39 @@ def unreplaced(masters: dict[str, list[Record]],
     """The English Scripts and DialogueInfos the Spanish plugins leave running.
 
     A Spanish record of the same type and id replaces one (a DELETED one
-    removes it); an info also goes when a Spanish plugin DELETEs its topic
-    (DECISIONS 180) and no later one declares it live. A later master's
-    record replaces an earlier master's.
+    removes it); an info is keyed by its topic and id on both sides, since
+    the engine orders and replaces infos per dialogue (components/esm3/
+    infoorder.hpp). An info also goes when a Spanish plugin DELETEs its
+    topic (DECISIONS 180), for good: the DELETE erases the Dialogue with
+    the infos the masters gave it, and a later plugin that declares the
+    topic again starts it empty (apps/openmw/mwworld/store.cpp:1087-1093,
+    openmw f4bec414). A later master's record replaces an earlier master's.
     """
-    es_ids: set[tuple[str, str]] = set()
+    es_ids: set[tuple[str, ...]] = set()
     topic_dead: dict[str, bool] = {}
     for path in corpus:  # load order
+        topic = ""
         for rec in corpus[path]:
             t, rid = rec.get("type"), str(rec.get("id", "")).lower()
-            if t in ("Script", "DialogueInfo"):
+            if t == "Script":
                 es_ids.add((t, rid))
+            elif t == "DialogueInfo":
+                es_ids.add((t, topic, rid))
             elif t == "Dialogue":
-                topic_dead[rid] = deleted(rec)
-    last: dict[tuple[str, str], tuple[str, Record, bool]] = {}
+                topic = rid
+                topic_dead[rid] = topic_dead.get(rid, False) or deleted(rec)
+    last: dict[tuple[str, ...], tuple[str, Record, bool]] = {}
     for path, records in masters.items():
         topic = ""
         for rec in records:
             t, rid = rec.get("type"), str(rec.get("id", "")).lower()
             if t == "Dialogue":
                 topic = rid
-            elif t in ("Script", "DialogueInfo"):
-                live = not deleted(rec) and not (t == "DialogueInfo" and topic_dead.get(topic, False))
-                last[(str(t), rid)] = (path, rec, live)
+            elif t == "Script":
+                last[(t, rid)] = (path, rec, not deleted(rec))
+            elif t == "DialogueInfo":
+                live = not deleted(rec) and not topic_dead.get(topic, False)
+                last[(t, topic, rid)] = (path, rec, live)
     out: dict[str, list[Record]] = {}
     for key, (path, rec, live) in last.items():
         if live and key not in es_ids:

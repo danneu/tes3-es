@@ -206,6 +206,61 @@ class CellRefsTest(unittest.TestCase):
         self.assertIn('cell-refs: 1 problems, 0 stale (1 kept)', kept_out)
         self.assertEqual(kept_code, 1)
 
+    def test_which_english_records_are_left_running(self) -> None:
+        def script(sid: str, text: str, deleted: bool = False) -> Record:
+            return {'type': 'Script', 'flags': 'DELETED' if deleted else '',
+                    'id': sid, 'text': text}
+
+        def topic(tid: str, deleted: bool = False) -> Record:
+            return {'type': 'Dialogue', 'flags': 'DELETED' if deleted else '', 'id': tid}
+
+        stale = 'if ( GetPCCell "Elith-Pal Mine" == 0 )'
+        tribunal: list[Record] = [
+            # A later master replaces an earlier master's script.
+            script('Later', 'GetPCCell "Mina de Elith-Pal"'),
+            # A DELETED English record runs in no language.
+            script('Gone', stale, deleted=True),
+        ]
+        english = ENGLISH + [
+            script('Later', stale),
+            script('Gone', stale),
+            script('SpanishDeleted', stale),
+            # An exact literal: the whole English name is gone in Spanish.
+            script('Moves', '"x"->PositionCell 1 2 3 0 "Elith-Pal Mine"'),
+            topic('redeclared'),
+            info('30', cell='Elith-Pal Mine'),
+            topic('other'),
+            info('31', cell='Elith-Pal Mine'),
+        ]
+        spanish = SPANISH[:8] + [
+            script('SpanishDeleted', '', deleted=True),
+            # Deleted, then declared again by a later plugin: the master
+            # infos went with the DELETE and do not come back.
+            topic('redeclared', deleted=True),
+            topic('redeclared'),
+            # Same id as the English info, but another topic: no override.
+            topic('elsewhere'),
+            info('31', cell='Mina de Elith-Pal'),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'en.json').write_text(json.dumps(english))
+            (root / 'tr.json').write_text(json.dumps(tribunal))
+            (root / 'es').mkdir()
+            (root / 'es' / 'records.json').write_text(json.dumps(spanish))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = cell_refs.main(['cell_refs', '--en', str(root / 'en.json'),
+                                       str(root / 'tr.json'), '--src', str(root / 'es'),
+                                       '--keep', str(root / 'keep.tsv')])
+        text = out.getvalue()
+        self.assertEqual(code, 1)
+        self.assertIn("en.json: Script Moves: no cell named 'Elith-Pal Mine'", text)
+        self.assertIn("en.json: DialogueInfo 31: no cell starts with 'Elith-Pal Mine'", text)
+        for gone in ('Script Later', 'Script Gone', 'Script SpanishDeleted', 'DialogueInfo 30'):
+            self.assertNotIn(gone, text)
+        self.assertIn('cell-refs: 2 problems', text)
+
 
 if __name__ == '__main__':
     unittest.main()
