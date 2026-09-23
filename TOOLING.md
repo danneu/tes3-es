@@ -1285,3 +1285,45 @@ Context: an unquoted `ShowMap Plantación Dren` is read by the engine as its fir
 Decision: `scripts/cell_refs.py` checks every cell function on a line and takes each function's cell argument by position (GetPCCell, ShowMap, CenterOnCell 1st; PlaceItemCell, AiEscortCell, AiFollowCell 2nd; PositionCell 5th). A bare argument is checked as its first word, and a bare argument followed by another word is always a problem that no keep row excuses. `rename_cell.py --repair` requires the English masters (`--en`, once per master, in load order) and refuses when the new name prefixes a different number of live cells than the old name prefixed in the masters. Repair still rewrites quoted literals only.
 
 Consequences: 25 result scripts quoted (Plantación Dren x4, Puerta Espiritual x21); 423 tests. STATUS runs A51-A52.
+
+## 228. Lint prose findings are a gate (2026-09-23)
+
+Context: L02 closed the last of the 50 prose findings; the ratchet row held them at 0 while its header still called the count "not a gate".
+
+Decision: `checks.py` passes `lint` only when name_issues, prose_issues and stale are all 0; the `lint prose_issues` row leaves `ratchet.tsv`.
+
+Rejected: keeping the row and rewording the ratchet header.
+
+Consequences: a new prose divergence fails the check set outright; test in tests/test_checks.py. STATUS run A60.
+
+## 229. Same-speaker twin drift is ratcheted (2026-09-23)
+
+Context: the cleanup audit found about 115 groups where one NPC says one English line two ways in Spanish, the regression DECISIONS 56(4) and 132(2) kept meeting.
+
+Decision: `scripts/twin_drift.py` counts groups of (speaker_id, English DialogueInfo text) whose Spanish twins differ; the speaker comes from the Spanish plugins, last one wins, and lines with no speaker id are not counted. Barks (at most 16 characters and 2 words, no `%`, DECISIONS 194(1)) and variants that differ only in gender endings or articles are excluded. A `twins` check in `checks.py` records `groups`, and `ratchet.tsv` pins it so it can only fall; it becomes a gate at 0 after the sweep.
+
+Rejected: gating now; counting cross-speaker drift, which a player does not compare.
+
+Consequences: `twins groups 121` (393 records); tests/test_twin_drift.py. STATUS run A61.
+
+## 230. Three one-shot scripts retired (2026-09-23)
+
+Decision: as in entry 213, `scripts/gmst_case.py` (DECISIONS 184 is applied), `scripts/spell_seed.py` (spell-allow was seeded) and `scripts/voice_ui/backfill_voices.py` (entry 172(5); the manual ids are resolved) are deleted with their tests. No recipe, check, hook or workflow called them. The `gmst` rows of tables/case-exceptions.tsv stay as the record of the 184 keeps.
+
+Consequences: STATUS run A62.
+
+## 231. topic_collisions.py covers every topic id and the cell filter (2026-09-23)
+
+Context: candidates were only single-word ids hunspell knew, which hid non-word ids that prefix real words (`guar` in "guarnición", `Mara` in "maravilloso"), and the cell filter was ignored.
+
+Decision: (1) Every live topic id is a candidate; hunspell is no longer needed. (2) `compatible()` compares speaker_cell by case-insensitive prefix, as the engine does (`apps/openmw/mwdialogue/filter.cpp:196-203`, openmw f4bec414); a topic paints only for NPCs who answer it (DECISIONS 206). (3) `topic_graph.py` stays cell-blind (`cells=False`): it tests both languages with the Spanish line's filters, and cell names are translated. Where only a cell filter makes a stray unreachable, the stray gets a reviewed row in topic-collisions-ok.tsv. (4) The review list no longer counts stale ok rows: the file belongs to the topic-graph gate, which reports stale itself, so the audit's "445 stale rows" were an artefact and none was deleted.
+
+Consequences: 1949 hits on 226 topics (was 1551 on 95); tests in tests/test_consumers.py; justfile comment updated. STATUS run A63; the recount for Mara, guar, nada más and hacer por ti is scratch/20260923-topic-recount.md.
+
+## 232. Stale tooling rows pruned (2026-09-23)
+
+Decision: with the method of scratch/20260923-audit-parts/8_allow.py, spell-allow.txt drops 64 lines: 50 words no unskipped record contains, and 6 hunspell es_ES now accepts (al, le, hambre, corpus, bipolar, serpiginosa, in every case form). Citations of the scripts retired in entry 213 are corrected in tables/proper-nouns.tsv (demonyms.py), tables/case-exceptions.tsv (ranks.py) and STATUS.
+
+Kept on purpose: the 10 variety-keep rows (owner call 2026-09-11, entry 181(3)) and the 5 `record` rows of case-exceptions.tsv, protection notes with no reader.
+
+Consequences: `just spell` stays at 0. STATUS run A64.
