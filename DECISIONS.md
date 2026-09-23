@@ -2023,3 +2023,33 @@ Decision: the birthsign's name and description and its mentions in `bk_firmament
 Rejected: "El Lord".
 
 Consequences: 1 Birthsign, 1 Book. STATUS run A12.
+
+## 217. Thousands follow the RAE rule, with a plain space (2026-09-23)
+
+Context: about 85 amounts mixed "1.000", "2000" and "10000", sometimes within one quest family. The target is Latin American Spanish in general, where the point and the comma each mislead half the readers.
+
+Decision: up to four digits take no separator ("1000 septims"); five or more are grouped in threes with a space ("30 000 de oro"). The RAE prefers a no-break space, but OpenMW's bitmap-font loader reports U+00A0 unavailable in the Morrowind .fnt fonts (`components/fontloader/fontloader.cpp:550`, f4bec41), so a plain space is used. Years and era dates ("3E 427"), ids, colour codes and script code are never changed. Owner's call, 2026-09-23.
+
+Rejected: the point ("30.000", Spain and the Southern Cone); the comma ("30,000", Mexico and Central America); U+00A0 (not drawn by the font).
+
+Consequences: 80 dialogue and journal lines, 5 books. STATUS runs A30-A31.
+
+## 218. A record's name follows its cited name when topic and prose agree (2026-09-23)
+
+Context: a handful of item names differed from the name every quest line, journal entry and topic used for them, so the player carried "Manto de aflicción" while the quest asked for "Manto de la tragedia".
+
+Decision: where the topic and the prose agree, the record follows them (the inverse of entry 52(6), which covers prose that strays from a settled record). Mantle of Woe is "Manto de la tragedia"; Pyroil Tar "Alquitrán de Pyroil"; the Mage and Thief rings "Anillo de mago" / "Anillo de ladrón", matching "Anillo de luchador" ("del mago" read as one particular mage's ring). The Telvanni Sorcerer banner is "Hechicero Telvanni": Sorcerer is the class Hechicero, and brujo is the Mages Guild Warlock rank.
+
+Rejected: rewording six to twenty-seven prose lines and a topic to match one record.
+
+Consequences: 5 names. STATUS runs A25-A28.
+
+## 219. Rank greetings use the Faction record's rank (2026-09-23)
+
+Context: about 50 rank greetings, mostly in Tribunal's Hello topic, named ranks the Faction records do not have ("Archimaestro", "Siervo", "Sapo") or swapped two ("mago"/"hechicero").
+
+Decision: a greeting names the Faction record's rank, lower case after a comma and capitalised only at the start of a sentence. The Morag Tong is feminine throughout ("la Morag Tong"). Redoran's House Father, Brother and Cousin are "Padre/Hermano/Primo de la Casa de Redoran", because "Casa Redoran" would link the House Redoran topic in greetings whose speakers do not answer it. The Morag Tong thralls are "esclavo", "esclavo blanco", "esclavo ciego" (entry 72(3)); where that links Falura Llervu's "esclavo" topic, the three lines are listed in `topic-collisions-ok.tsv` (orchestrator-accepted: the rank word is the concept).
+
+Rejected: keeping "Siervo" to dodge the link, which would reopen the rank-name split this entry closes.
+
+Consequences: 53 DialogueInfo lines, 3 exception rows. STATUS runs A20-A23.
