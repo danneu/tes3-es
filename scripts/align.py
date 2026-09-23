@@ -381,8 +381,20 @@ def entry_shape(rec) -> str:
         bool(str(rec.get("speaker_cell") or "").strip()),
         str(data.get("speaker_sex") or "").lower(),
         data.get("speaker_rank"), data.get("player_rank"),
-        data.get("disposition"), rec.get("filters") or [],
+        data.get("disposition"), [cell_blind(f) for f in rec.get("filters") or []],
     ], sort_keys=True)
+
+
+def cell_blind(flt):
+    """A filter with the cell name of a Cell / NotCell filter blanked.
+
+    The cell name is translated like `speaker_cell` (scripts/cell_refs.py
+    keeps it naming a live, Spanish cell); that the filter tests a cell is
+    kept.
+    """
+    if isinstance(flt, dict) and flt.get("filter_type") in ("Cell", "NotCell"):
+        return {**flt, "id": ""}
+    return flt
 
 
 def hard_tokens(text: str) -> collections.Counter[str]:
