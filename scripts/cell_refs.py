@@ -26,7 +26,10 @@ What is checked, in every live record under the Spanish trees:
   PositionCell, PlaceItemCell, AiEscortCell,
   AiFollowCell, CenterOnCell literals                   a whole name
 
-in Script.text and DialogueInfo.script_text. Comment lines are skipped.
+in Script.text and DialogueInfo.script_text, every call on a line. Comment
+lines and trailing comments are skipped. A bare (unquoted) argument counts
+as its first word, which is all the engine reads; a bare argument followed
+by another word is always a problem (quote it), never a keep row.
 Exceptions: cell-refs-keep.tsv (record, value, note), one row per value
 that is knowingly left alone.
 
@@ -148,35 +151,78 @@ class Ref:
     value: str
     where: str
     exact: bool
+    multiword: bool = False
 
 
-def script_refs(text: str) -> Iterator[tuple[str, str, bool]]:
-    """(value, line, exact) for each cell argument in a script text."""
+# Where each function's cell argument sits among its arguments.
+CELL_ARG: dict[str, int] = {
+    "getpccell": 0,
+    "showmap": 0,
+    "centeroncell": 0,
+    "positioncell": 4,
+    "placeitemcell": 1,
+    "aiescortcell": 1,
+    "aifollowcell": 1,
+}
+# One argument: a quoted string or a bare token; commas separate, a closing
+# parenthesis ends the call.
+ARG_RE = re.compile(r'"([^"\r\n]*)"|(\))|([^\s,()"]+)')
+NUMBER_RE = re.compile(r"[-+]?\d")
+WORD_RE = re.compile(r"[^\W\d_]", re.UNICODE)
+
+
+def code_part(line: str) -> str:
+    """The line up to a comment, ignoring ';' inside quotes."""
+    inq = False
+    for i, ch in enumerate(line):
+        if ch == '"':
+            inq = not inq
+        elif ch == ";" and not inq:
+            return line[:i]
+    return line
+
+
+def args_of(rest: str) -> list[tuple[str, bool]]:
+    """(value, quoted) for each argument in `rest`, up to a ')'."""
+    out: list[tuple[str, bool]] = []
+    for m in ARG_RE.finditer(rest):
+        if m.group(2):
+            break
+        if m.group(1) is not None:
+            out.append((m.group(1), True))
+        else:
+            out.append((m.group(3), False))
+    return out
+
+
+def script_refs(text: str) -> Iterator[tuple[str, str, bool, bool]]:
+    """(value, line, exact, multiword) for each cell argument in a script text.
+
+    Every cell function on a line is checked. A bare (unquoted) argument is
+    read the way the engine reads it, as its first word only; `multiword`
+    flags a bare argument followed by another word, which the engine drops.
+    """
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith(";"):
             continue
-        m = FUNC_RE.search(line)
-        if not m:
-            continue
-        func = m.group(1).lower()
-        rest = line[m.end():]
-        # A trailing comment is not part of the call.
-        quoted = list(QUOTED_RE.finditer(rest))
-        code_end = len(rest)
-        inq = False
-        for i, ch in enumerate(rest):
-            if ch == '"':
-                inq = not inq
-            elif ch == ";" and not inq:
-                code_end = i
-                break
-        quoted = [q for q in quoted if q.end() <= code_end]
-        if not quoted:
-            continue
-        exact = func in (f.lower() for f in EXACT_FUNCS)
-        q = quoted[-1] if exact else quoted[0]
-        yield q.group(1), line, exact
+        code = code_part(line)
+        calls = list(FUNC_RE.finditer(code))
+        for n, m in enumerate(calls):
+            func = m.group(1).lower()
+            end = calls[n + 1].start() if n + 1 < len(calls) else len(code)
+            args = args_of(code[m.end():end])
+            pos = CELL_ARG[func]
+            if pos >= len(args):
+                continue
+            value, quoted = args[pos]
+            if not quoted and (NUMBER_RE.match(value) or not WORD_RE.match(value)):
+                continue
+            nxt = args[pos + 1] if pos + 1 < len(args) else None
+            multiword = (not quoted and nxt is not None and not nxt[1]
+                         and bool(WORD_RE.match(nxt[0])))
+            exact = func in (f.lower() for f in EXACT_FUNCS)
+            yield value, line, exact, multiword
 
 
 def refs(corpus: dict[str, list[Record]]) -> Iterator[Ref]:
@@ -200,8 +246,8 @@ def refs(corpus: dict[str, list[Record]]) -> Iterator[Ref]:
             else:
                 continue
             if isinstance(text, str) and text:
-                for value, line, exact in script_refs(text):
-                    yield Ref(path, rid, value, line, exact)
+                for value, line, exact, multiword in script_refs(text):
+                    yield Ref(path, rid, value, line, exact, multiword)
 
 
 def load_json(path: str) -> list[Record]:
@@ -231,6 +277,11 @@ def main(argv: list[str]) -> int:
 
     problems = 0
     for ref in refs(corpus):
+        if ref.multiword:
+            # Unquoted, the engine reads only the first word: never kept.
+            problems += 1
+            print(f"{ref.path}: {ref.record}: unquoted multi-word cell argument: {ref.where}")
+            continue
         ok = match.exact(ref.value) if ref.exact else match.prefix(ref.value)
         if ok:
             continue

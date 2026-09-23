@@ -98,20 +98,28 @@ class CellRefsTest(unittest.TestCase):
             (root / 'keep.tsv').write_text(
                 '# record\tvalue\tnote\nDialogueInfo 2\tElith-Pal Mine\tstale once fixed\n')
             corpus = rename_cell.load_corpus([str(root / 'es')])
+            names = rename_cell.runtime_names([str(root / 'en.json')], [str(root / 'es')], corpus)
             changed: set[str] = set()
             with contextlib.redirect_stdout(io.StringIO()):
+                # A prefix that matched both temple cells may not narrow to one.
+                self.assertFalse(rename_cell.rename(corpus, 'Mournhold Temple',
+                                                    'Templo de Mournhold: Sótano',
+                                                    False, changed, repair=True, names=names))
+                # Without the English masters a repair is refused.
+                self.assertFalse(rename_cell.rename(corpus, 'Raven Rock', 'Roca del Cuervo',
+                                                    False, changed, repair=True))
                 for old, new in [('Mournhold Temple', 'Templo de Mournhold'),
                                  ('Elith-Pal Mine', 'Mina de Elith-Pal'),
                                  ('Elith-Pal', 'Mina de Elith-Pal'),
                                  ('Raven Rock', 'Roca del Cuervo')]:
                     self.assertTrue(rename_cell.rename(corpus, old, new, False,
-                                                       changed, repair=True))
+                                                       changed, repair=True, names=names))
                 # A live cell still has the name: that is a rename, not a repair.
                 self.assertFalse(rename_cell.rename(corpus, 'Mina de Elith-Pal', 'X',
-                                                    False, changed, repair=True))
+                                                    False, changed, repair=True, names=names))
                 # Nothing live starts with the new name.
                 self.assertFalse(rename_cell.rename(corpus, 'Raven Rock', 'Nada',
-                                                    False, changed, repair=True))
+                                                    False, changed, repair=True, names=names))
             for path in changed:
                 rename_cell.dump(corpus[path], path)
             code, out = self.run_gate(root)
@@ -124,6 +132,32 @@ class CellRefsTest(unittest.TestCase):
         self.assertIn('PositionCell 1 2 3 0 "Roca del Cuervo"', script)
         # The English deleted records keep their names.
         self.assertIn('Elith-Pal Mine', [r.get('name') for r in records])
+
+    def test_bare_arguments_and_every_call_on_a_line(self) -> None:
+        extra: list[Record] = [
+            # Unquoted, the engine reads "Región" alone: flagged as such.
+            info('7', script='ShowMap Región de Ceniza'),
+            # The second call on the line names nothing live.
+            info('8', script='if ( GetPCCell "Mina" == 1 ) || ( GetPCCell "Nada" == 1 )'),
+            # A bare single word is checked as a prefix too.
+            info('9', script='ShowMap Nada'),
+            info('10', script='ShowMap Mina\r\nif ( GetPCCell Roca )'),
+            # The cell argument, not the actor, of a quoted escort.
+            info('11', script='"guar"->AiEscortCell "guar" "Mina de Elith-Pal" 0 1 2 3'),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'en.json').write_text(json.dumps(ENGLISH))
+            (root / 'es').mkdir()
+            (root / 'es' / 'records.json').write_text(json.dumps(SPANISH[:8] + extra))
+            code, out = self.run_gate(root)
+        self.assertEqual(code, 1)
+        self.assertIn('DialogueInfo 7: unquoted multi-word cell argument: ShowMap Región de Ceniza', out)
+        self.assertIn("DialogueInfo 8: no cell starts with 'Nada'", out)
+        self.assertIn("DialogueInfo 9: no cell starts with 'Nada'", out)
+        self.assertNotIn('DialogueInfo 10', out)
+        self.assertNotIn('DialogueInfo 11', out)
+        self.assertIn('cell-refs: 3 problems', out)
 
 
 if __name__ == '__main__':

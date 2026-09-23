@@ -67,18 +67,20 @@ produces no diff, except that editor-only "_note" keys are preserved.
 Repair mode (--repair) fixes references left behind by a rename made
 elsewhere: the old name is no longer a live cell (the Spanish plugins
 deleted the English record and added the Spanish one) but filters, doors or
-scripts still name it. It is refused when a live cell still carries the old
-name, or when no live cell name starts with the new one; the new name may
-be a prefix ("Templo de Mournhold" for a "Mournhold Temple" filter that
-matched every cell of the temple). `scripts/cell_refs.py` finds what needs
-repairing.
+scripts still name it. It needs the English masters (--en, once per master,
+in load order) and is refused when a live cell still carries the old name,
+or when the new name prefixes a different number of live cells in the
+English masters plus the Spanish plugins than the old name prefixed in the
+English masters alone; the new name may be a prefix ("Templo de Mournhold"
+for a "Mournhold Temple" filter that matched every cell of the temple).
+`scripts/cell_refs.py` finds what needs repairing.
 
 Usage:
     rename_cell.py <old name> <new name> <src_dir>...
     rename_cell.py --map <renames.tsv> <src_dir>...   old<TAB>new per line
     rename_cell.py --dry-run ...                      report, write nothing
     rename_cell.py --no-scripts ...                   refuse if a Script names it
-    rename_cell.py --repair ...                       old name is gone, fix its references
+    rename_cell.py --repair --en <master.json>... ...  old name is gone, fix its references
 """
 
 import json
@@ -254,30 +256,57 @@ def scan_prefixes(corpus, low, lownew):
     return out
 
 
-def check_repair(corpus: dict[str, list[dict]], old: str, new: str) -> bool:
-    """Validate a repair: `old` names no live cell, some live cell starts with `new`."""
+def runtime_names(en_paths, dirs, corpus):
+    """(English names, Spanish names): the live cell names after each load order.
+
+    The English order is the masters alone; the Spanish one is the masters
+    followed by the plugin trees, as cell_refs.py models them.
+    """
+    import cell_refs  # noqa: E402  (cell_refs imports this module)
+
+    en = cell_refs.Names()
+    es = cell_refs.Names()
+    for path in en_paths:
+        records = cell_refs.load_json(path)
+        en.load(records)
+        es.load(records)
+    for d in dirs:
+        for path in sorted(p for p in corpus if p.startswith(d.rstrip("/") + "/")):
+            es.load(corpus[path])
+    return en.all(), es.all()
+
+
+def check_repair(corpus, old, new, names):
+    """Validate a repair against `names` = (English names, Spanish names).
+
+    `old` must name no live Spanish cell, and the new name must prefix as
+    many live Spanish cells as the old one prefixed in the English load
+    order: a reference that matched one cell must still match one, and a
+    prefix that matched a whole town must still match the whole town.
+    """
     low, lownew = old.lower(), new.lower()
     if not old or not new or low == lownew:
         print("  error: old and new names must be non-empty and differ")
         return False
-    live = 0
-    prefixed = 0
-    for records in corpus.values():
-        for rec in records:
-            if rec.get("type") != "Cell" or deleted(rec):
-                continue
-            name = rec.get("name")
-            if not isinstance(name, str):
-                continue
-            if name.lower() == low:
-                live += 1
-            if name.lower().startswith(lownew):
-                prefixed += 1
-    if live:
+    if names is None:
+        print("  error: --repair needs the English masters (--en <master.json>...)")
+        return False
+    en_names, es_names = names
+    if low in es_names:
         print(f"  error: a live cell is still named {old!r}; this is a rename, not a repair")
         return False
-    if not prefixed:
+    before = sorted(n for n in en_names if n.startswith(low))
+    after = sorted(n for n in es_names if n.startswith(lownew))
+    if not after:
         print(f"  error: no live cell name starts with {new!r}")
+        return False
+    if len(before) != len(after):
+        print(
+            f"  error: {old!r} prefixed {len(before)} English cell(s), "
+            f"{new!r} prefixes {len(after)} Spanish one(s)"
+        )
+        for n in after[:5]:
+            print(f"    {n}")
         return False
     return True
 
@@ -429,11 +458,15 @@ def apply_rename(corpus, old, new, no_scripts):
     return total, changed_paths
 
 
-def rename(corpus, old, new, no_scripts, changed_paths, repair=False):
-    """Run one rename against the loaded corpus. Return True if applied."""
+def rename(corpus, old, new, no_scripts, changed_paths, repair=False, names=None):
+    """Run one rename against the loaded corpus. Return True if applied.
+
+    A repair needs `names`, the (English, Spanish) runtime cell names from
+    runtime_names().
+    """
     print(f"{old!r} -> {new!r}")
     if repair:
-        ok = check_repair(corpus, old, new)
+        ok = check_repair(corpus, old, new, names)
     else:
         ok, _defining, _blocking = check(corpus, old, new, no_scripts)
     if not ok:
@@ -490,6 +523,14 @@ def read_map(path):
 
 def main(argv):
     flags = ("--dry-run", "--no-scripts", "--repair")
+    argv = list(argv)
+    en_paths = []
+    while "--en" in argv:
+        i = argv.index("--en")
+        if i + 1 >= len(argv):
+            sys.exit(__doc__)
+        en_paths.append(argv[i + 1])
+        del argv[i:i + 2]
     args = [a for a in argv[1:] if a not in flags]
     dry_run = "--dry-run" in argv[1:]
     no_scripts = "--no-scripts" in argv[1:]
@@ -512,9 +553,15 @@ def main(argv):
     if dry_run:
         print("dry run: nothing will be written")
 
+    names = None
+    if repair:
+        if not en_paths:
+            sys.exit("rename_cell: --repair needs the English masters: --en <master.json> (repeat per master)")
+        names = runtime_names(en_paths, dirs, corpus)
+
     changed_paths = set()
     done = sum(
-        rename(corpus, old, new, no_scripts, changed_paths, repair)
+        rename(corpus, old, new, no_scripts, changed_paths, repair, names)
         for old, new in pairs
     )
     if not dry_run:
