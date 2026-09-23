@@ -11,8 +11,9 @@
 #           regex  -- names matching this Python regex are left alone
 #           record -- Type:id of one record no prose pass touches;
 #                     scripts/sentence_case.py ignores the row
-#           gmst   -- a Python regex over GameSetting ids; read only by
-#                     scripts/gmst_case.py, ignored by sentence_case.py
+#           gmst   -- a Python regex over GameSetting ids; the record of
+#                     the DECISIONS 184 keeps, read by no script since
+#                     gmst_case.py was retired (2026-09-23)
 #           policy -- advisory only, scripts/sentence_case.py ignores the row;
 #                     it records a recommendation for a class of names
 #   value   the type, name, regex, record or policy subject
@@ -31,7 +32,7 @@ policy	Class names	convert	Character classes are common nouns ("Mago de batalla"
 policy	Race names	convert	"Elfo oscuro", "Alto elfo" is what Bethesda's own Spanish localizations use -- BUT this overlaps the demonym decision, so run it in whichever direction demonyms go.
 policy	Creature names	convert	Mostly descriptive ("Rata gigante"); the named ones ("Dagoth Aladus", "Lobo Caenlorn") are all proper-noun words and are protected already.
 policy	Door and container names	convert	Purely descriptive ("Puerta de celda", "Cofre de madera").
-policy	GameSetting values	convert	DECIDED 2026-09-11 (DECISIONS 184): the interface labels are ordinary Spanish and take sentence case like every other name; scripts/gmst_case.py runs them, protecting the first word of each sentence, the two tables, and the `gmst` keeps below.
+policy	GameSetting values	convert	DECIDED 2026-09-11 (DECISIONS 184): the interface labels are ordinary Spanish and take sentence case like every other name; the retired scripts/gmst_case.py ran them once, protecting the first word of each sentence, the two tables, and the `gmst` keeps below.
 policy	Cell names	keep	Ids the engine matches on; renamed only through scripts/rename_cell.py (GUIDELINES, "What never changes").
 policy	Dialogue topic ids	keep	Ids the engine matches on, accent- and case-sensitively; renamed only through scripts/rename_topic.py.
 policy	Npc names	keep	Proper names of people; nothing in them is a common noun to lowercase.
@@ -50,8 +51,9 @@ regex	_	keep	Any name with an underscore is an id leaked into the name field, no
 #
 # ------------------------------------------------------- GameSetting keeps
 #
-# kind `gmst` is read only by scripts/gmst_case.py (DECISIONS 184); the
-# value is a Python regex matched against the GameSetting id.
+# kind `gmst` was read only by scripts/gmst_case.py (DECISIONS 184), retired
+# 2026-09-23 with its job done; the rows stay as the record of which settings
+# keep their case, and the value is a Python regex over the GameSetting id.
 #
 gmst	^sKeyName_	keep	Keyboard key caps, not Spanish prose: the family mixes English hardware labels ("Web Fwd", "Num Lock", "Scroll Lock") with Spanish ones and each is the name printed on a key, so every word keeps the case the key carries.
 gmst	^sStartCell(Error)?$	keep	Both settings carry the interior cell name "Caverna del Encarnado" verbatim (sStartCell is the name, sStartCellError quotes it in a message); cell names are ids the engine matches on (GUIDELINES, "What never changes") and are renamed only through scripts/rename_cell.py.

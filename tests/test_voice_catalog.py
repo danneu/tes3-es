@@ -10,7 +10,7 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import voice_progress
-from voice_ui import audio, backfill_voices, catalog, eleven, server, store
+from voice_ui import audio, catalog, eleven, server, store
 
 
 class NormalizationTests(unittest.TestCase):
@@ -665,60 +665,6 @@ class VoiceStaleTests(unittest.TestCase):
     def test_pronunciation_override_can_have_a_matching_source_text(self) -> None:
         self.assertFalse(server.voice_stale(True, "dunmer", "dunmer"))
         self.assertTrue(server.voice_stale(True, "dunmer", "doon-mer"))
-
-
-class BackfillVoiceNameTests(unittest.TestCase):
-    """Resolving the hand-written voice names against the account's voice list."""
-
-    VOICES: list[dict[str, str]] = [
-        {"voice_id": "jiub", "name": "Jiub 1"},
-        {"voice_id": "boat", "name": "boatwoman"},
-        {"voice_id": "guard", "name": "boatguard2"},
-        {"voice_id": "chargen", "name": "Socucius Ergalla (chargen)"},
-        {"voice_id": "questions", "name": "Socucius Ergalla (questions)"},
-        {"voice_id": "edward", "name": "Edward - British, Dark, Seductive, Low"},
-        {"voice_id": "alberto", "name": "Alberto Rodríguez - Serious, Narrative"},
-        {"voice_id": "arturo", "name": "Arturo Casares - Smooth, Rich and Tender"},
-    ]
-
-    def resolve(self, name: str) -> str | None:
-        return backfill_voices.resolve_voice_id(name, self.VOICES)
-
-    def test_an_exact_name_wins(self) -> None:
-        self.assertEqual(self.resolve("boatwoman"), "boat")
-        self.assertEqual(self.resolve("BOATWOMAN"), "boat")
-
-    def test_a_unique_prefix_matches_a_library_voice(self) -> None:
-        self.assertEqual(self.resolve("Jiub"), "jiub")
-        self.assertEqual(self.resolve("Arturo Casares"), "arturo")
-        self.assertEqual(self.resolve("Edward - British, Dark, Seductive"), "edward")
-
-    def test_accents_are_ignored(self) -> None:
-        self.assertEqual(self.resolve("Alberto Rodriguez - Serious, Narrative"), "alberto")
-
-    def test_the_two_ergalla_clones_are_told_apart_by_the_alias_table(self) -> None:
-        self.assertEqual(self.resolve("Socucius Ergalla"), "chargen")
-        self.assertEqual(self.resolve("Sococius Ergalla"), "questions")
-
-    def test_an_unknown_or_empty_name_resolves_to_nothing(self) -> None:
-        self.assertIsNone(self.resolve(""))
-        self.assertIsNone(self.resolve("Nobody At All"))
-
-    def test_backfill_fills_only_manual_entries_without_an_id(self) -> None:
-        entries: dict[str, object] = {
-            "Misc/chargenname1.mp3": {"tool": "manual", "voice_name": "Jiub"},
-            "Misc/chargenwalk1.mp3": {"tool": "manual", "voice_name": ""},
-            "b/m/A.mp3": {"tool": "elevenlabs", "voice_name": "boatwoman", "voice_id": "keep"},
-            "v/hit1.mp3": {"tool": "none", "reason": "no speech"},
-        }
-        report = backfill_voices.backfill(entries, self.VOICES)
-        self.assertEqual(
-            [(row["path"], row["voice_id"]) for row in report],
-            [("Misc/chargenname1.mp3", "jiub"), ("Misc/chargenwalk1.mp3", None)],
-        )
-        self.assertEqual(entries["Misc/chargenname1.mp3"]["voice_id"], "jiub")
-        self.assertNotIn("voice_id", entries["Misc/chargenwalk1.mp3"])
-        self.assertEqual(entries["b/m/A.mp3"]["voice_id"], "keep")
 
 
 class SampleStoreTests(unittest.TestCase):
