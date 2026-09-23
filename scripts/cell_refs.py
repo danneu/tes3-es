@@ -160,6 +160,7 @@ class Ref:
     where: str
     exact: bool
     multiword: bool = False
+    func: str = ""  # the script function, lower case; "" for a dialogue filter
 
 
 # Where each function's cell argument sits among its arguments.
@@ -203,8 +204,8 @@ def args_of(rest: str) -> list[tuple[str, bool]]:
     return out
 
 
-def script_refs(text: str) -> Iterator[tuple[str, str, bool, bool]]:
-    """(value, line, exact, multiword) for each cell argument in a script text.
+def script_refs(text: str) -> Iterator[tuple[str, str, bool, bool, str]]:
+    """(value, line, exact, multiword, function) for each cell argument in a script text.
 
     Every cell function on a line is checked. A bare (unquoted) argument is
     read the way the engine reads it, as its first word only; `multiword`
@@ -230,7 +231,7 @@ def script_refs(text: str) -> Iterator[tuple[str, str, bool, bool]]:
             multiword = (not quoted and nxt is not None and not nxt[1]
                          and bool(WORD_RE.match(nxt[0])))
             exact = func in (f.lower() for f in EXACT_FUNCS)
-            yield value, line, exact, multiword
+            yield value, line, exact, multiword, func
 
 
 def refs(corpus: dict[str, list[Record]]) -> Iterator[Ref]:
@@ -254,8 +255,8 @@ def refs(corpus: dict[str, list[Record]]) -> Iterator[Ref]:
             else:
                 continue
             if isinstance(text, str) and text:
-                for value, line, exact, multiword in script_refs(text):
-                    yield Ref(path, rid, value, line, exact, multiword)
+                for value, line, exact, multiword, func in script_refs(text):
+                    yield Ref(path, rid, value, line, exact, multiword, func)
 
 
 def unreplaced(masters: dict[str, list[Record]],

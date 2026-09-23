@@ -130,6 +130,15 @@ class ChecksTests(unittest.TestCase):
         self.errors['twins'] = ''
         self.assertFalse(self.run_checks()[1]['passed'])
 
+    def test_cell_parity_problems_and_stale_rows_block(self) -> None:
+        self.assertEqual(checks.metrics('cell-parity', 'cell-parity: 0 problems, 0 stale (3 kept)', ''),
+                         ({'problems': 0, 'stale': 0}, True))
+        for text in ('cell-parity: 1 problems, 0 stale (0 kept)',
+                     'cell-parity: 0 problems, 1 stale (1 kept)'):
+            self.assertFalse(checks.metrics('cell-parity', text, '')[1])
+        with self.assertRaises(ValueError):
+            checks.metrics('cell-parity', 'cell-parity: done', '')
+
     def test_missing_malformed_and_duplicate_summaries_fail(self) -> None:
         for n, text in enumerate(['', 'typecheck: unknown',
                                   'typecheck: 0 kind mismatches\ntypecheck: 0 kind mismatches']):

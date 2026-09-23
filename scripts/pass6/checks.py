@@ -44,6 +44,13 @@ COMMANDS: dict[str, list[str]] = {
                   'tmp/en/Bloodmoon.json',
                   '--src', 'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
                   'src/Espanol - Bloodmoon'],
+    # Every Spanish cell filter and GetPCCell/ShowMap literal covers the
+    # cells its English covers (value level, no record ids; TOOLING 241).
+    'cell-parity': ['python3', 'scripts/cell_parity.py',
+                    '--en', 'tmp/en/Morrowind.json', 'tmp/en/Tribunal.json',
+                    'tmp/en/Bloodmoon.json',
+                    '--src', 'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
+                    'src/Espanol - Bloodmoon'],
     'typecheck': ['just', '_typecheck'],
     'build': ['just', 'build'],
     'spell': ['nix', 'develop', '-c', 'just', 'spell'],
@@ -246,6 +253,13 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
             raise ValueError('cell-refs summary line not found')
+        problems, stale = int(found.group(1)), int(found.group(2))
+        return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
+    if name == 'cell-parity':
+        found = re.search(r'^cell-parity: (\d+) problems, (\d+) stale \(\d+ kept\)$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('cell-parity summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
     if name == 'topics':
