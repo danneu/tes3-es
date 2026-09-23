@@ -284,5 +284,32 @@ class ConsumersTest(unittest.TestCase):
         self.assertIn("\tspace\t", text)
         self.assertIn("\tparen\t", text)
 
+    def test_topic_collisions_skip_voice_lines(self) -> None:
+        """A Voice line (Hello, Idle...) is only a subtitle message box
+        (dialoguemanagerimp.cpp:655-656), so it links nothing; the same
+        text in a Greeting does."""
+        plugin = self.root / "plugin"
+        plugin.mkdir()
+        english = self.root / "english.json"
+        english.write_text(json.dumps([
+            {"type": "Dialogue", "id": "guar", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "resp", "text": "response"}]))
+        (plugin / "topic.json").write_text(json.dumps([
+            {"type": "Dialogue", "id": "guar", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "resp", "text": "respuesta"},
+            {"type": "Dialogue", "id": "Hello", "dialogue_type": "Voice"},
+            {"type": "DialogueInfo", "id": "bark", "text": "la guarida"},
+            {"type": "Dialogue", "id": "Greeting", "dialogue_type": "Greeting"},
+            {"type": "DialogueInfo", "id": "greet", "text": "la guarida"}]))
+        self.table([{"id": "bark", "topic": "Hello", "en": "lair"},
+                    {"id": "greet", "topic": "Greeting", "en": "lair"}])
+        report = self.root / "collisions.tsv"
+        with contextlib.redirect_stderr(io.StringIO()):
+            topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
+                                   str(report), str(self.root / "none.tsv"))
+        text = report.read_text()
+        self.assertNotIn("\tbark\t", text)
+        self.assertIn("\tgreet\t", text)
+
 if __name__ == "__main__":
     unittest.main()

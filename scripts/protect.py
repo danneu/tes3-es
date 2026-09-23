@@ -66,8 +66,15 @@ def links_text(record_type, dialogue_type=None, quest_state=None):
     `mEntry->getText()` -- a journal entry's body. So a topic id that a
     quest title happens to contain never linked, and a title losing one is a
     checker artifact, never a reason to keep a mistranslation (DECISIONS 133).
+
+    A Voice line (Hello, Idle, Attack, Hit, Flee, Thief...) is not
+    hyperlinked either: `DialogueManager::say` shows it only as a subtitle
+    message box (openmw f4bec414, apps/openmw/mwdialogue/
+    dialoguemanagerimp.cpp:655-656; TOOLING 238).
     """
     if record_type in UNLINKED_TYPES:
+        return False
+    if record_type == "DialogueInfo" and dialogue_type == "Voice":
         return False
     return not (record_type == "DialogueInfo"
                 and dialogue_type == "Journal"

@@ -82,8 +82,12 @@ if TYPE_CHECKING:
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Dialogue kinds whose entries are spoken lines the engine hyperlinks.
-LINE_TYPES = {"Topic", "Greeting", "Voice", "Persuasion"}
+# Dialogue kinds whose entries are spoken lines the engine hyperlinks. Not
+# Voice (Hello, Idle, Attack, Hit, Flee, Thief...): `DialogueManager::say`
+# shows those only as a subtitle message box, never through the dialogue
+# window's hypertext (openmw f4bec41444214a7903bebd178389ca22ca13f646,
+# apps/openmw/mwdialogue/dialoguemanagerimp.cpp:625-656; TOOLING 238).
+LINE_TYPES = {"Topic", "Greeting", "Persuasion"}
 
 # The speaker filters that are compared; rank and the script filters are
 # ignored, as is the disposition. The cell compares by prefix (`compatible`).

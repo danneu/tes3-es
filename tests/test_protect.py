@@ -41,6 +41,10 @@ class QuestNameLinkTest(unittest.TestCase):
     def test_a_name_outside_a_journal_is_link_bearing(self) -> None:
         self.assertTrue(protect.links_text("DialogueInfo", "Greeting", "Name"))
 
+    def test_a_voice_line_is_not_link_bearing(self) -> None:
+        """Hello, Idle, Attack... are a subtitle message box only."""
+        self.assertFalse(protect.links_text("DialogueInfo", "Voice", None))
+
     def test_ini_text_is_not_link_bearing(self) -> None:
         self.assertFalse(protect.links_text("Ini"))
 

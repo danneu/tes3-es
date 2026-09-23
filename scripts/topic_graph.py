@@ -59,8 +59,9 @@ English id and is counted on stderr; a registry row declaring a Spanish-only
 topic is already settled and is not counted as unpaired.
 
 Only the dialogue kinds the engine draws in the dialogue window are walked
-(Topic, Greeting, Voice, Persuasion -- `topic_collisions.LINE_TYPES`), and
-only lines that have both an English and a Spanish text.
+(Topic, Greeting, Persuasion -- `topic_collisions.LINE_TYPES`; a Voice line
+is only ever a subtitle message box, TOOLING 238), and only lines that have
+both an English and a Spanish text.
 
 Output (TSV, --out, default tmp/topic-graph.tsv):
     kind, topic_en, topic_es, type, id, dialogue_type, speaker, en, es

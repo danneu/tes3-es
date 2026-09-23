@@ -155,6 +155,25 @@ class TopicGraphTest(unittest.TestCase):
         found, _kept, _stale = self.run_check()
         self.assertEqual(found, [])
 
+    def test_a_voice_line_links_nothing_in_either_language(self) -> None:
+        """A Voice line is only a subtitle message box
+        (dialoguemanagerimp.cpp:655-656): no missing and no stray row, while
+        the same pair of texts in a Greeting reports both."""
+        self.smuggling()
+        for iid, en, es in (("m", "I hear talk of smuggling here.",
+                             "Aquí se habla de asuntos turbios."),
+                            ("s", "I hear talk of dark dealings here.",
+                             "Aquí se habla de contrabando.")):
+            for name, kind in (("Hello", "Voice"), ("Greeting 1", "Greeting")):
+                rid = kind[0].lower() + iid
+                self.add_english(topic(name, kind, info(rid, kind, en)))
+                self.add_spanish(f"{name} {iid}", topic(
+                    name, kind, info(rid, kind, es)))
+                self.add_alignment(rid, name, en)
+        found, _kept, _stale = self.run_check()
+        self.assertEqual(sorted((r["kind"], r["id"]) for r in found),
+                         [("missing", "gm"), ("stray", "gs")])
+
     # --- exceptions --------------------------------------------------------
 
     def test_an_exception_silences_a_row_and_is_counted_as_kept(self) -> None:
