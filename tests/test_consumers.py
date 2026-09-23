@@ -169,8 +169,7 @@ class ConsumersTest(unittest.TestCase):
         self.assertEqual(topic_collisions.english_ids([str(english)], topics)["imperio"],
                          ["Empire", "Imperial province"])
         report = self.root / "collisions.tsv"
-        with patch.object(topic_collisions.spell, "hunspell", return_value=set()), \
-                contextlib.redirect_stderr(io.StringIO()):
+        with contextlib.redirect_stderr(io.StringIO()):
             result = topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
                                            str(report), str(self.root / "none.tsv"))
         self.assertEqual(result, (1, 1))
@@ -198,12 +197,59 @@ class ConsumersTest(unittest.TestCase):
             {"type": "DialogueInfo", "id": "g1", "text": "Ella es sanadora"}]))
         self.table([{"id": "g1", "topic": "Greeting", "en": "She helps travelers"}])
         report = self.root / "collisions.tsv"
-        with patch.object(topic_collisions.spell, "hunspell", return_value=set()), \
-                contextlib.redirect_stderr(io.StringIO()):
+        with contextlib.redirect_stderr(io.StringIO()):
             result = topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
                                            str(report), str(self.root / "none.tsv"))
         self.assertEqual(result, (1, 1))
         self.assertIn("\tg1\t", report.read_text())
+
+    def collide(self, topic_records: list[dict[str, str]],
+                lines: list[dict[str, str]], en: dict[str, str]) -> str:
+        """Run the check on one topic and a Greeting; return the report."""
+        plugin = self.root / "plugin"
+        plugin.mkdir()
+        english = self.root / "english.json"
+        english.write_text(json.dumps([
+            {"type": "Dialogue", "id": topic_records[0]["id"], "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "resp", "text": "response"}]))
+        (plugin / "topic.json").write_text(json.dumps([
+            *topic_records,
+            {"type": "Dialogue", "id": "Greeting", "dialogue_type": "Greeting"},
+            *lines]))
+        self.table([{"id": iid, "topic": "Greeting", "en": text}
+                    for iid, text in en.items()])
+        report = self.root / "collisions.tsv"
+        with contextlib.redirect_stderr(io.StringIO()):
+            topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
+                                   str(report), str(self.root / "none.tsv"))
+        return report.read_text()
+
+    def test_topic_collisions_check_ids_that_are_not_words(self) -> None:
+        """`guar` is no Spanish word, but it prefixes "guarida"."""
+        text = self.collide(
+            [{"type": "Dialogue", "id": "guar", "dialogue_type": "Topic"},
+             {"type": "DialogueInfo", "id": "resp", "text": "respuesta"}],
+            [{"type": "DialogueInfo", "id": "g1", "text": "la guarida del lord"}],
+            {"g1": "the lord's lair"})
+        self.assertIn("\tg1\t", text)
+
+    def test_topic_collisions_honour_the_cell_filter_by_prefix(self) -> None:
+        """A cell filter matches as a prefix of the cell name
+        (filter.cpp:196-203), so a line in another cell cannot link a topic
+        answered only in the camp, and a line in a sub-cell can."""
+        text = self.collide(
+            [{"type": "Dialogue", "id": "guar", "dialogue_type": "Topic"},
+             {"type": "DialogueInfo", "id": "resp", "text": "respuesta",
+              "speaker_cell": "Campamento Urshilaku"}],
+            [{"type": "DialogueInfo", "id": "far", "text": "la guarida",
+              "speaker_cell": "Balmora"},
+             {"type": "DialogueInfo", "id": "near", "text": "la guarida",
+              "speaker_cell": "Campamento Urshilaku, Yurta"},
+             {"type": "DialogueInfo", "id": "any", "text": "la guarida"}],
+            {"far": "lair", "near": "lair", "any": "lair"})
+        self.assertNotIn("\tfar\t", text)
+        self.assertIn("\tnear\t", text)
+        self.assertIn("\tany\t", text)
 
     def test_topic_collisions_require_a_leading_separator_not_trailing(self) -> None:
         """A match needs a separator (space, "(", ...) before it, per
@@ -229,8 +275,7 @@ class ConsumersTest(unittest.TestCase):
             {"id": "space", "topic": "Greeting", "en": "Third line"},
             {"id": "paren", "topic": "Greeting", "en": "Fourth line"}])
         report = self.root / "collisions.tsv"
-        with patch.object(topic_collisions.spell, "hunspell", return_value=set()), \
-                contextlib.redirect_stderr(io.StringIO()):
+        with contextlib.redirect_stderr(io.StringIO()):
             topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
                                    str(report), str(self.root / "none.tsv"))
         text = report.read_text()

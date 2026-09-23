@@ -35,8 +35,9 @@ Two rules narrow a raw walk to a link that matters:
     filters are compatible with at least one response of that topic. The
     rule is `topic_collisions.compatible`: field by field over speaker_id,
     race, class, faction and sex, compatible when either side is empty or
-    the two are equal. The filters are engine data, not translated, so the
-    same filters decide on both sides.
+    the two are equal. The cell is left out (`cells=False`): these filters
+    are engine data, not translated, so the same filters decide on both
+    sides, but cell names are translated.
   * self-echo. A Topic response that names its own topic is not a link: the
     player clicked that topic to hear the line (as `link_marks.py` has it).
 
@@ -175,7 +176,10 @@ class Side:
             key = (phrase, signature)
             compatible = self._compatible.get(key)
             if compatible is None:
-                compatible = any(topic_collisions.compatible(who, response)
+                # Cell-blind (cells=False): one line's filters test both
+                # languages, and cell names are translated.
+                compatible = any(topic_collisions.compatible(who, response,
+                                                             cells=False)
                                  for response in self.responses.get(phrase, ()))
                 self._compatible[key] = compatible
             if compatible:

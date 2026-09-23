@@ -22,9 +22,10 @@ re-approximating it with a whole-word regex.
 
 The check is data-driven, so it also covers Tamriel Rebuilt:
 
-  * a topic is a candidate when its id is a single word whose lowercase form
-    hunspell es_ES knows (the candidates are listed on stderr to eyeball;
-    multi-word ids are skipped, an accidental phrase match is not realistic);
+  * every live Topic id is a candidate. Until 2026-09-23 only single-word
+    ids hunspell es_ES knew were, which hid ids that are not words but
+    prefix ones: `guar` paints "guardia" and "guarida", `Mara` paints
+    "maravilloso" (scratch/2026-09-23-cleanup-audit.md, class 7);
   * a line is reported when its Spanish contains the topic id the way the
     engine would link it (leading separator, no trailing check, overlaps
     resolved longest-first), its English does NOT already spell the English
@@ -33,9 +34,15 @@ The check is data-driven, so it also covers Tamriel Rebuilt:
     real, deliberate link is not reported), and the line's speaker filters
     are compatible with at least one response of the topic.
 
-Compatibility is field by field over speaker_id, race, class, faction and
-sex: compatible when either side is empty or the two are equal. Rank, cell,
-disposition and the script filters are ignored. A line with no speaker
+Compatibility is field by field over speaker_id, race, class, faction, sex
+and cell: compatible when either side is empty or the two are equal, and
+for the cell when one is a case-insensitive prefix of the other. The engine
+tests a cell filter as a prefix of the player's cell name
+(apps/openmw/mwdialogue/filter.cpp:196-203 `Filter::testActor`,
+`ciStartsWith`, openmw f4bec41444214a7903bebd178389ca22ca13f646), and a
+topic only paints in the window of an NPC who answers it (DECISIONS 206), so
+a line said in one cell cannot link a topic answered only in another.
+Rank, disposition and the script filters are ignored. A line with no speaker
 filters is compatible with everything, which is the case that matters: a
 generic Greeting the named NPC can also say links just the same.
 
@@ -45,15 +52,15 @@ Output (TSV, --out, default tmp/topic-collisions.tsv):
 `snippet` 120 characters of the Spanish around the match. `type` and `id`
 address the record, so `just ctx DialogueInfo <id>` opens it.
 
-Exceptions (TSV, `#` comments allowed), default topic-collisions-ok.tsv
-beside glossary.tsv:
+Exceptions (TSV, `#` comments allowed), default topic-collisions-ok.tsv:
     topic_es<TAB>id<TAB>note
 One row per reviewed line the owner accepted; an id of "*" is a per-topic
-rule that accepts every line of that topic. Exceptions that matched nothing
-are counted on stderr, so a stale one shows up.
-
-Needs `hunspell` on PATH with the es_ES dictionary reachable (DICPATH), as
-provided by `nix develop`, the same way spell.py does.
+rule that accepts every line of that topic. The file belongs to the
+`topic-graph` gate (DECISIONS 206), which reports a row that excuses
+nothing as stale; this review list only reads it to skip accepted lines and
+counts how many it skipped. It reports no stale rows of its own: a row the
+gate keeps can excuse a line this list never reaches (a missing or English-
+parity case), so "matched nothing here" is not "stale".
 
 Exit code is always 0; the count is the report.
 """
@@ -68,7 +75,6 @@ from typing import TYPE_CHECKING, Any
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import protect  # noqa: E402
-import spell  # noqa: E402
 from aligned import read_aligned  # noqa: E402
 
 if TYPE_CHECKING:
@@ -79,10 +85,10 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Dialogue kinds whose entries are spoken lines the engine hyperlinks.
 LINE_TYPES = {"Topic", "Greeting", "Voice", "Persuasion"}
 
-# The speaker filters that are compared; rank, cell and the script filters
-# are ignored, as is the disposition.
+# The speaker filters that are compared; rank and the script filters are
+# ignored, as is the disposition. The cell compares by prefix (`compatible`).
 SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
-                  "speaker_faction", "sex")
+                  "speaker_faction", "sex", "speaker_cell")
 
 SNIPPET = 120
 
@@ -102,10 +108,22 @@ def speaker(rec):
     return out
 
 
-def compatible(line, resp):
-    """Could one actor pass both filter sets? Empty means "any"."""
-    return all(not line[f] or not resp[f] or line[f] == resp[f]
-               for f in SPEAKER_FIELDS)
+def compatible(line, resp, cells: bool = True) -> bool:
+    """Could one actor pass both filter sets? Empty means "any".
+
+    The engine matches a cell filter as a prefix of the current cell's name,
+    so two cell filters can both pass when one is a prefix of the other.
+    `cells=False` ignores the cell: `topic_graph.py` tests the English side
+    with the Spanish line's filters, and cell names are translated.
+    """
+    for f in SPEAKER_FIELDS:
+        a, b = line[f], resp[f]
+        if not a or not b or a == b or (f == "speaker_cell" and not cells):
+            continue
+        if f == "speaker_cell" and (a.startswith(b) or b.startswith(a)):
+            continue
+        return False
+    return True
 
 
 def scan_src(dirs):
@@ -378,18 +396,6 @@ def read_english(aligned: str | os.PathLike[str]) -> tuple[dict[tuple[str, str],
     return by_key, by_id
 
 
-# --- candidates -----------------------------------------------------------
-
-def common_words(topics):
-    """The topic ids that are a single Spanish dictionary word."""
-    single = sorted({t for t in topics if t.strip() and not re.search(r"\s", t)})
-    if not single:
-        return []
-    words = [t.lower() for t in single]
-    bad = spell.hunspell(words)
-    return [t for t, w in zip(single, words) if w not in bad]
-
-
 # --- exceptions -----------------------------------------------------------
 
 def read_ok(path):
@@ -430,9 +436,7 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     en_of = english_ids(en_paths, es_topics, dead=dead, aligned=aligned,
                         report=True, registry=align.read_topics())
 
-    words = common_words(topics)
-    print("topic-collisions: %d common-word topics: %s"
-          % (len(words), ", ".join(words)), file=sys.stderr)
+    words = sorted(t for t in topics if t.strip())
 
     cands = {}
     for t in words:
@@ -491,10 +495,9 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         for row in rows:
             f.write("\t".join(row) + "\n")
 
-    stale = len(allowed) - len(used)
     if allowed:
-        print(f"topic-collisions: {len(used)} allowed by {ok_path}"
-              + (f", {stale} stale" if stale else ""), file=sys.stderr)
+        print(f"topic-collisions: {len(used)} rows of {ok_path} skipped lines",
+              file=sys.stderr)
     return len(rows), len({r[0] for r in rows})
 
 
