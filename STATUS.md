@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A22 | Review R2-2: Tribunal Hello Thieves Guild greetings: Toad "Sapo" -> "ratero" (the record rank); Operativo, Encapuchado, Salteador, Mocoso lower case as vocatives. | 5 | 5 | 0 | 0 | this commit |
 | A21 | Review R2-2: Tribunal Hello rank greetings, Legion/Mages/Temple/Cult: Trooper "Patrullero" -> "Soldado" (3); Mages Guild Wizard rank 7 "hechicero" -> "mago" and Magician rank 5 "mago" -> "hechicero" per the record; "Un Asociado" -> "asociado"; Temple Layman "Laico" -> "seglar"; "Casa de los Conflictos" -> "Casa de los Problemas" (2, the 41-line form); Cult "Teúrgo" -> "teúrgo". | 10 | 10 | 0 | 0 | this commit |
 | A20 | Review R2-2: Tribunal Hello rank greetings for the Great Houses use the Faction record ranks: Redoran "Archimaestro" -> "Maestro supremo" (4), "Padre/Hermano/Primo de Redoran" -> "... de la Casa de Redoran" (12; "Casa Redoran" would link the House Redoran topic, which these speakers do not answer), Hireling "Asalariado" -> "Secuaz" in Hlaalu, Telvanni and Redoran (12). | 28 | 28 | 0 | 0 | this commit |
 | A19 | Review R1-B: Book chargen statssheet opened with an invented oath ("Juro solemnemente ... que %PCName será liberado", masculine and a second %PCName); now follows the English "For release, by ... decree, to the district": "Para su puesta en libertad, por decreto del emperador ...". | 1 | 1 | 0 | 0 | this commit |
