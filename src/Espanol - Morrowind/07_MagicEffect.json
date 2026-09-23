@@ -506,7 +506,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_Drain",
-    "description": "Este efecto baja temporalmente el valor de uno de los atributos de una víctima. Sólo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud son los puntos de atributo reducidos cada segundo de duración.\r\n",
+    "description": "Este efecto baja temporalmente el valor de uno de los atributos de una víctima. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud son los puntos de atributo reducidos cada segundo de duración.\r\n",
     "data": {
       "school": "Destruction",
       "base_cost": 1.0,
@@ -651,7 +651,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de uno de los atributos de una víctima. Sólo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos no vuelven a sus valores originales al final de la duración del hechizo; sólo pueden ser restaurados con el hechizo o poción adecuada de restaurar atributo. La magnitud son los puntos de atributo perdidos cada segundo de duración.",
+    "description": "Este efecto baja el valor de uno de los atributos de una víctima. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos no vuelven a sus valores originales al final de la duración del hechizo; solo pueden ser restaurados con el hechizo o poción adecuada de restaurar atributo. La magnitud son los puntos de atributo perdidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 8.0,
@@ -767,7 +767,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de una de las habilidades de una víctima. Las habilidades no vuelven a sus valores originales al final de la duración del hechizo; sólo pueden ser restauradas con el hechizo o poción apropiados de restaurar habilidad. La magnitud son los puntos de habilidad perdidos cada segundo de duración.",
+    "description": "Este efecto baja el valor de una de las habilidades de una víctima. Las habilidades no vuelven a sus valores originales al final de la duración del hechizo; solo pueden ser restauradas con el hechizo o poción apropiados de restaurar habilidad. La magnitud son los puntos de habilidad perdidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 8.0,
@@ -1318,7 +1318,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto deja al objetivo incapaz de moverse. Este efecto no tiene magnitud, sólo duración.",
+    "description": "Este efecto deja al objetivo incapaz de moverse. Este efecto no tiene magnitud, solo duración.",
     "data": {
       "school": "Illusion",
       "base_cost": 40.0,
@@ -2159,7 +2159,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Si uno de los atributos de un objetivo ha sido reducido por ataques mágicos, el efecto puede restaurar el atributo a su valor original. Sólo afecta a Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. La magnitud son los puntos de atributo restaurados por cada segundo de duración.",
+    "description": "Si uno de los atributos de un objetivo ha sido reducido por ataques mágicos, el efecto puede restaurar el atributo a su valor original. Solo afecta a Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. La magnitud son los puntos de atributo restaurados por cada segundo de duración.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2304,7 +2304,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta temporalmente el valor de uno de los atributos de un sujeto. Sólo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud es el valor del incremento del atributo.",
+    "description": "Este efecto aumenta temporalmente el valor de uno de los atributos de un sujeto. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud es el valor del incremento del atributo.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2478,7 +2478,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto temporalmente transfiere una parte del atributo de la víctima al lanzador. Sólo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. El lanzador puede exceder el máximo del atributo durante la duración. Cuando el efecto acaba, tanto los atributos del lanzador como de la víctima vuelven a sus valores originales.",
+    "description": "Este efecto temporalmente transfiere una parte del atributo de la víctima al lanzador. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. El lanzador puede exceder el máximo del atributo durante la duración. Cuando el efecto acaba, tanto los atributos del lanzador como de la víctima vuelven a sus valores originales.",
     "data": {
       "school": "Mysticism",
       "base_cost": 2.0,
