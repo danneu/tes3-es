@@ -64,11 +64,21 @@ pass over the corpus. Files are written the way split.py writes them
 (indent=2, ensure_ascii off, trailing newline) so an untouched file
 produces no diff, except that editor-only "_note" keys are preserved.
 
+Repair mode (--repair) fixes references left behind by a rename made
+elsewhere: the old name is no longer a live cell (the Spanish plugins
+deleted the English record and added the Spanish one) but filters, doors or
+scripts still name it. It is refused when a live cell still carries the old
+name, or when no live cell name starts with the new one; the new name may
+be a prefix ("Templo de Mournhold" for a "Mournhold Temple" filter that
+matched every cell of the temple). `scripts/cell_refs.py` finds what needs
+repairing.
+
 Usage:
     rename_cell.py <old name> <new name> <src_dir>...
     rename_cell.py --map <renames.tsv> <src_dir>...   old<TAB>new per line
     rename_cell.py --dry-run ...                      report, write nothing
     rename_cell.py --no-scripts ...                   refuse if a Script names it
+    rename_cell.py --repair ...                       old name is gone, fix its references
 """
 
 import json
@@ -244,6 +254,34 @@ def scan_prefixes(corpus, low, lownew):
     return out
 
 
+def check_repair(corpus: dict[str, list[dict]], old: str, new: str) -> bool:
+    """Validate a repair: `old` names no live cell, some live cell starts with `new`."""
+    low, lownew = old.lower(), new.lower()
+    if not old or not new or low == lownew:
+        print("  error: old and new names must be non-empty and differ")
+        return False
+    live = 0
+    prefixed = 0
+    for records in corpus.values():
+        for rec in records:
+            if rec.get("type") != "Cell" or deleted(rec):
+                continue
+            name = rec.get("name")
+            if not isinstance(name, str):
+                continue
+            if name.lower() == low:
+                live += 1
+            if name.lower().startswith(lownew):
+                prefixed += 1
+    if live:
+        print(f"  error: a live cell is still named {old!r}; this is a rename, not a repair")
+        return False
+    if not prefixed:
+        print(f"  error: no live cell name starts with {new!r}")
+        return False
+    return True
+
+
 def check(corpus, old, new, no_scripts):
     """Validate a rename. Return (ok, defining_records, blocking_scripts)."""
     low, lownew = old.lower(), new.lower()
@@ -391,16 +429,21 @@ def apply_rename(corpus, old, new, no_scripts):
     return total, changed_paths
 
 
-def rename(corpus, old, new, no_scripts, changed_paths):
+def rename(corpus, old, new, no_scripts, changed_paths, repair=False):
     """Run one rename against the loaded corpus. Return True if applied."""
     print(f"{old!r} -> {new!r}")
-    ok, _defining, _blocking = check(corpus, old, new, no_scripts)
+    if repair:
+        ok = check_repair(corpus, old, new)
+    else:
+        ok, _defining, _blocking = check(corpus, old, new, no_scripts)
     if not ok:
         print("  skipped")
         return False
 
     by_value = {}
-    for path, value, ctx in scan_prefixes(corpus, old.lower(), new.lower()):
+    # A repair changes no live cell's name, so no prefix test changes meaning.
+    scanned = [] if repair else scan_prefixes(corpus, old.lower(), new.lower())
+    for path, value, ctx in scanned:
         by_value.setdefault(value, []).append(f"{path}: {ctx}")
     for value, where in sorted(by_value.items()):
         print(
@@ -446,10 +489,11 @@ def read_map(path):
 
 
 def main(argv):
-    flags = ("--dry-run", "--no-scripts")
+    flags = ("--dry-run", "--no-scripts", "--repair")
     args = [a for a in argv[1:] if a not in flags]
     dry_run = "--dry-run" in argv[1:]
     no_scripts = "--no-scripts" in argv[1:]
+    repair = "--repair" in argv[1:]
 
     if args and args[0] == "--map":
         if len(args) < 3:
@@ -470,7 +514,7 @@ def main(argv):
 
     changed_paths = set()
     done = sum(
-        rename(corpus, old, new, no_scripts, changed_paths)
+        rename(corpus, old, new, no_scripts, changed_paths, repair)
         for old, new in pairs
     )
     if not dry_run:
