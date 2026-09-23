@@ -4,6 +4,10 @@
 - Prefer `rg` (ripgrep) over `grep` when searching.
 - Use typed Python: annotate function parameters and return values, and give
   collections explicit types where inference is insufficient.
+- Plain ASCII still applies to prose, but Spanish text is written with its
+  accents and punctuation (á é í ó ú ü ñ ¿ ¡) wherever it appears: records,
+  docs, commit messages, and questions to the owner. Never write "Senor"
+  for "Señor".
 
 ## What this is
 
