@@ -2083,3 +2083,23 @@ Decision: "Envalentonar criatura", "Envalentonar humanoide", "Envalentonar besti
 Rejected: "Enardecer" (too close to Frenzy's "Enfurecer"); keeping "Tranquilizar".
 
 Consequences: 2 GMSTs, 3 spells, 7 lines. STATUS run A37.
+
+## 224. Rogue Telvanni are "Telvanni renegados"; the Archcanon is "el canónigo supremo" (2026-09-23)
+
+Context: review R3 found "pícaros Telvanni" in about 25 lines and a topic; every English use means the chartless settlements, and "pícaro" reads as a trickster or the Rogue class (the precedent is `rogue-necromancer.npc`, "Nigromante renegado"). Review R4 found Tribunal's "señor Archcanon" untranslated in 17 lines and a cell, while Morrowind says "canónigo supremo" more than 60 times.
+
+Decision: (1) "Rogue Telvanni" is "Telvanni renegados", topic and prose; the real rogue sense ("the most subtle rogue") keeps "pícaro". (2) The Archcanon is "el canónigo supremo", lower case in prose, with no "señor"; his office cell is "Templo de Mournhold: Oficina del canónigo supremo" (entry 72: no English word survives in a title). (3) Topics that reached their prose only through a different name take the prose's settled form: "bit of misinformation" is "información errónea" (it meant a lack of information), the disease topics are "Articulación pétrea" and "Sorbeseso" (entry 158), "San Llothis" (a typo), "El fuego y la fe" (entry 157), "Mina de Dissapla" and "Mina de Elith-Pal" (their cells, entry 14), "Tribu no llorada" (entry 209).
+
+Rejected: "pícaros Telvanni"; "señor canónigo supremo" (Saryoni is never "señor").
+
+Consequences: 8 topic renames, 1 cell, about 90 lines; 17 topic-graph-keep rows retired as the links returned. STATUS runs A43-A50.
+
+## 225. Potion names within 31 characters (2026-09-23)
+
+Context: 40 potion names were cut mid-word ("asequibl", "exclu"), elided "de" to "d", or named the wrong effect ("Escudo de luz" for Lightning Shield).
+
+Decision: a potion names its GMST effect ("Escudo eléctrico", "Visión nocturna"). When a family overflows, it drops "Poción de" for the whole family (Fortify and Restore already did); the shield families then take masculine grade words agreeing with escudo ("Escudo de fuego barato"). If a family still overflows, only the grade word is abbreviated, with the forms the family already used ("aseq.", "excl.", "calid."). Never "d" for "de", never a word cut mid-way.
+
+Rejected: keeping "Poción de" and abbreviating the effect.
+
+Consequences: 40 Alchemy names. STATUS run A45.
