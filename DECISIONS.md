@@ -2183,3 +2183,13 @@ Decision: (1) A word that addresses or describes the player is masculine, the Sp
 Rejected: splitting now with a silent AddTopic in the female line (the topic stays in the list, but the word in that line cannot be clicked), keeping the masculine topic word only in the linked female lines, and rewording each female line around the topic id. The owner chose to defer the whole split rather than pick among these. A neutral-rewording pass was also rejected: it cannot cover every line, and some rewordings come out stiffer.
 
 Consequences: no record changes. The research file and its candidate script are kept in scratch/.
+
+## 244. A god's epithet in descriptive apposition is lower case; a byname keeps its capitals (2026-09-23)
+
+Context: the Nine Divines topic lines wrote "Julianos, Dios de la Sabiduría y la Lógica, es..." for English "Julianos, God of Wisdom and Logic, is...", copying the English title case. Spanish capitalizes an epithet only when it stands for the name (RAE, Ortografía 2010, 4.2.4: "el Libertador", "Alfonso X el Sabio"). Owner, decision 4 of 2026-09-23 (lower case in apposition).
+
+Decision: (1) An epithet in descriptive apposition, one that says what the god is, is lower case: "Julianos, dios de la sabiduría y la lógica", "el dios dragón del tiempo", "diosa del amor". (2) A byname or antonomasia that stands for the name keeps its capitals: "la Señora de la Misericordia", "el Dragón del Norte", "el Poeta-Guerrero", "el Dios de la Justicia" standing for Stendarr, "Almalexia la Guardiana". (3) `tables/proper-nouns.tsv` lists bynames only; a descriptive row there is removed. GUIDELINES "Names" says so.
+
+Rejected: keeping the English title case in every epithet (a calque of English capitalization); lower case for bynames too (RAE keeps their capitals).
+
+Consequences: 40 topic lines in STATUS run A95; Zenithar's "Dios Mercader" and Almalexia's "la Guardiana" follow in R16's fixes. Books are left for the book queue.

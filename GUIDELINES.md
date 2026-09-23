@@ -147,8 +147,10 @@ respect the batch's scope.
   formula (Su Majestad, Su Alteza, Su Excelencia, Su Señoría); and a phrase
   in `tables/proper-nouns.tsv`, which protects organization names
   ("Gremio de Magos", "Guardia Real", "Boyante Armiger"), god names and
-  epithets ("Señora de la Misericordia", "Príncipe Daedra", "Rey Sombrío"),
+  bynames ("Señora de la Misericordia", "Príncipe Daedra", "Rey Sombrío"),
   the office phrase "Mujer Sabia", and the epithets Nerevarine and Encarnado.
+  An epithet in descriptive apposition, saying what a god is, is lower case:
+  "Julianos, dios de la sabiduría y la lógica" (DECISIONS 244).
   San and Santa keep their capital by DECISIONS 30. An Npc name that begins
   with its title keeps that capital as the first word of a label, so prose and
   label diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
