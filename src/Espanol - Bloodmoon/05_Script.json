@@ -212,6 +212,21 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "IngmarTeleport",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 147,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYVQQA5AeTAAAABgEDJyBYEhEgYxtTb2xzdGhlaW0sIFZhbGJyYW5kciBCYXJyb3cgPT0gMAUQAADywgAA4kMAAGzDAAAAAB1Ta2FhbCBWaWxsYWdlLCBJbmdtYXIncyBIb3VzZfkQAAAARAAIABQAFAACHBAOVGVsZXBvcnQJAQkBAQEDAFUNBPAyM2AG",
+    "text": "Begin IngmarTeleport\r\n \r\nif ( GetPCCell \"Solstheim, Túmulo Valbrandr\" == 0 )\r\n\t\tPositionCell, -121, 452, -236, 0, \"Poblado Skaal, Casa de Ingmar\"\r\n\t\tAiWander 512 0 0 40 20 20 0 0 0 0 0 0\r\n\t\tStopScript IngmarTeleport\r\n\tendif\r\nendif\r\n\r\nEnd IngmarTeleport\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "MirisaFollow",
     "header": {
       "num_shorts": 3,

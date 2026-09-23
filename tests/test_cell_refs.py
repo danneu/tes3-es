@@ -160,5 +160,52 @@ class CellRefsTest(unittest.TestCase):
         self.assertIn('cell-refs: 3 problems', out)
 
 
+    def test_english_scripts_left_running_are_checked(self) -> None:
+        def script(sid: str, text: str) -> Record:
+            return {'type': 'Script', 'flags': '', 'id': sid, 'text': text}
+
+        def topic(tid: str, deleted: bool = False) -> Record:
+            return {'type': 'Dialogue', 'flags': 'DELETED' if deleted else '', 'id': tid}
+
+        english = ENGLISH + [
+            # Runs in Spanish with its English literal: reported.
+            script('Stale', 'if ( GetPCCell "Elith-Pal Mine" == 0 )'),
+            # Replaced by a Spanish record of the same id: not reported.
+            script('Replaced', 'GetPCCell "Elith-Pal Mine"'),
+            # Names no English cell either, or only in a comment: not ours.
+            script('Typo', 'if ( GetPCCell "Elith Pal" == 1 )\r\n; GetPCCell "Raven Rock"'),
+            topic('renamed'),
+            info('20', script='ShowMap "Raven Rock"'),
+            topic('kept'),
+            info('21', script='ShowMap "Raven Rock"'),
+            info('22', cell='Elith-Pal Mine'),
+        ]
+        spanish = SPANISH[:8] + [
+            script('Replaced', 'GetPCCell "Mina de Elith-Pal"'),
+            # The English topic is erased (DECISIONS 180): its infos go too.
+            topic('renamed', deleted=True),
+            topic('kept'),
+            info('22', cell='Mina de Elith-Pal'),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'en.json').write_text(json.dumps(english))
+            (root / 'es').mkdir()
+            (root / 'es' / 'records.json').write_text(json.dumps(spanish))
+            code, out = self.run_gate(root)
+            (root / 'keep.tsv').write_text(
+                '# record\tvalue\tnote\nScript Stale\tElith-Pal Mine\tnever started\n')
+            kept_code, kept_out = self.run_gate(root)
+        self.assertEqual(code, 1)
+        self.assertIn("en.json: Script Stale: no cell starts with 'Elith-Pal Mine'", out)
+        self.assertIn("en.json: DialogueInfo 21: no cell starts with 'Raven Rock'", out)
+        for gone in ('Script Replaced', 'Script Typo', 'DialogueInfo 20', 'DialogueInfo 22'):
+            self.assertNotIn(gone, out)
+        self.assertIn('cell-refs: 2 problems', out)
+        # The keep file excuses an English record the way it does a Spanish one.
+        self.assertIn('cell-refs: 1 problems, 0 stale (1 kept)', kept_out)
+        self.assertEqual(kept_code, 1)
+
+
 if __name__ == '__main__':
     unittest.main()

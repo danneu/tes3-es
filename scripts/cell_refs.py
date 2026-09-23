@@ -27,7 +27,14 @@ What is checked, in every live record under the Spanish trees:
   AiFollowCell, CenterOnCell literals                   a whole name
 
 in Script.text and DialogueInfo.script_text, every call on a line. Comment
-lines and trailing comments are skipped. A bare (unquoted) argument counts
+lines and trailing comments are skipped.
+
+The same is checked in the English Script and DialogueInfo records that
+still run because the Spanish plugins do not replace them: no Spanish record
+has their id, and an info's topic is not DELETED by a Spanish plugin. Their
+English literals meet the Spanish cell names. A value that names no English
+cell either (a vanilla typo, already dead in English) is skipped; the fix
+for the rest is a Spanish override of the record. A bare (unquoted) argument counts
 as its first word, which is all the engine reads; a bare argument followed
 by another word is always a problem (quote it), never a keep row.
 Exceptions: cell-refs-keep.tsv (record, value, note), one row per value
@@ -48,7 +55,7 @@ import json
 import os
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Iterable, Iterator
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -250,6 +257,41 @@ def refs(corpus: dict[str, list[Record]]) -> Iterator[Ref]:
                     yield Ref(path, rid, value, line, exact, multiword)
 
 
+def unreplaced(masters: dict[str, list[Record]],
+               corpus: dict[str, list[Record]]) -> dict[str, list[Record]]:
+    """The English Scripts and DialogueInfos the Spanish plugins leave running.
+
+    A Spanish record of the same type and id replaces one (a DELETED one
+    removes it); an info also goes when a Spanish plugin DELETEs its topic
+    (DECISIONS 180) and no later one declares it live. A later master's
+    record replaces an earlier master's.
+    """
+    es_ids: set[tuple[str, str]] = set()
+    topic_dead: dict[str, bool] = {}
+    for path in corpus:  # load order
+        for rec in corpus[path]:
+            t, rid = rec.get("type"), str(rec.get("id", "")).lower()
+            if t in ("Script", "DialogueInfo"):
+                es_ids.add((t, rid))
+            elif t == "Dialogue":
+                topic_dead[rid] = deleted(rec)
+    last: dict[tuple[str, str], tuple[str, Record, bool]] = {}
+    for path, records in masters.items():
+        topic = ""
+        for rec in records:
+            t, rid = rec.get("type"), str(rec.get("id", "")).lower()
+            if t == "Dialogue":
+                topic = rid
+            elif t in ("Script", "DialogueInfo"):
+                live = not deleted(rec) and not (t == "DialogueInfo" and topic_dead.get(topic, False))
+                last[(str(t), rid)] = (path, rec, live)
+    out: dict[str, list[Record]] = {}
+    for key, (path, rec, live) in last.items():
+        if live and key not in es_ids:
+            out.setdefault(path, []).append(rec)
+    return out
+
+
 def load_json(path: str) -> list[Record]:
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -264,8 +306,13 @@ def main(argv: list[str]) -> int:
     args = ap.parse_args(argv[1:])
 
     names = Names()
+    en_names = Names()
+    masters: dict[str, list[Record]] = {}
     for path in args.en:
-        names.load(load_json(path))
+        masters[os.path.basename(path)] = load_json(path)
+        names.load(masters[os.path.basename(path)])
+        en_names.load(masters[os.path.basename(path)])
+    en_match = Matcher(en_names.all())
     corpus = rename_cell.load_corpus(args.src)
     for d in args.src:
         for path in sorted(p for p in corpus if p.startswith(d.rstrip("/") + "/")):
@@ -275,8 +322,13 @@ def main(argv: list[str]) -> int:
     kept = keeps.read(args.keep, KEEP_COLUMNS)
     used: set[keeps.Key] = set()
 
+    # English literals already dead in English are not ours to report; an
+    # English bare argument is read by its first word in both languages.
+    english = [replace(ref, multiword=False) for ref in refs(unreplaced(masters, corpus))
+               if (en_match.exact(ref.value) if ref.exact else en_match.prefix(ref.value))]
+
     problems = 0
-    for ref in refs(corpus):
+    for ref in list(refs(corpus)) + english:
         if ref.multiword:
             # Unquoted, the engine reads only the first word: never kept.
             problems += 1

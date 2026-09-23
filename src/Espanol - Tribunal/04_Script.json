@@ -17,6 +17,21 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "DrothPost",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 159,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYrQQApAifAAAABgEFGiBYzRAgZA1NU19Fc3RhdGVTYWxlID49IDcwBgEDKiBYEhEgYx5Nb3VybmhvbGQsIEdlb24gQXVsaW5lJ3MgSG91c2UgPT0gMAwBC9UQGnNpbHZlciBkYWdnZXJfZHJvdGhfdW5pcXVlAQDMEFAA//8cEAlEcm90aFBvc3QJAQkBAQECAKGD/MnjaQY=",
+    "text": "Begin DrothPost\r\n\r\n\r\nif ( GetJournalIndex \"MS_EstateSale\" >= 70 )\r\n\tif ( GetPCCell \"Mournhold, Casa de Geon Auline\" ==  0 )\r\n\t\t\"Geon Auline\"->removeitem \"silver dagger_droth_unique\" 1\r\n\t\tJournal MS_EstateSale 80\r\n\t\tStopScript DrothPost\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd DrothPost\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "ExitBlockMessage",
     "header": {
       "num_shorts": 1,
