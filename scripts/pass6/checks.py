@@ -37,6 +37,13 @@ COMMANDS: dict[str, list[str]] = {
     # standalone use.
     'align': ['just', 'align'],
     'lint': ['just', '_lint', '--json'],
+    # Every cell a filter or script names must still exist at runtime
+    # (English masters from `align`, then the Spanish plugins).
+    'cell-refs': ['python3', 'scripts/cell_refs.py',
+                  '--en', 'tmp/en/Morrowind.json', 'tmp/en/Tribunal.json',
+                  'tmp/en/Bloodmoon.json',
+                  '--src', 'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
+                  'src/Espanol - Bloodmoon'],
     'typecheck': ['just', '_typecheck'],
     'build': ['just', 'build'],
     'spell': ['nix', 'develop', '-c', 'just', 'spell'],
@@ -227,6 +234,13 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # tree's registry of records no script may rewrite, so a row with no
         # peninsular usage left is a question for the owner, not a failure.
         return {'hits': hits, 'stale': stale}, hits == 0
+    if name == 'cell-refs':
+        found = re.search(r'^cell-refs: (\d+) problems, (\d+) stale \(\d+ kept\)$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('cell-refs summary line not found')
+        problems, stale = int(found.group(1)), int(found.group(2))
+        return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
     if name == 'topics':
         found = re.search(r'^topics: (\d+) problems \(rows \d+\) -> .+$',
                           stdout + '\n' + stderr, re.MULTILINE)
