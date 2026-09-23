@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A28 | Review R2-3 / audit T11: Clothing mage_ring and thief_ring "Anillo del mago/del ladrón" -> "Anillo de mago" / "Anillo de ladrón", the form of the ~27 prose and choice lines each and of the sibling "Anillo de luchador". | 2 | 2 | 0 | 0 | this commit |
 | A27 | Review R2-3: Alchemy pyroil_tar_unique "Alquitrán Pyroil" -> "Alquitrán de Pyroil", the form of the 8 prose mentions (19 chars). | 1 | 1 | 0 | 0 | this commit |
 | A26 | Review R2-3: Clothing "mantle of woe" "Manto de aflicción" -> "Manto de la tragedia", the form of the topic and the 6 prose lines (record follows the prose majority, as for the tanto). | 1 | 1 | 0 | 0 | this commit |
 | A25 | Review R2-5: quest name MG_WiseWoman (Bloodmoon and Tribunal copies) "Reunirse con una Mujer Sabia" -> "Reunirse con una mujer sabia" (sentence case, EN "a Wise Woman" is generic). IC12_dinner_not and MS_Bouncer_Galms index-0 entries checked: no clear error, unchanged. | 2 | 2 | 0 | 0 | this commit |
