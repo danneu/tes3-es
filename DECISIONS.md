@@ -2003,3 +2003,23 @@ Decision: each of the 50 is closed by exactly one of three moves, chosen on the 
 Rejected: one exception per inflected plural, which would record nothing and go stale as soon as the singular appeared. Contracting "el cohesor de los dwemer" to the name "Cohesor dwemer", which reads better and silently drops a link the English makes. Rewriting the three in-book title lines to the shortened names, which would make the book read worse to satisfy a check that measures a width limit, not a translation.
 
 Consequences: 17 prose fields in 13 `src/` files, 29 exceptions and 2 plural forms in `terms/core/collection.json`; `lint` 50 divergences -> 0 and `ratchet.tsv` lint.prose_issues 50 -> 0, so the metric is now a floor at zero; gates 0. STATUS run L02.
+
+## 215. The Vivec district signs carry their cells' names (2026-09-23)
+
+Context: the cleanup audit (`scratch/2026-09-23-cleanup-audit.md`, class 1) found three Vivec sign activators whose names differed from the cells they mark, so the player read one name on the sign and another on entering.
+
+Decision: a sign names its cell verbatim (entry 14): `Ex_V_sign_fq_01` "Cuartel Extranjero", `Ex_V_sign_hallj_01` "Sala de la Justicia", `Ex_V_sign_hallw_01` "Sala de la Sabiduría". Owner's call, 2026-09-23.
+
+Rejected: "Barrio extranjero", "Sala de justicia", "Sala de sabiduría" (they break the sign-to-cell match); the audit's "Cantón Extranjero", a misreading of the cell name.
+
+Consequences: 3 Activator names. STATUS run A11.
+
+## 216. The Lord birthsign is "El Señor" (2026-09-23)
+
+Context: the Trollkin birthsign was "El Lord", an untranslated English word on the character-creation screen every player sees.
+
+Decision: the birthsign's name and description and its mentions in `bk_firmament` say "El Señor" ("el Corcel y el Señor", "La Estación del Señor"). "Lord" as a title of rank (Lord Dagoth, the Lord of a house) is a different word and is not touched by this entry. Owner's call, 2026-09-23.
+
+Rejected: "El Lord".
+
+Consequences: 1 Birthsign, 1 Book. STATUS run A12.
