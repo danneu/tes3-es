@@ -1,0 +1,1137 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, San Olms, Canal Sur-Dos",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1516077,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        45,
+        34,
+        23,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 16342,
+        "id": "dro'sakhar",
+        "temporary": false,
+        "translation": [
+          -79.563705,
+          -98.639206,
+          -124.36651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16343,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          192.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            36502.305,
+            -95727.56,
+            673.5091
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16344,
+        "id": "active_de_p_bed_28",
+        "temporary": true,
+        "translation": [
+          67.96248,
+          -217.96172,
+          -87.41019
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16345,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          169.65733,
+          -74.46312,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16346,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          111.66693,
+          -15.921676,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.79999995
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16347,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -173.15527,
+          -232.31784,
+          -95.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.58539814
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16348,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -127.87203,
+          -240.58733,
+          -31.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16349,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          -89.50233,
+          -232.38394,
+          -95.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16350,
+        "id": "barrel_01_cheapfood20",
+        "temporary": true,
+        "translation": [
+          -135.91197,
+          -172.05638,
+          -94.62919
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16351,
+        "id": "barrel_01_cheapfood20",
+        "temporary": true,
+        "translation": [
+          183.30405,
+          105.29398,
+          -94.62921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16352,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          157.85359,
+          122.32906,
+          -28.288462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483185
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16353,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          130.84985,
+          126.7797,
+          -94.62921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483185
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16354,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          108.502075,
+          -1.2245617,
+          -28.838
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16355,
+        "id": "light_com_candle_06",
+        "temporary": true,
+        "translation": [
+          -83.91237,
+          -235.51729,
+          -43.10284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16356,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -161.39145,
+          98.575966,
+          -64.38999
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16357,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -149.28275,
+          106.67708,
+          -65.206665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831847
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16358,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -175.23439,
+          87.84949,
+          -64.92503
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831853
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16359,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -173.25958,
+          121.18484,
+          -48.972004
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16360,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          -184.64978,
+          106.251625,
+          -59.87559
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16361,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          91.27261,
+          79.543236,
+          -123.62108
+        ],
+        "rotation": [
+          1.6000004,
+          1.683188,
+          3.283185
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16362,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          31.461187,
+          -170.43925,
+          -123.49662
+        ],
+        "rotation": [
+          1.6000005,
+          5.383186,
+          0.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16363,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -135.40402,
+          -176.35023,
+          -42.324112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.59999985
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16364,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          162.66054,
+          47.72233,
+          -39.638245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831854
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16365,
+        "id": "com_sack_03_ingredients",
+        "temporary": true,
+        "translation": [
+          -210.9409,
+          -253.34041,
+          -32.29138
+        ],
+        "rotation": [
+          6.1831856,
+          0.3,
+          2.7999995
+        ],
+        "scale": 1.25,
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16366,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          116.00652,
+          66.92665,
+          -115.312416
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          4.9977875
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16367,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          87.73961,
+          35.75013,
+          -121.041214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831844
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16368,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -127.604,
+          -236.846,
+          6.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9828413
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16369,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          8.1911125,
+          -298.6761,
+          -26.01311
+        ],
+        "rotation": [
+          1.5707964,
+          4.712389,
+          0.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16370,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -19.529488,
+          -297.23868,
+          -17.61204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 0.75000006,
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16371,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          71.469,
+          -68.25,
+          -50.924
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7123885
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16372,
+        "id": "misc_com_wood_cup_02",
+        "temporary": true,
+        "translation": [
+          56.89457,
+          -57.824295,
+          -61.20134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16373,
+        "id": "in_velothismall_room_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -64.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16374,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          66.69939,
+          -114.902565,
+          2.8513184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16375,
+        "id": "furn_de_screen_guar_01",
+        "temporary": true,
+        "translation": [
+          167.45457,
+          -134.72818,
+          2.8513184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16376,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          50.54135,
+          -67.13962,
+          -96.97296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16377,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -172.2135,
+          110.7463,
+          -96.93652
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16378,
+        "id": "furn_de_p_stool_02",
+        "temporary": true,
+        "translation": [
+          -152.10599,
+          67.968704,
+          -108.276184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16379,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          192.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16380,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          0.0,
+          576.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16381,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          55.33823,
+          -79.66571,
+          -68.14464
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000006
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16382,
+        "id": "Furn_de_rug_big_02",
+        "temporary": true,
+        "translation": [
+          56.831783,
+          -155.08296,
+          -131.72383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16383,
+        "id": "Misc_Uni_Pillow_02",
+        "temporary": true,
+        "translation": [
+          140.6053,
+          -219.14702,
+          -80.64789
+        ],
+        "rotation": [
+          0.0,
+          0.4,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16384,
+        "id": "Furn_de_practice_mat",
+        "temporary": true,
+        "translation": [
+          -145.41165,
+          -51.026672,
+          -127.87293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 0.72
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16385,
+        "id": "Furn_Practice_Dummy",
+        "temporary": true,
+        "translation": [
+          -193.02736,
+          -54.08488,
+          -58.691708
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16386,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          -159.12729,
+          -47.27092,
+          -29.6969
+        ],
+        "rotation": [
+          4.812391,
+          6.1831846,
+          4.6123886
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16387,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          -157.84392,
+          -62.01141,
+          -14.016433
+        ],
+        "rotation": [
+          4.4123907,
+          0.19999894,
+          4.312389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16388,
+        "id": "iron dagger",
+        "temporary": true,
+        "translation": [
+          34.072514,
+          -56.87126,
+          -66.04111
+        ],
+        "rotation": [
+          6.2831855,
+          3.1415927,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16389,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          -159.93416,
+          93.41271,
+          82.120316
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.09
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16390,
+        "id": "dark_77",
+        "temporary": true,
+        "translation": [
+          84.27114,
+          -238.26431,
+          63.47171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16391,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -155.46138,
+          93.30931,
+          101.717026
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16392,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          166.5286,
+          38.58986,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9000002
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16393,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          221.80463,
+          -145.5726,
+          94.1179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16394,
+        "id": "probe_bent",
+        "temporary": true,
+        "translation": [
+          3.8374712,
+          -293.88388,
+          -30.62966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.500001
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 5,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16395,
+        "id": "probe_apprentice_01",
+        "temporary": true,
+        "translation": [
+          -34.163788,
+          -297.8089,
+          -30.391987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.799999
+        ],
+        "owner": "dro'sakhar",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16396,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          68.533455,
+          -286.44324,
+          94.1179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16397,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -221.1894,
+          -172.11308,
+          94.1179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16398,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          221.80463,
+          32.38769,
+          94.1179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16399,
+        "id": "furn_de_tapestry_04",
+        "temporary": true,
+        "translation": [
+          -221.1894,
+          54.379307,
+          94.1179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, San Olms, Canal Sur-Dos",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          -2,
+          12,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          2,
+          134,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -120,
+          -22,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -83,
+          91,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -68,
+          -104,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYVQEA8A4AAAABAAAAAwAAAAIAAAAEAAMAAwEAAAAAAgAAAAQAR2W5aS4Y2ADC"
+  }
+]

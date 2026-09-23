@@ -1,0 +1,3004 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, San Olms, Sala de Campesinos y Jornaleros",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        71,
+        62,
+        50,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 16639,
+        "id": "gindas ildram",
+        "temporary": false,
+        "translation": [
+          121.36578,
+          67.92426,
+          -104.76452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16640,
+        "id": "fedura sethan",
+        "temporary": false,
+        "translation": [
+          -166.33246,
+          162.99097,
+          -95.141365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16641,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -192.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            1825.5021,
+            -520.4754,
+            -30.968496
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, San Olms, Planta Central"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16642,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            2080.8586,
+            258.00964,
+            -30.588001
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, San Olms, Planta Central"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16643,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          832.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "lock_level": 20
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16644,
+        "id": "de_p_desk_01_pos2",
+        "temporary": true,
+        "translation": [
+          262.00354,
+          -26.89701,
+          -75.31726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5831861
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16645,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          148.68448,
+          151.2637,
+          -69.996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2829642
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16646,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          166.1692,
+          150.02,
+          -69.99646
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831861
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16647,
+        "id": "ingred_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          156.93498,
+          145.42052,
+          -65.0228
+        ],
+        "rotation": [
+          0.0,
+          2.083187,
+          3.1831865
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16648,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          190.57147,
+          149.2857,
+          -68.82435
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16649,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          192.92328,
+          146.73038,
+          -68.611305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16650,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          187.03848,
+          148.34912,
+          -68.51307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16651,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          196.99358,
+          145.04778,
+          -68.383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16652,
+        "id": "ingred_saltrice_01",
+        "temporary": true,
+        "translation": [
+          183.4726,
+          147.14569,
+          -68.446785
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.483186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16653,
+        "id": "ingred_wickwheat_01",
+        "temporary": true,
+        "translation": [
+          231.35902,
+          117.69984,
+          -69.16173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16654,
+        "id": "ingred_wickwheat_01",
+        "temporary": true,
+        "translation": [
+          235.91919,
+          118.50197,
+          -67.84904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16655,
+        "id": "ingred_wickwheat_01",
+        "temporary": true,
+        "translation": [
+          237.22408,
+          112.18225,
+          -69.46988
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16656,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          70.93378,
+          133.62682,
+          -69.06238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16657,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          73.96229,
+          133.25285,
+          -69.06238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16658,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          67.7727,
+          134.50694,
+          -69.06238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16659,
+        "id": "ingred_marshmerrow_01",
+        "temporary": true,
+        "translation": [
+          77.455284,
+          132.56804,
+          -69.06238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.5831866
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16660,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -19.543,
+          135.841,
+          -46.919964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.699877
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16661,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          19.847668,
+          146.30255,
+          -63.93251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831866
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16662,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          22.484606,
+          -52.333317,
+          -120.012245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ],
+        "scale": 1.1800001,
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16663,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          -15.7277,
+          -52.056232,
+          -110.94696
+        ],
+        "rotation": [
+          0.1,
+          0.20000002,
+          0.0
+        ],
+        "scale": 1.34,
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16664,
+        "id": "light_de_candle_01_64",
+        "temporary": true,
+        "translation": [
+          295.84872,
+          3.8048532,
+          -41.50617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16665,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -313.65085,
+          132.61014,
+          -98.23685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831855
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16666,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -307.36246,
+          151.5654,
+          -98.23685
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831858
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16667,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -314.5901,
+          169.97409,
+          -98.236855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1081855
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16668,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          -308.28674,
+          188.89131,
+          -98.236855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831856
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16669,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -315.2276,
+          223.07378,
+          -15.253556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16670,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -303.80292,
+          223.96445,
+          -15.253557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16671,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -303.0468,
+          212.05443,
+          -15.253557
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16672,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -314.4715,
+          211.16376,
+          -15.253558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16673,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          -305.04837,
+          133.68431,
+          -16.85812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8831868
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16674,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -299.60806,
+          123.318855,
+          -22.467186
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831877
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16675,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          -308.20816,
+          144.79367,
+          -20.027952
+        ],
+        "rotation": [
+          0.0,
+          5.2831864,
+          5.3831863
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16676,
+        "id": "food_kwama_egg_02",
+        "temporary": true,
+        "translation": [
+          228.22736,
+          -38.93974,
+          -45.3371
+        ],
+        "rotation": [
+          0.0,
+          4.9831853,
+          4.883186
+        ],
+        "scale": 0.95000005,
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16677,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          131.02553,
+          137.71193,
+          -62.84976
+        ],
+        "rotation": [
+          0.0,
+          3.8831873,
+          3.5831866
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16678,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          244.91008,
+          -35.271225,
+          -45.95332
+        ],
+        "rotation": [
+          0.0,
+          1.7831873,
+          5.383188
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16679,
+        "id": "barrel_01_ashyams",
+        "temporary": true,
+        "translation": [
+          546.90674,
+          49.377007,
+          -94.74518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16680,
+        "id": "barrel_01_ashyams",
+        "temporary": true,
+        "translation": [
+          612.64954,
+          53.72113,
+          -94.74516
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831856
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16681,
+        "id": "barrel_01_ashyams",
+        "temporary": true,
+        "translation": [
+          505.2709,
+          3.7957618,
+          -94.531296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4831848
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16682,
+        "id": "barrel_01_ashyams",
+        "temporary": true,
+        "translation": [
+          565.3043,
+          -9.893859,
+          -93.1367
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16683,
+        "id": "barrel_01_saltrice",
+        "temporary": true,
+        "translation": [
+          778.5572,
+          -82.804794,
+          -94.62921
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16684,
+        "id": "barrel_01_saltrice",
+        "temporary": true,
+        "translation": [
+          829.2608,
+          -173.37885,
+          -94.629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6163223
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16685,
+        "id": "barrel_01_saltrice",
+        "temporary": true,
+        "translation": [
+          777.8542,
+          -141.5957,
+          -94.62918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1999993
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16686,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          545.6158,
+          -317.61676,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8081846
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16687,
+        "id": "com_basket_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          493.53876,
+          -318.19766,
+          -92.74563
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8581853
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16688,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          723.47327,
+          -307.9997,
+          -26.361368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.258186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16689,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          649.07385,
+          -308.84912,
+          -25.856915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16690,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          636.1754,
+          -310.5034,
+          9.35247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16691,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          713.95984,
+          -308.71915,
+          10.017569
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16692,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          610.89716,
+          -307.4869,
+          -80.57269
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16693,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          662.42737,
+          -312.94458,
+          -80.78937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0831857
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16694,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          691.0576,
+          -309.49744,
+          -113.131386
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831857
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16695,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          470.98315,
+          -103.71038,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16696,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          473.794,
+          -174.5086,
+          -95.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16697,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          817.76715,
+          -305.0727,
+          0.4901123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16698,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16699,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16700,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16701,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16702,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16703,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16704,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16705,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16706,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16707,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16708,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16709,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16710,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16711,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          768.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16712,
+        "id": "in_velothismall_hall_04",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16713,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          241.61545,
+          18.439045,
+          -94.94731
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16714,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          191.18488,
+          136.2931,
+          -99.35936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16715,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          20.067787,
+          143.36809,
+          -98.951385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16716,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -310.16547,
+          169.48625,
+          -36.40644
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16717,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          258.78766,
+          312.59866,
+          -109.19664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16718,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          1.8286061,
+          124.84803,
+          -132.06856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16719,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          674.91394,
+          -307.43677,
+          -52.303833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16720,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -231.24548,
+          348.67902,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16721,
+        "id": "chest_small_01_gold_25",
+        "temporary": true,
+        "translation": [
+          191.08096,
+          115.78849,
+          -64.955795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "scale": 0.85,
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1,
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16722,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          469.77713,
+          759.8457,
+          -48.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16723,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          154.14291,
+          306.41095,
+          0.49015045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5581856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16724,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          -80.117325,
+          -50.61226,
+          0.49013233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5588737
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16725,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          444.60098,
+          -234.43968,
+          -71.34931
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1581864
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16726,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          831.1841,
+          -65.40299,
+          -86.36427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583185
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16727,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          454.2544,
+          -288.4759,
+          -86.36427
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583185
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16728,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          826.10016,
+          -119.95065,
+          -69.70376
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081855
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16729,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          829.8063,
+          -225.89377,
+          -83.84891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0749999
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16730,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          515.72687,
+          -288.36218,
+          -100.53758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000001
+        ],
+        "scale": 1.2900001,
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16731,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          798.2194,
+          -204.70612,
+          -108.39789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1331854
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16732,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          473.25583,
+          -252.55904,
+          -105.14817
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000001
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16733,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          724.3103,
+          -303.2292,
+          -34.68457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.258186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16734,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          651.66534,
+          -305.66034,
+          -35.587128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16735,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          726.0196,
+          -305.57944,
+          -79.171364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2081857
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16736,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          722.3389,
+          -308.8676,
+          -121.230705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2081857
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16737,
+        "id": "com_sack_01_saltrice_10",
+        "temporary": true,
+        "translation": [
+          649.1501,
+          -310.20618,
+          -121.230705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831857
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16738,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          509.724,
+          -244.86128,
+          -108.39789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000001
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16739,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          787.3508,
+          -288.22827,
+          -108.39789
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6000001
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16740,
+        "id": "Furn_de_rug_big_03",
+        "temporary": true,
+        "translation": [
+          630.762,
+          -124.68793,
+          -132.24884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.55
+        ],
+        "scale": 1.23
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16741,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          349.8512,
+          24.545582,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16742,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -314.50488,
+          219.1382,
+          -96.21255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16743,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          -315.5567,
+          204.66518,
+          -96.21255
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16744,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -305.0438,
+          210.9678,
+          -97.18669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.508186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16745,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -320.75824,
+          233.6151,
+          -97.18669
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16746,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          -313.92966,
+          105.87034,
+          -58.04868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16747,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -312.4654,
+          116.66484,
+          -97.18668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.95
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16748,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -301.51218,
+          110.4841,
+          -97.18668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.775
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16749,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -317.21176,
+          157.21532,
+          -62.231842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025000002
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16750,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -312.28293,
+          121.254456,
+          -62.231842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16751,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          -317.40295,
+          138.91277,
+          -62.231842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500002
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16752,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -315.8265,
+          192.38928,
+          -62.23183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16753,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -316.07446,
+          173.94559,
+          -62.23183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16754,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -315.72266,
+          210.29263,
+          -60.93982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16755,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -314.9974,
+          229.42574,
+          -60.93982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16756,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -311.6673,
+          197.15695,
+          -19.067368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16757,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -312.82736,
+          110.1,
+          22.500446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.40000004
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16758,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -317.1428,
+          132.90459,
+          18.822828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000002
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16759,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          -312.07175,
+          123.00633,
+          18.822828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16760,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          -146.64005,
+          308.62344,
+          0.4901476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5588737
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16761,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          115.7534,
+          -62.83109,
+          -91.99622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16762,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          165.82986,
+          -58.669334,
+          -92.74561
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16763,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          322.31274,
+          100.64745,
+          -106.63273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.858186
+        ],
+        "scale": 1.19,
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16764,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          132.98521,
+          -31.601006,
+          -104.85664
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8581853
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16765,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          79.48628,
+          -62.946995,
+          -106.63273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2331853
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16766,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          310.09027,
+          59.17301,
+          -106.63273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16767,
+        "id": "potion_comberry_wine_01",
+        "temporary": true,
+        "translation": [
+          -317.085,
+          180.626,
+          -19.067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47472954
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16768,
+        "id": "crate_01_eggs10",
+        "temporary": true,
+        "translation": [
+          467.186,
+          -131.468,
+          -32.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4836771
+        ],
+        "owner": "gindas ildram",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16769,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          275.36087,
+          -15.0693035,
+          -58.116547
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000008
+        ],
+        "scale": 1.9300001,
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16770,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          73.21973,
+          134.50835,
+          -69.82062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4200001,
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16771,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          130.6325,
+          136.73262,
+          -69.82062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "scale": 1.4200001,
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16772,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          155.85327,
+          148.84921,
+          -69.82062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.283187
+        ],
+        "scale": 1.4200001,
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16773,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          189.88718,
+          147.8613,
+          -69.82062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283186
+        ],
+        "scale": 1.4200001,
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16774,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          235.2974,
+          -36.96749,
+          -57.986134
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16775,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          234.16727,
+          117.56135,
+          -70.016884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.20000066
+        ],
+        "scale": 1.9300001,
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16776,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          275.0516,
+          -14.109783,
+          -58.160748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "gindas ildram",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16777,
+        "id": "com_sack_03_saltrice_10",
+        "temporary": true,
+        "translation": [
+          30.075191,
+          -55.466095,
+          -98.61898
+        ],
+        "rotation": [
+          3.0831864,
+          2.2000003,
+          0.1
+        ],
+        "scale": 1.2700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16778,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          238.99974,
+          -96.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16779,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          18.543947,
+          -96.0,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16780,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -347.3804,
+          -12.989476,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16781,
+        "id": "furn_com_rm_bench_02",
+        "temporary": true,
+        "translation": [
+          -247.62538,
+          311.00702,
+          -109.196655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16782,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          512.05133,
+          162.60895,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16783,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          253.5989,
+          348.67902,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16784,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          510.03073,
+          348.67902,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16785,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          756.9465,
+          348.67902,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16786,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          859.9551,
+          239.45787,
+          96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16787,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          477.53964,
+          53.48798,
+          0.4901123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16788,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          -313.19528,
+          194.42046,
+          31.343668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3415926
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16789,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          75.258255,
+          169.63295,
+          -50.064827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7415915
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16790,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          815.05835,
+          -16.141485,
+          0.4901123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16791,
+        "id": "light_de_lamp_01_77",
+        "temporary": true,
+        "translation": [
+          817.7461,
+          302.39038,
+          0.4901123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, San Olms, Sala de Campesinos y Jornaleros",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 17
+    },
+    "points": [
+      {
+        "location": [
+          -257,
+          -57,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -230,
+          246,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -142,
+          27,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -24,
+          35,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -3,
+          314,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          82,
+          245,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          244,
+          231,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          445,
+          252,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          571,
+          -173,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          670,
+          -58,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          674,
+          260,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          699,
+          -226,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          773,
+          61,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          769,
+          182,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -79,
+          241,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -180,
+          148,
+          -124
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          129,
+          51,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYDQMAhAMoAAAAAgAAAA8OAAMCAAAAEAAAAAUEAAAABgUAAAAHCgAAAAkAAAALAAAACAwNCQoBBQACAwAAABAAZ8hyk2/GzC6cZah8M5OBtZuZDZWFlfxnZv2S9c98M/PFDXzmjg=="
+  }
+]

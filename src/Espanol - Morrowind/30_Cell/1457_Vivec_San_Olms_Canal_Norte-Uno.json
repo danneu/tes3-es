@@ -1,0 +1,1644 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, San Olms, Canal Norte-Uno",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        1516077,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        45,
+        34,
+        23,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 15930,
+        "id": "Eralane Hledas",
+        "temporary": false,
+        "translation": [
+          133.94904,
+          -165.2759,
+          -106.26617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15931,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            37615.21,
+            -90904.11,
+            659.1105
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15932,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          235.36102,
+          -39.74962,
+          -64.912476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9663707
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15933,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          233.77596,
+          5.6761227,
+          -64.912476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.549556
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15934,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          265.18433,
+          -23.686422,
+          -64.912476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15935,
+        "id": "active_de_p_bed_09",
+        "temporary": true,
+        "translation": [
+          -15.150143,
+          -478.4172,
+          -60.15737
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15936,
+        "id": "de_drawers_02_fclothes4",
+        "temporary": true,
+        "translation": [
+          -50.895,
+          -136.475,
+          -78.115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15937,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -16.507143,
+          -548.8053,
+          14.209762
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "scale": 1.25,
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15938,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -13.782574,
+          -548.53204,
+          -76.167
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6827183
+        ],
+        "scale": 1.2600001,
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15939,
+        "id": "light_de_lantern_06",
+        "temporary": true,
+        "translation": [
+          -50.614655,
+          -98.07768,
+          -2.462
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7993608
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15940,
+        "id": "light_de_lantern_09_128",
+        "temporary": true,
+        "translation": [
+          42.0672,
+          -532.29016,
+          97.48856
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15941,
+        "id": "barrel_02_CheapFood5",
+        "temporary": true,
+        "translation": [
+          311.95618,
+          -235.41812,
+          -63.847168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15942,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          275.05563,
+          -261.56314,
+          -105.45396
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.358186
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15943,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          214.83376,
+          -297.1636,
+          -121.041214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ],
+        "scale": 1.1400001,
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15944,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          164.74196,
+          -290.72537,
+          -121.041214
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "scale": 1.2,
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15945,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          228.84749,
+          28.739006,
+          -70.136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15946,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          213.13486,
+          4.1355186,
+          -70.64786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15947,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          207.49754,
+          0.7233847,
+          -70.47499
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15948,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          279.14597,
+          -30.266413,
+          -70.64786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9000006
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15949,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          259.749,
+          -52.083237,
+          -70.136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9000006
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15950,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          285.25092,
+          -27.786255,
+          -70.47499
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9000006
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15951,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          221.3256,
+          -52.346252,
+          -70.648
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583308
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15952,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          198.51205,
+          -27.158361,
+          -70.136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15953,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          222.19429,
+          -57.254612,
+          -70.47499
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15954,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          175.8627,
+          -285.7752,
+          5.9334717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15955,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          220.18474,
+          17.75898,
+          -70.10645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2663708
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15956,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          270.2989,
+          -42.91796,
+          -70.10645
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583186
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15957,
+        "id": "Misc_Com_Wood_Bowl_01",
+        "temporary": true,
+        "translation": [
+          218.8765,
+          -21.167397,
+          -68.48476
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15958,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          269.69424,
+          -43.38782,
+          -68.25659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15959,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          250.30374,
+          -7.7900724,
+          -57.084232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15960,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          282.0176,
+          -1.1750822,
+          -55.11823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15961,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          275.1712,
+          -300.53513,
+          -22.851168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8327417
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15962,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          275.51425,
+          -288.85614,
+          -22.851168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.81592715
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15963,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          274.6242,
+          -311.0158,
+          -22.851168
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5336294
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15964,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          264.4084,
+          -283.069,
+          -22.862415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3495562
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15965,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          263.19376,
+          -296.5189,
+          -22.871819
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.049556
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15966,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          264.46054,
+          -310.83633,
+          -22.886806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1495566
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15967,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          253.2574,
+          -287.25137,
+          -23.20816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15968,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          249.88298,
+          -300.60056,
+          -23.217564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2504436
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15969,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          254.40047,
+          -311.00418,
+          -23.232552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15970,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          272.77344,
+          -291.58142,
+          10.125946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15971,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          284.5826,
+          -285.22348,
+          10.125946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15972,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          253.21356,
+          -271.9377,
+          -123.41835
+        ],
+        "rotation": [
+          4.6831875,
+          2.4831872,
+          6.1831856
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15973,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          209.15338,
+          -298.8984,
+          -70.50086
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.38318565
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15974,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          187.5132,
+          -306.0383,
+          -70.11617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15975,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          256.54465,
+          -303.7459,
+          -70.5564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15976,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          256.54465,
+          -303.7459,
+          -80.92164
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15977,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          210.683,
+          -40.41,
+          -70.106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8166912
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15978,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          148.48763,
+          -294.5657,
+          5.9334717
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6168144
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15979,
+        "id": "common_shirt_02",
+        "temporary": true,
+        "translation": [
+          -53.055,
+          -179.098,
+          -29.848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.082399
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15980,
+        "id": "in_velothismall_cap_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15981,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15982,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15983,
+        "id": "furn_de_p_table_01",
+        "temporary": true,
+        "translation": [
+          244.14935,
+          -13.733692,
+          -99.15204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15984,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          177.75217,
+          49.18405,
+          -90.67723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.92699
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15985,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          212.72533,
+          -295.6214,
+          -52.454468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15986,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          203.42961,
+          -56.644554,
+          -90.67723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15987,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          308.43506,
+          -88.39767,
+          -90.67723
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7415931
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15988,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          52.04344,
+          -519.70874,
+          115.80527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15989,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15990,
+        "id": "in_v_s_wall_column_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15991,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15992,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          128.0,
+          576.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15993,
+        "id": "light_de_lamp_02_128",
+        "temporary": true,
+        "translation": [
+          305.2049,
+          54.8309,
+          5.0747223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15994,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          228.18924,
+          -351.5489,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15995,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -95.696335,
+          -220.00705,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15996,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          352.16583,
+          -28.82309,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15997,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          226.90057,
+          96.345795,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15998,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -95.696335,
+          10.724742,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15999,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          128.16586,
+          -127.687805,
+          -131.38416
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16000,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          169.70052,
+          -292.05145,
+          -70.00627
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883185
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16001,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          154.68153,
+          -298.23474,
+          -26.189106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6499999
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16002,
+        "id": "misc_com_basket_02",
+        "temporary": true,
+        "translation": [
+          211.83607,
+          -295.50418,
+          -25.677814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2331853
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16003,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -52.42009,
+          -238.16835,
+          -92.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16004,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -47.613552,
+          -165.95822,
+          -31.310806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5081854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16005,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          -42.914673,
+          -167.0631,
+          -31.310806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16006,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -38.64201,
+          -170.25952,
+          -31.122963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16007,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          -44.14304,
+          -160.94017,
+          -31.122963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16008,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          312.23187,
+          -182.00911,
+          -92.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.25
+        ],
+        "owner": "Eralane Hledas",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16009,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          205.3029,
+          -286.41327,
+          -41.1232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16010,
+        "id": "de_p_chest_02_pos3",
+        "temporary": true,
+        "translation": [
+          -16.707714,
+          -333.95062,
+          -107.36468
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.1800001,
+        "owner": "Eralane Hledas",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16011,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          95.21706,
+          -479.75986,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16012,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -95.696335,
+          -457.4476,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16013,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          0.6563118,
+          -608.71985,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16014,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          352.16583,
+          -224.43239,
+          92.17851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16015,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          229.35068,
+          -296.59314,
+          23.570217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1853982
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, San Olms, Canal Norte-Uno",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 4
+    },
+    "points": [
+      {
+        "location": [
+          42,
+          -244,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          109,
+          -107,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          221,
+          -180,
+          -97
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          14,
+          55,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYvQAAeAYAAAABAAIAAAADAQAAAAIAM7MeQBE="
+  }
+]

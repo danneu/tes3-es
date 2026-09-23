@@ -1,0 +1,1455 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, San Olms, Canal Sur-Uno",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2433823,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        45,
+        51,
+        55,
+        0
+      ],
+      "sunlight_color": [
+        28,
+        44,
+        53,
+        0
+      ],
+      "fog_color": [
+        31,
+        35,
+        37,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 16206,
+        "id": "nalvilie saren",
+        "temporary": false,
+        "translation": [
+          -164.43411,
+          -73.42964,
+          -101.148964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16207,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            35427.652,
+            -95745.13,
+            669.6201
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16208,
+        "id": "de_drawers_02_navilies",
+        "temporary": true,
+        "translation": [
+          1.5897431,
+          -202.60144,
+          -78.115
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16209,
+        "id": "de_p_closet_02_navilies",
+        "temporary": true,
+        "translation": [
+          -297.64056,
+          -71.42967,
+          -48.696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7077184
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16210,
+        "id": "light_de_candle_10_64",
+        "temporary": true,
+        "translation": [
+          -270.11514,
+          -231.90822,
+          -19.914894
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16211,
+        "id": "active_de_p_bed_11",
+        "temporary": true,
+        "translation": [
+          22.203602,
+          -425.8589,
+          -34.74932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16212,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -291.2289,
+          -225.57408,
+          -5.417515
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16213,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          21.657328,
+          -353.12103,
+          -9.069933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "scale": 1.1400001,
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16214,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          -174.83652,
+          -563.3997,
+          -0.92501116
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9831855
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16215,
+        "id": "misc_com_wood_spoon_01",
+        "temporary": true,
+        "translation": [
+          -176.65768,
+          -531.3896,
+          -1.2066541
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0831847
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16216,
+        "id": "misc_com_metal_plate_05",
+        "temporary": true,
+        "translation": [
+          -173.69627,
+          -544.4965,
+          0.47123897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16217,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          -193.2787,
+          -564.061,
+          4.698038
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16218,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          -195.20242,
+          -536.35645,
+          15.028011
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16219,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          -253.09865,
+          -505.01437,
+          -7.7126307
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16220,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -317.92526,
+          -468.5486,
+          1.6099243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16221,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          -288.01892,
+          -469.67224,
+          1.6099243
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2495553
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16222,
+        "id": "misc_com_bottle_09",
+        "temporary": true,
+        "translation": [
+          -274.77264,
+          -516.7556,
+          1.3806763
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16223,
+        "id": "barrel_01_cheapfood20",
+        "temporary": true,
+        "translation": [
+          2.0102932,
+          -565.65356,
+          -30.629162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16224,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          -45.282566,
+          -568.5916,
+          -39.055573
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16225,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -285.63474,
+          -364.5322,
+          4.185774
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16226,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          -285.63474,
+          -364.5322,
+          -7.334263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16227,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -284.011,
+          -406.58,
+          4.183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1837015
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16228,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -284.01147,
+          -406.5799,
+          -7.320122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16229,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          -48.908,
+          -192.626,
+          -23.641
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.982915
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16230,
+        "id": "misc_com_metal_goblet_01",
+        "temporary": true,
+        "translation": [
+          -34.105453,
+          -180.99019,
+          -22.868896
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16231,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          -31.908804,
+          -200.09135,
+          -13.92016
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16232,
+        "id": "common_shirt_02_r",
+        "temporary": true,
+        "translation": [
+          -233.58633,
+          34.60927,
+          -68.99
+        ],
+        "rotation": [
+          0.0,
+          0.099483766,
+          5.6339226
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16233,
+        "id": "common_robe_02_r",
+        "temporary": true,
+        "translation": [
+          -216.66925,
+          58.04436,
+          -66.9787
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1331863
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16234,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          -300.92615,
+          -495.3443,
+          -8.414759
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.233629
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16235,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -262.66995,
+          -462.37585,
+          -11.622589
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.4913714
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16236,
+        "id": "in_velothismall_room_05",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16237,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          -224.7382,
+          43.527733,
+          -96.97296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.05
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16238,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -94.3711,
+          -22.726173,
+          -130.58434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16239,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -160.56607,
+          52.975,
+          -93.65245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16240,
+        "id": "furn_de_p_table_02",
+        "temporary": true,
+        "translation": [
+          -190.10533,
+          -548.9925,
+          -32.93651
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16241,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          -140.56468,
+          -573.647,
+          -26.872349
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16242,
+        "id": "furn_de_rug_02",
+        "temporary": true,
+        "translation": [
+          -79.49569,
+          -446.41293,
+          -63.354816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16243,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16244,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -128.0,
+          512.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16245,
+        "id": "light_de_lamp_04_128",
+        "temporary": true,
+        "translation": [
+          -282.6597,
+          41.947,
+          6.563829
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8249999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16246,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          9.013484,
+          -211.06393,
+          -18.378382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16247,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          45.59338,
+          -212.36757,
+          -18.378382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16248,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          29.657772,
+          -218.3349,
+          -18.378382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16249,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          17.676252,
+          -190.91751,
+          -27.976963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331856
+        ],
+        "scale": 1.1400001,
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16250,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          29.390398,
+          -198.99657,
+          -27.976963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16251,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -200.87053,
+          -553.03046,
+          1.9332223
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3000003
+        ],
+        "scale": 1.1400001,
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16252,
+        "id": "ingred_rat_meat_01",
+        "temporary": true,
+        "translation": [
+          -171.96046,
+          -544.9721,
+          -0.27207035
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16253,
+        "id": "misc_com_wood_bowl_02",
+        "temporary": true,
+        "translation": [
+          -268.42712,
+          -441.35178,
+          -11.622589
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8663712
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16254,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          95.84701,
+          -148.75462,
+          95.00712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16255,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -204.6034,
+          -186.64578,
+          -92.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2353983
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16256,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -240.10454,
+          -150.86363,
+          -92.7456
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1707963
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16257,
+        "id": "p_restore_health_q",
+        "temporary": true,
+        "translation": [
+          -264.75882,
+          -223.06639,
+          -11.115027
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16258,
+        "id": "light_de_paper_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          35.34584,
+          -551.0317,
+          69.65282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16259,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          35.29621,
+          -551.15063,
+          106.764084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "scale": 0.51000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16260,
+        "id": "light_de_candle_ivory_64",
+        "temporary": true,
+        "translation": [
+          -264.61868,
+          -492.49902,
+          -5.2856975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16261,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -349.78534,
+          -48.512028,
+          95.00712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16262,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          95.84701,
+          16.480148,
+          95.00712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16263,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          -43.080868,
+          -293.06583,
+          -4.2598953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "scale": 0.73
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16264,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          38.92689,
+          -299.2699,
+          -4.2598953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.73
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16265,
+        "id": "light_de_paper_lantern_04_128",
+        "temporary": true,
+        "translation": [
+          51.561604,
+          89.29854,
+          80.88423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16266,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          51.44414,
+          89.35163,
+          117.9955
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000105
+        ],
+        "scale": 0.51000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16267,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -231.47064,
+          92.95167,
+          95.00712
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16268,
+        "id": "light_de_candle_ivory_64",
+        "temporary": true,
+        "translation": [
+          -8.2322645,
+          -212.35313,
+          -22.322622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "nalvilie saren",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16269,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          77.194595,
+          -438.90167,
+          37.857197
+        ],
+        "rotation": [
+          0.0,
+          5.983186,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16270,
+        "id": "in_ashl_tent_banner_09",
+        "temporary": true,
+        "translation": [
+          -65.76279,
+          -593.07605,
+          43.421513
+        ],
+        "rotation": [
+          6.0831857,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16271,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          110.35186,
+          -544.9015,
+          -5.7530756
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          5.953982
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16272,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          104.55346,
+          -338.31503,
+          -5.7530756
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          1.4663713
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16273,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -169.15665,
+          -629.47644,
+          -11.925542
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.12477815
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16274,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          87.90862,
+          -336.4901,
+          104.78175
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16275,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          93.70702,
+          -543.0765,
+          104.78175
+        ],
+        "rotation": [
+          4.712389,
+          1.5707964,
+          1.5707964
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16276,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          34.537712,
+          -623.7924,
+          -11.925542
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.8247785
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16277,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          -169.04884,
+          -604.0073,
+          104.78175
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.041593112
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 16278,
+        "id": "furn_de_shack_post",
+        "temporary": true,
+        "translation": [
+          34.645546,
+          -598.3233,
+          104.78175
+        ],
+        "rotation": [
+          4.712389,
+          3.1415927,
+          0.041593112
+        ],
+        "scale": 0.5
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, San Olms, Canal Sur-Uno",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 9
+    },
+    "points": [
+      {
+        "location": [
+          -130,
+          -124,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          12,
+          -98,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -134,
+          -288,
+          -64
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -133,
+          -404,
+          -60
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -90,
+          -494,
+          -68
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -135,
+          -216,
+          -98
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -209,
+          -48,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -91,
+          -26,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          8,
+          68,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY7QEAhAIWAAAAAQAAAAUAAAAGAAAABwAHAAAACAAAAAMCAAAABAAAAQgHAAAABwBTZBlCvqkMA1nMzPpnPgYQBg=="
+  }
+]

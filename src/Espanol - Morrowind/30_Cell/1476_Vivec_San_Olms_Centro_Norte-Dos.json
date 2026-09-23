@@ -1,0 +1,1767 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, San Olms, Centro Norte-Dos",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 18706,
+        "id": "favona gilnith",
+        "temporary": false,
+        "translation": [
+          -388.45248,
+          -116.10769,
+          -107.91715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18707,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            35626.496,
+            -91198.51,
+            1872.9535
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18708,
+        "id": "de_r_drawers_01_empty",
+        "temporary": true,
+        "translation": [
+          -469.8684,
+          48.13389,
+          -79.32965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18709,
+        "id": "de_r_closet_01_fcloth02",
+        "temporary": true,
+        "translation": [
+          -276.81,
+          35.639,
+          -48.224
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18710,
+        "id": "active_de_r_bed_18",
+        "temporary": true,
+        "translation": [
+          -531.3603,
+          -228.05284,
+          -97.19397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ],
+        "owner": "favona gilnith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18711,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -532.83496,
+          -297.30756,
+          -73.82205
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.757915
+        ],
+        "scale": 1.2,
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18712,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -125.07388,
+          -245.73212,
+          -47.20967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18713,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -221.23428,
+          -238.0789,
+          -47.20967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18714,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -163.11722,
+          -218.79083,
+          -47.20967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18715,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -259.234,
+          -215.742,
+          -47.21
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18716,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -126.55659,
+          -225.10765,
+          -39.701733
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18717,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -256.82382,
+          -251.768,
+          -53.092846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18718,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -147.13461,
+          -179.2587,
+          -123.60661
+        ],
+        "rotation": [
+          0.0,
+          3.683188,
+          1.6829648
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18719,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -223.99257,
+          -204.36726,
+          -53.093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5830137
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18720,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -158.14636,
+          -256.42923,
+          -51.330425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18721,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -134.26453,
+          -254.71634,
+          -53.23063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18722,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -229.52974,
+          -253.19795,
+          -53.230625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18723,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -156.12663,
+          -202.21558,
+          -53.230625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.683187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18724,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -130.95563,
+          -256.00662,
+          -52.887527
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18725,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -225.916,
+          -255.53004,
+          -52.887524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18726,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -159.18217,
+          -200.79114,
+          -52.888
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6824974
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18727,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -250.90445,
+          -203.94588,
+          -52.887524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6831858
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18728,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          -193.59726,
+          -228.04005,
+          -47.603836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18729,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -143.8,
+          -202.971,
+          -52.659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.082325
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18730,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -243.21819,
+          -253.0186,
+          -52.659378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18731,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -237.4271,
+          -204.42079,
+          -52.659378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.083185
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18732,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -145.669,
+          -253.837,
+          -52.659
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.082325
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18733,
+        "id": "expensive_skirt_01",
+        "temporary": true,
+        "translation": [
+          -442.6028,
+          48.16296,
+          -31.068
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18734,
+        "id": "expensive_shirt_02",
+        "temporary": true,
+        "translation": [
+          -467.99115,
+          55.301247,
+          -31.767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3996804
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18735,
+        "id": "misc_com_plate_06",
+        "temporary": true,
+        "translation": [
+          54.230392,
+          -236.59267,
+          -48.948784
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1663723
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18736,
+        "id": "misc_com_plate_06",
+        "temporary": true,
+        "translation": [
+          54.2101,
+          -236.77777,
+          -50.464935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18737,
+        "id": "misc_com_plate_06",
+        "temporary": true,
+        "translation": [
+          54.230392,
+          -236.59267,
+          -49.70686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18738,
+        "id": "misc_com_plate_06",
+        "temporary": true,
+        "translation": [
+          52.369774,
+          -210.16913,
+          -48.89
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4660029
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18739,
+        "id": "misc_com_plate_06",
+        "temporary": true,
+        "translation": [
+          52.36936,
+          -210.1696,
+          -49.647995
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831877
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18740,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          49.641262,
+          -187.24274,
+          3.2200236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2663705
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18741,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          60.946655,
+          -203.2003,
+          3.2200236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18742,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          62.325455,
+          -186.66911,
+          3.2200236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9168153
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18743,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          48.58382,
+          -202.98164,
+          3.2200236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18744,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          60.250725,
+          -167.24556,
+          4.6524973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8822985
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18745,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          62.781784,
+          -155.5057,
+          4.6524973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6504428
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18746,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          47.786694,
+          -155.54604,
+          4.6524973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7159264
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18747,
+        "id": "misc_de_goblet_09",
+        "temporary": true,
+        "translation": [
+          45.784985,
+          -166.94525,
+          4.6524973
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18748,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          56.79552,
+          -95.83444,
+          -1.7714581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18749,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          54.33596,
+          -183.90726,
+          -38.146225
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18750,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          60.431923,
+          -107.35195,
+          -52.062283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483187
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18751,
+        "id": "misc_de_pot_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          48.316334,
+          -91.85091,
+          -52.65748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18752,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          62.51799,
+          -124.8828,
+          -35.16122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18753,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          48.31898,
+          -140.55432,
+          -35.16122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.8504436
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18754,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          62.20449,
+          -139.79897,
+          -35.16122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.150443
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18755,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          47.744576,
+          -154.44135,
+          -35.16122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18756,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          63.580074,
+          -156.88467,
+          -35.16122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9663707
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18757,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          48.25719,
+          -125.878334,
+          -35.16122
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.23363
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18758,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          55.627007,
+          -217.77936,
+          -81.62054
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18759,
+        "id": "com_sack_01_ingred",
+        "temporary": true,
+        "translation": [
+          48.933582,
+          -112.42734,
+          -93.14057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831854
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18760,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          55.627007,
+          -217.77936,
+          -93.14057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18761,
+        "id": "Com_Sack_02_Gold_05",
+        "temporary": true,
+        "translation": [
+          62.323433,
+          -40.302326,
+          -101.84532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7831864
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18762,
+        "id": "in_velothismall_wall_01",
+        "temporary": true,
+        "translation": [
+          -384.0,
+          -128.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18763,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18764,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18765,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18766,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18767,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -186.98976,
+          -228.92665,
+          -88.87467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18768,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -249.15498,
+          -309.68362,
+          -80.56676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3831873
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18769,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          55.16011,
+          -165.85384,
+          -47.661423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18770,
+        "id": "furn_de_rug_big_05",
+        "temporary": true,
+        "translation": [
+          -135.54977,
+          -207.02725,
+          -129.7365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18771,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -138.65242,
+          -155.32365,
+          -84.40886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.18318608
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18772,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -245.30539,
+          -158.3392,
+          -84.408875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.066371
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18773,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -141.33083,
+          -310.09073,
+          -80.56676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18774,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          -542.1182,
+          -102.59028,
+          -109.26431
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18775,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18776,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18777,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          576.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18778,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18779,
+        "id": "light_de_lamp_05_77",
+        "temporary": true,
+        "translation": [
+          38.694187,
+          -301.44077,
+          6.0192184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18780,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -143.98543,
+          47.929516,
+          6.0192184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18781,
+        "id": "light_de_lamp_05_128",
+        "temporary": true,
+        "translation": [
+          -314.87952,
+          -290.83,
+          6.0192184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18782,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -479.14697,
+          93.75068,
+          96.06254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18783,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -35.31044,
+          -352.1393,
+          96.06254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18784,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -514.7438,
+          -352.1393,
+          96.06254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18785,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          94.65011,
+          -37.214203,
+          96.06254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18786,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -564.2922,
+          33.035275,
+          -92.74562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2103982
+        ],
+        "owner": "favona gilnith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18787,
+        "id": "Com_Basket_01_POS",
+        "temporary": true,
+        "translation": [
+          -566.4525,
+          -17.877785,
+          -92.74562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1103985
+        ],
+        "owner": "favona gilnith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18788,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          -460.1447,
+          -301.43076,
+          -116.20474
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "favona gilnith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18789,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -468.00034,
+          -286.10724,
+          -121.59187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7839475
+        ],
+        "owner": "favona gilnith",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18790,
+        "id": "BookSkill_Speechcraft1",
+        "temporary": true,
+        "translation": [
+          -503.09436,
+          51.78742,
+          -28.4935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.033603
+        ],
+        "scale": 0.72,
+        "owner": "favona gilnith",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18791,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          94.65011,
+          -224.83463,
+          96.06254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18792,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -608.50977,
+          -224.83464,
+          96.06254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18793,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          -608.50977,
+          -37.214203,
+          96.06254
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18794,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -419.54486,
+          57.100018,
+          -13.456835
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18795,
+        "id": "light_de_lantern_08_128",
+        "temporary": true,
+        "translation": [
+          -0.4357301,
+          83.74477,
+          95.8906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.88539815
+        ],
+        "scale": 1.2600001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 18796,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          1.6841009,
+          79.78736,
+          115.59228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.812389
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, San Olms, Centro Norte-Dos",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 7
+    },
+    "points": [
+      {
+        "location": [
+          -482,
+          -31,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -377,
+          -84,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -261,
+          -72,
+          -110
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -120,
+          -70,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -26,
+          -268,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -25,
+          -122,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -14,
+          40,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYRQEA0A4AAAABAAIDBQAAAAYDAAAABAMAAAAFAAAABQAzs17JCjJ7yWIARQ=="
+  }
+]

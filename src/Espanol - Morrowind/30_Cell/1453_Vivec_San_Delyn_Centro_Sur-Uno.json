@@ -1,0 +1,2425 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, San Delyn, Centro Sur-Uno",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 15376,
+        "id": "niden naros",
+        "temporary": false,
+        "translation": [
+          65.695274,
+          -280.65738,
+          -96.736176
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983184
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15377,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            28252.88,
+            -95425.17,
+            1876.3365
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15378,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -190.71829,
+          -148.0853,
+          -36.895897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15379,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -190.79947,
+          -234.7589,
+          -36.895897
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15380,
+        "id": "active_de_r_bed_06",
+        "temporary": true,
+        "translation": [
+          505.0876,
+          -96.83924,
+          -97.193954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15381,
+        "id": "crate_01_de_mclothes",
+        "temporary": true,
+        "translation": [
+          551.52344,
+          -614.6774,
+          -95.99997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.197787
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15382,
+        "id": "crate_01_de_weapons",
+        "temporary": true,
+        "translation": [
+          482.206,
+          -619.888,
+          -96.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583235
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15383,
+        "id": "crate_02_bottle05_5",
+        "temporary": true,
+        "translation": [
+          528.81537,
+          -623.9165,
+          -31.999966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15384,
+        "id": "Com_Sack_02_Ingred",
+        "temporary": true,
+        "translation": [
+          471.4281,
+          -613.8226,
+          -37.84532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15385,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          461.35068,
+          -557.4074,
+          -94.629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.982915
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15386,
+        "id": "barrel_01_pos",
+        "temporary": true,
+        "translation": [
+          561.0621,
+          -550.14996,
+          -94.62917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15387,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          457.3382,
+          -594.95416,
+          87.19868
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.2831116
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15388,
+        "id": "Com_Chest_11_empty",
+        "temporary": true,
+        "translation": [
+          506.3556,
+          -225.72325,
+          -112.00288
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183186
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15389,
+        "id": "misc_com_bottle_05",
+        "temporary": true,
+        "translation": [
+          383.337,
+          9.243,
+          -66.16
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15390,
+        "id": "misc_de_goblet_01",
+        "temporary": true,
+        "translation": [
+          393.40482,
+          -8.675394,
+          -76.47648
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15391,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -208.17758,
+          -261.2838,
+          -47.997284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15392,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -207.34587,
+          -164.8229,
+          -47.997284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15393,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -178.58717,
+          -227.9787,
+          -47.997284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15394,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          -173.54285,
+          -134.06676,
+          -47.997284
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15395,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -187.70976,
+          -258.34592,
+          -40.48938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15396,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          -191.13315,
+          -193.19583,
+          -54.405426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15397,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -190.96191,
+          -214.28214,
+          -55.000637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15398,
+        "id": "misc_de_bowl_redware_03",
+        "temporary": true,
+        "translation": [
+          -191.01791,
+          -169.75558,
+          -55.000637
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15399,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -163.08942,
+          -237.1062,
+          -53.45998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15400,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -219.67596,
+          -146.46901,
+          -53.45998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15401,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -164.284,
+          -154.804,
+          -53.46
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15402,
+        "id": "misc_com_plate_01",
+        "temporary": true,
+        "translation": [
+          -217.89462,
+          -240.12704,
+          -53.45998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15403,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -219.32123,
+          -133.25894,
+          -53.88
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15404,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -162.82553,
+          -249.97452,
+          -53.88
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2829642
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15405,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -165.33307,
+          -166.67088,
+          -53.880493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.083186
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15406,
+        "id": "misc_com_silverware_fork",
+        "temporary": true,
+        "translation": [
+          -221.18753,
+          -229.05098,
+          -53.880493
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15407,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -217.78949,
+          -252.7518,
+          -54.01828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15408,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -218.57414,
+          -157.4729,
+          -54.01828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15409,
+        "id": "misc_com_silverware_knife",
+        "temporary": true,
+        "translation": [
+          -163.83672,
+          -224.55461,
+          -54.01828
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831865
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15410,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -218.84244,
+          -256.14355,
+          -53.67517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15411,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -220.64471,
+          -161.2426,
+          -53.67517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15412,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -162.65517,
+          -221.97345,
+          -53.67517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.183187
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15413,
+        "id": "misc_com_silverware_spoon",
+        "temporary": true,
+        "translation": [
+          -164.2779,
+          -142.18019,
+          -53.67517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831853
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15414,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -36.652958,
+          -370.44604,
+          -47.070816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8327417
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15415,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -46.776005,
+          -382.61005,
+          -47.070816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15416,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -34.63538,
+          -383.13162,
+          -47.070816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6168144
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15417,
+        "id": "Misc_Com_Redware_Cup",
+        "temporary": true,
+        "translation": [
+          -47.83916,
+          -370.88864,
+          -47.070816
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15418,
+        "id": "misc_com_redware_flask",
+        "temporary": true,
+        "translation": [
+          -22.9687,
+          -370.23532,
+          -40.131203
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15419,
+        "id": "misc_com_redware_pitcher",
+        "temporary": true,
+        "translation": [
+          -15.16,
+          -386.322,
+          -35.267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8833575
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15420,
+        "id": "misc_de_bowl_glass_peach_01",
+        "temporary": true,
+        "translation": [
+          70.23223,
+          -374.66672,
+          0.35019183
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15421,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          100.04264,
+          -375.08887,
+          -46.887672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15422,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          100.04264,
+          -375.08887,
+          -50.666466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15423,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          100.04264,
+          -375.08887,
+          -48.77707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15424,
+        "id": "misc_com_redware_bowl",
+        "temporary": true,
+        "translation": [
+          -35.510162,
+          -376.45987,
+          3.926033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15425,
+        "id": "food_kwama_egg_01",
+        "temporary": true,
+        "translation": [
+          -34.941677,
+          -381.58362,
+          10.200642
+        ],
+        "rotation": [
+          0.50000006,
+          6.0831857,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15426,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          85.79947,
+          -387.76035,
+          -84.24847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15427,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          78.08299,
+          -369.17932,
+          -84.24847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7000002
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15428,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          107.24931,
+          -388.2151,
+          -84.24847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15429,
+        "id": "misc_com_bottle_07",
+        "temporary": true,
+        "translation": [
+          100.36,
+          -369.895,
+          -84.248
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3825955
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15430,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          26.28452,
+          -388.0795,
+          -35.161236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7991133
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15431,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          31.232582,
+          -375.5592,
+          -35.161236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0504444
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15432,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          15.468845,
+          -389.2401,
+          -35.161236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.199113
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15433,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          21.31101,
+          -375.4449,
+          -35.161236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.73185384
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15434,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          52.211422,
+          -386.39914,
+          -35.161236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.399113
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15435,
+        "id": "Misc_Com_Bottle_08",
+        "temporary": true,
+        "translation": [
+          36.25397,
+          -390.91,
+          -35.161236
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831856
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15436,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          15.260921,
+          -378.45676,
+          -1.7714729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831854
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15437,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          48.213177,
+          -377.3759,
+          -113.65989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025000572
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15438,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -17.70006,
+          -372.4538,
+          -83.38237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999943
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15439,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          84.88834,
+          -379.9776,
+          -121.75087
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.050000478
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15440,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          -18.676613,
+          -368.87772,
+          -93.14059
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.09999943
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15441,
+        "id": "com_sack_01_chpfood5",
+        "temporary": true,
+        "translation": [
+          12.426409,
+          -376.30646,
+          -121.72609
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075000666
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15442,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          475.344,
+          -25.588593,
+          -70.36526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "scale": 1.13,
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15443,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          542.16156,
+          -26.305254,
+          -70.989
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.882399
+        ],
+        "scale": 1.12,
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15444,
+        "id": "de_r_drawers_01_empty",
+        "temporary": true,
+        "translation": [
+          -219.66315,
+          -10.135475,
+          -80.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15445,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -64.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15446,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -64.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15447,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -64.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15448,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -320.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15449,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -320.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15450,
+        "id": "in_v_s_int_wall_02",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -64.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15451,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -320.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15452,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -320.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15453,
+        "id": "in_velothismall_cap_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -576.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15454,
+        "id": "in_velothismall_column_01",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -704.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15455,
+        "id": "furn_de_r_table_03",
+        "temporary": true,
+        "translation": [
+          -192.0,
+          -192.0,
+          -89.66232
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15456,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -202.39491,
+          -197.00797,
+          -130.86496
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15457,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          214.18161,
+          -26.088844,
+          -84.40885
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.51238894
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15458,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -285.71017,
+          -242.54745,
+          -81.35441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15459,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -285.08798,
+          -140.97237,
+          -81.35441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15460,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -109.46357,
+          -115.88159,
+          -81.35441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1123888
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15461,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          336.49387,
+          -388.6867,
+          -46.18976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1831872
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15462,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          299.02438,
+          -56.082592,
+          -46.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15463,
+        "id": "furn_de_r_wallscreen_01",
+        "temporary": true,
+        "translation": [
+          325.91574,
+          -174.16705,
+          -42.30092
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15464,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          456.9445,
+          -589.0162,
+          105.876595
+        ],
+        "rotation": [
+          0.1,
+          0.1,
+          5.583186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15465,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          30.03989,
+          -379.0837,
+          -47.661438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15466,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -110.034454,
+          -230.0276,
+          -81.35441
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15467,
+        "id": "furn_de_r_bench_02",
+        "temporary": true,
+        "translation": [
+          242.35939,
+          -132.84164,
+          -109.372734
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15468,
+        "id": "furn_de_p_stool_01",
+        "temporary": true,
+        "translation": [
+          389.90448,
+          -0.43768704,
+          -105.41811
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15469,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          360.37354,
+          -236.49097,
+          -130.13185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.58
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15470,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          64.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15471,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          -64.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15472,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          339.5097,
+          -22.073,
+          5.395257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15473,
+        "id": "light_de_lamp_03_77",
+        "temporary": true,
+        "translation": [
+          239.02322,
+          -375.46844,
+          5.395257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15474,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -229.58427,
+          31.798119,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15475,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          479.35266,
+          30.361652,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15476,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          30.830658,
+          -415.25894,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15477,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          459.41714,
+          -504.62125,
+          -83.84891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15478,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          448.2938,
+          -455.47253,
+          -86.36426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.083185
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15479,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          67.60346,
+          -383.27615,
+          -84.12098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.7581854
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15480,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          54.93023,
+          -385.8496,
+          -82.22415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9831853
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15481,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          60.417336,
+          -373.0978,
+          -83.1983
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1331854
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15482,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          39.20455,
+          -386.21613,
+          -84.12097
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15483,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          27.83683,
+          -373.94257,
+          -84.24847
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831847
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15484,
+        "id": "Gold_010",
+        "temporary": true,
+        "translation": [
+          397.04294,
+          8.614975,
+          -83.03655
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15485,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          394.19138,
+          2.8264067,
+          -83.06259
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.8831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15486,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          66.70278,
+          -375.25464,
+          -34.55275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15487,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          416.43564,
+          -547.5817,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15488,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -195.21457,
+          -415.25894,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15489,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -351.6971,
+          -294.4264,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15490,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          -351.6971,
+          -92.33396,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15491,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          606.8868,
+          -333.2081,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15492,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          606.8868,
+          -538.72516,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15493,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          511.54163,
+          -671.37134,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15494,
+        "id": "furn_de_tapestry_06",
+        "temporary": true,
+        "translation": [
+          606.8868,
+          -120.21018,
+          93.69351
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15495,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          0.3524468,
+          16.517576,
+          105.34082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.283112
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15496,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          1.8555903,
+          19.720566,
+          125.087524
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15497,
+        "id": "misc_lw_platter",
+        "temporary": true,
+        "translation": [
+          -220.13132,
+          -6.6337914,
+          -29.48231
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.75000006,
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15498,
+        "id": "misc_lw_cup",
+        "temporary": true,
+        "translation": [
+          -213.58148,
+          -14.268507,
+          -21.679617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000004
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15499,
+        "id": "misc_lw_cup",
+        "temporary": true,
+        "translation": [
+          -232.06058,
+          -15.643968,
+          -21.679617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15500,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -173.17111,
+          -9.756573,
+          -22.183235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15501,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -265.51196,
+          -6.901135,
+          -22.183235
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "niden naros",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 15502,
+        "id": "misc_lw_flask",
+        "temporary": true,
+        "translation": [
+          -223.91782,
+          -2.012991,
+          -18.511494
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3000003
+        ],
+        "owner": "niden naros",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, San Delyn, Centro Sur-Uno",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 10
+    },
+    "points": [
+      {
+        "location": [
+          -4,
+          0,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          148,
+          -99,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -13,
+          -177,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          168,
+          -289,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -26,
+          -289,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -277,
+          -350,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          356,
+          -310,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          498,
+          -341,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          533,
+          -465,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -129,
+          -332,
+          -127
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY/QEAhAIaAAAAAQAAAAIABAAAAAMBBAAAAAYDAAAACQMAAAAHCAQAAAAFAAAACAAvWQyV9S7rrYwuReKmuTONHgAS"
+  }
+]

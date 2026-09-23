@@ -1,0 +1,1972 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Telvanni, Mago",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 20097,
+        "id": "fevyn ralen",
+        "temporary": false,
+        "translation": [
+          -113.45833,
+          20.03395,
+          -105.58083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20098,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -1535.8757,
+            -507.0694,
+            -43.265984
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Telvanni, Planta Central"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20099,
+        "id": "in_v_s_trapdoor_01",
+        "temporary": false,
+        "translation": [
+          -256.0,
+          -256.0,
+          -128.8021
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            5690.064,
+            -182.24,
+            -287.9446
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.3
+          ],
+          "cell": "Vivec, Telvanni, Mago"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20100,
+        "id": "in_v_s_trapdoor_02",
+        "temporary": false,
+        "translation": [
+          5632.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -248.53922,
+            -172.8279,
+            -38.477875
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Telvanni, Mago"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20101,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          128.0,
+          -320.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            11.123329,
+            -3.5427232,
+            -43.25217
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            1.5707964
+          ],
+          "cell": "Vivec, Telvanni, Hechicero"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20102,
+        "id": "active_de_r_bed_19",
+        "temporary": true,
+        "translation": [
+          5901.882,
+          -33.452553,
+          -353.19397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20103,
+        "id": "de_r_closet_01_mcloth02",
+        "temporary": true,
+        "translation": [
+          5575.7573,
+          -21.617762,
+          -304.22415
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20104,
+        "id": "de_r_drawers_01_mcloth",
+        "temporary": true,
+        "translation": [
+          5757.4053,
+          56.309372,
+          -335.32965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20105,
+        "id": "light_de_lantern_06",
+        "temporary": true,
+        "translation": [
+          5794.9087,
+          58.099277,
+          -257.88928
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1125515264,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20106,
+        "id": "light_de_lamp_01",
+        "temporary": true,
+        "translation": [
+          5584.8853,
+          -156.93561,
+          -255.50986
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.497787
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20107,
+        "id": "Light_Com_Candle_11_77",
+        "temporary": true,
+        "translation": [
+          5932.1055,
+          -280.65558,
+          -304.76047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20108,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -326.08295,
+          -65.168625,
+          -35.102367
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20109,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -327.69754,
+          -59.16737,
+          -35.10236
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20110,
+        "id": "bk_Mysticism",
+        "temporary": true,
+        "translation": [
+          -324.1335,
+          -25.010382,
+          -33.184273
+        ],
+        "rotation": [
+          0.7853982,
+          6.2831855,
+          3.1415927
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20111,
+        "id": "bk_OriginOfTheMagesGuild",
+        "temporary": true,
+        "translation": [
+          -323.16968,
+          -53.076817,
+          -36.00233
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20112,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -327.42236,
+          -46.802696,
+          -32.095436
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20113,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          -326.81433,
+          -3.0694444,
+          -33.602364
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20114,
+        "id": "bk_tamrielicreligions",
+        "temporary": true,
+        "translation": [
+          -325.8,
+          3.24,
+          -36.103
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          3.1415927
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20115,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -314.40714,
+          4.764355,
+          -98.673935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20116,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -315.014,
+          27.969,
+          -50.25
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20117,
+        "id": "Misc_DE_glass_green_01",
+        "temporary": true,
+        "translation": [
+          -315.45837,
+          49.08802,
+          -2.3370657
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20118,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          -323.52295,
+          -83.937195,
+          -52.032696
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8663708
+        ],
+        "scale": 1.19,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20119,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -323.96143,
+          36.68532,
+          -1.7418709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20120,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          -313.5994,
+          34.38334,
+          -100.06976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20121,
+        "id": "misc_de_pot_glass_peach_02",
+        "temporary": true,
+        "translation": [
+          -323.59323,
+          50.693584,
+          -100.06976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20122,
+        "id": "misc_com_redware_vase",
+        "temporary": true,
+        "translation": [
+          -325.77072,
+          25.96623,
+          -81.46422
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20123,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          5903.0845,
+          39.265663,
+          -330.86917
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831855
+        ],
+        "scale": 1.11,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20124,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20125,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          5888.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20126,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20127,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20128,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20129,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          128.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20130,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20131,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          5632.0,
+          -256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20132,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          5632.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20133,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          5888.0,
+          0.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20134,
+        "id": "furn_de_r_table_08",
+        "temporary": true,
+        "translation": [
+          5897.548,
+          -269.5156,
+          -355.21112
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.499999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20135,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          5928.609,
+          -180.07524,
+          -340.40884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20136,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          5802.9277,
+          -303.23297,
+          -340.40887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.3123894
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20137,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          5731.625,
+          -131.64615,
+          -386.15558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.4300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20138,
+        "id": "furn_de_rug_big_07",
+        "temporary": true,
+        "translation": [
+          -57.500423,
+          -122.0867,
+          -130.6414
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749999
+        ],
+        "scale": 1.4000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20139,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          16.52386,
+          379.98566,
+          39.830177
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20140,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          5537.8394,
+          -199.90417,
+          -159.76208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20141,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          5656.225,
+          94.316284,
+          -159.76208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20142,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          5983.01,
+          -220.85905,
+          -159.76208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20143,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          5652.862,
+          -350.0084,
+          -159.76208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20144,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          5753.62,
+          69.186,
+          -280.722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.16792
+        ],
+        "scale": 1.24,
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20145,
+        "id": "Misc_SoulGem_Greater",
+        "temporary": true,
+        "translation": [
+          5767.908,
+          71.256905,
+          -280.7218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20146,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          5742.1016,
+          61.967697,
+          -284.5937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9081855
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20147,
+        "id": "Misc_SoulGem_Lesser",
+        "temporary": true,
+        "translation": [
+          5749.8364,
+          60.76703,
+          -284.5937
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.483186
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20148,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          5718.1333,
+          65.82645,
+          -284.91006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1250007
+        ],
+        "scale": 1.09,
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20149,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          5735.67,
+          58.44282,
+          -284.91006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.275
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20150,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          5732.109,
+          62.722782,
+          -284.91006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "scale": 1.09,
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20151,
+        "id": "Misc_SoulGem_Petty",
+        "temporary": true,
+        "translation": [
+          5726.6147,
+          58.39559,
+          -284.91006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2000005
+        ],
+        "scale": 1.09,
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20152,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          5981.722,
+          -34.553776,
+          -159.76208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20153,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          5666.1187,
+          65.15018,
+          -342.3643
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7000001
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20154,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          5654.456,
+          28.46539,
+          -361.10626
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20155,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          5911.2476,
+          -230.76097,
+          -320.4083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20156,
+        "id": "ingred_russula_01",
+        "temporary": true,
+        "translation": [
+          5910.4395,
+          -228.86499,
+          -317.73972
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3250003
+        ],
+        "scale": 0.66,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20157,
+        "id": "ingred_russula_01",
+        "temporary": true,
+        "translation": [
+          5897.646,
+          -271.2462,
+          -318.54755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.90000004,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20158,
+        "id": "ingred_russula_01",
+        "temporary": true,
+        "translation": [
+          5877.97,
+          -269.495,
+          -318.548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7505652
+        ],
+        "scale": 0.90000004,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20159,
+        "id": "ingred_russula_01",
+        "temporary": true,
+        "translation": [
+          5880.603,
+          -249.532,
+          -318.548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.3248522
+        ],
+        "scale": 0.90000004,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20160,
+        "id": "ingred_coprinus_01",
+        "temporary": true,
+        "translation": [
+          5932.47,
+          -252.0024,
+          -321.36987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6331854
+        ],
+        "scale": 0.69000006,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20161,
+        "id": "misc_de_goblet_05",
+        "temporary": true,
+        "translation": [
+          5892.178,
+          -237.22675,
+          -320.40152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5250003
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20162,
+        "id": "Misc_Com_Bottle_04",
+        "temporary": true,
+        "translation": [
+          5914.188,
+          -312.35352,
+          -308.54703
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.90000004
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20163,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          5894.93,
+          -313.28864,
+          -310.57135
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20164,
+        "id": "misc_com_bottle_11",
+        "temporary": true,
+        "translation": [
+          5907.0063,
+          -303.8923,
+          -311.20963
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2500001
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20165,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          5585.6626,
+          30.282055,
+          -216.6302
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ],
+        "scale": 1.3000001,
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20166,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          5583.951,
+          -40.722076,
+          -218.43439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.25
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20167,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          5582.2783,
+          -7.5741873,
+          -218.43439
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20168,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          5592.336,
+          -61.399452,
+          -216.33072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20169,
+        "id": "Potion_Local_Brew_01",
+        "temporary": true,
+        "translation": [
+          5585.128,
+          -71.63,
+          -212.65309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20170,
+        "id": "potion_local_liquor_01",
+        "temporary": true,
+        "translation": [
+          5587.5684,
+          -89.09074,
+          -212.65309
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20171,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -320.73087,
+          -31.970884,
+          -47.631836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20172,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -317.03735,
+          -82.261566,
+          -98.673935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.525
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20173,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -318.65363,
+          -24.536943,
+          -98.673935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.525
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20174,
+        "id": "misc_de_bowl_redware_02",
+        "temporary": true,
+        "translation": [
+          -323.43753,
+          -53.19593,
+          -98.673935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.525
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20175,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -209.6168,
+          26.963982,
+          -129.40747
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.2800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20176,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          -199.17487,
+          18.742739,
+          -92.72403
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20177,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -213.902,
+          15.074,
+          -79.875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.099852
+        ],
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20178,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          -207.61783,
+          10.219421,
+          -74.59595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20179,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -228.82147,
+          33.758015,
+          -73.647705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.35
+        ],
+        "scale": 0.53000003,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20180,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -208.23105,
+          51.78998,
+          -80.83325
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4250002
+        ],
+        "scale": 0.71000004,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20181,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -189.92294,
+          31.348568,
+          -73.647705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "scale": 0.5,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20182,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -223.78006,
+          12.586427,
+          -79.33716
+        ],
+        "rotation": [
+          6.0581865,
+          0.0,
+          1.2750001
+        ],
+        "scale": 0.83000004,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20183,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -217.0311,
+          44.474064,
+          -70.628174
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4
+        ],
+        "scale": 0.71000004,
+        "owner": "fevyn ralen",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20184,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          -210.58505,
+          13.501379,
+          17.235126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20185,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          94.527,
+          -1.6728879,
+          94.50228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20186,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -220.5737,
+          97.485115,
+          94.50228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20187,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -350.58154,
+          -245.10666,
+          94.50228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20188,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -217.20102,
+          -351.73285,
+          94.50228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20189,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -6.8456264,
+          -351.73285,
+          94.50228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20190,
+        "id": "light_de_lamp_02_blue",
+        "temporary": true,
+        "translation": [
+          -4.6211,
+          -315.2723,
+          4.6836395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20191,
+        "id": "furn_de_r_chair_03",
+        "temporary": true,
+        "translation": [
+          -251.08414,
+          -35.698868,
+          -84.40884
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3581843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20192,
+        "id": "Light_Com_Candle_11_77",
+        "temporary": true,
+        "translation": [
+          -321.5542,
+          -92.89478,
+          19.785746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7415931
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20193,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -317.4766,
+          -29.106558,
+          -1.7418709
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.51000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20194,
+        "id": "flora_bc_fern_04",
+        "temporary": true,
+        "translation": [
+          -318.01483,
+          -29.70528,
+          33.302853
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "scale": 0.55
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20195,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          5860.2793,
+          94.316284,
+          -159.76208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 20196,
+        "id": "furn_de_tapestry_11",
+        "temporary": true,
+        "translation": [
+          5856.9473,
+          -350.0084,
+          -159.76208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Telvanni, Mago",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 128,
+      "point_count": 8
+    },
+    "points": [
+      {
+        "location": [
+          -250,
+          -244,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -156,
+          -91,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          40,
+          -246,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -7,
+          61,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          5672,
+          -254,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5680,
+          -48,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5784,
+          -195,
+          -382
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          5784,
+          -37,
+          -382
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYfQEA8BYAAAABAAAAAgADAQUAAAAGAAAABwAAAAQFBgAAAAYAoBNe+g9FYma+F8MG0AU="
+  }
+]

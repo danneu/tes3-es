@@ -1,0 +1,2977 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Redoran, Archivos",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2702672,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        67,
+        61,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        67,
+        40,
+        14,
+        0
+      ],
+      "fog_color": [
+        80,
+        61,
+        41,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 11190,
+        "id": "hlavora sadas",
+        "temporary": false,
+        "translation": [
+          49.486763,
+          -238.60815,
+          -87.59887
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11191,
+        "id": "rathyne thirano",
+        "temporary": false,
+        "translation": [
+          -136.9786,
+          -212.64105,
+          -89.93425
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11192,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": false,
+        "translation": [
+          -64.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            256.0,
+            -480.0,
+            -32.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Vivec, Redoran, Planta Central"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11193,
+        "id": "de_p_desk_01_pos",
+        "temporary": true,
+        "translation": [
+          212.185,
+          -200.935,
+          -75.317
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11194,
+        "id": "de_p_desk_01_pos",
+        "temporary": true,
+        "translation": [
+          -258.6017,
+          -201.74228,
+          -75.31732
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11195,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          -733.40247,
+          -203.65585,
+          8.387867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11196,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          289.0925,
+          37.82101,
+          -49.290874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11197,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          257.93552,
+          -206.65836,
+          -38.533405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11198,
+        "id": "light_de_candle_08_64",
+        "temporary": true,
+        "translation": [
+          -303.64767,
+          -204.83246,
+          -39.101246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11199,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11200,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11201,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0005,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11202,
+        "id": "in_velothismall_hall_03",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11203,
+        "id": "in_v_s_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11204,
+        "id": "in_v_s_int_wall_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11205,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11206,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -768.00006,
+          -511.99994,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11207,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -767.99994,
+          -256.00006,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11208,
+        "id": "in_v_s_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11209,
+        "id": "in_v_s_wall_column_02",
+        "temporary": true,
+        "translation": [
+          -512.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11210,
+        "id": "in_velothismall_corner_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11211,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11212,
+        "id": "in_velothismall_dj_01",
+        "temporary": true,
+        "translation": [
+          3.0517578e-05,
+          -384.00006,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7123895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11213,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -460.2712,
+          -277.9642,
+          -47.631844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11214,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -810.92755,
+          -288.9896,
+          -47.631813
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11215,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          235.46553,
+          -284.50122,
+          -95.06618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11216,
+        "id": "furn_de_p_chair_02",
+        "temporary": true,
+        "translation": [
+          -246.95802,
+          -283.14215,
+          -95.06618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11217,
+        "id": "furn_de_p_table_05",
+        "temporary": true,
+        "translation": [
+          296.10638,
+          25.164837,
+          -96.97296
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11218,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          221.9072,
+          35.607597,
+          -90.67722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11219,
+        "id": "furn_de_p_chair_01",
+        "temporary": true,
+        "translation": [
+          313.15695,
+          -72.57604,
+          -90.67724
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11220,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -636.636,
+          -293.29285,
+          -129.99867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11221,
+        "id": "furn_de_p_bench_03",
+        "temporary": true,
+        "translation": [
+          -222.15976,
+          53.171474,
+          -105.26108
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11222,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          599.6756,
+          -83.921906,
+          19.263306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11223,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          -117.73635,
+          49.742134,
+          6.8821106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11224,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -861.855,
+          -291.1481,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11225,
+        "id": "light_de_lamp_04",
+        "temporary": true,
+        "translation": [
+          -546.4688,
+          -203.65585,
+          8.458482
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4331856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11226,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -416.90982,
+          -284.6085,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11227,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          225.97884,
+          94.99796,
+          92.58946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11228,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -227.10089,
+          95.299774,
+          92.58946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11229,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          352.88474,
+          -219.6462,
+          92.58946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11230,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          225.97614,
+          -349.93777,
+          92.58946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11231,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -351.02264,
+          -242.95508,
+          92.58946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11232,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -457.8295,
+          -209.199,
+          1.262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11233,
+        "id": "bk_HomiliesOfBlessedAlmalexia",
+        "temporary": true,
+        "translation": [
+          -458.19452,
+          -261.422,
+          2.21
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11234,
+        "id": "bk_graspingfortune",
+        "temporary": true,
+        "translation": [
+          -465.10803,
+          -362.25107,
+          14.354927
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11235,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          -459.79276,
+          -356.2441,
+          17.754887
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11236,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -464.42514,
+          -350.28513,
+          14.354925
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11237,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -460.3153,
+          -331.2618,
+          17.761356
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11238,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -460.32474,
+          -344.0655,
+          17.761356
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11239,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          -460.15967,
+          -337.62933,
+          17.761356
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11240,
+        "id": "bk_DoorsOfTheSpirit",
+        "temporary": true,
+        "translation": [
+          -458.62222,
+          -294.90488,
+          -48.742546
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4707963
+        ],
+        "scale": 0.83000004,
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11241,
+        "id": "bk_darkestdarkness",
+        "temporary": true,
+        "translation": [
+          -455.5159,
+          -222.70482,
+          -28.868074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7252903e-09
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11242,
+        "id": "bk_darkestdarkness",
+        "temporary": true,
+        "translation": [
+          -460.76486,
+          -220.94724,
+          -47.396397
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11243,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -466.7383,
+          -314.1167,
+          14.410433
+        ],
+        "rotation": [
+          1.2217305,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11244,
+        "id": "bk_ConsolationsOfPrayer",
+        "temporary": true,
+        "translation": [
+          -467.26993,
+          -322.3944,
+          14.632717
+        ],
+        "rotation": [
+          1.3962634,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11245,
+        "id": "bk_darkestdarkness",
+        "temporary": true,
+        "translation": [
+          -458.34674,
+          -222.82037,
+          -38.1327
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11246,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -460.5039,
+          -203.51361,
+          -84.06656
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11247,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -461.00073,
+          -190.91216,
+          -84.06656
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11248,
+        "id": "bk_ChroniclesNchuleft",
+        "temporary": true,
+        "translation": [
+          -460.66516,
+          -196.9874,
+          -84.06656
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11249,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -458.71555,
+          -221.49495,
+          -84.06656
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11250,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -457.55554,
+          -209.9096,
+          -84.06656
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11251,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -458.50708,
+          -215.87769,
+          -84.06656
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11252,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -460.6665,
+          -241.8627,
+          -91.06151
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11253,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          -460.6373,
+          -241.12262,
+          -97.06171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11254,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -465.11588,
+          -290.29883,
+          -84.83991
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11255,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -465.83932,
+          -289.95425,
+          -96.10379
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11256,
+        "id": "bk_BriefHistoryEmpire4",
+        "temporary": true,
+        "translation": [
+          -465.83932,
+          -289.95425,
+          -90.847916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11257,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -456.54776,
+          -343.01993,
+          -86.126465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.049999714
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11258,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -458.49527,
+          -342.92447,
+          -97.06171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11259,
+        "id": "bk_BriefHistoryEmpire2",
+        "temporary": true,
+        "translation": [
+          -458.4955,
+          -342.924,
+          -91.8065
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.208185
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11260,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -9.044561,
+          -605.0432,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11261,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -863.6355,
+          -495.33707,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11262,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -365.46954,
+          -605.0432,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11263,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -816.2518,
+          -352.27267,
+          -85.79687
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1665926
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11264,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -812.43896,
+          -352.323,
+          -97.061676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11265,
+        "id": "bk_BriefHistoryEmpire3",
+        "temporary": true,
+        "translation": [
+          -814.0817,
+          -351.75653,
+          -91.80671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2165928
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11266,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -813.78906,
+          -301.12994,
+          -85.798615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.175
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11267,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -813.271,
+          -302.74216,
+          -97.061676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11268,
+        "id": "bk_BriefHistoryEmpire1",
+        "temporary": true,
+        "translation": [
+          -813.271,
+          -302.74216,
+          -91.80671
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.175
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11269,
+        "id": "bk_BlasphemousRevenants",
+        "temporary": true,
+        "translation": [
+          -808.71765,
+          -344.0899,
+          -48.081215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11270,
+        "id": "bk_BiographyBarenziah3",
+        "temporary": true,
+        "translation": [
+          -811.92224,
+          -203.83481,
+          -32.52944
+        ],
+        "rotation": [
+          4.712389,
+          3.1331854,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11271,
+        "id": "bk_BiographyBarenziah2",
+        "temporary": true,
+        "translation": [
+          -813.4188,
+          -229.06866,
+          -49.028915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0250003
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11272,
+        "id": "bk_BiographyBarenziah1",
+        "temporary": true,
+        "translation": [
+          -815.7919,
+          -228.69727,
+          -43.776863
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11273,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -809.4839,
+          -286.693,
+          -49.025
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583235
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11274,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          -809.4835,
+          -286.69324,
+          -43.76931
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.508186
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11275,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -810.8444,
+          -366.34454,
+          22.002447
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11276,
+        "id": "bk_ArcanaRestored",
+        "temporary": true,
+        "translation": [
+          -810.3169,
+          -372.6306,
+          22.002447
+        ],
+        "rotation": [
+          1.5707964,
+          3.1415927,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11277,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -814.43823,
+          -330.35114,
+          15.254889
+        ],
+        "rotation": [
+          4.7207975,
+          3.1415927,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11278,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -812.85,
+          -360.70605,
+          15.254889
+        ],
+        "rotation": [
+          4.7207975,
+          3.1415927,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11279,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -813.77545,
+          -354.53137,
+          15.254889
+        ],
+        "rotation": [
+          4.7207975,
+          3.1415927,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11280,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -814.4349,
+          -348.69434,
+          15.254889
+        ],
+        "rotation": [
+          4.7207975,
+          3.1415927,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11281,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -814.5612,
+          -342.1098,
+          15.254889
+        ],
+        "rotation": [
+          4.7207975,
+          3.1415927,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11282,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -814.67206,
+          -336.2292,
+          15.254889
+        ],
+        "rotation": [
+          4.7207975,
+          3.1415927,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11283,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -814.5099,
+          -298.383,
+          7.262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1241393
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11284,
+        "id": "bk_AntecedantsDwemerLaw",
+        "temporary": true,
+        "translation": [
+          -814.5099,
+          -298.38342,
+          1.2618904
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.208185
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11285,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -811.0531,
+          -256.17126,
+          6.502117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.483186
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11286,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          -811.0531,
+          -256.17126,
+          1.2619057
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11287,
+        "id": "bk_AffairsOfWizards",
+        "temporary": true,
+        "translation": [
+          -816.5683,
+          -255.49425,
+          12.507755
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.558186
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11288,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -811.9029,
+          -218.827,
+          1.266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6582837
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11289,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -811.90265,
+          -218.82704,
+          12.521987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.633186
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11290,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          -811.90265,
+          -218.82704,
+          6.5219874
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.633186
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11291,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          -12.862965,
+          -143.84076,
+          -132.77083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "scale": 2.0
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11292,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          244.44131,
+          -194.36253,
+          -58.663136
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000007
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11293,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          235.1619,
+          -194.48904,
+          -58.743748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11294,
+        "id": "Gold_005",
+        "temporary": true,
+        "translation": [
+          231.93864,
+          -188.64018,
+          -58.832306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6831858
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11295,
+        "id": "in_velothismall_ndoor_01",
+        "temporary": true,
+        "translation": [
+          64.0,
+          -384.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11296,
+        "id": "sc_paper plain",
+        "temporary": true,
+        "translation": [
+          198.90977,
+          -207.904,
+          -58.04071
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.0977874
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11297,
+        "id": "Misc_Quill",
+        "temporary": true,
+        "translation": [
+          215.41478,
+          -211.36992,
+          -57.677593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11298,
+        "id": "Misc_Inkwell",
+        "temporary": true,
+        "translation": [
+          198.99818,
+          -207.76004,
+          -52.240368
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11299,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -351.02264,
+          -21.743526,
+          92.58946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11300,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          352.88474,
+          -18.8213,
+          92.58946
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11301,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -549.52594,
+          -605.0432,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11302,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -731.23944,
+          -605.0432,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11303,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -183.75604,
+          -605.0432,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11304,
+        "id": "furn_planter_02",
+        "temporary": true,
+        "translation": [
+          -304.4807,
+          -123.072586,
+          -127.99998
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11305,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          -303.4606,
+          -122.687,
+          -68.962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.35
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11306,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -642.37177,
+          -351.18286,
+          -34.171463
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11307,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -651.72,
+          -252.36656,
+          16.119337
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11308,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -643.3883,
+          -345.17554,
+          -34.171463
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11309,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -643.04626,
+          -289.23657,
+          19.5193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11310,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -651.8845,
+          -233.87256,
+          16.119368
+        ],
+        "rotation": [
+          4.3123894,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11311,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -654.32043,
+          -246.13004,
+          16.119337
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11312,
+        "id": "bk_firmament",
+        "temporary": true,
+        "translation": [
+          -656.39124,
+          -258.51077,
+          16.119337
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11313,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -643.60004,
+          -264.5718,
+          19.5193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11314,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -644.7768,
+          -270.65274,
+          19.5193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11315,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -643.3286,
+          -276.86267,
+          19.5193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11316,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          -644.5135,
+          -282.96594,
+          19.5193
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11317,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -644.89734,
+          -370.21216,
+          -34.171463
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11318,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -642.64905,
+          -363.68066,
+          -34.171463
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11319,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          -644.6131,
+          -357.38257,
+          -34.171463
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11320,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -641.3181,
+          -307.59595,
+          -30.771534
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11321,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -641.99286,
+          -339.11743,
+          -30.771534
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11322,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -643.21533,
+          -332.6819,
+          -30.771534
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11323,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -644.47906,
+          -326.30103,
+          -30.771534
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11324,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -642.63837,
+          -320.25537,
+          -30.771534
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11325,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -645.25806,
+          -314.13843,
+          -30.771534
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11326,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -643.55756,
+          -321.85654,
+          4.652357
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11327,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -638.4915,
+          -202.14474,
+          -33.271473
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11328,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -638.71906,
+          -208.18039,
+          -33.271473
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11329,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -640.69037,
+          -214.21176,
+          -33.271473
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11330,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -641.0328,
+          -220.38303,
+          -33.271473
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11331,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          -641.8281,
+          -226.33566,
+          -33.271473
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          6.2831855
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11332,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          -639.1937,
+          -317.81656,
+          -93.675064
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11333,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          -639.68896,
+          -322.3827,
+          -86.03758
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4977875
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11334,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          -644.3213,
+          -229.1384,
+          -89.29695
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11335,
+        "id": "bk_RealBarenziah1",
+        "temporary": true,
+        "translation": [
+          -645.518,
+          -234.28659,
+          -95.30806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11336,
+        "id": "bk_realbarenziah3",
+        "temporary": true,
+        "translation": [
+          -644.73535,
+          -236.12521,
+          -83.290634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11337,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          -640.8745,
+          -286.9325,
+          -45.87389
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11338,
+        "id": "furn_planter_01",
+        "temporary": true,
+        "translation": [
+          -645.2831,
+          -259.0045,
+          -50.27475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11339,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -644.1121,
+          -258.94864,
+          -24.500067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11340,
+        "id": "flora_bc_grass_02",
+        "temporary": true,
+        "translation": [
+          -644.1121,
+          -258.94864,
+          -24.500067
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.3000001
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11341,
+        "id": "light_de_lantern_03_200",
+        "temporary": true,
+        "translation": [
+          -11.042399,
+          -497.5486,
+          99.06124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11342,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -7.334277,
+          -500.46683,
+          118.710846
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11343,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -546.97424,
+          -159.41638,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11344,
+        "id": "furn_de_tapestry_03",
+        "temporary": true,
+        "translation": [
+          -733.90784,
+          -159.41638,
+          96.213554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 11345,
+        "id": "bk_HomiliesOfBlessedAlmalexia",
+        "temporary": true,
+        "translation": [
+          -247.85641,
+          -205.20027,
+          -53.58507
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4707963
+        ],
+        "owner": "rathyne thirano",
+        "health_left": 0,
+        "object_count": 1
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Redoran, Archivos",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 14
+    },
+    "points": [
+      {
+        "location": [
+          9,
+          37,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          181,
+          -87,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          12,
+          -77,
+          -121
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -200,
+          -87,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          0,
+          -200,
+          -121
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          1,
+          -335,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -144,
+          -282,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          120,
+          -283,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1,
+          -507,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -267,
+          -505,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -548,
+          -503,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -741,
+          -503,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -732,
+          -280,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -546,
+          -280,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYpQIAtAIoAAAAAgAAAAEAAAADAAQBAwIBAwAAAAcAAAAGAAAABQgFBAkKDQAAAAsMEQAvRszM+pLZUVmeIgDyHZUZyDKTAE/lPyozkAXkm5kMrN3M7ACU"
+  }
+]

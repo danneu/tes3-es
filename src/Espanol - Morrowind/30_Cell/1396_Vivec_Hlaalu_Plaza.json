@@ -1,0 +1,4353 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Vivec, Hlaalu, Plaza",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        2241090,
+        1048576000
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        74,
+        52,
+        30,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        40,
+        0,
+        0
+      ],
+      "fog_color": [
+        66,
+        50,
+        34,
+        0
+      ],
+      "fog_density": 0.25
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 6567,
+        "id": "ordinator wander",
+        "temporary": false,
+        "translation": [
+          576.96875,
+          110.703125,
+          101.38965
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6568,
+        "id": "drulvan rindo",
+        "temporary": false,
+        "translation": [
+          -748.8496,
+          631.8672,
+          61.919434
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.941593
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6569,
+        "id": "tumsa darethi",
+        "temporary": false,
+        "translation": [
+          296.01172,
+          1518.8984,
+          53.95581
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6570,
+        "id": "fasele viralaine",
+        "temporary": false,
+        "translation": [
+          -347.01358,
+          -1227.4111,
+          84.89827
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6250002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6571,
+        "id": "nar gro-shagramph",
+        "temporary": false,
+        "translation": [
+          496.69714,
+          -1030.1499,
+          59.944275
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5731845
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6572,
+        "id": "bk_letterfromgadayn",
+        "temporary": false,
+        "translation": [
+          888.04297,
+          -527.5703,
+          93.645996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6573,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -713.15625,
+          -1332.7422,
+          120.6189
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            204.68474,
+            183.6497,
+            -172.55338
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Hlaalu, Herrería"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6574,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -31.722656,
+          -809.77344,
+          122.77783
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            -11.43708,
+            123.94769,
+            -171.6751
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Hlaalu, Mercancías Generales"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6575,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          653.9492,
+          -1330.6406,
+          121.96265
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            -560.5732,
+            244.49406,
+            -171.06813
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Club Sin Nombre"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6576,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -41.222656,
+          303.04688,
+          120.30591
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            19.32552,
+            121.24235,
+            -160.85312
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Hlaalu, Alquimista"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6577,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          655.209,
+          542.1719,
+          126.48804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "destination": {
+          "translation": [
+            7.5052285,
+            196.60704,
+            -171.18597
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Feudo Curio"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6578,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -860.0957,
+          134.83594,
+          122.28369
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            0.66778636,
+            69.113594,
+            -165.18797
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Hlaalu, Prestamista"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6579,
+        "id": "Ex_V_cantondoor_01",
+        "temporary": false,
+        "translation": [
+          -32.0,
+          -1664.5759,
+          220.67804
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            22210.99,
+            -86265.08,
+            2135.1785
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6580,
+        "id": "Ex_V_cantondoor_01",
+        "temporary": false,
+        "translation": [
+          -32.0,
+          2045.9044,
+          220.10548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "destination": {
+          "translation": [
+            22208.38,
+            -82431.5,
+            2131.352
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6581,
+        "id": "ex_velothi_loaddoor_01",
+        "temporary": false,
+        "translation": [
+          -715.50586,
+          1414.875,
+          126.18091
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            -190.99059,
+            180.81537,
+            -167.75552
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": "Vivec, Club de las Naciones Élficas"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6582,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          -867.48047,
+          -37.59375,
+          230.7063
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6583,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          -721.2344,
+          -1083.0703,
+          229.55957
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6584,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          -197.49023,
+          295.20312,
+          230.56616
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6585,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          669.86523,
+          -1084.1406,
+          230.3855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6586,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          228.43164,
+          -806.9844,
+          261.552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707958
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6587,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          648.4824,
+          387.08594,
+          226.55542
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6588,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          -322.4922,
+          1165.8125,
+          417.13013
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6589,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          185.45703,
+          1165.1719,
+          417.13013
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6590,
+        "id": "furn_banner_tavern_noname",
+        "temporary": true,
+        "translation": [
+          651.9844,
+          -1527.3906,
+          252.4668
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1503193
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6591,
+        "id": "furn_banner_hlaalu_vivec",
+        "temporary": true,
+        "translation": [
+          664.0176,
+          421.07812,
+          372.9873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6592,
+        "id": "furn_banner_hlaalu_vivec",
+        "temporary": true,
+        "translation": [
+          664.0176,
+          659.3594,
+          372.9873
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6593,
+        "id": "furn_bannerd_alchemy_hlaalu",
+        "temporary": true,
+        "translation": [
+          -281.22852,
+          300.0078,
+          218.88574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5742869
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6594,
+        "id": "furn_bannerd_wa_shop_hlaalu",
+        "temporary": true,
+        "translation": [
+          -710.1758,
+          -1171.1797,
+          331.81982
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6595,
+        "id": "furn_bannerd_goods_hlaalu",
+        "temporary": true,
+        "translation": [
+          -244.21094,
+          -814.9531,
+          239.69165
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6596,
+        "id": "furn_de_banner_pawn_Hlaalu",
+        "temporary": true,
+        "translation": [
+          -901.79297,
+          391.79688,
+          291.33765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.932374
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6597,
+        "id": "urn_05_ingred",
+        "temporary": true,
+        "translation": [
+          -692.9746,
+          -1169.2812,
+          82.42041
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.422787
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6598,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          -691.0508,
+          -1111.5,
+          67.40552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6599,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          -461.93555,
+          -1636.0859,
+          58.566406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6600,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          -533.1699,
+          -1639.6953,
+          58.566406
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6601,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -507.82227,
+          -1647.5781,
+          122.56665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2325706
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6602,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -1279.0703,
+          -421.60156,
+          58.916748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2581854
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6603,
+        "id": "crate_01_random_pos",
+        "temporary": true,
+        "translation": [
+          -682.5117,
+          -1638.1328,
+          121.77002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025000004
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6604,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          -673.50195,
+          -1630.3906,
+          57.77002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7252903e-09
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6605,
+        "id": "urn_03_ingred",
+        "temporary": true,
+        "translation": [
+          -1219.2988,
+          -388.53125,
+          68.552246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583184
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6606,
+        "id": "misc_de_bowl_orange_green_01",
+        "temporary": true,
+        "translation": [
+          -1263.0332,
+          -411.67188,
+          98.54639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6607,
+        "id": "misc_de_bowl_redware_01",
+        "temporary": true,
+        "translation": [
+          -1290.0801,
+          -430.64844,
+          92.67554
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6608,
+        "id": "urn_02_food",
+        "temporary": true,
+        "translation": [
+          -685.76953,
+          1233.6484,
+          84.90674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6609,
+        "id": "urn_05_food",
+        "temporary": true,
+        "translation": [
+          -656.01953,
+          1181.6016,
+          83.26123
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6610,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          -630.68945,
+          1238.2578,
+          61.865234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6611,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          -592.1758,
+          1178.9766,
+          58.61084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2331853
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6612,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -525.2012,
+          1176.9766,
+          63.17749
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6613,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          -566.8262,
+          1175.4141,
+          127.17798
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6614,
+        "id": "urn_02_ingred",
+        "temporary": true,
+        "translation": [
+          -217.91992,
+          343.6172,
+          85.07251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6615,
+        "id": "urn_01_ingred",
+        "temporary": true,
+        "translation": [
+          -277.2578,
+          329.21094,
+          75.986084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6616,
+        "id": "crate_01_food",
+        "temporary": true,
+        "translation": [
+          620.0586,
+          -1629.0703,
+          58.595947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6617,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          545.0469,
+          -1635.9297,
+          58.595947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1581855
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6618,
+        "id": "crate_02_food",
+        "temporary": true,
+        "translation": [
+          468.82227,
+          -1637.8984,
+          58.595947
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6619,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          590.59766,
+          -1635.2969,
+          122.59595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6620,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          627.19727,
+          -1564.3125,
+          61.85034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.125
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6621,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          631.9375,
+          -1509.9766,
+          61.85034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.525
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6622,
+        "id": "misc_de_tankard_01",
+        "temporary": true,
+        "translation": [
+          647.06055,
+          -1473.1719,
+          31.997803
+        ],
+        "rotation": [
+          1.4500002,
+          1.7500002,
+          6.008186
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6623,
+        "id": "misc_com_bottle_01",
+        "temporary": true,
+        "translation": [
+          655.60547,
+          -1484.4766,
+          42.265625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6624,
+        "id": "urn_04_food",
+        "temporary": true,
+        "translation": [
+          617.4785,
+          382.97656,
+          75.27124
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6625,
+        "id": "urn_01_ingred",
+        "temporary": true,
+        "translation": [
+          633.8887,
+          326.54688,
+          80.329834
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.658185
+        ],
+        "owner_faction": "Hlaalu",
+        "owner_faction_rank": 0,
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6626,
+        "id": "flora_comberry_01",
+        "temporary": true,
+        "translation": [
+          703.4668,
+          -555.1875,
+          136.2033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6249999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6627,
+        "id": "flora_roobrush_02",
+        "temporary": true,
+        "translation": [
+          661.3772,
+          -315.1733,
+          153.21875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6628,
+        "id": "flora_roobrush_02",
+        "temporary": true,
+        "translation": [
+          328.4251,
+          849.5586,
+          131.80566
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.32500055
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6629,
+        "id": "flora_comberry_01",
+        "temporary": true,
+        "translation": [
+          -506.05673,
+          890.97,
+          126.37126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.033184
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6630,
+        "id": "flora_comberry_01",
+        "temporary": true,
+        "translation": [
+          472.2508,
+          831.30914,
+          148.88182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331846
+        ],
+        "scale": 1.1500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6631,
+        "id": "furn_banner_tavern_elven",
+        "temporary": true,
+        "translation": [
+          -427.06836,
+          1722.6484,
+          236.60864
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.708898
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6632,
+        "id": "flora_roobrush_02",
+        "temporary": true,
+        "translation": [
+          764.166,
+          1670.6953,
+          140.11182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.25
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6633,
+        "id": "flora_roobrush_02",
+        "temporary": true,
+        "translation": [
+          596.94727,
+          826.2344,
+          154.32617
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5331864
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6634,
+        "id": "flora_chokeweed_02",
+        "temporary": true,
+        "translation": [
+          845.1387,
+          -257.4922,
+          144.11523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6635,
+        "id": "ex_vivec_h_01",
+        "temporary": true,
+        "translation": [
+          -28.861328,
+          -574.1719,
+          282.7776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6636,
+        "id": "ex_vivec_h_12",
+        "temporary": true,
+        "translation": [
+          -1033.1348,
+          -1112.6016,
+          281.771
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6637,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          -898.03125,
+          -37.515625,
+          204.78271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2747755
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6638,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          -751.78516,
+          -1082.9922,
+          203.63599
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2747755
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6639,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          -197.56836,
+          264.65625,
+          204.64258
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7039795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6640,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          700.416,
+          -1084.2188,
+          204.46191
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1331832
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6641,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          228.50977,
+          -776.4375,
+          235.62842
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5623863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6642,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          679.0332,
+          387.0078,
+          200.63184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1331832
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6643,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          -322.5703,
+          1135.2656,
+          391.20654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7039795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6644,
+        "id": "furn_de_lightpost_01",
+        "temporary": true,
+        "translation": [
+          185.3789,
+          1134.625,
+          391.20654
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7039795
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6645,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          685.6621,
+          729.27344,
+          204.396
+        ],
+        "rotation": [
+          0.0,
+          0.17499961,
+          1.9073486e-06
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6646,
+        "id": "furn_de_signpost_04",
+        "temporary": true,
+        "translation": [
+          716.4863,
+          -1527.4844,
+          320.9922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1500003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6647,
+        "id": "furn_de_signpost_04",
+        "temporary": true,
+        "translation": [
+          730.82227,
+          420.4297,
+          440.40576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1500003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6648,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          144.87305,
+          -783.33594,
+          194.2854
+        ],
+        "rotation": [
+          6.108185,
+          0.0,
+          4.7165937
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6649,
+        "id": "furn_de_signpost_04",
+        "temporary": true,
+        "translation": [
+          730.82227,
+          658.71094,
+          440.40576
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1500003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6650,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          152.15039,
+          264.60938,
+          200.05225
+        ],
+        "rotation": [
+          0.12499953,
+          0.0,
+          1.583187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6651,
+        "id": "furn_de_signpost_04",
+        "temporary": true,
+        "translation": [
+          -281.55273,
+          235.00781,
+          288.14355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6652,
+        "id": "furn_de_signpost_04",
+        "temporary": true,
+        "translation": [
+          -243.20703,
+          -749.22656,
+          307.1006
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6653,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          684.041,
+          -1161.3672,
+          194.10474
+        ],
+        "rotation": [
+          0.0,
+          0.15000002,
+          1.4305115e-06
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6654,
+        "id": "furn_de_signpost_04",
+        "temporary": true,
+        "translation": [
+          -964.22656,
+          369.7422,
+          358.2793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.9331846
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6655,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          -904.6387,
+          301.78906,
+          193.27881
+        ],
+        "rotation": [
+          0.0,
+          6.108185,
+          2.9707963
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6656,
+        "id": "furn_de_signpost_04",
+        "temporary": true,
+        "translation": [
+          -775.25,
+          -1169.9062,
+          399.45728
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6657,
+        "id": "ex_vivec_g_r_01",
+        "temporary": true,
+        "translation": [
+          -500.8913,
+          -528.5901,
+          66.62622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5749996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6658,
+        "id": "ex_vivec_g_r_01",
+        "temporary": true,
+        "translation": [
+          455.5,
+          841.1953,
+          72.013916
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6659,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          -750.6836,
+          1564.7578,
+          227.07153
+        ],
+        "rotation": [
+          0.0,
+          6.1331854,
+          3.1207967
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6660,
+        "id": "furn_de_signpost_02",
+        "temporary": true,
+        "translation": [
+          -427.46484,
+          1738.0547,
+          173.09204
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.575
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6661,
+        "id": "ex_vivec_h_11",
+        "temporary": true,
+        "translation": [
+          976.03516,
+          542.5781,
+          287.12158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6662,
+        "id": "ex_vivec_w_01",
+        "temporary": true,
+        "translation": [
+          608.0,
+          1056.0,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6663,
+        "id": "ex_vivec_w_01",
+        "temporary": true,
+        "translation": [
+          352.0,
+          1056.0,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6664,
+        "id": "ex_vivec_w_01",
+        "temporary": true,
+        "translation": [
+          1120.0,
+          1056.0,
+          159.12158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6665,
+        "id": "ex_vivec_w_01",
+        "temporary": true,
+        "translation": [
+          864.0,
+          1056.0,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6666,
+        "id": "ex_vivec_g_01",
+        "temporary": true,
+        "translation": [
+          911.00195,
+          1671.8672,
+          69.94849
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6667,
+        "id": "flora_tree_wg_03",
+        "temporary": true,
+        "translation": [
+          892.88086,
+          1605.6875,
+          361.0625
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6668,
+        "id": "terrain_rock_wg_02",
+        "temporary": true,
+        "translation": [
+          965.1953,
+          1648.2109,
+          253.9729
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.84999996
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6669,
+        "id": "ex_vivec_h_10",
+        "temporary": true,
+        "translation": [
+          975.0703,
+          -1112.6797,
+          282.59692
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6670,
+        "id": "ex_vivec_h_06",
+        "temporary": true,
+        "translation": [
+          -41.652344,
+          68.92969,
+          282.7776
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6671,
+        "id": "ex_vivec_h_02",
+        "temporary": true,
+        "translation": [
+          -1114.3828,
+          140.38281,
+          282.91772
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6672,
+        "id": "ex_vivec_h_15",
+        "temporary": true,
+        "translation": [
+          -961.4238,
+          1393.3828,
+          282.61182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6673,
+        "id": "ex_vivec_w_g_01",
+        "temporary": true,
+        "translation": [
+          -64.0,
+          1056.0,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6674,
+        "id": "ex_vivec_w_01",
+        "temporary": true,
+        "translation": [
+          -992.0,
+          1056.0,
+          159.99976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6675,
+        "id": "ex_vivec_w_01",
+        "temporary": true,
+        "translation": [
+          -480.0,
+          1056.0,
+          159.99976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6676,
+        "id": "ex_vivec_w_01",
+        "temporary": true,
+        "translation": [
+          -736.0,
+          1056.0,
+          160.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6677,
+        "id": "ex_velothi_window_01",
+        "temporary": true,
+        "translation": [
+          -741.7949,
+          -1529.1016,
+          193.27881
+        ],
+        "rotation": [
+          0.0,
+          6.108185,
+          3.1457965
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6678,
+        "id": "In_V_plaza_01",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          192.0,
+          839.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6679,
+        "id": "ex_vivec_g_01",
+        "temporary": true,
+        "translation": [
+          806.6406,
+          -391.79688,
+          71.27246
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6680,
+        "id": "flora_tree_wg_01",
+        "temporary": true,
+        "translation": [
+          967.0703,
+          -366.4375,
+          295.18506
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6681,
+        "id": "ex_vivec_g_r_01",
+        "temporary": true,
+        "translation": [
+          -603.75977,
+          898.7031,
+          66.62622
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6682,
+        "id": "flora_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -523.6409,
+          -414.9572,
+          92.34024
+        ],
+        "rotation": [
+          0.0,
+          0.05,
+          1.775
+        ],
+        "scale": 0.86
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6683,
+        "id": "flora_ash_yam_02",
+        "temporary": true,
+        "translation": [
+          -521.33966,
+          -649.4849,
+          98.007385
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6684,
+        "id": "flora_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -477.8136,
+          -409.89157,
+          109.64932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6685,
+        "id": "flora_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -482.42218,
+          -515.25275,
+          109.64932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6686,
+        "id": "flora_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -472.08423,
+          -577.90094,
+          109.64932
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6500001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6687,
+        "id": "flora_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -479.64404,
+          -647.28656,
+          103.21099
+        ],
+        "rotation": [
+          6.108185,
+          0.0,
+          2.9500008
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6688,
+        "id": "flora_ash_yam_02",
+        "temporary": true,
+        "translation": [
+          -483.7408,
+          -462.46918,
+          116.37241
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6689,
+        "id": "flora_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -541.2494,
+          -592.9427,
+          97.634735
+        ],
+        "rotation": [
+          6.208185,
+          0.225,
+          1.5000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6690,
+        "id": "flora_ash_yam_01",
+        "temporary": true,
+        "translation": [
+          -533.5806,
+          -484.87106,
+          109.64932
+        ],
+        "rotation": [
+          0.0,
+          0.05,
+          1.775
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6691,
+        "id": "flora_ash_yam_02",
+        "temporary": true,
+        "translation": [
+          -503.8849,
+          -543.11847,
+          104.69538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6692,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -463.7996,
+          -438.48895,
+          90.3308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.65000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6693,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -512.8593,
+          -447.1036,
+          66.828354
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6694,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -542.39417,
+          -521.7995,
+          81.9283
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6695,
+        "id": "flora_bc_mushroom_05",
+        "temporary": true,
+        "translation": [
+          -464.44662,
+          -541.0675,
+          95.781395
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ],
+        "scale": 0.65000004
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6696,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          -514.2055,
+          -611.65924,
+          105.13593
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.87000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6697,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -462.1994,
+          -488.38333,
+          93.79663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6698,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -454.9026,
+          -456.96106,
+          86.699036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6699,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -522.0798,
+          -567.91315,
+          76.76517
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.8
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6700,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          -488.70465,
+          -532.05597,
+          149.56999
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6701,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          804.45123,
+          -580.5111,
+          96.60003
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6702,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          809.0855,
+          -528.4754,
+          101.11964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6703,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          828.14825,
+          -562.5346,
+          93.31295
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6704,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          838.0148,
+          -490.85553,
+          82.874466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.45
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6705,
+        "id": "flora_corkbulb",
+        "temporary": true,
+        "translation": [
+          673.035,
+          -414.07034,
+          87.495056
+        ],
+        "rotation": [
+          0.024999619,
+          0.0,
+          4.0831857
+        ],
+        "scale": 0.81000006
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6706,
+        "id": "flora_corkbulb",
+        "temporary": true,
+        "translation": [
+          975.74927,
+          -455.76978,
+          76.1823
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6707,
+        "id": "flora_corkbulb",
+        "temporary": true,
+        "translation": [
+          770.4767,
+          -243.00401,
+          87.495056
+        ],
+        "rotation": [
+          0.12499971,
+          0.0,
+          5.5081854
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6708,
+        "id": "flora_bc_mushroom_04",
+        "temporary": true,
+        "translation": [
+          692.4316,
+          -255.83926,
+          103.37883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6709,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          636.0403,
+          -478.5166,
+          60.44074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6710,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          769.7889,
+          -351.8216,
+          83.524345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6711,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          800.29895,
+          -182.01704,
+          71.13639
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6712,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          760.15515,
+          -406.94522,
+          112.84886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "scale": 1.08
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6713,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          647.6251,
+          -287.02936,
+          85.49024
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6714,
+        "id": "flora_bc_shelffungus_01",
+        "temporary": true,
+        "translation": [
+          797.34467,
+          -403.8069,
+          212.14629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.425
+        ],
+        "scale": 0.64000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6715,
+        "id": "flora_bc_shelffungus_01",
+        "temporary": true,
+        "translation": [
+          807.5188,
+          -397.55588,
+          186.92715
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.6750002
+        ],
+        "scale": 0.70000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6716,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          697.15985,
+          -308.1909,
+          231.1588
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6717,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          776.2501,
+          1597.4991,
+          102.57893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95000005
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6718,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          821.2639,
+          1808.9548,
+          103.06562
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4250001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6719,
+        "id": "flora_bc_mushroom_05",
+        "temporary": true,
+        "translation": [
+          903.0583,
+          1816.2175,
+          105.25179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.908186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6720,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          888.54987,
+          1789.3381,
+          112.14457
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6721,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          865.9076,
+          1776.0663,
+          103.08736
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.975
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6722,
+        "id": "flora_bc_mushroom_05",
+        "temporary": true,
+        "translation": [
+          962.01624,
+          1845.9741,
+          97.45818
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.95
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6723,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          883.1503,
+          1852.9906,
+          89.33371
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.65
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6724,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          847.7636,
+          1839.5991,
+          72.60792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.1700001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6725,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          763.5651,
+          1780.2999,
+          102.1891
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6726,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          766.77734,
+          1554.8572,
+          98.648094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6727,
+        "id": "flora_bc_mushroom_05",
+        "temporary": true,
+        "translation": [
+          904.08154,
+          1527.0764,
+          106.590996
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6728,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          854.0277,
+          1500.5574,
+          96.056114
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6750001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6729,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          999.3905,
+          1532.8413,
+          84.94614
+        ],
+        "rotation": [
+          6.1331854,
+          0.0,
+          2.0249999
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6730,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          953.49744,
+          1532.153,
+          92.24154
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6731,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          976.3333,
+          1539.8309,
+          106.35314
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.75
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6732,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          849.857,
+          1641.7413,
+          82.05818
+        ],
+        "rotation": [
+          6.1331854,
+          0.0,
+          2.8999999
+        ],
+        "scale": 1.07
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6733,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          840.44226,
+          1663.9192,
+          119.12607
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8749999
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6734,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          819.9114,
+          1676.5251,
+          78.3534
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.875
+        ],
+        "scale": 0.93000007
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6735,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          790.0332,
+          1663.5946,
+          211.07036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6736,
+        "id": "flora_comberry_01",
+        "temporary": true,
+        "translation": [
+          -689.79834,
+          899.41644,
+          144.041
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8581843
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6737,
+        "id": "flora_bc_mushroom_01",
+        "temporary": true,
+        "translation": [
+          -634.4205,
+          921.8563,
+          96.325935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.625
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6738,
+        "id": "flora_bc_mushroom_03",
+        "temporary": true,
+        "translation": [
+          -600.87665,
+          873.8913,
+          96.69691
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6739,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          -558.5644,
+          928.92334,
+          92.3271
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6740,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          -589.01105,
+          925.5578,
+          102.08967
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4081855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6741,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -671.75336,
+          852.75714,
+          78.999146
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6742,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -596.8448,
+          915.69714,
+          81.663666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.125
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6743,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -740.3919,
+          875.84503,
+          72.11879
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ],
+        "scale": 1.3000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6744,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -509.8092,
+          864.9541,
+          78.67953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.125
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6745,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -581.3676,
+          857.2204,
+          96.81037
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6746,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -714.95984,
+          877.52344,
+          82.17237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.25
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6747,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          -565.95825,
+          868.25476,
+          78.67953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.125
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6748,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          -600.23236,
+          855.8172,
+          205.65158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6749,
+        "id": "bc mushroom 128",
+        "temporary": true,
+        "translation": [
+          437.66986,
+          840.43365,
+          181.8578
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6750,
+        "id": "flora_bc_mushroom_05",
+        "temporary": true,
+        "translation": [
+          331.92148,
+          813.34814,
+          95.687675
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6751,
+        "id": "flora_bc_mushroom_04",
+        "temporary": true,
+        "translation": [
+          442.42853,
+          875.2923,
+          99.04505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6500001
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6752,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          413.9077,
+          837.76135,
+          108.29508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.47500002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6753,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          512.58093,
+          824.2158,
+          72.46845
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6754,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          366.21536,
+          844.2759,
+          83.48525
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6755,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          368.78394,
+          812.1695,
+          100.80106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6756,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          423.01474,
+          824.0309,
+          80.52877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.85
+        ],
+        "scale": 1.3100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6757,
+        "id": "flora_bc_mushroom_06",
+        "temporary": true,
+        "translation": [
+          387.52353,
+          800.33673,
+          80.52877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.85
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6758,
+        "id": "flora_bc_mushroom_04",
+        "temporary": true,
+        "translation": [
+          379.99554,
+          869.7691,
+          99.04505
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6759,
+        "id": "flora_bc_mushroom_04",
+        "temporary": true,
+        "translation": [
+          564.78375,
+          818.8789,
+          99.770676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.425
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6760,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          416.29,
+          798.17725,
+          97.805984
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6761,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          737.06915,
+          1602.581,
+          103.91394
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "scale": 1.5300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6762,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          780.9301,
+          1730.5125,
+          110.763084
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6763,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          852.3711,
+          1745.956,
+          114.697014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6764,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          869.2422,
+          1603.3646,
+          114.697014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6765,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          1033.8492,
+          1530.8965,
+          126.89633
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.45000002
+        ],
+        "scale": 1.7900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6766,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          964.8312,
+          1491.9196,
+          109.58918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "scale": 1.5300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6767,
+        "id": "crate_01_empty",
+        "temporary": true,
+        "translation": [
+          392.5799,
+          2018.8805,
+          66.340454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6768,
+        "id": "crate_02_empty",
+        "temporary": true,
+        "translation": [
+          463.33707,
+          2023.7922,
+          66.34047
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6769,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          350.0594,
+          1163.8695,
+          130.34048
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6770,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          418.89737,
+          2028.4032,
+          130.34045
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.183185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6771,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          575.4315,
+          2016.3112,
+          66.34046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.049999904
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6772,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          323.30127,
+          1172.8169,
+          66.34046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.025000095
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6773,
+        "id": "crate_02_random_pos",
+        "temporary": true,
+        "translation": [
+          391.9111,
+          1174.224,
+          66.34046
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.233186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6774,
+        "id": "urn_01_food",
+        "temporary": true,
+        "translation": [
+          126.022934,
+          -828.259,
+          83.55017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0331855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6775,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          180.76805,
+          -830.2648,
+          75.97618
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6776,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          -269.38037,
+          -835.6448,
+          66.340454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.075
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6777,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          -199.18747,
+          -835.36584,
+          66.340454
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6778,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          632.8165,
+          -351.67993,
+          70.16949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6779,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          642.9555,
+          -504.30496,
+          72.387405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.060398176
+        ],
+        "scale": 1.1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6780,
+        "id": "flora_bc_mushroom_02",
+        "temporary": true,
+        "translation": [
+          807.2314,
+          -337.1891,
+          112.84886
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6781,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          921.40283,
+          -534.00183,
+          95.3263
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6782,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          940.2094,
+          -547.78894,
+          79.06469
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6783,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          869.13184,
+          -485.07535,
+          114.60665
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.34
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6784,
+        "id": "flora_grass_02",
+        "temporary": true,
+        "translation": [
+          772.1859,
+          -336.8933,
+          117.80093
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6785,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          731.2236,
+          -315.2404,
+          120.101585
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6786,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          954.09247,
+          -276.30667,
+          124.14152
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.475
+        ],
+        "scale": 1.8000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6787,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          931.16614,
+          -363.69083,
+          115.36031
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6788,
+        "id": "flora_grass_02",
+        "temporary": true,
+        "translation": [
+          889.4441,
+          -209.37561,
+          100.55674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6789,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          660.3136,
+          -268.75848,
+          91.48233
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6790,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          636.0816,
+          -254.46243,
+          76.34401
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6791,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          703.6135,
+          -215.66508,
+          83.50182
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6792,
+        "id": "flora_bc_mushroom_08",
+        "temporary": true,
+        "translation": [
+          620.2757,
+          -370.3242,
+          64.76083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6793,
+        "id": "flora_bc_mushroom_07",
+        "temporary": true,
+        "translation": [
+          639.9065,
+          -320.32462,
+          76.12051
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.35000002
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6794,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          718.94305,
+          1691.5725,
+          100.12953
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6795,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          813.80255,
+          1501.2595,
+          109.58918
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "scale": 1.7800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6796,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -71.06144,
+          2498.0005,
+          114.34082
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6797,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          -32.347904,
+          -1617.4642,
+          375.69467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6798,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -32.62106,
+          -1616.8461,
+          393.36954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6799,
+        "id": "light_de_streetlight_01_223_S",
+        "temporary": true,
+        "translation": [
+          -32.347904,
+          2010.1912,
+          375.69467
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.926991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 6800,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -32.62106,
+          2010.8093,
+          393.36954
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Vivec, Hlaalu, Plaza",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 32
+    },
+    "points": [
+      {
+        "location": [
+          -319,
+          1764,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -343,
+          1383,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -583,
+          1384,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          17,
+          1854,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          58,
+          1366,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          552,
+          1818,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          567,
+          1340,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          874,
+          1298,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -56,
+          1064,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -307,
+          597,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          151,
+          595,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          466,
+          516,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -723,
+          594,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -661,
+          169,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -873,
+          -237,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -1118,
+          -470,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -592,
+          -909,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -363,
+          -1093,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          273,
+          -1098,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -56,
+          -1527,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          494,
+          -821,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          454,
+          -367,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          558,
+          -1335,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          414,
+          -1474,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -517,
+          -1424,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          658,
+          27,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -115,
+          1613,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 6
+      },
+      {
+        "location": [
+          337,
+          1621,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          476,
+          81,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -549,
+          -233,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -918,
+          -629,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -966,
+          703,
+          34
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYlQUAQsgTGXCpywH8/////0kEVrStNkoMWNWKKjh9mwJvEVPrmBTnPK8xQO+588YV/s5AdwnmBMQHb4ov0yPlyPL2BHnyxQISu5IO+DIEXz8erm58ESogUCKScjtv42D6HMbn2yZx13wvGLaxLHvNN8BE2fe+MrssZ+S7Mmw+y0VzI5ldlpvvOd/P985nlnWQ+PKdst6ez836kfUh6zmfj3zm22R2M3IQWAiYyXpzj7nHfAxOCQ=="
+  }
+]
