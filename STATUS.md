@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A64 | Audit T13 (stale tooling rows): spell-allow.txt loses 64 lines (50 words no record outside the skipped ones contains, among them grunts gone since DECISIONS 195, truncated potion names and `archcanon` after DECISIONS 224, and 6 words hunspell es_ES now accepts in every case form used); `just spell` still 0. Stale citations of retired scripts fixed: 36 demonym notes and the header of tables/proper-nouns.tsv (demonyms.py), the bk_firmament note in tables/case-exceptions.tsv (ranks.py), and the "book, case and rank scripts" in Open owner calls. Left: the 10 variety-keep rows (owner call of 2026-09-11 keeps them) and the 5 `record` rows of case-exceptions.tsv (no reader, but they are protection notes). | 0 | 0 | 0 | 0 | this commit |
 | A63 | Audit T7 (tooling): topic_collisions.py checks every live topic id, not only hunspell words (guar, Mara and 129 more ids join; 1949 hits on 226 topics), and honours the cell filter by prefix as filter.cpp does; topic_graph.py keeps a cell-blind comparison (it tests both languages with the Spanish line's filters, and cell names are translated). The "445 stale" rows were not stale: topic-collisions-ok.tsv belongs to the topic-graph gate (DECISIONS 206), which reports 0 stale, so the review list no longer counts rows it does not reach. Recount of Mara, guar, nada más, hacer por ti in scratch/20260923-topic-recount.md. Tests in tests/test_consumers.py. | 0 | 0 | 0 | 0 | this commit |
 | A62 | Audit T6 (owner, 2026-09-23): retired the done one-shots scripts/gmst_case.py (DECISIONS 184 applied), scripts/spell_seed.py (spell-allow seeded) and scripts/voice_ui/backfill_voices.py (manual voice ids resolved) with their tests; no recipe, check, hook or workflow called them. The `gmst` rows of tables/case-exceptions.tsv stay as the record of the 184 keeps, their notes and tables/README.md say the reader is gone. | 0 | 0 | 0 | 0 | this commit |
 | A61 | Audit T4 (owner, 2026-09-23): new check `twins` (scripts/twin_drift.py) counts same-speaker twin drift, one speaker id and one English line whose Spanish twins differ; barks (DECISIONS 194(1)) and gender-only variants are excluded. ratchet.tsv pins it at 121 groups (393 records) so it can only fall; gate at 0 after the sweep. Tests in tests/test_checks.py and tests/test_twin_drift.py. | 0 | 0 | 0 | 0 | this commit |
@@ -230,7 +231,7 @@ entry's status with a new entry (never edit an old one) and removing the row.
 Rows of the two `Type:id` lists that no longer excuse what they were written
 for (TOOLING 181). They are a call rather than a finding because those files
 are also the tree's registry of records no script may rewrite (`just replace
---exclude`, `lint-fix`, the book, case and rank scripts all read them), so a
+--exclude`, `lint-fix`, `batch.py` and `sentence_case.py` all read them), so a
 row can stop excusing a hit and still be earning its place:
 
 - `variety-keep.txt`: closed (owner call, 2026-09-11). The 10 rows on 36
