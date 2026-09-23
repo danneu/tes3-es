@@ -286,11 +286,12 @@
       "rejected": [
         {
           "form": "Mago supremo",
-          "reason": "DECISIONS 72: Spanish has archimago; supremo is reserved for Redoran Archmaster."
+          "reason": "DECISIONS 72: Spanish has archimago; supremo never renders an arch- title (DECISIONS 233): it is an adjective of degree and reads \"most exalted\"."
         }
       ],
       "decision_refs": [
-        72
+        72,
+        233
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -312,7 +313,7 @@
         "canonical": "Archmagister",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Telvanni head of House, rank 10, and the historical Mages Guild title of the books (DECISIONS 52, 71 and 72); the \"maestro supremo\" variants were dropped, that phrase is now only the Redoran Archmaster."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Telvanni head of House, rank 10, and the historical Mages Guild title of the books (DECISIONS 52, 71 and 72); the \"maestro supremo\" variants were dropped; since DECISIONS 233 the Redoran Archmaster is archimaestro too."
       },
       "spanish": {
         "preferred": "Archimagíster",
@@ -332,16 +333,17 @@
           "Archimagísteres"
         ]
       },
-      "rationale": "Telvanni head of House, rank 10, and the historical Mages Guild title of the books (DECISIONS 52, 71 and 72); the \"maestro supremo\" variants were dropped, that phrase is now only the Redoran Archmaster.",
+      "rationale": "Telvanni head of House, rank 10, and the historical Mages Guild title of the books (DECISIONS 52, 71 and 72); the \"maestro supremo\" variants were dropped; since DECISIONS 233 the Redoran Archmaster is archimaestro too.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "maestro supremo",
-          "reason": "DECISIONS 72: reserved for Redoran Archmaster; the Mages Guild historical title also becomes archimagíster."
+          "reason": "DECISIONS 72 and 233: supremo never renders an arch- title; the Mages Guild historical title also becomes archimagíster."
         }
       ],
       "decision_refs": [
-        72
+        72,
+        233
       ],
       "historical_decision_refs": [
         52,
@@ -364,7 +366,7 @@
         }
       ],
       "legacy_notes": [
-        "Telvanni head of House, rank 10, and the historical Mages Guild title of the books (DECISIONS 52, 71 and 72); the \"maestro supremo\" variants were dropped, that phrase is now only the Redoran Archmaster."
+        "Telvanni head of House, rank 10, and the historical Mages Guild title of the books (DECISIONS 52, 71 and 72); the \"maestro supremo\" variants were dropped; since DECISIONS 233 the Redoran Archmaster is archimaestro too."
       ],
       "limitations": [
         "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
@@ -47654,6 +47656,208 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "archcanon.title",
+      "english": {
+        "canonical": "Archcanon",
+        "aliases": [
+          "Archcanons"
+        ],
+        "inflections": [],
+        "sense": "Head of the Tribunal Temple (Saryoni); also the office cell and the topic \"reunirte con el archicanónigo\"."
+      },
+      "spanish": {
+        "preferred": "archicanónigo",
+        "inflections": [
+          "archicanónigos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Archcanon",
+          "Archcanons"
+        ],
+        "forward_spanish_forms": [
+          "archicanónigo",
+          "archicanónigos"
+        ]
+      },
+      "rationale": "Every arch- title takes archi- (DECISIONS 233), as archimago and archimagíster already did; lower case in prose, capitalised before a name.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "canónigo supremo",
+          "reason": "supremo never renders an arch- title (DECISIONS 233): it is an adjective of degree and reads \"most exalted\"."
+        }
+      ],
+      "decision_refs": [
+        233
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
+      ]
+    },
+    {
+      "id": "archmaster.title",
+      "english": {
+        "canonical": "Archmaster",
+        "aliases": [
+          "Archmasters"
+        ],
+        "inflections": [],
+        "sense": "House Redoran rank 10 and its holder, Bolvyn Venim."
+      },
+      "spanish": {
+        "preferred": "archimaestro",
+        "inflections": [
+          "archimaestros"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Archmaster",
+          "Archmasters"
+        ],
+        "forward_spanish_forms": [
+          "archimaestro",
+          "archimaestros"
+        ]
+      },
+      "rationale": "Every arch- title takes archi- (DECISIONS 233); refines 72(1), which had kept maestro supremo for Redoran.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "maestro supremo",
+          "reason": "supremo never renders an arch- title (DECISIONS 233): it is an adjective of degree and reads \"most exalted\"."
+        }
+      ],
+      "decision_refs": [
+        233
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
+      ]
+    },
+    {
+      "id": "archpriest.title",
+      "english": {
+        "canonical": "Archpriest",
+        "aliases": [
+          "Arch-Priest",
+          "Archpriests"
+        ],
+        "inflections": [],
+        "sense": "Senior Temple priest in the books and Saryoni's letter; not the high priest of a shrine."
+      },
+      "spanish": {
+        "preferred": "arcipreste",
+        "inflections": [
+          "arciprestes"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Archpriest",
+          "Arch-Priest",
+          "Archpriests"
+        ],
+        "forward_spanish_forms": [
+          "arcipreste",
+          "arciprestes"
+        ]
+      },
+      "rationale": "The established Spanish word for an archpriest, the one arch- title where Spanish already has an arci- form (DECISIONS 233).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "sumo sacerdote",
+          "reason": "renders high priest or head priest, a different English title (DECISIONS 233)."
+        }
+      ],
+      "decision_refs": [
+        233
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
+      ]
+    },
+    {
+      "id": "archordinator.title",
+      "english": {
+        "canonical": "Archordinator",
+        "aliases": [
+          "Archordinators"
+        ],
+        "inflections": [],
+        "sense": "Head of the Ordinators, named in Saryoni's letter (Berel Sala)."
+      },
+      "spanish": {
+        "preferred": "archiordenanza",
+        "inflections": [
+          "archiordenanzas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Archordinator",
+          "Archordinators"
+        ],
+        "forward_spanish_forms": [
+          "archiordenanza",
+          "archiordenanzas"
+        ]
+      },
+      "rationale": "Every arch- title takes archi- (DECISIONS 233), built on ordenanza, the settled rendering of Ordinator.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "ordenanza supremo",
+          "reason": "supremo never renders an arch- title (DECISIONS 233): it is an adjective of degree and reads \"most exalted\"."
+        }
+      ],
+      "decision_refs": [
+        233
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Legacy accepted forms await linguistic classification; no morphology or sense was inferred from spelling."
+      ]
     }
   ]
 }
