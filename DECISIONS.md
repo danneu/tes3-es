@@ -2053,3 +2053,33 @@ Decision: a greeting names the Faction record's rank, lower case after a comma a
 Rejected: keeping "Siervo" to dodge the link, which would reopen the rank-name split this entry closes.
 
 Consequences: 53 DialogueInfo lines, 3 exception rows. STATUS runs A20-A23.
+
+## 220. Anareren's quest blade is "Tanto diabólico de Anareren" (2026-09-23)
+
+Context: the owner first chose "Tanto maligno" for the Devil Tanto to match its topic. The sweep found "Tanto maligno" is already the Fiend Tanto, and the topic names the quest item `devil_tanto_tgamg`, not the generic weapon.
+
+Decision: Devil is "diabólico" and Fiend is "maligno" throughout. The topic becomes "Tanto diabólico de Anareren" and its quest lines and journal follow; `devil tanto` stays "Tanto diabólico", `fiend tanto` stays "Tanto maligno". Owner's call, 2026-09-23, replacing the first one.
+
+Rejected: renaming only the quest item to "Tanto maligno de Anareren", which puts the Fiend word on a Devil weapon.
+
+Consequences: 1 topic, 9 lines. STATUS run A35.
+
+## 221. The Enchant skill is "Encantamiento" (2026-09-23)
+
+Context: GMST `sSkillEnchant` was the verb "Encantar" while every other skill name is a noun and six spells already said "encantamiento".
+
+Decision: the skill is "Encantamiento". The Enchanting menu title (`sEnchanting`) stays "Encantar", an action. Prose naming the skill follows, except where the verb is the hyperlink to the topic `encantar` (the skill lists in Requisitos and disciplinas de mago) and the four "tu habilidad de encantar" lines, where "encantamiento" would add a link the English lacks; the verb reads correctly there. Owner's call, 2026-09-23 (the exceptions are the orchestrator's, on topic-graph evidence).
+
+Rejected: the six spells to "encantar" ("Fortalecer hab. encantar").
+
+Consequences: 1 GMST, 1 topic line. STATUS run A36.
+
+## 222. Rally is "Envalentonar" (2026-09-23)
+
+Context: Rally Creature/Humanoid was "Tranquilizar", a near synonym of Calm's "Calmar", for an effect that does the opposite (it lowers the target's flee rating).
+
+Decision: "Envalentonar criatura", "Envalentonar humanoide", "Envalentonar bestia" in the GMSTs, spells and prose listing the effects; the spell "Rallying Touch" is "Toque envalentonador". Owner's call, 2026-09-23.
+
+Rejected: "Enardecer" (too close to Frenzy's "Enfurecer"); keeping "Tranquilizar".
+
+Consequences: 2 GMSTs, 3 spells, 7 lines. STATUS run A37.
