@@ -1335,3 +1335,13 @@ Context: R10 found two exemptions wider than DECISIONS 194(1) and the gender rul
 Decision: (1) A group is a bark group only when every one of its lines sits in a Dialogue record of type Voice (`voice_topics`); one spoken-topic line makes the whole group count. (2) A gender stem strips only o, a, os and as. "señores" against "señoras" now counts too; that pair is rare and is accepted as drift to read rather than a hole for tú/usted. Tests in tests/test_twin_drift.py.
 
 Consequences: the ratchet rises from 121 to 122 groups. The one new group is Holmar's "Wha?" (26 lines, "¿Qué?" against "¿Eh?"), outside a Voice topic; it goes to the twin sweep (T8). STATUS run A74.
+
+## 238. Voice lines never paint topic links (2026-09-23)
+
+Context: a Voice dialogue line (Hello, Idle, Attack, Hit, Flee, Thief...) reaches the player through `DialogueManager::say`, which puts the response in a subtitle message box and plays its sound; it never goes through the dialogue window's hypertext (openmw f4bec41444214a7903bebd178389ca22ca13f646, apps/openmw/mwdialogue/dialoguemanagerimp.cpp:625-656, the message box at 655-656). `link_marks.py` already skipped Voice, but `topic_collisions.LINE_TYPES` listed it, so `topic_collisions.py` and `topic_graph.py` (which reuses the set) counted barks as painting links, and `protect.links_text` made batch checks protect topic ids inside them. The owner and reviewers kept excusing the resulting rows one by one (DECISIONS 235, 237).
+
+Decision: (1) `LINE_TYPES` is Topic, Greeting and Persuasion; both reports stop walking Voice lines. (2) `protect.links_text` returns False for a Voice DialogueInfo, so a batch may reword a bark without "topic links dropped". (3) The 334 exception rows that excused only Voice lines are removed as stale: 307 from topic-graph-keep.tsv and 27 from topic-collisions-ok.tsv; each id was checked to belong only to Voice DialogueInfo records in src/. No `*` rule was stale. The list is scratch/20260923-t51-removed-rows.tsv; the section comment of topic-collisions-ok.tsv for the T20 Morag Tong Hello rows (all three removed) went with them.
+
+Rejected: keeping Voice and excusing its rows (they excuse a link the engine never draws, and would keep costing review time); a Voice-only exemption inside each script (one set, `LINE_TYPES`, already feeds both).
+
+Consequences: topic-graph stays 0 missing / 0 stray / 0 stale, with 2190 kept (was 2539). topic-collisions: 1713 hits on 223 topics (was 1937 on 226; the 224 dropped are Hello 205, Attack 11, Idle 6, Flee 1, Thief 1; Khajiita, matanza and ropa leave the list). No ratcheted count moves. Tests in tests/test_consumers.py, tests/test_topic_graph.py, tests/test_protect.py. STATUS run A78.
