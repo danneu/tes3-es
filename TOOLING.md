@@ -1277,3 +1277,11 @@ Context: the Spanish plugins rename an interior by deleting the English Cell and
 Decision: `scripts/cell_refs.py` rebuilds the runtime cell-name set from the whole load order (English masters, then the Spanish plugins; interiors by name with deletions, exteriors by grid, region names, sDefaultCellname) and requires every speaker_cell, Cell and NotCell id and every GetPCCell/ShowMap literal to prefix a live name, and PositionCell, PlaceItemCell, AiEscortCell, AiFollowCell and CenterOnCell literals to equal one. Exceptions live in `cell-refs-keep.tsv`; a stale row fails. It runs in `checks.py` after align, and as `just cell-refs`. `rename_cell.py --repair` rewrites references to a name that is no longer live, provided some live cell starts with the new one. `align.py`'s `entry_shape` blanks Cell and NotCell filter names, as it did speaker_cell, so repairs do not unpair entries.
 
 Consequences: 82 speaker_cell, 16 NotCell and 10 script references repaired (a 48-row map, each pair matched by identical reference lists); 1 keep row (a vanilla debug cell); `tests/test_cell_refs.py`. STATUS runs A32-A34.
+
+## 226. The cell-refs gate reads cell arguments as the engine does (2026-09-23)
+
+Context: an unquoted `ShowMap Plantación Dren` is read by the engine as its first word and revealed every "Plantación ..." cell; entry 223's gate only saw quoted literals and the first cell function on a line. `rename_cell.py --repair` accepted any new name that prefixed some live cell, so a repair could widen or narrow a prefix test silently (review R7).
+
+Decision: `scripts/cell_refs.py` checks every cell function on a line and takes each function's cell argument by position (GetPCCell, ShowMap, CenterOnCell 1st; PlaceItemCell, AiEscortCell, AiFollowCell 2nd; PositionCell 5th). A bare argument is checked as its first word, and a bare argument followed by another word is always a problem that no keep row excuses. `rename_cell.py --repair` requires the English masters (`--en`, once per master, in load order) and refuses when the new name prefixes a different number of live cells than the old name prefixed in the masters. Repair still rewrites quoted literals only.
+
+Consequences: 25 result scripts quoted (Plantación Dren x4, Puerta Espiritual x21); 423 tests. STATUS runs A51-A52.

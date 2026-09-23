@@ -2103,3 +2103,13 @@ Decision: a potion names its GMST effect ("Escudo eléctrico", "Visión nocturna
 Rejected: keeping "Poción de" and abbreviating the effect.
 
 Consequences: 40 Alchemy names. STATUS run A45.
+
+## 227. "General Quarters" is where people sleep, not a headquarters (2026-09-23)
+
+Context: "Cuarteles Generales" (headquarters) rendered English "General Quarters" in two places: Tel Naga's shared rooms in Sadrith Mora and Fort Frostmoth's soldiers' quarters.
+
+Decision: the rendering follows what the room is. Tel Naga's is "Aposentos Comunes", like the project's other living-quarters cells; Fort Frostmoth's, the garrison's sleeping hall, is "Barracones", like "Vivec, Barracones de Ordenanzas". Cells change through `rename_cell.py`; prose that names them follows.
+
+Rejected: "Cuarteles Generales", a false friend.
+
+Consequences: Tel Naga 1 cell, 3 filters, 2 lines (STATUS run A54); Fort Frostmoth in a later run.
