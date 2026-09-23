@@ -251,7 +251,7 @@
     "sound_path": "",
     "text": "Toma este libro, \"El camino del peregrino\". Describe dónde están los lugares de peregrinaje. Cuando hayas completado estas peregrinaciones, vuelve a hablar conmigo. El peregrinaje a la Puerta Espiritual es el más difícil, pero si ya llegaste hasta aquí, el resto no te dará problemas. Ya que estás aquí, empieza por visitar el santuario de la Puerta Espiritual, justo al norte de la puerta.",
     "filters": [],
-    "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Entrada Cueva Koal\"\r\nShowMap \"Campos de Kummu\""
+    "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Cueva Koal, Entrada\"\r\nShowMap \"Campos de Kummu\""
   },
   {
     "type": "DialogueInfo",
@@ -275,7 +275,7 @@
     "sound_path": "",
     "text": "Toma este libro, \"El camino del peregrino\". Describe dónde están los lugares de peregrinaje. Cuando hayas completado estas peregrinaciones, vuelve a hablar conmigo. Debo advertirte: aunque la mayoría son sencillas, las peregrinaciones de la Puerta Espiritual y la del Hombre Rubicundo son más difíciles. Tal vez prefieras dejarlas para el final.",
     "filters": [],
-    "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Entrada Cueva Koal\"\r\nShowMap \"Campos de Kummu\""
+    "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Puerta Espiritual\"\r\nShowMap \"Cueva Koal, Entrada\"\r\nShowMap \"Campos de Kummu\""
   },
   {
     "type": "DialogueInfo",
