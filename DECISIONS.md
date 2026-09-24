@@ -2315,3 +2315,13 @@ Decision: (1) An ordinal trial of the prophecy is a numbered step, not a name, a
 Rejected: capitals ("la Cuarta Prueba"), which follow the English majority and the old table but read as English-style capitalization to a Mexican reader.
 
 Consequences: about 57 dialogue and journal lines move to lower case; bk_a2_1_sevenvisions is already lower case. Not affected: 75832463172813917 ("third proof"), 17384185671932510007 (the Skaal test), 2799159172401615208 (the Morag Tong's first test).
+
+## 265. Wording with no gender for the player is allowed when a line is rewritten anyway; corrections to 262 (2026-09-23)
+
+Context: DECISIONS 243(1) makes words addressed to the player masculine and rejected a pass rewording lines to avoid gender. DECISIONS 262(1) swept speakerless drift and, where the old copies used a masculine form the English does not mark, chose wording with no gender ("Eres de fuera", "no te queremos aquí", "Te damos la bienvenida", "No parece que te vayas a desmayar"). Review R24 asked whether that conflicts with 243. R24 also recounted the sweep and read the priest line against DECISIONS 76(7).
+
+Decision: (1) Owner, 2026-09-23: 262's wordings stand. When a line is rewritten for another reason, a wording that leaves the player's gender unmarked is preferred if it reads as naturally and keeps every topic id the line must keep; otherwise the masculine of 243 applies. There is still no pass to seek such lines out. (2) Correction to 262 Consequences: the sweep rewrote 66 records, not 71; the other 36 copies already read the chosen text. (3) Correction to 262(2), mi oficio, priest (1520227141216505511, 1871324701711131657): the lines have no sex filter and 8 of the 14 Temple priests in Morrowind.esm are women, so "Soy sacerdote" breaks DECISIONS 76(7). They open "Pertenezco al clero del Templo del Tribunal: intercedo entre Almsivi y sus adoradores, cuido del templo y de los santuarios, y aconsejo y educo a los fieles y a los seglares." and the rest is unchanged.
+
+Rejected: putting 262's four lines back to the masculine (the literal reading of 243), since each rewording was already needed and reads naturally.
+
+Consequences: the priest lines are fixed in the next writer run.
