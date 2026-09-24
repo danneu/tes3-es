@@ -2223,3 +2223,13 @@ Decision: (1) An id that no Spanish sentence can carry naturally is renamed to t
 Rejected: "destierro"/"mi destierro" for "was cast out" (the lines would need "me condenó al destierro", heavier than the English). "cultistas" or "unos cultistas" for "taken by cultists" (Sason's own answers say "esos cultistas" and would link where the English does not, and "unos cultistas" is no label). "infección" for "been infected" (Korst's answers say "la infección" where the English does not link). "secuestro de mi esposa" (the greeting cannot carry it without an added sentence).
 
 Consequences: 3 topics renamed with rename_topic.py (no AddTopic, no stubs: none of the old ids was an English id); 14 lines and journals for "fondos malversados" (STATUS A101); 8 for the other two (STATUS A102). topic-graph 0/0/0.
+
+## 249. Correction to 247: no Enforcer-class NPC is Camonna Tong; "Matón" confirmed (2026-09-23)
+
+Context: entry 247 says "the Enforcers the player meets are Camonna Tong", and the term `enforcer.class` named Navil and Ranes Ienith. Review R17 found that no NPC of class Enforcer belongs to the Camonna Tong; the Ienith brothers are Agent and Assassin. The 23 Enforcer NPCs in the Morrowind master are Telvanni (aredhel, emelin, endring, estinan, gaelion, katie, nina) and Hlaalu (balen sedrethi, melvona marvayn, omesu hlarys, urven davor) retainers, Clan Berne vampires (raxle berne, the clan's head, and Ildogesto), quarra vampire 4, and unaffiliated NPCs (Bodsa Nothryon, boler bandas, merta and others). The "matones de la Camonna Tong" lines describe the Ienith brothers in prose, not the class. The class name reaches the player only through dialogue text: the Background topic's "%class" lines and the class's own "mi oficio" line, all gated by NotLocal NoLore (openmw f4bec414, apps/openmw/mwdialogue/filter.cpp:230-244, 317-319; the NPC tooltip shows the name only, apps/openmw/mwclass/npc.cpp:1034-1055). Vampire_Berne declares `nolore`, so the Clan Berne vampires never say it. Owner, 2026-09-23, with the corrected facts.
+
+Decision: (1) The class stays "Matón"; the owner confirmed it knowing the Enforcers are house retainers and vampire-clan muscle. It fits the class's one line ("El jefe pone las reglas. Yo hago que se cumplan."). (2) Entry 247's reason for sharing the word with the Camonna Tong rank Tough is replaced by this one: both name hired muscle, and no Enforcer is in the Camonna Tong, so the two never meet on one NPC. (3) The term's sense is corrected to match.
+
+Rejected: "Ejecutor" and "Esbirro" (henchman, more servile than the English), reconsidered and rejected again.
+
+Consequences: no record changes; `enforcer.class` sense corrected and its decision_refs add 249.
