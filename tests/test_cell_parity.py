@@ -33,7 +33,7 @@ def exterior(name: str, x: int) -> Record:
 
 
 def topic(tid: str) -> Record:
-    return {'type': 'Dialogue', 'flags': '', 'id': tid}
+    return {'type': 'Dialogue', 'flags': '', 'id': tid, 'dialogue_type': 'Topic'}
 
 
 def info(iid: str, cell: str = '', script: str = '') -> Record:
@@ -61,7 +61,8 @@ def english() -> list[Record]:
 
 
 def spanish(names: dict[str, str], extra: list[Record] | None = None) -> list[Record]:
-    """The English cells renamed as `names` says; the topic re-ids its info."""
+    """The English cells renamed as `names` says; the renamed topic's info
+    has an id no English info has."""
     out: list[Record] = [exterior('Roca del Cuervo', 1), exterior('Holamayan', 2),
                          interior('Holamayan Monastery', deleted=True),
                          interior('Monasterio Holamayan', ['altar']),
@@ -87,23 +88,28 @@ OVERRIDE = [script('Running', 'if ( GetPCCell "Roca del Cuervo, Mina" == 1 )')]
 
 class CellParityTest(unittest.TestCase):
     def run_gate(self, en: list[Record], es: list[Record],
-                 keep: str = '') -> tuple[int, str]:
+                 keep: str = '', registry: str = '') -> tuple[int, str]:
+        """`registry` holds topics.tsv rows, English -> Spanish, of the
+        Morrowind master, which the Spanish plugin directory translates."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / 'en.json').write_text(json.dumps(en))
-            (root / 'es').mkdir()
-            (root / 'es' / 'records.json').write_text(json.dumps(es))
+            plugin = root / 'src' / 'Espanol - Morrowind'
+            plugin.mkdir(parents=True)
+            (plugin / 'records.json').write_text(json.dumps(es))
             if keep:
                 (root / 'keep.tsv').write_text('# kind\tvalue\tnote\n' + keep)
+            (root / 'topics.tsv').write_text(registry)
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 code = cell_parity.main(['cell_parity', '--en', str(root / 'en.json'),
-                                         '--src', str(root / 'es'),
-                                         '--keep', str(root / 'keep.tsv')])
+                                         '--src', str(plugin),
+                                         '--keep', str(root / 'keep.tsv'),
+                                         '--registry', str(root / 'topics.tsv')])
         return code, out.getvalue()
 
     def test_a_filter_that_lost_and_gained_cells_is_found_without_ids(self) -> None:
-        # The Spanish info has another id (a renamed topic): still compared.
+        # The Spanish info has an id no English info has: still compared.
         code, out = self.run_gate(english(), spanish(BROKEN, OVERRIDE))
         self.assertEqual(code, 1)
         self.assertIn("cell-parity: spanish 'Roca del Cuervo, Mina': covers what no "
@@ -242,6 +248,74 @@ class CellParityTest(unittest.TestCase):
         pairs, unpaired = cell_parity.pair_cells(en, es)
         self.assertEqual(sorted(unpaired), ['Cave A', 'Cave B'])
         self.assertNotIn('cueva', {p.spanish for p in pairs})
+
+    def renamed(self, cell: str, registry: str) -> tuple[int, str]:
+        """English "roots" info 10 is filtered on "Raven Rock, Mine"; the
+        Spanish topic "raíces" keeps the info id, as rename_topic.py does,
+        with the filter `cell`. A sibling topic filters on the entrance in
+        both languages."""
+        en = english() + [topic('door'), info('30', cell='Raven Rock, Mine Entrance')]
+        es = spanish(FIXED, OVERRIDE + [topic('raíces'), info('10', cell=cell), topic('door'),
+                                        info('30', cell='Roca del Cuervo, Mina, Entrada')])
+        return self.run_gate(en, es, registry=registry)
+
+    def test_an_info_of_a_renamed_topic_pairs_through_the_registry(self) -> None:
+        # The entrance's filter in place of the mine's: by value it is the
+        # sibling topic's cover, so only the record pass sees it.
+        row = 'Morrowind\tTopic\troots\traíces\t\n'
+        code, out = self.renamed('Roca del Cuervo, Mina, Entrada', row)
+        self.assertEqual(code, 1)
+        self.assertIn("cell-parity: record 'DialogueInfo 10': covers other cells than its "
+                      "English record", out)
+        self.assertIn("  english 'Raven Rock, Mine' is spanish 'Roca del Cuervo, Mina, Entrada'\n"
+                      "    LOST   Roca del Cuervo, Mina", out)
+        code, out = self.renamed('Roca del Cuervo, Mina, Entrada', '')
+        self.assertEqual(code, 0, out)
+        # The faithful filter passes.
+        code, out = self.renamed('Roca del Cuervo, Mina', row)
+        self.assertEqual(code, 0, out)
+
+    def test_a_merged_topic_stays_on_the_value_pass(self) -> None:
+        # Two English topics translated by one Spanish topic: no one-to-one
+        # pairing, so only the value checks see the swapped filter, and
+        # they cannot.
+        rows = 'Morrowind\tTopic\troots\traíces\t\nMorrowind\tTopic\tstems\traíces\t\n'
+        code, out = self.renamed('Roca del Cuervo, Mina, Entrada', rows)
+        self.assertEqual(code, 0, out)
+        registry = cell_parity.topics.Registry(
+            [cell_parity.topics.Row('Morrowind', 'Topic', en, 'raíces', '')
+             for en in ('roots', 'stems')]
+            + [cell_parity.topics.Row('Morrowind', 'Topic', 'lore', 'saber', '')])
+        self.assertEqual(cell_parity.topic_map(registry), {('Morrowind', 'saber'): 'lore'})
+
+    def test_a_value_moved_to_another_role_is_found_per_record(self) -> None:
+        # The same cell, but a speaker_cell became a NotCell filter or a
+        # GetPCCell condition: the info plays somewhere else.
+        not_cell = info('40')
+        not_cell['filters'] = [{'filter_type': 'NotCell', 'id': 'Roca del Cuervo, Mina',
+                                'function': 'NotCell', 'comparison': 'Equal', 'value': 0}]
+        moved = {'NotCell filter': not_cell,
+                 'getpccell': info('40', script='if ( GetPCCell "Roca del Cuervo, Mina" )')}
+        for role, es_info in moved.items():
+            en = english() + [topic('mine'), info('40', cell='Raven Rock, Mine')]
+            es = spanish(FIXED, OVERRIDE + [topic('mine'), es_info])
+            code, out = self.run_gate(en, es)
+            self.assertEqual(code, 1, role)
+            self.assertIn("cell-parity: record 'DialogueInfo 40'", out)
+            self.assertIn("  english 'Raven Rock, Mine' is spanish 'Roca del Cuervo, Mina' "
+                          f"(role speaker_cell -> {role})", out)
+
+    def test_an_english_bare_multiword_getpccell_is_not_read(self) -> None:
+        # Unlike ShowMap, GetPCCell takes one argument: a second bare word
+        # stops the script from compiling, so the English matches nothing.
+        en = english() + [exterior('Dren Plantation', 4), topic('lore'),
+                          info('15', script='if ( GetPCCell Dren Plantation == 1 )')]
+        es = spanish(FIXED, OVERRIDE + [exterior('Plantación Dren', 4), topic('lore'),
+                                        info('15', script='if ( GetPCCell "Plantación Dren" == 1 )')])
+        code, out = self.run_gate(en, es)
+        self.assertEqual(code, 1)
+        self.assertIn("  spanish 'Plantación Dren' has no English counterpart", out)
+
 
 if __name__ == '__main__':
     unittest.main()

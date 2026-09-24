@@ -13,8 +13,13 @@ abandoned shaft and missed the entrance that the English "Raven Rock, Mine"
 covers (DECISIONS 239, 242).
 
 Records are compared one to one where the pairing is unambiguous, and by
-value where it is not: rename_topic.py gives the infos of a renamed topic
-new ids, so pairing those by id leaves them out.
+value where it is not. rename_topic.py rewrites a topic's Dialogue id and
+leaves its infos' ids alone, so an info of a renamed topic pairs with its
+English by the English topic topics.tsv names and the same id; the infos of
+a merged or split topic, which topics.tsv pairs with several partners in one
+master, the Spanish infos whose ids no English info has (the upstream
+translation re-created some infos under new ids), and their English
+counterparts are compared by value.
 
 Cells are paired English -> Spanish from the tree itself: an exterior by its
 grid; an interior by its own name when the Spanish plugins keep it, else by
@@ -30,10 +35,11 @@ With cover(V), the Spanish names of the English cells an English value V
 covers, four findings:
 
   record    a live Spanish Script, or an info whose (topic, id) the English
-            has, whose values' cells, as a multiset per kind (filter or
-            GetPCCell, or ShowMap), differ from the cover(V) of its English
-            record's values: a value swapped for a sibling value is caught
-            here, which the value checks below cannot see;
+            has, whose values' cells, as a multiset per role (speaker_cell,
+            Cell or NotCell filter, GetPCCell, ShowMap), differ from the
+            cover(V) of its English record's values: a value swapped for a
+            sibling value, or moved to another role, is caught here, which
+            the value checks below cannot see;
   spanish   a value in any other live Spanish record whose Spanish cells are
             cover(V) for no English value V of the same kind; reported
             against the nearest V;
@@ -44,14 +50,16 @@ covers, four findings:
             no record of the same key, whose cover(V) no Spanish value of
             the same kind reproduces.
 
-An English bare argument is read by its first word, as the engine reads it.
+An English bare multi-word ShowMap argument is read by its first word, as
+the engine reads it; a bare multi-word GetPCCell does not compile and is
+skipped (read_as).
 A value that covers no cell at all is cell_refs.py's to report, and is
 skipped here. Exceptions: cell-parity-keep.tsv (kind, value, note), with
 the kind and the value as the report prints them ("ShowMap <value>" for a
 ShowMap literal; "<Type> <id>" for a record finding).
 
 Usage:
-    cell_parity.py --en <master.json>... --src <plugin_dir>...
+    cell_parity.py --en <master.json>... --src <plugin_dir>... [--registry topics.tsv]
 Prints one block per problem, then
     cell-parity: N problems, M stale (K kept)
 and exits non-zero when N or M is not zero.
@@ -68,9 +76,11 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import align  # noqa: E402
 import cell_refs  # noqa: E402
 import keeps  # noqa: E402
 import rename_cell  # noqa: E402
+import topics  # noqa: E402
 
 Record = dict[str, Any]
 RefKey = tuple[str, int, int, int]
@@ -233,13 +243,14 @@ class Cover:
 def values(corpus: dict[str, list[Record]], english: bool = False) -> dict[Value, list[str]]:
     """Every prefix-matched cell value in the records -> the records naming it.
 
-    An unquoted multi-word argument is read by its first word; in an English
-    record that is what the engine matches, in a Spanish one cell_refs.py
-    reports it, so it is skipped here.
+    An unquoted multi-word argument is read as read_as() says: an English
+    ShowMap by its first word, which is what the engine matches; an English
+    GetPCCell not at all, since its script does not compile; a Spanish one
+    is cell_refs.py's to report, so it is skipped here.
     """
     out: dict[Value, list[str]] = {}
     for ref in cell_refs.refs(corpus):
-        if ref.exact or (ref.multiword and not english):
+        if not read_as(ref, english):
             continue
         out.setdefault((ref.func == "showmap", ref.value), []).append(f"{ref.path}: {ref.record}")
     return out
@@ -268,29 +279,102 @@ def record_key(rec: Record, topic: str) -> RecKey | None:
     return None
 
 
-def keyed(corpus: dict[str, list[Record]]) -> dict[RecKey, tuple[str, Record]]:
-    """The last record of each key in load order, with its path."""
+TopicMap = dict[tuple[str, str], str]   # (master, Spanish topic) -> English topic
+
+
+def topic_map(registry: topics.Registry) -> TopicMap:
+    """(master, Spanish Topic id) -> the English Topic id it translates, ids
+    lower case, for the topics.tsv pairs that are one to one in their master.
+
+    rename_topic.py rewrites only the Dialogue id (and AddTopic, and the
+    registry row, scripts/rename_topic.py rename_in_dir); the infos keep
+    their ids, so an info of a renamed topic pairs with its English by the
+    English topic and the same id. A merged or split topic (an id with
+    several partners in one master) has no such pairing and is left to the
+    value checks.
+    """
+    es_en: dict[tuple[str, str], set[str]] = {}
+    en_es: dict[tuple[str, str], set[str]] = {}
+    for row in registry.rows:
+        if row.kind != topics.TOPIC or not row.topic_en or not row.topic_es:
+            continue
+        es, en = row.topic_es.lower(), row.topic_en.lower()
+        es_en.setdefault((row.master, es), set()).add(en)
+        en_es.setdefault((row.master, en), set()).add(es)
+    out: TopicMap = {}
+    for (master, es), ens in es_en.items():
+        en = next(iter(ens))
+        if len(ens) == 1 and len(en_es[(master, en)]) == 1:
+            out[(master, es)] = en
+    return out
+
+
+def keyed(corpus: dict[str, list[Record]],
+          renamed: TopicMap | None = None) -> dict[RecKey, tuple[str, Record]]:
+    """The last record of each key in load order, with its path. An info
+    under a Topic that `renamed` (topic_map) names for the file's master
+    (align.master_of: the Spanish plugin directory) is keyed by the English
+    topic."""
     out: dict[RecKey, tuple[str, Record]] = {}
     for path, records in corpus.items():
         topic = ""
+        master = align.master_of(path) if renamed else ""
         for rec in records:
             if rec.get("type") == "Dialogue":
                 topic = str(rec.get("id", "")).lower()
+                if renamed and rec.get("dialogue_type") == topics.TOPIC:
+                    topic = renamed.get((master, topic), topic)
             key = record_key(rec, topic)
             if key is not None:
                 out[key] = (path, rec)
     return out
 
 
-def record_values(path: str, rec: Record, english: bool) -> list[Value]:
-    """The prefix-matched cell values of one record, as values() reads them."""
-    return [(ref.func == "showmap", ref.value) for ref in cell_refs.refs({path: [rec]})
-            if not ref.exact and (english or not ref.multiword)]
+# What a value does in its record: "speaker_cell", "Cell filter", "NotCell
+# filter", or the script function ("getpccell", "showmap"). A record that
+# turns one role into another covers the same cells for another purpose.
+Role = str
+
+
+def role(ref: cell_refs.Ref) -> Role:
+    return ref.func or ref.where
+
+
+def read_as(ref: cell_refs.Ref, english: bool) -> bool:
+    """Whether a prefix-matched value is compared at all.
+
+    A bare multi-word argument is read by its first word only for ShowMap,
+    whose signature "Sxxxx" (openmw f4bec414, components/compiler/
+    extensions0.cpp:211) takes up to four extra words and discards them
+    (components/compiler/exprparser.cpp:656-684), after which a SkipParser
+    drops the rest of the line (components/compiler/lineparser.cpp:278-284).
+    GetPCCell takes one argument, "c" (extensions0.cpp:94), inside an
+    expression: the second word is put back as an unexpected name
+    (exprparser.cpp:349-353), which the enclosing parser rejects with
+    reportSeriousError (controlparser.cpp:184-185, parser.cpp:13-16,
+    102-105), so the script does not compile and the value matches nothing.
+    An English multi-word GetPCCell is therefore skipped; a Spanish
+    multi-word argument of any function is cell_refs.py's to report.
+    """
+    if ref.exact:
+        return False
+    if not ref.multiword:
+        return True
+    return english and ref.func == "showmap"
+
+
+def record_values(path: str, rec: Record, english: bool) -> list[tuple[Role, Value]]:
+    """The prefix-matched cell values of one record, as values() reads them,
+    each with its role."""
+    return [(role(ref), (ref.func == "showmap", ref.value))
+            for ref in cell_refs.refs({path: [rec]}) if read_as(ref, english)]
 
 
 def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
-          kept: keeps.Keeps, used: set[keeps.Key]) -> list[str]:
-    """Every problem, one block of lines each; `used` collects keep rows."""
+          kept: keeps.Keeps, used: set[keeps.Key],
+          registry: topics.Registry | None = None) -> list[str]:
+    """Every problem, one block of lines each; `used` collects keep rows.
+    `registry` (topics.tsv) pairs the infos of renamed topics."""
     en, es = World(), World()
     for records in masters.values():
         en.load(records)
@@ -308,12 +392,14 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
                 for path, recs in effective.items()}
 
     # Records that pair by key: a Spanish live Script or info whose English
-    # record of the same key it replaces. They are compared one to one; the
-    # rest (the infos rename_topic.py re-ids) only by value.
+    # record of the same key it replaces, an info of a renamed topic by the
+    # English topic (topic_map). They are compared one to one; the rest (the
+    # infos of merged or split topics, Spanish-only records) only by value.
     replaced_ids = {id(rec) for recs in replaced.values() for rec in recs}
     en_keyed = {key: (path, rec) for key, (path, rec) in keyed(masters).items()
                 if id(rec) in replaced_ids}
-    es_keyed = {key: (path, rec) for key, (path, rec) in keyed(corpus).items()
+    renamed = topic_map(registry) if registry is not None else {}
+    es_keyed = {key: (path, rec) for key, (path, rec) in keyed(corpus, renamed).items()
                 if not cell_refs.deleted(rec)}
     paired = sorted(set(en_keyed) & set(es_keyed))
     en_paired = {id(en_keyed[k][1]) for k in paired}
@@ -348,20 +434,22 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
         en_path, en_rec = en_keyed[key]
         es_path, es_rec = es_keyed[key]
         rid = f"{es_rec.get('type')} {es_rec.get('id')}"
-        want_c: Counter[tuple[bool, Cells]] = Counter()
-        want_v: dict[tuple[bool, Cells], str] = {}
-        for value in record_values(en_path, en_rec, english=True):
+        # Keyed by role and cells: a Cell filter turned NotCell, or a
+        # speaker_cell turned GetPCCell, covers the same cells to another end.
+        want_c: Counter[tuple[Role, bool, Cells]] = Counter()
+        want_v: dict[tuple[Role, bool, Cells], str] = {}
+        for rl, value in record_values(en_path, en_rec, english=True):
             cells = cover.english(value)
             if cells:
-                want_c[(value[0], cells)] += 1
-                want_v.setdefault((value[0], cells), value[1])
-        got_c: Counter[tuple[bool, Cells]] = Counter()
-        got_v: dict[tuple[bool, Cells], str] = {}
-        for value in record_values(es_path, es_rec, english=False):
+                want_c[(rl, value[0], cells)] += 1
+                want_v.setdefault((rl, value[0], cells), value[1])
+        got_c: Counter[tuple[Role, bool, Cells]] = Counter()
+        got_v: dict[tuple[Role, bool, Cells], str] = {}
+        for rl, value in record_values(es_path, es_rec, english=False):
             cells = cover.runtime(value)
             if cells:
-                got_c[(value[0], cells)] += 1
-                got_v.setdefault((value[0], cells), value[1])
+                got_c[(rl, value[0], cells)] += 1
+                got_v.setdefault((rl, value[0], cells), value[1])
         lost, gained = want_c - got_c, got_c - want_c
         if not lost and not gained:
             continue
@@ -372,21 +460,24 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
         block = [f"cell-parity: record {rid!r}: covers other cells than its English record "
                  f"({es_path})"]
         spare = list(gained.elements())
-        for ismap, want in sorted(lost.elements(), key=lambda c: (c[0], sorted(c[1]))):
-            label_en = label((ismap, want_v[(ismap, want)]))
-            same = [c for c in spare if c[0] == ismap]
-            near = max(same, key=lambda c: (jaccard(want, c[1]), -len(want ^ c[1])), default=None)
+        for lk in sorted(lost.elements(), key=lambda c: (c[1], c[0], sorted(c[2]))):
+            rl, ismap, want = lk
+            label_en = label((ismap, want_v[lk]))
+            same = [c for c in spare if c[1] == ismap]
+            near = max(same, key=lambda c: (c[0] == rl, jaccard(want, c[2]), -len(want ^ c[2])),
+                       default=None)
             if near is None:
                 block.append(f"  english {label_en!r} has no Spanish counterpart")
                 block += [f"    LOST   {s}" for s in cover.shown(want)]
                 continue
             spare.remove(near)
-            block.append(f"  english {label_en!r} is spanish {label((ismap, got_v[near]))!r}")
-            block += [f"    LOST   {s}" for s in cover.shown(want - near[1])]
-            block += [f"    GAINED {s}" for s in cover.shown(near[1] - want)]
-        for ismap, got in spare:
-            block.append(f"  spanish {label((ismap, got_v[(ismap, got)]))!r} has no English counterpart")
-            block += [f"    GAINED {s}" for s in cover.shown(got)]
+            roles = "" if near[0] == rl else f" (role {rl} -> {near[0]})"
+            block.append(f"  english {label_en!r} is spanish {label((ismap, got_v[near]))!r}{roles}")
+            block += [f"    LOST   {s}" for s in cover.shown(want - near[2])]
+            block += [f"    GAINED {s}" for s in cover.shown(near[2] - want)]
+        for gk in spare:
+            block.append(f"  spanish {label((gk[1], got_v[gk]))!r} has no English counterpart")
+            block += [f"    GAINED {s}" for s in cover.shown(gk[2])]
         lines.append("\n".join(block))
 
     spanish = values(corpus_loose)
@@ -427,13 +518,15 @@ def main(argv: list[str]) -> int:
                     help="English masters as tes3conv JSON, in load order")
     ap.add_argument("--src", nargs="+", required=True, help="Spanish plugin trees, in load order")
     ap.add_argument("--keep", default=KEEP)
+    ap.add_argument("--registry", default=topics.DEF_REGISTRY,
+                    help="the topic registry that pairs renamed topics (topics.tsv)")
     args = ap.parse_args(argv[1:])
 
     masters = {os.path.basename(p): load_json(p) for p in args.en}
     corpus = rename_cell.load_corpus(args.src)
     kept = keeps.read(args.keep, KEEP_COLUMNS, choices={"kind": KINDS})
     used: set[keeps.Key] = set()
-    lines = check(masters, corpus, kept, used)
+    lines = check(masters, corpus, kept, used, topics.read_registry(args.registry))
     for line in lines:
         print(line)
     stale = kept.stale(used)
