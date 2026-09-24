@@ -262,6 +262,30 @@ English changes.
 - **No-h's picture book** keeps "Boat Ack" verbatim; both copies one text.
 - **bk_ChangedOnes**: "el Empeño Psijic" for "Psijic Endeavor".
 
+### Series set by run B07 (draft DECISIONS 292, 293)
+
+- **"Sobre Morrowind, la provincia imperial"**: the subtitle is a
+  descriptive apposition, lower case, in the book and in every dialogue
+  citation. Only Cyrodiil's byname is "la Provincia Imperial".
+- **"La Casa de los Problemas"** is the name field and title line of both
+  House of Troubles copies (a protected proper name inside a sentence-case
+  title). The two copies carry one text. "god-king" is "dios-rey"
+  ("dioses-reyes"), never "rey-dios".
+- **"Breve historia del Imperio"** is how every other book cites the
+  Brief History (bk_ILHermit_Page), never "Una breve".
+- **bk_MysteriousAkavir**: "Palacio de la Serpiente" (Snake Palace), "Mil
+  Islas de los Monos" (Thousand Monkey Isles), "hombres serpiente/mono"
+  lower case.
+- **Mount Dagoth-Ur** is "Monte Dagoth-Ur"; "el Monte de Dagoth-Ur" only
+  where the English says "Mount of" (bk_RealBarenziah5).
+- **Mages Guild ranks in bk_OriginOfTheMagesGuild**: Guildmagister is
+  "magíster del Gremio", Palatinus is "el palatino", and Master of the
+  Scrye is "maestro de videncia". The Imperial University's "Associate
+  Scribe" is "escriba asociado" (associate.legacy).
+- **Nocturnal** is "Nocturna" without an article, and "the Night Mistress"
+  is "la Señora de la Noche". A Daedric "mistress" is "señora", not
+  "maestra" (bk_InvocationOfAzura).
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -317,8 +341,21 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_ChildrensAnuad** (141, B06): bk_AnnotatedAnuad's text, "los tsaesci
   de Akavir".
 
+### Run B07 (rows 145-168), done
+
+- **bk_houseoftroubles_c** and **_o** (151-152, B07): one text; the
+  queued meaning fixes, "pone a prueba" x3, "la Prueba", "dios-rey".
+- **bk_InvocationOfAzura** (155, B07): "Fuego del Hogar".
+- **bk_LivesOfTheSaints** (156, B07): "el Capitán", "el Peregrino", and
+  the patronage lists in lower case with articles.
+- **bk_Mysticism** (159, B07): magic schools lower case.
+- **bk_NerevarMoonandStar** (161, B07): "la gente de las Casas".
+
 ### Later runs
 
+- **Found in run B07** (series above): **bk_varietiesoffaithintheempire**
+  (338, B15): "reyes-dioses" -> "dioses-reyes" (DECISIONS 70; its
+  god-king.legacy exception in terms/core goes when it is fixed).
 - **Found in run B06** (series above): **bk_varietiesoffaithintheempire**
   (338, B15): "el Propósito Psijiic" -> "el Empeño Psijic" ("Psijic
   Endeavor", as bk_ChangedOnes).
@@ -328,9 +365,7 @@ flag; the classes are in Part 1. The English settles every item below.
   (333, B14), which quotes Malacath's line of bk_BookOfDaedra ("el voto
   del juramento, y la maldición de la sangre"): both follow
   bk_BookOfDaedra's reviewed wording.
-- **Found in run B04** (series above): **bk_NerevarMoonandStar** (161, B07): "Casa del
-  Pueblo" for "House People" -> "la gente de las Casas" (as
-  bk_A1_7_HuleeyaInformant and the dialogue). **bk_a1_4_sharnsnotes**
+- **Found in run B04** (series above): **bk_a1_4_sharnsnotes**
   (193, B09): the calque "Las siguientes son notas" (Huleeya's notes now
   open without it). **bk_darkestdarkness** (210, B09): "Padre de las
   Intrigas" -> "Padre de las Conspiraciones". **bookskill_long blade3**
@@ -338,29 +373,6 @@ flag; the classes are in Part 1. The English settles every item below.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
-- **bk_houseoftroubles_c** (151) and **_o** (152, B07), same text: "es el
-  causante de la confrontación entre las facciones dunmer" for "he is
-  called upon by one Dunmer faction against another"; "pueden confirmarlos
-  como útiles aliados" for "might prove as useful allies"; "experimenta
-  con" for "tests" -> "pone a prueba", three times ("Experimenta con la
-  debilidad física de los dunmer", "Siempre experimenta con la debilidad
-  mental", the "will to survive" sentence); "durante la Experimentación" ->
-  "durante la Prueba" ("the Testing").
-- **bk_InvocationOfAzura** (155, B07): "el 3 del Fuego de la Chimenea" ->
-  "Fuego del Hogar" (brief).
-- **bk_LivesOfTheSaints** (156, B07): "San Nerevar el capitán", "San Veloth
-  el peregrino" -> "el Capitán", "el Peregrino" (protected phrases). Every
-  patronage list to lower case with the article, as the saints' topics say:
-  "de los guerreros y los estadistas" (Nerevar); "de los marginados y los
-  buscadores espirituales" (Veloth); "de los peregrinos y los mendigos"; "de
-  los curtidores y los mineros"; "de los cerveceros, panaderos y
-  destiladores" lower case; "de los carniceros y los pescaderos"
-  ("Fishmongers": pescadero, not pescador); "de los proveedores y los
-  caravaneros"; "de Marinos, Cereros y clérigos" -> "de los cereros y los
-  escribanos" ("Chandlers and Clerks", San Olms's topic); "de Alfareros y
-  Vidrieros", "de los Granjeros y Obreros", "de los Sastres y Tintoreros"
-  lower case.
-- **bk_Mysticism** (159, B07): magic schools (10 uses).
 - **bk_PilgrimsPath** (169, B08): "aceptará una simple espada larga de
   plata" -> "aceptará una espada larga de plata común" (the shrine
   inscription and Krazzt's topic say it).
@@ -445,9 +457,7 @@ flag; the classes are in Part 1. The English settles every item below.
   76 medium armor3, 85 short blade3, 86 sneak2 (asumir), 87 spear2, 88
   speechcraft1, 100 bk_ancestorsandthedunmer, 101 bk_annotatedanuad, 103
   bk_anticipations, 104 bk_arcturianheresy, 113 bk_biographybarenziah2,
-  145 bk_dagoth_urs_plans, 160 bk_nerano, 162
-  bk_nerevarinenotice, 165 bk_onmorrowind (tomar lugar), 168 bk_pigchildren
-  (asumir), 170 bk_postingofthehunt, 177 bk_shorthistorymorrowind, 209
+  170 bk_postingofthehunt, 177 bk_shorthistorymorrowind, 209
   bk_corpsepreperation3_c, 221 bk_firmament, 227
   bk_frontierconquestaccommodat (asumir), 233 bk_graspingfortune (ir a ser
   capaz, passive), 239 bk_guide_to_vvardenfell, 260 bk_madnessofpelagius,
