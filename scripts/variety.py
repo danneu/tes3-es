@@ -202,10 +202,10 @@ LEXICON_CANDIDATE = re.compile(
     r"narices|tomar\s+por\s+culo|coste|camarer|cuneta|a\s+por|"
     r"hasta\s+que\s+no|(?:he|has|ha|hemos|han|había|habías|habían|habré|"
     r"habrás|habrá|habrán|habría|habrían)\s+de|raz[oó]n|por\s+libre|"
-    r"enhorabuena|alg[uú]n|cuanto\s+antes|cotill|t[ií][oa]|qu[eé]\s+(?:va|iba)|menud",
+    r"enhorabuena|alg[uú]n|cuanto\s+antes|cotill|t[ií][oa]|qu[eé]\s+(?:va|iba)|menud|pint",
     re.I)
 LEXICON_CANDIDATE_SOURCE_SHA256 = \
-    "6074aa7a85940c6d1612ac54ceefa3671e1c8b16e1a01da9328a6dbe62ecf2be"
+    "8b1b76efcf4b2e84033e6c6c2be2caf23f171458035d7381abce06b736bf9190"
 
 LexiconRule = tuple[Pattern[str], str, str]
 

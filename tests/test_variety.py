@@ -34,7 +34,7 @@ Qué follón; estoy cabreado, mosqueado por esa chorrada. Toca las narices.
 Vete a tomar por culo. El coste del camarero junto a la cuneta. Ve a por él.
 Espera hasta que no quede nada. Has de marcharte. Llevas razón. Va por libre.
 Enhorabuena. Algún que otro vendrá. Cuanto antes llegues, antes saldrás.
-Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean."""
+Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta."""
         self.assertTrue(lexicon.candidate_safe)
         self.assertEqual(sorted(variety.lexicon_hits(text, lexicon)),
                          reference_lexicon_hits(text, lexicon))
@@ -52,6 +52,28 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean."""
         for text in ("¿De qué va a servir?", "Lo veo a menudo por aquí.",
                      "¿De qué se trata, orco?", "Es un hombre menudo y callado.",
                      "Por lo menudo del asunto, no importa."):
+            with self.subTest(text=text):
+                self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
+
+    def test_pinta_for_appearance_is_peninsular(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
+        for text in ("No tienes buena pinta. Deberías ver a un sanador.",
+                     "Tienes pinta de aventurero.",
+                     "Habla por ahí; si les gusta tu pinta, soltarán la lengua.",
+                     "Eso tiene mala pinta, forastero.",
+                     "No me gusta la pinta que tiene ese tal Dovor Oren.",
+                     "¿Ves a esa gente, con pinta de pobres desamparados?",
+                     "Esto tiene toda la pinta de un chiste verde.",
+                     "Esto tiene muy mala pinta."):
+            with self.subTest(text=text):
+                self.assertEqual([w for _a, _b, w in variety.lexicon_hits(text, lexicon)],
+                                 ["pinta"])
+        for text in ("Llegan al pueblo tipos de mala pinta para abastecerse.",
+                     "Unas tipas de muy mala pinta.",
+                     "Cabalgaba sobre una radiante yegua pinta.",
+                     "Ella pinta retratos junto al río.",
+                     "No te ves bien. Deberías ver a un sanador."):
             with self.subTest(text=text):
                 self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
 
