@@ -2233,3 +2233,13 @@ Decision: (1) The class stays "Matón"; the owner confirmed it knowing the Enfor
 Rejected: "Ejecutor" and "Esbirro" (henchman, more servile than the English), reconsidered and rejected again.
 
 Consequences: no record changes; `enforcer.class` sense corrected and its decision_refs add 249.
+
+## 250. A magic school named in prose is a branch of knowledge and takes lower case (2026-09-23)
+
+Context: the English writes "College of Alteration" and "School of Destruction" in title case (about 78 of 90 uses; the rest lower case, "school of restoration"). The Spanish was split: 20 dialogue lines "Escuela de alteración" (only the first word capitalized), the 6 skill descriptions "Escuela de Alteración", and the books mixed ("escuela de Destrucción", "escuela de ilusión"). No rule covered it (writer 14, STATUS A105). In every use the school is a branch of magic, not an institution: "Los estudiantes de la Escuela de Alteración manipulan el mundo físico", "mi entrenamiento principal está en la Escuela de alteración, la de destrucción y la de conjuración", and the Bero books' argument that "la Escuela de Destrucción no es una verdadera escuela". The pan-Hispanic Ortografía (RAE and ASALE, 2010, which the Mexican academy signs) capitalizes institution names ("Escuela Nacional de Bellas Artes") and writes branches of knowledge and schools of thought in lower case ("la física", "la escuela impresionista"). The project's spell topics are already lower case ("hechizos de alteración", "hechizos de misticismo", STATUS A94). Owner, 2026-09-23.
+
+Decision: (1) A magic school named in running text is lower case: "la escuela de alteración", "las escuelas de magia", "un maestro de la ilusión". (2) The capital survives where the word stands alone as a label (the skill list, menus, the MagicEffect school names, GMSTs) and as the first word of a sentence. (3) GUIDELINES "Names" says so.
+
+Rejected: "Escuela de Alteración" as a proper name (the schools are disciplines, not institutions; it would clash with the lower-case spell topics). "escuela de Alteración" (lower escuela, capital skill as a game term: no backing in the Ortografía, and the same clash). Keeping "Escuela de alteración" (a half-capitalized shape Spanish does not use for names).
+
+Consequences: 20 dialogue lines and 6 skill descriptions to change; books follow in the book queue.
