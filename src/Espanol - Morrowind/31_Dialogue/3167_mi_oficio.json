@@ -4703,12 +4703,12 @@
     "flags": "",
     "id": "13097439299548614",
     "prev_id": "82478706235105200",
-    "next_id": "28473128141111413050",
+    "next_id": "9639718844977538144",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -4737,14 +4737,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "28473128141111413050",
+    "id": "9639718844977538144",
     "prev_id": "13097439299548614",
-    "next_id": "1945312791710414024",
+    "next_id": "28473128141111413050",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Nightblade Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy cuchilla oscura. Combino las disciplinas del agente y el mago: me muevo sin que me vean ni me detecten, burlo cerraduras y trampas y me teletransporto para ponerme a salvo cuando me veo amenazada, o ataco como una víbora desde una emboscada. La escuela de ilusión me oculta y confunde o apacigua a mis oponentes. La escuela de misticismo detecta mi objetivo, refleja y disipa los hechizos enemigos y me asegura la huida. Vendo hechizos y también los creo a tu medida. Además puedo enseñarte mis habilidades por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nightblade; SERVICE; Illusion, Mysticism"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28473128141111413050",
+    "prev_id": "9639718844977538144",
+    "next_id": "5677885333545353472",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -4773,8 +4809,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1945312791710414024",
+    "id": "5677885333545353472",
     "prev_id": "28473128141111413050",
+    "next_id": "1945312791710414024",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Nightblade",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy cuchilla oscura. Combino las disciplinas del agente furtivo y el mago sutil: me muevo sin que me vean ni me detecten, burlo cerraduras y trampas y me teletransporto para ponerme a salvo cuando me veo amenazada, o ataco como una víbora desde una emboscada. La escuela de ilusión me oculta y confunde o apacigua a mis oponentes. La escuela de misticismo detecta mi objetivo, refleja y disipa los hechizos enemigos y me asegura la huida. La clave del éxito de un cuchilla oscura es evitar el combate, con hechizos o con sigilo; con esas habilidades, todo es posible.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nightblade; Illusion, Mysticism"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1945312791710414024",
+    "prev_id": "5677885333545353472",
     "next_id": "27418283354703857",
     "data": {
       "dialogue_type": "Topic",
@@ -4811,12 +4883,12 @@
     "flags": "",
     "id": "27418283354703857",
     "prev_id": "1945312791710414024",
-    "next_id": "14603267491654215627",
+    "next_id": "2856837943004247143",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -4845,14 +4917,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "14603267491654215627",
+    "id": "2856837943004247143",
     "prev_id": "27418283354703857",
-    "next_id": "11606108492451013071",
+    "next_id": "14603267491654215627",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Witchhunter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy cazadora de brujos. Dedico cuerpo y alma a la destrucción de las magias profanas. Los más viles son los nigromantes, que profanan los cuerpos y los espíritus de los muertos sagrados. Igual de abominables son los malvados adoradores del culto daedra. Los señores daedra gozan con el tormento y la corrupción de los mortales, y recompensan a sus seguidores con poderes terribles que siempre se usan para el mal. Al valerme de las herramientas del Enemigo, los hechizos de la escuela de conjuración, me arriesgo a contaminarme, pero al fuego hay que combatirlo con fuego.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Witchhunter; Daedra, Necromancy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14603267491654215627",
+    "prev_id": "2856837943004247143",
+    "next_id": "6684421270708572872",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -4881,14 +4989,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "11606108492451013071",
+    "id": "6684421270708572872",
     "prev_id": "14603267491654215627",
-    "next_id": "3272716985284196334",
+    "next_id": "11606108492451013071",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Battlemage Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy maga de combate. Aunque voy ataviada como un caballero del Oeste, con armadura pesada, hachas y espadas largas, mi entrenamiento principal está en la escuela de alteración, la de destrucción y la de conjuración. Para redondear mi formación, domino los encantamientos y la alquimia. Vendo hechizos y también los creo según tus especificaciones. Además puedo enseñarte mis habilidades por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Battlemage; SERVICE; Potions, Alchemy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11606108492451013071",
+    "prev_id": "6684421270708572872",
+    "next_id": "5588263177572750463",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -4917,14 +5061,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "3272716985284196334",
+    "id": "5588263177572750463",
     "prev_id": "11606108492451013071",
-    "next_id": "2943812665134533444",
+    "next_id": "3272716985284196334",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Battlemage",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy maga de combate. Aunque voy ataviada como un caballero del Oeste, con armadura pesada, hachas y espadas largas, mi entrenamiento principal está en la escuela de alteración, la de destrucción y la de conjuración. Para redondear mi formación, domino los encantamientos y la alquimia. Las pociones que preparo con la alquimia, o que compro a los alquimistas, me dan las magias de las escuelas de restauración, misticismo e ilusión. ¿Y puede haber una maestra más terrible de la ciencia de la guerra que una maga de combate? Creo que no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Battlemage; Potions, Alchemy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3272716985284196334",
+    "prev_id": "5588263177572750463",
+    "next_id": "5624121551538607868",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -4953,14 +5133,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2943812665134533444",
+    "id": "5624121551538607868",
     "prev_id": "3272716985284196334",
-    "next_id": "3496231351901913552",
+    "next_id": "2943812665134533444",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy sanadora. En la escuela de restauración juré solemnemente sanar a los afligidos y curar a los enfermos. Pero también he estudiado las artes marciales de los khajiitas, para pelear sin armas y con el cuerpo desprotegido, y los estilos de arma contundente y armadura ligera del Oeste imperial, tanto para defenderme como para incapacitar o matar a un adversario peligroso. Vendo hechizos y los creo a tu medida. También puedo enseñarte mis habilidades, por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Healer; SERVICE; Restoration, Ingredients"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2943812665134533444",
+    "prev_id": "5624121551538607868",
+    "next_id": "6007500123485505222",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -4989,14 +5205,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "3496231351901913552",
+    "id": "6007500123485505222",
     "prev_id": "2943812665134533444",
-    "next_id": "154162341695366723",
+    "next_id": "3496231351901913552",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Healer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy sanadora. En la escuela de restauración juré solemnemente sanar a los afligidos y curar a los enfermos. Pero también aprendí que, para evitarles daño a los demás, muchas veces hay que enfrentar a monstruos y malhechores, así que he estudiado las artes marciales de los khajiitas, para pelear sin armas y con el cuerpo desprotegido, y los estilos de arma contundente y armadura ligera del Oeste imperial, tanto para defenderme como para incapacitar o matar a un adversario peligroso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Healer; Restoration, Ingredients"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3496231351901913552",
+    "prev_id": "6007500123485505222",
+    "next_id": "3729208687847230257",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5025,14 +5277,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "154162341695366723",
+    "id": "3729208687847230257",
     "prev_id": "3496231351901913552",
-    "next_id": "2175575681381513561",
+    "next_id": "154162341695366723",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy hechicera. Soy maestra de la escuela de conjuración y aprendí a invocar a los moradores de los Reinos Exteriores y a someterlos a mi voluntad. También soy encantadora: me dedico a encantar objetos para mí y para los demás. Mi destreza con los encantamientos me vuelve más eficaz al usar los objetos encantados que recojo en mis expediciones de investigación. Vendo hechizos y los creo a tu medida. También puedo enseñarte mis habilidades, por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sorcerer; SERVICE; Conjuration, Enchant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154162341695366723",
+    "prev_id": "3729208687847230257",
+    "next_id": "4817043294191395529",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5061,14 +5349,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2175575681381513561",
+    "id": "4817043294191395529",
     "prev_id": "154162341695366723",
-    "next_id": "15292671323227301",
+    "next_id": "2175575681381513561",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sorcerer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy hechicera. Gracias a que domino ciertas disciplinas de la escuela de conjuración y a mis estudios particulares de los Reinos Exteriores, de sus Poderes y Principados, aprendí a invocar a sus moradores y a someterlos a mi voluntad. Lo hago por dinero o porque así me conviene. También soy encantadora: me dedico a encantar objetos para mí y para los demás. Mi destreza con los encantamientos me vuelve más eficaz al usar los objetos encantados que recojo en mis expediciones de investigación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sorcerer; Conjuration, Enchant"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2175575681381513561",
+    "prev_id": "4817043294191395529",
+    "next_id": "5973580664519056053",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5097,14 +5421,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "15292671323227301",
+    "id": "5973580664519056053",
     "prev_id": "2175575681381513561",
-    "next_id": "8356247851439313808",
+    "next_id": "15292671323227301",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy maga. Mi campo de estudio es la destrucción y la alteración del mundo visible e invisible. Estudio magia por el puro desafío intelectual y por la gratificación que da, pero me pagan en oro por las aplicaciones prácticas de lo que sé. Me defiendo con hechizos de la escuela de destrucción, y salto, nado y levito con los de la escuela de alteración. Vendo hechizos y los creo a tu medida. También puedo enseñarte mis habilidades, por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Mage; SERVICE; Destruction, Alteration"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15292671323227301",
+    "prev_id": "5973580664519056053",
+    "next_id": "5381210468339068508",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5133,14 +5493,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "8356247851439313808",
+    "id": "5381210468339068508",
     "prev_id": "15292671323227301",
-    "next_id": "5719137812724826564",
+    "next_id": "8356247851439313808",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Mage",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy maga. Mi campo de estudio es la destrucción y la alteración del mundo visible e invisible. Estudio magia por el puro desafío intelectual y por la gratificación que da, pero me pagan en oro por las aplicaciones prácticas de lo que sé. Además, cuando salgo de expedición en busca de conocimiento, me defiendo con hechizos de la escuela de destrucción, y salto, nado y levito con los de la escuela de alteración.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Mage; Destruction, Alteration"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8356247851439313808",
+    "prev_id": "5381210468339068508",
+    "next_id": "5889776142004871164",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5169,14 +5565,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "5719137812724826564",
+    "id": "5889776142004871164",
     "prev_id": "8356247851439313808",
-    "next_id": "315631597714018244",
+    "next_id": "5719137812724826564",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bard",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy barda. Como artista, comparto canciones e historias lo mismo con mecenas que con campesinos. Como erudita, recorro el mundo, hablo con la gente y aprendo las lecciones de la historia y de la naturaleza humana. Y como un buen bardo tiene que vivir la aventura en carne propia para saber contar su drama, aprendí a defenderme con las nobles herramientas de la armadura media y la espada de hoja larga, y domino los misterios menores de la alquimia, el encantamiento y la ilusión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Bard; History, Speechcraft, Teach Ballads"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5719137812724826564",
+    "prev_id": "5889776142004871164",
+    "next_id": "4927160421454732135",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5205,14 +5637,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "315631597714018244",
+    "id": "4927160421454732135",
     "prev_id": "5719137812724826564",
-    "next_id": "29289241012626914735",
+    "next_id": "315631597714018244",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pilgrim",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy peregrina. Busco la iluminación y espero purificar mi alma al afrontar y superar los desafíos de las peregrinaciones, que repiten los retos y tribulaciones de dioses, santos y héroes. Adondequiera que vaya visito los santuarios y hago mis devociones: los santuarios del Templo en los pueblos, la Gran Catedral de Vivec o los santuarios remotos dispersos por todo Vvardenfell.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pilgrim; Shrines, Pilgrimages"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "315631597714018244",
+    "prev_id": "4927160421454732135",
+    "next_id": "9705576894040302130",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5241,14 +5709,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "29289241012626914735",
+    "id": "9705576894040302130",
     "prev_id": "315631597714018244",
-    "next_id": "26345902235092278",
+    "next_id": "29289241012626914735",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy monja. Con la mente y el espíritu estudio los misterios ocultos, el mundo invisible que se esconde detrás de los objetos y las ideas de todos los días. Con el cuerpo estudio las antiguas artes marciales, inspiradas en los estilos de pelea \"Lluvia-de-Arena\" de Elsweyr. Practico la defensa cuerpo a cuerpo y el arte de pelear desprotegido, porque lo que no tienes no lo puedes perder. También entreno con las armas contundentes que llaman bastones, porque hasta el campesino más pobre puede tener un bastón. Para ganarme el sustento, entreno a otros en mis habilidades.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Monk; SERVICE; E2Blunt [staff], Hand-to-Hand, Unarmored"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29289241012626914735",
+    "prev_id": "9705576894040302130",
+    "next_id": "5389621476394867971",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5277,14 +5781,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "26345902235092278",
+    "id": "5389621476394867971",
     "prev_id": "29289241012626914735",
-    "next_id": "223772975612938954",
+    "next_id": "26345902235092278",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy monja. Con la mente y el espíritu estudio los misterios ocultos, el mundo invisible que se esconde detrás de los objetos y las ideas de todos los días. Con el cuerpo estudio las antiguas artes marciales, inspiradas en los estilos de pelea \"Lluvia-de-Arena\" de Elsweyr. Practico la defensa cuerpo a cuerpo y el arte de pelear desprotegido, porque lo que no tienes no lo puedes perder. También entreno con las armas contundentes que llaman bastones, porque hasta el campesino más pobre puede tener un bastón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Monk; Blunt [staff], Hand-to-Hand, Unarmored"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26345902235092278",
+    "prev_id": "5389621476394867971",
+    "next_id": "1394140595953461089",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5313,8 +5853,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "223772975612938954",
+    "id": "1394140595953461089",
     "prev_id": "26345902235092278",
+    "next_id": "223772975612938954",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy acróbata. Como artista, lo mío es asombrar y divertir al público. Pero en mi vocación más discreta, la de ladrona de balcones y conocedora de tesoros y secretos, lo mío es entrar y salir sin llamar la atención y, cuando me ven, quitarle las ganas de perseguirme a quien lo intente. Corriendo, nadando o saltando, mi arte consiste en dejar atrás a perseguidores menos ágiles y menos rápidos que yo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Acrobat; Athletics, Acrobatics"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223772975612938954",
+    "prev_id": "1394140595953461089",
     "next_id": "2567811702119319067",
     "data": {
       "dialogue_type": "Topic",
@@ -5351,12 +5927,12 @@
     "flags": "",
     "id": "2567811702119319067",
     "prev_id": "223772975612938954",
-    "next_id": "2390217901252541",
+    "next_id": "5714386313064991624",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5385,8 +5961,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2390217901252541",
+    "id": "5714386313064991624",
     "prev_id": "2567811702119319067",
+    "next_id": "2390217901252541",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Assassin",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy asesina. Matar es mi profesión. Soy discreta, eficiente y de fiar. En Morrowind, el oficio de asesino es una profesión antigua y honorable, sujeta a un código de conducta rígido y que opera estrictamente dentro de la ley. Como soy discreta, prefiero las espadas cortas para un trabajo rápido, de cerca y en persona, mientras que las armas de tirador, como la estrella arrojadiza y el cuchillo arrojadizo, sirven mejor para el sigilo y la sorpresa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Assassin; Short Blade, Misc. Missile"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2390217901252541",
+    "prev_id": "5714386313064991624",
     "next_id": "1910030832865517132",
     "data": {
       "dialogue_type": "Topic",
@@ -5459,12 +6071,12 @@
     "flags": "",
     "id": "113651937587262962",
     "prev_id": "1910030832865517132",
-    "next_id": "28363313712193027607",
+    "next_id": "2270850307292493966",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5493,14 +6105,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "28363313712193027607",
+    "id": "2270850307292493966",
     "prev_id": "113651937587262962",
-    "next_id": "1950436122867025594",
+    "next_id": "28363313712193027607",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy ladrona. Nací para serlo. Me encanta moverme con ocultación por las casas de los ricos y liberar sus pertenencias. Disfruto descifrando la seguridad de puertas y cofres, y me emocionan el reto y el suspenso de forzar cerraduras y desarmar trampas. Puedo venderte las herramientas del oficio: la ganzúa y la sonda. Y puedo entrenarte para que seas mejor ladrón, pero tendrás que hacer una generosa aportación a mi fondo de jubilación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thief; SERVICE; Sneak, Security. Imperial law"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28363313712193027607",
+    "prev_id": "2270850307292493966",
+    "next_id": "4048885853203216502",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5529,14 +6177,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1950436122867025594",
+    "id": "4048885853203216502",
     "prev_id": "28363313712193027607",
-    "next_id": "69492144353530046",
+    "next_id": "1950436122867025594",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy ladrona. Nací para serlo. Me encanta moverme con ocultación por las casas de los ricos y liberar sus pertenencias. Disfruto descifrando la seguridad de puertas y cofres, y me emocionan el reto y el suspenso de forzar cerraduras y desarmar trampas. Y siempre me ha interesado la ley imperial: derechos de propiedad, justicia penal, sobornos y cohecho. Los guardias y yo somos viejos amigos. Y las labores forzadas no están tan mal: comida y techo gratis, aire puro y buena compañía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Thief; Sneak, Security. Imperial law"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1950436122867025594",
+    "prev_id": "4048885853203216502",
+    "next_id": "9676344697070567597",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5565,14 +6249,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "69492144353530046",
+    "id": "9676344697070567597",
     "prev_id": "1950436122867025594",
-    "next_id": "1728370261377018807",
+    "next_id": "69492144353530046",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Rogue",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una pícara encantadora, un demonio con lengua de plata y gusto por lo bueno de la vida. Pero, por simpática que sea, hay gente que se enoja conmigo y entonces me toca pelear; en pura defensa propia, tú me entiendes. Para defenderme prefiero la armadura ligera y las espadas cortas; la armadura pesada y las armas pesadas solo te cansan. Aun así entreno con varios tipos de armas y tipos de armadura, para improvisar cuando la situación lo pide.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Rogue; Light Armor, Short Blade"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "69492144353530046",
+    "prev_id": "9676344697070567597",
+    "next_id": "5296234657791239576",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5601,14 +6321,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1728370261377018807",
+    "id": "5296234657791239576",
     "prev_id": "69492144353530046",
-    "next_id": "22218271942514215093",
+    "next_id": "1728370261377018807",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Archer",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy arquera. Soy de las peleadoras que odian salir lastimadas, así que tiendo emboscadas de lejos con mis armas de tirador, luego corro como loca cuando puedo y peleo con espadas largas o lanzas cuando no me queda otra. Prefiero las lanzas porque son más largas y me mantienen lejos de lo que quiere hacerme daño. Si eso te suena a cobardía, mejor quédate con tus trajes de hojalata y tus hachas gordas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Archer; Bows, Spear"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1728370261377018807",
+    "prev_id": "5296234657791239576",
+    "next_id": "3792041552299767677",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5637,14 +6393,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "22218271942514215093",
+    "id": "3792041552299767677",
     "prev_id": "1728370261377018807",
-    "next_id": "197633482189119760",
+    "next_id": "22218271942514215093",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Scout",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy exploradora. Conozco lugares, gente, plantas, senderos, vientos y climas. Sirvo de guía a viajeros y mercaderes, o trabajo de guardia de avanzada y abro camino a las expediciones. Conozco la geografía de Vvardenfell y sus distintas regiones geográficas. Mi mejor defensa es el sigilo, pasar de largo junto al peligro, pero sé pelear con arco o con espada, en varios estilos de armadura, cuando el trabajo lo pide.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Scout; Geography"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22218271942514215093",
+    "prev_id": "3792041552299767677",
+    "next_id": "5750208291801544620",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5673,14 +6465,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "197633482189119760",
+    "id": "5750208291801544620",
     "prev_id": "22218271942514215093",
-    "next_id": "32043143222863424022",
+    "next_id": "197633482189119760",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Knight",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy caballera. En el Oeste hacen falta un caballo y tierras para ser caballero, pero aquí no tenemos caballos y basta con una buena armadura, buenas armas y la destreza para usarlas. Prefiero pelear con hachas y escudos. Como me gano la vida con las armas, tengo que cuidar mucho lo que piensa la gente del lugar sobre el asesinato y el crimen: qué está bien y qué está mal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Knight; Axe, Shields, killing and murder"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "197633482189119760",
+    "prev_id": "5750208291801544620",
+    "next_id": "6464098217797129317",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5709,14 +6537,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "32043143222863424022",
+    "id": "6464098217797129317",
     "prev_id": "197633482189119760",
-    "next_id": "154187432275597378",
+    "next_id": "32043143222863424022",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Crusader",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy lo que llaman una cruzada. Antes los cruzados eran guerreros al servicio de un culto, pero ahora cualquier guerrero con armadura pesada y una buena causa se hace llamar cruzado. Mi buena causa es cazar nigromantes, brujas, bandidos y demás malhechores. Y me va bien haciendo el bien: lo que rescato de las armas, las armaduras y los bienes que les quito a los malhechores me da para vivir holgadamente. Soy dura y fuerte, así que llevo armadura pesada y uso armas contundentes. Y no peleo con armas deterioradas ni con armadura estropeada, así que yo misma hago de armero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Crusader; Blunt, Heavy Armor, Armorer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32043143222863424022",
+    "prev_id": "6464098217797129317",
+    "next_id": "3580010270228126708",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5745,14 +6609,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "154187432275597378",
+    "id": "3580010270228126708",
     "prev_id": "32043143222863424022",
-    "next_id": "961610326284295759",
+    "next_id": "154187432275597378",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Barbarian",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy bárbara y estoy orgullosa de serlo. Me gustan las tierras salvajes y sé vivir a gusto de lo que da la tierra. Conozco a las criaturas del monte, sé cómo cazarlas, qué partes se comen y por cuáles paga la gente de ciudad. Sé de armas y de armaduras, y sé mantenerme sana, así que puedo hacer de soldado por una paga. Pero odio recibir órdenes, así que prefiero vivir de la caza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Barbarian; Wildlife"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "154187432275597378",
+    "prev_id": "3580010270228126708",
+    "next_id": "8638532968231158204",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -5781,8 +6681,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "961610326284295759",
+    "id": "8638532968231158204",
     "prev_id": "154187432275597378",
+    "next_id": "961610326284295759",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Warrior",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy guerrera de oficio. Sé pelear cuando hace falta, pero prefiero parecer tan temible que los bichos se rindan o salgan corriendo al verme. Me gustan las espadas largas de toda clase, y aquí en Morrowind las hay de muchos estilos y hechuras, y llevo armadura media, por el equilibrio decente entre protección y movilidad. Pero entreno con varios tipos de armas y tipos de armadura. Y como toda buena guerrera, yo misma hago de armero: no quiero pelear con armas deterioradas ni con armadura estropeada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Warrior; Longblade, Medium Armor, Armorer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "961610326284295759",
+    "prev_id": "8638532968231158204",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
