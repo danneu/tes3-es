@@ -19,7 +19,7 @@ dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
 for players. What remains in the required queue is the books. They
 resumed on 2026-09-24 with run B03 (DECISIONS 273: the book queue under
-Remaining units is folded into the runs); B04, B05, B06, B07 and B08 followed the same day. The brief is
+Remaining units is folded into the runs); B04, B05, B06, B07, B08 and B09 followed the same day. The brief is
 `scratch/20260924-books-brief-combined.md`, the books brief
 `scratch/20260909-books-brief.md` with the 2026-09-24 addendum
 `scratch/20260924-books-brief-addendum.md` (rules decided since 2026-09-10
@@ -27,7 +27,7 @@ and the queued fixes by book and run); the workflow's `brief` argument
 points at the combined file. Book units are one whole record each, 24 per
 run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh 193 216 # extract the 193rd..216th book units of the plan
+    sh scripts/pass6/make_book_units.sh 217 240 # extract the 217th..240th book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
@@ -46,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B09
-(plan units 193-216; rows 193-240 are in workflows or waiting).
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B10
+(plan units 217-240, verified by a workflow and waiting for their finisher).
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -71,6 +71,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B09 | Books 193-216 of the plan (book-bk_a1_4_sharnsnotes .. book-bk_eggorders) on the combined brief; 24 units, 24 extracted. One dispute (bk_corpsepreperation1_o, "Arte/Artes" of necromancy): the orchestrator ruled lower case per DECISIONS 290 (draft DECISIONS 295 in scratch/20260924-b09-drafts.md): "las artes de la necromancia", "nuestro arte", "nuestras artes", "el estudio de nuestro arte", in vols. I (_c and _o), II and III. Series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 09"; draft DECISIONS 296): bk_corpsepreperation1_c and _o (identical English) carry one text, vol. III "Tomo tres", "nigromantes" lower case in all three volumes; bk_bartendersguide and _01 (identical English) carry one text with the item lines taking the record names verbatim, and ingred_bittergreen_petals_01 is renamed "Pétalos de verdeamarga" (DECISIONS 50; also the Bloodmoon greeting 2326845792330332319); bk_a2_1_thestranger and bk_a1_4_sharnsnotes quote Nibani Maesa's reviewed verses word for word, and the prophecy's opening takes the subjunctive in both books and in 28402318451627019758 ("se quiebre", "se vuelvan", "sirvan"); bk_charterFG and bk_charterMG agree ("Ley de Gremios", "coliseos", title lines "Estatutos imperiales del Gremio de X", the shared headings and Attachment A sentences); bk_a2_1_sevenvisions is named "Las Siete Visiones". Queued fixes done: bk_a1_4_sharnsnotes "Las siguientes son notas" and "de las siete pruebas", bk_a2_1_sevenvisions heading and name, bk_charterMG schools lower case, bk_darkestdarkness "Padre de las Conspiraciones", the item lines of bk_bartendersguide/_01, bk_clientlist and bk_contract_ralen, and bk_ShortHistoryMorrowind "Breve historia de Morrowind" without the article (DECISIONS 291(2)): name, title line, dialogue 1549121151198319317 and 2432486371929512484, journal 236713753295718220. Lint: bk_bartendersguide/_01 "matraz" -> "frasco" (flask.legacy). Spell: bk_auranefrernis3 "mezclarle" rephrased. terms/core: short-history-of-morrowind.book (refs DECISIONS 291). 1 word to spell-allow. | 24 | 15 | 9 | 1 | this commit |
 | B08 | Books 169-192 of the plan (book-bk_pilgrimspath .. book-bk_a1_2_introtocadiusus) on the combined brief; 24 units, 24 extracted (bk_a1_1_caiuspackage a no-op: the cipher text). No dispute logged; series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 08"; draft DECISIONS 294 in scratch/20260924-b08-drafts.md): the title lines of bk_RealBarenziah1 and bk_realbarenziah2-4 now repeat their names ("La auténtica Barenziah vol. I" .. "vol. IV", was "parte N"), as vol. V's verifier did and as the Biography volumes (DECISIONS 289(3)); the Nerevar topic lines 166029005404325427 and 13394287323155030344 (the English of bk_SaintNerevar's first paragraph) write "Anillo de los Antepasados" as the books do, and 1346229569436726904 (the legend bk_NerevarMoonandStar and bk_A1_7_HuleeyaInformant quote) now matches them word for word ("la gente de las Casas", the B04 note); bk_TalMarogKersResearches and bk_PostingOfTheHunt agree on "la Caza", "la Caza Salvaje", "Lanza de la amarga piedad"; bk_Yagrum's_Book keeps the title line "Artefactos tamriélicos" (its English title line differs from its name, as bk_Artifacts_Tamriel's). Queued fixes done: bk_PilgrimsPath "espada larga de plata común", bk_RealBarenziah5 "Su mirada se quedó en blanco" and "¿Pesar? Sí. Pesar.", bk_a1_1_packagedecoded "Su Majestad" and "caballero andante", the calques of bk_PostingOfTheHunt, bk_ShortHistoryMorrowind and bk_Yagrum's_Book. Lint: bk_Yagrum's_Book "resistir la magicka" -> "resistir magicka" (resist-magicka.spell, as bk_Artifacts_Tamriel). terms/core: the retainer.legacy exception of bk_realnerevar removed (it now says "servidor Telvanni"); house-of-troubles.lore added (DECISIONS 293). 7 words to spell-allow. | 24 | 15 | 9 | 0 | this commit |
 | B07 | Books 145-168 of the plan (book-bk_dagoth_urs_plans .. book-bk_pigchildren) on the combined brief; 24 units, 24 extracted (bk_DivineMetaphysics and bk_EggOfTime markup-only no-ops). One dispute (bk_OnMorrowind subtitle): the orchestrator ruled lower case "Sobre Morrowind, la provincia imperial" (a descriptive apposition, not Cyrodiil's byname "Provincia Imperial"; draft DECISIONS 292 in scratch/20260924-b07-drafts.md), and the 6 capitalized citations in 1071_historia_de_Morrowind.json (12474147772691111755, 26641290942936731915, 2824215751328330834, 31831207152653332496, 26431244142805929937, 27365739087626328) now match the book and the 2 lower-case ones. Series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 07"; draft DECISIONS 293): bk_HouseOfTroubles_c and _o (identical English) carry one text, the _c verifier's plus "dios-rey" (DECISIONS 70), and both name fields and title lines become "La Casa de los Problemas" (the proper-nouns row; DECISIONS 157(6); no dialogue cites the title); bk_ILHermit_Page cites "Breve historia del Imperio" (DECISIONS 291(2)); bk_NerevarMoonandStar matches bk_A1_7_HuleeyaInformant's quoted legend. Queued fixes done: the House of Troubles meaning fixes and "pone a prueba"/"la Prueba", bk_InvocationOfAzura "Fuego del Hogar", bk_LivesOfTheSaints bynames and patronage lists, bk_Mysticism schools lower case, bk_NerevarMoonandStar "la gente de las Casas", the calques of bk_Dagoth_Urs_Plans, bk_Nerano, bk_NerevarineNotice, bk_OnMorrowind and bk_PigChildren. Lint: bk_OverviewOfGodsAndWorship "escriba adjunto" -> "escriba asociado" (associate.legacy). terms/core: 2 stale god-king.legacy exceptions removed (the House of Troubles pair). 2 words to spell-allow. | 24 | 18 | 6 | 1 | this commit |
 | B06 | Books 121-144 of the plan (book-bk_bookoflifeandservice .. book-bk_consolationsofprayer) on the combined brief; 24 units, 24 extracted. One dispute (bk_BriefHistoryEmpire1, "Familia/Dinastía Septim" capitals): the orchestrator ruled lower case by Spanish orthography, as DECISIONS 288(2) (draft DECISIONS 290 in scratch/20260924-b06-drafts.md), swept through every record: the eight Brief History volumes, bk_madnessofpelagius (2), bk_varietiesoffaithintheempire ("la dinastía Anaquinine" 2, "Su dinastía"), bookskill_enchant5 ("la dinastía cyrodílica de Reman", "la dinastía Septim"), bookskill_mercantile2, bookskill_speechcraft2, and bookskill_mystery5 "la familia real" (4); none keep-listed. Series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 06"; draft DECISIONS 291): each bk_BriefHistoryEmpireN and its _oh copy carry one text (vol. 1 and 3 from the plain copy, 2 and 4 from _oh; English final breaks followed); all eight title lines "Breve historia del Imperio", "tomo" for Volume, "el sabio" Montalius/Eraintine/Ugaridge, "Edad Dorada", "Isla Summerset"; bk_BriefHistoryofWood and _01 one text ("Boat Ack" kept); Wrathmen "hombres de ira" in bk_BookOfRestAndEndings as bk_BookOfLifeAndService; bk_CalderaRecordBook2 opens with Record Book 1's sentence; bk_ChildrensAnuad takes bk_AnnotatedAnuad's text ("los tsaesci"), and both Anuad books say "los Transmutados" for the Changed Ones, the name of bk_ChangedOnes ("Príncipe de las Conspiraciones" there, DECISIONS 288). Variety hits fixed in src: bk_BriefHistoryEmpire4/_oh "habrán de reunificar" -> "volverían a unir", bk_Confessions "apetecible" -> "grato". terms/core: stormcrown.epithet, straw.npc (1 accepted exception, the straw of bookskill_acrobatics3) and darkmoor.place (DECISIONS 289); no Septim term (290 is a draft, and legacy-v1 cannot match case). 1 word to spell-allow. | 24 | 12 | 12 | 1 | this commit |
@@ -290,12 +291,12 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 387. Optional units remaining: 189.
-Next required unit: book-bk_a1_4_sharnsnotes (plan row 193; `sh scripts/pass6/make_book_units.sh 193 216`; rows 193-240 are in workflows or waiting).
+Required units remaining: 363. Optional units remaining: 189.
+Next required unit: book-bk_enamor (plan row 217; `sh scripts/pass6/make_book_units.sh 217 240`; rows 217-240 are verified by a workflow and waiting for their finisher).
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 387 | book-bk_a1_4_sharnsnotes | required |
+| books | 363 | book-bk_enamor | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -339,8 +340,8 @@ I mean the dead" (a variety-keep record: by hand). Book copies that differ
 (audit 2026-09-23 class 2, example 10): sc_icarianflight and sc_savagetyranny
 (same English heading, "DESDE LA TIERRA HASTA EL AIRE...Y VOLVER." against
 "DE LA TIERRA AL ÉTER... Y DE REGRESO."), bk_briefhistoryofwood/_01 (done in B06),
-bk_corpsepreperation1_c/_o,
-bk_briefhistoryempire2/_oh (done in B06) and bk_bartendersguide/_01: when a unit is
+bk_corpsepreperation1_c/_o (done in B09),
+bk_briefhistoryempire2/_oh (done in B06) and bk_bartendersguide/_01 (done in B09): when a unit is
 reviewed, its copy takes the reviewed text.
 
 Book notes from writer 16 (run A110; the English settles each):
@@ -378,7 +379,7 @@ BookSkill_Alteration1,
 bk_Mysticism (10; done in B07), bk_formygodsandemperor, bookskill_destruction2 (26, the
 Bero rebuttal), bookskill_enchant3, bookskill_illusion1 to 4,
 bookskill_mysticism1, bookskill_destruction1 ("Es Destrucción.", Vides's
-line, a discipline), bk_charterMG ("las grandes artes de la magia:
+line, a discipline), bk_charterMG (done in B09; "las grandes artes de la magia:
 Destrucción, Alteración, Ilusión, y Misticismo") and the school lists ("especialmente Misticismo,
 Conjuración, Ilusión...", "Estudiamos Restauración y Alquimia"); check the
 sense first: "Escuela de Julianos" (an institution), "Escuela Rodante" (the
@@ -421,11 +422,11 @@ shrine inscription (Script shrinePuzzleCanal) and Krazzt's own condition
 común", so the book takes the same words: "aceptará una espada larga de
 plata común".
 
-Book note from writer 22 (run A138, DECISIONS 264): bk_a1_4_sharnsnotes
+Book note from writer 22 (run A138, DECISIONS 264; done in B09): bk_a1_4_sharnsnotes
 "Siete Visiones de Siete Pruebas del Encarnado" -> "de siete pruebas";
 bk_a2_1_sevenvisions is already lower case.
 
-Book note from writer 23 (run A141; review R25, DECISIONS 264(2)):
+Book note from writer 23 (run A141; review R25, DECISIONS 264(2); done in B09):
 bk_a2_1_sevenvisions is not settled by the note above: its heading and the
 quote it opens with should read "Las Siete Visiones de las siete pruebas
 del Encarnado", and the book's name should be "Las Siete Visiones".
@@ -441,18 +442,18 @@ bookskill_enchant5 says "el gran vidente" twice for "the Great Sage" ->
 "el gran sabio", as Enchant1 and Conjuration1-2 now do. "Potentado" is
 lower case ("el potentado Versidue-Shaie") in the books that still
 capitalize it: bk_BrothersOfDarkness (done in B06), bk_MysteriousAkavir (names no potentado, B07), bk_charterFG
-and bk_charterMG (check that each names the office). Run B04 did the 2920
+and bk_charterMG (done in B09). Run B04 did the 2920
 volumes (potentado and datelines).
 
 Book notes from run B04 (series set by the run; draft DECISIONS 288):
 "Prince of Plots" is "Príncipe de las Conspiraciones": bk_ChangedOnes
-"Príncipe de las Intrigas" (done in B06) and bk_darkestdarkness "Padre de las Intrigas"
+"Príncipe de las Intrigas" (done in B06) and bk_darkestdarkness (done in B09) "Padre de las Intrigas"
 ("Father of Plots") -> "Conspiraciones". "tsaesci" as a people is lower
 case: bk_ChildrensAnuad "los Tsaesci de Akavir" (bk_AnnotatedAnuad done in B05, bk_ChildrensAnuad in B06),
 bookskill_long blade3 "rey Tsaesci", "serpientes Tsaesci".
 bk_NerevarMoonandStar "Casa del Pueblo" for "House People" -> "la gente de
 las Casas" (done in B07) (bk_A1_7_HuleeyaInformant and DialogueInfo 555729883470615831);
-bk_a1_4_sharnsnotes opens with the calque "Las siguientes son notas".
+bk_a1_4_sharnsnotes (done in B09) opened with the calque "Las siguientes son notas".
 bookskill_speechcraft2 repeats Potema's speech from Speechcraft1: match
 its reviewed wording ("Es creencia popular"). Dialogue, not books, seen by
 the B04 verifiers: Huleeya 54798713897229548 "tribus de los Eriales" for
@@ -492,6 +493,15 @@ dialogue. The Hunt books say "la Caza", "la Caza Salvaje" ("Cazas
 Salvajes"). bk_Artifacts_Tamriel (558, B24) copies bk_Yagrum's_Book's B08
 text from "Cota de malla del señor" on, and both keep the title line
 "Artefactos tamriélicos". The addendum's "Later runs" lists it by plan row.
+
+Book notes from run B09 (series set by the run; draft DECISIONS 295 and 296):
+The necromancer's "arte"/"artes" and "nigromantes" are lower case. Item
+lines take the record name verbatim; the ingredient is "Pétalos de
+verdeamarga". Every copy of "El extraño" reads the same, with the
+subjunctive opening. The two Guild charters agree ("Ley de Gremios",
+"coliseos"). bk_wherewereyoudragonbroke (341, B15) and bk_ArkayTheEnemy
+(variety-keep, by hand) still write "Nigromantes". The addendum's "Later
+runs" lists it by plan row.
 
 ## Deferred items
 

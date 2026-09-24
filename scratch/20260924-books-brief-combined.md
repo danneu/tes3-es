@@ -575,6 +575,44 @@ English changes.
   Majestad", "caballero andante", "Orden Imperial de los Espadas", the
   Blades rank "novato"; the letter keeps usted to Caius.
 
+### Series set by run B09 (draft DECISIONS 295, 296)
+
+- **The necromancer's Art** (the Corpse Preparation books) is lower case:
+  "las artes de la necromancia", "nuestro arte", "nuestras artes", "el
+  estudio de nuestro arte" (not "del Arte"); "nigromante(s)" lower case
+  (a member noun). No English capital is copied onto a common noun
+  (DECISIONS 290).
+- **Corpse Preparation**: vol. I's _c and _o copies carry one text; the
+  title lines are "Sobre la preparación del cadáver" / "Tomo uno", "Tomo
+  dos", "Tomo tres" (words, not digits), against the short names
+  "Preparación de cadáver vol. N" (a different English heading, DECISIONS
+  294(4)).
+- **Item lines take the record name verbatim**, capital included, even
+  mid-line ("1 parte de Corazón de daedra", "Pétalos de verdeamarga",
+  "Sales vacuas", "Azúcar lunar", "Flin"); the running prose around them
+  is ordinary lower case. The ingredient is "Pétalos de verdeamarga"
+  (ingred_bittergreen_petals_01 renamed in B09). "frasco" for flask
+  (flask.legacy), never "matraz".
+- **"El extraño"**: every copy of the prophecy (bk_a2_1_thestranger,
+  bk_a1_4_sharnsnotes, Nibani Maesa's lines in topic "el Extraño") reads
+  word for word the same, and a future "cuando" takes the subjunctive
+  ("Cuando la tierra se quiebre, y los cielos se vuelvan negros, / Y los
+  durmientes sirvan a las siete maldiciones"). "El extraño enfrenta muchas
+  piedras de toque" keeps the topic link.
+- **The Guild charters** (bk_charterFG, bk_charterMG): "Ley de Gremios"
+  for the Guilds Act, "coliseos" for arenas, "el potentado
+  Versidue-Shaie", title lines "Estatutos imperiales del Gremio de X",
+  "Normas y procedimientos", "Requisitos de ingreso", "Solicitudes de
+  ingreso", "provincia de Morrowind" lower case, magic schools lower case.
+- **"Las Siete Visiones"** is the name of bk_a2_1_sevenvisions and the
+  prophecy's title; the full heading "Las Siete Visiones de las siete
+  pruebas del Encarnado".
+- **"Breve historia de Morrowind"** (no "Una") is the book's name, title
+  line and how every citation names it, as "Breve historia del Imperio"
+  (terms/core short-history-of-morrowind.book).
+- **"Padre de las Conspiraciones"** for "Father of Plots"
+  (bk_darkestdarkness, DECISIONS 288).
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -649,8 +687,30 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_Yagrum's_Book** (185, B08): calq passive; first of the pair.
 - **bk_a1_1_packagedecoded** (190, B08): "Su Majestad", "caballero andante".
 
+### Run B09 (rows 193-216), done
+
+- **bk_a1_4_sharnsnotes** (193, B09): "Las siguientes son notas" gone;
+  "Las Siete Visiones de las siete pruebas del Encarnado"; "dan por hecho"
+  for assume; the three "honrar" of W01 kept; the Stranger verses as the
+  dialogue.
+- **bk_a2_1_sevenvisions** (195, B09): heading and quote "Las Siete
+  Visiones de las siete pruebas del Encarnado"; name "Las Siete Visiones";
+  the sixth trial as dialogue 15906308612994716580.
+- **bk_bartendersguide** (200) and **_01** (201, B09): one text; item lines
+  with record names.
+- **bk_charterMG** (203, B09): magic schools lower case.
+- **bk_clientlist** (204), **bk_contract_ralen** (205, B09): item lines
+  with record names.
+- **bk_corpsepreperation1_c** (206) and **_o** (207, B09): one text.
+- **bk_darkestdarkness** (210, B09): "Padre de las Conspiraciones".
+
 ### Later runs
 
+- **Found in run B09** (series above): **bk_wherewereyoudragonbroke**
+  (341, B15) writes the speaker label "Mannimarco, Dios de los Gusanos,
+  los Nigromantes:" with the capital; check it against the lower-case
+  "nigromantes" rule (bk_ArkayTheEnemy, variety-keep, has "los
+  Nigromantes" too, by hand).
 - **Found in run B07** (series above): **bk_varietiesoffaithintheempire**
   (338, B15): "reyes-dioses" -> "dioses-reyes" (DECISIONS 70; its
   god-king.legacy exception in terms/core goes when it is fixed).
@@ -664,30 +724,13 @@ flag; the classes are in Part 1. The English settles every item below.
   del juramento, y la maldición de la sangre"): both follow
   bk_BookOfDaedra's reviewed wording.
 - **Found in run B04** (series above): **bk_a1_4_sharnsnotes**
-  (193, B09): the calque "Las siguientes son notas" (Huleeya's notes now
-  open without it). **bk_darkestdarkness** (210, B09): "Padre de las
+  (193, done in B09): the calque "Las siguientes son notas" (Huleeya's notes now
+  open without it). **bk_darkestdarkness** (210, done in B09): "Padre de las
   Intrigas" -> "Padre de las Conspiraciones". **bookskill_long blade3**
   (376, B16): "rey Tsaesci", "serpientes Tsaesci" lower case.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
-- **bk_a1_4_sharnsnotes** (193, B09): "Siete Visiones de Siete Pruebas del
-  Encarnado" -> "de siete pruebas" (DECISIONS 264); calq "asumir que". The
-  three "honra" of W01 stay.
-- **bk_a2_1_sevenvisions** (195, B09): heading and the quote it opens with
-  -> "Las Siete Visiones de las siete pruebas del Encarnado"; the book's
-  name field -> "Las Siete Visiones" (the name is not in the unit: a
-  separate edit, with `just term` / lint for the title term). Its "Él honra
-  la sangre de la tribu no llorada" is quoted by dialogue
-  15906308612994716580: change them together if touched.
-- **bk_bartendersguide** (200) and **_01** (201, B09): copies that differ;
-  item lines (brief).
-- **bk_charterMG** (203, B09): "las grandes artes de la magia: Destrucción,
-  Alteración, Ilusión, y Misticismo" -> lower case schools.
-- **bk_clientlist** (204), **bk_contract_ralen** (205, B09): item lines
-  (brief).
-- **bk_corpsepreperation1_c** (206) and **_o** (207, B09): copies that
-  differ.
 - **bk_formygodsandemperor** (224, B10): magic schools; "serve and glorify
   the Nine Divines" keeps "glorificar" (W01).
 - **bk_great_houses** (234, B10): "tabernas y puestos de artesanía" for
