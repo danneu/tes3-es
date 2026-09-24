@@ -2600,3 +2600,23 @@ Consequences: STATUS B03; the STATUS book notes and the addendum's "Series
 set by run B03" list the volumes still to follow. Two term calls go to the
 owner: "the Heartland" ("el Área Central" kept in Heavy Armor2) and "the
 Hist" ("la Arboleda" kept in Axe3).
+
+## 285. "the Heartland" is "las Tierras Centrales" (2026-09-24)
+
+Context: books run B03 (Heavy Armor2, twice) and other books (Speechcraft3, reflectionsoncultworship, varietiesoffaith) name Cyrodiil's central region "the Heartland"; the Spanish had "el Área Central", which reads as an administrative zone.
+
+Decision: owner, 2026-09-24: "las Tierras Centrales", a region name with capitals, in books and dialogue alike.
+
+Rejected: "el Corazón de Cyrodiil" (longer, names the province each time); keeping "el Área Central".
+
+Consequences: every "Heartland" record is aligned; books outside the remaining plan are fixed in one sweep, those inside it by their run (the brief addendum says so).
+
+## 286. The Hist are "los Hist" (2026-09-24)
+
+Context: the Hist are the Argonians' sentient sacred trees, named as such in English. The Spanish renders them "la Arboleda" ("the Grove") in dialogue and books, and bk_annotatedanuad and bk_childrensanuad say "los Arboleda". Books run B03 kept "la Arboleda" in Axe3 pending this call.
+
+Decision: owner, 2026-09-24: "los Hist" (plural agreement, "el Hist" for one tree where the English means one), keeping the English name, as the English treats it as a proper name for these beings, not a place. Every "Arboleda" meaning the Hist is rewritten; a topic id that says "Arboleda" is renamed with rename_topic.py and its links checked.
+
+Rejected: "la Arboleda" (a translated name that turns the beings into a place).
+
+Consequences: dialogue, journals and every done book are swept now; remaining books follow the brief addendum.
