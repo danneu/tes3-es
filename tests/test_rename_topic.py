@@ -201,6 +201,10 @@ class RegistryMasterTests(unittest.TestCase):
         self.assertEqual(
             sorted(p.name for p in (plugin / '22_Dialogue').iterdir()),
             ['0001_plan.json'])
+        # The file keeps its name and its content: the id is still "plan".
+        records = json.loads((plugin / '22_Dialogue' / '0001_plan.json')
+                             .read_text(encoding='utf-8'))
+        self.assertEqual([r['id'] for r in records], ['plan'])
         self.assertIn('Tribunal\tTopic\tplan\tplan\t',
                       self.registry.read_text(encoding='utf-8'))
 

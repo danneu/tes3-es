@@ -16,9 +16,14 @@ MARKER = 'stub checks ran'
 def clean_env() -> dict[str, str]:
     """The environment without GIT_* (a hook runs with GIT_INDEX_FILE and
     GIT_DIR set, which would point the throwaway repo's git at this one)
-    and without SKIP_CHECKS."""
-    return {k: v for k, v in os.environ.items()
-            if not k.startswith('GIT_') and k != 'SKIP_CHECKS'}
+    and without SKIP_CHECKS. The user's global and system git config are
+    kept out too: a global core.quotePath=false would hide the fault the
+    test guards, and commit.gpgsign would stop the throwaway commits."""
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith('GIT_') and k != 'SKIP_CHECKS'}
+    env['GIT_CONFIG_GLOBAL'] = os.devnull
+    env['GIT_CONFIG_NOSYSTEM'] = '1'
+    return env
 
 
 def git(repo: Path, *args: str) -> None:
