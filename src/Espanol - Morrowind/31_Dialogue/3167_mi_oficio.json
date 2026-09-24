@@ -1521,12 +1521,12 @@
     "flags": "",
     "id": "16121119831397932765",
     "prev_id": "2068771892516342995",
-    "next_id": "20142100453154224194",
+    "next_id": "2038584011611703692",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1555,8 +1555,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "20142100453154224194",
+    "id": "2038584011611703692",
     "prev_id": "16121119831397932765",
+    "next_id": "20142100453154224194",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una esclava, sera. Sirvo a mi dueño y señor en lo que me manda. Limpio, preparo la comida, traigo y llevo, hago las compras y los mandados, y me encargo de otras labores demasiado pesadas o serviles para mi señor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Slave; prepared food, ingredients, garments, cash, fish"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20142100453154224194",
+    "prev_id": "2038584011611703692",
     "next_id": "2419671928032298766",
     "data": {
       "dialogue_type": "Topic",
