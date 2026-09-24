@@ -1638,3 +1638,23 @@ of a split).
 Consequences: twins 0 / 0 stale, speakerless 0, voice 440; an edit to one
 half is reported (a changed Male warrior line in a copy of aligned.tsv gives
 1 spoken group). Corrects 275's "about 70 rows". STATUS A152.
+
+## 284. make_book_units.sh survives a keep-listed last unit (2026-09-24)
+
+Context: run B03's extraction (plan rows 49-72) includes five 36 Lessons
+volumes, which are in variety-keep.txt and extract nothing. When such a
+unit is the last of the range, the script's `files=$(for u ...; do ls
+<chunk> 2>/dev/null; done)` ends with the failed `ls`, the substitution
+returns non-zero, and `set -e` stops the script before dedupe_units.py runs
+and before the chunk list is printed.
+
+Decision: the `ls` ends `|| true`, so a unit with no chunk contributes
+nothing and the script goes on; a range where every unit is keep-listed
+prints "no chunks: every unit in rows i..j is keep-listed" instead of an
+empty list entry. `set -e` stays for the steps that must stop the run.
+
+Rejected: dropping `set -e` (it guards prose-report and the extraction);
+filtering keep-listed units out of the plan range (the plan rows are the
+run's unit count and the keep-listed rows count toward it).
+
+Consequences: STATUS A156. Checked with rows 50-52 (Armorer3-5).

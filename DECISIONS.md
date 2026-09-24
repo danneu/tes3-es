@@ -2561,3 +2561,42 @@ leaving the Caldera line masculine because its link is nearly unreachable
 
 Consequences: STATUS A153, A154 and A155. Info order 0 pairs out of
 English order in the three topics; topic-graph 0/0/0, links 0, twins 0.
+
+## 283. Books run 03: the Great Sage, the potentado, 2920 datelines (2026-09-24)
+
+Context: run B03 (plan units 49-72, the first books run on the combined
+brief, DECISIONS 273) put several volumes of three series through parallel
+chunks, and their verified texts disagreed on terms the series shares.
+Three disputes and the series pass after the workflow.
+
+Decision: (1) "the Great Sage", the Feyfolken teacher (BookSkill_Enchant1,
+BookSkill_Conjuration1 and 2, bookskill_enchant5), is "el gran sabio". The
+English says Sage in all four books and he lectures his pupils Taksim and
+Vonguldak and never prophesies, so the inherited "el gran vidente" (a seer)
+was a meaning error, not a variant; bookskill_enchant5 changes when its unit
+comes up. (2) "the Potentate" Versidue-Shaie is an office and lower case,
+"el potentado Versidue-Shaie", under GUIDELINES Names (civil titles lower
+case even before a personal name, "el emperador Reman III" in the same
+book), not a byname standing for the name; BookSkill_Conjuration3 and
+BookSkill_Heavy Armor2 write it so, and the other books that capitalize it
+follow as their units come up. (3) The 2920 datelines read as Spanish
+dates, "10 de Caída de la Escarcha, 2920" (books brief, Calendar), not
+"Día 10 de"; the series line stays "2920, El último año de la Primera Era"
+as the eleven other volumes have it. (4) "Crimson Plague" in the books is
+"la plaga carmesí", lower case, as the Tribunal spell "Plaga carmesí" and
+its dialogue say it. (5) "Old Barbyn's Farm" (Conjuration3 and 4) is "la
+granja del viejo Barbyn": Old modifies Barbyn in the English pattern, and
+the farm is no cell or door (DECISIONS 236(4)). (6) BookSkill_Destruction5
+and BookSkill_Destruction5_open (identical English) carry one text
+(DECISIONS 143(5)), the Destruction5 verified text with five clauses of the
+_open one.
+
+Rejected: keeping "gran vidente" for series consistency (the four books are
+one series and the English settles it); "el Potentado" as a byname (every
+volume says "the Potentate Versidue-Shaie", the office before the name);
+"la Vieja Granja de Barbyn" (a coined place name the English does not need).
+
+Consequences: STATUS B03; the STATUS book notes and the addendum's "Series
+set by run B03" list the volumes still to follow. Two term calls go to the
+owner: "the Heartland" ("el Área Central" kept in Heavy Armor2) and "the
+Hist" ("la Arboleda" kept in Axe3).
