@@ -244,12 +244,12 @@
     "flags": "",
     "id": "25286185281740314077",
     "prev_id": "9201192863157724519",
-    "next_id": "",
+    "next_id": "4917644708489080822",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -260,6 +260,53 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Este esclavo no dice nada. ¿Estar a salvo? Guardar silencio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4917644708489080822",
+    "prev_id": "25286185281740314077",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera, Mina",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta esclava no dice nada. ¿Estar a salvo? Guardar silencio.",
     "filters": [
       {
         "index": 0,
