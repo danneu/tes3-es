@@ -2663,3 +2663,41 @@ Consequences: terms/core gains `hist.lore` and `heartland.place`, so lint
 enforces both; tables/proper-nouns.tsv gains "Hist" and "Tierras Centrales";
 the books brief addendum and combined brief state both rules for the
 remaining runs.
+
+## 288. Books run 04: Prince of Plots, tsaesci, the 2920 names (2026-09-24)
+
+Context: run B04 (plan units 73-96) put nine more 2920 volumes, both "Bone"
+volumes and the Aedra and Daedra pair through parallel chunks. The
+verifiers matched the reviewed siblings, but several names the English
+itself spells two ways, and one epithet the corpus renders two ways, need
+one form across books.
+
+Decision: (1) Boethiah's "Prince of Plots" is "Príncipe de las
+Conspiraciones" in every book (four records already say it; bk_ChangedOnes
+"Príncipe de las Intrigas" follows, and bk_darkestdarkness "Father of
+Plots" is "Padre de las Conspiraciones"). Its case follows DECISIONS 244:
+capitals where it stands for the name ("el llamado Príncipe de las
+Conspiraciones"), lower case in Restoration4's list of descriptive
+appositions ("Boethiah, príncipe de las conspiraciones; ... Mehrunes
+Dagon, príncipe del desastre"). (2) "Tsaesci" as a people is a race word
+and lower case ("los tsaesci de Akavir"; GUIDELINES Names), as Spear2 and
+Short Blade3 now write it; bk_AnnotatedAnuad, bk_ChildrensAnuad and
+bookskill_long blade3 follow as their units come up; the land Tsaesci
+keeps its capital. (3) A name the English misspells once in a series takes
+the series form: "Castillo Giovese" (Long Blade2 "Giovesse"), "Paso
+Dorsza" (Speechcraft3 "Dozsa"), "Welleg" (Restoration4 "Wellig"), "Rijja"
+(Mercantile3 "Raja"), "Gorkith" (Medium Armor2-3 alternate Gorkith and
+Gorklith; Gorkith is the form the narrator introduces). Short Blade3's
+datelines are Estrella Vespertina, the book's own month, although the
+English says Sun's Dusk. (4) bk_AedraAndDaedra and bk_Aedra_Tarer_Unique
+(identical English) carry one text, the bk_AedraAndDaedra one with the
+English's final break (DECISIONS 143(5)).
+
+Rejected: "Príncipe de las Intrigas" (one record against four); capitals
+for the epithet in a list of descriptive appositions (DECISIONS 244(1));
+"Tsaesci" capitalized as a people (a calque of the English capital, as
+"guardias rojos" and "kothringi" are lower case); the English's one-off
+spellings (they break the series for no reason the English gives).
+
+Consequences: STATUS B04; the addendum's "Series set by run B04" and its
+"Later runs" list the records still to follow.
