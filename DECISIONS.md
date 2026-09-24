@@ -2914,3 +2914,59 @@ Consequences: STATUS B07; the addendum's "Series set by run B07";
 terms/core: 2 stale god-king.legacy exceptions removed. The same
 exception for bk_varietiesoffaithintheempire stays until its unit (338,
 B15), which should say "dioses-reyes".
+
+## 294. Books run 08: the Real Barenziah title lines, the Ring of the Ancestors, the Hunt books, and title lines that are a different English heading (2026-09-24)
+
+Context: run B08 (plan units 169-192) reviewed bk_RealBarenziah5, the
+last volume of a series whose other four are queued for run B13, the two
+Nerevar books beside the Nerevar dialogue, and two books on Hircine's Hunt.
+Vol. V's writer made its title line repeat the name ("La auténtica
+Barenziah vol. V"), but vols. 1-4 still said "La auténtica Barenziah,
+parte N". bk_SaintNerevar's first paragraph has the same English as two
+Nerevar topic lines (166029005404325427, 13394287323155030344), which
+wrote "anillo de los antepasados" lower case where the books capitalize
+it. A third line, 1346229569436726904, has the English of the legend that
+bk_NerevarMoonandStar and bk_A1_7_HuleeyaInformant quote, and still said
+"Pueblo de la Casa" for "House People" (a B04 note). bk_Yagrum's_Book and
+bk_a1_1_elone_to_Balmora kept title lines that differ from their names.
+
+Decision: (1) All five Real Barenziah title lines repeat their names, "La
+auténtica Barenziah vol. I" .. "vol. V". The English line "The Real
+Barenziah, Part N" is the same title as the name "The Real Barenziah v N",
+so the brief's title rule applies as it did to the Biography volumes
+(DECISIONS 289(3)). Vols. 1-4 were changed by hand in this run (only the
+title line; vol. 1 and 4 are in variety-keep). (2) "Ring of the
+Ancestors" is "Anillo de los Antepasados", capitalized as the English
+capitalizes it, in books and dialogue. The two topic lines take the
+capitals, and 1346229569436726904 takes the books' wording word for word
+("la gente de las Casas", DECISIONS 293(5)). (3) The Hunt books agree:
+"la Caza", "la Caza Salvaje" (plural "Cazas Salvajes"), "Lanza de la
+amarga piedad", "la Piel del salvador"; the ritual roles keep their
+capitals (Cazador, Liebre, Presa Inocente) and "el maestro de la Caza" is
+an office. (4) When the English title line is a different heading from the
+English name, not the same title in another shape, the Spanish title line
+follows the English heading: bk_Yagrum's_Book "Artefactos tamriélicos"
+("Tamrielic Artifacts", name "Tamrielic Lore", "Sabiduría tamriélica"),
+which bk_Artifacts_Tamriel shares, and bk_a1_1_elone_to_Balmora "De Seyda
+Neen a Balmora por el camino" ("From Seyda Neen to Balmora by Road", name
+"Indicaciones de Elone a Balmora"). The brief's "the name wins" is for a
+title line that drifted from the name in translation. (5) Forms the
+verifiers confirmed for later books: "servidor" for a Telvanni retainer
+(DECISIONS 71; bk_RealNerevar's retainer.legacy exception removed);
+"Final de la Cosecha" for Harvest's End (IC11_shirt); "la Congerie" for
+the Congeries (bk_VagariesOfMagica); "Su Soberanísima Majestad",
+"caballero andante", "Orden Imperial de los Espadas" and the rank
+"novato" in Caius's package; "Banco Redoran", "Banco Telvanni" for the
+vaults; "resistir magicka" without the article (resist-magicka.spell).
+
+Rejected: "La auténtica Barenziah, parte N" kept in vols. 1-4 until their
+run (the series would show two title shapes until B13); vol. V back to
+"parte 5" (against the brief and DECISIONS 289(3)); "anillo de los
+antepasados" lower case (the English capitalizes a named ring, and three
+books already do); "Sabiduría tamriélica" as Yagrum's title line (a title
+the book's own heading does not say).
+
+Consequences: STATUS B08; the addendum's "Series set by run B08";
+terms/core: house-of-troubles.lore (DECISIONS 293), the bk_realnerevar
+retainer.legacy exception removed. bk_Artifacts_Tamriel (558, B24) copies
+bk_Yagrum's_Book's B08 text from "Cota de malla del señor" on.
