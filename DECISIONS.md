@@ -3060,3 +3060,88 @@ this entry lands). bk_wherewereyoudragonbroke (341, B15; the speaker
 label "Mannimarco, Dios de los Gusanos, los Nigromantes:") and
 bk_ArkayTheEnemy (variety-keep, by hand) still capitalize "Nigromantes":
 check each when it comes up.
+
+## 297. "los Grandes Cenagales": a scathe is an ashmire, a "cenagal" (2026-09-24)
+
+Context: run B10 (plan units 217-240) reviewed bk_guide_to_vvardenfell,
+whose Molag Amur section names "the worst part of Molag Amur, called the
+Great Scathes". The inherited Spanish said "las Grandes Brasas"; the
+verifier proposed "los Grandes Cenagales" and logged the dispute, since
+the guide describes Molag Amur by its lava pools and ash pavements. The
+word occurs elsewhere only in bk_poisonsong6, which defines it: "The
+ashmire appeared quite suddenly... It was a huge unnamed scathe", "Do you
+know a way around the scathe?", and the guards' bodies sink "beneath the
+ashmire". No term covers either word; the project's only rendering of
+ashmire is bk_poisonsong6's "cenagal de cenizas" (5 times), whose
+"scathe" lines said "ciénaga".
+
+Decision: a scathe is an ashmire, and takes the ashmire's noun:
+"cenagal". The Great Scathes are "los Grandes Cenagales"; bk_poisonsong6
+says "Era un enorme cenagal sin nombre" and "¿Saben de algún camino para
+rodear el cenagal?" (was "ciénaga", "evitar la ciénaga"), so one book
+defines the word the other uses as a name.
+
+Rejected: "las Grandes Brasas" (embers: a heat sense the English does not
+give the word, and no link to the ashmire the other book equates it
+with); "ciénaga" for the scathe beside "cenagal de cenizas" (two nouns for
+what the English says is one thing).
+
+Consequences: STATUS B10; the addendum's "Series set by run B10";
+bk_poisonsong6 (299, B13) keeps "cenagal" when its unit comes up.
+
+## 298. Books run 10: the guides as one series, retainers, "lord-hechicero", the Gwylim press and Galur Rithari's title line (2026-09-24)
+
+Context: run B10 reviewed the five guides (Ald'ruhn, Balmora, Sadrith
+Mora, Vivec, Vvardenfell) in parallel chunks, and their Spanish drifted
+in the headings and shared terms; the Vvardenfell guide repeats in its
+English sentences of the Vivec, Sadrith Mora and Balmora guides, and its
+writer had followed the dialogue twins of those paragraphs instead. The
+Vivec guide's verifier restored "servidores" for retainers and flagged
+the Redoran topic line that still said "vasallos". The Gwylim press
+appeared as "Editorial de la Universidad de Gwylim" in the run and as
+"la Universidad de Gwylim Press" in BookSkill_Athletics1.
+bk_galur_rithari's_papers' writer and verifier disagreed on its title
+line.
+
+Decision: (1) The guides share their headings and terms: "Servicios",
+"Figuras notables", "Transporte" ("Viajes y transporte" where the English
+says "Travel and Transportation"), "sede de distrito" for "district seat",
+"puerto de zancador de ciénagas", "por un módico precio" for "for a
+modest fee", "Puerta Sur", "Puerta Oeste". (2) Where the Vvardenfell
+guide repeats a city guide's English, it repeats its Spanish: "la
+población más grande", "todo un pueblo", "el Palacio de Vivec", "Los
+forasteros suelen limitarse al Cuartel Extranjero" (the English "Foreign
+Canton" is a slip for the Foreign Quarter the next paragraphs name),
+"alberga el Consejo Telvanni, aunque en realidad solo uno de los
+consejeros Telvanni vive en la ciudad", "una población isleña", "los
+servidores Telvanni". The dialogue twins keep "Cantón Extranjero" and
+"el palacio de Vivec": their wording is bound by the hyperlinks the
+English offers (DECISIONS 163), and a book has none. (3) Retainers are
+"servidores" (retainer.legacy, DECISIONS 71): the Vivec guide twice, and
+dialogue 16878356283055619 "parientes y servidores Redoran". (4)
+"lord-hechicero" is lower case mid-sentence (DECISIONS 46, rank words
+after a hyphen): the Vvardenfell guide and its 10 dialogue twins in
+topics Tel Fyr and Tel Aruhn. (5) The University of Gwylim Press is "la
+Editorial de la Universidad de Gwylim" (bk_frontierconquestaccommodat;
+BookSkill_Athletics1 by hand, a variety-keep record). (6)
+bk_galur_rithari's_papers keeps the title line "Escritos privados de
+Galur Rithari, Boyante Armiger", the English text's own heading, against
+the name "Escritos de Galur Rithari" (DECISIONS 294(4)). (7) Hetman
+Abelmawia is "Cacique Abelmawia" in bk_gnisiseggminepass, as the NPC and
+the topic. (8) bk_guide_to_balmora names the strider's real fourth stop
+("Ald'ruhn, Suran, Vivec y Seyda Neen"; the English repeats Ald'ruhn),
+as the caravaner's destinations and dialogue give it.
+
+Rejected: "Personajes destacados" beside "Figuras notables"; "sede del
+distrito de la Casa X" (reads as the district belonging to the House);
+"vasallos" for retainers; "Cantón Extranjero" in a book (a place that
+does not exist); the dialogue's "hogar del Consejo Telvanni" in the book
+(the calque the Sadrith verifier removed); "Universidad de Gwylim Press"
+(half-translated); cutting Galur Rithari's title line to the name (drops
+"privados" and "Boyante Armiger", which the English heading carries).
+
+Consequences: STATUS B10; the addendum's "Series set by run B10";
+terms/core: 5 stale exceptions removed (hide.legacy bk_firmament,
+magister.legacy bk_galerionthemystic, manor.legacy bk_graspingfortune,
+bk_great_houses, bk_guide_to_balmora). bk_widowdeed (342, B15) still
+signs "Hetman Abelmawia".
