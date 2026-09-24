@@ -56,6 +56,12 @@ COMMANDS: dict[str, list[str]] = {
     'spell': ['nix', 'develop', '-c', 'just', 'spell'],
     'variety': ['just', 'variety'],
     'topic-graph': ['just', '_topic-graph'],
+    # The declared hyperlink manifest (linkmap/README.md, TOOLING 301): every
+    # link of every spoken line declared in linkmap/links.tsv, and every topic
+    # the English makes learnable still learnable in Spanish. Beside
+    # topic-graph, not instead of it, until the keep files retire.
+    'linkmap': ['python3', 'linkmap/linkmap.py', 'check'],
+    'linkmap-learnable': ['python3', 'linkmap/linkmap.py', 'learnable'],
     'topics': ['just', '_topics'],
     'coverage': ['just', '_coverage'],
     'esm-reverts': ['just', '_esm-reverts', '--json'],
@@ -67,8 +73,11 @@ COMMANDS: dict[str, list[str]] = {
               'src/Espanol - Bloodmoon'],
 }
 
-STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts')
+STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts',
+                                       'linkmap', 'linkmap-learnable')
+LINKMAP_CHECKS: tuple[str, ...] = ('linkmap', 'linkmap-learnable')
 DIALOGUE_PATH = re.compile(r'^src/[^/]+/\d+_Dialogue/.*\.json$')
+SCRIPT_PATH = re.compile(r'^src/[^/]+/\d+_Script\.json$')
 SRC_TYPE_PATH = re.compile(r'^src/[^/]+/\d+_[^/]+\.json$')
 SOURCE_KEYS: tuple[str, ...] = ('version', 'id', 'parent', 'en', 'es')
 
@@ -134,6 +143,12 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bo
         if path == 'topics.tsv' or (check == 'topics' and path == RATCHET):
             return True
         if check == 'dupes' and path == 'dupes-keep.tsv':
+            return True
+        # Any dialogue text can gain or lose a link, and a script's AddTopic
+        # teaches a topic, so the manifest checks run on every such change.
+        if check in LINKMAP_CHECKS and (path.startswith('linkmap/')
+                                        or DIALOGUE_PATH.match(path)
+                                        or SCRIPT_PATH.match(path)):
             return True
         if check == 'esm-reverts' and SRC_TYPE_PATH.match(path) \
                 and not DIALOGUE_PATH.match(path):
@@ -237,6 +252,31 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return ({'missing': missing, 'stray': stray, 'stale': stale,
                  'tied': int(paired.group(1)), 'unpaired': int(paired.group(2))},
                 missing == 0 and stray == 0 and stale == 0)
+    if name == 'linkmap':
+        found = re.search(r'^linkmap: (\d+) unreachable, (\d+) undeclared, '
+                          r'(\d+) new-accident, (\d+) not-carried, (\d+) unnoted, '
+                          r'(\d+) stale \(\d+ rows\) -> .+$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('linkmap summary line not found')
+        keys = ('unreachable', 'undeclared', 'new_accident', 'not_carried',
+                'unnoted', 'stale')
+        counts = {key: int(found.group(n)) for n, key in enumerate(keys, 1)}
+        return counts, not any(counts.values())
+    if name == 'linkmap-learnable':
+        found = re.search(r'^linkmap-learnable: (\d+) ok, (\d+) accident-only, '
+                          r'(\d+) unpaired, (\d+) lost, (\d+) dead-addtopic '
+                          r'\(\d+ English-learnable topics\) -> .+$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('linkmap-learnable summary line not found')
+        counts = {key: int(found.group(n)) for n, key in
+                  enumerate(('ok', 'accident_only', 'unpaired', 'lost',
+                             'dead_addtopic'), 1)}
+        # accident-only is a warning (a topic taught only through links no
+        # row calls intentional); it is recorded, not required.
+        return counts, (counts['unpaired'] == 0 and counts['lost'] == 0
+                        and counts['dead_addtopic'] == 0)
     if name == 'variety':
         found = re.search(r'^variety: (\d+) hits in \d+ records '
                           r'\(\d+ records skipped\), (\d+) stale \(\d+ kept\) -> .+$',

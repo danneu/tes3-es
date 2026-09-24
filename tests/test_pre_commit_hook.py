@@ -78,5 +78,14 @@ class PreCommitHook(unittest.TestCase):
         self.assertNotIn(MARKER, out)
 
 
+    def test_the_link_manifest_runs_the_checks_and_its_readme_does_not(self) -> None:
+        self.stage('linkmap/links.tsv')
+        self.assertIn(MARKER, self.run_hook())
+        git(self.repo, 'reset', '-q')
+        (self.repo / 'linkmap' / 'links.tsv').unlink()
+        self.stage('linkmap/README.md')
+        self.assertIn('skipping the check set', self.run_hook())
+
+
 if __name__ == '__main__':
     unittest.main()

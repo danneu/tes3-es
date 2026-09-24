@@ -259,6 +259,29 @@ class ChecksTests(unittest.TestCase):
         self.assertFalse(checks.affects_structure('topics', [path], reader))
         self.assertFalse(checks.affects_structure('dupes', [path], reader))
 
+    def test_linkmap_checks_run_for_dialogue_prose_scripts_and_the_manifest(self) -> None:
+        """Any dialogue text can gain or lose a link and a script's AddTopic
+        teaches a topic, so prose that skips topics/dupes still runs them."""
+        empty: checks.BlobReader = lambda side, name: b'[]'
+        for name in ('linkmap', 'linkmap-learnable'):
+            for path in ('src/core/31_Dialogue/0001_topic.json',
+                         'src/core/08_Script.json', 'linkmap/links.tsv',
+                         'topics.tsv'):
+                self.assertTrue(checks.affects_structure(name, [path], empty), path)
+            self.assertFalse(checks.affects_structure(
+                name, ['src/core/16_Npc.json', 'scratch/x.md'], empty))
+
+    def test_linkmap_metrics_gate_problems_but_not_accident_only(self) -> None:
+        clean = ('linkmap: 0 unreachable, 0 undeclared, 0 new-accident, '
+                 '0 not-carried, 0 unnoted, 0 stale (9 rows) -> out.tsv')
+        self.assertTrue(checks.metrics('linkmap', '', clean)[1])
+        self.assertFalse(checks.metrics('linkmap', '', clean.replace('0 stale', '1 stale'))[1])
+        learn = ('linkmap-learnable: 5 ok, 2 accident-only, 0 unpaired, 0 lost, '
+                 '0 dead-addtopic (7 English-learnable topics) -> out.tsv')
+        self.assertTrue(checks.metrics('linkmap-learnable', '', learn)[1])
+        self.assertFalse(checks.metrics('linkmap-learnable', '',
+                                        learn.replace('0 lost', '1 lost'))[1])
+
     def test_blank_or_structural_dialogue_edits_fail_safe(self) -> None:
         path = 'src/core/31_Dialogue/0001_topic.json'
         before = json.dumps([{'type': 'DialogueInfo', 'id': '1',

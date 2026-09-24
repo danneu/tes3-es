@@ -1,10 +1,21 @@
 # linkmap: the hyperlink manifest
 
 `linkmap/` declares, line by line, which topic hyperlinks the Spanish dialogue
-is meant to make, and checks the tree against that declaration. It runs
-beside the `topic-graph` gate (TOOLING 167, 174) and replaces nothing yet:
-no existing script, keep file, justfile recipe, `checks.sh` step or hook
-reads it. The integration plan is at the end.
+is meant to make, and checks the tree against that declaration.
+
+**Status: live and required** (TOOLING 301). `scripts/pass6/checks.py` runs
+`linkmap` (`check`) and `linkmap-learnable` (`learnable`) beside
+`topic-graph`, and both must pass. The pre-commit hook runs them whenever
+a Dialogue file, a Script file, `topics.tsv` or `linkmap/` is staged.
+`topic-graph` and its two keep files stay until a later step retires them
+(the integration plan is at the end).
+
+## Maintaining links.tsv when you change dialogue
+
+Paste this into any prompt for an agent that edits dialogue or renames a
+topic:
+
+> After editing dialogue, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. After `scripts/rename_topic.py`, rewrite that topic's `link`/`accident` rows to the new id (the script does not touch links.tsv). Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
@@ -12,8 +23,9 @@ Files:
 |---|---|
 | `linkmap/linkmap.py` | the commands: `seed`, `check`, `learnable` |
 | `linkmap/links.tsv` | the manifest (sidecar data, never under `src/`) |
-| `linkmap/tests/test_linkmap.py` | behavioral fixture tests |
-| `linkmap/TOOLING-draft.md` | the TOOLING entry to append when this lands |
+| `linkmap/tests/test_linkmap.py` | behavioral fixture tests, also collected by `tests/test_linkmap_suite.py` |
+| `linkmap/TOOLING-draft.md`, `linkmap/DECISIONS-draft.md` | the entries 301 and 300 for the orchestrator to append |
+| `linkmap/ORCHESTRATOR-todo.md` | the justfile recipe and root README paragraph to add |
 
 ## Why
 
@@ -139,8 +151,10 @@ parses the English masters a second time to reach every English line and
 script.
 
 Tests: `python3 -m unittest discover -s linkmap/tests` (33 tests). The
-repo's own `python3 -m unittest discover -s tests` does not collect them,
-because nothing outside `linkmap/` was changed.
+repo's own `python3 -m unittest discover -s tests` collects them too,
+through the `load_tests` hook in `tests/test_linkmap_suite.py`, so the
+pre-commit hook runs them whenever `scripts/`, `tests/` or
+`linkmap/*.py` is staged.
 
 ### seed
 
@@ -360,7 +374,19 @@ After the first `seed` on the current tree:
   info's `AddTopic` grant is broken. English has 188 topics granted by
   AddTopic and the Spanish has 187; this is the one missing.
 
-## Integration plan (not implemented)
+**After the fixes of DECISIONS 300** (same day, after books runs B10 and
+B11): the drift check on the B10/B11 tree reported 0 problems, so no row
+changed for drift. The four learnable findings were fixed. Two topics were
+renamed (`centuriones araña` -> `centurión araña`, `encontrada muerta` ->
+`encontrado muerto`), nine lines were reworded, and the `AddTopic` literal
+was corrected. `links.tsv` gained 14 `link` rows and lost 11 `en-drop`
+rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
+2032 ok and 0 of every problem class.
+
+## Integration plan
+
+Step 1 of "the keep files retire" below is done (TOOLING 301). The rest
+is still a plan.
 
 **batch-extract.** Each DialogueInfo item gains a `links` object built from
 the manifest rows for (id, meta.topic), sibling rows included:
@@ -390,10 +416,10 @@ batch becomes an ordinary item that removes an accident.
 
 **The keep files retire into the sidecar.** Steps:
 
-1. Add `linkmap check` and `learnable` to `scripts/pass6/checks.py`
-   beside `topic-graph`, both required at 0 (after the owner rules on the
-   four learnable findings), with `links.tsv` in the hook's
-   structural-trigger list.
+1. Done: `linkmap` and `linkmap-learnable` in `scripts/pass6/checks.py`
+   beside `topic-graph`, both required. They are skippable in `--staged`
+   mode only when no Dialogue file, Script file, `topics.tsv`, `linkmap/`
+   path, `scripts/`, `tests/` or `justfile` is staged.
 2. Freeze `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`: new
    exceptions go only into `links.tsv`.
 3. Retire `topic-graph` as the gate. `check` is strictly stronger:
@@ -409,25 +435,11 @@ batch becomes an ordinary item that removes an accident.
 
 ## Open questions for the owner
 
-1. **The three lost topics** (`centuriones araña`, `fe verdadera`,
-   `encontrada muerta`). Each needs a topic-level fix: rename the topic to
-   a form the lines can carry, or add an AddTopic. The keep notes for
-   `centurion spider` and `found dead` already call for a rename.
-   Recommendation: rename the first two to forms the English-linking
-   lines can spell (the keep note for `centurion spider` says those lines
-   use the singular; `found dead` needs a reading of the Tribunal quest
-   first, since every subject in its lines is masculine). For `fe
-   verdadera`, the phrase has to reach a Topic, Greeting or Persuasion
-   line that a speaker who answers the topic can say, or an AddTopic has
-   to grant it. Rejected: another `*` keep rule, which is how these losses
-   stayed hidden.
-2. **The dead AddTopic** in 259416102111428375 (`escritor anónimo`,
-   Tribunal). Recommendation: change `AddTopic "locked door"` to
-   `AddTopic "puerta cerrada"`. It is a one-literal fix, and
-   `rename_topic.py` already rewrites AddTopic literals, so this one
-   predates it or was renamed in another plugin. Rejected: leaving it
-   because the topic is learnable elsewhere, since the grant is the quest's
-   intended path.
+1. Settled: the three lost topics and the dead AddTopic (DECISIONS 300).
+2. **`rename_topic.py` does not rewrite `links.tsv`.** After a rename,
+   `check` reports the old rows as stale and the new links as undeclared,
+   and the agent fixes them by hand. Recommendation: step 5 of the plan,
+   which lets the script rewrite the `topic` column of Spanish rows.
 3. **Seed heuristics on prose notes.** "same concept" in an ok note makes
    the link intentional (640 rows). "accident" in a keep note makes
    `en-accident`, otherwise `en-drop` (the 5 `*` rules land in `en-drop`).

@@ -34,16 +34,17 @@ fi
 
 # Everything the checks read: the source tree, the scripts and their tests,
 # the terminology store, the ini text, the root exception and ratchet files,
-# and the justfile that spells the commands.
+# the hyperlink manifest and its code (linkmap/), and the justfile that
+# spells the commands.
 checked=$(printf '%s\n' "$staged" | grep -E \
-    '^(src/|scripts/|terms/|ini/|tests/|justfile$|[^/]+\.(tsv|txt)$)' || true)
+    '^(src/|scripts/|terms/|ini/|tests/|linkmap/.*\.(py|tsv)$|justfile$|[^/]+\.(tsv|txt)$)' || true)
 
 if [ -z "$checked" ]; then
     echo "pre-commit: nothing the checks read is staged; skipping the check set"
     exit 0
 fi
 
-if printf '%s\n' "$checked" | grep -qE '^(scripts/|tests/)'; then
+if printf '%s\n' "$checked" | grep -qE '^(scripts/|tests/|linkmap/.*\.py$)'; then
     echo "pre-commit: python3 -m unittest discover -s tests"
     python3 -m unittest discover -s tests
 fi
