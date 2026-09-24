@@ -920,8 +920,9 @@ Señores y Señoras de la Inconsciencia	deity	1	phrase	Book:bk_vivec_murders	the
 #
 # ROADMAP pass 6, adversarial review of the rank run (commit fe1600b): phrases
 # the word-by-word rule lower-cased inside a proper name. Places are cell
-# names prose quotes, deities are epithets beside the ones above, and the two
-# person rows are Npc names whose epithet follows the name.
+# names prose quotes, deities are epithets beside the ones above, the saints
+# San Nerevar and San Veloth are persons (as San Delyn el Sabio), and the two
+# Npc person rows carry an epithet after the name.
 #
 Pabellón del Gobernador	place	30	phrase	Cell:Caldera, Pabellón del Gobernador	the Governor's Hall of Caldera, a named building, not a governor's pavilion
 Yurta del Ashkhan	place	7	phrase	Cell:Campamento Urshilaku, Yurta del Ashkhan	the ashkhan's yurt of each Ashlander camp, a cell name prose sends the player to
@@ -932,8 +933,8 @@ Señora de la Gracia	deity	2	phrase	DialogueInfo:30039437991726608	Almalexia's n
 Sotha Sil el Mago	deity	8	phrase	DialogueInfo:65849731318017552	"Sotha Sil the Magus", the god's epithet after his name, as in "Erur-Dan el Sabio"
 Almalexia la Guardiana	deity	8	phrase	DialogueInfo:23400124302873729725	"Blessed Almalexia the Warden", the goddess's byname (DECISIONS 244(2), 253), as "Sotha Sil el Mago"
 Vivec el Poeta	deity	8	phrase	DialogueInfo:16285227431144530493	"Lord Vivec the Poet", the god's byname, as "Sotha Sil el Mago"
-San Nerevar el Capitán	deity	7	phrase	DialogueInfo:2365823626664218951	"Saint Nerevar the Captain", the saint's byname, so a rank-word sweep keeps "el Capitán" (DECISIONS 244(2))
-San Veloth el Peregrino	deity	8	phrase	DialogueInfo:4282270025255243	"Saint Veloth the Pilgrim", the saint's byname (DECISIONS 244(2))
+San Nerevar el Capitán	person	7	phrase	DialogueInfo:2365823626664218951	"Saint Nerevar the Captain", the saint's byname, so a rank-word sweep keeps "el Capitán" (DECISIONS 244(2))
+San Veloth el Peregrino	person	8	phrase	DialogueInfo:4282270025255243	"Saint Veloth the Pilgrim", the saint's byname (DECISIONS 244(2))
 el Lord y el Mago	deity	1	phrase	Book:BookSkill_Block1	the ALMSIVI named by epithet, "la Madre, el Lord y el Mago"
 el Lord, y el Mago	deity	1	phrase	Book:bk_poisonsong5	the same triad, second spelling
 la Madre, y el Mago	deity	1	phrase	Book:bk_poisonsong2	the same triad, third spelling
