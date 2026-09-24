@@ -353,6 +353,38 @@ English changes.
 - **"Padre de las Conspiraciones"** for "Father of Plots"
   (bk_darkestdarkness, DECISIONS 288).
 
+### Series set by run B10 (draft DECISIONS 297, 298)
+
+- **The guides** (bk_guide_to_ald_ruhn, _balmora, _sadrithmora, _vivec,
+  _vvardenfell) are one series: headings "Servicios", "Figuras notables",
+  "Transporte" ("Viajes y transporte" where the English says "Travel and
+  Transportation"); "sede de distrito" for "district seat"; "puerto de
+  zancador de ciénagas"; "por un módico precio" for "for a modest fee";
+  "Puerta Sur", "Puerta Oeste"; "administrador(a)" for a guild steward;
+  "servidores" for retainers (retainer.legacy, never "vasallos"). Where
+  the Vvardenfell guide repeats a city guide's English, it repeats its
+  Spanish ("la población más grande", "alberga el Consejo Telvanni",
+  "Cuartel Extranjero" for the English slip "Foreign Canton", "el
+  Palacio de Vivec"). A book names the place; the dialogue twins keep
+  "Cantón Extranjero" and "el palacio de Vivec" because of their
+  hyperlinks (DECISIONS 163).
+- **A scathe is an ashmire**: "cenagal" ("cenagal de cenizas" for
+  ashmire); the Great Scathes of Molag Amur are "los Grandes Cenagales"
+  (not "Brasas"). bk_poisonsong6 says "un enorme cenagal sin nombre",
+  "rodear el cenagal".
+- **Rank words after a hyphen** are lower case mid-sentence:
+  "lord-hechicero", "lord-mago" (DECISIONS 46).
+- **"Editorial de la Universidad de Gwylim"** for the University of
+  Gwylim Press (bk_frontierconquestaccommodat, BookSkill_Athletics1).
+- **A title line fuller than the name keeps its words**:
+  bk_galur_rithari's_papers "Escritos privados de Galur Rithari, Boyante
+  Armiger" against the name "Escritos de Galur Rithari" (DECISIONS
+  294(4)).
+- **Hetman Abelmawia** is "Cacique Abelmawia" (the NPC name; topic
+  "cacique Abelmawia"), a signature capital included.
+- **Prefixes join in lower case**: "protocyrodílicos", "protonórdicos";
+  "nédicos" for Nedic.
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -444,8 +476,19 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_corpsepreperation1_c** (206) and **_o** (207, B09): one text.
 - **bk_darkestdarkness** (210, B09): "Padre de las Conspiraciones".
 
+### Run B10 (rows 217-240), done
+
+- **bk_formygodsandemperor** (224, B10): magic schools lower case;
+  "glorificar" kept (W01); "las Búsquedas del oráculo" (the topic).
+- **bk_great_houses** (234, B10): "tabernas y gremios de artesanos".
+- **bk_frontierconquestaccommodat** (227, B10): "suponer" for assume.
+
 ### Later runs
 
+- **Found in run B10** (series above): **bk_poisonsong6** (299, B13):
+  its scathe is already "cenagal" (changed in B10); keep "cenagal de
+  cenizas" and "cenagal". **bk_widowdeed** (342, B15): "Firma de Hetman
+  Abelmawia" -> "Cacique Abelmawia".
 - **Found in run B09** (series above): **bk_wherewereyoudragonbroke**
   (341, B15) writes the speaker label "Mannimarco, Dios de los Gusanos,
   los Nigromantes:" with the capital; check it against the lower-case
@@ -471,11 +514,6 @@ flag; the classes are in Part 1. The English settles every item below.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
-- **bk_formygodsandemperor** (224, B10): magic schools; "serve and glorify
-  the Nine Divines" keeps "glorificar" (W01).
-- **bk_great_houses** (234, B10): "tabernas y puestos de artesanía" for
-  "tradehouses and craft guilds": "tabernas" is right (DECISIONS 57); fix
-  the craft guilds ("gremios de artesanos").
 - **bk_letterfromllaalam** (257) and **bk_letterfromllaalam2** (258, B11):
   item lines (brief); the punctuation/accent twin alignment run A10
   skipped for them.
