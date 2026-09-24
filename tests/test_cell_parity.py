@@ -76,6 +76,15 @@ def spanish(names: dict[str, str], extra: list[Record] | None = None) -> list[Re
     return out + (extra or [])
 
 
+def ambiguous() -> list[Record]:
+    """english() with a second "roots" info of the same shape as info 10:
+    the fallback cannot tell which one the Spanish info 99 translates, so it
+    stays on the value pass."""
+    out = english()
+    at = next(i for i, r in enumerate(out) if r.get('id') == '10')
+    return out[:at + 1] + [info('12', cell='Raven Rock, Mine')] + out[at + 1:]
+
+
 BROKEN = {'Raven Rock, Mine': 'Roca del Cuervo, Mina',
           'Raven Rock, Mine Entrance': 'Roca del Cuervo, Entrada a la Mina',
           'Raven Rock, Abandoned Mine Shaft': 'Roca del Cuervo, Mina abandonada'}
@@ -172,9 +181,43 @@ class CellParityTest(unittest.TestCase):
                           "its English record", out)
             self.assertIn('cell-parity: 1 problems', out)
 
-    def test_a_filter_that_lost_and_gained_cells_is_found_without_ids(self) -> None:
-        # The Spanish info has an id no English info has: still compared.
+    def test_a_reided_info_is_compared_with_the_english_its_shape_pairs(self) -> None:
+        # The Spanish info 99 has an id no English info has; the fallback
+        # pairs it with "roots" 10 by its cell-blind shape.
         code, out = self.run_gate(english(), spanish(BROKEN, OVERRIDE))
+        self.assertEqual(code, 1)
+        self.assertIn("cell-parity: record 'DialogueInfo 99': covers other cells than its "
+                      "English record", out)
+        self.assertIn("  english 'Raven Rock, Mine' is spanish 'Roca del Cuervo, Mina'\n"
+                      "    LOST   Roca del Cuervo, Entrada a la Mina\n"
+                      "    GAINED Roca del Cuervo, Mina abandonada", out)
+        self.assertIn('cell-parity: 2 problems, 0 stale (0 kept)', out)
+
+    def test_swapped_reided_infos_are_found_where_the_cell_names_agree(self) -> None:
+        # The upstream translation re-created both infos under new ids and
+        # swapped their cells, which keep their English names: pairing by
+        # info_sig would follow each value to the English that has it.
+        places = [exterior('Ald Velothi', 5), exterior('Gnaar Mok', 6)]
+        en = english() + places + [topic('rumors'), info('60', cell='Ald Velothi'),
+                                   info('61', cell='Gnaar Mok')]
+        for swap in (False, True):
+            cells = ['Gnaar Mok', 'Ald Velothi'] if swap else ['Ald Velothi', 'Gnaar Mok']
+            es = spanish(FIXED, OVERRIDE + places + [
+                {'type': 'Dialogue', 'flags': 'DELETED', 'id': 'rumors'}, topic('rumores'),
+                info('70', cell=cells[0]), info('71', cell=cells[1])])
+            code, out = self.run_gate(en, es)
+            if not swap:
+                self.assertEqual(code, 0, out)
+                continue
+            self.assertEqual(code, 1)
+            self.assertIn("cell-parity: record 'DialogueInfo 70'", out)
+            self.assertIn("  english 'Ald Velothi' is spanish 'Gnaar Mok'", out)
+            self.assertIn("cell-parity: record 'DialogueInfo 71'", out)
+            self.assertIn('cell-parity: 2 problems, 0 stale (0 kept)', out)
+
+    def test_a_filter_that_lost_and_gained_cells_is_found_without_ids(self) -> None:
+        # The Spanish info pairs with no English info: still compared by value.
+        code, out = self.run_gate(ambiguous(), spanish(BROKEN, OVERRIDE))
         self.assertEqual(code, 1)
         self.assertIn("cell-parity: spanish 'Roca del Cuervo, Mina': covers what no "
                       "English value covers; nearest 'Raven Rock, Mine'", out)
@@ -231,10 +274,10 @@ class CellParityTest(unittest.TestCase):
         keep = ('spanish\tRoca del Cuervo, Mina\ttest\n'
                 'english\tRaven Rock, Mine\ttest\n'
                 'record\tScript Running\ttest\n')
-        code, out = self.run_gate(english(), spanish(BROKEN, OVERRIDE), keep)
+        code, out = self.run_gate(ambiguous(), spanish(BROKEN, OVERRIDE), keep)
         self.assertEqual(code, 0, out)
         self.assertIn('cell-parity: 0 problems, 0 stale (3 kept)', out)
-        code, out = self.run_gate(english(), spanish(FIXED, OVERRIDE), keep)
+        code, out = self.run_gate(ambiguous(), spanish(FIXED, OVERRIDE), keep)
         self.assertEqual(code, 1)
         self.assertIn('cell-parity: 0 problems, 3 stale (3 kept)', out)
 
@@ -271,9 +314,10 @@ class CellParityTest(unittest.TestCase):
                                         topic('ruinas'), info('21', script='ShowMap "Mzahnch"')])
         code, out = self.run_gate(en, es)
         self.assertEqual(code, 1)
-        self.assertIn("cell-parity: english 'ShowMap Mzahnch': no Spanish value covers "
-                      "what it covers", out)
-        self.assertIn('  LOST   Ruinas de Mzahnch', out)
+        # The re-ided "ruinas" 21 pairs with "ruins" 20 by its shape.
+        self.assertIn("cell-parity: record 'DialogueInfo 21'", out)
+        self.assertIn("  english 'ShowMap Mzahnch' has no Spanish counterpart\n"
+                      "    LOST   Ruinas de Mzahnch", out)
 
     def test_an_exterior_whose_spanish_name_is_emptied_is_lost_to_showmap(self) -> None:
         emptied = {'type': 'Cell', 'flags': '', 'name': '', 'region': 'Costa',

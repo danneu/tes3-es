@@ -15,11 +15,14 @@ covers (DECISIONS 239, 242).
 Records are compared one to one where the pairing is unambiguous, and by
 value where it is not. rename_topic.py rewrites a topic's Dialogue id and
 leaves its infos' ids alone, so an info of a renamed topic pairs with its
-English by the English topic topics.tsv names and the same id; the infos of
-a merged or split topic, which topics.tsv pairs with several partners in one
-master, the Spanish infos whose ids no English info has (the upstream
-translation re-created some infos under new ids), and their English
-counterparts are compared by value.
+English by the English topic topics.tsv names and the same id. A Spanish
+info whose id no English info has (the upstream translation re-created some
+infos under new ids) pairs with the English info align.dialogue_fallback
+gives it by the cell-blind `entry_shape` alone (refit_keys). What is left,
+the infos of a merged or split topic, which topics.tsv pairs with several
+partners in one master, a re-created info whose shape group is ambiguous,
+and their English counterparts, is compared by value. A Spanish file's
+master is its --src directory's ("Espanol - X").
 
 Cells are paired English -> Spanish from the tree itself: an exterior by its
 grid; an interior by its own name when the Spanish plugins keep it, else by
@@ -34,8 +37,8 @@ a name, so a Spanish override that empties it loses the cell.
 With cover(V), the Spanish names of the English cells an English value V
 covers, four findings:
 
-  record    a live Spanish Script, or an info whose (topic, id) the English
-            has, whose values' cells, as a multiset per role (speaker_cell,
+  record    a live Spanish Script, or an info paired with an English info as
+            above, whose values' cells, as a multiset per role (speaker_cell,
             Cell or NotCell filter, GetPCCell, ShowMap), differ from the
             cover(V) of its English record's values: a value swapped for a
             sibling value, or moved to another role, is caught here, which
@@ -330,13 +333,60 @@ def topic_map(registry: topics.Registry) -> TopicMap:
     return out
 
 
+def refit_keys(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
+               registry: topics.Registry | None,
+               file_master: dict[str, str] | None) -> dict[int, RecKey]:
+    """id(Spanish info) -> the key of the English info it translates, for the
+    Spanish infos whose ids no English info has (the upstream translation
+    re-created them under new ids).
+
+    The pairing is align.dialogue_fallback's: the topics as pair_topics pairs
+    them (topics.tsv first), and inside a paired topic the entries by
+    `entry_shape` alone, in record order where both sides hold as many of a
+    shape (shape_only). The signature groups are skipped on purpose: their
+    `info_sig` carries speaker_cell, so where a cell name is the same in both
+    languages they would pair a swapped info with the English whose value it
+    took, and the swap would pass.
+    """
+    en_files = list(masters.items())
+    es_files = list(corpus.items())
+    _en, en_topics, _en_in = align.scan(recs for _p, recs in en_files)
+    _es, es_topics, _es_in = align.scan(recs for _p, recs in es_files)
+    fallback, _spare, paired = align.dialogue_fallback(
+        en_topics, es_topics, scoped=True,
+        en_meta=align.topic_meta(en_files),
+        es_meta=align.topic_meta(es_files, lambda p: master_of(p, file_master)),
+        registry=registry, shape_only=True)
+    en_ids = {str(rec.get("id", "")).lower() for recs in masters.values() for rec in recs
+              if rec.get("type") == "DialogueInfo"}
+    out: dict[int, RecKey] = {}
+    n = -1
+    for _path, records in es_files:
+        here: int | None = None   # scan does not carry a topic across files
+        for rec in records:
+            t = rec.get("type")
+            if t == "Dialogue":
+                n += 1
+                here = n
+                continue
+            rid = str(rec.get("id", "")).lower()
+            if t != "DialogueInfo" or here is None or rid in en_ids:
+                continue
+            en_id = fallback.get((here, rid))
+            if en_id is not None and here in paired:
+                out[id(rec)] = ("DialogueInfo", en_topics[paired[here]][0].lower(), en_id)
+    return out
+
+
 def keyed(corpus: dict[str, list[Record]],
           renamed: TopicMap | None = None,
-          file_master: dict[str, str] | None = None) -> dict[RecKey, tuple[str, Record]]:
+          file_master: dict[str, str] | None = None,
+          refit: dict[int, RecKey] | None = None) -> dict[RecKey, tuple[str, Record]]:
     """The last record of each key in load order, with its path. An info
     under a Topic that `renamed` (topic_map) names for the file's master
     (`file_master`, from the --src directory name; else align.master_of)
-    is keyed by the English topic."""
+    is keyed by the English topic; an info `refit` (refit_keys) names, by
+    the English info it translates."""
     out: dict[RecKey, tuple[str, Record]] = {}
     for path, records in corpus.items():
         topic = ""
@@ -346,7 +396,7 @@ def keyed(corpus: dict[str, list[Record]],
                 topic = str(rec.get("id", "")).lower()
                 if renamed and rec.get("dialogue_type") == topics.TOPIC:
                     topic = renamed.get((master, topic), topic)
-            key = record_key(rec, topic)
+            key = (refit or {}).get(id(rec)) or record_key(rec, topic)
             if key is not None:
                 out[key] = (path, rec)
     return out
@@ -411,14 +461,17 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
 
     # Records that pair by key: a Spanish live Script or info whose English
     # record of the same key it replaces, an info of a renamed topic by the
-    # English topic (topic_map). They are compared one to one; the rest (the
-    # infos of merged or split topics, Spanish-only records) only by value.
+    # English topic (topic_map), a re-created info by the English info its
+    # shape pairs it with (refit_keys). They are compared one to one; the
+    # rest (the infos of merged or split topics, ambiguous shapes,
+    # Spanish-only records) only by value.
     replaced_ids = {id(rec) for recs in replaced.values() for rec in recs}
     en_keyed = {key: (path, rec) for key, (path, rec) in keyed(masters).items()
                 if id(rec) in replaced_ids}
     renamed = topic_map(registry) if registry is not None else {}
+    refit = refit_keys(masters, corpus, registry, file_master)
     es_keyed = {key: (path, rec) for key, (path, rec)
-                in keyed(corpus, renamed, file_master).items()
+                in keyed(corpus, renamed, file_master, refit).items()
                 if not cell_refs.deleted(rec)}
     paired = sorted(set(en_keyed) & set(es_keyed))
     en_paired = {id(en_keyed[k][1]) for k in paired}

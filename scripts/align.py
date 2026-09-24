@@ -804,10 +804,18 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
                       scoped: bool = False,
                       en_meta: list[TopicMeta] | None = None,
                       es_meta: list[TopicMeta] | None = None,
-                      registry: Registry | None = None) -> tuple[
+                      registry: Registry | None = None,
+                      shape_only: bool = False) -> tuple[
                           dict[str | tuple[int, str], str], Spare, dict[int, int]]:
     """({Spanish entry id: English entry id}, {Spanish topic: [(id, speaker)]},
     {Spanish topic index: English topic index}).
+
+    `shape_only` skips the signature groups and pairs entries by
+    `entry_shape` alone (it needs the metas): `info_sig` carries
+    `speaker_cell`, so where a cell name is the same in both languages a
+    signature group follows a value swapped between two entries, and a
+    caller comparing the cells themselves (cell_parity.py) must not pair by
+    them.
 
     The second value holds the English entries of a paired topic that no
     Spanish entry claimed, so ctx.py can offer them as candidates where the
@@ -834,7 +842,7 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
                 want[s].append(iid)
         taken = set()
         matched: set[str] = set()
-        for s, ids in want.items():
+        for s, ids in ({} if shape_only else want).items():
             cand = free.get(s, [])
             if len(cand) != len(ids):
                 continue  # not a clean one-to-one group: leave it unmatched
