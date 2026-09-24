@@ -1,8 +1,11 @@
 """Same-speaker twin drift: which groups count and which are deliberate."""
+import contextlib
+import io
 import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import twin_drift  # noqa: E402
@@ -75,6 +78,52 @@ class TwinDriftTests(unittest.TestCase):
             row("2", "Where is it?", "¿Donde está?"),
         ], {"1": "x", "2": "x"})
         self.assertEqual(len(found), 1)
+
+
+KEEP_HEADER = "# kind\twho\ten\tnote\n"
+
+
+class KeepTests(unittest.TestCase):
+    """twins-keep.tsv excuses a group that differs on purpose; a row that
+    excuses nothing is stale and fails the run."""
+
+    def run_main(self, keep_rows: str) -> tuple[int, str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            aligned = os.path.join(tmp, "aligned.tsv")
+            with open(aligned, "w", encoding="utf-8") as f:
+                f.write(HEADER
+                        + row("1", "With this Belt, you are done.", "Con este cinto terminaste.")
+                        + row("2", "With this Belt, you are done.", "Con estos zapatos terminaste."))
+            keep = os.path.join(tmp, "keep.tsv")
+            with open(keep, "w", encoding="utf-8") as f:
+                f.write(KEEP_HEADER + keep_rows)
+            err = io.StringIO()
+            with patch.object(twin_drift, "speakers", lambda _src: {"1": "eno", "2": "eno"}), \
+                    patch.object(twin_drift, "voice_topics", lambda _src: set()), \
+                    contextlib.redirect_stderr(err):
+                code = twin_drift.main(["twin_drift.py", aligned, tmp,
+                                        "--out", os.path.join(tmp, "out.tsv"),
+                                        "--keep", keep])
+        return code, err.getvalue()
+
+    def test_a_kept_group_is_not_counted(self) -> None:
+        code, err = self.run_main(
+            "speaker\tEno\tWith this Belt, you are done.\tthe real item\n")
+        self.assertEqual(code, 0)
+        self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (1 kept)", err)
+
+    def test_without_the_row_the_group_counts(self) -> None:
+        code, err = self.run_main("")
+        self.assertEqual(code, 0)
+        self.assertIn("twin-drift: 1 groups, 2 records, 0 stale (0 kept)", err)
+
+    def test_a_row_that_excuses_nothing_is_stale(self) -> None:
+        code, err = self.run_main(
+            "speaker\teno\tWith this Belt, you are done.\tthe real item\n"
+            "speaker\tvedam\tOnce our business is concluded.\tno longer differs\n")
+        self.assertEqual(code, 1)
+        self.assertIn("twin-drift: stale keep.tsv:3 speaker vedam", err)
+        self.assertIn("twin-drift: 0 groups, 0 records, 1 stale (1 kept)", err)
 
 
 if __name__ == "__main__":

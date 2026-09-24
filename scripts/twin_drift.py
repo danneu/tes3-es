@@ -3,13 +3,14 @@
 
 Usage:
     twin_drift.py <aligned.tsv> <src_dir>... [--out tmp/twin-drift.tsv]
+                  [--keep twins-keep.tsv]
 
 A group is one speaker id and one English text (DialogueInfo `text`, after
 stripping surrounding whitespace) whose Spanish twins do not all read the
 same. A player who repeats the choice or reloads hears both, and the
 conventions rule is that identical English and filters get identical
-Spanish. The count is a ratchet metric in `ratchet.tsv` (it may only fall),
-not a gate yet; the audit that found it is
+Spanish. The count is a ratchet metric in `ratchet.tsv`, held at 0 since
+the sweep (DECISIONS 258); the audit that found it is
 scratch/2026-09-23-cleanup-audit.md, classes 1-2.
 
 The speaker is the DialogueInfo's `speaker_id` in the Spanish plugins (the
@@ -29,11 +30,18 @@ audit's classification:
     filter rather than a choice of wording. Only o/a endings are stems, so
     tú against usted ("continúa"/"continúe") still counts.
 
+A group that differs on purpose, where each copy must say something the
+other must not (DECISIONS 258: an item word, a topic id only one plugin
+has), is excused by a row of twins-keep.tsv (kind, who, en, note; kind
+"speaker", who the speaker id, en the English line). A row that excuses no
+group is stale, as in every exception file of the tree (keeps.py).
+
 Output (TSV, --out): speaker, en, variants (" || "-joined), ids.
 Summary on stderr, so the check runner can ratchet it:
-    twin-drift: N groups, M records -> <out>
+    twin-drift: N groups, M records, S stale (K kept) -> <out>
 
-Exit code is always 0; the count is the report.
+K counts the groups a keep row excused. The exit code is 1 when a keep row
+is stale, else 0; the group count is the report.
 """
 
 from __future__ import annotations
@@ -47,10 +55,14 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
+import keeps  # noqa: E402
 from aligned import read_aligned  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_OUT = os.path.join(HERE, "tmp", "twin-drift.tsv")
+DEF_KEEP = os.path.join(HERE, "twins-keep.tsv")
+KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "note")
+KINDS: tuple[str, ...] = ("speaker",)
 
 GENDER_WORDS = {"el", "la", "lo", "los", "las", "un", "una", "del", "al"}
 
@@ -149,14 +161,39 @@ def groups(aligned: str, who: dict[str, str],
     return found
 
 
+def read_keep(path: str) -> keeps.Keeps:
+    return keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS})
+
+
+def excuse(found: list[Group], kind: str, keep: keeps.Keeps,
+           used: set[keeps.Key]) -> tuple[list[Group], int]:
+    """The groups no keep row excuses, and how many were excused; the rows
+    that excused one are added to `used`."""
+    left: list[Group] = []
+    kept = 0
+    for group in found:
+        hit = keep.match((kind, group[0].lower(), group[1].lower()))
+        if hit is None:
+            left.append(group)
+        else:
+            used.add(hit)
+            kept += 1
+    return left, kept
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("aligned")
     parser.add_argument("src", nargs="+")
     parser.add_argument("--out", default=DEF_OUT)
+    parser.add_argument("--keep", default=DEF_KEEP,
+                        help="groups that differ on purpose (kind, who, en, note)")
     args = parser.parse_args(argv[1:])
-    found = groups(args.aligned, speakers(args.src), voice_topics(args.src))
+    keep = read_keep(args.keep)
+    used: set[keeps.Key] = set()
+    found, kept = excuse(groups(args.aligned, speakers(args.src), voice_topics(args.src)),
+                         "speaker", keep, used)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         f.write("speaker\ten\tvariants\tids\n")
@@ -165,9 +202,12 @@ def main(argv: list[str]) -> int:
                                " ".join(i for ids in variants.values()
                                         for i in ids)]) + "\n")
     records = sum(len(ids) for _s, _e, v in found for ids in v.values())
-    print(f"twin-drift: {len(found)} groups, {records} records -> {args.out}",
-          file=sys.stderr)
-    return 0
+    stale = keep.stale(used)
+    for row in stale:
+        print(row.stale_line("twin-drift"), file=sys.stderr)
+    print(f"twin-drift: {len(found)} groups, {records} records, "
+          f"{keeps.summary(len(stale), kept)} -> {args.out}", file=sys.stderr)
+    return 1 if stale else 0
 
 
 if __name__ == "__main__":

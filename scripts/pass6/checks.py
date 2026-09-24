@@ -61,7 +61,7 @@ COMMANDS: dict[str, list[str]] = {
     'esm-reverts': ['just', '_esm-reverts', '--json'],
     'dupes': ['just', '_dupes'],
     # One speaker saying one English line two ways (scripts/twin_drift.py);
-    # ratcheted in ratchet.tsv, not yet a gate.
+    # ratcheted in ratchet.tsv at 0, deliberate groups in twins-keep.tsv.
     'twins': ['python3', 'scripts/twin_drift.py', 'tmp/aligned.tsv',
               'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
               'src/Espanol - Bloodmoon'],
@@ -290,13 +290,15 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return ({'lines': lines, 'topics': topics, 'stale': stale},
                 lines == 0 and topics == 0 and stale == 0)
     if name == 'twins':
-        # Recorded, not required: ratchet.tsv holds the count down until
-        # the drift groups are swept and it becomes a gate at 0.
-        found = re.search(r'^twin-drift: (\d+) groups, \d+ records -> .+$',
-                          stdout + '\n' + stderr, re.MULTILINE)
+        # The group count is held by ratchet.tsv (at 0 since the sweep,
+        # DECISIONS 258); a stale row of twins-keep.tsv fails here, as in
+        # every exception file.
+        found = re.search(r'^twin-drift: (\d+) groups, \d+ records, (\d+) stale '
+                          r'\(\d+ kept\) -> .+$', stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
             raise ValueError('twin-drift summary line not found')
-        return {'groups': int(found.group(1))}, True
+        stale = int(found.group(2))
+        return {'groups': int(found.group(1)), 'stale': stale}, stale == 0
     if name == 'esm-reverts':
         report = json.loads(stdout)
         reverts = report['reverts']
