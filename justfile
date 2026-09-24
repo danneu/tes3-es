@@ -208,6 +208,16 @@ _topic-graph:
              "{{tmp}}/en/Bloodmoon.json" \
         --out "{{tmp}}/topic-graph.tsv"
 
+# The declared hyperlink manifest (linkmap/links.tsv, TOOLING 301): every link
+# of every spoken line declared, every English-learnable topic still learnable.
+# Must report 0 problems and 0 lost/unpaired/dead-addtopic
+linkmap: align
+    just _linkmap
+
+_linkmap:
+    python3 linkmap/linkmap.py check
+    python3 linkmap/linkmap.py learnable
+
 # The committed English<->Spanish topic pairing (topics.tsv); must report 0 problems
 topics: align
     just _topics
