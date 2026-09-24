@@ -218,6 +218,29 @@ English changes.
 - **"Earth Bones"** is "Huesos de la Tierra"; bk_AedraAndDaedra and
   bk_Aedra_Tarer_Unique carry one text.
 
+### Series set by run B05 (draft DECISIONS 289)
+
+- **Stormcrown** (the Nords' name for Hjalti, glossing "Talos") is
+  "Corona de Tormenta": bk_ArcturianHeresy "Talos, o Corona de Tormenta",
+  the dialogue "Talos Corona de Tormenta" (Botas del apóstol, Morrowind
+  and Tribunal). Never "Trueno-de-Tormenta", "Cúspide de Tormenta" or the
+  English word.
+- **Straw** (Barenziah's stable boy) and **Darkmoor** (Count Sven's
+  county in Skyrim) stay in English in the Biography and the Real
+  Barenziah books alike; never "Popote" (a drinking straw in Mexico) or
+  "Páramo Oscuro".
+- **Biography of Queen Barenziah**: each volume's title line repeats its
+  name ("Biografía de Barenziah vol. I", "vol. II", "vol. III"); the
+  byline is "por Stern Gamboge, Escriba imperial".
+- **Ajira's reports**: both headings read "Informe de Ajira para ascender
+  a oficial" ("Journeyman Report").
+- **Beram's journals**: "rumblings" is "retumbos", the bugs are
+  "sabandijas", the signature "capataz".
+- **bk_ArcturianHeresy** set: "el Rey Sombrío", "Ysmir Hacedor de Reyes"
+  (Kingmaker), "el Viento Gris", "el Gran Hrothgar" (as
+  bk_fivesongsofkingwulfharth), "el Antiguo Consejo" (Elder Council, as
+  the Brief History volumes).
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -257,10 +280,24 @@ flag; the classes are in Part 1. The English settles every item below.
   copies that differ; one text.
 - **bk_affairsofwizards** (96, B04): calq "asumir que".
 
+### Run B05 (rows 97-120), done
+
+- **bk_AnnotatedAnuad** (101, B05): "los tsaesci de Akavir" lower case.
+- **bk_BiographyBarenziah3** (114, B05): "la Restauración" (historical)
+  keeps its capital; calq passive.
+
 ### Later runs
 
-- **Found in run B04** (series above): **bk_AnnotatedAnuad** (101, B05) and
-  **bk_ChildrensAnuad** (141, B06): "los Tsaesci de Akavir" -> "tsaesci".
+- **Found in run B05** (series above): **bk_ChildrensAnuad** (141, B06)
+  has bk_AnnotatedAnuad's English (one trailing \r\n more) and takes its
+  B05 text. **bk_realbarenziah5** (171, B08), **bk_realbarenziah2-4**
+  (305-307, B13): keep Straw and Darkmoor in English. **bk_onoblivion**
+  (289, B13) "el Padre de los Hombres-bestia" and **bk_truenatureoforcs**
+  (333, B14), which quotes Malacath's line of bk_BookOfDaedra ("el voto
+  del juramento, y la maldición de la sangre"): both follow
+  bk_BookOfDaedra's reviewed wording.
+- **Found in run B04** (series above): **bk_ChildrensAnuad** (141, B06):
+  "los Tsaesci de Akavir" -> "tsaesci".
   **bk_ChangedOnes** (139, B06): "Príncipe de las Intrigas" -> "Príncipe
   de las Conspiraciones". **bk_NerevarMoonandStar** (161, B07): "Casa del
   Pueblo" for "House People" -> "la gente de las Casas" (as
@@ -272,8 +309,6 @@ flag; the classes are in Part 1. The English settles every item below.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
-- **bk_BiographyBarenziah3** (114, B05): "la Restauración" (historical)
-  keeps its capital; calq passive.
 - **bk_briefhistoryempire2** (125) and **_oh** (126, B06): copies that
   differ; calq passive.
 - **bk_briefhistoryempire4** (129, B06; its _oh is row 130): "habían

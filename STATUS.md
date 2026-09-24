@@ -19,7 +19,7 @@ dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
 for players. What remains in the required queue is the books. They
 resumed on 2026-09-24 with run B03 (DECISIONS 273: the book queue under
-Remaining units is folded into the runs); B04 followed the same day. The brief is
+Remaining units is folded into the runs); B04 and B05 followed the same day. The brief is
 `scratch/20260924-books-brief-combined.md`, the books brief
 `scratch/20260909-books-brief.md` with the 2026-09-24 addendum
 `scratch/20260924-books-brief-addendum.md` (rules decided since 2026-09-10
@@ -27,7 +27,7 @@ and the queued fixes by book and run); the workflow's `brief` argument
 points at the combined file. Book units are one whole record each, 24 per
 run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh 97 120  # extract the 97th..120th book units of the plan
+    sh scripts/pass6/make_book_units.sh 121 144 # extract the 121st..144th book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
@@ -46,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B05
-(plan units 97-120).
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B06
+(plan units 121-144).
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -71,6 +71,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B05 | Books 97-120 of the plan (book-bk_ajira1 .. book-bk_bookofdaedra) on the combined brief; 24 units, 24 extracted (bk_BeramJournal5 a no-op). No dispute logged; series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 05"; draft DECISIONS 289 in scratch/20260924-b05-drafts.md): Stormcrown is "Corona de Tormenta" (the English glosses Talos) in bk_ArcturianHeresy and the Botas del apóstol dialogue (Morrowind 152371261350415987 "Trueno-de-Tormenta", Tribunal 28629211662400720427 and 9380184811501515249 "Stormcrown"); Straw and Darkmoor stay in English in bk_BiographyBarenziah1-2 as in the Real Barenziah books ("Popote", "Páramo Oscuro" dropped); the Biography title lines repeat their names (vol. I "Biografía de Barenziah vol. I"); both Ajira headings "Informe de Ajira para ascender a oficial"; the Beram journals agree on "retumbos", "sabandijas", "capataz". Queued fixes done: bk_AnnotatedAnuad "los tsaesci de Akavir", bk_BiographyBarenziah3 "la Restauración" and its passives. Variety hit fixed: bk_BookOfDaedra "tendría que encontrar". terms/core: 1 stale exception removed (trama shrub, bk_alchemistsformulary); 6 words to spell-allow, "Popote" dropped. | 24 | 18 | 6 | 0 | this commit |
 | B04 | Books 73-96 of the plan (book-bookskill_long-blade2 .. book-bk_affairsofwizards) on the combined brief; 24 units, 22 extracted (Mysticism3 and Mysticism4 are 36 Lessons in variety-keep). No dispute logged; series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 04"; draft DECISIONS 288 in scratch/20260924-b04-drafts.md): bk_AedraAndDaedra and bk_Aedra_Tarer_Unique carry one text (the Tarer copy takes the AedraAndDaedra wording, English final break kept); "Prince of Plots" is "Príncipe de las Conspiraciones" (Restoration4, lower case in its descriptive council list, DECISIONS 244); "tsaesci" lower case as a people (Spear2, Short Blade3); one form for names the English spells two ways: Castillo Giovese, Paso Dorsza, Welleg, Rijja, Gorkith (Medium Armor2 and 3, both "pasta de hueso"). The nine 2920 volumes (Long Blade2, Mercantile3, Mysticism2, Restoration4, Short Blade2 and 3, Sneak2, Spear2, Speechcraft3) take "el potentado", datelines "N de Mes, 2920" and "El año continúa en <mes>."; Short Blade3's datelines are Estrella Vespertina (the English's Sun's Dusk is an upstream slip) and it quotes Long Blade2's verified line. Queued fixes done: Marksman2 "¡Vándalos!", Speechcraft3 "¡No sé qué es todo esto...!", magic schools lower case in Mysticism2, Restoration5 and bk_AffairsOfWizards, the calques of Medium Armor2-3, Short Blade3, Sneak2, Spear2, Speechcraft1 and bk_AffairsOfWizards. Variety hits fixed: Mysticism2 "uno que otro", Restoration5 "debe de arder", Short Blade2 "¿Por qué iba a suponer?". terms/core: 3 exceptions added (drake in bk_6thhouseravings "¡Dragón!", helm in Marksman2 "Al timón", glass in Mercantile3 "copa de vino"), 2 stale removed (hide Security3, large chest Speechcraft3); 24 words to spell-allow. | 24 | 10 | 12 | 0 | this commit |
 | A157 | Writer 27, DECISIONS 285 and 286 swept through every record (draft DECISIONS 287 in scratch/20260924-writer27-drafts.md); the two B03 owner calls leave Open owner calls. The Hist, 17 occurrences in 6 records: bk_annotatedanuad and bk_childrensanuad "los Arboleda" -> "los Hist" (3 each), bk_manyfacesmissinggod (variety-keep, edited by hand) "Incluso los Hist", BookSkill_Axe3 8 with plural agreement ("a los Hist, que son sagrados", "¿Volverán los Hist?", "Muchos de ellos"), Trasfondo 18255178579924776 "el árbol Hist", Reeh-Jah 120501284514593885 "el dulce olor de los Hist"; every other "arboleda" is a real grove (Brodir Grove and the Raven Rock grove) and stays; no topic id carried the Hist, so no rename. The Heartland -> "las Tierras Centrales" in 11 records: Heavy Armor2 (2), bk_arcturianheresy "las Tierras Centrales del Este", bk_varietiesoffaithintheempire "las Tierras Centrales del Valle", Speechcraft3 "este bosque de las Tierras Centrales", bk_reflectionsoncultworship... Heartlanders "los nativos de las Tierras Centrales" (6; also fixes "respetan desde tiempos inmemoriales" for "regard as a dark age"), bk_provinces_of_tamriel and its 5 Cyrodiil dialogue copies ("The Imperial City is in the heartland"). terms/core: hist.lore and heartland.place (3 accepted exceptions: lower-case heartland of Morrowind, Veloth, Colovia); tables/proper-nouns.tsv rows Hist and Tierras Centrales; both rules in the books brief addendum and combined brief. | 17 | 17 | 0 | 0 | this commit |
 | A156 | Tooling, found in run B03 (draft TOOLING 284 in scratch/20260924-b03-drafts.md): scripts/pass6/make_book_units.sh aborted under `set -e` when the last unit of the range extracted nothing (a keep-listed book, e.g. the 36 Lessons), because the failed `ls` of its missing chunk ended the `$(...)` with a non-zero status, so dedupe never ran and the chunk list never printed. The `ls` now ends `|| true`; a range with no chunk at all prints "no chunks: every unit in rows i..j is keep-listed". Checked with rows 50-52 (Armorer3-5, all keep-listed). | 0 | 0 | 0 | 0 | this commit |
@@ -286,12 +287,12 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 483. Optional units remaining: 189.
-Next required unit: book-bk_ajira1 (plan row 97; `sh scripts/pass6/make_book_units.sh 97 120`).
+Required units remaining: 459. Optional units remaining: 189.
+Next required unit: book-bk_bookoflifeandservice (plan row 121; `sh scripts/pass6/make_book_units.sh 121 144`).
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 483 | book-bk_ajira1 | required |
+| books | 459 | book-bk_bookoflifeandservice | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -444,7 +445,7 @@ Book notes from run B04 (series set by the run; draft DECISIONS 288):
 "Prince of Plots" is "Príncipe de las Conspiraciones": bk_ChangedOnes
 "Príncipe de las Intrigas" and bk_darkestdarkness "Padre de las Intrigas"
 ("Father of Plots") -> "Conspiraciones". "tsaesci" as a people is lower
-case: bk_AnnotatedAnuad and bk_ChildrensAnuad "los Tsaesci de Akavir",
+case: bk_ChildrensAnuad "los Tsaesci de Akavir" (bk_AnnotatedAnuad done in B05),
 bookskill_long blade3 "rey Tsaesci", "serpientes Tsaesci".
 bk_NerevarMoonandStar "Casa del Pueblo" for "House People" -> "la gente de
 las Casas" (bk_A1_7_HuleeyaInformant and DialogueInfo 555729883470615831);
@@ -456,6 +457,13 @@ the B04 verifiers: Huleeya 54798713897229548 "tribus de los Eriales" for
 Casa" for "House People"; the Great House topics say "kanes" where the
 retelling says "khanes". The addendum's "Later runs" lists the book items
 by plan row.
+
+Book notes from run B05 (series set by the run; draft DECISIONS 289):
+bk_ChildrensAnuad has bk_AnnotatedAnuad's English and takes its B05 text.
+The Real Barenziah books keep Straw and Darkmoor in English. bk_onoblivion
+"el Padre de los Hombres-bestia" and bk_truenatureoforcs (which quotes
+Malacath's line) follow bk_BookOfDaedra's reviewed wording. The addendum's
+"Later runs" lists them by plan row.
 
 ## Deferred items
 
