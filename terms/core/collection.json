@@ -47921,6 +47921,140 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "hist.lore",
+      "english": {
+        "canonical": "Hist",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Argonians' sentient sacred trees, a proper name for the beings (bk_annotatedanuad, bookskill_axe3); plural agreement, 'el Hist' for one tree."
+      },
+      "spanish": {
+        "preferred": "Hist",
+        "inflections": [
+          "los Hist",
+          "el Hist",
+          "árbol Hist"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hist"
+        ],
+        "forward_spanish_forms": [
+          "Hist"
+        ]
+      },
+      "rationale": "DECISIONS 286: the English treats Hist as a proper name for beings, not a place; kept untranslated with plural agreement.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "la Arboleda",
+          "reason": "DECISIONS 286: a translated name that turns the beings into a place."
+        },
+        {
+          "form": "los Arboleda",
+          "reason": "DECISIONS 286: the same, with a plural article on a singular noun."
+        }
+      ],
+      "decision_refs": [
+        286
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "heartland.place",
+      "english": {
+        "canonical": "Heartland",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Cyrodiil's central region, capitalized in the English (bookskill_heavy armor2, bk_arcturianheresy 'Eastern Heartland', bk_varietiesoffaithintheempire 'Valley Heartland'). Lower-case 'heartland' as a plain noun (the heartland of Morrowind) is not this term."
+      },
+      "spanish": {
+        "preferred": "Tierras Centrales",
+        "inflections": [
+          "las Tierras Centrales",
+          "en las Tierras Centrales",
+          "de las Tierras Centrales"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Heartland"
+        ],
+        "forward_spanish_forms": [
+          "Tierras Centrales"
+        ]
+      },
+      "rationale": "DECISIONS 285: a region name with capitals, in books and dialogue alike.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "el Área Central",
+          "reason": "DECISIONS 285: reads as an administrative zone."
+        },
+        {
+          "form": "el Corazón de Cyrodiil",
+          "reason": "DECISIONS 285: longer, names the province each time."
+        }
+      ],
+      "decision_refs": [
+        285
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "heartland.place",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_great_houses",
+          "field": "text",
+          "topic": "",
+          "reason": "lower-case \"the heartland of Morrowind\", the Indoril District as Morrowind's core, not the Cyrodiil region: \"la zona central de Morrowind\" is right (DECISIONS 285).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "heartland.place",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_enchant5",
+          "field": "text",
+          "topic": "",
+          "reason": "lower-case \"the Colovian heartland\", the depths of the western forests, not the central region: a plain noun (DECISIONS 285); the book's own unit may reword it.",
+          "status": "accepted"
+        },
+        {
+          "term_id": "heartland.place",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_mysticism4",
+          "field": "text",
+          "topic": "",
+          "reason": "lower-case \"the heartland of Veloth\", the Chimer homeland the Inner Sea drowned, not the Cyrodiil region (DECISIONS 285).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

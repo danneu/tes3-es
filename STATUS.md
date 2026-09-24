@@ -71,6 +71,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A157 | Writer 27, DECISIONS 285 and 286 swept through every record (draft DECISIONS 287 in scratch/20260924-writer27-drafts.md); the two B03 owner calls leave Open owner calls. The Hist, 17 occurrences in 6 records: bk_annotatedanuad and bk_childrensanuad "los Arboleda" -> "los Hist" (3 each), bk_manyfacesmissinggod (variety-keep, edited by hand) "Incluso los Hist", BookSkill_Axe3 8 with plural agreement ("a los Hist, que son sagrados", "¿Volverán los Hist?", "Muchos de ellos"), Trasfondo 18255178579924776 "el árbol Hist", Reeh-Jah 120501284514593885 "el dulce olor de los Hist"; every other "arboleda" is a real grove (Brodir Grove and the Raven Rock grove) and stays; no topic id carried the Hist, so no rename. The Heartland -> "las Tierras Centrales" in 11 records: Heavy Armor2 (2), bk_arcturianheresy "las Tierras Centrales del Este", bk_varietiesoffaithintheempire "las Tierras Centrales del Valle", Speechcraft3 "este bosque de las Tierras Centrales", bk_reflectionsoncultworship... Heartlanders "los nativos de las Tierras Centrales" (6; also fixes "respetan desde tiempos inmemoriales" for "regard as a dark age"), bk_provinces_of_tamriel and its 5 Cyrodiil dialogue copies ("The Imperial City is in the heartland"). terms/core: hist.lore and heartland.place (3 accepted exceptions: lower-case heartland of Morrowind, Veloth, Colovia); tables/proper-nouns.tsv rows Hist and Tierras Centrales; both rules in the books brief addendum and combined brief. | 17 | 17 | 0 | 0 | this commit |
 | A156 | Tooling, found in run B03 (draft TOOLING 284 in scratch/20260924-b03-drafts.md): scripts/pass6/make_book_units.sh aborted under `set -e` when the last unit of the range extracted nothing (a keep-listed book, e.g. the 36 Lessons), because the failed `ls` of its missing chunk ended the `$(...)` with a non-zero status, so dedupe never ran and the chunk list never printed. The `ls` now ends `|| true`; a range with no chunk at all prints "no chunks: every unit in rows i..j is keep-listed". Checked with rows 50-52 (Armorer3-5, all keep-listed). | 0 | 0 | 0 | 0 | this commit |
 | B03 | Books 49-72 of the plan (book-bookskill_armorer2 .. book-bookskill_long-blade1), the first run on the combined brief (scratch/20260924-books-brief-combined.md: books brief plus the 2026-09-24 addendum; DECISIONS 273); 24 units, 19 extracted (Armorer3-5, Athletics3, Blunt Weapon5 are 36 Lessons in variety-keep). Disputes (scratch/archive/20260904-prose-disputes.md "Books run 03"; draft DECISIONS 283 in scratch/20260924-b03-drafts.md): "el gran sabio" for the Great Sage (Conjuration1 joins Enchant1 and Conjuration2), "la granja del viejo Barbyn" (Conjuration3 and 4), "el potentado" lower case (Heavy Armor2 joins Conjuration3); "el Área Central" for the Heartland kept, owner call. Series: BookSkill_Destruction5 and _open carry one text (the _open copy gains the English's 91st line break); "la plaga carmesí"; 2920 datelines "N de Mes, 2920" and the series line "2920, El último año de la Primera Era" in Conjuration3, Conjuration4 and Heavy Armor2; Armorer2 "¿Por qué iba a sospechar?" (variety row "haber de"). Magic schools lower case in Conjuration1, Enchant1, Enchant2 and Heavy Armor2. terms/core: 3 exceptions added (dreamer as a simile, "attacks on Morrowind", the household steward), 4 stale removed (manor Armorer2, mug Block3 and the Destruction5 pair); 20 words to spell-allow. | 24 | 4 | 15 | 3 | this commit |
 | A155 | Writer 26 task 4 (review R28; draft DECISIONS 282 in scratch/20260924-writer26-drafts.md, corrections to 279): A150's "8 generic 'esclavo' lines (and the Male Slave copy)" corrected to 7 generic lines plus the Male Slave copy, 8 topic-graph-keep rows. The draft also records that the Female mi oficio Slave copy 2038584011611703692 never shows its "esclava" link in the game (NotLocal NoLore == 0 excludes Falura, whose FaluraScript declares noLore, and every slaveScript slave; text unchanged), and that the Caldera Mine line (A153) was the exception to 279(5)'s "links nothing". No record changed. | 0 | 0 | 0 | 0 | this commit |
@@ -501,21 +502,6 @@ now lists it. A `settings.cfg` in `release/tes3-es/` would preset it, but that
 directory is last in the config chain, which makes it OpenMW's *user* settings
 file -- it would be rewritten on exit and would collide with a player's own
 settings. Worth raising only if the dropdown proves too obscure.
-
-Books run B03 (2026-09-24), two term calls:
-
-- "the Heartland" (Cyrodiil's central region; BookSkill_Heavy Armor2 twice,
-  and bookskill_speechcraft3 "this Heartland wood", Heartlanders in
-  bk_reflectionsoncultworship, "the Valley Heartland" in
-  bk_varietiesoffaithintheempire): no term; Heavy Armor2 keeps "el Área
-  Central" for now. Options: "las Tierras Centrales" (recommended: reads
-  as a region's name), "el Corazón de Cyrodiil", "el Área Central"
-  (rejected: administrative).
-- "the Hist" (BookSkill_Axe3 and its Argonian dialogue): the corpus says
-  "la Arboleda" (the grove), and bk_annotatedanuad and bk_childrensanuad
-  "los Arboleda"; the English treats the Hist as named trees. Options:
-  "los Hist" (recommended: the opaque name kept, as GUIDELINES Names keeps
-  other names), "la Arboleda" (the current form, kept in Axe3).
 
 ## Conventions worth remembering
 

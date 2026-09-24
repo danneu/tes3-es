@@ -173,8 +173,21 @@ English changes.
 - **"Crimson Plague"** is "la plaga carmesí", lower case, as the Tribunal
   spell "Plaga carmesí" and its dialogue.
 - **"Old Barbyn's Farm"** is "la granja del viejo Barbyn".
-- Open owner calls, keep the corpus form until decided: "the Heartland"
-  ("el Área Central" in Heavy Armor2) and "the Hist" ("la Arboleda").
+
+### Series/terms set after B03 (DECISIONS 285, 286)
+
+- **"the Hist"** is "los Hist" (plural agreement: "los Hist son",
+  "de los Hist"; "el Hist" for one tree, "el árbol Hist" for "the
+  Hist tree"), never "la Arboleda" or "los Arboleda". A real grove
+  stays "arboleda". terms/core `hist.lore`.
+- **"the Heartland"** (Cyrodiil's central region) is "las Tierras
+  Centrales", with capitals and agreement: "en las Tierras Centrales",
+  "de las Tierras Centrales", "las Tierras Centrales del Este" (Eastern
+  Heartland). Never "el Área Central". A lower-case "heartland" of
+  another land ("the heartland of Morrowind") is a plain noun.
+  terms/core `heartland.place`.
+- Both were swept through every record on 2026-09-24 (writer 27), so a
+  unit's current Spanish already carries them.
 
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
