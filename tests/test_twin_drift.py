@@ -181,12 +181,21 @@ class SexCopyTests(unittest.TestCase):
 
     EN = "I am a priest of the Imperial cult."
 
-    def found(self, rows: list[str], sex: dict[str, str]) -> list[twin_drift.Group]:
+    def words(self, rows: str = "sacerdote\tsacerdotisa\tpriests\n") -> twin_drift.SexWords:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write("# masculine\tfeminine\tnote\n" + rows)
+        self.addCleanup(os.unlink, f.name)
+        return twin_drift.read_sex_words(f.name)
+
+    def found(self, rows: list[str], sex: dict[str, str],
+              words: twin_drift.SexWords | None = None) -> list[twin_drift.Group]:
         with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
                                          encoding="utf-8") as f:
             f.write(HEADER + "".join(rows))
         self.addCleanup(os.unlink, f.name)
-        said, _ = twin_drift.speakerless_groups(f.name, {}, set(), None, sex)
+        said, _ = twin_drift.speakerless_groups(f.name, {}, set(), None, sex,
+                                                words or self.words())
         return said
 
     @staticmethod
@@ -194,14 +203,58 @@ class SexCopyTests(unittest.TestCase):
         """A Spanish-only Female copy, as align.py pairs it."""
         return row(iid, SexCopyTests.EN, es, "mi oficio").replace("\tid\t", "\tsex-copy\t")
 
-    def test_the_halves_of_a_split_line_may_differ_beyond_an_ending(self) -> None:
+    def test_the_halves_of_a_split_line_may_differ_by_a_listed_word(self) -> None:
+        words = self.words()
         said = self.found([
             row("1", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
             self.copy("2", "Soy sacerdotisa del culto imperial."),
             row("3", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
             self.copy("4", "Soy sacerdotisa del culto imperial."),
-        ], {"1": "male", "2": "female", "3": "male", "4": "female"})
+        ], {"1": "male", "2": "female", "3": "male", "4": "female"}, words)
         self.assertEqual(said, [])
+        self.assertEqual(words.stale(), [])
+
+    def test_a_word_not_listed_is_drift_between_the_halves(self) -> None:
+        said = self.found([
+            row("1", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
+            self.copy("2", "Soy sacerdotisa del culto imperial."),
+        ], {"1": "male", "2": "female"}, self.words("monje\tmonja\tmonks\n"))
+        self.assertEqual(len(said), 1)
+
+    def test_agreement_alone_needs_no_listed_word(self) -> None:
+        said = self.found([
+            row("1", self.EN, "Soy un mago diestro del culto.", "mi oficio"),
+            self.copy("2", "Soy una maga diestra del culto."),
+        ], {"1": "male", "2": "female"}, self.words(""))
+        self.assertEqual(said, [])
+
+    def test_an_edit_to_one_half_only_is_reported(self) -> None:
+        said = self.found([
+            row("1", self.EN, "Soy sacerdote del culto imperial y sirvo a los fieles.", "mi oficio"),
+            self.copy("2", "Soy sacerdotisa del culto imperial y atiendo a los fieles."),
+        ], {"1": "male", "2": "female"})
+        self.assertEqual(len(said), 1)
+
+    def test_a_listed_phrase_stands_for_a_reworded_clause(self) -> None:
+        words = self.words("soy mi propio armero\tde las labores de armero me encargo yo misma\tx\n")
+        said = self.found([
+            row("1", self.EN, "Soy duro, así que soy mi propio armero.", "mi oficio"),
+            self.copy("2", "Soy dura, así que de las labores de armero me encargo yo misma."),
+        ], {"1": "male", "2": "female"}, words)
+        self.assertEqual(said, [])
+        said = self.found([
+            row("1", self.EN, "Soy duro, así que soy mi propio armero.", "mi oficio"),
+            self.copy("2", "Soy dura, así que el trabajo de armero lo hago yo misma."),
+        ], {"1": "male", "2": "female"}, words)
+        self.assertEqual(len(said), 1)
+
+    def test_a_listed_word_the_halves_do_not_use_is_stale(self) -> None:
+        words = self.words("sacerdote\tsacerdotisa\tpriests\nmonje\tmonja\tmonks\n")
+        self.found([
+            row("1", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
+            self.copy("2", "Soy sacerdotisa del culto imperial."),
+        ], {"1": "male", "2": "female"}, words)
+        self.assertEqual([r.values for r in words.stale()], [("monje", "monja")])
 
     def test_copies_of_one_sex_must_agree(self) -> None:
         said = self.found([
@@ -248,7 +301,7 @@ class KeepTests(unittest.TestCase):
     """twins-keep.tsv excuses a group that differs on purpose; a row that
     excuses nothing is stale and fails the run."""
 
-    def run_main(self, keep_rows: str, extra: str = "") -> tuple[int, str]:
+    def run_main(self, keep_rows: str, extra: str = "", sex_words: str = "") -> tuple[int, str]:
         with tempfile.TemporaryDirectory() as tmp:
             aligned = os.path.join(tmp, "aligned.tsv")
             with open(aligned, "w", encoding="utf-8") as f:
@@ -259,6 +312,9 @@ class KeepTests(unittest.TestCase):
             keep = os.path.join(tmp, "keep.tsv")
             with open(keep, "w", encoding="utf-8") as f:
                 f.write(KEEP_HEADER + keep_rows)
+            words = os.path.join(tmp, "words.tsv")
+            with open(words, "w", encoding="utf-8") as f:
+                f.write("# masculine\tfeminine\tnote\n" + sex_words)
             err = io.StringIO()
             with patch.object(twin_drift, "speakers",
                               lambda _src: {"1": "eno", "2": "eno", "3": "eno"}), \
@@ -267,7 +323,7 @@ class KeepTests(unittest.TestCase):
                 code = twin_drift.main(["twin_drift.py", aligned, tmp,
                                         "--out", os.path.join(tmp, "out.tsv"),
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
-                                        "--keep", keep])
+                                        "--keep", keep, "--sex-words", words])
         return code, err.getvalue()
 
     def test_a_kept_group_is_not_counted(self) -> None:
@@ -298,7 +354,8 @@ class KeepTests(unittest.TestCase):
                 code = twin_drift.main(["twin_drift.py", aligned, tmp,
                                         "--out", os.path.join(tmp, "out.tsv"),
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
-                                        "--keep", keep])
+                                        "--keep", keep,
+                                        "--sex-words", os.path.join(tmp, "none.tsv")])
         self.assertEqual(code, 0)
         self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (1 kept)", err.getvalue())
         self.assertIn("twin-drift speakerless: 0 spoken groups, 0 records; "
@@ -319,6 +376,14 @@ class KeepTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("twin-drift: stale keep.tsv:2 speaker eno", err)
         self.assertIn("twin-drift: 1 groups, 3 records, 1 stale (0 kept)", err)
+
+    def test_a_sex_word_no_pair_uses_is_stale(self) -> None:
+        code, err = self.run_main(
+            "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n",
+            sex_words="monje\tmonja\tmonks\n")
+        self.assertEqual(code, 1)
+        self.assertIn("twin-drift: stale words.tsv:2 monje monja monks", err)
+        self.assertIn("twin-drift: 0 groups, 0 records, 1 stale (1 kept)", err)
 
 
 if __name__ == "__main__":

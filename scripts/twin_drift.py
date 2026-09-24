@@ -4,7 +4,7 @@
 Usage:
     twin_drift.py <aligned.tsv> <src_dir>... [--out tmp/twin-drift.tsv]
                   [--out-speakerless tmp/twin-drift-speakerless.tsv]
-                  [--keep twins-keep.tsv]
+                  [--keep twins-keep.tsv] [--sex-words twins-sex-words.tsv]
 
 A group is one speaker id and one English text (DialogueInfo `text`, after
 stripping surrounding whitespace) whose Spanish twins do not all read the
@@ -45,11 +45,17 @@ audit's classification:
   * a line split by speaker sex (DECISIONS 274): a Spanish-only copy that
     align.py pairs with the English of its sibling (match "sex-copy") may
     word the speaker as it must ("sacerdote" / "sacerdotisa" is not an o/a
-    ending). Two variants are not compared when every copy of one is such
-    a sex copy and the two are filtered to opposite speaker sexes (every
-    copy of one Male, every copy of the other Female). Copies that the
-    English itself filters by sex are still compared, as are two copies
-    of one sex.
+    ending). When every copy of one variant is such a sex copy and the two
+    are filtered to opposite speaker sexes (every copy of one Male, every
+    copy of the other Female), the Male text is compared with the Female
+    one after the rows of twins-sex-words.tsv (masculine, feminine, note)
+    are applied: each row whose masculine word or phrase is in the Male
+    text and whose feminine one is in the Female text replaces the first
+    with the second, longest rows first, and what is left must differ only
+    in gender agreement. So "sacerdote" / "sacerdotisa" agrees by its row,
+    and an edit to one half that the other does not follow is reported.
+    A row no pair uses is stale. Copies that the English itself filters by
+    sex are compared as any twins, as are two copies of one sex.
 
 A group that differs on purpose, where each copy must say something the
 other must not (DECISIONS 258: an item word, a topic id only one plugin
@@ -69,8 +75,9 @@ Summary on stderr, so the check runner can ratchet it:
     twin-drift speakerless: N spoken groups, M records; V Voice groups,
         W records (not ratcheted) -> <out>
 
-K counts the groups a keep row excused. The exit code is 1 when a keep row
-is stale, else 0; the group count is the report.
+K counts the groups a keep row excused; S counts the stale rows of both
+twins-keep.tsv and twins-sex-words.tsv. The exit code is 1 when a row of
+either is stale, else 0; the group count is the report.
 """
 
 from __future__ import annotations
@@ -81,6 +88,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
@@ -91,7 +99,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_OUT = os.path.join(HERE, "tmp", "twin-drift.tsv")
 DEF_OUT_SPEAKERLESS = os.path.join(HERE, "tmp", "twin-drift-speakerless.tsv")
 DEF_KEEP = os.path.join(HERE, "twins-keep.tsv")
+DEF_SEX_WORDS = os.path.join(HERE, "twins-sex-words.tsv")
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
+SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
 KINDS: tuple[str, ...] = ("speaker", "topic")
 
 GENDER_WORDS = {"el", "la", "lo", "los", "las", "un", "una", "del", "al"}
@@ -188,26 +198,70 @@ def split_by_sex(a: list[str], b: list[str], sex: dict[str, str],
             and (all_copies(a) or all_copies(b)))
 
 
+def word_re(words: str) -> re.Pattern[str]:
+    """A folded word or phrase, matched on whole words."""
+    return re.compile(r"(?<!\w)" + re.escape(words) + r"(?!\w)")
+
+
+@dataclass
+class SexWords:
+    """The rows of twins-sex-words.tsv: a masculine word or phrase of the
+    Male half of a split line and the feminine one its Female half says
+    instead ("sacerdote" / "sacerdotisa", "soy mi propio armero" / "de las
+    labores de armero me encargo yo misma"), and the rows a pair used."""
+    keep: keeps.Keeps
+    used: set[keeps.Key] = field(default_factory=set)
+
+    def agree(self, male: str, female: str) -> bool:
+        """Whether the Male and Female halves of a split line say the same
+        once the rows are applied, but for gender agreement."""
+        m, f = fold(pinned_article(male)), fold(pinned_article(female))
+        rows = sorted(self.keep.rows.values(), key=lambda r: -len(fold(r.values[0])))
+        for row in rows:
+            masc, fem = word_re(fold(row.values[0])), fold(row.values[1])
+            if masc.search(m) and word_re(fem).search(f):
+                m = masc.sub(fem, m)
+                self.used.add(row.key)
+        return m == f or gender_only(m, f)
+
+    def stale(self) -> list[keeps.Row]:
+        return self.keep.stale(self.used)
+
+
+def no_sex_words() -> SexWords:
+    return SexWords(keeps.Keeps("", SEX_WORD_COLUMNS[:-1], (), {}))
+
+
 def deliberate(en: str, variants: dict[str, list[str]], voice: bool,
                faction: dict[str, str] | None = None,
                sex: dict[str, str] | None = None,
-               copies: set[str] | None = None) -> bool:
+               copies: set[str] | None = None,
+               words: SexWords | None = None) -> bool:
     """Whether a group's differences are the kinds the docstring exempts.
 
     `variants` maps each Spanish text to its DialogueInfo ids; `faction`
     maps an id (lower) to its speaker_faction filter (lower), `sex` to its
-    speaker_sex filter (lower; "any" when there is none), and `copies`
-    holds the lower ids aligned as sex copies."""
+    speaker_sex filter (lower; "any" when there is none), `copies` holds
+    the lower ids aligned as sex copies, and `words` the rows the halves
+    of a split line are compared through."""
     if is_bark(en, voice):
         return True
     faction = faction or {}
     sex = sex or {}
     copies = copies or set()
+    words = words or no_sex_words()
     texts = list(variants)
     names = [{faction.get(i.lower(), "") for i in variants[t]} for t in texts]
-    return all(split_by_sex(variants[texts[i]], variants[texts[j]], sex, copies)
-               or same_but_agreement(texts[i], texts[j], other_factions(names[i], names[j]))
-               for i in range(len(texts)) for j in range(i + 1, len(texts)))
+
+    def agree(i: int, j: int) -> bool:
+        a, b = variants[texts[i]], variants[texts[j]]
+        if split_by_sex(a, b, sex, copies):
+            male_first = sex.get(a[0].lower()) == "male"
+            male, female = (texts[i], texts[j]) if male_first else (texts[j], texts[i])
+            return words.agree(male, female)
+        return same_but_agreement(texts[i], texts[j], other_factions(names[i], names[j]))
+
+    return all(agree(i, j) for i in range(len(texts)) for j in range(i + 1, len(texts)))
 
 
 def speakers(src_dirs: list[str]) -> dict[str, str]:
@@ -288,14 +342,16 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
 
 def drifting(table: Table, spoken: set[tuple[str, str]], copies: set[str],
              faction: dict[str, str] | None = None,
-             sex: dict[str, str] | None = None) -> tuple[list[Group], list[Group]]:
+             sex: dict[str, str] | None = None,
+             words: SexWords | None = None) -> tuple[list[Group], list[Group]]:
     """The groups whose variants differ other than on purpose, split into
     those with a spoken line and those said only in Voice topics."""
     said: list[Group] = []
     voiced: list[Group] = []
     for key, variants in table.items():
         voice = key not in spoken
-        if len(variants) > 1 and not deliberate(key[1], variants, voice, faction, sex, copies):
+        if len(variants) > 1 and not deliberate(key[1], variants, voice, faction, sex, copies,
+                                                  words):
             (voiced if voice else said).append((key[0], key[1], dict(variants)))
     said.sort(key=lambda g: (g[0], g[1]))
     voiced.sort(key=lambda g: (g[0], g[1]))
@@ -305,30 +361,38 @@ def drifting(table: Table, spoken: set[tuple[str, str]], copies: set[str],
 def groups(aligned: str, who: dict[str, str],
            voices: set[str] | None = None,
            faction: dict[str, str] | None = None,
-           sex: dict[str, str] | None = None) -> list[Group]:
+           sex: dict[str, str] | None = None,
+           words: SexWords | None = None) -> list[Group]:
     """(speaker, English, {Spanish: [ids]}) for every drifting group.
 
     `voices` holds the lower-cased Voice topic ids, whose short lines are
     barks; a group is a bark group when every one of its lines is voiced.
     `faction` and `sex` map an id to its speaker_faction and speaker_sex
-    filters (see `deliberate`).
+    filters, and `words` holds the rows of twins-sex-words.tsv (see
+    `deliberate`).
     """
-    said, voiced = drifting(*collect(aligned, who, voices or set(), False), faction, sex)
+    said, voiced = drifting(*collect(aligned, who, voices or set(), False), faction, sex,
+                            words)
     return sorted(said + voiced, key=lambda g: (g[0], g[1]))
 
 
 def speakerless_groups(aligned: str, who: dict[str, str],
                        voices: set[str] | None = None,
                        faction: dict[str, str] | None = None,
-                       sex: dict[str, str] | None = None
+                       sex: dict[str, str] | None = None,
+                       words: SexWords | None = None
                        ) -> tuple[list[Group], list[Group]]:
     """(topic, English, {Spanish: [ids]}) for every drifting group of lines
     with no speaker id: those of spoken topics, and those of Voice topics."""
-    return drifting(*collect(aligned, who, voices or set(), True), faction, sex)
+    return drifting(*collect(aligned, who, voices or set(), True), faction, sex, words)
 
 
 def read_keep(path: str) -> keeps.Keeps:
     return keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS})
+
+
+def read_sex_words(path: str) -> SexWords:
+    return SexWords(keeps.read(path, SEX_WORD_COLUMNS))
 
 
 def excuse(found: list[Group], kind: str, keep: keeps.Keeps,
@@ -375,19 +439,24 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--out-speakerless", default=DEF_OUT_SPEAKERLESS)
     parser.add_argument("--keep", default=DEF_KEEP,
                         help="groups that differ on purpose (kind, who, en, variants, note)")
+    parser.add_argument("--sex-words", default=DEF_SEX_WORDS,
+                        help="words the halves of a split line may differ in "
+                             "(masculine, feminine, note)")
     args = parser.parse_args(argv[1:])
     keep = read_keep(args.keep)
+    words = read_sex_words(args.sex_words)
     used: set[keeps.Key] = set()
     who, voices, faction = speakers(args.src), voice_topics(args.src), factions(args.src)
     sex = sexes(args.src)
-    found, kept = excuse(groups(args.aligned, who, voices, faction, sex), "speaker", keep, used)
-    said, voiced = speakerless_groups(args.aligned, who, voices, faction, sex)
+    found, kept = excuse(groups(args.aligned, who, voices, faction, sex, words), "speaker",
+                         keep, used)
+    said, voiced = speakerless_groups(args.aligned, who, voices, faction, sex, words)
     said, kept_said = excuse(said, "topic", keep, used)
     voiced, kept_voiced = excuse(voiced, "topic", keep, used)
     write(args.out, "speaker\ten\tvariants\tids", [shown(g) for g in found])
     write(args.out_speakerless, "kind\ttopic\ten\tvariants\tids",
           [["spoken"] + shown(g) for g in said] + [["voice"] + shown(g) for g in voiced])
-    stale = keep.stale(used)
+    stale = keep.stale(used) + words.stale()
     for row in stale:
         print(row.stale_line("twin-drift"), file=sys.stderr)
     print(f"twin-drift: {len(found)} groups, {records(found)} records, "

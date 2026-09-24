@@ -16,6 +16,7 @@ The files, their columns and the column a `*` may stand in:
     coverage-keep.tsv         side, type, id, field, note (`*` field)
     dupes-keep.tsv            kind, topic, id, note       (`*` id)
     twins-keep.tsv            kind, who, en, variants, note
+    twins-sex-words.tsv       masculine, feminine, note
 
 The format is the same in all of them:
 
