@@ -241,6 +241,27 @@ English changes.
   bk_fivesongsofkingwulfharth), "el Antiguo Consejo" (Elder Council, as
   the Brief History volumes).
 
+### Series set by run B06 (draft DECISIONS 290, 291)
+
+- **"dinastía", "familia"** before a dynastic name are common nouns, lower
+  case: "la dinastía Septim", "la familia Septim", "la familia Lariat",
+  "la dinastía coloviana", "la dinastía Anaquinine", "la familia real"
+  (Royal Family). Never the English capitals. "el Imperio Septim" keeps its
+  capital (a name). Swept through every record on 2026-09-24 (B06).
+- **A Brief History of the Empire**: every volume and its _oh copy carry
+  one text; the title line is "Breve historia del Imperio" in all eight
+  (no "Una"), followed by "Primera parte" .. "Cuarta parte"; the prose says
+  "tomo" for Volume ("el tomo I de esta serie", "el tercer tomo"); "the
+  Sage X" is "el sabio X" (Montalius, Eraintine, Ugaridge); "la Edad
+  Dorada"; "Isla Summerset"; "el Antiguo Consejo".
+- **Wrathmen, Bonemen, Mistmen** (the Tel Fyr books) are "hombres de ira",
+  "hombres de hueso", "hombres de bruma", lower case; "Blessed are the X"
+  is "Bienaventurados los X".
+- **"the Changed Ones"** is "los Transmutados", the name of bk_ChangedOnes
+  ("Los transmutados"), in both Anuad books.
+- **No-h's picture book** keeps "Boat Ack" verbatim; both copies one text.
+- **bk_ChangedOnes**: "el Empeño Psijic" for "Psijic Endeavor".
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -286,20 +307,28 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_BiographyBarenziah3** (114, B05): "la Restauración" (historical)
   keeps its capital; calq passive.
 
+### Run B06 (rows 121-144), done
+
+- **bk_briefhistoryempire1-4** and **_oh** (123-130, B06): one text per
+  pair; "habían hecho estragos sin que nadie les hiciera frente" for "had
+  raged unchallenged" (vol. 4); "glorificar Tamriel" kept (W01).
+- **bk_briefhistoryofwood** and **_01** (131-132, B06): one text.
+- **bk_ChangedOnes** (139, B06): "Príncipe de las Conspiraciones".
+- **bk_ChildrensAnuad** (141, B06): bk_AnnotatedAnuad's text, "los tsaesci
+  de Akavir".
+
 ### Later runs
 
-- **Found in run B05** (series above): **bk_ChildrensAnuad** (141, B06)
-  has bk_AnnotatedAnuad's English (one trailing \r\n more) and takes its
-  B05 text. **bk_realbarenziah5** (171, B08), **bk_realbarenziah2-4**
+- **Found in run B06** (series above): **bk_varietiesoffaithintheempire**
+  (338, B15): "el Propósito Psijiic" -> "el Empeño Psijic" ("Psijic
+  Endeavor", as bk_ChangedOnes).
+- **Found in run B05** (series above): **bk_realbarenziah5** (171, B08), **bk_realbarenziah2-4**
   (305-307, B13): keep Straw and Darkmoor in English. **bk_onoblivion**
   (289, B13) "el Padre de los Hombres-bestia" and **bk_truenatureoforcs**
   (333, B14), which quotes Malacath's line of bk_BookOfDaedra ("el voto
   del juramento, y la maldición de la sangre"): both follow
   bk_BookOfDaedra's reviewed wording.
-- **Found in run B04** (series above): **bk_ChildrensAnuad** (141, B06):
-  "los Tsaesci de Akavir" -> "tsaesci".
-  **bk_ChangedOnes** (139, B06): "Príncipe de las Intrigas" -> "Príncipe
-  de las Conspiraciones". **bk_NerevarMoonandStar** (161, B07): "Casa del
+- **Found in run B04** (series above): **bk_NerevarMoonandStar** (161, B07): "Casa del
   Pueblo" for "House People" -> "la gente de las Casas" (as
   bk_A1_7_HuleeyaInformant and the dialogue). **bk_a1_4_sharnsnotes**
   (193, B09): the calque "Las siguientes son notas" (Huleeya's notes now
@@ -309,12 +338,6 @@ flag; the classes are in Part 1. The English settles every item below.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
-- **bk_briefhistoryempire2** (125) and **_oh** (126, B06): copies that
-  differ; calq passive.
-- **bk_briefhistoryempire4** (129, B06; its _oh is row 130): "habían
-  cuestionado lo incuestionable" for "had raged unchallenged". Keep
-  "glorificando" for "glorifying Tamriel" (W01). Apply the same to _oh.
-- **bk_briefhistoryofwood** (131) and **_01** (132, B06): copies that differ.
 - **bk_houseoftroubles_c** (151) and **_o** (152, B07), same text: "es el
   causante de la confrontación entre las facciones dunmer" for "he is
   called upon by one Dunmer faction against another"; "pueden confirmarlos
@@ -422,8 +445,7 @@ flag; the classes are in Part 1. The English settles every item below.
   76 medium armor3, 85 short blade3, 86 sneak2 (asumir), 87 spear2, 88
   speechcraft1, 100 bk_ancestorsandthedunmer, 101 bk_annotatedanuad, 103
   bk_anticipations, 104 bk_arcturianheresy, 113 bk_biographybarenziah2,
-  123/124 bk_briefhistoryempire1 and _oh, 127/128 bk_briefhistoryempire3 and
-  _oh, 141 bk_childrensanuad, 145 bk_dagoth_urs_plans, 160 bk_nerano, 162
+  145 bk_dagoth_urs_plans, 160 bk_nerano, 162
   bk_nerevarinenotice, 165 bk_onmorrowind (tomar lugar), 168 bk_pigchildren
   (asumir), 170 bk_postingofthehunt, 177 bk_shorthistorymorrowind, 209
   bk_corpsepreperation3_c, 221 bk_firmament, 227

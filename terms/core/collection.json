@@ -48055,6 +48055,158 @@
       ],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "stormcrown.epithet",
+      "english": {
+        "canonical": "Stormcrown",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Nords' name for Hjalti, which the English glosses as Talos ('the Nords called Hjalti Talos, or Stormcrown'; bk_arcturianheresy) and the Botas del apóstol dialogue uses as 'Talos Stormcrown'."
+      },
+      "spanish": {
+        "preferred": "Corona de Tormenta",
+        "inflections": [
+          "Talos Corona de Tormenta"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Stormcrown"
+        ],
+        "forward_spanish_forms": [
+          "Corona de Tormenta"
+        ]
+      },
+      "rationale": "DECISIONS 289: the book glosses the name Talos, so the meaning has to come through; the same paragraph gives the image of a storm above his head.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Trueno-de-Tormenta",
+          "reason": "DECISIONS 289: thunder is not a crown; a sense error."
+        },
+        {
+          "form": "Cúspide de Tormenta",
+          "reason": "DECISIONS 289: loses the crown."
+        },
+        {
+          "form": "Stormcrown",
+          "reason": "DECISIONS 289: drops the gloss the book is making."
+        }
+      ],
+      "decision_refs": [
+        289
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "straw.npc",
+      "english": {
+        "canonical": "Straw",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Barenziah's stable boy in bk_biographybarenziah1-2 and the five bk_realbarenziah volumes; a name, kept in English."
+      },
+      "spanish": {
+        "preferred": "Straw",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Straw"
+        ],
+        "forward_spanish_forms": [
+          "Straw"
+        ]
+      },
+      "rationale": "DECISIONS 289: the upstream used both 'Popote' (6 uses) and 'Straw' (about 60); one English name, one Spanish name decides it for the English form the Real Barenziah books already use.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Popote",
+          "reason": "DECISIONS 289: in Mexico a drinking straw, not hay."
+        },
+        {
+          "form": "Paja",
+          "reason": "DECISIONS 289: a translated name against the majority, and a vulgar reading in several regions."
+        }
+      ],
+      "decision_refs": [
+        289
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "straw.npc",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_acrobatics3",
+          "field": "text",
+          "topic": "",
+          "reason": "lower-case \"the soft, fragrant straw\" Scotti climbs into, the material (paja), not the stable boy (DECISIONS 289).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "darkmoor.place",
+      "english": {
+        "canonical": "Darkmoor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Count Sven's county in Skyrim (bk_biographybarenziah1-2, bk_realbarenziah1-3); a place name, kept in English like Whiterun and Rifton in the same books."
+      },
+      "spanish": {
+        "preferred": "Darkmoor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Darkmoor"
+        ],
+        "forward_spanish_forms": [
+          "Darkmoor"
+        ]
+      },
+      "rationale": "DECISIONS 289: Skyrim's places stay in English in the Barenziah books; the Real Barenziah books already wrote Darkmoor.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Páramo Oscuro",
+          "reason": "DECISIONS 289: a translated Skyrim place name the other Barenziah books do not use."
+        }
+      ],
+      "decision_refs": [
+        289
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
