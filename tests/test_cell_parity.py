@@ -108,6 +108,70 @@ class CellParityTest(unittest.TestCase):
                                          '--registry', str(root / 'topics.tsv')])
         return code, out.getvalue()
 
+    def run_dirs(self, en: dict[str, list[Record]], es: dict[str, list[Record]],
+                 registry: str, parent: str = 'src') -> tuple[int, str]:
+        """English masters by file name, Spanish plugins by directory name,
+        the plugins under `parent`, in the order given."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            argv = ['cell_parity', '--en']
+            for name, records in en.items():
+                (root / name).write_text(json.dumps(records))
+                argv.append(str(root / name))
+            argv.append('--src')
+            for name, records in es.items():
+                plugin = root / parent / name
+                plugin.mkdir(parents=True)
+                (plugin / 'records.json').write_text(json.dumps(records))
+                argv.append(str(plugin))
+            (root / 'topics.tsv').write_text(registry)
+            argv += ['--keep', str(root / 'keep.tsv'), '--registry', str(root / 'topics.tsv')]
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = cell_parity.main(argv)
+        return code, out.getvalue()
+
+    def test_the_master_comes_from_the_plugin_directory_name(self) -> None:
+        # Outside a `src` directory the renamed topic still pairs by its
+        # master, so the sibling filter is found; an unknown master stops.
+        en = english() + [topic('door'), info('30', cell='Raven Rock, Mine Entrance')]
+        es = spanish(FIXED, OVERRIDE + [topic('raíces'), info('10', cell='Roca del Cuervo, Mina, Entrada'),
+                                        topic('door'), info('30', cell='Roca del Cuervo, Mina, Entrada')])
+        row = 'Morrowind\tTopic\troots\traíces\t\n'
+        code, out = self.run_dirs({'Morrowind.json': en}, {'Espanol - Morrowind': es}, row,
+                                  parent='elsewhere')
+        self.assertEqual(code, 1)
+        self.assertIn("cell-parity: record 'DialogueInfo 10'", out)
+        with self.assertRaises(SystemExit) as stop:
+            self.run_dirs({'Morrowind.json': en}, {'Traducción': es}, row, parent='elsewhere')
+        self.assertIn("master 'Traducción' is in no row of the topic registry", str(stop.exception))
+
+    def test_the_same_english_topic_pairs_per_master(self) -> None:
+        # "my trade" is "mi oficio" in Morrowind and "mi ocupación" in
+        # Tribunal: each Spanish topic pairs with the English of its own
+        # master, so a sibling filter in either copy is found.
+        rows = ('Morrowind\tTopic\tmy trade\tmi oficio\t\n'
+                'Tribunal\tTopic\tmy trade\tmi ocupación\t\n')
+        en = {'Morrowind.json': english() + [topic('my trade'), info('50', cell='Raven Rock, Mine')],
+              'Tribunal.json': [topic('my trade'), info('51', cell='Raven Rock, Mine')]}
+        for swapped in ('', 'Espanol - Morrowind', 'Espanol - Tribunal'):
+            cell = {d: ('Roca del Cuervo, Mina, Entrada' if d == swapped else 'Roca del Cuervo, Mina')
+                    for d in ('Espanol - Morrowind', 'Espanol - Tribunal')}
+            stub: Record = {'type': 'Dialogue', 'flags': 'DELETED', 'id': 'my trade'}
+            es = {'Espanol - Morrowind': spanish(FIXED, OVERRIDE + [
+                      stub, topic('mi oficio'), info('50', cell=cell['Espanol - Morrowind'])]),
+                  'Espanol - Tribunal': [
+                      stub, topic('mi ocupación'), info('51', cell=cell['Espanol - Tribunal'])]}
+            code, out = self.run_dirs(en, es, rows)
+            if not swapped:
+                self.assertEqual(code, 0, out)
+                continue
+            self.assertEqual(code, 1, swapped)
+            rid = '50' if swapped == 'Espanol - Morrowind' else '51'
+            self.assertIn(f"cell-parity: record 'DialogueInfo {rid}': covers other cells than "
+                          "its English record", out)
+            self.assertIn('cell-parity: 1 problems', out)
+
     def test_a_filter_that_lost_and_gained_cells_is_found_without_ids(self) -> None:
         # The Spanish info has an id no English info has: still compared.
         code, out = self.run_gate(english(), spanish(BROKEN, OVERRIDE))

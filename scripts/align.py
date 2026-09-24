@@ -74,7 +74,7 @@ import json
 import os
 import re
 import sys
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING, TypedDict, Any
 
 from aligned import AlignedRow
@@ -416,21 +416,32 @@ def master_of(path: str) -> str:
     return os.path.splitext(os.path.basename(path))[0]
 
 
-def topic_meta(files: Iterable[SourceFile]) -> list[TopicMeta]:
+def master_of_dir(src_dir: str) -> str:
+    """The master a Spanish plugin directory translates, from the directory's
+    own name ("Espanol - Bloodmoon" -> "Bloodmoon"), wherever it lives;
+    `master_of` needs a `src` path component to see it."""
+    name = os.path.basename(os.path.normpath(src_dir))
+    return name.split(" - ", 1)[1] if " - " in name else name
+
+
+def topic_meta(files: Iterable[SourceFile],
+               master: Callable[[str], str] | None = None) -> list[TopicMeta]:
     """One `TopicMeta` per topic `scan` would produce, in the same order.
 
     Walks the same in-memory record lists, so it costs no extra parsing.
+    `master` names a file's master (default `master_of`).
     """
+    name_master = master or master_of
     out: list[TopicMeta] = []
     for path, records in files:
-        master = master_of(path)
+        master_name = name_master(path)
         shapes: list[str] | None = None
         tokens: collections.Counter[str] | None = None
         for rec in records:
             rtype = rec.get("type")
             if rtype == "Dialogue":
                 shapes, tokens = [], collections.Counter()
-                out.append((master, shapes, tokens))  # tuples are fixed below
+                out.append((master_name, shapes, tokens))  # tuples are fixed below
             elif rtype == "DialogueInfo" and shapes is not None and not deleted(rec):
                 shapes.append(entry_shape(rec))
                 tokens.update(hard_tokens(str(rec.get("text") or "")))

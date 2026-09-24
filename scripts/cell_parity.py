@@ -282,12 +282,33 @@ def record_key(rec: Record, topic: str) -> RecKey | None:
 TopicMap = dict[tuple[str, str], str]   # (master, Spanish topic) -> English topic
 
 
+def master_of(path: str, file_master: dict[str, str] | None) -> str:
+    """The master a Spanish file translates: its --src directory's, else
+    what align.master_of reads from a `src/Espanol - X` path."""
+    return (file_master or {}).get(path) or align.master_of(path)
+
+
+def check_masters(corpus: dict[str, list[Record]], file_master: dict[str, str] | None,
+                  registry: topics.Registry | None) -> None:
+    """Exit when a Spanish file's master is in no registry row: its renamed
+    topics would pair with nothing, silently."""
+    if registry is None or not len(registry):
+        return
+    known = {row.master for row in registry.rows}
+    for path in corpus:
+        master = master_of(path, file_master)
+        if master not in known:
+            sys.exit(f"cell-parity: {path}: master {master!r} is in no row of the "
+                     f"topic registry (known: {', '.join(sorted(known))}); name the "
+                     f"plugin directory 'Espanol - <master>'")
+
+
 def topic_map(registry: topics.Registry) -> TopicMap:
     """(master, Spanish Topic id) -> the English Topic id it translates, ids
     lower case, for the topics.tsv pairs that are one to one in their master.
 
-    rename_topic.py rewrites only the Dialogue id (and AddTopic, and the
-    registry row, scripts/rename_topic.py rename_in_dir); the infos keep
+    rename_topic.py rewrites only the Dialogue id and AddTopic literals
+    (rename_in_dir) and the registry row (update_registry); the infos keep
     their ids, so an info of a renamed topic pairs with its English by the
     English topic and the same id. A merged or split topic (an id with
     several partners in one master) has no such pairing and is left to the
@@ -310,15 +331,16 @@ def topic_map(registry: topics.Registry) -> TopicMap:
 
 
 def keyed(corpus: dict[str, list[Record]],
-          renamed: TopicMap | None = None) -> dict[RecKey, tuple[str, Record]]:
+          renamed: TopicMap | None = None,
+          file_master: dict[str, str] | None = None) -> dict[RecKey, tuple[str, Record]]:
     """The last record of each key in load order, with its path. An info
     under a Topic that `renamed` (topic_map) names for the file's master
-    (align.master_of: the Spanish plugin directory) is keyed by the English
-    topic."""
+    (`file_master`, from the --src directory name; else align.master_of)
+    is keyed by the English topic."""
     out: dict[RecKey, tuple[str, Record]] = {}
     for path, records in corpus.items():
         topic = ""
-        master = align.master_of(path) if renamed else ""
+        master = master_of(path, file_master) if renamed else ""
         for rec in records:
             if rec.get("type") == "Dialogue":
                 topic = str(rec.get("id", "")).lower()
@@ -365,9 +387,12 @@ def record_values(path: str, rec: Record, english: bool) -> list[tuple[Role, Val
 
 def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
           kept: keeps.Keeps, used: set[keeps.Key],
-          registry: topics.Registry | None = None) -> list[str]:
+          registry: topics.Registry | None = None,
+          file_master: dict[str, str] | None = None) -> list[str]:
     """Every problem, one block of lines each; `used` collects keep rows.
-    `registry` (topics.tsv) pairs the infos of renamed topics."""
+    `registry` (topics.tsv) pairs the infos of renamed topics; `file_master`
+    names the master of each Spanish file (see master_of)."""
+    check_masters(corpus, file_master, registry)
     en, es = World(), World()
     for records in masters.values():
         en.load(records)
@@ -392,7 +417,8 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
     en_keyed = {key: (path, rec) for key, (path, rec) in keyed(masters).items()
                 if id(rec) in replaced_ids}
     renamed = topic_map(registry) if registry is not None else {}
-    es_keyed = {key: (path, rec) for key, (path, rec) in keyed(corpus, renamed).items()
+    es_keyed = {key: (path, rec) for key, (path, rec)
+                in keyed(corpus, renamed, file_master).items()
                 if not cell_refs.deleted(rec)}
     paired = sorted(set(en_keyed) & set(es_keyed))
     en_paired = {id(en_keyed[k][1]) for k in paired}
@@ -516,10 +542,16 @@ def main(argv: list[str]) -> int:
     args = ap.parse_args(argv[1:])
 
     masters = {os.path.basename(p): load_json(p) for p in args.en}
-    corpus = rename_cell.load_corpus(args.src)
+    corpus: dict[str, list[Record]] = {}
+    file_master: dict[str, str] = {}
+    for src in args.src:   # the master from each plugin directory's own name
+        part = rename_cell.load_corpus([src])
+        corpus.update(part)
+        file_master.update(dict.fromkeys(part, align.master_of_dir(src)))
     kept = keeps.read(args.keep, KEEP_COLUMNS, choices={"kind": KINDS})
     used: set[keeps.Key] = set()
-    lines = check(masters, corpus, kept, used, topics.read_registry(args.registry))
+    lines = check(masters, corpus, kept, used, topics.read_registry(args.registry),
+                  file_master)
     for line in lines:
         print(line)
     stale = kept.stale(used)
