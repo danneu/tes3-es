@@ -262,12 +262,12 @@
     "flags": "",
     "id": "11533968133135718",
     "prev_id": "9933310511522421752",
-    "next_id": "2961415681797421261",
+    "next_id": "2425542472785078177",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 90,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -307,8 +307,55 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2961415681797421261",
+    "id": "2425542472785078177",
     "prev_id": "11533968133135718",
+    "next_id": "2961415681797421261",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 90,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No las conoces? %Name estaba segura... Pero deberías ser miembro. Si %Name pregunta: \"¿Has visto las Lámparas Gemelas?\" Tú dices: \"Alumbran el camino a la libertad\".",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "FreedSlavesCounter",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "slaveStatus",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_TwinLamps1 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2961415681797421261",
+    "prev_id": "2425542472785078177",
     "next_id": "2501625006567432759",
     "data": {
       "dialogue_type": "Topic",

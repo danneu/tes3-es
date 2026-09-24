@@ -369,12 +369,12 @@
     "flags": "",
     "id": "303214343264320459",
     "prev_id": "57342934926223481",
-    "next_id": "2847517866258810790",
+    "next_id": "8321442384934511194",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -403,8 +403,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2847517866258810790",
+    "id": "8321442384934511194",
     "prev_id": "303214343264320459",
+    "next_id": "2847517866258810790",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%Name lo siente muchísimo. Por favor, no castigues a la pobre %Name.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2847517866258810790",
+    "prev_id": "8321442384934511194",
     "next_id": "267091420155215554",
     "data": {
       "dialogue_type": "Topic",
