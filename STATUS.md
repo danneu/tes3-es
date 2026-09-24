@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A118 | Writer 18 task 3: the Grace shrine MessageBoxes that quote Saryoni's Sermons now say what the Tribunal greeting 5378100243758524 already quotes. Script shrinePalace (English "I shall neither hoard nor steal, nor encumber myself with profitless treasures, but shall share freely among house and hearth."): "No me enriqueceré ni robaré, ni me pondré obstáculos con tesoros improductivos, sino que compartiré libremente entre la casa y el hogar." -> "Ni atesoraré ni robaré, ni me cargaré de tesoros sin provecho, sino que compartiré con largueza entre casa y hogar." Script shrinePuzzleCanal: "incluso a mis enemigos" -> "incluso de mis enemigos" (English "even of my enemies"), and its two copies of the shrine inscription "Aquí Vivec dio su propia espada larga de plata al señor daedra antes que..." -> "dio una sencilla espada larga de plata al señor daedra Mehrunes Dagon antes que..." (English "a plain silver longsword to the Daedra Lord Mehrunes Dagon": not his own sword, and the Daedra is named). String literals only: no quote added or removed, so the scripts parse as before. Ienas Sarandas (pago atrasado 783494950023670) quotes the same Grace: "...Ni me pondré obstáculos con tesoros improductivos, sino que compartiré libremente entre la casa y el hogar" -> "...Ni me cargaré de tesoros sin provecho, sino que compartiré con largueza entre casa y hogar", and his echo "tesoros improductivos. Debería compartir libremente" -> "tesoros sin provecho. Debería compartir con largueza". Book-queue notes, no Book edited: the A110 sermons note revised (both books take the greeting's wording), bk_houseoftroubles_c named beside _o and "durante la Experimentación" -> "durante la Prueba" ("the Testing"), bk_livesofthesaints's patronage lists (lower case; "pescaderos" for Fishmongers, "los cereros y los escribanos" for "Chandlers and Clerks" as San Olms's topic says), bk_charterMG and bookskill_destruction1 in the school-casing note, the "Reyes Divididos" proper-nouns row to go with bk_varietiesoffaithintheempire's fix, and no book copy of "Bendita Almalexia" left to change (DECISIONS 253). | 3 | 3 | 0 | 0 | this commit |
 | A117 | Writer 18 tasks 1-2 (DECISIONS 253, 244(2)): the Almalexia topic, 4 twins (23400124302873729725, 291698767214291631, 30950265203270317142, 1007510872923210445; English "Blessed Almalexia the Warden is one of..."): "La bendita Almalexia la Guardiana es uno de" -> "La Bendita Almalexia la Guardiana es uno de". A sweep of every non-book record for the English "Blessed Almalexia" found no other to change: santos mayores (4 twins) already lists "Bendita Almalexia la Guardiana" without the article, San Felms (4 twins) already reads "la voz de la Bendita Almalexia"; no journal says it. The book title "Homilías de Bendita Almalexia" and its text heading "Las homilías de Bendita Almalexia" already follow 253; the term homilies-of-blessed-almalexia.book no longer claims the heading keeps "la bendita" and cites 253. tables/proper-nouns.tsv gains the phrase rows "Almalexia la Guardiana", "Vivec el Poeta", "San Nerevar el Capitán" and "San Veloth el Peregrino" beside "Sotha Sil el Mago", so a rank-word casing sweep keeps "el Capitán" and "el Peregrino". | 4 | 4 | 0 | 0 | this commit |
 | A116 | Writer 17 tasks 8-9 (review R19 F4): Canctunian Ponius, both twins of 2582528093292722917 (1000 draques prometidos, generoso donativo). Choice 1 (English "Offer to track down the clerk and recover the gold."): "Te ofreces a capturar al funcionario y recuperar el oro." and "Te ofreces para capturar al funcionario y recuperar el dinero." -> both "Te ofreces a dar con el escribano y recuperar el oro.", as journal IC14_Ponius 15 words it ("me ofrecí a dar con el escribano y recuperar el oro"); choice 1 still answers with "Agradezco mucho tu ofrecimiento" (6155188911816721183) and choice 2 with the apology (1430325626161632435). Text (English "Our clerk embezzled funds"): "Nuestro escribano es el responsable de unos fondos malversados", which also reads "is in charge of some embezzled funds", -> "Nuestro escribano es el culpable de unos fondos malversados"; the topic strings "fondos malversados" and "fortuna" and "con mi propia fortuna" unchanged. | 2 | 2 | 0 | 0 | this commit |
 | A115 | Writer 17 tasks 6-7 (review R19 F2, F3): two Choice buttons missing the period every other "Continue" button carries. Tribunal 12957159041816314042 (extraños mecanismos, Elbert Nermarc): `Choice: "Continúa" 1` -> `Choice: "Continúa." 1`. Tribunal 137591381010241508 (asesino podía atacar, Meryn Othralas; English "Go on."): `Choice "Prosigue" 1` -> `Choice "Prosigue." 1`. A sweep of every Spanish Choice label for the English "Continue", "Go on" and "Please continue" in either syntax (`Choice`, `Choice:`, `Choice,`) found no other: 207 whose ids the English has read "Continúa."; of the 15 re-created Tribunal ones, besides the two above, 11 read "Continúa." (paired through cell_parity.refit_keys), "Go on..." reads "Continúa..." and "Please continue." reads "Por favor, adelante.". | 2 | 2 | 0 | 0 | this commit |
@@ -298,14 +299,24 @@ bk_varietiesoffaithintheempire "Heredero del Trono de los Reyes Divididos"
 for "Heir to the Seat of Sundered Kings" -> "Reyes Cercenados", and its
 "(Talos, el Hijo del Dragón)" for "the Dragonborn" -> "el Nacido de Dragón",
 the byname the dialogue uses (A105, DECISIONS 244(2); no entry names the
-rendering itself). bk_houseoftroubles_o "experimenta con" for "tests" ->
-"pone a prueba", three times ("Experimenta con la debilidad física de los
-dunmer", "Siempre experimenta con la debilidad mental", and the "will to
-survive" sentence). bk_saryonissermons and bk_saryonisermonsmanuscript (same
-text): "hablaré respetuosamente, incluso a mis enemigos" for "speak
-respectfully, even of my enemies" -> "incluso de mis enemigos"; "No me
-enriqueceré ni robaré" for "I shall neither hoard nor steal" ->
-"acapararé". bk_airship_captains_journal "la nave había virado hacia
+rendering itself). bk_houseoftroubles_o and bk_houseoftroubles_c (same text) "experimenta con"
+for "tests" -> "pone a prueba", three times ("Experimenta con la debilidad
+física de los dunmer", "Siempre experimenta con la debilidad mental", and the
+"will to survive" sentence), and "durante la Experimentación" for "during the
+Testing" -> "durante la Prueba". bk_saryonissermons and
+bk_saryonisermonsmanuscript (same text; revised by writer 18, run A118):
+"hablaré respetuosamente, incluso a mis enemigos" for "speak respectfully,
+even of my enemies" -> "incluso de mis enemigos"; the Grace of Generosity,
+"No me enriqueceré ni robaré, ni me pondré obstáculos con tesoros
+improductivos, sino que compartiré libremente entre la casa y el hogar" for
+"I shall neither hoard nor steal, nor encumber myself with profitless
+treasures, but shall share freely among house and hearth" -> the wording
+the Tribunal greeting 5378100243758524 already quotes, "Ni atesoraré ni
+robaré, ni me cargaré de tesoros sin provecho, sino que compartiré con
+largueza entre casa y hogar" (not "acapararé"). Every copy says it the same
+way: the shrine MessageBoxes (Scripts shrinePalace, shrinePuzzleCanal) and
+Ienas Sarandas's quote (pago atrasado 783494950023670) took it in A118, so
+only the two books are left. bk_airship_captains_journal "la nave había virado hacia
 Solstheim" for "the airship had drifted over Solstheim": virar is to steer;
 a drift word ("la nave ya había derivado sobre Solstheim", or "la había
 arrastrado el viento hasta Solstheim"). bookskill_sneak1 "los castigados y
@@ -318,15 +329,42 @@ BookSkill_Alteration1, BookSkill_Conjuration1, BookSkill_Enchant1 and 2,
 BookSkill_Heavy Armor2, BookSkill_Mysticism2, BookSkill_Restoration5,
 bk_Mysticism (10), bk_formygodsandemperor, bookskill_destruction2 (26, the
 Bero rebuttal), bookskill_enchant3, bookskill_illusion1 to 4,
-bookskill_mysticism1 and the school lists ("especialmente Misticismo,
+bookskill_mysticism1, bookskill_destruction1 ("Es Destrucción.", Vides's
+line, a discipline), bk_charterMG ("las grandes artes de la magia:
+Destrucción, Alteración, Ilusión, y Misticismo") and the school lists ("especialmente Misticismo,
 Conjuración, Ilusión...", "Estudiamos Restauración y Alquimia"); check the
 sense first: "Escuela de Julianos" (an institution), "Escuela Rodante" (the
 36 Lessons) and the historical "la Restauración" (bk_BiographyBarenziah3)
 keep their capitals. Temple bynames (DECISIONS 244(2), A109): bk_livesofthesaints
 "San Nerevar el capitán", "San Veloth el peregrino" -> "el Capitán", "el
-Peregrino" (and its "patrón de los Marginados" -> lower case), and
-bookskill_hand to hand1 "San Veloth el peregrino apareció", "San Nerevar
-el capitán apareció" likewise.
+Peregrino", and bookskill_hand to hand1 "San Veloth el peregrino apareció",
+"San Nerevar el capitán apareció" likewise (the four bynames are protected
+phrases in tables/proper-nouns.tsv since A117).
+
+Book notes from writer 18 (run A118; the English settles each):
+bk_livesofthesaints copies the English title case in every patronage list;
+each goes to lower case with the article, as the saint's own dialogue topic
+already says it: "patrón de los guerreros y Estadistas" -> "de los guerreros
+y los estadistas" (San Nerevar), "de los Marginados y los Buscadores
+Espirituales" -> "de los marginados y los buscadores espirituales" (San
+Veloth), "de los peregrinos y Mendigos" -> "de los peregrinos y los
+mendigos", "de los Curtidores y Mineros" -> "de los curtidores y los
+mineros", "de los Cerveceros, Panaderos y Destiladores" -> lower case,
+"de los Carniceros y Pescadores" -> "de los carniceros y los pescaderos"
+(English "Butchers and Fishmongers": a fishmonger sells fish, pescadero,
+as San Felms's topic says; pescador is a fisherman), "de Proveedores y
+Caravaneros" -> "de los proveedores y los caravaneros", "de Marinos, Cereros
+y clérigos" -> "de los cereros y los escribanos" (English "Chandlers and
+Clerks": no sailors, and a clerk is not a cleric; "escribanos" is San Olms's
+own topic line, 3273_San_Olms.json), "de Alfareros y Vidrieros", "de los
+Granjeros y Obreros" and "de los Sastres y Tintoreros" -> lower case.
+When bk_varietiesoffaithintheempire is fixed ("Reyes Divididos" ->
+"Reyes Cercenados", above), remove the tables/proper-nouns.tsv row "Reyes
+Divididos" in the same commit. "Bendita Almalexia" in books (DECISIONS
+253): the only book that says "Blessed Almalexia" is
+bk_HomiliesOfBlessedAlmalexia, whose name "Homilías de Bendita Almalexia" and
+heading "Las homilías de Bendita Almalexia" already follow the entry (a
+title, no article); nothing to change.
 
 ## Deferred items
 
