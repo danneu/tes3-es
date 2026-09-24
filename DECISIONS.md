@@ -2305,3 +2305,13 @@ Decision: (1) As DECISIONS 258(1): every copy takes one Spanish, chosen against 
 Rejected: keep rows for Jim Stacey's two copies (the filters differ, but one wording fits both, and the English is one line).
 
 Consequences: 71 records rewritten (the rest already read the chosen text); `twins speakerless` 25 -> 0 in ratchet.tsv. Choices in scratch/20260923-writer20-apply.py, filters of every copy in scratch/20260923-writer20-speakerless-filters.txt. topic-graph 0/0/0. STATUS run A132.
+
+## 264. The Seven Visions trials are lower case: "la cuarta prueba de las Siete Visiones" (2026-09-23)
+
+Context: review R23 found the trials of the Incarnate split in Spanish, about 57 capitalized ("la Cuarta Prueba") and about 30 lower case. The English capitalizes most dialogue uses (Fifth Trial 31, Fourth Trial 39) but not the early Nibani lines, a journal, the topic ids ("Fifth trial") or bk_a2_1_sevenvisions. tables/proper-nouns.tsv listed "Primera Prueba" to "Séptima Prueba" and "Siete Pruebas" as names. DECISIONS 141 left this casing to a later pass. Owner, 2026-09-23, asked for the ideal in Latin American and Mexican Spanish.
+
+Decision: (1) An ordinal trial of the prophecy is a numbered step, not a name, and is lower case: "la primera prueba", "la cuarta prueba", "las siete pruebas", as Spanish writes "el séptimo sello", "la quinta plaga" and "los doce trabajos de Hércules". (2) The prophecy's own name keeps its capitals: "las Siete Visiones". (3) Topic ids are unchanged (links ignore case). (4) The "Primera Prueba" to "Séptima Prueba" and "Siete Pruebas" rows leave tables/proper-nouns.tsv. (5) GUIDELINES "Names" says so. Books follow in the book queue.
+
+Rejected: capitals ("la Cuarta Prueba"), which follow the English majority and the old table but read as English-style capitalization to a Mexican reader.
+
+Consequences: about 57 dialogue and journal lines move to lower case; bk_a2_1_sevenvisions is already lower case. Not affected: 75832463172813917 ("third proof"), 17384185671932510007 (the Skaal test), 2799159172401615208 (the Morag Tong's first test).
