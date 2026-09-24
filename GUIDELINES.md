@@ -154,7 +154,10 @@ respect the batch's scope.
   school in running text is a branch of knowledge and is lower case: "la
   escuela de alteración", "un maestro de la ilusión"; a skill or school
   standing alone as a label keeps its capital (DECISIONS 250).
-  San and Santa keep their capital by DECISIONS 30. An Npc name that begins
+  San and Santa keep their capital by DECISIONS 30. "Bendita" before
+  Almalexia is her devotional title: capital, with the article in prose ("la
+  voz de la Bendita Almalexia"), without it in a list or a book title
+  (DECISIONS 253). An Npc name that begins
   with its title keeps that capital as the first word of a label, so prose and
   label diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
   Dren" in what people say about him (the pass-6 rank sweep, `docs/rank-words.md`).

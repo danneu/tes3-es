@@ -2243,3 +2243,13 @@ Decision: (1) A magic school named in running text is lower case: "la escuela de
 Rejected: "Escuela de Alteración" as a proper name (the schools are disciplines, not institutions; it would clash with the lower-case spell topics). "escuela de Alteración" (lower escuela, capital skill as a game term: no backing in the Ortografía, and the same clash). Keeping "Escuela de alteración" (a half-capitalized shape Spanish does not use for names).
 
 Consequences: 20 dialogue lines and 6 skill descriptions to change; books follow in the book queue.
+
+## 253. "Bendita Almalexia" is a devotional title: capital, with the article in prose (2026-09-23)
+
+Context: review R20 of writer 16 found three shapes for the English "Blessed Almalexia": "Bendita Almalexia la Guardiana" in the list of greater saints (santos mayores, 4 twins) and the book title "Homilías de Bendita Almalexia", "la voz de la Bendita Almalexia" (San Felms, 4 twins), and "La bendita Almalexia la Guardiana es uno de..." (Almalexia topic, 4 twins). The sibling lines read "Lord Sotha Sil el Mago" and "Lord Vivec el Poeta". Spanish devotional usage writes a title of this kind with a capital and the article ("la Santísima Virgen"). Owner, 2026-09-23.
+
+Decision: (1) "Bendita" before Almalexia is capitalized as her title. (2) In running prose it takes the article: "La Bendita Almalexia la Guardiana es uno de...", "la voz de la Bendita Almalexia". (3) A list item or a title drops the article: "Bendita Almalexia la Guardiana, San Nerevar el Capitán...", "Homilías de Bendita Almalexia". (4) GUIDELINES "Names" says so.
+
+Rejected: capital with no article everywhere, like "San" and "Lord" ("Bendita Almalexia la Guardiana es..." at a sentence start reads as "Blessed be Almalexia"). Lower case "la bendita Almalexia" as a plain adjective (loses the title reading beside "San" and "Lord", and leaves the book title an exception).
+
+Consequences: the Almalexia topic (4 lines) takes the capital; San Felms is already right; the terms rationale at terms/core/collection.json that says the book heading keeps "Las homilías de la bendita Almalexia" is corrected; book copies go to the book queue.
