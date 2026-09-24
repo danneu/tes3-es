@@ -174,6 +174,73 @@ class SpeakerlessTests(unittest.TestCase):
         self.assertEqual(len(said), 1)
 
 
+class SexCopyTests(unittest.TestCase):
+    """The Male and Female halves of a line split by speaker sex (DECISIONS
+    274) may word the speaker differently; copies of one sex must still
+    agree, and so must sex-filtered copies the English itself has."""
+
+    EN = "I am a priest of the Imperial cult."
+
+    def found(self, rows: list[str], sex: dict[str, str]) -> list[twin_drift.Group]:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(HEADER + "".join(rows))
+        self.addCleanup(os.unlink, f.name)
+        said, _ = twin_drift.speakerless_groups(f.name, {}, set(), None, sex)
+        return said
+
+    @staticmethod
+    def copy(iid: str, es: str) -> str:
+        """A Spanish-only Female copy, as align.py pairs it."""
+        return row(iid, SexCopyTests.EN, es, "mi oficio").replace("\tid\t", "\tsex-copy\t")
+
+    def test_the_halves_of_a_split_line_may_differ_beyond_an_ending(self) -> None:
+        said = self.found([
+            row("1", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
+            self.copy("2", "Soy sacerdotisa del culto imperial."),
+            row("3", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
+            self.copy("4", "Soy sacerdotisa del culto imperial."),
+        ], {"1": "male", "2": "female", "3": "male", "4": "female"})
+        self.assertEqual(said, [])
+
+    def test_copies_of_one_sex_must_agree(self) -> None:
+        said = self.found([
+            row("1", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
+            self.copy("2", "Soy sacerdotisa del culto imperial."),
+            self.copy("4", "Soy clériga del culto imperial."),
+        ], {"1": "male", "2": "female", "4": "female"})
+        self.assertEqual(len(said), 1)
+
+    def test_a_copy_with_no_sex_filter_is_compared_with_both(self) -> None:
+        said = self.found([
+            row("1", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
+            self.copy("2", "Soy sacerdotisa del culto imperial."),
+        ], {"1": "any", "2": "female"})
+        self.assertEqual(len(said), 1)
+
+    def test_sex_filtered_lines_of_the_english_are_still_compared(self) -> None:
+        said = self.found([
+            row("1", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),
+            row("2", self.EN, "Soy sacerdotisa del culto imperial.", "mi oficio"),
+        ], {"1": "male", "2": "female"})
+        self.assertEqual(len(said), 1)
+
+    def test_sexes_are_read_from_the_speaker_sex_filter(self) -> None:
+        info = {"type": "DialogueInfo", "flags": "", "speaker_id": "",
+                "text": "x", "filters": []}
+        records = [dict(info, id="1", data={"speaker_sex": "Male"}),
+                   dict(info, id="2", data={"speaker_sex": "Female"}),
+                   dict(info, id="3", data={"speaker_sex": "Any"})]
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin = os.path.join(tmp, "Plugin")
+            os.makedirs(os.path.join(plugin, "31_Dialogue"))
+            with open(os.path.join(plugin, "31_Dialogue", "0001_r.json"), "w",
+                      encoding="utf-8") as f:
+                json.dump(records, f)
+            self.assertEqual(twin_drift.sexes([plugin]),
+                             {"1": "male", "2": "female", "3": "any"})
+
+
 KEEP_HEADER = "# kind\twho\ten\tvariants\tnote\n"
 
 

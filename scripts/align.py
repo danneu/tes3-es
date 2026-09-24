@@ -13,7 +13,11 @@ text are escaped as \\n, \\r, \\t so the file stays one row per field.
 
 `match` says how the English was found: "id" when the two languages use the
 same record id, "topic+filters" when it came from the DialogueInfo fallback
-below. Readers that only want the text can ignore the column.
+below, "sex-copy" for a Spanish-only entry that is the Female (or Male)
+copy of the entry right before it in its topic's chain, with identical
+filters but the speaker sex, and so translates that entry's English
+(`sex_copy_of`, DECISIONS 274). Readers that only want the text can ignore
+the column.
 
 `topic` is the Dialogue topic a DialogueInfo lives under, empty for every
 other type. A DialogueInfo id is unique only inside its topic: Bethesda
@@ -277,6 +281,10 @@ def deleted(rec):
 
 MATCH_ID = "id"
 MATCH_FALLBACK = "topic+filters"
+MATCH_SEX_COPY = "sex-copy"
+
+# The speaker_sex values a sex copy and its sibling may carry (DECISIONS 274).
+SEXES = ("Male", "Female")
 
 # Fields a DialogueInfo carries that translation never touches. Together they
 # say when the entry fires, which is what identifies it inside its topic.
@@ -289,6 +297,36 @@ def info_sig(rec):
     """The structural signature of a DialogueInfo, as a hashable string."""
     return json.dumps([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
                       + [rec.get("data"), rec.get("filters")], sort_keys=True)
+
+
+def _without_sex(rec: dict[str, Any]) -> str:
+    """Everything that decides when and how an entry fires, but its speaker sex."""
+    data = dict(rec.get("data") or {})
+    data.pop("speaker_sex", None)
+    return json.dumps([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+                      + [data, rec.get("filters"), rec.get("script_text") or "",
+                         rec.get("sound_path") or ""], sort_keys=True)
+
+
+def sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str | None:
+    """The id of the entry `rec` is the speaker-sex copy of, or None.
+
+    Spanish marks gender where English does not, so a line whose English
+    serves a speaker of either sex can be split into a Male entry and a
+    Female entry (DECISIONS 274). The Male one keeps the English id; the
+    Female one is a Spanish-only entry that translates the same English. It
+    is recognised by its place and its filters, nothing else: it follows its
+    sibling directly in the prev_id chain of the same topic, the two carry
+    opposite speaker_sex filters (Male and Female), and every other filter,
+    the result script and the sound file are identical.
+    """
+    if prev is None or rec.get("prev_id") != prev.get("id"):
+        return None
+    sexes = {str((rec.get("data") or {}).get("speaker_sex")),
+             str((prev.get("data") or {}).get("speaker_sex"))}
+    if sexes != set(SEXES) or _without_sex(rec) != _without_sex(prev):
+        return None
+    return str(prev.get("id"))
 
 
 def scan(files):
@@ -941,6 +979,10 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
         registry=read_topics())
     copies = list(provenance.records(es_files))
     fields, effective = provenance.resolve_fields(copies, layer, parent_fields)
+    # Spanish entries by (topic index, id), to find a sex copy's sibling.
+    es_infos: dict[tuple[int, str], dict[str, Any]] = {
+        (ti, identity[1]): rec for identity, _s, ti, rec in copies
+        if identity[0] == "DialogueInfo"}
 
     # English masters have an explicit load order, as in the legacy scanner.
     # Keep the winning record's location and unpaired candidates for checks.
@@ -976,6 +1018,18 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 en_id = fallback[(ti, k[1])]
                 en_fields = en_in.get((j, en_id))
                 how = MATCH_FALLBACK
+            if en_fields is None:
+                sibling = sex_copy_of(rec, es_infos.get((ti, str(rec.get("prev_id") or ""))))
+                if sibling is not None:
+                    en_id = sibling
+                    en_fields = en_in.get((j, sibling))
+                    if en_fields is None and (ti, sibling) in fallback:
+                        en_id = fallback[(ti, sibling)]
+                        en_fields = en_in.get((j, en_id))
+                    if en_fields is not None:
+                        how = MATCH_SEX_COPY
+                    else:
+                        en_id = k[1]
             if en_fields is not None and j is not None:
                 # Multiple masters may carry the same English topic. Use its
                 # last declared copy, regardless of which copy paired first.

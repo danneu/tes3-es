@@ -190,6 +190,57 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual({r["topic"].lower(): r["en"] for r in rows},
                          {"first": "First unclaimed", "second": "Second unclaimed"})
 
+    @staticmethod
+    def info(entry: str, text: str, sex: str, prev: str = "", nxt: str = "",
+             **extra: Any) -> dict[str, Any]:
+        return {"type": "DialogueInfo", "id": entry, "prev_id": prev, "next_id": nxt,
+                "text": text, "speaker_id": "", "speaker_class": "Priest",
+                "data": {"dialogue_type": "Topic", "speaker_sex": sex},
+                "filters": [{"function": "VariableCompare", "id": "NoLore"}],
+                "script_text": "", **extra}
+
+    def sex_copy_layer(self, female: dict[str, Any]) -> None:
+        topic = {"type": "Dialogue", "id": "my trade", "dialogue_type": "Topic"}
+        english = [topic, self.info("orig", "I am a priest.", "Any", nxt="next"),
+                   self.info("next", "I am a monk.", "Any", prev="orig")]
+        spanish = [dict(topic, id="mi oficio"),
+                   self.info("orig", "Soy sacerdote.", "Male", nxt="copy"), female,
+                   self.info("next", "Soy monje.", "Any", prev="copy")]
+        self.layer("core", None, spanish, english)
+
+    def coverage_ids(self) -> set[str]:
+        path = self.root / "aligned.coverage.tsv"
+        with path.open(encoding="utf-8", newline="") as stream:
+            return {r["id"] for r in csv.DictReader(stream, delimiter="\t")}
+
+    def test_a_female_copy_translates_the_english_of_its_male_sibling(self) -> None:
+        self.sex_copy_layer(self.info("copy", "Soy sacerdotisa.", "Female",
+                                      prev="orig", nxt="next"))
+        rows = {r["id"]: r for r in self.rows()}
+        self.assertEqual(rows["copy"]["en"], "I am a priest.")
+        self.assertEqual(rows["copy"]["match"], "sex-copy")
+        self.assertEqual(rows["orig"]["match"], "id")
+        self.assertEqual(self.coverage_ids(), set())
+
+    def test_a_copy_that_differs_in_more_than_sex_or_place_has_no_english(self) -> None:
+        cases = {
+            "other filters": self.info("copy", "Soy sacerdotisa.", "Female", prev="orig",
+                                       filters=[]),
+            "other result": self.info("copy", "Soy sacerdotisa.", "Female", prev="orig",
+                                      script_text="Journal x 10"),
+            "same sex": self.info("copy", "Soy sacerdote.", "Male", prev="orig"),
+            "no sex": self.info("copy", "Soy sacerdotisa.", "Any", prev="orig"),
+            "not next in chain": self.info("copy", "Soy sacerdotisa.", "Female", prev="next"),
+            "unchained": self.info("copy", "Soy sacerdotisa.", "Female"),
+        }
+        for name, female in cases.items():
+            with self.subTest(name):
+                self.layers, self.sources = [], []
+                self.sex_copy_layer(female)
+                ids = {r["id"] for r in self.rows()}
+                self.assertNotIn("copy", ids)
+                self.assertEqual(self.coverage_ids(), {"copy"})
+
     def test_conflicting_copies_survive_with_all_exact_source_locations(self) -> None:
         first = self.layer("core", None, [self.book()], [self.book("Book", "Text")])
         same = self.write_json("copy/same.json", [self.book()])
