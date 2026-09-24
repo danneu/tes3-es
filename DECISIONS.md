@@ -2373,3 +2373,13 @@ Context: review R25 of writer 21's work (DECISIONS 266) found two errors of fact
 Decision: (1) 266's Context says "None of the English ids is taught by AddTopic in any master." That is wrong for my trade: the Spanish chargen captain's line (Morrowind 1729913769476329813, topic tareas, speaker chargen captain) runs `addtopic "mi oficio"`, so every player knows "mi oficio" from the start. The conclusion of 266(1) stands and is stronger: nothing taught "mi ocupación", while "mi oficio" was known, so the Mournhold gardeners, caretaker and journalists and Erich the Unworthy had no answer under the topic every player has. (2) 266(4) says "contratar guardias" is the Hlaalu stronghold. It is the Redoran stronghold: Galsa Gindu is Redoran and the lines are filtered on HR_Stronghold. The decision to keep "contratar guardias" and "reclutar guardias" apart is unchanged.
 
 Consequences: none on the tree.
+
+## 273. The book pass resumes before any Voice drift pass (2026-09-24)
+
+Context: the 2026-09-23 polish left two large jobs, both needing the translate-batches workflow: the book pass (ROADMAP 6, 579 units, parked since 2026-09-10), which would also clear the STATUS book queue (about 30 fixes found during the polish), and the Voice-topic twin drift (440 groups, about 1,200 records, reported by twin_drift.py and not ratcheted).
+
+Decision: owner, 2026-09-24: resume the book pass first, with the book queue folded into it. The Voice drift pass waits.
+
+Rejected: both passes in a row (token cost); Voice first (a consistency issue, where the books hold meaning errors); stopping after the polish.
+
+Consequences: ROADMAP 6 is the current pass again; Voice drift stays a reported metric.
