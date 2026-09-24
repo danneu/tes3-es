@@ -42,7 +42,10 @@ covers, four findings:
             Cell or NotCell filter, GetPCCell, ShowMap), differ from the
             cover(V) of its English record's values: a value swapped for a
             sibling value, or moved to another role, is caught here, which
-            the value checks below cannot see;
+            the value checks below cannot see. GetPCCell and ShowMap calls
+            are compared in line order where both records hold as many
+            (two or more) of the role, so two calls that trade values are
+            caught too;
   spanish   a value in any other live Spanish record whose Spanish cells are
             cover(V) for no English value V of the same kind; reported
             against the nearest V;
@@ -408,6 +411,12 @@ def keyed(corpus: dict[str, list[Record]],
 Role = str
 
 
+# The roles a record states in line order (script calls); see check().
+ORDERED_ROLES: tuple[Role, ...] = ("getpccell", "showmap")
+# A value in the record pass: its role, whether it is a ShowMap literal, its cells.
+CellKey = tuple[Role, bool, Cells]
+
+
 def role(ref: cell_refs.Ref) -> Role:
     return ref.func or ref.where
 
@@ -508,22 +517,36 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
         rid = f"{es_rec.get('type')} {es_rec.get('id')}"
         # Keyed by role and cells: a Cell filter turned NotCell, or a
         # speaker_cell turned GetPCCell, covers the same cells to another end.
-        want_c: Counter[tuple[Role, bool, Cells]] = Counter()
-        want_v: dict[tuple[Role, bool, Cells], str] = {}
-        for rl, value in record_values(en_path, en_rec, english=True):
-            cells = cover.english(value)
-            if cells:
-                want_c[(rl, value[0], cells)] += 1
-                want_v.setdefault((rl, value[0], cells), value[1])
-        got_c: Counter[tuple[Role, bool, Cells]] = Counter()
-        got_v: dict[tuple[Role, bool, Cells], str] = {}
-        for rl, value in record_values(es_path, es_rec, english=False):
-            cells = cover.runtime(value)
-            if cells:
-                got_c[(rl, value[0], cells)] += 1
-                got_v.setdefault((rl, value[0], cells), value[1])
+        want_l = [((rl, value[0], cells), value[1])
+                  for rl, value in record_values(en_path, en_rec, english=True)
+                  if (cells := cover.english(value))]
+        got_l = [((rl, value[0], cells), value[1])
+                 for rl, value in record_values(es_path, es_rec, english=False)
+                 if (cells := cover.runtime(value))]
+        # A script's GetPCCell and ShowMap calls are statements in line
+        # order: where both sides hold as many (two or more) of a role, the
+        # n-th Spanish call answers the n-th English one, so two swapped
+        # calls are found; with different counts the role is compared as a
+        # multiset.
+        in_order: list[tuple[CellKey, str, CellKey, str]] = []
+        for rl in ORDERED_ROLES:
+            w = [x for x in want_l if x[0][0] == rl]
+            g = [x for x in got_l if x[0][0] == rl]
+            if len(w) != len(g) or len(w) < 2:   # one call each: the multiset says it
+                continue
+            in_order += [(a[0], a[1], b[0], b[1]) for a, b in zip(w, g) if a[0] != b[0]]
+            want_l = [x for x in want_l if x[0][0] != rl]
+            got_l = [x for x in got_l if x[0][0] != rl]
+        want_c: Counter[CellKey] = Counter(k for k, _v in want_l)
+        want_v: dict[CellKey, str] = {}
+        for k, v in want_l:
+            want_v.setdefault(k, v)
+        got_c: Counter[CellKey] = Counter(k for k, _v in got_l)
+        got_v: dict[CellKey, str] = {}
+        for k, v in got_l:
+            got_v.setdefault(k, v)
         lost, gained = want_c - got_c, got_c - want_c
-        if not lost and not gained:
+        if not lost and not gained and not in_order:
             continue
         hit = kept.match(("record", rid.lower()))
         if hit is not None:
@@ -531,6 +554,11 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
             continue
         block = [f"cell-parity: record {rid!r}: covers other cells than its English record "
                  f"({es_path})"]
+        for (rl, ismap, want), en_v, (_r, _m, got), es_v in in_order:
+            block.append(f"  english {label((ismap, en_v))!r} is spanish "
+                         f"{label((ismap, es_v))!r} (in line order)")
+            block += [f"    LOST   {s}" for s in cover.shown(want - got)]
+            block += [f"    GAINED {s}" for s in cover.shown(got - want)]
         spare = list(gained.elements())
         for lk in sorted(lost.elements(), key=lambda c: (c[1], c[0], sorted(c[2]))):
             rl, ismap, want = lk

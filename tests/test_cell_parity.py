@@ -413,6 +413,40 @@ class CellParityTest(unittest.TestCase):
             self.assertIn("  english 'Raven Rock, Mine' is spanish 'Roca del Cuervo, Mina' "
                           f"(role speaker_cell -> {role})", out)
 
+    def test_script_calls_that_trade_values_are_found_in_line_order(self) -> None:
+        # Two GetPCCell (or ShowMap) lines whose values trade places: the
+        # multiset of covers is the same, the line order is not.
+        places = [exterior('Ald Velothi', 5), exterior('Gnaar Mok', 6)]
+        pcc = ('if ( GetPCCell "{0}" == 1 )\n  MessageBox "a"\nendif\n'
+               'if ( GetPCCell "{1}" == 1 )\n  MessageBox "b"\nendif')
+        smap = 'ShowMap "{0}"\nShowMap "{1}"'
+        cases = [(pcc, ('Raven Rock, Mine', 'Raven Rock, Mine Entrance'),
+                  ('Roca del Cuervo, Mina', 'Roca del Cuervo, Mina, Entrada'),
+                  "english 'Raven Rock, Mine' is spanish 'Roca del Cuervo, Mina, Entrada' "
+                  "(in line order)\n    LOST   Roca del Cuervo, Mina\n"),
+                 (smap, ('Ald Velothi', 'Gnaar Mok'), ('Ald Velothi', 'Gnaar Mok'),
+                  "english 'ShowMap Ald Velothi' is spanish 'ShowMap Gnaar Mok' "
+                  "(in line order)\n    LOST   Ald Velothi\n    GAINED Gnaar Mok")]
+        for text, en_vals, es_vals, finding in cases:
+            en = english() + places + [script('Calls', text.format(*en_vals))]
+            for swap in (False, True):
+                vals = es_vals[::-1] if swap else es_vals
+                es = spanish(FIXED, OVERRIDE + places + [script('Calls', text.format(*vals))])
+                code, out = self.run_gate(en, es)
+                if not swap:
+                    self.assertEqual(code, 0, out)
+                    continue
+                self.assertEqual(code, 1, out)
+                self.assertIn("cell-parity: record 'Script Calls'", out)
+                self.assertIn(finding, out)
+        # With a call more on one side the role is compared as a multiset.
+        en = english() + places + [script('Calls', smap.format('Ald Velothi', 'Gnaar Mok'))]
+        es = spanish(FIXED, OVERRIDE + places + [script(
+            'Calls', smap.format('Gnaar Mok', 'Ald Velothi') + '\nShowMap "Ald Velothi"')])
+        code, out = self.run_gate(en, es)
+        self.assertIn("  spanish 'ShowMap Ald Velothi' has no English counterpart", out)
+        self.assertNotIn('line order', out)
+
     def test_an_english_bare_multiword_getpccell_is_not_read(self) -> None:
         # Unlike ShowMap, GetPCCell takes one argument: a second bare word
         # stops the script from compiling, so the English matches nothing.
