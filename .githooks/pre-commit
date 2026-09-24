@@ -22,10 +22,14 @@ fi
 root=$(git rev-parse --show-toplevel)
 cd "$root"
 
+# core.quotePath=false: by default git prints a path with a non-ASCII byte
+# quoted, with octal escapes ("src/.../0700_extra\303\261os_mecanismos.json"),
+# and the pattern below, anchored at "src/", would not match it.
 if git rev-parse --verify -q HEAD >/dev/null; then
-    staged=$(git diff --cached --name-only)
+    staged=$(git -c core.quotePath=false diff --cached --name-only)
 else
-    staged=$(git diff --cached --name-only "$(git hash-object -t tree /dev/null)")
+    staged=$(git -c core.quotePath=false diff --cached --name-only \
+        "$(git hash-object -t tree /dev/null)")
 fi
 
 # Everything the checks read: the source tree, the scripts and their tests,
