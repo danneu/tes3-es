@@ -2345,3 +2345,13 @@ Decision: (1) Tribunal's "Avance" is renamed "Ascenso" (rename_topic.py), so its
 Rejected: keeping "Avance" and teaching it with an AddTopic in Tribunal (two topics for one English topic in the same list, the same answer asked two ways); adding "avance" to a Vedam line (a link written to rescue a registry split).
 
 Consequences: topics.tsv Tribunal Advancement -> Ascenso; the file is 0859_Ascenso.json. Order checked with scratch/20260923-writer21-order.py (a simulation of infoorder.hpp over the three English masters and the three Spanish plugins, re-created Spanish ids compared at their English partner's place): the merged Ascenso holds 182 infos, 0 pairs out of English order, the English Advancement and Bloodmoon promotion infos all present. twins 0, 0 stale. STATUS run A134.
+
+## 268. "pinta" for appearance is rewritten; "tipos de mala pinta" stays (2026-09-23)
+
+Context: "tener buena/mala pinta" and "qué pinta" for "look, appearance" are peninsular in register; a Mexican reader understands them but would say "te ves", "tiene buen aspecto" or "tienes cara de". Review R24 counted 24 such uses in dialogue (TOOLING 263 said 23; últimos rumores has 3: 1638734833268324166, 29868263652563927332, 865122772262155073). "tipos de mala pinta" ("shady-looking types") is common across Latin America. "yegua pinta" (piebald) is another word.
+
+Decision: (1) Owner, 2026-09-23: the uses of "pinta" meaning appearance are rewritten per line with "te ves", "aspecto", "cara de" or a like wording the English supports. (2) "tipos de mala pinta" and its plural and feminine forms stay. (3) variety-lexicon.tsv gains a row for "pinta" in this sense, which lets "de mala pinta" after a noun of persons and "pinta" as the adjective of a horse pass.
+
+Rejected: rewriting "tipos de mala pinta" too ("tipos sospechosos", "con mala facha"); leaving every use, since each reads as Spain to the target reader.
+
+Consequences: about 24 dialogue lines; book uses go to the STATUS book queue.
