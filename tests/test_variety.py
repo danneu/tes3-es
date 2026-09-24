@@ -33,9 +33,27 @@ El vídeo muestra zumo, cerillas, melocotones, judías y alubias. Aparca ya.
 Qué follón; estoy cabreado, mosqueado por esa chorrada. Toca las narices.
 Vete a tomar por culo. El coste del camarero junto a la cuneta. Ve a por él.
 Espera hasta que no quede nada. Has de marcharte. Llevas razón. Va por libre.
-Enhorabuena. Algún que otro vendrá. Cuanto antes llegues, antes saldrás."""
+Enhorabuena. Algún que otro vendrá. Cuanto antes llegues, antes saldrás.
+Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean."""
+        self.assertTrue(lexicon.candidate_safe)
         self.assertEqual(sorted(variety.lexicon_hits(text, lexicon)),
                          reference_lexicon_hits(text, lexicon))
+
+    def test_ir_de_and_exclamative_menudo_are_peninsular(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
+        for text, word in (("¿De qué va esto, orco?", "va"),
+                           ("No sé de qué iba todo aquello.", "iba"),
+                           ("Oh, menuda infección tienes.", "menuda"),
+                           ("¡Y menudo banquete!", "menudo")):
+            with self.subTest(text=text):
+                self.assertEqual([w for _a, _b, w in variety.lexicon_hits(text, lexicon)],
+                                 [word])
+        for text in ("¿De qué va a servir?", "Lo veo a menudo por aquí.",
+                     "¿De qué se trata, orco?", "Es un hombre menudo y callado.",
+                     "Por lo menudo del asunto, no importa."):
+            with self.subTest(text=text):
+                self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
 
     def test_non_candidate_field_skips_the_exact_rules(self) -> None:
         root = Path(__file__).resolve().parents[1]
