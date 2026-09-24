@@ -1053,12 +1053,12 @@
     "flags": "",
     "id": "25801247022820415156",
     "prev_id": "496627295199233926",
-    "next_id": "1445032539291688358",
+    "next_id": "5271433420532222827",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1087,8 +1087,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1445032539291688358",
+    "id": "5271433420532222827",
     "prev_id": "25801247022820415156",
+    "next_id": "1445032539291688358",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Buoyant Armiger",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una Boyante Armiger, miembro de una pequeña orden militar del Templo del Tribunal, consagrada en exclusiva a Lord Vivec y que solo ante él responde. Nos guiamos por el espíritu heroico de exploración y aventura de Lord Vivec, y emulamos su maestría en las diversas artes del combate personal, la cortesía caballeresca y el verso sutil. Servimos al Templo como campeones y caballeros andantes, y somos rivales amistosos de los ordenanzas, más solemnes que nosotros, en nuestra entrega al servicio de Lord Vivec y del Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1445032539291688358",
+    "prev_id": "5271433420532222827",
     "next_id": "2333116703245499433",
     "data": {
       "dialogue_type": "Topic",
@@ -1197,12 +1233,12 @@
     "flags": "",
     "id": "2025920237158899747",
     "prev_id": "71702502350715343",
-    "next_id": "311292777396029520",
+    "next_id": "3081607236926473335",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1231,14 +1267,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "311292777396029520",
+    "id": "3081607236926473335",
     "prev_id": "2025920237158899747",
-    "next_id": "2886821057755215064",
+    "next_id": "311292777396029520",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Warlock",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una bruja. Me até por juramento y obra al servicio de un señor daedra, y a cambio recibí dones de conocimiento y de poder. El Templo llama malos daedra a mis patronos, y quizá no sean muy amables... pero yo tampoco lo soy, la verdad. Si sientes curiosidad y no tienes miedo, puedo contarte un poco sobre los malos daedra y las invocaciones daédricas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Warlock; Daedra, Necromancy"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "311292777396029520",
+    "prev_id": "3081607236926473335",
+    "next_id": "2431943391372693729",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1267,14 +1339,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2886821057755215064",
+    "id": "2431943391372693729",
     "prev_id": "311292777396029520",
-    "next_id": "2994039581074732093",
+    "next_id": "2886821057755215064",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una mercader, una comerciante general. Compro y vendo un poco de todo: armas, armaduras, ropa, libros, objetos de toda clase. Echa un vistazo; quiero saber qué te interesa. O si traes cosas que quieras vender, déjame verlas y te doy un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2886821057755215064",
+    "prev_id": "2431943391372693729",
+    "next_id": "3852923573809310008",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1303,14 +1411,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2994039581074732093",
+    "id": "3852923573809310008",
     "prev_id": "2886821057755215064",
-    "next_id": "16121119831397932765",
+    "next_id": "2994039581074732093",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una mercader, una comerciante general. Viajo en busca de oportunidades para sacar un beneficio. Por ahora no estoy haciendo negocios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2994039581074732093",
+    "prev_id": "3852923573809310008",
+    "next_id": "2068771892516342995",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1339,8 +1483,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "16121119831397932765",
+    "id": "2068771892516342995",
     "prev_id": "2994039581074732093",
+    "next_id": "16121119831397932765",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Smith",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una herrera. Hago, vendo y reparo armas y armaduras. Puedo hablarte de los estilos de armadura y los tipos de armas básicos. También puedo decirte cómo cuidar las armas deterioradas y la armadura estropeada, y venderte las herramientas de armero, si tienes necesidad. También reparo armas y armaduras, por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Smith; Repair Weapons and Armor; basic weapon and armor descriptions"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16121119831397932765",
+    "prev_id": "2068771892516342995",
     "next_id": "20142100453154224194",
     "data": {
       "dialogue_type": "Topic",
@@ -1377,12 +1557,12 @@
     "flags": "",
     "id": "20142100453154224194",
     "prev_id": "16121119831397932765",
-    "next_id": "13304256102562717893",
+    "next_id": "2419671928032298766",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1411,8 +1591,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "13304256102562717893",
+    "id": "2419671928032298766",
     "prev_id": "20142100453154224194",
+    "next_id": "13304256102562717893",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Sharpshooter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una tiradora de primera. Me gano la vida como mercenaria, con contratos cortos de guardia de caravanas o de escolta de expediciones, o con contratos largos al servicio de nobles y mercaderes. Domino las diversas armas de tirador y puedo entrenarte en su uso por un precio módico.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sharpshooter; like Archer"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13304256102562717893",
+    "prev_id": "2419671928032298766",
     "next_id": "15648313093151222157",
     "data": {
       "dialogue_type": "Topic",
@@ -1557,12 +1773,12 @@
     "flags": "",
     "id": "20176256091647614653",
     "prev_id": "1130113111152019012",
-    "next_id": "1520227141216505511",
+    "next_id": "3157856605204348647",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1591,14 +1807,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1520227141216505511",
+    "id": "3157856605204348647",
     "prev_id": "20176256091647614653",
-    "next_id": "1871324701711131657",
+    "next_id": "1520227141216505511",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una cantinera. Tengo comida a la venta y camas para los huéspedes. Conozco bien la zona y puedo compartir contigo el saber local o, si lo prefieres, hablarte de las tradiciones de Morrowind. Lo más seguro es que también haya oído los últimos rumores, y los comparto contigo con gusto, en buena camaradería.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Publican; pub food, sleeping"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1520227141216505511",
+    "prev_id": "3157856605204348647",
+    "next_id": "1357372287385047944",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1608,7 +1860,43 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Pertenezco al clero del Templo del Tribunal: intercedo entre Almsivi y sus adoradores, cuido del templo y de los santuarios, y aconsejo y educo a los fieles y a los seglares. Puedo hablarte del Templo, los daedra, los santos y los antepasados. Puedo explicarte las peregrinaciones y por qué odiamos la necromancia. También puedo contarte algo de otros cultos.",
+    "text": "Soy sacerdote del Templo del Tribunal, intercesor entre Almsivi y sus adoradores, guardián del templo y los santuarios, y consejero y educador de los fieles y los seglares. Puedo hablarte del Templo, los daedra, los santos y los antepasados. Puedo explicarte las peregrinaciones y por qué odiamos la necromancia. También puedo contarte algo de otros cultos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Priest; Cults, Shrines [Temple], Healing, Cure Disease shrines"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1357372287385047944",
+    "prev_id": "1520227141216505511",
+    "next_id": "1871324701711131657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy sacerdotisa del Templo del Tribunal, intercesora entre Almsivi y sus adoradores, cuidadora del templo y los santuarios, y consejera y educadora de los fieles y los seglares. Puedo hablarte del Templo, los daedra, los santos y los antepasados. Puedo explicarte las peregrinaciones y por qué odiamos la necromancia. También puedo contarte algo de otros cultos.",
     "filters": [
       {
         "index": 0,
@@ -1628,13 +1916,13 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1871324701711131657",
-    "prev_id": "1520227141216505511",
-    "next_id": "11209101542039813788",
+    "prev_id": "1357372287385047944",
+    "next_id": "9055172180748294140",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1644,7 +1932,43 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Pertenezco al clero del Templo del Tribunal: intercedo entre Almsivi y sus adoradores, cuido del templo y de los santuarios, y aconsejo y educo a los fieles y a los seglares. Puedo hablarte del Templo, los daedra, los santos y los antepasados. Puedo explicarte las peregrinaciones y por qué odiamos la necromancia. También puedo contarte algo de otros cultos.",
+    "text": "Soy sacerdote del Templo del Tribunal, intercesor entre Almsivi y sus adoradores, guardián del templo y los santuarios, y consejero y educador de los fieles y los seglares. Puedo hablarte del Templo, los daedra, los santos y los antepasados. Puedo explicarte las peregrinaciones y por qué odiamos la necromancia. También puedo contarte algo de otros cultos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Priest; Cults, Shrines [Temple], Healing, Cure Disease shrines"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9055172180748294140",
+    "prev_id": "1871324701711131657",
+    "next_id": "11209101542039813788",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy sacerdotisa del Templo del Tribunal, intercesora entre Almsivi y sus adoradores, cuidadora del templo y los santuarios, y consejera y educadora de los fieles y los seglares. Puedo hablarte del Templo, los daedra, los santos y los antepasados. Puedo explicarte las peregrinaciones y por qué odiamos la necromancia. También puedo contarte algo de otros cultos.",
     "filters": [
       {
         "index": 0,
@@ -1664,13 +1988,13 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11209101542039813788",
-    "prev_id": "1871324701711131657",
-    "next_id": "13359113832886519395",
+    "prev_id": "9055172180748294140",
+    "next_id": "7361713731439418745",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1699,14 +2023,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "13359113832886519395",
+    "id": "7361713731439418745",
     "prev_id": "11209101542039813788",
-    "next_id": "127951644317627001",
+    "next_id": "13359113832886519395",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest Service",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy sacerdotisa del culto imperial. Mi labor es interceder ante los dioses en nombre de los miembros de nuestro culto. El culto imperial ofrece ciertos beneficios a sus miembros en nuestros santuarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Priest; Cults, Shrines [Imperial Cult], Healing, Cure Disease shrines"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13359113832886519395",
+    "prev_id": "7361713731439418745",
+    "next_id": "3994189390133619224",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1735,8 +2095,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "127951644317627001",
+    "id": "3994189390133619224",
     "prev_id": "13359113832886519395",
+    "next_id": "127951644317627001",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Priest",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy sacerdotisa del culto imperial. Mi labor es interceder ante los dioses en nombre de los miembros de nuestro culto. El culto imperial ofrece ciertos beneficios a sus miembros en nuestros santuarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Priest; Cults, Shrines [Imperial Cult], Healing, Cure Disease shrines"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "127951644317627001",
+    "prev_id": "3994189390133619224",
     "next_id": "2429314052843725690",
     "data": {
       "dialogue_type": "Topic",
@@ -1773,12 +2169,12 @@
     "flags": "",
     "id": "2429314052843725690",
     "prev_id": "127951644317627001",
-    "next_id": "2410579041563322466",
+    "next_id": "9764010539946817351",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1807,14 +2203,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2410579041563322466",
+    "id": "9764010539946817351",
     "prev_id": "2429314052843725690",
-    "next_id": "576816868189709539",
+    "next_id": "2410579041563322466",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una pobre, una del humilde pueblo llano. Me abro camino en el mundo lo mejor que puedo, trabajando en los campos, las cocinas y los talleres de los señores de las Grandes Casas. Cuando los tiempos son buenos, vivo bastante bien de mi propio trabajo. Cuando los tiempos son duros, vivo de la gracia y la generosidad del clan, y de la caridad y las buenas obras del Templo. No soy una mendiga ignorante; en el Templo nos educan a todos sin cobrarnos nada, y a lo mejor puedo enseñarte algo de las tradiciones de Morrowind.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pauper; Dunmer; MAKE SURE THIS TOPIC IS ABOVE THE GENERIC IMPERIAL PAUPER; Common Sense Morrowind, Local Info"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2410579041563322466",
+    "prev_id": "9764010539946817351",
+    "next_id": "9106135577250503100",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1843,14 +2275,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "576816868189709539",
+    "id": "9106135577250503100",
     "prev_id": "2410579041563322466",
-    "next_id": "28174217073020031061",
+    "next_id": "576816868189709539",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una pobre, una del humilde pueblo llano. Me abro camino en el mundo lo mejor que puedo, trabajando en los campos, las cocinas y los talleres de señores y comerciantes. Cuando los tiempos son buenos, vivo bastante bien de mi propio trabajo. Cuando los tiempos son duros, no me queda más que esperar la caridad de los nobles y los comerciantes ricos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pauper; Common Sense Morrowind, Local Info"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "576816868189709539",
+    "prev_id": "9106135577250503100",
+    "next_id": "1278272520593521553",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1879,14 +2347,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "28174217073020031061",
+    "id": "1278272520593521553",
     "prev_id": "576816868189709539",
-    "next_id": "2821514075163899792",
+    "next_id": "28174217073020031061",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una noble de la Gran Casa Redoran. Es mi solemne deber y mi honor servir a mi casa y a mi clan como líder y protectora de sus antiguos derechos. En las antiguas tradiciones marciales de la Casa Redoran, soy caballera y campeona del clan. Me ocupo del bienestar y la influencia de nuestra casa, y me esfuerzo por ganar honor y gloria para mí, para mis vasallos y para mis humildes parientes. Sirvo mientras plazca al clan y al Templo, y ofrezco las obras y servicios públicos que corresponden a mi posición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble; Redoran"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28174217073020031061",
+    "prev_id": "1278272520593521553",
+    "next_id": "6756323677748094052",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1915,14 +2419,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2821514075163899792",
+    "id": "6756323677748094052",
     "prev_id": "28174217073020031061",
-    "next_id": "1917531930326768520",
+    "next_id": "2821514075163899792",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una noble de la Gran Casa Hlaalu. Es mi privilegio y mi placer servir a mi casa y a mi clan como líder y protectora de sus antiguas prerrogativas. En las grandes tradiciones mercantiles de la Casa Hlaalu, soy una princesa de los mercaderes. Me ocupo de la riqueza y la influencia de nuestra casa, y me esfuerzo por conseguir beneficio y riqueza para mí, para mis vasallos y para mis humildes clientes y parientes. Sirvo mientras plazca al clan y al Consejo, y ofrezco las obras y servicios públicos que corresponden a mi posición.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble; Hlaalu"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2821514075163899792",
+    "prev_id": "6756323677748094052",
+    "next_id": "9487202715179978898",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1951,14 +2491,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1917531930326768520",
+    "id": "9487202715179978898",
     "prev_id": "2821514075163899792",
-    "next_id": "35477060943224856",
+    "next_id": "1917531930326768520",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una noble de la Gran Casa Telvanni. Gobierno mis tierras y a mis parientes por derecho superior de ingenio, voluntad, riqueza y sabiduría. En las antiguas tradiciones arcanas de la Casa Telvanni, soy una maga, diestra en todas las artes de la guerra y del mando. Con mi propio arte y mi dominio, traigo prosperidad y poder a mi torre, honor a mi casa y seguridad a mis parientes y vasallos. Mientras nadie se atreva a desafiar mi maestría hechicera, así aseguro la salud, la riqueza y la seguridad de mi casa y de su gente.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble; Telvanni"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1917531930326768520",
+    "prev_id": "9487202715179978898",
+    "next_id": "3978092174112256134",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -1987,8 +2563,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "35477060943224856",
+    "id": "3978092174112256134",
     "prev_id": "1917531930326768520",
+    "next_id": "35477060943224856",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Noble",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy una noble, elevada por nacimiento y distinción a los rangos más altos de la sociedad imperial. No tengo un oficio, como tal, aunque de vez en cuando me ocupo de una cosa u otra y colecciono raros tesoros de belleza y refinamiento. Y si además resultan valiosos, no hay nada de malo en ello. Mi alta posición no está exenta de responsabilidades, claro. Debo estar al servicio del emperador y de los Consejos, darles consejo y apoyo y, cuando el deber llama, empuñar hechizo y espada para proteger al pueblo llano del Imperio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Noble; generic [Imperial]; make sure more specific Great House noble topics are above this one"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "35477060943224856",
+    "prev_id": "3978092174112256134",
     "next_id": "1286514468136024045",
     "data": {
       "dialogue_type": "Topic",
@@ -2740,12 +3352,12 @@
     "flags": "",
     "id": "15382100702495829733",
     "prev_id": "16885212043000523346",
-    "next_id": "5022877933912689",
+    "next_id": "4177538260429124847",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2774,14 +3386,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "5022877933912689",
+    "id": "4177538260429124847",
     "prev_id": "15382100702495829733",
-    "next_id": "2466828070211211740",
+    "next_id": "5022877933912689",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy plebeya. Hago lo que haga falta: cocinar, limpiar, construir, hornear, hacer y deshacer. Y, por el acento, se nota que TÚ eres forastero. Como acabas de llegar a estas tierras, quizá quieras que te cuente algo del saber local.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Commoner; Morrowind lore, local lore"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5022877933912689",
+    "prev_id": "4177538260429124847",
+    "next_id": "6957637960208054451",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2810,14 +3458,50 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2466828070211211740",
+    "id": "6957637960208054451",
     "prev_id": "5022877933912689",
-    "next_id": "2027717831420915150",
+    "next_id": "2466828070211211740",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
       "speaker_rank": -1,
-      "speaker_sex": "Any",
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Clothier",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy costurera. Hago ropa y la vendo. También compro ropa en buen estado; con un poco de trabajo la dejo como nueva y la revendo. Sobre todo hago y vendo ropa dunmer, pero hay quien también quiere ropa imperial y ropa ashlander.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Clothier; Dunmer clothing; Imperial Clothing; Ashlander clothing"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2466828070211211740",
+    "prev_id": "6957637960208054451",
+    "next_id": "8989804996480508926",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
       "player_rank": -1
     },
     "speaker_id": "",
@@ -2846,8 +3530,44 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "2027717831420915150",
+    "id": "8989804996480508926",
     "prev_id": "2466828070211211740",
+    "next_id": "2027717831420915150",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Champion",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me gusta alardear, pero mi gente me llama campeona, una noble guerrera de los ashlanders. Entre mis deberes está proteger el honor de la tribu en la paz y en la guerra. Doy consejo al ashkhan en las cuestiones de la tribu y la represento ante huéspedes e intrusos. Hay cosas que deberías saber sobre la cortesía y los desafíos entre los ashlanders si no quieres ofender a nadie.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Champion; Ashlanders in war, ashkhan, courtesy; challenges"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2027717831420915150",
+    "prev_id": "8989804996480508926",
     "next_id": "43631973834029895",
     "data": {
       "dialogue_type": "Topic",

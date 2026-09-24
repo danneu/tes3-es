@@ -16214,7 +16214,19 @@
         }
       ],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "warlock.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "3081607236926473335",
+          "field": "text",
+          "topic": "mi oficio",
+          "reason": "the Female copy of the Warlock class line (DECISIONS 274): a woman of the class says \"Soy una bruja\", the feminine of Brujo; the Male copy 2025920237158899747 keeps \"Soy un brujo\".",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "Hechicero is already the Sorcerer class; plural tolerated.",
         "Hechicero is the Sorcerer class (DECISIONS 13)."
