@@ -546,6 +546,35 @@ English changes.
   is "la Señora de la Noche". A Daedric "mistress" is "señora", not
   "maestra" (bk_InvocationOfAzura).
 
+### Series set by run B08 (draft DECISIONS 294)
+
+- **The Real Barenziah**: each volume's title line repeats its name, "La
+  auténtica Barenziah vol. I" .. "vol. V" (the English "Part N" line is
+  the same title; DECISIONS 289(3) did the Biography so). "Milady" and
+  "Milord" stay as vocatives with the capital; "Milady Queen" / "Milord
+  King" are "Majestad"; Straw and Darkmoor in English; "Isla Summerset".
+- **"Ring of the Ancestors"** is "Anillo de los Antepasados", capitalized
+  as the English, before "Un-Clan-Bajo-Luna-y-Estrella", in books and
+  dialogue alike. "House People" is "la gente de las Casas".
+- **The Hunt books** (bk_PostingOfTheHunt, bk_TalMarogKersResearches):
+  "la Caza", "la Caza Salvaje" (plural "Cazas Salvajes"), "la Lanza de la
+  amarga piedad" (the item), "la Piel del salvador"; the ritual roles keep
+  their capitals (Cazador, Liebre, Presa Inocente); "el maestro de la Caza"
+  (an office, lower case).
+- **bk_Yagrum's_Book** and **bk_Artifacts_Tamriel**: the title line of both
+  is "Artefactos tamriélicos", following the English heading "Tamrielic
+  Artifacts", which differs from both English names (a different title,
+  not a translation drift); from "Cota de malla del señor" on, the Tribunal
+  copy takes the B08 text. "resistir magicka" without the article (the
+  spell term).
+- **A title line that is a different English heading** keeps its own
+  words (bk_a1_1_elone_to_Balmora "De Seyda Neen a Balmora por el
+  camino"); the name wins only when the two are the same title.
+- **Caius's package** (bk_a1_1_packagedecoded,
+  bk_a1_1_directionscaiuscosades): "Su Majestad", "Su Soberanísima
+  Majestad", "caballero andante", "Orden Imperial de los Espadas", the
+  Blades rank "novato"; the letter keeps usted to Caius.
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -611,6 +640,15 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_Mysticism** (159, B07): magic schools lower case.
 - **bk_NerevarMoonandStar** (161, B07): "la gente de las Casas".
 
+### Run B08 (rows 169-192), done
+
+- **bk_PilgrimsPath** (169, B08): "aceptará una espada larga de plata
+  común".
+- **bk_RealBarenziah5** (171, B08): "Su mirada se quedó en blanco", "¿Pesar?
+  Sí. Pesar."; Straw kept.
+- **bk_Yagrum's_Book** (185, B08): calq passive; first of the pair.
+- **bk_a1_1_packagedecoded** (190, B08): "Su Majestad", "caballero andante".
+
 ### Later runs
 
 - **Found in run B07** (series above): **bk_varietiesoffaithintheempire**
@@ -619,7 +657,7 @@ flag; the classes are in Part 1. The English settles every item below.
 - **Found in run B06** (series above): **bk_varietiesoffaithintheempire**
   (338, B15): "el Propósito Psijiic" -> "el Empeño Psijic" ("Psijic
   Endeavor", as bk_ChangedOnes).
-- **Found in run B05** (series above): **bk_realbarenziah5** (171, B08), **bk_realbarenziah2-4**
+- **Found in run B05** (series above): **bk_realbarenziah5** (171, done in B08), **bk_realbarenziah2-4**
   (305-307, B13): keep Straw and Darkmoor in English. **bk_onoblivion**
   (289, B13) "el Padre de los Hombres-bestia" and **bk_truenatureoforcs**
   (333, B14), which quotes Malacath's line of bk_BookOfDaedra ("el voto
@@ -633,16 +671,6 @@ flag; the classes are in Part 1. The English settles every item below.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
-- **bk_PilgrimsPath** (169, B08): "aceptará una simple espada larga de
-  plata" -> "aceptará una espada larga de plata común" (the shrine
-  inscription and Krazzt's topic say it).
-- **bk_RealBarenziah5** (171, B08): brief items ("Puso los ojos en blanco"
-  for "His eyes turned blank"; "¿Sentimientos? Si. Sentimiento." for
-  "Regret? Yes. Regret.").
-- **bk_Yagrum's_Book** (185, B08): first of the pair; from the artifact list
-  on, bk_Artifacts_Tamriel (558) will copy it (brief); calq passive.
-- **bk_a1_1_packagedecoded** (190, B08): brief items (six "su Majestad",
-  "caballero-Errante de la Orden imperial"); calq passive.
 - **bk_a1_4_sharnsnotes** (193, B09): "Siete Visiones de Siete Pruebas del
   Encarnado" -> "de siete pruebas" (DECISIONS 264); calq "asumir que". The
   three "honra" of W01 stay.
@@ -709,8 +737,9 @@ flag; the classes are in Part 1. The English settles every item below.
   sc_savagetyranny (run B02, Bloodmoon 21_Book.json): heading "DE LA TIERRA
   AL ÉTER... Y DE REGRESO.", not "DESDE LA TIERRA HASTA EL AIRE...Y
   VOLVER.".
-- **bk_Artifacts_Tamriel** (558, B24): copy bk_Yagrum's_Book from the
-  artifact list on (brief); calq passive.
+- **bk_Artifacts_Tamriel** (558, B24): copy bk_Yagrum's_Book's B08 text
+  from "Cota de malla del señor" on (brief); title line "Artefactos
+  tamriélicos"; calq passive.
 - **bk_diary_sailor** (566, B24): calq passive ("fuimos sorprendidos por una
   terrible tormenta" -> "nos sorprendió una terrible tormenta").
 - **Calq-only books** (no other queued fix), by plan row: 75 medium armor2,

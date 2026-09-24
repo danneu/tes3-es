@@ -13016,17 +13016,6 @@
           "direction": "forward",
           "scope": "core",
           "type": "Book",
-          "id": "bk_realnerevar",
-          "field": "text",
-          "topic": "",
-          "reason": "the English aside names the author a Telvanni retainer; the Spanish rephrases it as \"Este libro Telvanni\", with no rank word.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "retainer.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
           "id": "bk_talmarogkersresearches",
           "field": "text",
           "topic": "",
@@ -48177,6 +48166,48 @@
       ],
       "decision_refs": [
         289
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "house-of-troubles.lore",
+      "english": {
+        "canonical": "House of Troubles",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The four Daedra princes the Temple calls the House of Troubles (Malacath, Mehrunes Dagon, Molag Bal, Sheogorath); also the name of the two bk_HouseOfTroubles books."
+      },
+      "spanish": {
+        "preferred": "Casa de los Problemas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "House of Troubles"
+        ],
+        "forward_spanish_forms": [
+          "Casa de los Problemas"
+        ]
+      },
+      "rationale": "DECISIONS 293(2): a proper name (tables/proper-nouns.tsv) kept capitalized inside the sentence-case book title, as the body, the journals and the dialogue already write it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "La Casa de los problemas",
+          "reason": "DECISIONS 293(2): lower-cases a protected proper name."
+        }
+      ],
+      "decision_refs": [
+        293
       ],
       "historical_decision_refs": [],
       "reservations": [],
