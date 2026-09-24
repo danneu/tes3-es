@@ -385,6 +385,51 @@ English changes.
 - **Prefixes join in lower case**: "protocyrodílicos", "protonórdicos";
   "nédicos" for Nedic.
 
+### Series set by run B11 (draft DECISIONS 299)
+
+- **The deeds** (bk_landdeed_hhrd, bk_landdeedfake_hhrd, bk_indreledeed;
+  later bk_stronghold_c_hlaalu, bk_stronghold_ld_hlaalu, bk_widowdeed)
+  share one formula: "Por la gracia de los ALMSIVI, señores y soberanos
+  de todo" (lower case: "gracia" is a common noun and the style a
+  descriptive apposition, DECISIONS 244; never "Gobernadores");
+  "Sepan todos los dunmer por la presente que" for "Know all Dunmer by
+  these words that"; "Sello del comprador", "Sello del vendedor", "Sello
+  de los compradores" for Seal (never "Firma"). Where two deeds share
+  English they share Spanish.
+- **"muthsera"** is an honorific like "sera", lower case before a name
+  ("el muthsera Rovone Arvel", "yo, muthsera Hlaalu Velanda Omani") and
+  as a vocative mid-sentence ("¿Qué pasa, muthsera?"); a
+  signature line keeps its initial capital.
+- **Licences** (bk_arrilles_tradehouse, bk_hospitality_papers) repeat each
+  other's legal sentences where the English repeats them: "por la gracia
+  de todos los dioses rey de Morrowind, duque de Mournhold ...; defensor
+  del pueblo y de la ley; leal servidor del ...", "ha otorgado fianza con
+  sus fiadores ante nosotros, magistrados de paz de Su Majestad en dicho
+  distrito, cuyos nombres se escriben más abajo", "Por tanto, nosotros,
+  dichos magistrados de Su Majestad, por la presente autorizamos y
+  permitimos a", "durante tres años completos contados desde hoy, o hasta
+  la fecha que fijemos nosotros o alguno de nuestros colegas magistrados
+  designados para ello", "con la condición de que, si ... no observa fiel
+  y cabalmente ..., esta licencia cesará de inmediato y quedará del todo
+  nula". Mouths are "vocales", Mage-Lords "lord-magos".
+- **Kagrenac's books**: the two _excl copies carry one bracket sentence
+  ("Este diario manuscrito está redactado en una escritura desconocida y
+  en una lengua ignota...", "La portada, sin embargo, está rotulada con
+  claridad en Aldmeris/Ald Aldmeris"); "Diarios de Kagrenac" is the title
+  page (the topic). "abad de Holamayan" lower case in the Apographa
+  brackets; "Sacerdotes Disidentes" keeps its capitals; "artífice de la
+  magia" for Magecrafter, "sumo sacerdote" for High Priest; the Tools
+  take the article ("el Guardamano Espectral", "el Quebrantador", "el
+  Lamento").
+- **Undead kinds** (bk_legionsofthedead): "espirituales, con carne y sin
+  carne"; wraith "aparición", dwarven ghost "fantasma enano", as the
+  undead topic lines; "Boyantes Armiger".
+- **"mi bomboncito"** for Crassius Curio's "dumpling" (his dialogue), also
+  in his play bk_lustyargonianmaid (the only volume).
+- **Price and category lines** that are not item records take plain
+  sentence case ("Bienes duraderos", "Productos de papel"); "Artefactos
+  d." keeps the English abbreviation unexpanded.
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -483,8 +528,25 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_great_houses** (234, B10): "tabernas y gremios de artesanos".
 - **bk_frontierconquestaccommodat** (227, B10): "suponer" for assume.
 
+### Run B11 (rows 241-264), done
+
+- **bk_letterfromllaalam** (257) and **bk_letterfromllaalam2** (258, B11):
+  one text; category lines in sentence case.
+- **bk_madnessofpelagius** (260, B11): calques; "la dinastía Septim".
+- **bk_indreledeed** (244, B11): "Velando" -> Velanda (brief).
+
 ### Later runs
 
+- **Found in run B11** (series above): **bk_sharnslegionsofthedead**
+  (318, B14): the same English as bk_legionsofthedead plus the line
+  "[Sharn gra-Muzgob's personal copy.]"; copy bk_legionsofthedead's B11
+  text and translate only that line. **bk_stronghold_c_hlaalu** (324),
+  **bk_stronghold_ld_hlaalu** (325, B14) and **bk_widowdeed** (342, B15):
+  the deed formula ("Por la gracia de los ALMSIVI, señores y soberanos de
+  todo", "Sepan todos los dunmer por la presente que", "Sello del
+  vendedor/comprador"). **bk_thelostprophecy** (328) and
+  **bk_thesevencurses** (329, B14): the Apographa bracket "abad de
+  Holamayan" lower case, as bk_kagrenac'stools.
 - **Found in run B10** (series above): **bk_poisonsong6** (299, B13):
   its scathe is already "cenagal" (changed in B10); keep "cenagal de
   cenizas" and "cenagal". **bk_widowdeed** (342, B15): "Firma de Hetman
@@ -514,9 +576,6 @@ flag; the classes are in Part 1. The English settles every item below.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
-- **bk_letterfromllaalam** (257) and **bk_letterfromllaalam2** (258, B11):
-  item lines (brief); the punctuation/accent twin alignment run A10
-  skipped for them.
 - **bk_notefrombildren** (269), **bk_notefromferele** (272, B12),
   **bk_pillowinvoice** (293, B13): item lines (brief).
 - **bk_realbarenziah2** (305, B13): "les encontró" left by A56 (referents
@@ -570,7 +629,7 @@ flag; the classes are in Part 1. The English settles every item below.
   170 bk_postingofthehunt, 177 bk_shorthistorymorrowind, 209
   bk_corpsepreperation3_c, 221 bk_firmament, 227
   bk_frontierconquestaccommodat (asumir), 233 bk_graspingfortune (ir a ser
-  capaz, passive), 239 bk_guide_to_vvardenfell, 260 bk_madnessofpelagius,
+  capaz, passive), 239 bk_guide_to_vvardenfell, 260 bk_madnessofpelagius (done in B11),
   268 bk_notefromberwen (asumir), 289 bk_onoblivion, 295 bk_poisonsong2
   (tomar lugar), 296 bk_poisonsong3, 298 bk_poisonsong5, 303
   bk_provinces_of_tamriel, 306 bk_realbarenziah3, 321
