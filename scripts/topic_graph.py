@@ -77,7 +77,11 @@ of the tree keeps (see its docstring):
 An id of "*" is a per-topic rule: it accepts every row of that topic, which
 is how a topic the English itself over-links is settled in one reviewed
 line. A row that excuses nothing is stale: it is printed one line per row
-and the check exits 1. Neither file is written by this script.
+and the check exits 1. Neither file is written by this script. A Female (or
+Male) copy of a line split by speaker sex, which aligned.tsv pairs with the
+English of the info before it (match "sex-copy", DECISIONS 274), shares that
+sibling's rows: both translate one English line, so an English accident or
+an accepted stray of the one is the other's too.
 
 Summary on stderr, so `just lint --json` keeps a JSON stdout:
     topic-graph: N missing, M stray, K stale (J kept) -> <out>
@@ -124,10 +128,14 @@ Finding = dict[str, str]
 class Line:
     """One spoken DialogueInfo of the Spanish tree, with its filters."""
 
-    __slots__ = ("id", "topic", "dialogue_type", "who", "shown", "text")
+    __slots__ = ("id", "topic", "dialogue_type", "who", "shown", "text",
+                 "copy_of")
 
-    def __init__(self, rec: Record, topic: str) -> None:
+    def __init__(self, rec: Record, topic: str, copy_of: str = "") -> None:
         self.id: str = str(rec.get("id") or "")
+        # The id of the info this one is the speaker-sex copy of, if any
+        # (align.sex_copy_of); used only when aligned.tsv agrees.
+        self.copy_of: str = copy_of
         self.topic: str = topic
         self.dialogue_type: str = str((rec.get("data") or {}).get(
             "dialogue_type", ""))
@@ -264,9 +272,11 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
         current: str | None = None
         kind: str | None = None
         sig: align.Topic | None = None
+        before: Record | None = None  # the previous live info of the topic
         for rec in records:
             t = rec.get("type")
             if t == "Dialogue":
+                before = None
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
                 sig = (current, kind, [])
@@ -290,7 +300,9 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
                 if kind == "Topic":
                     side.add_response(current, who)
                 if kind in topic_collisions.LINE_TYPES:
-                    lines.append(Line(rec, current))
+                    lines.append(Line(rec, current,
+                                      align.sex_copy_of(rec, before) or ""))
+                before = rec
     return side, lines, es_topics, dead
 
 
@@ -306,22 +318,27 @@ def read_exceptions(path: str, columns: tuple[str, ...]) -> keeps.Keeps:
     return keeps.read(path, columns, KEEP_WILDCARD)
 
 
-def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
-    """(id lower, topic lower) -> English text, plus an id-only index."""
+def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[str, str],
+                                             set[str]]:
+    """(id lower, topic lower) -> English text, an id-only index, and the
+    lower ids aligned as speaker-sex copies."""
     by_key: dict[tuple[str, str], str] = {}
     by_id: dict[str, str] = {}
+    copies: set[str] = set()
     clash: set[str] = set()
     for row in read_aligned(aligned, core_only=True):
         if row.get("type") != "DialogueInfo" or row.get("field") != "text":
             continue
         i, topic = row["id"].lower(), row.get("topic", "").lower()
+        if row.get("match") == align.MATCH_SEX_COPY:
+            copies.add(i)
         by_key.setdefault((i, topic), row["en"])
         if i in by_id and by_id[i] != row["en"]:
             clash.add(i)
         by_id.setdefault(i, row["en"])
     for i in clash:
         by_id.pop(i, None)
-    return by_key, by_id
+    return by_key, by_id, copies
 
 
 def unescape(text: str) -> str:
@@ -391,7 +408,7 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         for en_id in en_ids:
             es_of.setdefault(en_id.lower(), []).append(es_id)
 
-    by_key, by_id = read_english_text(aligned)
+    by_key, by_id, copies = read_english_text(aligned)
     ok = read_exceptions(ok_path, OK_COLUMNS)
     keep = read_exceptions(keep_path, KEEP_COLUMNS)
     used: set[tuple[str, keeps.Key]] = set()
@@ -407,6 +424,7 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
             continue
         en_text = unescape(raw)
         missing, stray = compare(line, en_text, english, spanish, en_of, es_of)
+        sibling = line.copy_of.lower() if line.id.lower() in copies else ""
         for kind, topics in (("missing", missing), ("stray", stray)):
             for topic in topics:
                 if kind == "missing":
@@ -421,6 +439,8 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
                     key = (topic_es.lower(), line.id.lower())
                     exceptions = ok
                 excuse = exceptions.match(key)
+                if excuse is None and sibling:
+                    excuse = exceptions.match((key[0], sibling))
                 if excuse is not None:
                     used.add((kind, excuse))
                     kept += 1

@@ -41,7 +41,7 @@ class TopicGraphTest(unittest.TestCase):
         self.ok = os.path.join(self.root, "topic-collisions-ok.tsv")
         self.keep = os.path.join(self.root, "topic-graph-keep.tsv")
         self.english: list[Record] = []
-        self.rows: list[tuple[str, str, str]] = []  # (info id, topic, English)
+        self.rows: list[tuple[str, str, str, str]] = []  # (info id, topic, English, match)
 
     def tearDown(self) -> None:
         self.temp.cleanup()
@@ -56,8 +56,8 @@ class TopicGraphTest(unittest.TestCase):
     def add_english(self, records: list[Record]) -> None:
         self.english.extend(records)
 
-    def add_alignment(self, iid: str, es_topic: str, en: str) -> None:
-        self.rows.append((iid, es_topic, en))
+    def add_alignment(self, iid: str, es_topic: str, en: str, match: str = "id") -> None:
+        self.rows.append((iid, es_topic, en, match))
 
     def write_exceptions(self, path: str, rows: list[tuple[str, str, str]]) -> None:
         columns = (topic_graph.KEEP_COLUMNS if path == self.keep
@@ -73,9 +73,9 @@ class TopicGraphTest(unittest.TestCase):
             json.dump(self.english, f, ensure_ascii=False)
         with open(self.aligned, "w", encoding="utf-8") as f:
             f.write("\t".join(ALIGNED_COLUMNS) + "\n")
-            for iid, es_topic, en in self.rows:
+            for iid, es_topic, en, match in self.rows:
                 f.write("\t".join([
-                    "DialogueInfo", iid, "text", en, "", "id", es_topic,
+                    "DialogueInfo", iid, "text", en, "", match, es_topic,
                     "core", "core", "[]", "[]"]) + "\n")
         missing, stray, kept, stale = topic_graph.check(
             self.aligned, [os.path.dirname(self.src)], [self.en_path],
@@ -191,6 +191,34 @@ class TopicGraphTest(unittest.TestCase):
         self.write_exceptions(self.keep, [("smuggling", "g1", "reviewed")])
         found, kept, stale = self.run_check()
         self.assertEqual((found, kept, stale), ([], 1, 0))
+
+    def split_greeting(self, copy_match: str) -> None:
+        """g1 split by speaker sex (DECISIONS 274): the Male original and a
+        Spanish-only Female copy after it, both dropping "smuggling"."""
+        en = "I hear talk of smuggling here."
+        self.smuggling()
+        self.add_english(topic("Greeting 1", "Greeting", info("g1", "Greeting", en, "npc")))
+        male = dict(info("g1", "Greeting", "Aquí se habla de asuntos turbios, amigo.", "npc"),
+                    prev_id="", next_id="g1f", data={"dialogue_type": "Greeting",
+                                                     "speaker_sex": "Male"})
+        female = dict(male, id="g1f", prev_id="g1", next_id="",
+                      text="Aquí se habla de asuntos turbios, amiga.",
+                      data={"dialogue_type": "Greeting", "speaker_sex": "Female"})
+        self.add_spanish("Greeting 1", topic("Greeting 1", "Greeting", male, female))
+        self.add_alignment("g1", "Greeting 1", en)
+        self.add_alignment("g1f", "Greeting 1", en, copy_match)
+        self.write_exceptions(self.keep, [("smuggling", "g1", "reviewed")])
+
+    def test_a_sex_copy_shares_its_siblings_exception_rows(self) -> None:
+        self.split_greeting("sex-copy")
+        found, kept, stale = self.run_check()
+        self.assertEqual((found, kept, stale), ([], 2, 0))
+
+    def test_an_info_not_aligned_as_a_sex_copy_needs_its_own_row(self) -> None:
+        self.split_greeting("id")
+        found, kept, stale = self.run_check()
+        self.assertEqual([(r["kind"], r["id"]) for r in found], [("missing", "g1f")])
+        self.assertEqual((kept, stale), (1, 0))
 
     def test_an_exception_that_matches_nothing_is_counted_stale(self) -> None:
         self.smuggling()
