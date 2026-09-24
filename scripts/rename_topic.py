@@ -291,9 +291,34 @@ def rename_in_dir(
     return counts, dialogue_dirs
 
 
+# The topic registry this script keeps in step; a test points it elsewhere.
+REGISTRY = topics.DEF_REGISTRY
+
+
 def master_of_dir(src_dir: str) -> str:
-    """The master a plugin directory translates; `align.master_of` names a file."""
-    return align.master_of(os.path.join(src_dir, "_"))
+    """The master a plugin directory translates, from the directory's own name
+    ("Espanol - Bloodmoon" -> "Bloodmoon") wherever it lives.
+
+    `align.master_of` needs a `src` path component and takes the first one
+    anywhere in the path, so a plugin directory outside src/ came out "_"
+    and one under /x/src/copy/ came out "copy" (TOOLING 254)."""
+    return align.master_of_dir(src_dir)
+
+
+def check_masters(dirs: list[str], path: str) -> None:
+    """Exit before any file is touched when a directory's master is in no
+    registry row: its topics.tsv rows could not be updated. A missing or
+    empty registry checks nothing (cell_parity.check_masters does the same)."""
+    registry = topics.read_registry(path)
+    if not len(registry):
+        return
+    known = {row.master for row in registry.rows}
+    for d in dirs:
+        master = master_of_dir(d)
+        if master not in known:
+            sys.exit(f"rename_topic: {d}: master {master!r} is in no row of "
+                     f"the topic registry (known: {', '.join(sorted(known))}); "
+                     f"name the plugin directory 'Espanol - <master>'")
 
 
 def update_registry(old: str, new: str, masters: set[str],
@@ -350,11 +375,13 @@ def main(argv: list[str]) -> None:
     # the id of its own DELETED stub, if one already exists, so checking
     # afterwards would find no stub and write a second one.
     already_stubbed = has_deleted_stub(dirs, low)
-    masters: set[str] = set()
-    master_dialogue_dirs: dict[str, list[str]] = {}
     for d in dirs:
         if not os.path.isdir(d):
             sys.exit(f"rename_topic: not a directory: {d}")
+    check_masters(dirs, REGISTRY)
+    masters: set[str] = set()
+    master_dialogue_dirs: dict[str, list[str]] = {}
+    for d in dirs:
         counts, dialogue_dirs = rename_in_dir(old, new, d, dry_run)
         if counts["dialogue"]:
             master = master_of_dir(d)
@@ -364,7 +391,8 @@ def main(argv: list[str]) -> None:
             total[k] += v
 
     if masters:
-        rows = update_registry(old, new, masters, dry_run=dry_run)
+        rows = update_registry(old, new, masters, path=REGISTRY,
+                               dry_run=dry_run)
         print(f"  topics.tsv rows {'to update' if dry_run else 'updated'}: "
               f"{rows} ({', '.join(sorted(masters))})")
         if not rows:

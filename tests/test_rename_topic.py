@@ -63,6 +63,11 @@ class RenameTopicTest(unittest.TestCase):
                                lambda *a, **k: 0)
         registry_patch.start()
         self.addCleanup(registry_patch.stop)
+        # No registry file: the master check has nothing to check against.
+        path_patch = patch('rename_topic.REGISTRY',
+                           str(self.tree.root / 'no-registry.tsv'))
+        path_patch.start()
+        self.addCleanup(path_patch.stop)
 
     def run_main(self, *args: str) -> tuple[int | None, str]:
         argv = ['rename_topic.py', *args]
@@ -139,6 +144,65 @@ class ReverseTrapTests(RenameTopicTest):
                                   str(self.tree.dialogue_dir.parent))
         self.assertIsNone(code)
         self.assertIn('0002_duty.json', self.tree.stub_files())
+
+
+class RegistryMasterTests(unittest.TestCase):
+    """The master comes from the plugin directory's own name, wherever the
+    directory lives, and an unregistered one stops the rename."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        (self.root / 'tmp' / 'en').mkdir(parents=True)
+        (self.root / 'tmp' / 'en' / 'Tribunal.json').write_text(
+            json.dumps([dial('plan', deleted=True)]), encoding='utf-8')
+        self.registry = self.root / 'topics.tsv'
+        self.registry.write_text('Tribunal\tTopic\tplan\tplan\t\n',
+                                 encoding='utf-8')
+        rename_topic._en_master_records_cache.clear()
+        self.addCleanup(rename_topic._en_master_records_cache.clear)
+        for target, value in (('rename_topic.HERE', str(self.root)),
+                              ('rename_topic.REGISTRY', str(self.registry))):
+            patcher = patch(target, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def plugin(self, *parts: str) -> Path:
+        plugin = self.root.joinpath(*parts)
+        dialogue = plugin / '22_Dialogue'
+        dialogue.mkdir(parents=True)
+        (dialogue / '0001_plan.json').write_text(
+            json.dumps([dial('plan')]), encoding='utf-8')
+        return plugin
+
+    def run_main(self, plugin: Path) -> int | str | None:
+        with patch('sys.stdout', new=io.StringIO()):
+            try:
+                rename_topic.main(['rename_topic.py', 'plan', 'mi plan',
+                                   str(plugin)])
+            except SystemExit as exit:
+                return exit.code
+        return None
+
+    def test_plugin_dir_under_a_foreign_src_updates_its_row(self) -> None:
+        # align.master_of took the first "src" component: this path gave
+        # "copy", and a plugin dir with no "src" above it gave "_".
+        plugin = self.plugin('src', 'copy', 'Espanol - Tribunal')
+        self.assertIsNone(self.run_main(plugin))
+        self.assertIn('Tribunal\tTopic\tplan\tmi plan\t',
+                      self.registry.read_text(encoding='utf-8'))
+
+    def test_unregistered_master_stops_before_any_write(self) -> None:
+        plugin = self.plugin('Espanol - Copia')
+        code = self.run_main(plugin)
+        self.assertIsInstance(code, str)
+        self.assertIn("'Copia'", str(code))
+        self.assertEqual(
+            sorted(p.name for p in (plugin / '22_Dialogue').iterdir()),
+            ['0001_plan.json'])
+        self.assertIn('Tribunal\tTopic\tplan\tplan\t',
+                      self.registry.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

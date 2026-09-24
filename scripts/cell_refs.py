@@ -244,15 +244,24 @@ def first_word_compiles(func: str) -> bool:
     "S" :87, positioncell "ffffczz" :523, placeitemcell "ccffffX" :524,
     aiescortcell/aifollowcell "ccffff/l" :37, :40). Its cell argument takes
     the first word; the words after it are discarded by an 'x' or 'z' slot
-    (components/compiler/exprparser.cpp:656-684, 699-709), read as a number
-    by a float slot (exprparser.cpp:331-347, a warning), or dropped by the
+    (components/compiler/exprparser.cpp:656-684, 699-709), dropped by the
     SkipParser that ends every instruction (components/compiler/
-    lineparser.cpp:278-284). GetPCCell is a function, signature "c"
-    (extensions0.cpp:93), parsed inside an expression: the second word is
-    put back as an unexpected name (exprparser.cpp:349-353), which the
-    enclosing parser rejects with reportSeriousError (controlparser.cpp:
-    184-185, parser.cpp:13-16, 102-105), so the script does not compile and
-    the value matches nothing.
+    lineparser.cpp:278-284), or taken by a float slot as an operand name
+    (exprparser.cpp:302-347): a local variable of that name (:309-316), else
+    a global (:318-326), else an object id, kept as the explicit reference
+    of the next operand (:328-332), else a number, with a warning
+    (:334-347). Either way the cell argument is the first word. GetPCCell is
+    a function, signature "c" (extensions0.cpp:93), parsed inside an
+    expression: the second word is put back as an unexpected name
+    (exprparser.cpp:349-353), which the enclosing parser rejects with
+    reportSeriousError (controlparser.cpp:184-185, parser.cpp:13-16,
+    102-105), so the script does not compile and the value matches nothing.
+
+    A script that does not compile runs none of its lines, so its other
+    cell literals are dead too; `refs` still reports them. The masters hold
+    no English bare multi-word GetPCCell (TOOLING 252), so skipping them
+    would guard nothing today, and a finding on a dead line is noise a
+    reviewer can keep, never a missed break.
     """
     return func != "getpccell"
 
