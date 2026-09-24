@@ -1591,3 +1591,50 @@ de" (a pint) from the "tener" branch ("tiene una pinta de loco" is the
 appearance sense; a pint is rare enough to take a keep row if it appears).
 
 Consequences: variety 0 hits on the tree. STATUS run A149.
+
+## 281. twin_drift.py compares the halves of a sex-split line through twins-sex-words.tsv (2026-09-24)
+
+Context: TOOLING 275(2) let twin_drift.py skip any pair of variants that
+are the Male and Female halves of a line split by speaker sex (DECISIONS
+274), since "sacerdote" / "sacerdotisa" is not an o/a ending. The skip is
+blanket: an edit to one half that the other does not follow is never
+reported (review R27 fix 2). 275's Rejected also says a keep row per split
+line would have been "about 70 rows"; in fact 58 of the 71 pairs differ only
+in agreement, which gender_only already accepts, and only 13 pairs, in 9
+kinds of difference, need anything more. Writer 25, 2026-09-24.
+
+Decision: (1) The halves are compared: the Male text, with the rows of a
+new exception file twins-sex-words.tsv applied, must differ from the Female
+text only in gender agreement (gender_only, with the %Faction article
+pinned as between copies of one faction). A row names a masculine word or
+phrase, the feminine one the Female half says instead, and a note; it
+applies to a pair when its masculine side is in the Male half and its
+feminine side in the Female half, matched case- and accent-insensitive on
+whole words, longest rows first. (2) Nine rows: sacerdote/sacerdotisa,
+guardián/cuidadora (the Temple priestess, 277(2)), monje/monja,
+príncipe/princesa, ropero/costurera, peleadores/peleadoras, and the three
+reworded clauses that keep a topic id: the monks' "me defiendo cuerpo a
+cuerpo y desprotegido" / "practico la defensa cuerpo a cuerpo y el arte de
+pelear desprotegido", the healers' "sin armas y desprotegido" / "sin armas y
+con el cuerpo desprotegido", the crusader's and warrior's "soy mi propio
+armero" / "de las labores de armero me encargo yo misma". (3) The file is
+read by keeps.py like every exception file (header `# masculine<TAB>feminine
+<TAB>note`); a row no pair uses is stale, prints a `twin-drift: stale` line,
+counts in the summary's stale figure and makes the run exit 1. (4) Tests in
+tests/test_twin_drift.py: a listed word is accepted; an unlisted one is
+drift; agreement alone needs no row; an edit to one half only is reported;
+a listed phrase stands for a reworded clause and an unlisted rewording is
+still reported; a row the halves do not use is stale, and main exits 1 on
+it.
+
+Rejected: a twins-keep.tsv row per reworded group (it excuses the group as
+long as it has two wordings, so an edit to one half would still pass,
+which is the defect); a built-in map of Spanish gendered nouns (it would
+hold words no line uses, with no stale check); a wider stem rule in
+gender_only (-e/-a would make the tú and usted forms "continúa" /
+"continúe" one word, and it would apply to every twin, not only the halves
+of a split).
+
+Consequences: twins 0 / 0 stale, speakerless 0, voice 440; an edit to one
+half is reported (a changed Male warrior line in a copy of aligned.tsv gives
+1 spoken group). Corrects 275's "about 70 rows". STATUS A152.
