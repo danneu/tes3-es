@@ -1493,3 +1493,101 @@ Decision: (1) A "pinta" row: "pinta(s)" after buena/mala (not after "de" or "de 
 Rejected: checking the article against a table of faction genders (it needs a table to keep; two copies for different factions is what the filter guarantees). Guarding "a menudo" with a list of fixed-width lookbehinds (the clause-initial rule excludes it whatever the spacing).
 
 Consequences: `just variety` 0 hits after the rewrites of STATUS A140 (22 dialogue records, and bookskill_heavy armor1 "Esto tiene todo para ser un chiste verde"). twins 0 groups, 0 stale, speakerless 0, voice 440: the stricter %Faction rule finds no new group on the tree. Tests: tests/test_variety.py `test_pinta_for_appearance_is_peninsular`, and the false-positive cases added to `test_ir_de_and_exclamative_menudo_are_peninsular`; tests/test_twin_drift.py `test_the_article_before_faction_agrees_across_factions` (renamed from `..._follows_the_filter`, now with factions), `test_the_article_before_faction_must_agree_within_one_faction`, `test_factions_are_read_from_the_speaker_faction_filter` (real speaker_faction filters in a plugin tree), and `test_a_third_wording_beside_the_kept_two_is_reported`. STATUS runs A140, A142.
+
+## 275. align.py pairs a speaker-sex copy with its sibling's English; twin_drift.py lets the two halves differ (2026-09-24)
+
+Context: DECISIONS 274 splits a "mi oficio" class line that describes the
+speaker into the original info, filtered to Male, and a new Spanish-only
+info filtered to Female, placed right after it. The English has no info
+with the new id, so align.py would leave the copy with no English (a
+`coverage` es_only row, and no row in aligned.tsv for the checks that read
+the English), and twin_drift.py would count "Soy sacerdote" / "Soy
+sacerdotisa" as drift in the speakerless group of the English line
+("sacerdote" / "sacerdotisa" is not an o/a ending). Writer 24 (continuing
+writer 24a's uncommitted work), 2026-09-24.
+
+Decision: (1) align.py gives a Spanish-only DialogueInfo the English of the
+info right before it, with match "sex-copy", when all of these hold: its
+prev_id is that info's id in the same topic; the two carry opposite
+speaker_sex filters, Male and Female; and every other field that decides
+when and how the entry fires is identical (speaker, race, class, faction,
+cell, player faction, the rest of `data`, the filter list, the result
+script and the sound file). The sibling's English is found by id or by the
+topic+filters fallback, as for any info. Nothing else is recognised: a copy
+out of place, with another filter, or with no sex filter keeps no English
+and stays a coverage finding. (2) twin_drift.py does not compare two
+variants of a group when every copy of one is a "sex-copy" row and the two
+are filtered to opposite speaker sexes. Copies the English itself filters
+by sex (most Voice topics) are still compared, and so are two copies of one
+sex or a copy with no sex filter. (3) Tests: tests/test_alignment.py (the
+copy takes its sibling's English with match sex-copy and leaves no coverage
+row; six near misses keep no English), tests/test_twin_drift.py (the two
+halves may differ beyond an ending; copies of one sex must agree; a copy
+with no sex filter is compared with both; English sex-filtered lines are
+still compared; the sex filter is read from `data.speaker_sex`).
+
+Rejected: exempting every pair of opposite-sex variants in twin_drift.py
+(writer 24a's first cut): it also hid 330 Voice groups whose sex filters
+come from the English (voice 440 -> 110). A keep row per split line (about
+70 rows for one mechanism). Aligning the copy through the English id in a
+side table (a second source of truth beside the chain and the filters).
+
+Consequences: the splits of STATUS A144 onward align with no coverage row;
+twins voice stays at 440. STATUS run A143.
+
+## 276. topic_graph.py: a speaker-sex copy shares its sibling's exception rows (2026-09-24)
+
+Context: topic-graph-keep.tsv and topic-collisions-ok.tsv key their rows by
+info id. The first split group of DECISIONS 274 gave four Female copies
+whose Male originals carry such rows: "Counsel" for the noble and the
+champion (the English "counsel" is not the wise woman's topic "mi consejo"),
+"present" for the trader ("at present"), and "Grandes Casas" for the Dunmer
+pauper (a stray the owner accepted as the same concept). The copy
+translates the same English line and keeps the same wording around the
+link, so the accident or the accepted stray is the same. Writer 24,
+2026-09-24.
+
+Decision: (1) topic_graph.py finds each Spanish line's sibling with
+align.sex_copy_of (the live info right before it in the file, same topic)
+and, when aligned.tsv pairs the line as a "sex-copy" (TOOLING 275), a
+missing or stray row of the copy that no exception names by its own id is
+excused by the sibling's row. A used row counts once per line it excuses;
+it goes stale only if it excuses neither. (2) Tests in
+tests/test_topic_graph.py: the copy is excused by its sibling's keep row;
+an info aligned by id (not a sex copy) still needs its own row.
+
+Rejected: one keep row per copy (four now, more with each split, each a
+copy of its sibling's note); excusing by English text (a row would then
+cover every twin of a line, which the per-id rows deliberately do not).
+
+Consequences: topic-graph 0/0/0 with the splits of DECISIONS 274. STATUS
+run A144.
+
+## 278. The variety "pinta" row: accented "qué", "con" only before "pinta de", and the missing tenses (2026-09-24)
+
+Context: review R26 found the "pinta" row of variety-lexicon.tsv (TOOLING
+263, DECISIONS 268) too loose in two places and too tight in three. "qu[eé]"
+matched the relative "que", so "El artista que pinta retratos" was a hit;
+"con" matched any "con pinta(s)", so "un guar con pintas rojas" (spots) was
+a hit. And "tiene una pinta horrible", "tuvo pinta de trampa" and "gente de
+pinta rara", all the appearance sense, were missed. Writer 24, 2026-09-24.
+
+Decision: (1) Only the accented "qué" counts ("¡Qué pinta tienes!"). (2)
+"con" counts only before "pinta de" ("con pinta de pobres desamparados");
+"con esa/esta/buena/mala pinta" was and is matched through the determiner
+or the adjective. (3) "tener" in any form, now also "tuv-" (tuvo, tuve,
+tuvieron), optionally followed by "una" ("tiene una pinta horrible"). (4)
+"de pinta" followed by a word other than "de" ("gente de pinta rara"); the
+lookahead takes the singular only, so "una tela de pintas blancas" passes.
+"tipos de mala pinta" and "yegua pinta" still pass (DECISIONS 268(2)). (5)
+The prefilter stem "pint" is unchanged; LEXICON_CANDIDATE_SOURCE_SHA256 is
+updated. (6) tests/test_variety.py gains the five new hits and three
+passes ("El artista que pinta retratos", "con pintas rojas", "de pintas
+blancas").
+
+Rejected: dropping "con" entirely (loses "con pinta de pobres
+desamparados", a hit case of the row since A140); excluding "una pinta
+de" (a pint) from the "tener" branch ("tiene una pinta de loco" is the
+appearance sense; a pint is rare enough to take a keep row if it appears).
+
+Consequences: variety 0 hits on the tree. STATUS run A149.

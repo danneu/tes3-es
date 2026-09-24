@@ -2393,3 +2393,49 @@ Decision: (1) Owner, 2026-09-24: the ideal rendering, with no workaround: each s
 Rejected: rewording without gender (roundabout next to "Soy herrero", and some classes, such as Slave, have no natural neutral form); keeping the masculine as a generic label (reads as an error in Spanish); a mix of the two.
 
 Consequences: about 67 new Spanish-only infos in "mi oficio", chained in order and accepted by the coverage, dupes, twins and cell-parity tooling the way the Savant pair is.
+
+## 277. The "mi oficio" Male/Female split: wording of the Female copies (2026-09-24)
+
+Context: DECISIONS 274 split 70 class lines of "mi oficio" (review R26's 67
+and the Temple pair, less the Slave line, plus the two Nightblade lines, which say "cuando me veo
+amenazado" of the speaker; plus the Clothier pair writer 24a made). Each
+Female copy changes only the words about the speaker; words about the
+player (DECISIONS 243: "TÚ eres forastero", "para que seas mejor ladrón")
+and generic ones ("ser minero normalmente significa", "un buen bardo",
+"cualquier guerrero ... se hace llamar cruzado", "nosotros somos mineros
+peligrosos" for a crew) stay. Writer 24, 2026-09-24; STATUS A145-A147.
+
+Decision: (1) Feminine class words: costurera (Clothier; writer 24a's
+choice, since "ropera" also reads as a wardrobe), sacerdotisa, noble, una
+mercader, herrera, cantinera, tiradora, bruja, Boyante Armiger (epicene),
+campeona, plebeya, minera, maestra de armas, cazadora, pastora, granjera,
+matona, encantadora, instructora, caravanera, capitana de barco, gondolera,
+vendedora de libros, apotecaria, cazadora de brujos, maga (de combate),
+sanadora, hechicera, barda, peregrina, monja, ladrona, asesina, pícara,
+arquera, exploradora, caballera, cruzada, bárbara, guerrera. "Caballera"
+and "barda" are the regular feminines of the class nouns; "barda" is also
+a wall in Mexico, but "Soy barda. Como artista, comparto
+canciones..." cannot be misread. The Redoran noble is "caballera y campeona
+del clan", the Hlaalu one "una princesa de los mercaderes". (2) Where the
+feminine would drop a topic id the line must keep, the Female copy is
+reworded so the id stays in a masculine or neutral phrase: the Temple
+priestess is "cuidadora del templo" ("guardiana" would link "guardia");
+healers "para pelear sin armas y con el cuerpo desprotegido" and monks
+"Practico la defensa cuerpo a cuerpo y el arte de pelear desprotegido"
+(topic "desprotegido", English "unarmored"); crusader and warrior "yo misma
+hago de armero" (topic "armero", English "armorer"). (3) Terms: the Warlock
+copy says "Soy una bruja", the feminine of Brujo; warlock.legacy gets an
+accepted exception for that copy only, since "Bruja" is the Witch class and
+cannot be an inflection of Brujo. enforcer.class gains "matona",
+"matonas". (4) The Slave line 16121119831397932765 ("Soy un esclavo, sera")
+is not split: "esclava" drops the topic "esclavo", which Falura Llervu, a
+female Slave, answers (B3_ZainabBride). Owner question.
+
+Rejected: rewording the priestess, healer, monk, crusader and warrior copies
+without the topic id (DECISIONS 274(2)); "dama caballero" (archaic, and a
+title rather than a trade); "mercadera" (rare; "la mercader" is the common
+feminine).
+
+Consequences: 70 Female infos in the Morrowind "mi oficio"; 0 pairs out of
+English order (scratch/20260924-writer24/order.sh); topic-graph 0/0/0,
+links 0, twins 0.
