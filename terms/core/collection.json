@@ -4901,7 +4901,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "dreamer.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_conjuration3",
+          "field": "text",
+          "topic": "",
+          "reason": "\"like a dreamer trying to awake\", a simile, not the Soñador rank: \"como quien sueña e intenta despertar\".",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "Gendered by the NPC's sex."
       ],
@@ -9856,17 +9868,6 @@
           "direction": "forward",
           "scope": "core",
           "type": "Book",
-          "id": "bookskill_armorer2",
-          "field": "text",
-          "topic": "",
-          "reason": "manor house rendered by a paraphrase (residencia, propiedad, casa), not the Feudo cell name.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "manor.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
           "id": "bookskill_medium armor3",
           "field": "text",
           "topic": "",
@@ -10643,39 +10644,6 @@
           "scope": "core",
           "type": "Book",
           "id": "bk_bartendersguide_01",
-          "field": "text",
-          "topic": "",
-          "reason": "mug as the drink or the verb to mug, not the Jarra item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "mug.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_block3",
-          "field": "text",
-          "topic": "",
-          "reason": "mug as the drink or the verb to mug, not the Jarra item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "mug.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_destruction5",
-          "field": "text",
-          "topic": "",
-          "reason": "mug as the drink or the verb to mug, not the Jarra item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "mug.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_destruction5_open",
           "field": "text",
           "topic": "",
           "reason": "mug as the drink or the verb to mug, not the Jarra item.",
@@ -14846,6 +14814,17 @@
           "field": "text",
           "topic": "",
           "reason": "the head steward of Potema's household: mayordomo, not the Administrador rank.",
+          "status": "accepted"
+        },
+        {
+          "term_id": "steward.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_heavy armor2",
+          "field": "text",
+          "topic": "",
+          "reason": "his lordship's steward and the Prince's steward, a household office: mayordomo, not the Administrador rank.",
           "status": "accepted"
         }
       ],
@@ -44096,6 +44075,17 @@
           "field": "text",
           "topic": "vecinos de Morrowind",
           "reason": "the English preposition phrase \"a greedy eye on Morrowind's borders\", not the book \"On Morrowind\" (DECISIONS 214).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "on-morrowind.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_heavy armor2",
+          "field": "text",
+          "topic": "",
+          "reason": "\"no Imperial attacks on Morrowind\", the preposition, not the book title: \"ataques imperiales contra Morrowind\".",
           "status": "accepted"
         }
       ],

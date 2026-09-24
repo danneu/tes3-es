@@ -1,0 +1,645 @@
+# Naturalness in prose, books: rewrite brief
+
+Supplement to `scratch/20260904-prose-brief.md` for the book units of pass 6
+(ROADMAP pass 6 "Books"; DECISIONS 42, 44, 49, 50, 51, 66). Read the prose
+brief in full first: everything in it applies to a book, above all "What to
+change" 1-12, "Register", "Fidelity", "What must survive untouched",
+"Output", "Books" and "Leísmo". This file adds what a whole book needs and
+settles the calls the earlier book pass left open. Where the two disagree,
+this file wins.
+
+## The unit
+
+A unit is one `Book` record and the item carries the whole `text` field:
+`en` is the complete English, `es` the complete Spanish, `meta.name` the
+book's Spanish title as the inventory shows it. There are no flags. You own
+every sentence: read the English of the whole book before writing a word of
+the Spanish, decide register, address and terminology for the record as a
+whole, then write the whole `es_new`.
+
+Books are never hyperlinked, so `protect` is empty and the apply check does
+not test topic links on a book (DECISIONS 42). It does test placeholders,
+markup and the `\r\n` breaks.
+
+`just ctx Book <id>` prints the English and the Spanish side by side with the
+name; `just en Book <id>` the English alone; `just term <word>` the settled
+rendering of a term. Use them.
+
+## Genres and their register
+
+One voice per book, chosen from the English. The prose brief's "Register"
+list covers most of these; the additions are marked.
+
+- **Novels, short stories, skill-book tales** (the `bookskill_*` series,
+  Barenziah, Poison Song, A Dance in Fire, the 2920 calendar): ordinary
+  narrative Spanish, indefinido/imperfecto, dialogue with the raya (U+2014,
+  the character itself, never `--`). Speech tags lower case after the raya.
+  Address between characters per DECISIONS 42 (below).
+- **Histories, treatises, guidebooks, essays** (`bk_briefhistoryempire*`,
+  `bk_guide_to_*`, `bk_ancestorsandthedunmer`, the pocket guides): expository
+  Spanish, present or past as the English, no chattiness added, no fillers.
+  Interior headings in sentence case (below).
+- **Sermons, scripture, prophecy, Daedric and Sixth House texts**: the
+  archaic register (vos, vosotros) only where the English marks it (thee,
+  thou, ye, sermon voice), and then one grammatical person for the whole
+  record. Most such records sit in `variety-keep.txt` and do not reach a
+  batch; if one does, keep its register and say so in `note`. Feverish
+  Dagoth prose keeps its repetition and its ALL-CAPS.
+- **Letters**: salutation with a colon (`Estimado Cadiusus:`, `Muy señor
+  mío:`), closing `Atentamente,` / `Un cordial saludo,` / `Con cariño,`.
+  Address follows the pair: tú to a friend or equal (Hasphat to Cadiusus),
+  usted upward or to a stranger, tú to the player always.
+- **Notes, orders, reports, invoices, ledgers, contracts, charters,
+  certificates**: telegraphic where the English is; legal or commercial
+  vocabulary rendered by sense, not word for word (`common stock` is
+  `acciones ordinarias`, `non-assessable` is `liberadas`, `Articles of
+  Incorporation` is `escritura de constitución`, `In Witness Whereof` is
+  `En fe de lo cual`). A report to a superior keeps usted and `sus órdenes`.
+- **Manuals, recipes, formularies, procedures** (`bk_redorancookingsecrets`,
+  `bk_alchemistsformulary`, `bk_dispelrecipe_tgca`, `bk_yagrum's_book`,
+  `bk_custom_armor`): impersonal infinitive throughout, one form per book.
+  `bk_custom_armor` addresses the player and is tú, never usted. A deity or
+  officer commanding people takes the imperative instead
+  (`bk_arkaytheenemy`: `humillad a los sacerdotes de Arkay`, and note the
+  English is "humiliate", not "humble yourselves").
+- **Verse and song** (`bk_cantatasofvivec`, `bk_words_of_the_wind`,
+  `bk_ashland_hymns`, `bk_istunondescosmology`'s song, `sc_grandfatherfrost`,
+  `sc_unclesweetshare`): keep every line break and the register. Literal
+  fidelity comes first; rhyme only when it comes free (DECISIONS 49). Do not
+  pad a line to force a rhyme, do not drop a line, and translate every line
+  the English has (the two Bloodmoon songs lost lines upstream). Every
+  exclamative line opens its `¡`. The English parenthetical "pray" is `te lo
+  ruego`, never the verb `reza`.
+- **Play scripts** (`bk_playscript` and the like): speaker labels stay as
+  written with their capital after the colon; stage directions in the
+  present; the dialogue itself as narrative dialogue would read.
+- **Diaries and journals** (`bk_fryssajournal`, `bk_leggejournal`,
+  `bk_necrojournal`, `bk_diary_sailor`): first person, the tense the English
+  uses, dated entries kept as dated entries.
+- **Scrolls whose text is only the incantation**: `¡AY DE TI!` is already
+  applied by script; return such a record unchanged.
+- **Markup-only or blank records** (`bk_bm_stonemap`, `bk_divinemetaphysics`,
+  `bk_eggoftime`, `bk_secretsdwemeranimunculi`, `sc_paper plain`,
+  `sc_paper_plain_01_canodia`, `text_paper_roll_01`): nothing to translate.
+  Return `es_new` equal to `es` with `note` "keeps: markup only". Do not
+  invent a body. One exception: an `<IMG SRC=...>` filename follows the
+  English case exactly (`Secret_Of_Dwemer1.tga`), because the file system
+  may be case-sensitive.
+
+## Address between characters (DECISIONS 42)
+
+- tú between equals, kin, friends and from a superior downward; usted upward
+  where the English is deferential; vos and vosotros only in the archaic
+  register.
+- Honorifics are the fossilized `Su Majestad`, `Su Alteza`, `Su Excelencia`,
+  `Su Señoría`, `Su Impiedad`, or the bare vocative `Majestad`, always with
+  third-person agreement. `Vuestra Majestad` only in the archaic register;
+  `su Majestad` with a lower-case `su` is a residue to fix.
+- One form per ordered pair of characters per book, and a change to one
+  pair brings that pair's other lines with it. Rulings already made: the
+  Helseth dinner letter (`BookSkill_Alchemy1`) is usted throughout with `Su
+  Impiedad`; Barenziah's guests address her as usted with `Majestad`; the
+  Potentate is addressed as usted, the Emperor addresses others as tú;
+  Gyna and Prince Sylon stay tú; a castellan to his master is usted (`Véalo
+  usted mismo`); a bandit to a lady is usted; a garrison report closes on
+  `sus órdenes`.
+- A book that addresses the player uses tú and never genders the player
+  (DECISIONS 74, 75(6), 77(7), 135(3), 139(2), 143): nouns, impersonals
+  and common-gender words replace agreeing adjectives (`Dices que sabes
+  cazar`, not `Te haces llamar cazador`; `¿Serás tú quien lo consiga?`, not
+  `el primero`). The flyers `bk_fur_armor`, `sc_fur_armor` and
+  `bk_custom_armor` follow this.
+
+## Titles, headings and citations
+
+- **The title line inside the text** repeats the book's name (`meta.name`)
+  verbatim: same words, same sentence case. If the name and the title line
+  disagree, the name wins and the note says so; do not re-case a name.
+  The one exception is a name abbreviated to fit the 31-character field
+  (`Caída del Prínc. de las Nieves`): the title line writes the full title
+  the dialogue cites (`Caída del Príncipe de las Nieves`).
+- **Interior headings** (parts, chapters, sections, volume lines, the
+  lower-case part after a colon) take sentence case with the proper-noun
+  tables of GUIDELINES "Names" and `scratch/20260904-proper-nouns.tsv`
+  (DECISIONS 44): `Los fantasmas caminan entre ellos`, `Recetas para
+  aventureros`, `El santuario familiar`. Bylines, datelines, speaker
+  attributions and ALL-CAPS heading lines stay as written. A heading that is
+  an item name (`bk_artifacts_tamriel`, `bk_yagrum's_book`, `bk_custom_armor`)
+  follows the item record's name verbatim (`just term`, or `rg` the name in
+  `src/*/`).
+- **Another book cited inside prose** follows that book's `name` field
+  verbatim, capitals included (`El receso del dragón`, `Los viejos caminos`,
+  `La guerra del Primer Consejo`, `Las anticipaciones`). Find it with `rg
+  -i '"name": "<title>' src/*/*_Book.json`. A cited title with no Book record
+  takes the same sentence case. A title cited in ALL-CAPS as a heading stays
+  ALL-CAPS.
+- **Series consistency.** Volumes of a series run in adjacent units and
+  often in the same run. A name, a term, an epithet or a form of address
+  rendered one way in one volume is rendered the same way in the next; when
+  in doubt, `rg` the sibling volumes in `src/*/*_Book.json` and match them.
+  Inside one record the rule is absolute: the title's `La cinta dorada de
+  valía` and the text's `cinta dorada del mérito` cannot both stand.
+- **Two books with identical English** (`bk_Yagrum's_Book` and
+  `bk_Artifacts_Tamriel`, the two `bk_commontongue*`, the Thirsk history
+  pair, the corpse-preparation copies) get identical Spanish; `twins` lists
+  the other copy. Write both the same way and say so in `note` if only one
+  is in the batch.
+
+## Calendar and dates
+
+- **Month names** are the twelve the game's own date display uses (the
+  `sMonth*` GameSettings), capitalized as proper names of the Tamrielic
+  calendar, one form each: Lucero del Alba (Morning Star), Aurora del Sol
+  (Sun's Dawn), Primera Semilla (First Seed), Mano de la Lluvia (Rain's
+  Hand), Segunda Semilla (Second Seed), Año Medio (Mid Year, Midyear),
+  Apogeo del Sol (Sun's Height), Última Semilla (Last Seed), Fuego del Hogar
+  (Hearthfire, Heartfire), Caída de la Escarcha (Frostfall, Frost Fall),
+  Ocaso del Sol (Sun's Dusk), Estrella Vespertina (Evening Star). The
+  lower-case corpus variants (`Aurora del sol`, `Primera semilla`) and the
+  wrong `Deshielo` (a thaw is not a frost fall) are replaced wherever a book
+  names a month, headings included (`2920, Lucero del Alba, primera parte`).
+- **Era and year** keep the corpus form `426 3E`; `3E 426` is not
+  introduced.
+- **Days and dates** read as Spanish dates: `7 de Caída de la Escarcha`,
+  `el 12 de Última Semilla de 3E 427` becomes `el 12 de Última Semilla de
+  427 3E`.
+- **Weekdays** are the corpus's Spanish ones, lower case (`domingo`); Tamriel
+  weekday names (Morndas, Tirdas...) stay untranslated as the corpus has
+  them.
+
+## Terms, names and epithets
+
+- `terms/` and `just term` settle a rendering; `just lint` runs after the
+  batch and a divergence is a defect, not a variant. "Heartwight" is
+  `espectro del Corazón` (DECISIONS 66), "glass" the material is `vidrio`
+  (DECISIONS 50), "Nerevarine" takes the article in third person and none in
+  the vocative, "outlander" is `forastero/a` and reserved for it (DECISIONS
+  65).
+- Ranks, offices, member nouns, demonyms and race words are lower case in
+  prose (DECISIONS 46, GUIDELINES "Names"): `el emperador Uriel`, `los
+  ordenadores`, `una espada dwemer`. Organizations, gods, places, holy days
+  and the entries of `scratch/20260904-proper-nouns.tsv` keep their capitals.
+- **Epithets** (`Ojo-Blanco`, `Melena-Helada`, `el Lobo Cruel`, `el Dios de
+  los Gusanos`) are proper names and keep their capitals; a rank word inside
+  one is still a rank (`el rey Harald`). One book, one spelling.
+- A name the English itself misspells twice (`Velando`/`Velanda Omani` in
+  `bk_indreledeed`) is corrected to the form the rest of the corpus uses,
+  and the note says so.
+- Untranslated English words left in a Spanish text (`Daedric`, `Dragonbone`,
+  `scuttle` beside `banasta`) are translated to the settled term.
+
+## Lost and doubled text
+
+- Compare the length of `es` and `en`. The corpus median ratio is 1.09; a
+  Spanish text under about 0.85 of the English has lost content. Translate
+  what is missing from `en`, in place, and say what was restored in `note`.
+  Known cases: `sc_elementalburstfire` (body and closing tags gone),
+  `bk_briefhistoryempire1_oh` (stops halfway), `bk_bm_stockcert` (the
+  witness paragraph), the two revised Thirsk histories.
+- A paragraph the Spanish repeats that the English does not is deleted.
+- Never invent content the English does not have.
+
+## Punctuation reminders specific to books
+
+- Raya `—` for narrative dialogue, straight double quotes `"` for cited
+  titles, scare quotes and quoted documents; no curly quotes, no single
+  quotes, no sentence punctuation inside a closing quote.
+- `--` inside narration becomes a raya pair for a parenthetical, or a comma,
+  colon or semicolon; `--` never survives in a book.
+- Double spaces after a period mirror the English and stay.
+- Every `¿` and `¡`, including a second clause inside one sentence.
+- `solo` and the demonstratives never carry an accent.
+- Thousands take a point: `10.000`.
+
+## Carried over from the September 4 pass
+
+Open items the earlier book pass recorded and left for this one
+(`scratch/20260904-book-disputes.md`, `scratch/20260904-book-oneoffs.md`,
+triaged in `scratch/20260911-book-notes-triage.md`). Each names the record
+that carries it; fix it when that record comes up in a run.
+
+- **Item lines in invoices, contracts, recipes and shopping lists** are not
+  headings and the 2026-09-04 heading script deliberately skipped them:
+  `bk_clientlist`, `bk_contract_ralen`, `bk_bartendersguide`,
+  `bk_bartendersguide_01`, `bk_letterfromllaalam`, `bk_letterfromllaalam2`,
+  `bk_notefrombildren`, `bk_notefromferele`, `bk_pillowinvoice`. They still
+  carry the English Title Case (`Espada Centella de Acero`, `2 Partes de
+  Sangre de Traidores`). Each line takes the item's own record name verbatim
+  where the item exists (`just term`, or `rg` the name in `src/*/`); the rest
+  of the line is ordinary sentence case (`2 partes de sangre de traidores`).
+- **`bk_Dagoth_Urs_Plans`** writes `seres del corazón` twice for
+  "heartwights": both become `espectros del Corazón` (DECISIONS 66). The
+  record carries a deferred `terms/legacy/prose-ok.tsv` allowance that this
+  closes.
+- **`bk_a1_1_packagedecoded`** is rank-pass residue: six lower-case
+  `su Majestad` and `caballero-Errante de la Orden imperial` (DECISIONS 46
+  gives `Su Majestad`, a lower-case rank and a capitalized organization).
+- **`bk_InvocationOfAzura`** is the last month-name residue in the books:
+  `el 3 del Fuego de la Chimenea` is `Fuego del Hogar`.
+- **Defects the September 4 pass recorded and could not fix in scope**, to
+  fix now: `bk_RealBarenziah5`, `Puso los ojos en blanco` for English "His
+  eyes turned blank" (he did not roll his eyes) and `¿Sentimientos?  Si.
+  Sentimiento.` for "Regret? Yes. Regret."; `BookSkill_Destruction5_open`,
+  `un simple camiseta` (agreement) and `Sus caballos` for English "Their
+  horse".
+- **`bk_Artifacts_Tamriel` and `bk_Yagrum's_Book`** are 15 characters apart
+  today. Under DECISIONS 50 the two intro paragraphs stay different (the
+  English intros differ) and everything from the artifact list on is one
+  text: whichever comes up second copies the first from the list on.
+
+## Output and checks
+
+Same as the prose brief: `es_new` is the full text; one entry per item; JSON
+written with python3; `note` only for a non-obvious choice, something kept
+(start with "keeps"), a restored passage, or an upstream defect you could
+not fix. Then
+
+    python3 scripts/batch.py apply <file> src/*/ --dry-run
+
+must pass: placeholders, markup tags and `\r\n` count unchanged. Never write
+`src/`.
+# Books brief, addendum of 2026-09-24
+
+Supplement to `scratch/20260909-books-brief.md` for the resumed book pass
+(ROADMAP 6 "Books", DECISIONS 273: the book queue is folded into the runs).
+Everything below was decided after that brief was written. Where this file
+and the brief (or the prose brief) disagree, this file wins. GUIDELINES.md
+already carries some of these rules; they are repeated here because a book
+unit is where the old wording survives.
+
+## Part 1. Rules a writer and a verifier must now apply
+
+### Corrections to the two briefs
+
+- **Thousands** (DECISIONS 217, replaces the prose brief's "10,000 ->
+  10.000" and the books brief's "Thousands take a point"): up to four
+  digits no separator ("1000 septims", "2000 años"); five or more grouped
+  in threes with a plain space ("10 000", "24 500"). Never a point, never
+  U+00A0. Years and era dates ("3E 427"), ids and codes are untouched.
+- **Magicka** (DECISIONS 164, replaces 143(6)'s "magicka is magia"): the
+  pool/attribute is "magicka" (feminine, "la magicka", no plural) wherever
+  the English says Magicka; "magia" only where the English says magic.
+- **Proper-noun table** is `tables/proper-nouns.tsv` (the brief's
+  `scratch/20260904-proper-nouns.tsv` no longer exists).
+- **Ordinators** are "ordenanzas" (the brief's "los ordenadores" is a slip).
+- **Stale brief items, already done:** `bk_Dagoth_Urs_Plans` "espectros del
+  Corazón" (DECISIONS 209, run W01); `sc_elementalburstfire` body restored
+  (A58); `bk_briefhistoryempire1_oh` full text (A16). Check, do not redo.
+
+### Player and speaker gender
+
+- **The player** (DECISIONS 143(3), 243, 265(1)): a book that addresses or
+  describes the player prefers wording that leaves the player's gender
+  unmarked ("Dices que sabes cazar", "¿Serás tú quien lo consiga?"). Only
+  where no unmarked wording reads naturally does the masculine generic of
+  243 apply; say so in `note`. The player is always tú.
+- **The narrator or letter writer** (DECISIONS 76(7), 274, by analogy): a
+  first-person text whose English establishes the writer's sex agrees with
+  it ("estoy segura" for a woman). Where the book gives no sex (an
+  anonymous note, a notice), self-descriptions take no gendered adjective:
+  reword ("tengo la certeza", "me consta"). A book cannot be split by sex
+  the way DECISIONS 274 splits dialogue.
+
+### Capitals: epithets, schools, titles
+
+- **God epithets** (DECISIONS 244; GUIDELINES "Names"): descriptive
+  apposition, saying what the god is, is lower case ("Julianos, dios de la
+  sabiduría y la lógica", "Dibella, diosa de la belleza", "Zenithar, dios
+  del trabajo y el comercio, dios mercader"); a byname standing for the name
+  keeps its capitals ("la Señora de la Misericordia", "el Dragón del
+  Norte", "el Poeta-Guerrero", "Almalexia la Guardiana", "San Nerevar el
+  Capitán", "San Veloth el Peregrino"). "the Dragonborn" as Tiber Septim's
+  byname is "el Nacido de Dragón" (A105); the Lost Prophecy's descriptive
+  "un nacido de Dragón" stays (its dialogue quote 1900326399200225427 must
+  change with it if ever touched).
+- **Magic schools** (DECISIONS 250): lower case in running text ("la
+  escuela de alteración", "un maestro de la ilusión", "estudiamos
+  restauración y alquimia"); capital only as a standalone label or at a
+  sentence start. Check the sense: "Escuela de Julianos" (an institution),
+  "Escuela Rodante" (36 Lessons) and the historical "la Restauración"
+  (bk_BiographyBarenziah3) keep their capitals.
+- **"Bendita Almalexia"** (DECISIONS 253): capital; with the article in
+  prose ("la voz de la Bendita Almalexia"), without it in a list or title
+  ("Homilías de Bendita Almalexia").
+- **Seven Visions** (DECISIONS 264): numbered trials lower case ("la cuarta
+  prueba", "las siete pruebas"); the prophecy's name keeps capitals ("las
+  Siete Visiones").
+- **Arch- titles** (DECISIONS 233): archicanónigo, archimaestro,
+  archiordenanza, arcipreste; arzobispo, archimago, archimagíster
+  (archimagísteres) stay. Lower case in prose, no "señor". "supremo" only
+  for an English supreme/chief/High. "Buoyant Armigers" is "Boyantes
+  Armiger" (233(5)).
+- **The Lord birthsign** is "el Señor" (DECISIONS 216); a rank "Lord" is
+  untouched.
+- **Places in prose** keep natural word order and are not cell ids
+  (DECISIONS 236(4), 239(4), 242(4), 246(2)): "la Tesorería Hlaalu", "las
+  ruinas de Mzuleft", "el cuartel de la Legión Hawkmoth" (lower case).
+  "General Quarters" is where people sleep: "barracones", "aposentos
+  comunes" (DECISIONS 227).
+
+### Vocabulary settled since 2026-09-10 (check with `just term`)
+
+- **kill / murder** (DECISIONS 189): "murder", "assassin*" is asesinato /
+  asesinar / asesino; plain "kill, slay" is matar, "dar muerte" in formal
+  register, "murió / muerto a manos de" for an English passive with an
+  incidental agent. A Morag Tong writ killing is an execution ("mandato
+  honorable de ejecución", DECISIONS 163), never asesinato. A plainly
+  criminal killing may keep asesinato; "killer" condemned is asesino. Run
+  K01 left 37 whole books unread for this: check every asesin* against the
+  English.
+- **honor** is honrar; glorificar only for glorify/exalt (DECISIONS 209).
+  "Unmourned" is "no llorada".
+- **fetcher** is "recadero/a" (the insult, inflected); **s'wit** stays
+  verbatim, lower case (DECISIONS 192). No italics, asterisks or quotes on
+  in-world words.
+- **Devil** "diabólico", **Fiend** "maligno" (DECISIONS 220). **Enchant**
+  skill "Encantamiento" (221). **Rally** "Envalentonar" (222). **Rogue
+  Telvanni** "Telvanni renegados"; a real rogue is "pícaro" (224(1)).
+  **Reavers** (Bloodmoon faction) "Asoladores" (185). **Enforcer**
+  "matón/matones" (247, 249). **Writ** "mandato" (163). **close combat**
+  "combate cercano" (173). **Willpower** "fuerza de voluntad", **major/minor
+  skills** "habilidades mayores/menores", **el cilicio** masculine (186).
+- **Pass 7 names** (DECISIONS 152-161): a book that names a spell, disease,
+  creature, NPC, artifact or another book uses the record's current name
+  (Sorbeseso, Articulación pétrea, Fantasma ancestral, Centurión araña,
+  Andahuesos, Señor de los huesos, Sabueso nix, Tizona Dorada, Quebrantador,
+  "El fuego y la fe de Nchunak", "La proclamación de la Caza"...). `just
+  lint` reports a divergence; DECISIONS 214 lists the right exceptions.
+- **Gold sums** (DECISIONS 60, 151(4), 153(4)): a bare English "N gold" is
+  "N de oro"; "N gold pieces" keeps "N piezas de oro"; "monedas" only where
+  the English says coins.
+- **Tradehouse** is "taberna" (DECISIONS 57); **la Morag Tong** is feminine
+  (144(6), 219); **Argonian** in prose is "argoniano/a" lower case (237).
+
+### Variety rows added since the brief (the batch apply refuses a hit)
+
+- **"pinta" for appearance** (DECISIONS 268): "te ves", "se ve", "aspecto",
+  "cara de", "parece". "tipos de mala pinta" and "yegua pinta" stay.
+- **"de qué va / iba"** (A133): "de qué se trata", "qué pasa aquí".
+- **"se trata" takes no subject** (A141): "¿De qué se trata?", but "¿Qué
+  es todo esto?" / "¿Qué significa todo esto?", never "¿De qué se trata
+  todo esto?".
+- **Exclamative "menudo/a"** before a noun (A133): "¡Qué banquete!". "a
+  menudo" is fine.
+- **"cuanto antes..., antes..."** correlative (DECISIONS 151(1)): "entre más
+  pronto..., más pronto...".
+- **"tío/tía"** for guy/gal (A38): "tipo", "sujeto"; kinship stays.
+  **cotilleo** -> chisme. **"Gamberros"** -> "Vándalos" (A141). "al uso",
+  "ni de lejos", "las más de las veces" (143(6)) are peninsular.
+
+### Calques the 2026-09-23 audit counted in books (class 4)
+
+The Book rows of `scratch/20260923-audit-parts/work/calq.tsv`; the list by
+book is in Part 2.
+
+- **English passive "ser + participio + por"** (94 books): active voice or
+  "se" ("fuimos sorprendidos por una terrible tormenta" -> "nos sorprendió
+  una terrible tormenta", bk_diary_sailor). A passive stays where Spanish
+  itself would put the agent in the news (DECISIONS 248(2), "fui expulsado").
+- **"asumir que"** for assume/suppose (10): "suponer", "dar por hecho".
+  "asumir" stays for taking on a role or a responsibility.
+- **"tomar lugar"** (7): "tener lugar", "ocurrir". **"ir a ser capaz de"**
+  (3): "podrá". **"mirar como"** for "look like" (1): "parecer".
+  **Pleonastic "yo"** (3): drop it unless it is contrastive.
+
+### Sermon and archaic register (DECISIONS 158)
+
+A book that reaches a batch in the archaic register follows the 36 Lessons
+convention: a group addressed directly takes vosotros; a god or lord
+addressed by an inferior takes the reverential vos; a superior to a mortal
+and equals keep tú. "Thou" alone is not a reason for vos. The Lessons
+themselves are in `variety-keep.txt` and yield no batch.
+
+### Twins and copies
+
+Books with identical English get identical Spanish (DECISIONS 143(5),
+brief). `twins` is empty for books, so the pair must be matched by hand:
+when both copies are in one run they are in different chunks written in
+parallel, and the dispute review unifies them after the workflow (the
+verifier of each says in `note` that the other copy exists). When the
+other copy was already reviewed, copy its text and change only what the
+English changes.
+
+### Series set by run B03 (draft DECISIONS 283)
+
+- **"the Great Sage"** (the Feyfolken teacher, Enchant1, Conjuration1-2,
+  bookskill_enchant5) is "el gran sabio", never "gran vidente".
+- **"the Potentate"** is an office: "el potentado Versidue-Shaie", lower
+  case (GUIDELINES Names), in the 2920 volumes and every book that names
+  him.
+- **2920 datelines** are "10 de Caída de la Escarcha, 2920" (Calendar
+  above), not "Día 10 de"; the series line stays "2920, El último año de
+  la Primera Era".
+- **"Crimson Plague"** is "la plaga carmesí", lower case, as the Tribunal
+  spell "Plaga carmesí" and its dialogue.
+- **"Old Barbyn's Farm"** is "la granja del viejo Barbyn".
+- Open owner calls, keep the corpus form until decided: "the Heartland"
+  ("el Área Central" in Heavy Armor2) and "the Hist" ("la Arboleda").
+
+## Part 2. Queued fixes by book (STATUS since 2026-09-10)
+
+Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
+rows per run; run B03 is rows 49-72). "(calq)" marks the class-4 audit
+flag; the classes are in Part 1. The English settles every item below.
+
+### Run B03 (rows 49-72)
+
+- **BookSkill_Armorer2** (49): calq passive.
+- **BookSkill_Block1** (56): calq "tomar lugar". Keep "ordenanzas y
+  Boyantes Armiger" (A66, DECISIONS 233(5)) and the verse lines A58 fixed.
+- **BookSkill_Conjuration1** (60): magic schools lower case (DECISIONS 250);
+  calq "asumir que". "arcipreste" is already in (A70).
+- **BookSkill_Conjuration3** (62): calq passive.
+- **BookSkill_Destruction5** (64) and **BookSkill_Destruction5_open** (65):
+  identical English, Spanish differs (audit class 2): both end with one
+  text. Brief item for _open: "un simple camiseta" (agreement) and "Sus
+  caballos" for "Their horse". Both calq passive.
+- **BookSkill_Enchant1** (66): magic schools; calq passive.
+- **BookSkill_Enchant2** (67): magic schools.
+- **BookSkill_Heavy Armor2** (68): magic schools; calq passive.
+- **BookSkill_Light Armor1** (70): calq passive.
+- **BookSkill_Long Blade1** (72): calq "ir a ser capaz", passive.
+- No batch (variety-keep, 36 Lessons): Armorer3 (50), Armorer4 (51),
+  Armorer5 (52), Athletics3 (53), Blunt Weapon5 (59).
+
+### Later runs
+
+- **BookSkill_Marksman2** (74, B04): Scotti's "¡Gamberros!" -> "¡Vándalos!"
+  (A141); calq "mirar como", passive.
+- **BookSkill_Mysticism2** (78, B04), **BookSkill_Restoration5** (82, B04):
+  magic schools.
+- **BookSkill_Speechcraft3** (89, B04): "¡No sé de qué se trata todo esto,
+  pero yo no he hecho nada!" -> "¡No sé qué es todo esto, pero yo no he
+  hecho nada!"; calq passive.
+- **bk_aedraanddaedra** (94, B04) and **bk_aedra_tarer_unique** (95, B04):
+  copies that differ; one text.
+- **bk_affairsofwizards** (96, B04): calq "asumir que".
+- **bk_BiographyBarenziah3** (114, B05): "la Restauración" (historical)
+  keeps its capital; calq passive.
+- **bk_briefhistoryempire2** (125) and **_oh** (126, B06): copies that
+  differ; calq passive.
+- **bk_briefhistoryempire4** (129, B06; its _oh is row 130): "habían
+  cuestionado lo incuestionable" for "had raged unchallenged". Keep
+  "glorificando" for "glorifying Tamriel" (W01). Apply the same to _oh.
+- **bk_briefhistoryofwood** (131) and **_01** (132, B06): copies that differ.
+- **bk_houseoftroubles_c** (151) and **_o** (152, B07), same text: "es el
+  causante de la confrontación entre las facciones dunmer" for "he is
+  called upon by one Dunmer faction against another"; "pueden confirmarlos
+  como útiles aliados" for "might prove as useful allies"; "experimenta
+  con" for "tests" -> "pone a prueba", three times ("Experimenta con la
+  debilidad física de los dunmer", "Siempre experimenta con la debilidad
+  mental", the "will to survive" sentence); "durante la Experimentación" ->
+  "durante la Prueba" ("the Testing").
+- **bk_InvocationOfAzura** (155, B07): "el 3 del Fuego de la Chimenea" ->
+  "Fuego del Hogar" (brief).
+- **bk_LivesOfTheSaints** (156, B07): "San Nerevar el capitán", "San Veloth
+  el peregrino" -> "el Capitán", "el Peregrino" (protected phrases). Every
+  patronage list to lower case with the article, as the saints' topics say:
+  "de los guerreros y los estadistas" (Nerevar); "de los marginados y los
+  buscadores espirituales" (Veloth); "de los peregrinos y los mendigos"; "de
+  los curtidores y los mineros"; "de los cerveceros, panaderos y
+  destiladores" lower case; "de los carniceros y los pescaderos"
+  ("Fishmongers": pescadero, not pescador); "de los proveedores y los
+  caravaneros"; "de Marinos, Cereros y clérigos" -> "de los cereros y los
+  escribanos" ("Chandlers and Clerks", San Olms's topic); "de Alfareros y
+  Vidrieros", "de los Granjeros y Obreros", "de los Sastres y Tintoreros"
+  lower case.
+- **bk_Mysticism** (159, B07): magic schools (10 uses).
+- **bk_PilgrimsPath** (169, B08): "aceptará una simple espada larga de
+  plata" -> "aceptará una espada larga de plata común" (the shrine
+  inscription and Krazzt's topic say it).
+- **bk_RealBarenziah5** (171, B08): brief items ("Puso los ojos en blanco"
+  for "His eyes turned blank"; "¿Sentimientos? Si. Sentimiento." for
+  "Regret? Yes. Regret.").
+- **bk_Yagrum's_Book** (185, B08): first of the pair; from the artifact list
+  on, bk_Artifacts_Tamriel (558) will copy it (brief); calq passive.
+- **bk_a1_1_packagedecoded** (190, B08): brief items (six "su Majestad",
+  "caballero-Errante de la Orden imperial"); calq passive.
+- **bk_a1_4_sharnsnotes** (193, B09): "Siete Visiones de Siete Pruebas del
+  Encarnado" -> "de siete pruebas" (DECISIONS 264); calq "asumir que". The
+  three "honra" of W01 stay.
+- **bk_a2_1_sevenvisions** (195, B09): heading and the quote it opens with
+  -> "Las Siete Visiones de las siete pruebas del Encarnado"; the book's
+  name field -> "Las Siete Visiones" (the name is not in the unit: a
+  separate edit, with `just term` / lint for the title term). Its "Él honra
+  la sangre de la tribu no llorada" is quoted by dialogue
+  15906308612994716580: change them together if touched.
+- **bk_bartendersguide** (200) and **_01** (201, B09): copies that differ;
+  item lines (brief).
+- **bk_charterMG** (203, B09): "las grandes artes de la magia: Destrucción,
+  Alteración, Ilusión, y Misticismo" -> lower case schools.
+- **bk_clientlist** (204), **bk_contract_ralen** (205, B09): item lines
+  (brief).
+- **bk_corpsepreperation1_c** (206) and **_o** (207, B09): copies that
+  differ.
+- **bk_formygodsandemperor** (224, B10): magic schools; "serve and glorify
+  the Nine Divines" keeps "glorificar" (W01).
+- **bk_great_houses** (234, B10): "tabernas y puestos de artesanía" for
+  "tradehouses and craft guilds": "tabernas" is right (DECISIONS 57); fix
+  the craft guilds ("gremios de artesanos").
+- **bk_letterfromllaalam** (257) and **bk_letterfromllaalam2** (258, B11):
+  item lines (brief); the punctuation/accent twin alignment run A10
+  skipped for them.
+- **bk_notefrombildren** (269), **bk_notefromferele** (272, B12),
+  **bk_pillowinvoice** (293, B13): item lines (brief).
+- **bk_realbarenziah2** (305, B13): "les encontró" left by A56 (referents
+  unclear; lo/los if direct object); calq passive.
+- **bk_shalitjournal_deal** (317, B14): "lugareños curiosos" for
+  "meddlesome folk".
+- **bk_thelostprophecy** (328, B14): "Sino un nacido de Dragón y marcado por
+  la estrella" stays (descriptive); quoted verbatim by dialogue
+  1900326399200225427, so any change goes to both. Calq passive.
+- **bk_varietiesoffaithintheempire** (338, B15): descriptive epithets lower
+  case ("Dibella (diosa de la belleza)", "dios de la sabiduría y la
+  lógica", "Zenithar (dios del trabajo y el comercio, dios mercader)");
+  "(Talos, el Hijo del Dragón)" -> "el Nacido de Dragón"; "Heredero del
+  Trono de los Reyes Divididos" -> "Reyes Cercenados" ("Sundered Kings"),
+  and in the same commit remove the `tables/proper-nouns.tsv` row "Reyes
+  Divididos" (orchestrator). Calq passive.
+- **bookskill_destruction1** (355, B15): "Es Destrucción." (Vides's line, a
+  discipline) lower case. **bookskill_destruction2** (356, B15): magic
+  schools (26, the Bero rebuttal); calq passive.
+- **bookskill_enchant3** (359, B15): magic schools.
+- **bookskill_hand to hand1** (362, B16): "San Veloth el peregrino
+  apareció", "San Nerevar el capitán apareció" -> "el Peregrino", "el
+  Capitán"; calq passive.
+- **bookskill_illusion1** to **4** (370-373, B16): magic schools; 2 and 3
+  calq passive.
+- **bookskill_illusion5** (374, B16): "¿De qué se trata todo esto, señor?"
+  -> "¿Qué significa todo esto, señor?" ("What is this all about, sir?");
+  the quote marks follow the brief (raya or straight quotes, no curly).
+- **bookskill_mercantile2** (384, B16): "Uriel, dándose cuenta" for "Uriel,
+  on cue".
+- **bookskill_mysticism1** (388, B17): magic schools.
+- **bookskill_sneak1** (397, B17): "los castigados y deshojados árboles del
+  invierno" for "the haunted, leafless trees of winter" -> "embrujados" /
+  "fantasmales".
+- **bookskill_speechcraft2** (401, B17): "una llamada de atención" (a
+  rebuke) for "a call to action"; "Es popularmente conocido" for "is
+  popularly believed".
+- **sc_icarianflight** (469, B20): takes the reviewed text of its twin
+  sc_savagetyranny (run B02, Bloodmoon 21_Book.json): heading "DE LA TIERRA
+  AL ÉTER... Y DE REGRESO.", not "DESDE LA TIERRA HASTA EL AIRE...Y
+  VOLVER.".
+- **bk_Artifacts_Tamriel** (558, B24): copy bk_Yagrum's_Book from the
+  artifact list on (brief); calq passive.
+- **bk_diary_sailor** (566, B24): calq passive ("fuimos sorprendidos por una
+  terrible tormenta" -> "nos sorprendió una terrible tormenta").
+- **Calq-only books** (no other queued fix), by plan row: 75 medium armor2,
+  76 medium armor3, 85 short blade3, 86 sneak2 (asumir), 87 spear2, 88
+  speechcraft1, 100 bk_ancestorsandthedunmer, 101 bk_annotatedanuad, 103
+  bk_anticipations, 104 bk_arcturianheresy, 113 bk_biographybarenziah2,
+  123/124 bk_briefhistoryempire1 and _oh, 127/128 bk_briefhistoryempire3 and
+  _oh, 141 bk_childrensanuad, 145 bk_dagoth_urs_plans, 160 bk_nerano, 162
+  bk_nerevarinenotice, 165 bk_onmorrowind (tomar lugar), 168 bk_pigchildren
+  (asumir), 170 bk_postingofthehunt, 177 bk_shorthistorymorrowind, 209
+  bk_corpsepreperation3_c, 221 bk_firmament, 227
+  bk_frontierconquestaccommodat (asumir), 233 bk_graspingfortune (ir a ser
+  capaz, passive), 239 bk_guide_to_vvardenfell, 260 bk_madnessofpelagius,
+  268 bk_notefromberwen (asumir), 289 bk_onoblivion, 295 bk_poisonsong2
+  (tomar lugar), 296 bk_poisonsong3, 298 bk_poisonsong5, 303
+  bk_provinces_of_tamriel, 306 bk_realbarenziah3, 321
+  bk_specialfloraoftamriel, 333 bk_truenatureoforcs, 337
+  bk_vampiresofvvardenfell2, 350 axe2 ("Pero tío" is Torik's uncle and
+  stays, A38), 351 block2, 353 blunt weapon3, 358 destruction4, 365 hand to
+  hand4 (asumir), 366 hand to hand5 (tomar lugar), 378 marksman3 and 380
+  marksman5 (passive, tomar lugar), 383 mercantile1 (asumir), 385
+  mercantile4, 387 mystery5, 393 security2, 394 security4, 403 unarmored1,
+  407 note_peke_utchoo (ir a ser capaz). All "passive" unless marked;
+  bookskill_* ids written without the prefix.
+
+## Part 3. Queued books the remaining plan will not reach
+
+These need a separate small sweep by hand (the keep-listed ones are never
+edited by a script; DECISIONS 47/158 keep their register):
+
+- **Done units (plan rows 1-48):** BookSkill_Alchemy1 (38) and
+  BookSkill_Alteration1 (43): magic schools lower case.
+- **variety-keep or spell-nofix, with a specific queued fix:**
+  bk_varietiesoffaithintheempire is in the plan, but its sibling
+  **bk_manyfacesmissinggod** is keep-listed: descriptive epithets lower case
+  (DECISIONS 244), calq passive. **bookskill_sneak3**: epithets (A95), calq
+  passive. **bookskill_blunt weapon4**: "y parece que consume demasiado
+  tiempo" for "and looks that linger too long" (miradas). **bookskill_speechcraft5**:
+  "Por la palabra sugiero la muerte" for "By the word I mean the dead".
+  **bk_SaryonisSermons** and **bk_saryonisermonsmanuscript** (same text):
+  "incluso a mis enemigos" -> "incluso de mis enemigos"; the Grace of
+  Generosity -> "Ni atesoraré ni robaré, ni me cargaré de tesoros sin
+  provecho, sino que compartiré con largueza entre casa y hogar" (the
+  Tribunal greeting 5378100243758524, the shrine scripts and Ienas Sarandas
+  already say it). **bk_airship_captains_journal** (spell-nofix): "la nave
+  había virado hacia Solstheim" for "had drifted over Solstheim" -> a drift
+  word ("la nave ya había derivado sobre Solstheim"); calq "asumir que".
+  **bookskill_spear5**: "el número del límite de su mundo" -> "de este
+  mundo"; calq passive. **bookskill_medium armor5** (plan row 382, but
+  keep-listed so no batch): "visión infrarroja" for "red sight"; calq
+  passive.
+- **Keep-listed, calq flag only** (judge each against the register the
+  keep row protects; the sermon passives may be deliberate): bk_arkaytheenemy,
+  bk_bm_aevar, bk_fivesongsofkingwulfharth, bk_hanginggardenswasten,
+  bk_realbarenziah1, bk_realbarenziah4 ("yegua pinta" stays), bk_vivec_murders,
+  bk_vivecs_plan (also tomar lugar), BookSkill_Acrobatics2 and
+  BookSkill_Athletics2 (spell-nofix), and the 36 Lessons volumes Armorer3,
+  Axe4 (yo), Axe5, Axe5_open, Block4, Blunt Weapon5, Long Blade4, Long
+  Blade5 (also yo), Mysticism3 (also yo), Mysticism4, Spear4, Unarmored3,
+  Unarmored5.

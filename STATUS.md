@@ -7,7 +7,7 @@ reads first to know where things stand, and the one file subagents are
 expected to edit when they finish or defer something. Update it in the same
 commit as the work. Plain ASCII except Spanish text.
 
-## Current position (2026-09-10)
+## Current position (2026-09-24)
 
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
@@ -17,13 +17,18 @@ plugin then carried too (run 52; that plugin was retired in run E02), so every
 dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 (class quiz, level-up messages) are done as `Ini` records in ini/ (DECISIONS
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
-for players. What remains in the required queue is the books: 579 units.
-The books brief is `scratch/20260909-books-brief.md` (it supplements the
-prose brief; the workflow's `brief` argument points at it). Book units are
-one whole record each, 24 per run. The loop is
+for players. What remains in the required queue is the books. They
+resumed on 2026-09-24 with run B03 (DECISIONS 273: the book queue under
+Remaining units is folded into the runs). The brief is
+`scratch/20260924-books-brief-combined.md`, the books brief
+`scratch/20260909-books-brief.md` with the 2026-09-24 addendum
+`scratch/20260924-books-brief-addendum.md` (rules decided since 2026-09-10
+and the queued fixes by book and run); the workflow's `brief` argument
+points at the combined file. Book units are one whole record each, 24 per
+run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh 49 72   # extract the 49th..72nd book units of the plan
-    # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260909-books-brief.md", what:"books (...)", writer:"opus"}
+    sh scripts/pass6/make_book_units.sh 73 96   # extract the 73rd..96th book units of the plan
+    # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
     sh scripts/pass6/checks.sh                        # the pre-commit check set
@@ -31,7 +36,7 @@ one whole record each, 24 per run. The loop is
 The "Remaining units" table under "Queue and recorded completions" holds the
 current counts.
 
-Books are parked. Pass 7 ("Flavor and whimsy") started on 2026-09-10 with
+Books were parked from 2026-09-10 to 2026-09-24 while Pass 7 ("Flavor and whimsy") ran. It started on 2026-09-10 with
 the spell names (run S01, DECISIONS 152), absorbed the deferred naming
 items (D02, DECISIONS 153) and continued with the creature names (C01,
 DECISIONS 154) and the NPC epithets, bynames and labels (N01, DECISIONS
@@ -41,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run 03,
-or the small sweeps under deferred items.
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B04
+(plan units 73-96).
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -66,6 +71,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B03 | Books 49-72 of the plan (book-bookskill_armorer2 .. book-bookskill_long-blade1), the first run on the combined brief (scratch/20260924-books-brief-combined.md: books brief plus the 2026-09-24 addendum; DECISIONS 273); 24 units, 19 extracted (Armorer3-5, Athletics3, Blunt Weapon5 are 36 Lessons in variety-keep). Disputes (scratch/archive/20260904-prose-disputes.md "Books run 03"; draft DECISIONS 283 in scratch/20260924-b03-drafts.md): "el gran sabio" for the Great Sage (Conjuration1 joins Enchant1 and Conjuration2), "la granja del viejo Barbyn" (Conjuration3 and 4), "el potentado" lower case (Heavy Armor2 joins Conjuration3); "el Área Central" for the Heartland kept, owner call. Series: BookSkill_Destruction5 and _open carry one text (the _open copy gains the English's 91st line break); "la plaga carmesí"; 2920 datelines "N de Mes, 2920" and the series line "2920, El último año de la Primera Era" in Conjuration3, Conjuration4 and Heavy Armor2; Armorer2 "¿Por qué iba a sospechar?" (variety row "haber de"). Magic schools lower case in Conjuration1, Enchant1, Enchant2 and Heavy Armor2. terms/core: 3 exceptions added (dreamer as a simile, "attacks on Morrowind", the household steward), 4 stale removed (manor Armorer2, mug Block3 and the Destruction5 pair); 20 words to spell-allow. | 24 | 4 | 15 | 3 | this commit |
 | A155 | Writer 26 task 4 (review R28; draft DECISIONS 282 in scratch/20260924-writer26-drafts.md, corrections to 279): A150's "8 generic 'esclavo' lines (and the Male Slave copy)" corrected to 7 generic lines plus the Male Slave copy, 8 topic-graph-keep rows. The draft also records that the Female mi oficio Slave copy 2038584011611703692 never shows its "esclava" link in the game (NotLocal NoLore == 0 excludes Falura, whose FaluraScript declares noLore, and every slaveScript slave; text unchanged), and that the Caldera Mine line (A153) was the exception to 279(5)'s "links nothing". No record changed. | 0 | 0 | 0 | 0 | this commit |
 | A154 | Writer 26 tasks 2-3 (review R28; draft DECISIONS 282 in scratch/20260924-writer26-drafts.md): two sex-Any Slave lines that describe the speaker, split per DECISIONS 274 (female slaves exist in both populations) rather than reworded without gender (R28's "ten piedad de %Name" and "%Name creía que sí" drop the English's "poor" and "sure"). "en libertad" 303214343264320459 (Khajiit, choice 2, "Please do not punish poor %Name"): Male "no castigues al pobre %Name" unchanged, Female copy 8321442384934511194 "no castigues a la pobre %Name". "Lámparas Gemelas" 11533968133135718 ("%Name was sure..."; result script Journal HH_TwinLamps1 5 copied): Male "%Name estaba seguro..." unchanged, Female copy 2425542472785078177 "%Name estaba segura...". twins-sex-words.tsv row "al pobre"/"a la pobre". Info order 0 pairs out of English order in both topics (scratch/20260924-writer26/order.sh). topic-graph 0/0/0, links 0, twins 0. | 2 | 2 | 0 | 0 | this commit |
 | A153 | Writer 26 task 1 (review R28; draft DECISIONS 282 in scratch/20260924-writer26-drafts.md): Caldera Mine slave line 25286185281740314077 ("smuggling raw ebony", class Slave, "This slave says nothing") split per DECISIONS 274, since the four Caldera Mine slaves (Neesha, Khazura, Inorra, Gilm) are all women: Male "Este esclavo no dice nada. ..." unchanged, Female copy 4917644708489080822 "Esta esclava no dice nada. ¿Estar a salvo? Guardar silencio.", which links "esclava" as the English "slave" does (only Falura answers it; she could meet the line only by following the player into the mine). Its topic-graph-keep "slave" row now reads as the Male Slave copy's (inflection, masculine; the Female copy links). twins-sex-words.tsv row este/esta (the demonstrative is not an o/a ending). Info order 0 pairs out of English order (scratch/20260924-writer26/order.sh). topic-graph 0/0/0, links 0, twins 0. | 1 | 1 | 0 | 0 | this commit |
@@ -277,12 +283,12 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 531. Optional units remaining: 189.
-Next required unit: book-bookskill_armorer2 (plan row 49; `sh scripts/pass6/make_book_units.sh 49 72`).
+Required units remaining: 507. Optional units remaining: 189.
+Next required unit: book-bookskill_long-blade2 (plan row 73; `sh scripts/pass6/make_book_units.sh 73 96`).
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 531 | book-bookskill_armorer2 | required |
+| books | 507 | book-bookskill_long-blade2 | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -326,7 +332,7 @@ I mean the dead" (a variety-keep record: by hand). Book copies that differ
 (audit 2026-09-23 class 2, example 10): sc_icarianflight and sc_savagetyranny
 (same English heading, "DESDE LA TIERRA HASTA EL AIRE...Y VOLVER." against
 "DE LA TIERRA AL ÉTER... Y DE REGRESO."), bk_briefhistoryofwood/_01,
-bookskill_destruction5/_open, bk_corpsepreperation1_c/_o,
+bk_corpsepreperation1_c/_o,
 bk_briefhistoryempire2/_oh, bk_bartendersguide/_01 and
 bk_aedra_tarer_unique/bk_aedraanddaedra: when a unit is reviewed, its copy
 takes the reviewed text.
@@ -362,8 +368,7 @@ winter" -> a haunted sense ("embrujados", "fantasmales"). bookskill_spear5
 (minor) "el número del límite de su mundo" for "the number of the limit of
 this world" -> "de este mundo". Magic schools (DECISIONS 250, A108): lower
 case in running text; the books still capitalize them in BookSkill_Alchemy1,
-BookSkill_Alteration1, BookSkill_Conjuration1, BookSkill_Enchant1 and 2,
-BookSkill_Heavy Armor2, BookSkill_Mysticism2, BookSkill_Restoration5,
+BookSkill_Alteration1, BookSkill_Mysticism2, BookSkill_Restoration5,
 bk_Mysticism (10), bk_formygodsandemperor, bookskill_destruction2 (26, the
 Bero rebuttal), bookskill_enchant3, bookskill_illusion1 to 4,
 bookskill_mysticism1, bookskill_destruction1 ("Es Destrucción.", Vides's
@@ -428,6 +433,19 @@ BookSkill_Marksman2, Scotti's "Hooligans!": "¡Gamberros!" is peninsular ->
 "¡Vándalos!". (The one book hit of the new "pinta" variety row,
 bookskill_heavy armor1, was fixed in run A140 so the gate stays at 0.)
 
+Book notes from run B03 (series set by the run; draft DECISIONS 283):
+bookskill_enchant5 says "el gran vidente" twice for "the Great Sage" ->
+"el gran sabio", as Enchant1 and Conjuration1-2 now do. "Potentado" is
+lower case ("el potentado Versidue-Shaie") in the books that still
+capitalize it: BookSkill_Long Blade2, Mercantile3, Mysticism2,
+Restoration4, Short Blade2 and 3, Spear2, Speechcraft3,
+bk_BrothersOfDarkness, bk_MysteriousAkavir, bk_charterFG and bk_charterMG
+(check that each names the office). The unreviewed 2920 volumes (Long
+Blade2, Mercantile3, Mysticism2, Restoration4, Short Blade2 and 3, Sneak2,
+Spear2, Speechcraft3) write their datelines "Día N de <mes>, 2920" ->
+"N de <mes>, 2920" (books brief, Calendar), and keep the series line
+"2920, El último año de la Primera Era".
+
 ## Deferred items
 
 Each has an owning DECISIONS entry; close it by doing the work, updating the
@@ -482,6 +500,21 @@ now lists it. A `settings.cfg` in `release/tes3-es/` would preset it, but that
 directory is last in the config chain, which makes it OpenMW's *user* settings
 file -- it would be rewritten on exit and would collide with a player's own
 settings. Worth raising only if the dropdown proves too obscure.
+
+Books run B03 (2026-09-24), two term calls:
+
+- "the Heartland" (Cyrodiil's central region; BookSkill_Heavy Armor2 twice,
+  and bookskill_speechcraft3 "this Heartland wood", Heartlanders in
+  bk_reflectionsoncultworship, "the Valley Heartland" in
+  bk_varietiesoffaithintheempire): no term; Heavy Armor2 keeps "el Área
+  Central" for now. Options: "las Tierras Centrales" (recommended: reads
+  as a region's name), "el Corazón de Cyrodiil", "el Área Central"
+  (rejected: administrative).
+- "the Hist" (BookSkill_Axe3 and its Argonian dialogue): the corpus says
+  "la Arboleda" (the grove), and bk_annotatedanuad and bk_childrensanuad
+  "los Arboleda"; the English treats the Hist as named trees. Options:
+  "los Hist" (recommended: the opaque name kept, as GUIDELINES Names keeps
+  other names), "la Arboleda" (the current form, kept in Axe3).
 
 ## Conventions worth remembering
 
