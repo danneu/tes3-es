@@ -72,7 +72,12 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
                      "No me gusta la pinta que tiene ese tal Dovor Oren.",
                      "¿Ves a esa gente, con pinta de pobres desamparados?",
                      "Esto tiene toda la pinta de un chiste verde.",
-                     "Esto tiene muy mala pinta."):
+                     "Esto tiene muy mala pinta.",
+                     "¡Qué pinta tienes!",
+                     "Esa espada tiene una pinta horrible.",
+                     "Aquello tuvo pinta de trampa desde el principio.",
+                     "Llegó gente de pinta rara al puerto.",
+                     "Con esa pinta no te dejan entrar."):
             with self.subTest(text=text):
                 self.assertEqual([w for _a, _b, w in variety.lexicon_hits(text, lexicon)],
                                  ["pinta"])
@@ -80,6 +85,9 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
                      "Unas tipas de muy mala pinta.",
                      "Cabalgaba sobre una radiante yegua pinta.",
                      "Ella pinta retratos junto al río.",
+                     "El artista que pinta retratos vive en Balmora.",
+                     "Un guar con pintas rojas en el lomo.",
+                     "Una tela de pintas blancas.",
                      "No te ves bien. Deberías ver a un sanador."):
             with self.subTest(text=text):
                 self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
