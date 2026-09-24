@@ -18,4 +18,4 @@
 # check	metric	value	note
 variety	stale	10	Rows of variety-keep.txt with no peninsular usage left. The file is also the registry of records no script may rewrite, so a row is removed only by an owner call (TOOLING 181).
 topics	warnings	18	Topic pairings where the committed registry disagrees with the four heuristic stages. The registry is the answer (TOOLING 175); a warning goes when the stages are taught the case or the row is re-read.
-twins	groups	122	Groups of one speaker id and one English line with Spanish twins that differ (scripts/twin_drift.py; Voice-topic barks and o/a gender variants excluded, TOOLING 234). Each one is a line to unify; gate at 0 once swept (owner, 2026-09-23).
+twins	groups	121	Groups of one speaker id and one English line with Spanish twins that differ (scripts/twin_drift.py; Voice-topic barks and o/a gender variants excluded, TOOLING 234). Each one is a line to unify; gate at 0 once swept (owner, 2026-09-23).
