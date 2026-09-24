@@ -66,6 +66,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A110 | Writer 16 task 5: book-queue notes only, no Book record edited. Under Remaining units: bk_varietiesoffaithintheempire ("Reyes Cercenados", "el Nacido de Dragón"), bk_houseoftroubles_o ("pone a prueba"), the Saryoni sermons ("incluso de mis enemigos", "acapararé"), bk_airship_captains_journal (a drift word for "virado"), bookskill_sneak1 (a haunted sense for "castigados"), bookskill_spear5 ("de este mundo"), the books that still capitalize magic schools (A108) and the book copies of the Temple bynames (A109). | 0 | 0 | 0 | 0 | this commit |
 | A109 | Writer 16 tasks 2-4. Temple bynames keep their capitals (DECISIONS 244(2)): santos mayores, 4 twins (8208174021231619565 and siblings; English "Blessed Almalexia the Warden... Saint Nerevar the Captain... Saint Veloth the Pilgrim"): "Bendita Almalexia la guardiana" -> "la Guardiana", "San Nerevar el capitán" -> "el Capitán", "San Veloth el peregrino" -> "el Peregrino"; San Nerevar, 3 twins (2365823626664218951 and siblings, "Saint Nerevar the Captain is the patron of"): "San Nerevar el Capitán es el patrón"; San Veloth, 4 twins (4282270025255243 and siblings): "San Veloth el Peregrino es el patrón". No topic id prefixes "Capitán" or "Peregrino" at a word start ("capitán Carius" needs the name). Almalexia, 4 twins (23400124302873729725, 291698767214291631, 30950265203270317142, 1007510872923210445; English "is one of the three Immortals God-Kings of Morrowind, a Pillar of the Tribunal, and the patron of Healers and Teachers"): "es una de los tres dioses-reyes inmortales de Morrowind, pilar del Tribunal y patrona de sanadores y maestros" -> "es uno de los tres dioses-reyes inmortales de Morrowind, un pilar del Tribunal y la patrona de los sanadores y los maestros" (the articles back; "uno de los tres dioses-reyes" agrees with the mixed group; "de los sanadores y los maestros" as San Nerevar's "de los guerreros y los estadistas"). Class Crusader description ("Any heavily armored warrior with spellcasting powers and a good cause"): "Cualquier guerrero fuertemente armado y protegido, con poderes para lanzar hechizos y una buena causa" -> "Cualquier guerrero con armadura pesada, poderes para lanzar hechizos y una buena causa" (one "con" governs the three, as the English "with"). "Guardiana" contains the topic id "guardia" at a word start, but none of these speakers (Temple Healer, Priest, Monk and their Service classes) answers "guardia" (its responders are the Imperial Legion, Barbarian and Hunter classes, din and Shunari Eye-Fly), so nothing paints; English "the Warden" links nothing either ("Warden" is answered by Divayth Fyr and Vistha-Kai only). topic-graph 0/0/0. | 16 | 16 | 0 | 0 | this commit |
 | A108 | Writer 16 task 1 (DECISIONS 250): a magic school named in running prose is lower case. 06_Skill.json, the six school skills: "de la Escuela de Destrucción/Alteración/Ilusión/Conjuración/Misticismo/Restauración" -> "de la escuela de destrucción" etc., and Restoration's "Los hechizos de Restauración" -> "de restauración". Dialogue, 26 lines: the six discipline topics (alteración, conjuración, destrucción, ilusión, misticismo, restauración: "el dominio de los efectos de hechizo de la escuela de ilusión"); mi oficio, 12 class lines (nightblade twice "La escuela de ilusión me oculta... La escuela de misticismo detecta", spellsword, witchhunter, battlemage twice with "las escuelas de restauración, misticismo e ilusión", healer twice, sorcerer twice, mage twice); pociones de ilusión and pociones de misticismo, 4 twins each ("Arcane College of Illusion": "la escuela arcana de ilusión"). rename_topic.py "experto en Conjuración" -> "experto en conjuración" (English "Conjuration expert"; case only, so no line's link changes: the engine lower-cases ASCII letters on both sides, openmw f4bec414 keywordsearch.cpp:53, :104; split file renamed). Labels keep the capital: the skill and school GMSTs, "La Alquimia identifica" (sentence start). Books go to the book queue. | 33 | 33 | 0 | 0 | this commit |
 | A107 | R17 5-6 (review R17 of writer 13). Choice buttons: 10 read `Choice "Continúa"` against 202 with the period (English `Choice "Continue"` throughout); now "Continúa.": Tribunal escritor anónimo 2004128072301636218, cargas pesadas 45025906108081535, Greeting 1 5378100243758524, asesino podía atacar 807895101323326138, Mano desaparecida 2132427622171729603, no pertenezco a este lugar 2228820557922428365, echa un trago 215701612648988709 and 22799846176459685; Morrowind cultura ashlander 6348107772987417634 and 23983626138753395. Only the button label changes; the Choice-filtered answers test the number. Canctunian Ponius 2582528093292722917 (both copies, 1000 draques prometidos and generoso donativo; English "Our clerk embezzled funds, and to avoid scandal, I am covering losses to the East Empire Company out of my own fortune."): "Se trata de unos fondos malversados por nuestro escribano; para evitar el escándalo, estoy cubriendo de mi propia fortuna las pérdidas" -> "Nuestro escribano es el responsable de unos fondos malversados y, para evitar el escándalo, estoy cubriendo con mi propia fortuna las pérdidas" (the clerk is the subject as in the English; "fondos malversados" and "fortuna" still link). | 12 | 12 | 0 | 0 | this commit |
@@ -284,6 +285,41 @@ bookskill_destruction5/_open, bk_corpsepreperation1_c/_o,
 bk_briefhistoryempire2/_oh, bk_bartendersguide/_01 and
 bk_aedra_tarer_unique/bk_aedraanddaedra: when a unit is reviewed, its copy
 takes the reviewed text.
+
+Book notes from writer 16 (run A110; the English settles each):
+bk_varietiesoffaithintheempire "Heredero del Trono de los Reyes Divididos"
+for "Heir to the Seat of Sundered Kings" -> "Reyes Cercenados", and its
+"(Talos, el Hijo del Dragón)" for "the Dragonborn" -> "el Nacido de Dragón",
+the byname the dialogue uses (A105, DECISIONS 244(2); no entry names the
+rendering itself). bk_houseoftroubles_o "experimenta con" for "tests" ->
+"pone a prueba", three times ("Experimenta con la debilidad física de los
+dunmer", "Siempre experimenta con la debilidad mental", and the "will to
+survive" sentence). bk_saryonissermons and bk_saryonisermonsmanuscript (same
+text): "hablaré respetuosamente, incluso a mis enemigos" for "speak
+respectfully, even of my enemies" -> "incluso de mis enemigos"; "No me
+enriqueceré ni robaré" for "I shall neither hoard nor steal" ->
+"acapararé". bk_airship_captains_journal "la nave había virado hacia
+Solstheim" for "the airship had drifted over Solstheim": virar is to steer;
+a drift word ("la nave ya había derivado sobre Solstheim", or "la había
+arrastrado el viento hasta Solstheim"). bookskill_sneak1 "los castigados y
+deshojados árboles del invierno" for "the haunted, leafless trees of
+winter" -> a haunted sense ("embrujados", "fantasmales"). bookskill_spear5
+(minor) "el número del límite de su mundo" for "the number of the limit of
+this world" -> "de este mundo". Magic schools (DECISIONS 250, A108): lower
+case in running text; the books still capitalize them in BookSkill_Alchemy1,
+BookSkill_Alteration1, BookSkill_Conjuration1, BookSkill_Enchant1 and 2,
+BookSkill_Heavy Armor2, BookSkill_Mysticism2, BookSkill_Restoration5,
+bk_Mysticism (10), bk_formygodsandemperor, bookskill_destruction2 (26, the
+Bero rebuttal), bookskill_enchant3, bookskill_illusion1 to 4,
+bookskill_mysticism1 and the school lists ("especialmente Misticismo,
+Conjuración, Ilusión...", "Estudiamos Restauración y Alquimia"); check the
+sense first: "Escuela de Julianos" (an institution), "Escuela Rodante" (the
+36 Lessons) and the historical "la Restauración" (bk_BiographyBarenziah3)
+keep their capitals. Temple bynames (DECISIONS 244(2), A109): bk_livesofthesaints
+"San Nerevar el capitán", "San Veloth el peregrino" -> "el Capitán", "el
+Peregrino" (and its "patrón de los Marginados" -> lower case), and
+bookskill_hand to hand1 "San Veloth el peregrino apareció", "San Nerevar
+el capitán apareció" likewise.
 
 ## Deferred items
 
