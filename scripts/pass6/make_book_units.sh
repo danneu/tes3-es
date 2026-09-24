@@ -15,7 +15,14 @@ for u in $units; do
     python3 scripts/batch.py extract "tmp/prose/$u.tsv" "tmp/batches/$u.json" src/*/ --chunk 40 > "tmp/batches/$u.log" 2>&1
   fi
 done
-files=$(for u in $units; do ls tmp/batches/"$u".[0-9][0-9][0-9].json 2>/dev/null; done)
+# A keep-listed book (variety-keep, spell-nofix) extracts nothing; its failed
+# ls must not end the substitution with a non-zero status under set -e.
+files=$(for u in $units; do ls tmp/batches/"$u".[0-9][0-9][0-9].json 2>/dev/null || true; done)
+# shellcheck disable=SC2086  # one path per word, split on purpose
 python3 scripts/pass6/dedupe_units.py $files
-echo "$files" | sed 's/^/"/;s/$/",/' | tr -d '\n'
-echo
+if [ -n "$files" ]; then
+  echo "$files" | sed 's/^/"/;s/$/",/' | tr -d '\n'
+  echo
+else
+  echo "no chunks: every unit in rows $from..$to is keep-listed"
+fi
