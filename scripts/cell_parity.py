@@ -21,8 +21,10 @@ infos under new ids) pairs with the English info align.dialogue_fallback
 gives it by the cell-blind `entry_shape` alone (refit_keys). What is left,
 the infos of a merged or split topic, which topics.tsv pairs with several
 partners in one master, a re-created info whose shape group is ambiguous,
-and their English counterparts, is compared by value. A Spanish file's
-master is its --src directory's ("Espanol - X").
+and their English counterparts, is compared by value. Every live Spanish
+record of a key is compared with the English, so a plugin's copy that a
+later plugin overrides (live when that plugin is not loaded) is checked too.
+A Spanish file's master is its --src directory's ("Espanol - X").
 
 Cells are paired English -> Spanish from the tree itself: an exterior by its
 grid; an interior by its own name when the Spanish plugins keep it, else by
@@ -381,16 +383,20 @@ def refit_keys(masters: dict[str, list[Record]], corpus: dict[str, list[Record]]
     return out
 
 
-def keyed(corpus: dict[str, list[Record]],
-          renamed: TopicMap | None = None,
-          file_master: dict[str, str] | None = None,
-          refit: dict[int, RecKey] | None = None) -> dict[RecKey, tuple[str, Record]]:
-    """The last record of each key in load order, with its path. An info
+def keyed_all(corpus: dict[str, list[Record]],
+              renamed: TopicMap | None = None,
+              file_master: dict[str, str] | None = None,
+              refit: dict[int, RecKey] | None = None
+              ) -> dict[RecKey, list[tuple[str, Record]]]:
+    """Every record of each key in load order, with its path. An info
     under a Topic that `renamed` (topic_map) names for the file's master
     (`file_master`, from the --src directory name; else align.master_of)
     is keyed by the English topic; an info `refit` (refit_keys) names, by
-    the English info it translates."""
-    out: dict[RecKey, tuple[str, Record]] = {}
+    the English info it translates. Two Spanish records can share a key: a
+    later plugin's copy of an info (same id, or a re-created one that
+    refit_keys pairs with the same English), and each is live wherever the
+    later plugin is not loaded."""
+    out: dict[RecKey, list[tuple[str, Record]]] = {}
     for path, records in corpus.items():
         topic = ""
         master = master_of(path, file_master) if renamed else ""
@@ -401,8 +407,14 @@ def keyed(corpus: dict[str, list[Record]],
                     topic = renamed.get((master, topic), topic)
             key = (refit or {}).get(id(rec)) or record_key(rec, topic)
             if key is not None:
-                out[key] = (path, rec)
+                out.setdefault(key, []).append((path, rec))
     return out
+
+
+def keyed(corpus: dict[str, list[Record]]) -> dict[RecKey, tuple[str, Record]]:
+    """The last record of each key in load order, with its path: the one
+    the engine keeps (used for the English masters)."""
+    return {key: recs[-1] for key, recs in keyed_all(corpus).items()}
 
 
 # What a value does in its record: "speaker_cell", "Cell filter", "NotCell
@@ -479,12 +491,14 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
                 if id(rec) in replaced_ids}
     renamed = topic_map(registry) if registry is not None else {}
     refit = refit_keys(masters, corpus, registry, file_master)
-    es_keyed = {key: (path, rec) for key, (path, rec)
-                in keyed(corpus, renamed, file_master, refit).items()
-                if not cell_refs.deleted(rec)}
+    # Every live Spanish record of a key is compared with the English one.
+    es_keyed = {key: live for key, recs
+                in keyed_all(corpus, renamed, file_master, refit).items()
+                if (live := [(path, rec) for path, rec in recs
+                             if not cell_refs.deleted(rec)])}
     paired = sorted(set(en_keyed) & set(es_keyed))
     en_paired = {id(en_keyed[k][1]) for k in paired}
-    es_paired = {id(es_keyed[k][1]) for k in paired}
+    es_paired = {id(rec) for k in paired for _path, rec in es_keyed[k]}
     replaced_loose = {path: [r for r in recs if id(r) not in en_paired]
                       for path, recs in replaced.items()}
     corpus_loose = {path: [r for r in recs if id(r) not in es_paired]
@@ -511,30 +525,33 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
         block += [f"  GAINED {s}" for s in cover.shown(got - want)]
         lines.append("\n".join(block))
 
-    for key in paired:
+    for key, (es_path, es_rec) in ((k, x) for k in paired for x in es_keyed[k]):
         en_path, en_rec = en_keyed[key]
-        es_path, es_rec = es_keyed[key]
         rid = f"{es_rec.get('type')} {es_rec.get('id')}"
         # Keyed by role and cells: a Cell filter turned NotCell, or a
         # speaker_cell turned GetPCCell, covers the same cells to another end.
-        want_l = [((rl, value[0], cells), value[1])
-                  for rl, value in record_values(en_path, en_rec, english=True)
-                  if (cells := cover.english(value))]
-        got_l = [((rl, value[0], cells), value[1])
-                 for rl, value in record_values(es_path, es_rec, english=False)
-                 if (cells := cover.runtime(value))]
+        want_all = [((rl, value[0], cover.english(value)), value[1])
+                    for rl, value in record_values(en_path, en_rec, english=True)]
+        got_all = [((rl, value[0], cover.runtime(value)), value[1])
+                   for rl, value in record_values(es_path, es_rec, english=False)]
+        want_l = [x for x in want_all if x[0][2]]
+        got_l = [x for x in got_all if x[0][2]]
         # A script's GetPCCell and ShowMap calls are statements in line
         # order: where both sides hold as many (two or more) of a role, the
         # n-th Spanish call answers the n-th English one, so two swapped
         # calls are found; with different counts the role is compared as a
-        # multiset.
+        # multiset. The calls are paired before a value that covers nothing
+        # is dropped, so such a value cannot shift the calls after it onto
+        # the wrong partner; a pair with an empty side is then skipped (a
+        # dead literal is cell_refs.py's to report).
         in_order: list[tuple[CellKey, str, CellKey, str]] = []
         for rl in ORDERED_ROLES:
-            w = [x for x in want_l if x[0][0] == rl]
-            g = [x for x in got_l if x[0][0] == rl]
+            w = [x for x in want_all if x[0][0] == rl]
+            g = [x for x in got_all if x[0][0] == rl]
             if len(w) != len(g) or len(w) < 2:   # one call each: the multiset says it
                 continue
-            in_order += [(a[0], a[1], b[0], b[1]) for a, b in zip(w, g) if a[0] != b[0]]
+            in_order += [(a[0], a[1], b[0], b[1]) for a, b in zip(w, g)
+                         if a[0][2] and b[0][2] and a[0] != b[0]]
             want_l = [x for x in want_l if x[0][0] != rl]
             got_l = [x for x in got_l if x[0][0] != rl]
         want_c: Counter[CellKey] = Counter(k for k, _v in want_l)

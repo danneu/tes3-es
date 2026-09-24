@@ -459,5 +459,53 @@ class CellParityTest(unittest.TestCase):
         self.assertIn("  spanish 'Plantación Dren' has no English counterpart", out)
 
 
+    def test_a_call_that_covers_nothing_keeps_its_place_in_line_order(self) -> None:
+        # The English first call names no cell (dead in English) and the
+        # Spanish last one names none either; the others moved up one line.
+        # Dropping the empty covers before pairing would compare Ald Velothi
+        # with Ald Velothi and Gnaar Mok with Gnaar Mok and pass.
+        places = [exterior('Ald Velothi', 5), exterior('Gnaar Mok', 6)]
+        smap = 'ShowMap "{0}"\nShowMap "{1}"\nShowMap "{2}"'
+        en = english() + places + [script('Calls', smap.format('Nowhere', 'Ald Velothi', 'Gnaar Mok'))]
+        for moved in (False, True):
+            vals = (('Ald Velothi', 'Gnaar Mok', 'Ninguna parte') if moved
+                    else ('Ninguna parte', 'Ald Velothi', 'Gnaar Mok'))
+            es = spanish(FIXED, OVERRIDE + places + [script('Calls', smap.format(*vals))])
+            code, out = self.run_gate(en, es)
+            if not moved:
+                self.assertEqual(code, 0, out)
+                continue
+            self.assertEqual(code, 1, out)
+            self.assertIn("  english 'ShowMap Ald Velothi' is spanish 'ShowMap Gnaar Mok' "
+                          "(in line order)", out)
+            self.assertIn('cell-parity: 1 problems', out)
+
+    def test_every_spanish_copy_of_a_key_is_compared(self) -> None:
+        # The Morrowind plugin's copy of info 60 took its sibling's cell; the
+        # Bloodmoon plugin's copy of the same id is right. Keeping only the
+        # last copy left the first to the value pass, where Gnaar Mok is
+        # some English value's cover, so the swap passed.
+        places = [exterior('Ald Velothi', 5), exterior('Gnaar Mok', 6)]
+        en = {'Morrowind.json': english() + places + [
+                  topic('rumors'), info('60', cell='Ald Velothi'), info('61', cell='Gnaar Mok')],
+              'Bloodmoon.json': [topic('rumors'), info('60', cell='Ald Velothi')]}
+        rows = ('Morrowind\tTopic\troots\traíces\t\n'
+                'Bloodmoon\tTopic\trumors\trumors\t\n')
+        for swap in (False, True):
+            es = {'Espanol - Morrowind': spanish(FIXED, OVERRIDE + places + [
+                      topic('rumors'), info('60', cell='Gnaar Mok' if swap else 'Ald Velothi'),
+                      info('61', cell='Gnaar Mok')]),
+                  'Espanol - Bloodmoon': [topic('rumors'), info('60', cell='Ald Velothi')]}
+            code, out = self.run_dirs(en, es, rows)
+            if not swap:
+                self.assertEqual(code, 0, out)
+                continue
+            self.assertEqual(code, 1, out)
+            self.assertIn("cell-parity: record 'DialogueInfo 60': covers other cells than "
+                          "its English record", out)
+            self.assertIn('Espanol - Morrowind', out)
+            self.assertIn("  english 'Ald Velothi' is spanish 'Gnaar Mok'", out)
+            self.assertIn('cell-parity: 1 problems', out)
+
 if __name__ == '__main__':
     unittest.main()
