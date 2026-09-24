@@ -1,6 +1,7 @@
 """Same-speaker twin drift: which groups count and which are deliberate."""
 import contextlib
 import io
+import json
 import os
 import sys
 import tempfile
@@ -84,12 +85,13 @@ class SpeakerlessTests(unittest.TestCase):
     """Lines with no speaker id group by topic and English; Voice topics
     are counted apart."""
 
-    def found(self, rows: list[str]) -> tuple[list[twin_drift.Group], list[twin_drift.Group]]:
+    def found(self, rows: list[str], faction: dict[str, str] | None = None
+              ) -> tuple[list[twin_drift.Group], list[twin_drift.Group]]:
         with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
                                          encoding="utf-8") as f:
             f.write(HEADER + "".join(rows))
         self.addCleanup(os.unlink, f.name)
-        return twin_drift.speakerless_groups(f.name, {"9": "someone"}, {"hello"})
+        return twin_drift.speakerless_groups(f.name, {"9": "someone"}, {"hello"}, faction)
 
     def test_a_spoken_topic_group_counts_and_a_voice_one_is_apart(self) -> None:
         said, voiced = self.found([
@@ -109,46 +111,90 @@ class SpeakerlessTests(unittest.TestCase):
         ])
         self.assertEqual((said, voiced), ([], []))
 
-    def test_the_article_before_faction_follows_the_filter(self) -> None:
+    def test_the_article_before_faction_agrees_across_factions(self) -> None:
+        guild_legion = {"1": "mages guild", "2": "imperial legion",
+                        "3": "fighters guild", "4": "redoran"}
         said, _ = self.found([
             row("1", "You're not a member of the %faction.", "No eres miembro del %faction.", "r"),
             row("2", "You're not a member of the %faction.", "No eres miembro de la %faction.", "r"),
             row("3", "Go to the %faction.", "Ve al %Faction.", "r"),
             row("4", "Go to the %faction.", "Ve a la %Faction.", "r"),
-        ])
+        ], guild_legion)
         self.assertEqual(said, [])
         said, _ = self.found([
             row("1", "Pity. Not of the %faction.", "¡Qué lástima! No eres del %faction.", "r"),
             row("2", "Pity. Not of the %faction.", "Qué lástima. No eres de la %faction.", "r"),
-        ])
+        ], guild_legion)
         self.assertEqual(len(said), 1)
         # A preposition dropped is not agreement.
         said, _ = self.found([
             row("1", "Not of the %faction.", "No eres del %faction.", "r"),
             row("2", "Not of the %faction.", "No eres %faction.", "r"),
-        ])
+        ], guild_legion)
+        self.assertEqual(len(said), 1)
+
+    def test_the_article_before_faction_must_agree_within_one_faction(self) -> None:
+        for faction in ({"1": "imperial legion", "2": "imperial legion"},
+                        {"1": "mages guild", "2": ""},
+                        {}):
+            for a, b in (("No eres miembro del %faction.", "No eres miembro de la %faction."),
+                         ("Habla con el %Faction.", "Habla con la %Faction.")):
+                with self.subTest(faction=faction, a=a):
+                    said, _ = self.found([
+                        row("1", "You're not a member of the %faction.", a, "r"),
+                        row("2", "You're not a member of the %faction.", b, "r"),
+                    ], faction)
+                    self.assertEqual(len(said), 1)
+
+    def test_factions_are_read_from_the_speaker_faction_filter(self) -> None:
+        info = {"type": "DialogueInfo", "flags": "", "speaker_id": "",
+                "text": "x", "filters": []}
+        records = [dict(info, id="1", speaker_faction="Mages Guild"),
+                   dict(info, id="2", speaker_faction="Imperial Legion"),
+                   dict(info, id="3", speaker_faction="Imperial Legion"),
+                   dict(info, id="4", speaker_faction="")]
+        rows = [row("1", "Members of the %Faction only.", "Solo para miembros del %Faction.", "r"),
+                row("2", "Members of the %Faction only.", "Solo para miembros de la %Faction.", "r"),
+                row("3", "Members of the %Faction only.", "Solo para miembros de la %Faction.", "r")]
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin = os.path.join(tmp, "Plugin")
+            os.makedirs(os.path.join(plugin, "31_Dialogue"))
+            with open(os.path.join(plugin, "31_Dialogue", "0001_r.json"), "w",
+                      encoding="utf-8") as f:
+                json.dump(records, f)
+            faction = twin_drift.factions([plugin])
+        self.assertEqual(faction, {"1": "mages guild", "2": "imperial legion",
+                                   "3": "imperial legion", "4": ""})
+        said, _ = self.found(rows, faction)
+        self.assertEqual(said, [])
+        # The Legion copy that says "del" disagrees with the other Legion copy.
+        said, _ = self.found(rows[:2] + [row("3", "Members of the %Faction only.",
+                                             "Solo para miembros del %Faction.", "r")],
+                             faction)
         self.assertEqual(len(said), 1)
 
 
-KEEP_HEADER = "# kind\twho\ten\tnote\n"
+KEEP_HEADER = "# kind\twho\ten\tvariants\tnote\n"
 
 
 class KeepTests(unittest.TestCase):
     """twins-keep.tsv excuses a group that differs on purpose; a row that
     excuses nothing is stale and fails the run."""
 
-    def run_main(self, keep_rows: str) -> tuple[int, str]:
+    def run_main(self, keep_rows: str, extra: str = "") -> tuple[int, str]:
         with tempfile.TemporaryDirectory() as tmp:
             aligned = os.path.join(tmp, "aligned.tsv")
             with open(aligned, "w", encoding="utf-8") as f:
                 f.write(HEADER
                         + row("1", "With this Belt, you are done.", "Con este cinto terminaste.")
-                        + row("2", "With this Belt, you are done.", "Con estos zapatos terminaste."))
+                        + row("2", "With this Belt, you are done.", "Con estos zapatos terminaste.")
+                        + extra)
             keep = os.path.join(tmp, "keep.tsv")
             with open(keep, "w", encoding="utf-8") as f:
                 f.write(KEEP_HEADER + keep_rows)
             err = io.StringIO()
-            with patch.object(twin_drift, "speakers", lambda _src: {"1": "eno", "2": "eno"}), \
+            with patch.object(twin_drift, "speakers",
+                              lambda _src: {"1": "eno", "2": "eno", "3": "eno"}), \
                     patch.object(twin_drift, "voice_topics", lambda _src: set()), \
                     contextlib.redirect_stderr(err):
                 code = twin_drift.main(["twin_drift.py", aligned, tmp,
@@ -159,7 +205,7 @@ class KeepTests(unittest.TestCase):
 
     def test_a_kept_group_is_not_counted(self) -> None:
         code, err = self.run_main(
-            "speaker\tEno\tWith this Belt, you are done.\tthe real item\n")
+            "speaker\tEno\tWith this Belt, you are done.\t2\tthe real item\n")
         self.assertEqual(code, 0)
         self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (1 kept)", err)
 
@@ -177,7 +223,7 @@ class KeepTests(unittest.TestCase):
                         + row("2", "He's gone.", "Nos dejó.", "stacey"))
             keep = os.path.join(tmp, "keep.tsv")
             with open(keep, "w", encoding="utf-8") as f:
-                f.write(KEEP_HEADER + "topic\tstacey\tHe's gone.\tleft against dead\n")
+                f.write(KEEP_HEADER + "topic\tstacey\tHe's gone.\t2\tleft against dead\n")
             err = io.StringIO()
             with patch.object(twin_drift, "speakers", lambda _src: {}), \
                     patch.object(twin_drift, "voice_topics", lambda _src: set()), \
@@ -193,11 +239,19 @@ class KeepTests(unittest.TestCase):
 
     def test_a_row_that_excuses_nothing_is_stale(self) -> None:
         code, err = self.run_main(
-            "speaker\teno\tWith this Belt, you are done.\tthe real item\n"
-            "speaker\tvedam\tOnce our business is concluded.\tno longer differs\n")
+            "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n"
+            "speaker\tvedam\tOnce our business is concluded.\t2\tno longer differs\n")
         self.assertEqual(code, 1)
         self.assertIn("twin-drift: stale keep.tsv:3 speaker vedam", err)
         self.assertIn("twin-drift: 0 groups, 0 records, 1 stale (1 kept)", err)
+
+    def test_a_third_wording_beside_the_kept_two_is_reported(self) -> None:
+        code, err = self.run_main(
+            "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n",
+            row("3", "With this Belt, you are done.", "Con este cinturón terminaste."))
+        self.assertEqual(code, 1)
+        self.assertIn("twin-drift: stale keep.tsv:2 speaker eno", err)
+        self.assertIn("twin-drift: 1 groups, 3 records, 1 stale (0 kept)", err)
 
 
 if __name__ == "__main__":

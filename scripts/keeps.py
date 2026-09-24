@@ -15,7 +15,7 @@ The files, their columns and the column a `*` may stand in:
     topic-collisions-ok.tsv   topic_es, id, note          (`*` id)
     coverage-keep.tsv         side, type, id, field, note (`*` field)
     dupes-keep.tsv            kind, topic, id, note       (`*` id)
-    twins-keep.tsv            kind, who, en, note
+    twins-keep.tsv            kind, who, en, variants, note
 
 The format is the same in all of them:
 

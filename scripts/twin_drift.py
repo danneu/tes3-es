@@ -37,15 +37,22 @@ audit's classification:
     articles (o/a, os/as, el/la, un/una ...), which follow a sex or item
     filter rather than a choice of wording. Only o/a endings are stems, so
     tú against usted ("continúa"/"continúe") still counts. The article
-    before %Faction is agreement too: "del %Faction" and "de la %Faction"
-    follow the gender of the faction the line's filter names.
+    before %Faction is agreement too, but only between copies whose
+    speaker_faction filters name different factions: "del %Faction" for
+    the Gremio and "de la %Faction" for the Legión follow each faction's
+    gender, while two copies for one faction, or a copy with no faction
+    filter, must say the same article.
 
 A group that differs on purpose, where each copy must say something the
 other must not (DECISIONS 258: an item word, a topic id only one plugin
-has), is excused by a row of twins-keep.tsv (kind, who, en, note; kind
-"speaker" with the speaker id as who, or "topic" with the Spanish topic id
-of a speakerless group; en the English line). A row that excuses no group
-is stale, as in every exception file of the tree (keeps.py).
+has), is excused by a row of twins-keep.tsv (kind, who, en, variants,
+note; kind "speaker" with the speaker id as who, or "topic" with the
+Spanish topic id of a speakerless group; en the English line; variants the
+number of Spanish wordings the group was accepted with). A group with
+another number of wordings is not excused, so a third wording that drifts
+in beside the accepted two is reported, and the row goes stale with it. A
+row that excuses no group is stale, as in every exception file of the tree
+(keeps.py).
 
 Output (TSV, --out): speaker, en, variants (" || "-joined), ids; and
 (--out-speakerless) kind (spoken or voice), topic, en, variants, ids.
@@ -76,7 +83,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_OUT = os.path.join(HERE, "tmp", "twin-drift.tsv")
 DEF_OUT_SPEAKERLESS = os.path.join(HERE, "tmp", "twin-drift-speakerless.tsv")
 DEF_KEEP = os.path.join(HERE, "twins-keep.tsv")
-KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "note")
+KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
 KINDS: tuple[str, ...] = ("speaker", "topic")
 
 GENDER_WORDS = {"el", "la", "lo", "los", "las", "un", "una", "del", "al"}
@@ -114,8 +121,9 @@ def gender_only(a: str, b: str) -> bool:
 
 
 # An article before %Faction agrees with the faction the line's filter names
-# ("del %Faction" for the Gremio, "de la %Faction" for the Legión), so the
-# article, contracted or not, is read as one placeholder word.
+# ("del %Faction" for the Gremio, "de la %Faction" for the Legión), so,
+# between copies filtered on different factions, the article, contracted or
+# not, is read as one placeholder word.
 FACTION_ARTICLE = re.compile(
     r"\b(?:(de|a)\s+(?:la|los|las|el)|(del|al)|el|la|los|las)\s+(?=%faction\b)",
     re.IGNORECASE)
@@ -129,18 +137,43 @@ def faction_article(text: str) -> str:
     return FACTION_ARTICLE.sub(one, text)
 
 
-def same_but_agreement(a: str, b: str) -> bool:
+def pinned_article(text: str) -> str:
+    """The line with the article before %Faction fused into one word that
+    gender_only cannot read as a gendered ending ("la %Faction" -> "FAlaX")."""
+    return FACTION_ARTICLE.sub(lambda m: "FA" + re.sub(r"\W+", "", m.group(0)) + "X ", text)
+
+
+def other_factions(a: set[str], b: set[str]) -> bool:
+    """Whether every copy of one variant is filtered on a faction that no
+    copy of the other is: only then can their %Faction articles differ."""
+    return "" not in a and "" not in b and a.isdisjoint(b)
+
+
+def same_but_agreement(a: str, b: str, factions_differ: bool = False) -> bool:
     """Whether two lines differ only in gender agreement, counting the
-    article before %Faction as agreement."""
+    article before %Faction as agreement when the copies' factions differ."""
+    if a == b:
+        return True
+    if not factions_differ:
+        # "el %Faction" against "la %Faction" is not a sex-filter variant.
+        return gender_only(pinned_article(a), pinned_article(b))
     a, b = faction_article(a), faction_article(b)
     return a == b or gender_only(a, b)
 
 
-def deliberate(en: str, variants: list[str], voice: bool) -> bool:
-    """Whether a group's differences are the kinds the docstring exempts."""
+def deliberate(en: str, variants: dict[str, list[str]], voice: bool,
+               faction: dict[str, str] | None = None) -> bool:
+    """Whether a group's differences are the kinds the docstring exempts.
+
+    `variants` maps each Spanish text to its DialogueInfo ids; `faction`
+    maps an id (lower) to its speaker_faction filter (lower)."""
     if is_bark(en, voice):
         return True
-    return all(same_but_agreement(variants[0], v) for v in variants[1:])
+    faction = faction or {}
+    texts = list(variants)
+    names = [{faction.get(i.lower(), "") for i in variants[t]} for t in texts]
+    return all(same_but_agreement(texts[i], texts[j], other_factions(names[i], names[j]))
+               for i in range(len(texts)) for j in range(i + 1, len(texts)))
 
 
 def speakers(src_dirs: list[str]) -> dict[str, str]:
@@ -151,6 +184,18 @@ def speakers(src_dirs: list[str]) -> dict[str, str]:
             if rec.get("type") == "DialogueInfo" and not align.deleted(rec):
                 out[str(rec.get("id") or "").lower()] = \
                     str(rec.get("speaker_id") or "").strip().lower()
+    return out
+
+
+def factions(src_dirs: list[str]) -> dict[str, str]:
+    """DialogueInfo id (lower) -> speaker_faction filter (lower); later
+    plugins win."""
+    out: dict[str, str] = {}
+    for records in align.src_files(src_dirs):
+        for rec in records:
+            if rec.get("type") == "DialogueInfo" and not align.deleted(rec):
+                out[str(rec.get("id") or "").lower()] = \
+                    str(rec.get("speaker_faction") or "").strip().lower()
     return out
 
 
@@ -192,14 +237,15 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
     return table, spoken
 
 
-def drifting(table: Table, spoken: set[tuple[str, str]]) -> tuple[list[Group], list[Group]]:
+def drifting(table: Table, spoken: set[tuple[str, str]],
+             faction: dict[str, str] | None = None) -> tuple[list[Group], list[Group]]:
     """The groups whose variants differ other than on purpose, split into
     those with a spoken line and those said only in Voice topics."""
     said: list[Group] = []
     voiced: list[Group] = []
     for key, variants in table.items():
         voice = key not in spoken
-        if len(variants) > 1 and not deliberate(key[1], list(variants), voice):
+        if len(variants) > 1 and not deliberate(key[1], variants, voice, faction):
             (voiced if voice else said).append((key[0], key[1], dict(variants)))
     said.sort(key=lambda g: (g[0], g[1]))
     voiced.sort(key=lambda g: (g[0], g[1]))
@@ -207,21 +253,25 @@ def drifting(table: Table, spoken: set[tuple[str, str]]) -> tuple[list[Group], l
 
 
 def groups(aligned: str, who: dict[str, str],
-           voices: set[str] | None = None) -> list[Group]:
+           voices: set[str] | None = None,
+           faction: dict[str, str] | None = None) -> list[Group]:
     """(speaker, English, {Spanish: [ids]}) for every drifting group.
 
     `voices` holds the lower-cased Voice topic ids, whose short lines are
     barks; a group is a bark group when every one of its lines is voiced.
+    `faction` maps an id to its speaker_faction filter (see `deliberate`).
     """
-    said, voiced = drifting(*collect(aligned, who, voices or set(), False))
+    said, voiced = drifting(*collect(aligned, who, voices or set(), False), faction)
     return sorted(said + voiced, key=lambda g: (g[0], g[1]))
 
 
 def speakerless_groups(aligned: str, who: dict[str, str],
-                       voices: set[str] | None = None) -> tuple[list[Group], list[Group]]:
+                       voices: set[str] | None = None,
+                       faction: dict[str, str] | None = None
+                       ) -> tuple[list[Group], list[Group]]:
     """(topic, English, {Spanish: [ids]}) for every drifting group of lines
     with no speaker id: those of spoken topics, and those of Voice topics."""
-    return drifting(*collect(aligned, who, voices or set(), True))
+    return drifting(*collect(aligned, who, voices or set(), True), faction)
 
 
 def read_keep(path: str) -> keeps.Keeps:
@@ -235,7 +285,7 @@ def excuse(found: list[Group], kind: str, keep: keeps.Keeps,
     left: list[Group] = []
     kept = 0
     for group in found:
-        hit = keep.match((kind, group[0].lower(), group[1].lower()))
+        hit = keep.match((kind, group[0].lower(), group[1].lower(), str(len(group[2]))))
         if hit is None:
             left.append(group)
         else:
@@ -271,13 +321,13 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--out", default=DEF_OUT)
     parser.add_argument("--out-speakerless", default=DEF_OUT_SPEAKERLESS)
     parser.add_argument("--keep", default=DEF_KEEP,
-                        help="groups that differ on purpose (kind, who, en, note)")
+                        help="groups that differ on purpose (kind, who, en, variants, note)")
     args = parser.parse_args(argv[1:])
     keep = read_keep(args.keep)
     used: set[keeps.Key] = set()
-    who, voices = speakers(args.src), voice_topics(args.src)
-    found, kept = excuse(groups(args.aligned, who, voices), "speaker", keep, used)
-    said, voiced = speakerless_groups(args.aligned, who, voices)
+    who, voices, faction = speakers(args.src), voice_topics(args.src), factions(args.src)
+    found, kept = excuse(groups(args.aligned, who, voices, faction), "speaker", keep, used)
+    said, voiced = speakerless_groups(args.aligned, who, voices, faction)
     said, kept_said = excuse(said, "topic", keep, used)
     voiced, kept_voiced = excuse(voiced, "topic", keep, used)
     write(args.out, "speaker\ten\tvariants\tids", [shown(g) for g in found])

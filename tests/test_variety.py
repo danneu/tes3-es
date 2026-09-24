@@ -45,13 +45,20 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
         for text, word in (("¿De qué va esto, orco?", "va"),
                            ("No sé de qué iba todo aquello.", "iba"),
                            ("Oh, menuda infección tienes.", "menuda"),
-                           ("¡Y menudo banquete!", "menudo")):
+                           ("¡Y menudo banquete!", "menudo"),
+                           ("Menuda maravilla de armadura.", "Menuda"),
+                           ("Dijo: “menudo lío”.", "menudo")):
             with self.subTest(text=text):
                 self.assertEqual([w for _a, _b, w in variety.lexicon_hits(text, lexicon)],
                                  [word])
         for text in ("¿De qué va a servir?", "Lo veo a menudo por aquí.",
                      "¿De qué se trata, orco?", "Es un hombre menudo y callado.",
-                     "Por lo menudo del asunto, no importa."):
+                     "Por lo menudo del asunto, no importa.",
+                     "Asegúrate de que van bien armados.",
+                     "Era un hombre menudo pero fuerte.",
+                     "Córtalo en trozos menudos para el guiso.",
+                     "Lo veo a  menudo por aquí.",
+                     "Pasa a\nmenudo."):
             with self.subTest(text=text):
                 self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
 

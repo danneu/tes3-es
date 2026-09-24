@@ -205,7 +205,7 @@ LEXICON_CANDIDATE = re.compile(
     r"enhorabuena|alg[uú]n|cuanto\s+antes|cotill|t[ií][oa]|qu[eé]\s+(?:va|iba)|menud|pint",
     re.I)
 LEXICON_CANDIDATE_SOURCE_SHA256 = \
-    "8b1b76efcf4b2e84033e6c6c2be2caf23f171458035d7381abce06b736bf9190"
+    "cb1a30ef7cb08e2db201cd40ccf1736dfc8085fdac0b42d4c164f9e8f0e0f312"
 
 LexiconRule = tuple[Pattern[str], str, str]
 

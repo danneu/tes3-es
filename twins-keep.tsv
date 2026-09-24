@@ -1,10 +1,13 @@
 # Twin-drift groups scripts/twin_drift.py reports but the owner accepted: one
 # English line whose Spanish copies differ on purpose, because each copy must
 # say something the other must not (an item word, a topic id only one plugin
-# has). Columns: kind<TAB>who<TAB>en<TAB>note. kind "speaker": who is the
-# speaker id and en the English line, as tmp/twin-drift.tsv prints them.
+# has). Columns: kind<TAB>who<TAB>en<TAB>variants<TAB>note. kind "speaker": who
+# is the speaker id and en the English line, as tmp/twin-drift.tsv prints
+# them; kind "topic": who is the Spanish topic id of a speakerless group.
+# variants is the number of Spanish wordings accepted: a group with more (or
+# fewer) is reported, and the row goes stale (TOOLING 272).
 # `#` comments allowed, note required; a row that excuses no group is stale
 # and fails the check (keeps.py).
-# kind	who	en	note
+# kind	who	en	variants	note
 # DECISIONS 258: the group the twin sweep (STATUS A123-A126) kept apart (its Vedam Dren group merged in STATUS A134)
-speaker	eno hlaalu	With this Belt, you have returned all the Threads of the Webspinner to the Morag Tong. You will be blessed by Mephala's skill.	DECISIONS 258: info 327162818482521907 sits in five Sanguine topics and the English says "Belt" in each; the Spanish names the real item, "cinto" for Tiro firme sanguíneo (a belt, lint's belt.legacy) and "zapatos" for Acecho sanguíneo (Shoes of Sanguine Stalking, filter item sanguineshoesstalking).
+speaker	eno hlaalu	With this Belt, you have returned all the Threads of the Webspinner to the Morag Tong. You will be blessed by Mephala's skill.	2	DECISIONS 258: info 327162818482521907 sits in five Sanguine topics and the English says "Belt" in each; the Spanish names the real item, "cinto" for Tiro firme sanguíneo (a belt, lint's belt.legacy) and "zapatos" for Acecho sanguíneo (Shoes of Sanguine Stalking, filter item sanguineshoesstalking).
