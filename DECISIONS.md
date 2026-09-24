@@ -2383,3 +2383,13 @@ Decision: owner, 2026-09-24: resume the book pass first, with the book queue fol
 Rejected: both passes in a row (token cost); Voice first (a consistency issue, where the books hold meaning errors); stopping after the polish.
 
 Consequences: ROADMAP 6 is the current pass again; Voice drift stays a reported metric.
+
+## 274. Class lines of "mi oficio" that describe the speaker are split into Male and Female copies (2026-09-24)
+
+Context: DECISIONS 76(7) keeps gendered words out of lines with no speaker sex filter. Review R26 (scratch/20260923-review-r26/oficio-gendered.tsv) found about 67 class lines in "mi oficio" that describe the speaker in the masculine ("Soy un esclavo", "Soy hechicero", "Soy ladrón", "Soy ropero") though the class has female members, often most of them. Only Savant already has Male and Female copies. DECISIONS 265(3) had rewritten the Temple priests without gender ("Pertenezco al clero...").
+
+Decision: (1) Owner, 2026-09-24: the ideal rendering, with no workaround: each such line becomes two infos, the original filtered to Male and a new copy filtered to Female, placed right after it, with the same filters otherwise, as Savant has ("Soy herrero" / "Soy herrera"). (2) Condition: every hyperlink the line carries must survive in both copies. Where the feminine form would lose a topic id (a topic whose id is the masculine word), that line is not split and is reported to the owner. (3) Gendered adjectives about the speaker in these lines ("orgulloso", "ataviado") follow the same split. (4) This supersedes 265(3) and review R26's proposed Imperial Cult rewording: the Temple and Imperial Cult priest lines return to "Soy sacerdote..." on the Male copy and take "Soy sacerdotisa..." on the Female copy. (5) A line that a sex filter already narrows, or whose class has no female member, is not split.
+
+Rejected: rewording without gender (roundabout next to "Soy herrero", and some classes, such as Slave, have no natural neutral form); keeping the masculine as a generic label (reads as an error in Spanish); a mix of the two.
+
+Consequences: about 67 new Spanish-only infos in "mi oficio", chained in order and accepted by the coverage, dupes, twins and cell-parity tooling the way the Savant pair is.
