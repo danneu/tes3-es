@@ -122,13 +122,20 @@ class ChecksTests(unittest.TestCase):
     def test_twin_drift_groups_are_recorded_and_stale_keep_rows_block(self) -> None:
         # The group count is the ratchet's to hold; a stale keep row fails.
         self.outputs['twins'] = 'ok'
-        self.errors['twins'] = 'twin-drift: 7 groups, 20 records, 0 stale (2 kept) -> out.tsv'
+        loose = ('twin-drift speakerless: 3 spoken groups, 9 records; '
+                 '40 Voice groups, 99 records (not ratcheted) -> loose.tsv')
+        self.errors['twins'] = ('twin-drift: 7 groups, 20 records, 0 stale (2 kept) -> out.tsv\n'
+                                + loose)
         receipt, status = self.run_checks()
         self.assertTrue(status['passed'])
         row = next(r for r in receipt['checks'] if r['name'] == 'twins')
-        self.assertEqual(row['metrics'], {'groups': 7, 'stale': 0})
+        self.assertEqual(row['metrics'], {'groups': 7, 'stale': 0,
+                                          'speakerless': 3, 'voice': 40})
         self.assertFalse(checks.metrics(
-            'twins', '', 'twin-drift: 0 groups, 0 records, 1 stale (0 kept) -> out.tsv')[1])
+            'twins', '', 'twin-drift: 0 groups, 0 records, 1 stale (0 kept) -> out.tsv\n'
+            + loose)[1])
+        with self.assertRaises(ValueError):   # the speakerless line is required
+            checks.metrics('twins', '', 'twin-drift: 0 groups, 0 records, 0 stale (0 kept) -> o')
         self.out = self.root / 'no-summary'
         self.errors['twins'] = ''
         self.assertFalse(self.run_checks()[1]['passed'])

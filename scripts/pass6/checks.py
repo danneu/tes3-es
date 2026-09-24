@@ -298,7 +298,17 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if found is None:
             raise ValueError('twin-drift summary line not found')
         stale = int(found.group(2))
-        return {'groups': int(found.group(1)), 'stale': stale}, stale == 0
+        # Lines with no speaker id, per topic and English (TOOLING 261): the
+        # spoken-topic count is ratcheted, the Voice-topic count is recorded
+        # for the Voice pass and has no ratchet row.
+        loose = re.search(r'^twin-drift speakerless: (\d+) spoken groups, \d+ records; '
+                          r'(\d+) Voice groups, \d+ records \(not ratcheted\) -> .+$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if loose is None:
+            raise ValueError('twin-drift speakerless summary line not found')
+        return ({'groups': int(found.group(1)), 'stale': stale,
+                 'speakerless': int(loose.group(1)), 'voice': int(loose.group(2))},
+                stale == 0)
     if name == 'esm-reverts':
         report = json.loads(stdout)
         reverts = report['reverts']

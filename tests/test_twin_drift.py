@@ -80,6 +80,56 @@ class TwinDriftTests(unittest.TestCase):
         self.assertEqual(len(found), 1)
 
 
+class SpeakerlessTests(unittest.TestCase):
+    """Lines with no speaker id group by topic and English; Voice topics
+    are counted apart."""
+
+    def found(self, rows: list[str]) -> tuple[list[twin_drift.Group], list[twin_drift.Group]]:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(HEADER + "".join(rows))
+        self.addCleanup(os.unlink, f.name)
+        return twin_drift.speakerless_groups(f.name, {"9": "someone"}, {"hello"})
+
+    def test_a_spoken_topic_group_counts_and_a_voice_one_is_apart(self) -> None:
+        said, voiced = self.found([
+            row("1", "What's your question?", "¿Qué quieres preguntar?", "Greeting 9"),
+            row("2", "What's your question?", "¿Qué querías preguntar?", "Greeting 9"),
+            row("3", "What do you want, then?", "¿Y qué quieres?", "Hello"),
+            row("4", "What do you want, then?", "¿Qué deseas, entonces?", "Hello"),
+        ])
+        self.assertEqual([(g[0], g[1]) for g in said], [("Greeting 9", "What's your question?")])
+        self.assertEqual([(g[0], g[1]) for g in voiced], [("Hello", "What do you want, then?")])
+
+    def test_other_topics_and_speaker_lines_do_not_join(self) -> None:
+        said, voiced = self.found([
+            row("1", "What's your question?", "¿Qué quieres preguntar?", "Greeting 9"),
+            row("2", "What's your question?", "¿Qué querías preguntar?", "Greeting 5"),
+            row("9", "What's your question?", "¿Cuál es tu pregunta?", "Greeting 9"),
+        ])
+        self.assertEqual((said, voiced), ([], []))
+
+    def test_the_article_before_faction_follows_the_filter(self) -> None:
+        said, _ = self.found([
+            row("1", "You're not a member of the %faction.", "No eres miembro del %faction.", "r"),
+            row("2", "You're not a member of the %faction.", "No eres miembro de la %faction.", "r"),
+            row("3", "Go to the %faction.", "Ve al %Faction.", "r"),
+            row("4", "Go to the %faction.", "Ve a la %Faction.", "r"),
+        ])
+        self.assertEqual(said, [])
+        said, _ = self.found([
+            row("1", "Pity. Not of the %faction.", "¡Qué lástima! No eres del %faction.", "r"),
+            row("2", "Pity. Not of the %faction.", "Qué lástima. No eres de la %faction.", "r"),
+        ])
+        self.assertEqual(len(said), 1)
+        # A preposition dropped is not agreement.
+        said, _ = self.found([
+            row("1", "Not of the %faction.", "No eres del %faction.", "r"),
+            row("2", "Not of the %faction.", "No eres %faction.", "r"),
+        ])
+        self.assertEqual(len(said), 1)
+
+
 KEEP_HEADER = "# kind\twho\ten\tnote\n"
 
 
@@ -103,6 +153,7 @@ class KeepTests(unittest.TestCase):
                     contextlib.redirect_stderr(err):
                 code = twin_drift.main(["twin_drift.py", aligned, tmp,
                                         "--out", os.path.join(tmp, "out.tsv"),
+                                        "--out-speakerless", os.path.join(tmp, "loose.tsv"),
                                         "--keep", keep])
         return code, err.getvalue()
 
@@ -116,6 +167,29 @@ class KeepTests(unittest.TestCase):
         code, err = self.run_main("")
         self.assertEqual(code, 0)
         self.assertIn("twin-drift: 1 groups, 2 records, 0 stale (0 kept)", err)
+
+    def test_a_topic_row_excuses_a_speakerless_group(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            aligned = os.path.join(tmp, "aligned.tsv")
+            with open(aligned, "w", encoding="utf-8") as f:
+                f.write(HEADER
+                        + row("1", "He's gone.", "Ya se fue.", "stacey")
+                        + row("2", "He's gone.", "Nos dejó.", "stacey"))
+            keep = os.path.join(tmp, "keep.tsv")
+            with open(keep, "w", encoding="utf-8") as f:
+                f.write(KEEP_HEADER + "topic\tstacey\tHe's gone.\tleft against dead\n")
+            err = io.StringIO()
+            with patch.object(twin_drift, "speakers", lambda _src: {}), \
+                    patch.object(twin_drift, "voice_topics", lambda _src: set()), \
+                    contextlib.redirect_stderr(err):
+                code = twin_drift.main(["twin_drift.py", aligned, tmp,
+                                        "--out", os.path.join(tmp, "out.tsv"),
+                                        "--out-speakerless", os.path.join(tmp, "loose.tsv"),
+                                        "--keep", keep])
+        self.assertEqual(code, 0)
+        self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (1 kept)", err.getvalue())
+        self.assertIn("twin-drift speakerless: 0 spoken groups, 0 records; "
+                      "0 Voice groups, 0 records (not ratcheted)", err.getvalue())
 
     def test_a_row_that_excuses_nothing_is_stale(self) -> None:
         code, err = self.run_main(
