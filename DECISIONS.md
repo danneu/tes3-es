@@ -2748,3 +2748,84 @@ Consequences: STATUS B05; the addendum's "Series set by run B05".
 terms/core gets `stormcrown.epithet` ("Corona de Tormenta"), and
 `straw.npc` and `darkmoor.place` (kept in English) once this entry is
 appended, because term_store refuses a decision ref it cannot find.
+
+## 290. "la dinastía Septim", "la familia Septim": lower case before a dynastic name (2026-09-24)
+
+Context: run B06's bk_BriefHistoryEmpire1 verifier disputed the writer's
+"la Familia Septim" and "la Dinastía Septim", which copy the capitals of
+the English "Septim Family" and "Septim Dynasty". The books wrote the
+capital form 14 times against 4 in lower case; the dialogue (topics
+Imperio and Uriel Septim) already wrote "dinastía Septim" 11 times.
+tables/proper-nouns.tsv protects only "Septim", and no DECISIONS or
+GUIDELINES entry settled the case of the common noun.
+
+Decision: (1) The orchestrator ruled that Spanish orthography settles it:
+"dinastía" and "familia" before a dynastic name are common nouns and take
+lower case ("la dinastía Septim", "la familia Septim", "la familia
+Lariat", like "la dinastía Tudor"). The reasoning is DECISIONS 288(2)'s:
+an English capital on a common noun is not copied. (2) The same holds for
+a common noun with an adjective or standing alone: "la dinastía
+coloviana" (bk_BrothersOfDarkness), "la dinastía cyrodílica de Reman"
+(bookskill_enchant5), "la dinastía Anaquinine" and "Su dinastía"
+(bk_varietiesoffaithintheempire), and "la familia real" for "the Royal
+Family" (bookskill_mystery5, 4 uses). (3) Swept on 2026-09-24 (run B06):
+the eight Brief History volumes in the run, plus bk_madnessofpelagius
+(2), bk_varietiesoffaithintheempire (3), bookskill_enchant5 (2),
+bookskill_mercantile2 (1), bookskill_speechcraft2 (1) and
+bookskill_mystery5 (4). No record in spell-nofix.txt or variety-keep.txt
+had one. Names that are proper names stay capitalized: "el Imperio
+Septim" (the Septim Empire), "la Guerra del Diamante Rojo".
+
+Rejected: the capitals of the English (a calque of English title case,
+and against the dialogue's 11 uses); leaving it to each book (the Brief
+History series had both forms in one volume).
+
+Consequences: STATUS B06; the addendum's "Series set by run B06". No
+terms/core entry: term_store refuses a decision ref it cannot find, and
+legacy-v1 matching cannot tell the common noun's case from the name's.
+
+## 291. Books run 06: the Brief History series, Wrathmen, the Changed Ones (2026-09-24)
+
+Context: run B06 (plan units 121-144) had four books in two copies each
+(bk_BriefHistoryEmpire1-4 and their Odral Helvi _oh copies) and the two
+copies of No-h's picture book of wood, all verified in parallel chunks,
+and three siblings: bk_BookOfLifeAndService and bk_BookOfRestAndEndings,
+bk_AnnotatedAnuad (B05) and bk_ChildrensAnuad, bk_CalderaRecordBook1 and 2.
+The parallel texts disagreed on the title line ("Una breve historia del
+Imperio" in five, "Breve historia del Imperio" in three), the volume word
+("volumen", "libro", "tomo"), "the Sage" ("sabio", "vidente", "Místico"),
+"Golden Age" (vol. 4 had "Era Dorada") and the Wrathmen ("hombres de ira"
+against "los Furias").
+
+Decision: (1) Each Brief History volume and its _oh copy carry one text;
+the English differs only in curly against straight quotes (vol. 1, 3, 4)
+and final line breaks, which the Spanish follows. Vol. 1 and 3 take the
+plain copy's verified text, vol. 2 and 4 the _oh copy's (the verifier
+there fixed the calques the other kept). (2) All eight title lines read
+"Breve historia del Imperio": the dialogue cites that title (TG_SS_Plutocrats,
+libros de historia) and a Spanish title drops the English article; the
+next line keeps "Primera parte" .. "Cuarta parte" for "Part One" ..
+"Part Four", and the prose says "tomo" for "Volume" throughout. (3) "the
+Sage X" is "el sabio X" (Montalius, Eraintine, Ugaridge), lower case as
+"el sabio Geocrates"; "Golden Age" is "la Edad Dorada"; "Isla Summerset"
+(corpus form) for the English's "Summurset Isle". (4) Wrathmen, Bonemen
+and Mistmen are "hombres de ira / de hueso / de bruma", lower case as
+ranks of beings, in both Tel Fyr books ("EL RITUAL PARA PONER FIN A LOS
+HOMBRES DE IRA"). (5) "the Changed Ones" is "los Transmutados", the name
+of bk_ChangedOnes ("Los transmutados", DECISIONS 157): both Anuad books
+change "los Transformados". (6) The two picture books of wood carry one
+text and keep "Boat Ack" verbatim (nothing in the game explains it).
+(7) bk_CalderaRecordBook2 opens with Record Book 1's sentence ("Este
+libro lleva la cuenta del ébano extraído en Caldera y enviado desde
+allí.").
+
+Rejected: "Una breve historia del Imperio" (the English article carried
+into a Spanish title); "Breve historia del Imperio, volumen N" as the
+title line (the English puts the number on its own line); "los Furias"
+(a masculine article on a feminine noun, and it drops "men");
+"Esqueletos" for Bonemen (the plain creature); "Acuse de Recibo de Barca"
+(a guess at "Ack").
+
+Consequences: STATUS B06; the addendum's "Series set by run B06";
+bk_varietiesoffaithintheempire (338, B15) has "el Propósito Psijiic" for
+the "Psijic Endeavor" that bk_ChangedOnes now calls "el Empeño Psijic".
