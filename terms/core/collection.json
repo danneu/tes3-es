@@ -43237,16 +43237,17 @@
           "Homilías de Bendita Almalexia"
         ]
       },
-      "rationale": "FLAG for the owner. 'Homilías de la bendita Almalexia' (the corpus form, DialogueInfo 1007510872923210445) is 32 characters; the article is dropped so 'Bendita Almalexia' reads as the devotional title the Temple lines already use (DialogueInfo 1765249281546322643). Fixes the forbidden 'd' for 'de'. The text heading keeps 'Las homilías de la bendita Almalexia'.",
+      "rationale": "'Bendita' is Almalexia's devotional title: capital, and a title drops the article (DECISIONS 253). The Temple lines use the same title (DialogueInfo 1765249281546322643; the Almalexia topic, DialogueInfo 1007510872923210445, has it with the article in prose, 'La Bendita Almalexia la Guardiana'). Fixes the forbidden 'd' for 'de'. The text heading reads 'Las homilías de Bendita Almalexia' (English 'The Homilies of Blessed Almalexia').",
       "provenance": "documented",
       "rejected": [
         {
           "form": "Homilías d la bendita Almalexia",
-          "reason": "FLAG for the owner. 'Homilías de la bendita Almalexia' (the corpus form, DialogueInfo 1007510872923210445) is 32 characters; the article is dropped so 'Bendita Almalexia' reads as the devotional title the Temple lines already use (DialogueInfo 1765249281546322643). Fixes the forbidden 'd' for 'de'. The text heading keeps 'Las homilías de la bendita Almalexia'."
+          "reason": "The upstream form: the forbidden 'd' for 'de', and lower-case 'bendita' reads as a plain adjective, not her title (DECISIONS 253)."
         }
       ],
       "decision_refs": [
-        157
+        157,
+        253
       ],
       "historical_decision_refs": [],
       "reservations": [],
