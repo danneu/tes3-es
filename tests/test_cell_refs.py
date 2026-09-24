@@ -206,6 +206,32 @@ class CellRefsTest(unittest.TestCase):
         self.assertIn('cell-refs: 1 problems, 0 stale (1 kept)', kept_out)
         self.assertEqual(kept_code, 1)
 
+    def test_english_bare_multiword_arguments(self) -> None:
+        def script(sid: str, text: str) -> Record:
+            return {'type': 'Script', 'flags': '', 'id': sid, 'text': text}
+
+        english = ENGLISH + [
+            # ShowMap reads "Raven" and discards "Rock": no Spanish cell
+            # starts with "Raven", so the running record is reported.
+            script('Map', 'ShowMap Raven Rock'),
+            # A multi-word GetPCCell does not compile in English either:
+            # its first word is not read, so nothing is reported.
+            script('Dead', 'if ( GetPCCell Elith-Pal Mine == 1 )'),
+            # Single-word control: "Elith-Pal" is read and names nothing live.
+            script('Live', 'if ( GetPCCell Elith-Pal == 1 )'),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'en.json').write_text(json.dumps(english))
+            (root / 'es').mkdir()
+            (root / 'es' / 'records.json').write_text(json.dumps(SPANISH[:8]))
+            code, out = self.run_gate(root)
+        self.assertEqual(code, 1)
+        self.assertIn("en.json: Script Map: no cell starts with 'Raven'", out)
+        self.assertIn("en.json: Script Live: no cell starts with 'Elith-Pal'", out)
+        self.assertNotIn('Script Dead', out)
+        self.assertIn('cell-refs: 2 problems', out)
+
     def test_which_english_records_are_left_running(self) -> None:
         def script(sid: str, text: str, deleted: bool = False) -> Record:
             return {'type': 'Script', 'flags': 'DELETED' if deleted else '',

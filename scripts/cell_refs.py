@@ -36,8 +36,10 @@ info's topic, even one a later plugin declares again. Their
 English literals meet the Spanish cell names. A value that names no English
 cell either (a vanilla typo, already dead in English) is skipped; the fix
 for the rest is a Spanish override of the record. A bare (unquoted) argument counts
-as its first word, which is all the engine reads; a bare argument followed
-by another word is always a problem (quote it), never a keep row.
+as its first word, which is all the engine reads; a Spanish bare argument
+followed by another word is always a problem (quote it), never a keep row,
+and an English one is read by its first word except in GetPCCell, where it
+does not compile (`first_word_compiles`).
 Exceptions: cell-refs-keep.tsv (record, value, note), one row per value
 that is knowingly left alone.
 
@@ -234,6 +236,27 @@ def script_refs(text: str) -> Iterator[tuple[str, str, bool, bool, str]]:
             yield value, line, exact, multiword, func
 
 
+def first_word_compiles(func: str) -> bool:
+    """Whether a bare multi-word argument of `func` compiles, read by its first word.
+
+    Every cell function but GetPCCell is an instruction (openmw f4bec414,
+    components/compiler/extensions0.cpp: showmap "Sxxxx" :211, centeroncell
+    "S" :87, positioncell "ffffczz" :523, placeitemcell "ccffffX" :524,
+    aiescortcell/aifollowcell "ccffff/l" :37, :40). Its cell argument takes
+    the first word; the words after it are discarded by an 'x' or 'z' slot
+    (components/compiler/exprparser.cpp:656-684, 699-709), read as a number
+    by a float slot (exprparser.cpp:331-347, a warning), or dropped by the
+    SkipParser that ends every instruction (components/compiler/
+    lineparser.cpp:278-284). GetPCCell is a function, signature "c"
+    (extensions0.cpp:93), parsed inside an expression: the second word is
+    put back as an unexpected name (exprparser.cpp:349-353), which the
+    enclosing parser rejects with reportSeriousError (controlparser.cpp:
+    184-185, parser.cpp:13-16, 102-105), so the script does not compile and
+    the value matches nothing.
+    """
+    return func != "getpccell"
+
+
 def refs(corpus: dict[str, list[Record]]) -> Iterator[Ref]:
     for path, records in sorted(corpus.items()):
         for rec in records:
@@ -337,10 +360,12 @@ def main(argv: list[str]) -> int:
     kept = keeps.read(args.keep, KEEP_COLUMNS)
     used: set[keeps.Key] = set()
 
-    # English literals already dead in English are not ours to report; an
-    # English bare argument is read by its first word in both languages.
+    # English literals already dead in English are not ours to report. An
+    # English bare multi-word argument is read by its first word where the
+    # engine compiles it that way, and is dead otherwise (GetPCCell).
     english = [replace(ref, multiword=False) for ref in refs(unreplaced(masters, corpus))
-               if (en_match.exact(ref.value) if ref.exact else en_match.prefix(ref.value))]
+               if (not ref.multiword or first_word_compiles(ref.func))
+               and (en_match.exact(ref.value) if ref.exact else en_match.prefix(ref.value))]
 
     problems = 0
     for ref in list(refs(corpus)) + english:

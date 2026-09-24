@@ -343,24 +343,17 @@ def role(ref: cell_refs.Ref) -> Role:
 def read_as(ref: cell_refs.Ref, english: bool) -> bool:
     """Whether a prefix-matched value is compared at all.
 
-    A bare multi-word argument is read by its first word only for ShowMap,
-    whose signature "Sxxxx" (openmw f4bec414, components/compiler/
-    extensions0.cpp:211) takes up to four extra words and discards them
-    (components/compiler/exprparser.cpp:656-684), after which a SkipParser
-    drops the rest of the line (components/compiler/lineparser.cpp:278-284).
-    GetPCCell takes one argument, "c" (extensions0.cpp:94), inside an
-    expression: the second word is put back as an unexpected name
-    (exprparser.cpp:349-353), which the enclosing parser rejects with
-    reportSeriousError (controlparser.cpp:184-185, parser.cpp:13-16,
-    102-105), so the script does not compile and the value matches nothing.
-    An English multi-word GetPCCell is therefore skipped; a Spanish
-    multi-word argument of any function is cell_refs.py's to report.
+    Of the prefix functions, a bare multi-word argument is read by its first
+    word only for ShowMap; a multi-word GetPCCell does not compile
+    (cell_refs.first_word_compiles, which cites the engine). An English
+    multi-word GetPCCell is therefore skipped; a Spanish multi-word argument
+    of any function is cell_refs.py's to report.
     """
     if ref.exact:
         return False
     if not ref.multiword:
         return True
-    return english and ref.func == "showmap"
+    return english and cell_refs.first_word_compiles(ref.func)
 
 
 def record_values(path: str, rec: Record, english: bool) -> list[tuple[Role, Value]]:
