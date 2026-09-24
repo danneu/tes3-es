@@ -62,7 +62,10 @@ An English bare multi-word ShowMap argument is read by its first word, as
 the engine reads it; a bare multi-word GetPCCell does not compile and is
 skipped (read_as).
 A value that covers no cell at all is cell_refs.py's to report, and is
-skipped here. Exceptions: cell-parity-keep.tsv (kind, value, note), with
+skipped here, but for one case: in the line-order pass an English call that
+covers cells against a Spanish one that covers none is a loss (a Spanish
+ShowMap naming only an interior covers nothing, and cell_refs.py accepts
+it). Exceptions: cell-parity-keep.tsv (kind, value, note), with
 the kind and the value as the report prints them ("ShowMap <value>" for a
 ShowMap literal; "<Type> <id>" for a record finding).
 
@@ -542,8 +545,11 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
         # calls are found; with different counts the role is compared as a
         # multiset. The calls are paired before a value that covers nothing
         # is dropped, so such a value cannot shift the calls after it onto
-        # the wrong partner; a pair with an empty side is then skipped (a
-        # dead literal is cell_refs.py's to report).
+        # the wrong partner. A pair is skipped only when its English side
+        # covers nothing (a call dead in English asks for nothing); an
+        # English call that covers cells against a Spanish one that covers
+        # none is a loss: cell_refs.py accepts a Spanish ShowMap naming only
+        # an interior, which ShowMap cannot show.
         in_order: list[tuple[CellKey, str, CellKey, str]] = []
         for rl in ORDERED_ROLES:
             w = [x for x in want_all if x[0][0] == rl]
@@ -551,7 +557,7 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
             if len(w) != len(g) or len(w) < 2:   # one call each: the multiset says it
                 continue
             in_order += [(a[0], a[1], b[0], b[1]) for a, b in zip(w, g)
-                         if a[0][2] and b[0][2] and a[0] != b[0]]
+                         if a[0][2] and a[0] != b[0]]
             want_l = [x for x in want_l if x[0][0] != rl]
             got_l = [x for x in got_l if x[0][0] != rl]
         want_c: Counter[CellKey] = Counter(k for k, _v in want_l)

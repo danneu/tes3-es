@@ -480,6 +480,24 @@ class CellParityTest(unittest.TestCase):
                           "(in line order)", out)
             self.assertIn('cell-parity: 1 problems', out)
 
+    def test_a_spanish_showmap_naming_only_an_interior_is_lost_in_line_order(self) -> None:
+        # "Monasterio" starts only an interior's name, so cell_refs.py accepts
+        # it, but ShowMap shows named exteriors: it covers nothing where the
+        # English "Holamayan" covers the exterior.
+        en = english() + [script('Calls', 'ShowMap "Raven Rock"\nShowMap "Holamayan"')]
+        for broken in (False, True):
+            last = 'Monasterio' if broken else 'Holamayan'
+            es = spanish(FIXED, OVERRIDE + [script(
+                'Calls', f'ShowMap "Roca del Cuervo"\nShowMap "{last}"')])
+            code, out = self.run_gate(en, es)
+            if not broken:
+                self.assertEqual(code, 0, out)
+                continue
+            self.assertEqual(code, 1, out)
+            self.assertIn("cell-parity: record 'Script Calls'", out)
+            self.assertIn("  english 'ShowMap Holamayan' is spanish 'ShowMap Monasterio' "
+                          "(in line order)\n    LOST   Holamayan", out)
+
     def test_every_spanish_copy_of_a_key_is_compared(self) -> None:
         # The Morrowind plugin's copy of info 60 took its sibling's cell; the
         # Bloodmoon plugin's copy of the same id is right. Keeping only the
