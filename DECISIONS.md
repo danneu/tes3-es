@@ -2355,3 +2355,21 @@ Decision: (1) Owner, 2026-09-23: the uses of "pinta" meaning appearance are rewr
 Rejected: rewriting "tipos de mala pinta" too ("tipos sospechosos", "con mala facha"); leaving every use, since each reads as Spain to the target reader.
 
 Consequences: about 24 dialogue lines; book uses go to the STATUS book queue.
+
+## 269. On-Wan's topic is "esclava fugitiva" (2026-09-23)
+
+Context: the Morrowind topic "runaway slave" was "esclavo fugitivo" in Spanish. Only two NPCs answer it, On_Wan and Im_Kilaya, both in the Argonian Mission in Ebonheart (src/Espanol - Morrowind/31_Dialogue/1872_esclava_fugitiva.json), and it is about On-Wan herself: she teaches it in "limosnas para los pobres" (168792232029707820, English "I am a runaway slave. I have nothing...") and Im_Kilaya answers it once the player reports her. On-Wan is female (Npc on_wan), so her line said "Soy un esclavo fugitivo" and the journal IC9_slave_hiding "un esclavo argoniano llamado On-Wan escondido". The owner wanted her line to keep its hyperlink. No AddTopic and no Script names the topic. The other "esclavo fugitivo" lines speak of other slaves (Haj-Ei, J'Saddha, the Twin Lamps rumors, MV_RunawaySlave) and no speaker of theirs answers the topic. Orchestrator, with the owner, 2026-09-23; writer 23.
+
+Decision: (1) The topic is renamed "esclava fugitiva" (rename_topic.py; topics.tsv row). (2) On-Wan's line reads "Soy una esclava fugitiva. No tengo nada. ..." and links the topic as the English does. (3) IC9_slave_hiding: "Encontré a una esclava argoniana llamada On-Wan escondida en una celda..."; its generic "dar refugio a un esclavo fugitivo es un delito" stays. (4) The other "esclavo fugitivo" lines keep the masculine. Two of them change what topic_graph.py sees, though not what the engine does: the Suran line 20208306532946321830 (Haj-Ei) no longer carries the id, and gets a topic-graph-keep.tsv row for "runaway slave" (no Suran NPC answers the topic; the check leaves cells out); its "slave" row is stale and removed, since "esclavo" now links there. The Twin Lamps line 3778278632912118248 now links "esclavo", which the id used to eat, and gets a topic-collisions-ok.tsv row (English "runaway slaves", the plural of the topic "slave").
+
+Rejected: keeping the masculine topic and writing "Soy una esclava fugitiva" (the line would lose its link, and the player could not ask Im_Kilaya). Teaching the topic by AddTopic from On-Wan's line (a second mechanism for a link the text can carry).
+
+Consequences: topic-graph 0 missing, 0 stray, 0 stale; `just links` 0. STATUS run A139.
+
+## 270. Corrections to 266 (2026-09-23)
+
+Context: review R25 of writer 21's work (DECISIONS 266) found two errors of fact.
+
+Decision: (1) 266's Context says "None of the English ids is taught by AddTopic in any master." That is wrong for my trade: the Spanish chargen captain's line (Morrowind 1729913769476329813, topic tareas, speaker chargen captain) runs `addtopic "mi oficio"`, so every player knows "mi oficio" from the start. The conclusion of 266(1) stands and is stronger: nothing taught "mi ocupación", while "mi oficio" was known, so the Mournhold gardeners, caretaker and journalists and Erich the Unworthy had no answer under the topic every player has. (2) 266(4) says "contratar guardias" is the Hlaalu stronghold. It is the Redoran stronghold: Galsa Gindu is Redoran and the lines are filtered on HR_Stronghold. The decision to keep "contratar guardias" and "reclutar guardias" apart is unchanged.
+
+Consequences: none on the tree.
