@@ -4807,6 +4807,17 @@
           "topic": "Hello",
           "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
           "status": "accepted"
+        },
+        {
+          "term_id": "drake.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_6thhouseravings",
+          "field": "text",
+          "topic": "",
+          "reason": "\"Drake! Liche! Theomen!\", the dragon of the Sixth House raving: \"¡Dragón!\", not the coin Draque.",
+          "status": "accepted"
         }
       ],
       "legacy_notes": [
@@ -6475,6 +6486,17 @@
           "topic": "",
           "reason": "\"raise a glass to his lips\" is the drinking glass, \"copa\", not the material (books run 02)",
           "status": "accepted"
+        },
+        {
+          "term_id": "glass.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_mercantile3",
+          "field": "text",
+          "topic": "",
+          "reason": "\"her glass of wine\", the drinking glass: \"su copa de vino\", not the vidrio material.",
+          "status": "accepted"
         }
       ],
       "legacy_notes": [
@@ -7306,7 +7328,19 @@
         }
       ],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "helm.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_marksman2",
+          "field": "text",
+          "topic": "",
+          "reason": "\"At the helm were Bosmer sailors\", a ship's helm: \"Al timón\", not the Casco item.",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "Majority in names and prose, and the same length as Yelmo; the game's Helm/Helmet split is editorial, not a distinction.",
         "Same word as Helm; the expansions say Helmet where the base game says Helm.",
@@ -7559,17 +7593,6 @@
           "scope": "core",
           "type": "Book",
           "id": "bookskill_medium armor5",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_security3",
           "field": "text",
           "topic": "",
           "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
@@ -9448,19 +9471,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "large-chest.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_speechcraft3",
-          "field": "text",
-          "topic": "",
-          "reason": "\"the large chest\" of a stage direction, not the Cofre grande container.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Follows Chest -> Cofre."
       ],

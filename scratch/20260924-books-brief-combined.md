@@ -449,6 +449,35 @@ English changes.
 - Both were swept through every record on 2026-09-24 (writer 27), so a
   unit's current Spanish already carries them.
 
+### Series set by run B04 (draft DECISIONS 288)
+
+- **"Prince of Plots"** (Boethiah) is "Príncipe de las Conspiraciones",
+  never "Intrigas" ("Father of Plots": "Padre de las Conspiraciones").
+  Case by DECISIONS 244: a byname standing for the name keeps its
+  capitals ("el llamado Príncipe de las Conspiraciones", "Boethiah
+  (Príncipe de las Conspiraciones)"); in a list of descriptive
+  appositions it is lower case, as Restoration4's council of princes
+  ("Boethiah, príncipe de las conspiraciones; ... Molag Bal, príncipe de
+  la ira").
+- **2920 series**: "Castillo Giovese" (Long Blade2's English "Giovesse"
+  is a one-off slip); "Paso Dorsza" (Speechcraft3's English "Dozsa");
+  "Welleg" (Restoration4's "Wellig" twice); "Rijja" (Mercantile3's
+  "Raja" once); the Emperor's line "ustedes los akavirianos tienen muchos
+  movimientos vistosos, pero basta con que uno solo de nuestros golpes dé
+  en el blanco para que todo se acabe para ustedes" (Long Blade2) is
+  quoted verbatim in Short Blade3; the closing line is "El año continúa
+  en <mes>." ("El año concluye en Estrella Vespertina." in Short Blade2);
+  Short Blade3's datelines are Estrella Vespertina although its English
+  says Sun's Dusk (upstream slip).
+- **tsaesci** as a people is lower case, a race word ("los tsaesci de
+  Akavir"; Spear2, Short Blade3); Tsaesci the land (bk_MysteriousAkavir
+  "Tsaesci es 'Palacio de Víbora'") keeps its capital.
+- **"Bone" (Medium Armor2-3)**: the armorer is Gorkith (the English
+  alternates Gorkith/Gorklith; Gorkith is the form it gives when naming
+  him); bonemold is "pasta de hueso" (DECISIONS 32).
+- **"Earth Bones"** is "Huesos de la Tierra"; bk_AedraAndDaedra and
+  bk_Aedra_Tarer_Unique carry one text.
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -475,7 +504,7 @@ flag; the classes are in Part 1. The English settles every item below.
 - No batch (variety-keep, 36 Lessons): Armorer3 (50), Armorer4 (51),
   Armorer5 (52), Athletics3 (53), Blunt Weapon5 (59).
 
-### Later runs
+### Run B04 (rows 73-96), done
 
 - **BookSkill_Marksman2** (74, B04): Scotti's "¡Gamberros!" -> "¡Vándalos!"
   (A141); calq "mirar como", passive.
@@ -487,6 +516,22 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_aedraanddaedra** (94, B04) and **bk_aedra_tarer_unique** (95, B04):
   copies that differ; one text.
 - **bk_affairsofwizards** (96, B04): calq "asumir que".
+
+### Later runs
+
+- **Found in run B04** (series above): **bk_AnnotatedAnuad** (101, B05) and
+  **bk_ChildrensAnuad** (141, B06): "los Tsaesci de Akavir" -> "tsaesci".
+  **bk_ChangedOnes** (139, B06): "Príncipe de las Intrigas" -> "Príncipe
+  de las Conspiraciones". **bk_NerevarMoonandStar** (161, B07): "Casa del
+  Pueblo" for "House People" -> "la gente de las Casas" (as
+  bk_A1_7_HuleeyaInformant and the dialogue). **bk_a1_4_sharnsnotes**
+  (193, B09): the calque "Las siguientes son notas" (Huleeya's notes now
+  open without it). **bk_darkestdarkness** (210, B09): "Padre de las
+  Intrigas" -> "Padre de las Conspiraciones". **bookskill_long blade3**
+  (376, B16): "rey Tsaesci", "serpientes Tsaesci" lower case.
+  **bookskill_speechcraft2** (401, B17): Potema's speech repeats
+  Speechcraft1's; match its reviewed wording ("Es creencia popular" for
+  "is popularly believed").
 - **bk_BiographyBarenziah3** (114, B05): "la Restauración" (historical)
   keeps its capital; calq passive.
 - **bk_briefhistoryempire2** (125) and **_oh** (126, B06): copies that
