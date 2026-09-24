@@ -1,0 +1,436 @@
+"""Behavioral tests for linkmap/linkmap.py on small fixture trees.
+
+Each test builds a tiny English master, a Spanish plugin directory and an
+aligned table, then drives the public commands (seed, check, learnable)
+and asserts on what they report, never on how they compute it.
+"""
+
+import json
+import os
+import sys
+import tempfile
+import unittest
+from collections.abc import Callable, Sequence
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import linkmap as L  # noqa: E402
+import topic_graph  # noqa: E402  (on sys.path through linkmap)
+
+Record = dict[str, object]
+
+ALIGNED_COLUMNS = ["type", "id", "field", "en", "es", "match", "topic",
+                   "layer", "scope", "en_sources", "es_sources"]
+
+
+def info(iid: str, dialogue_type: str, text: str, speaker: str = "",
+         script: str = "", **extra: object) -> Record:
+    rec: Record = {"type": "DialogueInfo", "id": iid, "flags": "",
+                   "data": {"dialogue_type": dialogue_type, "speaker_sex": "Any"},
+                   "speaker_id": speaker, "speaker_race": "", "speaker_class": "",
+                   "speaker_faction": "", "text": text, "script_text": script}
+    rec.update(extra)
+    return rec
+
+
+def topic(name: str, dialogue_type: str, *infos: Record, deleted: bool = False
+          ) -> list[Record]:
+    return [{"type": "Dialogue", "id": name, "flags": "DELETED" if deleted else "",
+             "dialogue_type": dialogue_type}, *infos]
+
+
+class Fixture(unittest.TestCase):
+    """A tree with two paired topics answered by anyone:
+    English "smuggling" = Spanish "contrabando" (entry s1) and English
+    "Vas" = Spanish "Vas" (entry v1, a Dwemer ruin and a Spanish verb)."""
+
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = self.temp.name
+        self.plugin = os.path.join(self.root, "src", "core")
+        self.dialogue = os.path.join(self.plugin, "31_Dialogue")
+        os.makedirs(self.dialogue)
+        self.en_path = os.path.join(self.root, "english.json")
+        self.aligned = os.path.join(self.root, "aligned.tsv")
+        self.map = os.path.join(self.root, "links.tsv")
+        self.ok = os.path.join(self.root, "ok.tsv")
+        self.keep = os.path.join(self.root, "keep.tsv")
+        self.out = os.path.join(self.root, "check.tsv")
+        self.english: list[Record] = []
+        self.spanish: dict[str, list[Record]] = {}
+        self.rows: list[tuple[str, str, str, str]] = []
+        self.pair("smuggling", "contrabando", "s1", "Smuggling is bad.",
+                  "El contrabando es malo.")
+        self.pair("Vas", "Vas", "v1", "Vas is a Dwemer ruin.",
+                  "Vas es una ruina dwemer.")
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    # --- building the tree -------------------------------------------------
+
+    def pair(self, en_id: str, es_id: str, iid: str, en: str, es: str,
+             speaker: str = "") -> None:
+        """A Topic paired by its shared entry id."""
+        self.english.extend(topic(en_id, "Topic", info(iid, "Topic", en, speaker)))
+        self.spanish[es_id] = topic(es_id, "Topic", info(iid, "Topic", es, speaker))
+        self.rows.append((iid, es_id, en, "id"))
+
+    def greeting(self, iid: str, en: str, es: str, speaker: str = "npc",
+                 kind: str = "Greeting", name: str = "Greeting 1") -> None:
+        self.english.extend(topic(name, kind, info(iid, kind, en, speaker)))
+        self.spanish.setdefault(name, topic(name, kind)).append(
+            info(iid, kind, es, speaker))
+        self.rows.append((iid, name, en, "id"))
+
+    def rewrite(self, iid: str, es: str) -> None:
+        for records in self.spanish.values():
+            for rec in records:
+                if rec.get("id") == iid and rec["type"] == "DialogueInfo":
+                    rec["text"] = es
+
+    def write_tree(self) -> None:
+        with open(self.en_path, "w", encoding="utf-8") as f:
+            json.dump(self.english, f, ensure_ascii=False)
+        for name in os.listdir(self.dialogue):
+            os.remove(os.path.join(self.dialogue, name))
+        for i, (name, records) in enumerate(sorted(self.spanish.items())):
+            with open(os.path.join(self.dialogue, f"{i:03d}.json"), "w",
+                      encoding="utf-8") as f:
+                json.dump(records, f, ensure_ascii=False)
+        with open(self.aligned, "w", encoding="utf-8") as f:
+            f.write("\t".join(ALIGNED_COLUMNS) + "\n")
+            for iid, es_topic, en, match in self.rows:
+                f.write("\t".join(["DialogueInfo", iid, "text", en, "", match,
+                                   es_topic, "core", "core", "[]", "[]"]) + "\n")
+
+    def keep_file(self, path: str, columns: tuple[str, ...],
+                  rows: list[tuple[str, str, str]]) -> None:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("# " + "\t".join(columns) + "\n")
+            for row in rows:
+                f.write("\t".join(row) + "\n")
+
+    # --- driving the commands ---------------------------------------------
+
+    def tree(self) -> L.Tree:
+        self.write_tree()
+        return L.load_tree(self.aligned, [self.plugin], [self.en_path], None)
+
+    def seed(self, ok: Sequence[tuple[str, str, str]] = (),
+             keep: Sequence[tuple[str, str, str]] = ()) -> list[L.Row]:
+        self.keep_file(self.ok, topic_graph.OK_COLUMNS, list(ok))
+        self.keep_file(self.keep, topic_graph.KEEP_COLUMNS, list(keep))
+        rows, _stats = L.seed(
+            self.tree(), L.read_map(self.map),
+            topic_graph.read_exceptions(self.ok, topic_graph.OK_COLUMNS),
+            topic_graph.read_exceptions(self.keep, topic_graph.KEEP_COLUMNS))
+        L.write_map(self.map, rows)
+        return L.read_map(self.map)
+
+    def check(self) -> list[tuple[str, str, str, str]]:
+        self.write_tree()
+        problems, _tree, _manifest = L.run_check(
+            self.aligned, [self.plugin], [self.en_path], self.map, self.out, None)
+        return [(p.problem, p.view.where if p.view else p.row.id if p.row else "",
+                 p.topic, p.word) for p in problems]
+
+    def messages(self) -> list[str]:
+        self.write_tree()
+        problems, _tree, _manifest = L.run_check(
+            self.aligned, [self.plugin], [self.en_path], self.map, self.out, None)
+        return [p.message() for p in problems]
+
+    def edit_map(self, keep: Callable[[L.Row], bool], add: Sequence[L.Row] = ()
+                 ) -> None:
+        rows = [r for r in L.read_map(self.map) if keep(r)] + list(add)
+        L.write_map(self.map, rows)
+
+    def declared(self, rows: list[L.Row]) -> set[tuple[str, str, str, str]]:
+        return {(r.kind, r.id, r.topic, r.word) for r in rows}
+
+
+class SeedTest(Fixture):
+
+    def test_a_link_the_english_makes_is_intentional_and_a_spanish_only_one_accidental(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.",
+                      "El contrabando está por todas partes y vas a verlo.")
+        rows = self.seed()
+        self.assertEqual(self.declared(rows),
+                         {("link", "g1", "contrabando", ""),
+                          ("accident", "g1", "Vas", "vas")})
+        self.assertEqual(self.check(), [])
+
+    def test_an_accident_inside_a_longer_word_names_that_word(self) -> None:
+        self.greeting("g1", "Hello there.", "Hola, vasallo.")
+        self.assertEqual(self.declared(self.seed()),
+                         {("accident", "g1", "Vas", "vasallo")})
+
+    def test_the_keep_files_become_notes_and_english_side_rows(self) -> None:
+        self.greeting("g1", "Smuggling talk, nothing more.", "Solo habladurías y vas.")
+        self.greeting("g2", "More smuggling.", "Más trapicheos.")
+        rows = self.seed(
+            ok=[("Vas", "g1", "the verb, harmless")],
+            keep=[("smuggling", "g1", "keeps: English accident, gossip"),
+                  ("smuggling", "g2", "keeps: inflection, no Spanish form")])
+        got = {(r.kind, r.id, r.topic, r.word, r.note) for r in rows}
+        self.assertEqual(got, {
+            ("accident", "g1", "Vas", "vas", "the verb, harmless"),
+            ("en-accident", "g1", "smuggling", "", "keeps: English accident, gossip"),
+            ("en-drop", "g2", "smuggling", "", "keeps: inflection, no Spanish form")})
+        self.assertEqual(self.check(), [])
+
+    def test_an_accepted_stray_on_the_lines_own_concept_is_intentional(self) -> None:
+        self.greeting("g1", "Dark dealings here.", "Aquí hay contrabando.")
+        rows = self.seed(ok=[("contrabando", "g1", "keeps: same concept, the line is about it")])
+        self.assertEqual({(r.kind, r.topic) for r in rows}, {("link", "contrabando")})
+        self.assertEqual(self.check(), [])
+
+    def test_a_star_keep_rule_becomes_one_star_row(self) -> None:
+        self.greeting("g1", "Smuggling here.", "Nada.")
+        self.greeting("g2", "Smuggling there.", "Nada tampoco.")
+        rows = self.seed(keep=[("smuggling", "*", "keeps: English accident everywhere")])
+        self.assertEqual(self.declared(rows), {("en-accident", "*", "smuggling", "")})
+        self.assertEqual(self.check(), [])
+
+    def test_reseeding_keeps_written_notes_and_classifications(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando y vas.")
+        self.seed()
+        self.edit_map(lambda r: r.kind != "accident",
+                      [L.Row("link", "g1", "", "Vas", "", "the ruin, on purpose")])
+        self.edit_map(lambda r: True)  # rewrite sorted
+        rows = self.seed()
+        got = {(r.kind, r.topic, r.note) for r in rows}
+        self.assertEqual(got, {("link", "contrabando", ""),
+                               ("link", "Vas", "the ruin, on purpose")})
+
+    def test_a_voice_line_declares_nothing(self) -> None:
+        self.greeting("h1", "Smuggling, hm.", "Contrabando, vas.", kind="Voice",
+                      name="Hello")
+        self.assertEqual(self.seed(), [])
+
+
+class CheckTest(Fixture):
+
+    def seeded(self, en: str, es: str) -> None:
+        self.greeting("g1", en, es)
+        self.seed()
+
+    # 1. reachable
+    def test_a_rewrite_that_keeps_the_topic_in_other_words_is_fine(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
+        self.rewrite("g1", "Hay contrabando en cada esquina.")
+        self.assertEqual(self.check(), [])
+
+    def test_a_rewrite_that_drops_an_intentional_link_is_unreachable(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
+        self.rewrite("g1", "Hay trapicheo en cada esquina.")
+        self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
+        self.assertIn("keyword walk does not find it", self.messages()[0])
+
+    def test_a_longer_topic_overshadowing_the_link_is_unreachable(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
+        self.pair("smuggling ring", "contrabando de skooma", "r1",
+                  "The ring.", "La red.")
+        self.rewrite("g1", "El contrabando de skooma está por todas partes.")
+        found = self.check()
+        self.assertIn(("unreachable", "g1", "contrabando", ""), found)
+        self.assertTrue(any('overshadowed by the longer topic "contrabando de skooma"' in m
+                            for m in self.messages()))
+
+    def test_a_speaker_with_no_response_cannot_reach_the_link(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando.", speaker="npc")
+        self.seed()
+        self.spanish["contrabando"][1]["speaker_id"] = "otro"  # type: ignore[index]
+        self.english[1]["speaker_id"] = "otro"  # type: ignore[index]
+        found = self.check()
+        self.assertIn(("unreachable", "g1", "contrabando", ""), found)
+        self.assertTrue(any("no response on this topic" in m for m in self.messages()))
+
+    # 2 and 3. undeclared and accidental
+    def test_a_new_link_is_undeclared(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
+        self.rewrite("g1", "El contrabando está por todas partes, ya vas a ver.")
+        self.assertEqual(self.check(), [("undeclared", "g1", "Vas", "vas")])
+
+    def test_the_same_accidental_topic_through_another_word_is_a_new_accident(self) -> None:
+        self.seeded("Nothing here.", "Nada, ya vas a ver.")
+        self.rewrite("g1", "Nada, ya vas a ver con tu vasija.")
+        self.assertEqual(self.check(), [("new-accident", "g1", "Vas", "vasija")])
+
+    def test_an_accident_that_moves_to_another_sentence_still_matches(self) -> None:
+        self.seeded("Nothing here.", "Nada, ya vas a ver.")
+        self.rewrite("g1", "Vas a ver: nada.")
+        self.assertEqual(self.check(), [])
+
+    # 4. stale
+    def test_an_accident_the_rewrite_removed_leaves_a_stale_row(self) -> None:
+        self.seeded("Nothing here.", "Nada, ya vas a ver.")
+        self.rewrite("g1", "Nada, ya verás.")
+        self.assertEqual(self.check(), [("stale", "g1", "Vas", "vas")])
+        self.assertRegex(self.messages()[0],
+                         r'^linkmap: stale links\.tsv:\d+ accident g1 Vas "vas"$')
+
+    def test_a_row_for_a_line_that_is_gone_is_stale(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
+        self.edit_map(lambda r: True, [L.Row("link", "zz9", "", "contrabando", "", "")])
+        self.assertEqual(self.check(), [("stale", "zz9", "contrabando", "")])
+
+    # 5. intent against the English
+    def test_an_english_link_nobody_declared_is_not_carried(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
+        self.edit_map(lambda r: r.kind != "link")
+        self.rewrite("g1", "Hay trapicheo en cada esquina.")
+        self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
+
+    def test_relabelling_an_english_link_as_an_accident_is_not_carried(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
+        self.edit_map(lambda r: r.kind != "link",
+                      [L.Row("accident", "g1", "", "contrabando", "contrabando", "")])
+        self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
+        self.assertIn("declares it an accident", self.messages()[0])
+
+    def test_an_english_side_row_needs_a_note(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
+        self.seed()  # no keep row: an en-drop row with no note
+        self.assertEqual(self.check(), [("unnoted", "g1", "smuggling", "")])
+        self.edit_map(lambda r: False,
+                      [L.Row("en-drop", "g1", "", "smuggling", "", "no Spanish form")])
+        self.assertEqual(self.check(), [])
+
+    def test_an_intentional_link_the_english_lacks_needs_a_note(self) -> None:
+        self.seeded("Nothing here.", "Nada, ya vas a ver.")
+        self.edit_map(lambda r: False, [L.Row("link", "g1", "", "Vas", "", "")])
+        self.assertEqual(self.check(), [("unnoted", "g1", "Vas", "")])
+
+    # speaker-sex copies and reused ids
+    def split(self, copy_match: str) -> None:
+        en = "Smuggling here, friend, you know."
+        self.english.extend(topic("Greeting 1", "Greeting",
+                                  info("g1", "Greeting", en, "npc")))
+        male = info("g1", "Greeting", "El contrabando, amigo, ya vas viendo.", "npc",
+                    prev_id="", next_id="g1f")
+        male["data"] = {"dialogue_type": "Greeting", "speaker_sex": "Male"}
+        female = dict(male, id="g1f", prev_id="g1", next_id="",
+                      text="El contrabando, amiga, ya vas viendo.",
+                      data={"dialogue_type": "Greeting", "speaker_sex": "Female"})
+        self.spanish["Greeting 1"] = topic("Greeting 1", "Greeting", male, female)
+        self.rows.append(("g1", "Greeting 1", en, "id"))
+        self.rows.append(("g1f", "Greeting 1", en, copy_match))
+
+    def test_a_speaker_sex_copy_shares_its_siblings_rows(self) -> None:
+        self.split("sex-copy")
+        rows = self.seed()
+        self.assertEqual({r.id for r in rows}, {"g1"})
+        self.assertEqual(self.check(), [])
+        self.rewrite("g1f", "Nada, amiga.")
+        self.assertEqual(self.check(), [("unreachable", "g1f", "contrabando", "")])
+
+    def test_a_line_not_aligned_as_a_copy_needs_its_own_rows(self) -> None:
+        self.split("id")
+        self.assertEqual({r.id for r in self.seed()}, {"g1", "g1f"})
+
+    def test_a_reused_info_id_is_keyed_by_its_dialogue(self) -> None:
+        self.greeting("g1", "Smuggling here.", "Contrabando aquí.", name="Greeting 1")
+        self.greeting("g1", "Nothing there.", "Nada allí, vas.", name="Greeting 2")
+        rows = self.seed()
+        self.assertEqual({(r.kind, r.dialogue, r.topic) for r in rows},
+                         {("link", "Greeting 1", "contrabando"),
+                          ("accident", "Greeting 2", "Vas")})
+        self.assertEqual(self.check(), [])
+
+
+class FormatTest(Fixture):
+
+    def write(self, *lines: str) -> None:
+        with open(self.map, "w", encoding="utf-8") as f:
+            f.write("# " + "\t".join(L.COLUMNS) + "\n")
+            for line in lines:
+                f.write(line + "\n")
+
+    def test_a_valid_file_reads_back(self) -> None:
+        self.write("link\tg1\t\tcontrabando\t\t", "accident\tg1\t\tVas\tvas\tthe verb",
+                   "en-accident\t*\t\tsmuggling\t\tEnglish accident")
+        self.assertEqual(len(L.read_map(self.map)), 3)
+
+    def test_malformed_rows_are_refused(self) -> None:
+        for bad in ("link\tg1\t\tcontrabando\tword\t",      # word on a link
+                    "accident\tg1\t\tVas\t\t",               # accident without a word
+                    "link\t*\t\tcontrabando\t\t",            # `*` on a Spanish row
+                    "maybe\tg1\t\tVas\t\t",                  # unknown kind
+                    "link\tg1\tcontrabando"):                # wrong field count
+            self.write(bad)
+            with self.assertRaises(ValueError, msg=bad):
+                L.read_map(self.map)
+
+    def test_a_duplicate_row_is_refused_case_folded(self) -> None:
+        self.write("link\tg1\t\tcontrabando\t\t", "link\tG1\t\tContrabando\t\tnote")
+        with self.assertRaises(ValueError):
+            L.read_map(self.map)
+
+
+class LearnableTest(Fixture):
+
+    def learn(self) -> dict[str, str]:
+        """English topic -> status; a dead AddTopic under "dead:<arg>"."""
+        tree = self.tree()
+        scripts = os.path.join(self.plugin, "08_Script.json")
+        if hasattr(self, "es_scripts"):
+            with open(scripts, "w", encoding="utf-8") as f:
+                json.dump(self.es_scripts, f, ensure_ascii=False)
+        result = L.learnable(tree, [self.en_path], [self.plugin],
+                             L.Manifest(L.read_map(self.map)))
+        return {("dead:" if r.status == "dead-addtopic" else "") + r.topic_en: r.status
+                for r in result}
+
+    def test_a_topic_the_spanish_still_links_somewhere_is_learnable(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando abunda.")
+        self.seed()
+        self.assertEqual(self.learn()["smuggling"], "ok")
+
+    def test_a_topic_no_spanish_line_links_is_lost(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
+        self.assertEqual(self.learn()["smuggling"], "lost")
+
+    def test_a_spanish_addtopic_keeps_it_learnable(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
+        self.spanish["Greeting 1"][1]["script_text"] = 'AddTopic "contrabando"'  # type: ignore[index]
+        self.assertEqual(self.learn()["smuggling"], "ok")
+
+    def test_an_english_addtopic_counts_as_an_english_learn_path(self) -> None:
+        self.english.append({"type": "Script", "id": "grant", "flags": "",
+                             "text": 'Begin grant\r\n; AddTopic "Vas"\r\nAddTopic smuggling\r\nEnd'})
+        self.greeting("g1", "Nothing.", "Nada.")
+        self.es_scripts = [{"type": "Script", "id": "grant", "flags": "",
+                            "text": 'Begin grant\r\nAddTopic "contrabando"\r\nEnd'}]
+        result = self.learn()
+        self.assertEqual(result["smuggling"], "ok")
+        self.assertNotIn("Vas", result)  # the commented AddTopic grants nothing
+
+    def test_an_addtopic_naming_a_renamed_id_is_dead(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando abunda.")
+        self.spanish["Greeting 1"][1]["script_text"] = 'AddTopic "smuggling"'  # type: ignore[index]
+        self.seed()
+        result = self.learn()
+        self.assertEqual((result["smuggling"], result["dead:smuggling"]),
+                         ("ok", "dead-addtopic"))
+
+    def test_an_english_script_the_plugin_leaves_live_still_counts(self) -> None:
+        """The built game runs the English script when the plugin carries no
+        record of that id, and its AddTopic names the English id."""
+        self.english.append({"type": "Script", "id": "grant", "flags": "",
+                             "text": 'AddTopic "smuggling"'})
+        self.greeting("g1", "Nothing.", "Nada.")
+        result = self.learn()
+        self.assertEqual((result["smuggling"], result["dead:smuggling"]),
+                         ("lost", "dead-addtopic"))
+
+    def test_a_link_only_through_accidents_is_flagged(self) -> None:
+        self.greeting("g1", "Vas is to the north.", "Nada al norte.")
+        self.greeting("g2", "Nothing.", "Ya vas viendo.")
+        self.seed()
+        self.assertEqual(self.learn()["Vas"], "accident-only")
+
+
+if __name__ == "__main__":
+    unittest.main()

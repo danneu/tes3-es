@@ -1,0 +1,901 @@
+#!/usr/bin/env python3
+"""The hyperlink manifest: every link of every Spanish dialogue line, declared.
+
+Usage:
+    linkmap.py seed      [--map linkmap/links.tsv] [common options]
+    linkmap.py check     [--map linkmap/links.tsv] [--out tmp/linkmap/check.tsv]
+    linkmap.py learnable [--map linkmap/links.tsv] [--out tmp/linkmap/learnable.tsv]
+
+Common options (defaults are the repository's own inputs, the ones
+`just topic-graph` reads):
+    --aligned tmp/aligned.tsv  --src src/*/  --en tmp/en/{Morrowind,Tribunal,Bloodmoon}.json
+    --ok topic-collisions-ok.tsv  --keep topic-graph-keep.tsv   (seed only)
+
+linkmap/README.md is the design document: the data format, the problem
+classes and their message formats, the engine model and its limits, and the
+plan for folding this into the batch tooling. In short:
+
+  * `links.tsv` declares, per dialogue line, each Spanish link as `link`
+    (intentional, keyed by line and topic) or `accident` (keyed by line,
+    topic and the word that makes it), and each English link the Spanish
+    deliberately does not carry as `en-accident` or `en-drop`.
+  * `check` walks every spoken Spanish line with the engine model of
+    scripts/topic_graph.py (imported, not re-implemented) and reports
+    unreachable, undeclared, new-accident, not-carried, unnoted and stale.
+  * `learnable` asks, per English topic the English makes learnable (a
+    linking line or an AddTopic), whether the Spanish still makes one of its
+    Spanish topics learnable.
+  * `seed` writes the file from the current tree, splitting today's links by
+    the English and the two keep files, and keeps every note already written.
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import os
+import re
+import sys
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "scripts"))
+import align  # noqa: E402
+import keeps  # noqa: E402
+import protect  # noqa: E402
+import topic_collisions  # noqa: E402
+import topic_graph  # noqa: E402
+
+if TYPE_CHECKING:
+    from topics import Registry
+
+DEF_MAP = os.path.join(HERE, "linkmap", "links.tsv")
+DEF_TMP = os.path.join(HERE, "tmp", "linkmap")
+DEF_ALIGNED = os.path.join(HERE, "tmp", "aligned.tsv")
+DEF_EN = [os.path.join(HERE, "tmp", "en", m + ".json")
+          for m in ("Morrowind", "Tribunal", "Bloodmoon")]
+DEF_OK = topic_graph.DEF_OK
+DEF_KEEP = topic_graph.DEF_KEEP
+
+# --- the manifest ------------------------------------------------------------
+
+LINK = "link"                # an intentional Spanish link: (id, topic)
+ACCIDENT = "accident"        # an accidental Spanish link: (id, topic, word)
+EN_ACCIDENT = "en-accident"  # an English link that is itself an accident
+EN_DROP = "en-drop"          # an English link the Spanish cannot carry
+KINDS = (LINK, ACCIDENT, EN_ACCIDENT, EN_DROP)
+EN_KINDS = (EN_ACCIDENT, EN_DROP)
+COLUMNS = ("kind", "id", "dialogue", "topic", "word", "note")
+ANY = keeps.ANY
+
+HEADER = """\
+# The hyperlink manifest (linkmap/README.md). One row per declared link of a
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+#   link         the Spanish links `topic` on purpose; any wording that links
+#                it will do, so `word` is empty
+#   accident     the Spanish links `topic` by accident through `word` (the
+#                lowercased word the engine's match sits in)
+#   en-accident  the English links `topic` (an English id) by accident; the
+#                Spanish need not carry it. Note required
+#   en-drop      the English links `topic` on purpose and the Spanish cannot
+#                carry it (gender, number...). Note required
+# `dialogue` names the line's own topic only for an INFO id Bethesda reused in
+# two topics; it is empty otherwise. `*` as the id of an en-* row covers every
+# line. `#` starts a comment line only; the note is free prose.
+"""
+
+
+@dataclass
+class Row:
+    kind: str
+    id: str
+    dialogue: str
+    topic: str
+    word: str
+    note: str
+    line: int = 0
+
+    def key(self) -> tuple[str, str, str, str, str]:
+        side = "en" if self.kind in EN_KINDS else "es"
+        word = self.word.lower() if self.kind == ACCIDENT else ""
+        return (side, self.id.lower(), self.dialogue.lower(), self.topic.lower(),
+                word)
+
+    def shown(self) -> str:
+        where = self.id + ("@" + self.dialogue if self.dialogue else "")
+        text = f"{self.kind} {where} {self.topic}"
+        return text + (f' "{self.word}"' if self.word else "")
+
+    def fields(self) -> list[str]:
+        return [self.kind, self.id, self.dialogue, self.topic, self.word,
+                self.note]
+
+
+def read_map(path: str) -> list[Row]:
+    """The manifest's rows. A missing file declares nothing.
+
+    Format errors raise ValueError: a wrong field count, an unknown kind, an
+    empty id or topic, a word on a row that is not an accident or none on
+    one that is, `*` anywhere but the id of an en-* row, a duplicate key.
+    """
+    rows: list[Row] = []
+    if not os.path.exists(path):
+        return rows
+    header = False
+    seen: dict[tuple[str, str, str, str, str], int] = {}
+    with open(path, encoding="utf-8") as stream:
+        for number, raw in enumerate(stream, 1):
+            body = raw.rstrip("\n")
+            if not body.strip():
+                continue
+            if body.lstrip().startswith("#"):
+                named = tuple(p.strip() for p in body.lstrip().lstrip("#").split("\t"))
+                if named == COLUMNS:
+                    header = True
+                continue
+            parts = [p.strip() for p in body.split("\t")]
+            if len(parts) != len(COLUMNS):
+                raise ValueError(f"{path}:{number}: need " + "<TAB>".join(COLUMNS))
+            row = Row(*parts, line=number)
+            if row.kind not in KINDS:
+                raise ValueError(f"{path}:{number}: kind must be " + ", ".join(KINDS))
+            if not row.id or not row.topic:
+                raise ValueError(f"{path}:{number}: id and topic are required")
+            if (row.kind == ACCIDENT) != bool(row.word):
+                raise ValueError(f"{path}:{number}: word is required on an "
+                                 "accident row and only there")
+            if ANY in (row.topic, row.word, row.dialogue) or (
+                    row.id == ANY and row.kind not in EN_KINDS):
+                raise ValueError(f"{path}:{number}: `*` only as the id of an "
+                                 "en-accident or en-drop row")
+            key = row.key()
+            if key in seen:
+                raise ValueError(f"{path}:{number}: duplicate row, already at "
+                                 f"line {seen[key]}")
+            seen[key] = number
+            rows.append(row)
+    if not header:
+        raise ValueError(f"{path}: no `# " + "<TAB>".join(COLUMNS) + "` header line")
+    return rows
+
+
+def sort_key(row: Row) -> tuple[int, str, str, str, str]:
+    return (KINDS.index(row.kind), row.topic.lower(), row.word.lower(),
+            row.id.lower(), row.dialogue.lower())
+
+
+def write_map(path: str, rows: Iterable[Row]) -> None:
+    ordered = sorted(rows, key=sort_key)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(HEADER)
+        f.write("# " + "\t".join(COLUMNS) + "\n")
+        for row in ordered:
+            f.write("\t".join(row.fields()) + "\n")
+    os.replace(tmp, path)
+
+
+class Manifest:
+    """The rows, indexed the way a line looks them up."""
+
+    def __init__(self, rows: list[Row]) -> None:
+        self.rows = rows
+        self.by_id: dict[str, list[Row]] = {}
+        self.en_rules: dict[str, Row] = {}   # English topic (lower) -> `*` row
+        for row in rows:
+            if row.id == ANY:
+                self.en_rules[row.topic.lower()] = row
+            else:
+                self.by_id.setdefault(row.id.lower(), []).append(row)
+        self.used: set[int] = set()          # id() of the rows something used
+
+    def for_line(self, iid: str, topic: str, sibling: str = "") -> list[Row]:
+        """The rows that apply to one line: its own, and its sibling's when it
+        is a speaker-sex copy (TOOLING 276). A row with a `dialogue` applies
+        only to the line of that topic (a reused INFO id)."""
+        out: list[Row] = []
+        for key in (iid.lower(), sibling.lower()):
+            if not key:
+                continue
+            for row in self.by_id.get(key, ()):
+                if not row.dialogue or row.dialogue.lower() == topic.lower():
+                    out.append(row)
+        return out
+
+    def use(self, row: Row) -> None:
+        self.used.add(id(row))
+
+    def stale(self) -> list[Row]:
+        return [row for row in self.rows if id(row) not in self.used]
+
+
+# --- the tree, through topic_graph's engine model -------------------------------
+
+@dataclass
+class View:
+    """One spoken Spanish line (one plugin copy) and what links in it."""
+    line: topic_graph.Line
+    dialogue: str                   # the line's topic, only for a reused id
+    sibling: str                    # the Male original's id, for a sex copy
+    en_text: str | None             # the aligned English, None if unaligned
+    es_links: dict[str, set[str]]   # Spanish topic (lower) -> matched words
+    en_ref: set[str] = field(default_factory=set)   # English whole-word links
+    en_all: set[str] = field(default_factory=set)   # every English link
+
+    @property
+    def where(self) -> str:
+        return self.line.id + ("@" + self.dialogue if self.dialogue else "")
+
+
+@dataclass
+class Tree:
+    english: topic_graph.Side
+    spanish: topic_graph.Side
+    lines: list[topic_graph.Line]
+    views: list[View]
+    en_of: dict[str, list[str]]     # Spanish topic (lower) -> English names
+    es_of: dict[str, list[str]]     # English topic (lower) -> Spanish ids
+    en_topics: list[align.Topic]
+    es_topics: list[align.Topic]
+    dead: set[int]
+
+    def paired(self, topic_es: str) -> set[str]:
+        """The English topics (lower) one Spanish topic translates."""
+        return {n.lower() for n in self.en_of.get(topic_es, [topic_es])}
+
+
+def word_at(text: str, beg: int, end: int) -> str:
+    """The lowercased word a match sits in: the match, run on to the end of
+    the word it ends in ("vas", "guardias", "gremio de luchadores")."""
+    stop = end
+    while stop < len(text) and text[stop].isalnum():
+        stop += 1
+    return text[beg:stop].lower()
+
+
+def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
+                  ) -> dict[str, set[str]]:
+    """Spanish topic (lower) -> the words it links through, for one line.
+
+    The set of topics is `Side.link_sets` (keyword walk, longest match,
+    speaker compatibility); the words come from the same resolved matches.
+    A Topic response naming its own topic is not a link (self-echo).
+    """
+    _whole, linked = spanish.link_sets(line.text, line.who)
+    if line.dialogue_type == "Topic":
+        linked.discard(line.topic.lower())
+    out: dict[str, set[str]] = {}
+    if not linked:
+        return out
+    found = protect.resolve_overlaps(protect.trie_matches(line.text, spanish.trie()))
+    for beg, end, phrase in found:
+        if phrase in linked:
+            out.setdefault(phrase, set()).add(word_at(line.text, beg, end))
+    return out
+
+
+def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
+              registry: "Registry | None") -> Tree:
+    structural = registry is None
+    english, en_topics, in_topic = topic_graph.scan_english(en_paths, structural)
+    spanish, lines, es_topics, dead = topic_graph.scan_spanish(src_dirs, structural)
+    en_of = topic_collisions.english_ids(
+        en_paths, es_topics, dead=dead, aligned=aligned, report=False,
+        registry=registry, en_snapshot=(en_topics, in_topic))
+    es_of: dict[str, list[str]] = {}
+    for es_id, en_ids in en_of.items():
+        for en_id in en_ids:
+            es_of.setdefault(en_id.lower(), []).append(es_id)
+    by_key, by_id, copies = topic_graph.read_english_text(aligned)
+
+    topics_of: dict[str, set[str]] = {}
+    for line in lines:
+        topics_of.setdefault(line.id.lower(), set()).add(line.topic.lower())
+    reused = {i for i, t in topics_of.items() if len(t) > 1}
+
+    tree = Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics,
+                dead)
+    for line in lines:
+        if not line.text:
+            continue
+        raw = by_key.get((line.id.lower(), line.topic.lower()))
+        if raw is None:
+            raw = by_id.get(line.id.lower())
+        en_text = topic_graph.unescape(raw) if raw else None
+        sibling = line.copy_of if line.id.lower() in copies else ""
+        view = View(line, line.topic if line.id.lower() in reused else "",
+                    sibling, en_text, spanish_links(line, spanish))
+        if en_text:
+            view.en_ref, view.en_all = english.link_sets(en_text, line.who)
+            if line.dialogue_type == "Topic":
+                own = tree.paired(line.topic.lower())
+                view.en_ref -= own
+                view.en_all -= own
+        tree.views.append(view)
+    return tree
+
+
+# --- check ------------------------------------------------------------------
+
+PROBLEMS = ("unreachable", "undeclared", "new-accident", "not-carried",
+            "unnoted", "stale")
+REPORT_COLUMNS = ("problem", "id", "dialogue", "topic", "word", "detail",
+                  "speaker", "en", "es")
+
+
+@dataclass
+class Problem:
+    problem: str
+    view: View | None
+    topic: str
+    word: str
+    detail: str
+    row: Row | None = None
+
+    def message(self) -> str:
+        if self.problem == "stale" and self.row is not None:
+            return (f"linkmap: stale links.tsv:{self.row.line} {self.row.shown()}"
+                    + (f" -- {self.row.note}" if self.row.note else ""))
+        where = self.view.where if self.view else ""
+        word = f' "{self.word}"' if self.word else ""
+        return f"linkmap: {self.problem} {where} {self.topic}{word} -- {self.detail}"
+
+    def fields(self) -> list[str]:
+        if self.view is None:
+            row = self.row
+            assert row is not None
+            return [self.problem, row.id, row.dialogue, row.topic, row.word,
+                    f"links.tsv:{row.line} {row.kind}"
+                    + (f" -- {row.note}" if row.note else ""), "", "", ""]
+        line = self.view.line
+        return [self.problem, line.id, self.view.dialogue, self.topic, self.word,
+                self.detail, line.shown, align.esc(self.view.en_text or ""),
+                align.esc(line.text)]
+
+
+def why_unreachable(tree: Tree, view: View, topic: str) -> str:
+    """Which of the engine's three conditions a declared link fails."""
+    spanish = tree.spanish
+    line = view.line
+    if topic not in spanish.names:
+        return "not a live Spanish topic id"
+    if line.dialogue_type == "Topic" and topic == line.topic.lower():
+        return "the line is a response of this topic (self-echo)"
+    raw = protect.trie_matches(line.text, spanish.trie())
+    mine = [m for m in raw if m[2] == topic]
+    if not mine:
+        return "the keyword walk does not find it in the text"
+    kept = protect.resolve_overlaps(raw)
+    if not any(m[2] == topic for m in kept):
+        beg, end, _ = mine[0]
+        over = [m[2] for m in kept if m[0] < end and m[1] > beg]
+        name = spanish.names.get(over[0], over[0]) if over else "?"
+        return f'overshadowed by the longer topic "{name}"'
+    return "the speaker has no response on this topic"
+
+
+def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
+    problems: list[Problem] = []
+    names_es = tree.spanish.names
+    names_en = tree.english.names
+    for view in tree.views:
+        line = view.line
+        rows = manifest.for_line(line.id, line.topic, view.sibling)
+        intent: dict[str, Row] = {}
+        accidents: dict[tuple[str, str], Row] = {}
+        english_rows: dict[str, Row] = {}
+        for row in rows:
+            if row.kind == LINK:
+                intent.setdefault(row.topic.lower(), row)
+            elif row.kind == ACCIDENT:
+                accidents.setdefault((row.topic.lower(), row.word.lower()), row)
+            else:
+                english_rows.setdefault(row.topic.lower(), row)
+
+        # 1. every intentional link is reachable
+        for topic, row in intent.items():
+            manifest.use(row)
+            if topic not in view.es_links:
+                problems.append(Problem("unreachable", view, row.topic, "",
+                                        why_unreachable(tree, view, topic)))
+            elif (view.en_text is not None and not row.note
+                  and not (tree.paired(topic) & view.en_all)):
+                problems.append(Problem(
+                    "unnoted", view, row.topic, "",
+                    "an intentional link the English line does not make needs a note"))
+
+        # 2 and 3. no undeclared link; every accident known by its word
+        for topic, words in sorted(view.es_links.items()):
+            if topic in intent:
+                continue
+            for word in sorted(words):
+                row = accidents.get((topic, word))
+                if row is not None:
+                    manifest.use(row)
+                    continue
+                known = sorted(w for t, w in accidents if t == topic)
+                shown = names_es.get(topic, topic)
+                if known:
+                    problems.append(Problem(
+                        "new-accident", view, shown, word,
+                        "accepted words: " + ", ".join(f'"{w}"' for w in known)))
+                else:
+                    problems.append(Problem(
+                        "undeclared", view, shown, word,
+                        "declare it as a link or an accident"))
+
+        # 5. intent against the English
+        if view.en_text is None:
+            continue
+        for en_topic in sorted(view.en_ref):
+            partners = [t for t in intent if en_topic in tree.paired(t)]
+            if partners:
+                continue
+            row = english_rows.get(en_topic) or manifest.en_rules.get(en_topic)
+            if row is not None:
+                manifest.use(row)
+                if not row.note:
+                    problems.append(Problem(
+                        "unnoted", view, row.topic, "",
+                        f"an {row.kind} row needs a note"))
+                continue
+            spanish_ids = tree.es_of.get(en_topic, [])
+            shown_es = "; ".join(names_es.get(t, t) for t in spanish_ids) or "(none)"
+            linked = [t for t in spanish_ids if t in view.es_links]
+            state = ("the Spanish links it but declares it an accident"
+                     if linked else "the Spanish does not link it")
+            problems.append(Problem(
+                "not-carried", view, names_en.get(en_topic, en_topic), "",
+                f"English link; Spanish {shown_es}: {state}"))
+
+    # en rows whose English topic the line still links but the Spanish now
+    # carries are unused, hence stale, like any row that excuses nothing.
+    for row in manifest.stale():
+        problems.append(Problem("stale", None, row.topic, row.word, "", row))
+    return problems
+
+
+def run_check(aligned: str, src_dirs: list[str], en_paths: list[str],
+              map_path: str, out: str, registry: "Registry | None"
+              ) -> tuple[list[Problem], Tree, Manifest]:
+    manifest = Manifest(read_map(map_path))
+    tree = load_tree(aligned, src_dirs, en_paths, registry)
+    found = check_views(tree, manifest)
+    unique: list[Problem] = []
+    seen: set[str] = set()
+    for p in found:
+        msg = p.message()
+        if msg in seen:
+            continue  # the same record in another plugin copy
+        seen.add(msg)
+        unique.append(p)
+    unique.sort(key=lambda p: (PROBLEMS.index(p.problem), p.topic.lower(),
+                               p.view.where if p.view else "", p.word))
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\t".join(REPORT_COLUMNS) + "\n")
+        for p in unique:
+            f.write("\t".join(p.fields()) + "\n")
+    return unique, tree, manifest
+
+
+# --- seed -------------------------------------------------------------------
+
+@dataclass
+class SeedStats:
+    views_with_links: int = 0
+    lines_with_links: int = 0
+    ok_mapped: int = 0
+    ok_rows: int = 0
+    keep_mapped: int = 0
+    keep_rows: int = 0
+    kept_notes: int = 0
+    rows: dict[str, int] = field(default_factory=dict)
+    noted: dict[str, int] = field(default_factory=dict)
+    unaligned_views: int = 0
+
+
+# An accepted stray whose note says the Spanish links the line's own concept
+# ("keeps: same concept, ...") is an intentional link the English lacks.
+SAME_CONCEPT = re.compile(r"\bsame concept\b", re.I)
+
+
+def en_kind(note: str) -> str:
+    """en-accident when a keep note calls the English link an accident."""
+    return EN_ACCIDENT if "accident" in note.lower() else EN_DROP
+
+
+def seed(tree: Tree, existing: list[Row], ok: keeps.Keeps, keep: keeps.Keeps
+         ) -> tuple[list[Row], SeedStats]:
+    """The manifest the current tree declares, keeping written notes and
+    earlier classifications of links that still exist."""
+    old = Manifest(existing)
+    stats = SeedStats(ok_rows=len(ok), keep_rows=len(keep))
+    out: dict[tuple[str, str, str, str, str], Row] = {}
+    ok_used: set[keeps.Key] = set()
+    keep_used: set[keeps.Key] = set()
+    names_es = tree.spanish.names
+    names_en = tree.english.names
+
+    def put(row: Row) -> None:
+        key = row.key()
+        have = out.get(key)
+        if have is None:
+            out[key] = row
+        elif not have.note and row.note:
+            have.note = row.note
+
+    def noted(prior: Row | None, *fallback: str) -> str:
+        if prior is not None and prior.note:
+            stats.kept_notes += 1
+            return prior.note
+        return next((n for n in fallback if n), "")
+
+    def exception(table: keeps.Keeps, topic: str, view: View,
+                  used: set[keeps.Key]) -> tuple[str, bool]:
+        """(note, is a `*` rule) of the keep row excusing this finding."""
+        for iid in (view.line.id, view.sibling):
+            if not iid:
+                continue
+            key = table.match((topic.lower(), iid.lower()))
+            if key is not None:
+                used.add(key)
+                return table.note(key), key[1] == ANY
+        return "", False
+
+    # Originals first, so a speaker-sex copy can lean on its sibling's rows.
+    views = sorted(tree.views, key=lambda v: bool(v.sibling))
+    lines_with_links: set[tuple[str, str]] = set()
+    for view in views:
+        line = view.line
+        if view.en_text is None:
+            stats.unaligned_views += 1
+        prior = old.for_line(line.id, line.topic, view.sibling)
+        prior_link = {r.topic.lower(): r for r in prior if r.kind == LINK}
+        prior_acc = {(r.topic.lower(), r.word.lower()): r for r in prior
+                     if r.kind == ACCIDENT}
+        prior_en = {r.topic.lower(): r for r in prior if r.kind in EN_KINDS}
+        sibling_keys: set[tuple[str, str, str, str]] = set()
+        if view.sibling:
+            sibling_keys = {(k[0], k[2], k[3], k[4]) for k in out
+                            if k[1] == view.sibling.lower()}
+
+        def emit(kind: str, topic: str, word: str, note: str) -> None:
+            side = "en" if kind in EN_KINDS else "es"
+            if (side, view.dialogue.lower(), topic.lower(), word.lower()) in sibling_keys:
+                return
+            put(Row(kind, line.id, view.dialogue, topic, word, note))
+
+        if view.es_links:
+            stats.views_with_links += 1
+            lines_with_links.add((line.id.lower(), view.dialogue.lower()))
+        intent: set[str] = set()
+        for topic, words in view.es_links.items():
+            shown = names_es.get(topic, topic)
+            had_acc = any(t == topic for t, _w in prior_acc)
+            ok_note, _rule = exception(ok, shown, view, ok_used)
+            if topic in prior_link:
+                intentional = True
+            elif had_acc:
+                intentional = False
+            else:
+                # The English links the same topic here (as a whole word or
+                # a prefix: "overdue payments" for "pago atrasado"), or the
+                # owner accepted the stray as the line's own concept.
+                intentional = bool(
+                    (view.en_text is not None and tree.paired(topic) & view.en_all)
+                    or SAME_CONCEPT.search(ok_note))
+            if intentional:
+                intent.add(topic)
+                emit(LINK, shown, "", noted(prior_link.get(topic),
+                                            ok_note if SAME_CONCEPT.search(ok_note) else ""))
+                continue
+            for word in sorted(words):
+                emit(ACCIDENT, shown, word,
+                     noted(prior_acc.get((topic, word)), ok_note))
+        if view.en_text is None:
+            continue
+        for en_topic in view.en_ref:
+            if any(en_topic in tree.paired(t) for t in intent):
+                continue
+            shown = names_en.get(en_topic, en_topic)
+            before = prior_en.get(en_topic) or old.en_rules.get(en_topic)
+            if before is not None:
+                if before.id == ANY:
+                    old.use(before)
+                    put(Row(before.kind, ANY, "", before.topic, "", before.note))
+                    stats.kept_notes += 1 if before.note else 0
+                else:
+                    emit(before.kind, shown, "", noted(before))
+                continue
+            note, rule = exception(keep, shown, view, keep_used)
+            if rule:
+                put(Row(en_kind(note), ANY, "", shown, "", note))
+            else:
+                emit(en_kind(note) if note else EN_DROP, shown, "", note)
+    stats.lines_with_links = len(lines_with_links)
+    stats.ok_mapped = len(ok_used)
+    stats.keep_mapped = len(keep_used)
+    rows = list(out.values())
+    for row in rows:
+        stats.rows[row.kind] = stats.rows.get(row.kind, 0) + 1
+        if row.note:
+            stats.noted[row.kind] = stats.noted.get(row.kind, 0) + 1
+    return rows, stats
+
+
+# --- learnable --------------------------------------------------------------
+
+ADDTOPIC = re.compile(r'\baddtopic\b[\s,]*(?:"([^"]*)"|([^\s;"]+))', re.I)
+
+
+def addtopic_args(script: str) -> list[str]:
+    """The topic ids an MWScript text passes to AddTopic, comments stripped."""
+    out: list[str] = []
+    for raw in script.splitlines():
+        text = raw.split(";", 1)[0]
+        for m in ADDTOPIC.finditer(text):
+            name = (m.group(1) if m.group(1) is not None else m.group(2)).strip()
+            if name:
+                out.append(name)
+    return out
+
+
+def dialogue_scripts(paths: list[str]) -> tuple[
+        dict[tuple[str, str], list[str]], set[tuple[str, str]], set[str]]:
+    """({(topic, info id) lower: AddTopic args} of live infos, every (topic,
+    info id) the files carry deleted or not, the topics they delete)."""
+    live: dict[tuple[str, str], list[str]] = {}
+    carried: set[tuple[str, str]] = set()
+    deleted: set[str] = set()
+    for records in align.json_files(paths):
+        current = ""
+        dead = False
+        for rec in records:
+            t = rec.get("type")
+            if t == "Dialogue":
+                current = str(rec.get("id") or "").lower()
+                dead = align.deleted(rec)
+                if dead:
+                    deleted.add(current)
+            elif t == "DialogueInfo":
+                key = (current, str(rec.get("id") or "").lower())
+                carried.add(key)
+                if dead or align.deleted(rec):
+                    continue
+                args = addtopic_args(str(rec.get("script_text") or ""))
+                if args:
+                    live.setdefault(key, []).extend(args)
+    return live, carried, deleted
+
+
+def script_records(paths: list[str]) -> dict[str, list[str]]:
+    """{Script id (lower): AddTopic args} over the files' live Script records."""
+    out: dict[str, list[str]] = {}
+    for records in align.json_files(paths):
+        for rec in records:
+            if rec.get("type") == "Script" and not align.deleted(rec):
+                out[str(rec.get("id") or "").lower()] = addtopic_args(
+                    str(rec.get("text") or ""))
+    return out
+
+
+def english_lines(en_paths: list[str]) -> Iterator[topic_graph.Line]:
+    """Every spoken English line, as topic_graph.Line."""
+    for records in align.json_files(en_paths):
+        current: str | None = None
+        kind = ""
+        for rec in records:
+            t = rec.get("type")
+            if t == "Dialogue":
+                current = str(rec.get("id") or "")
+                kind = str(rec.get("dialogue_type") or "")
+                if align.deleted(rec):
+                    current = None
+            elif (t == "DialogueInfo" and current is not None
+                  and kind in topic_collisions.LINE_TYPES
+                  and not align.deleted(rec) and rec.get("text")):
+                yield topic_graph.Line(rec, current)
+
+
+LEARN_STATUSES = ("ok", "accident-only", "unpaired", "lost", "dead-addtopic")
+LEARN_FAILS = ("unpaired", "lost", "dead-addtopic")
+LEARN_COLUMNS = ("status", "topic_en", "topic_es", "en_lines", "en_addtopic",
+                 "es_lines", "es_declared", "es_addtopic")
+
+
+@dataclass
+class Learn:
+    status: str
+    topic_en: str
+    topic_es: list[str]
+    en_lines: int
+    en_addtopic: int
+    es_lines: int
+    es_declared: int
+    es_addtopic: int
+
+    def fields(self) -> list[str]:
+        return [self.status, self.topic_en, "; ".join(self.topic_es),
+                str(self.en_lines), str(self.en_addtopic), str(self.es_lines),
+                str(self.es_declared), str(self.es_addtopic)]
+
+    def message(self) -> str:
+        if self.status == "dead-addtopic":
+            return (f'linkmap-learnable: dead-addtopic "{self.topic_en}" in '
+                    f"{self.topic_es[0]} -- no live Spanish topic has this id")
+        es = "; ".join(self.topic_es) or "(none)"
+        return (f"linkmap-learnable: {self.status} {self.topic_en} -> {es} "
+                f"(English: {self.en_lines} lines, {self.en_addtopic} AddTopic; "
+                f"Spanish: {self.es_lines} lines, {self.es_declared} declared, "
+                f"{self.es_addtopic} AddTopic)")
+
+
+def script_files(src_dirs: list[str]) -> list[str]:
+    return sorted(p for d in src_dirs for p in glob.glob(os.path.join(d, "*_Script.json")))
+
+
+def learnable(tree: Tree, en_paths: list[str], src_dirs: list[str],
+              manifest: Manifest) -> list[Learn]:
+    """Per English topic the English makes learnable, the Spanish answer.
+
+    English learn paths: an English spoken line whose engine walk links the
+    topic for its own speaker (not a self-echo), or an AddTopic naming it in
+    an English Script record or a live info's result script. Spanish learn
+    paths: the same over the Spanish tree, where the scripts are the built
+    game's -- a Spanish record, else the English master's record it does not
+    override -- so an English AddTopic naming a renamed id counts for nothing.
+    """
+    english, spanish = tree.english, tree.spanish
+    en_lines: dict[str, int] = {}
+    for line in english_lines(en_paths):
+        _w, linked = english.link_sets(line.text, line.who)
+        if line.dialogue_type == "Topic":
+            linked.discard(line.topic.lower())
+        for topic in linked:
+            en_lines[topic] = en_lines.get(topic, 0) + 1
+
+    es_lines: dict[str, int] = {}
+    es_declared: dict[str, int] = {}
+    for view in tree.views:
+        declared = {r.topic.lower() for r in manifest.for_line(
+            view.line.id, view.line.topic, view.sibling) if r.kind == LINK}
+        for topic in view.es_links:
+            es_lines[topic] = es_lines.get(topic, 0) + 1
+            if topic in declared:
+                es_declared[topic] = es_declared.get(topic, 0) + 1
+
+    en_info, _en_carried, _en_deleted = dialogue_scripts(en_paths)
+    es_info, es_carried, es_deleted = dialogue_scripts(
+        topic_graph.spanish_dialogue_files(src_dirs))
+    en_scripts = script_records(en_paths)
+    es_scripts = script_records(script_files(src_dirs))
+
+    def count(into: dict[str, int], names: Iterable[str]) -> None:
+        for name in names:
+            into[name.lower()] = into.get(name.lower(), 0) + 1
+
+    en_add: dict[str, int] = {}
+    for args in en_info.values():
+        count(en_add, args)
+    for args in en_scripts.values():
+        count(en_add, args)
+    # The built game's scripts: a Spanish record, else the English master's
+    # record the plugin leaves live. Each AddTopic is kept with its source so
+    # one naming no live Spanish topic can be reported.
+    es_sources: list[tuple[str, list[str]]] = []
+    for (topic, iid), args in es_info.items():
+        es_sources.append((f"DialogueInfo {iid} ({topic})", args))
+    for (topic, iid), args in en_info.items():
+        if (topic, iid) not in es_carried and topic not in es_deleted:
+            es_sources.append((f"English DialogueInfo {iid} ({topic})", args))
+    for sid, args in es_scripts.items():
+        es_sources.append((f"Script {sid}", args))
+    for sid, args in en_scripts.items():
+        if sid not in es_scripts:
+            es_sources.append((f"English Script {sid}", args))
+    es_add: dict[str, int] = {}
+    dead: list[tuple[str, str]] = []
+    for source, args in es_sources:
+        count(es_add, args)
+        dead.extend((source, a) for a in args if a.lower() not in spanish.names)
+
+    out: list[Learn] = []
+    for en_topic, shown in sorted(english.names.items(), key=lambda kv: kv[0]):
+        n_lines, n_add = en_lines.get(en_topic, 0), en_add.get(en_topic, 0)
+        if not n_lines and not n_add:
+            continue
+        partners = [t for t in tree.es_of.get(en_topic, []) if t in spanish.names]
+        s_lines = sum(es_lines.get(t, 0) for t in partners)
+        s_decl = sum(es_declared.get(t, 0) for t in partners)
+        s_add = sum(es_add.get(t, 0) for t in partners)
+        if not partners:
+            status = "unpaired"
+        elif not s_lines and not s_add:
+            status = "lost"
+        elif not s_add and not s_decl:
+            status = "accident-only"   # only through links no row calls intentional
+        else:
+            status = "ok"
+        out.append(Learn(status, shown, [spanish.names[t] for t in partners],
+                         n_lines, n_add, s_lines, s_decl, s_add))
+    for source, arg in sorted(set(dead)):
+        out.append(Learn("dead-addtopic", arg, [source], 0, 0, 0, 0, 0))
+    return out
+
+
+# --- command line -------------------------------------------------------------
+
+def default_src() -> list[str]:
+    return sorted(glob.glob(os.path.join(HERE, "src", "*", "")))
+
+
+def main(argv: list[str]) -> int:
+    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    p.add_argument("command", choices=("seed", "check", "learnable"))
+    p.add_argument("--map", default=DEF_MAP, help="the manifest (links.tsv)")
+    p.add_argument("--aligned", default=DEF_ALIGNED)
+    p.add_argument("--src", nargs="+", default=None, help="Spanish plugin dirs")
+    p.add_argument("--en", nargs="+", default=DEF_EN, help="English master JSON")
+    p.add_argument("--ok", default=DEF_OK, help="seed: topic-collisions-ok.tsv")
+    p.add_argument("--keep", default=DEF_KEEP, help="seed: topic-graph-keep.tsv")
+    p.add_argument("--out", default=None, help="TSV report")
+    args = p.parse_args(argv)
+    src = args.src or default_src()
+    registry = align.read_topics()
+
+    if args.command == "seed":
+        existing = read_map(args.map)
+        tree = load_tree(args.aligned, src, args.en, registry)
+        ok = topic_graph.read_exceptions(args.ok, topic_graph.OK_COLUMNS)
+        keep = topic_graph.read_exceptions(args.keep, topic_graph.KEEP_COLUMNS)
+        rows, stats = seed(tree, existing, ok, keep)
+        write_map(args.map, rows)
+        kinds = ", ".join(f"{stats.rows.get(k, 0)} {k} ({stats.noted.get(k, 0)} noted)"
+                          for k in KINDS)
+        print(f"linkmap seed: {stats.lines_with_links} lines with links "
+              f"({stats.views_with_links} plugin copies, {stats.unaligned_views} "
+              f"copies without English); {kinds}; "
+              f"{stats.ok_mapped}/{stats.ok_rows} topic-collisions-ok rows and "
+              f"{stats.keep_mapped}/{stats.keep_rows} topic-graph-keep rows mapped; "
+              f"{stats.kept_notes} notes kept -> {args.map}", file=sys.stderr)
+        return 0
+
+    if args.command == "check":
+        out = args.out or os.path.join(DEF_TMP, "check.tsv")
+        problems, _tree, manifest = run_check(args.aligned, src, args.en,
+                                              args.map, out, registry)
+        for prob in problems:
+            print(prob.message())
+        counts = {k: sum(1 for x in problems if x.problem == k) for k in PROBLEMS}
+        print("linkmap: " + ", ".join(f"{n} {k}" for k, n in counts.items())
+              + f" ({len(manifest.rows)} rows) -> {out}", file=sys.stderr)
+        return 1 if problems else 0
+
+    out = args.out or os.path.join(DEF_TMP, "learnable.tsv")
+    manifest = Manifest(read_map(args.map))
+    tree = load_tree(args.aligned, src, args.en, registry)
+    result = learnable(tree, args.en, src, manifest)
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\t".join(LEARN_COLUMNS) + "\n")
+        for item in result:
+            f.write("\t".join(item.fields()) + "\n")
+    for item in result:
+        if item.status != "ok":
+            print(item.message())
+    counts: dict[str, int] = {}
+    for item in result:
+        counts[item.status] = counts.get(item.status, 0) + 1
+    topics = sum(1 for item in result if item.status in LEARN_STATUSES[:4])
+    print("linkmap-learnable: " + ", ".join(f"{counts.get(k, 0)} {k}"
+                                            for k in LEARN_STATUSES)
+          + f" ({topics} English-learnable topics) -> {out}", file=sys.stderr)
+    return 1 if any(counts.get(k, 0) for k in LEARN_FAILS) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
