@@ -715,7 +715,8 @@ English changes.
   N"; DECISIONS 294(1), 289(3)). Series forms: kinship words lower case
   ("la tía Ulliah", "el tío Triffith"); "la Canción" with the capital
   (the motif), "la Canción Venenosa de Morrowind" as its full name
-  (vol. VII); "Serjo" before a name, "serjo" as a vocative; "legado" for
+  (vol. VII); "Serjo" before a name, "serjo" and "kena" as
+  vocatives ("Disculpe, kena", DECISIONS 299(2)); "legado" for
   the ring Edebah calls Tay's "inheritance" (vols. III-V; "me había
   robado mi legado"); "iniciado veterano" for "senior initiate";
   "vivienda" for tenement; "blasón" for crest; "esfera de vidrio" for
