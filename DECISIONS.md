@@ -3318,3 +3318,69 @@ ni origen" (a second wording of a quoted line).
 
 Consequences: STATUS B12; the addendum's "Series set by run B12". No
 later run is affected: neither pair has another copy.
+
+## 303. Books run 13: the Poison Song title line and series, book paragraphs that repeat dialogue, "Nocturna", "Berry" (2026-09-28)
+
+Context: run B13 (plan units 289-312) put the seven Poison Song volumes
+through parallel chunks. The English heading of each is "The Poison
+Song<BR>Book N" and its name "Poison Song N"; the Spanish names are
+"Canción venenosa I" .. "VII", but every title line said "La canción
+venenosa / Libro N". The vol. I verifier dropped the article; the vol. III
+and V verifiers disputed the writers' "La" (DECISIONS 294(4) against
+294(1) and 289(3)). The parallel texts also rendered Edebah's
+"inheritance" (the Dagoth ring) as "legado" in vols. III-IV and "herencia"
+in vol. V, and "senior initiate" two ways. bk_ordolegionis opens with the
+English of a reviewed Legión Imperial topic line, and bk_redbook426
+shares an intro sentence with bk_BrownBook426; both writers had worded
+them anew. bk_onoblivion wrote "Nocturna" (the B07 series rule), while
+bk_BookOfDaedra (B05) and bk_Yagrum's_Book still said "Nocturnal".
+bk_realbarenziah2 kept Barenziah's alias "Berry", which the keep-listed
+bk_RealBarenziah1 rendered "Churri".
+
+Decision: (1) The orchestrator ruled that the Poison Song heading is the
+same title as the name in another shape (the article and the volume
+word), so the name's words win, split over the heading's two lines:
+"Canción venenosa<BR>Libro N" in all seven volumes (DECISIONS 294(1),
+289(3); 294(4) is for a heading that is a different title). (2) The
+volumes share their series forms: kinship words lower case ("la tía
+Ulliah", "el tío Triffith"); "la Canción" with the capital as the motif,
+"la Canción Venenosa de Morrowind" as its full name; "Serjo" before a
+name, as the 18 uses outside the series, and "serjo" and "kena" as
+vocatives (DECISIONS 299(2); vol. II "Disculpe, kena"); "legado" for
+the ring in vols. III, IV and V ("me había robado mi legado", one object
+in the English); "iniciado veterano"; "la señal de Retorno" (the spell
+name); "cenagal" (DECISIONS 297); "blasón" for crest; "esfera de vidrio"
+for glass, "orbe/esfera de cristal" for crystal, as the English. (3) A
+book sentence with the English of a reviewed dialogue line takes that
+line's Spanish: bk_provinces_of_tamriel (the province topic lines) and
+bk_ordolegionis ("La Legión Imperial, el ejército más disciplinado y
+eficaz de la historia, se encarga de preservar la paz y de hacer
+respetar la ley en el Imperio.", 1620192062361913125). Two books that
+share English share Spanish: bk_redbook426 takes bk_BrownBook426's
+"...y de las resoluciones que tomó el consejo." (4) "Nocturnal" is
+"Nocturna" in every book: bk_onoblivion, and by hand bk_BookOfDaedra and
+bk_Yagrum's_Book. bk_onoblivion also keeps "Puerto-Helado" for
+Coldharbour (BookSkill_Restoration4) and "Sombra de la Luna". (5)
+"Berry" stays in English in both Real Barenziah volumes that use it
+(bk_realbarenziah2; bk_RealBarenziah1 by hand, 4 "Churri" and one "dijo
+Barenziah" where the English says Berry), as Straw and Darkmoor
+(DECISIONS 289(2)). (6) "ulmaria" and the drawled "úl" of
+"úl-ti-ma-men-te" (vol. I, "late-ly") go to spell-allow.
+
+Rejected: "La canción venenosa" as the title line (the English article
+carried into a Spanish title, as "Una breve historia", DECISIONS 291(2));
+the name "Canción venenosa N" on one line (it breaks the heading's line
+count, which the apply guards); "herencia" in vol. V beside "legado" in
+III-IV (two words for the one ring); "iniciado de último año" (a
+final-year student, not a senior rank); the dialogue twins' Spanish left
+aside for a new book wording; "Churri" (peninsular slang, not a name);
+plain "últimamente" for the drawl (it drops the English's spelled-out
+voice).
+
+Consequences: STATUS B13; the addendum's "Series set by run B13" and its
+"Later runs": bk_yellowbook426 (346, B15) "por la gracia de Almsivi"
+lower case and the yearbook layout; bk_Artifacts_Tamriel (558, B24)
+"Nocturna"; bk_truenatureoforcs (333, B14) takes bk_BookOfDaedra's
+current Malacath wording. The Hammerfell topic lines keep "los guardia
+rojo" (the topic link "guardia rojo"); the book says "los guardias
+rojos".
