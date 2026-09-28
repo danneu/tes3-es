@@ -485,6 +485,46 @@ English changes.
   "Gran Bretonia" for the book's "Greater Bretony" (the dialogue's
   "Betony" keeps "Gran Betania").
 
+### Series set by run B14 (draft DECISIONS 304)
+
+- **"la Sociedad Imperial"** (Rolard Nordssen's "the Imperial Society",
+  "the Society") keeps its capitals: a named learned body
+  (tables/proper-nouns.tsv phrase row). The dialogue's "sociedad
+  imperial" (1805, 3167) is a common noun and stays lower case.
+- **A book that quotes another reviewed book** takes its wording and
+  capitals and changes only what its own English drops:
+  bk_truenatureoforcs "cuyo dominio es el amparo de los despreciados y
+  los marginados, el Juramento Solemne y la Maldición Sangrienta" (no
+  "guardián de", as the English has no "keeper of"), as
+  bk_BookOfDaedra. "Old Knocker" is "el Viejo Noqueador"
+  (bk_fivesongsofkingwulfharth, bk_varietiesoffaithintheempire). The
+  title line keeps "La verdadera naturaleza de los orcos" against the
+  31-character name (DECISIONS 214).
+- **The stronghold deeds** (bk_stronghold_c_hlaalu,
+  bk_stronghold_ld_hlaalu) extend the DECISIONS 299 formula: "Su
+  Excelencia, el duque de Vvardenfell" for "His Grace", "En fe de lo
+  cual firmo al pie" for "Witness my hand below", "Sello de la parte
+  compradora" where the buyer is the player (unmarked, DECISIONS
+  265(1)), "Sello del vasallo" (masculine generic, 243: no natural
+  unmarked form), "nulo y sin efecto", "hombres de armas y servidores".
+- **A misspelt NPC name in a book's English** takes the NPC record's
+  name: "Muvrulea" (bk_shalitjournal_deal's "Mulvrulea"), "Teruise
+  Girvayne" (bk_seydaneentaxrecord's "Terurise Grivayne").
+- **bk_uleni's_papers** parodies bk_hospitality_papers and takes its
+  legal frame ("Por cuanto", "la muthsera maestra", "lady-maga" beside
+  "lord-mago", "prefecto de hospitalidad", "antedicha ciudad",
+  "Firmado:"); "Lord alta inspectora de posadas" keeps the joke.
+- **Vampires of Vvardenfell**: "Tomo I" / "Tomo II" under the title
+  line "Vampiros de Vvardenfell"; "Clan Berne", "vampiros Aundae",
+  "linaje Quarra" (the faction names), "no-muertos".
+- **Confirmed forms**: "Pasamuros" (the lost spell Passwall, no
+  record); "Su Reverendísima" for "his Reverend Honor"; "gran
+  archiordenanza supremo" for "Lord High Archordinator" (DECISIONS
+  233(3)); "la Orden de los Espadas"; "piedad" in the Redoran triad
+  "deber, seriedad y piedad"; "dulcamara" for Nightshade beside
+  Bloodmoon's "belladona"; "la Falla de Vvardenfell" (Vvardenfell
+  Rift); "Diez Peniques" (Tuen Panai's nickname).
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -609,7 +649,28 @@ flag; the classes are in Part 1. The English settles every item below.
 - Calq rows 295 bk_poisonsong2, 296 bk_poisonsong3, 298 bk_poisonsong5,
   303 bk_provinces_of_tamriel, 306 bk_realbarenziah3.
 
+### Run B14 (rows 313-336), done
+
+- **bk_shalitjournal_deal** (317, B14): "entrometidos" for "meddlesome
+  folk".
+- **bk_sharnslegionsofthedead** (318, B14): bk_legionsofthedead's B11
+  text plus the bracket line.
+- **bk_stronghold_c_hlaalu** (324), **bk_stronghold_ld_hlaalu** (325,
+  B14): the deed formula.
+- **bk_thelostprophecy** (328), **bk_thesevencurses** (329, B14): "abad
+  de Holamayan" lower case; the Lost Prophecy verse as its dialogue quote.
+- **bk_truenatureoforcs** (333, B14): Malacath's line as bk_BookOfDaedra.
+- Calq rows 321 bk_specialfloraoftamriel, 333 bk_truenatureoforcs.
+
 ### Later runs
+
+- **Found in run B14** (series above): **bk_vampiresofvvardenfell2**
+  (337, B15): vol. I's forms ("Tomo II", "Clan Berne", "vampiros
+  Aundae", "linaje Quarra", "no-muertos"). **bk_widowdeed** (342, B15):
+  the stronghold deeds' forms where its English matches them. Seen, not
+  changed: the topic "Las Siete Maldiciones" and the dialogue that cites
+  the book so keep the capitals (the topic id); the book's name is "Las
+  siete maldiciones".
 
 - **Found in run B13** (series above): **bk_yellowbook426** (346, B15):
   "por la gracia de Almsivi" lower case, as bk_redbook426 (not "Gracia");
@@ -618,17 +679,17 @@ flag; the classes are in Part 1. The English settles every item below.
   "Nocturnal"), as bk_Yagrum's_Book. **bk_truenatureoforcs** (333, B14):
   its quote of Malacath takes bk_BookOfDaedra's current wording ("cuyo
   dominio es el amparo de los despreciados y los marginados", "el
-  Juramento Solemne", "la Maldición Sangrienta"); the B05 item below
+  Juramento Solemne", "la Maldición Sangrienta"; done in B14); the B05 item below
   quotes truenatureoforcs's own old text, not bk_BookOfDaedra.
 - **Found in run B11** (series above): **bk_sharnslegionsofthedead**
-  (318, B14): the same English as bk_legionsofthedead plus the line
+  (318, done in B14): the same English as bk_legionsofthedead plus the line
   "[Sharn gra-Muzgob's personal copy.]"; copy bk_legionsofthedead's B11
   text and translate only that line. **bk_stronghold_c_hlaalu** (324),
-  **bk_stronghold_ld_hlaalu** (325, B14) and **bk_widowdeed** (342, B15):
+  **bk_stronghold_ld_hlaalu** (325, done in B14) and **bk_widowdeed** (342, B15):
   the deed formula ("Por la gracia de los ALMSIVI, señores y soberanos de
   todo", "Sepan todos los dunmer por la presente que", "Sello del
   vendedor/comprador"). **bk_thelostprophecy** (328) and
-  **bk_thesevencurses** (329, B14): the Apographa bracket "abad de
+  **bk_thesevencurses** (329, done in B14): the Apographa bracket "abad de
   Holamayan" lower case, as bk_kagrenac'stools.
 - **Found in run B10** (series above): **bk_poisonsong6** (299, done in B13):
   its scathe is already "cenagal" (changed in B10); keep "cenagal de
@@ -648,7 +709,7 @@ flag; the classes are in Part 1. The English settles every item below.
 - **Found in run B05** (series above): **bk_realbarenziah5** (171, done in B08), **bk_realbarenziah2-4**
   (305-307, done in B13): keep Straw and Darkmoor in English. **bk_onoblivion**
   (289, done in B13) "el Padre de los Hombres-bestia" and **bk_truenatureoforcs**
-  (333, B14), which quotes Malacath's line of bk_BookOfDaedra ("el voto
+  (333, done in B14), which quotes Malacath's line of bk_BookOfDaedra ("el voto
   del juramento, y la maldición de la sangre"): both follow
   bk_BookOfDaedra's reviewed wording.
 - **Found in run B04** (series above): **bk_a1_4_sharnsnotes**
@@ -663,9 +724,9 @@ flag; the classes are in Part 1. The English settles every item below.
   **bk_pillowinvoice** (293, done in B13): item lines (brief).
 - **bk_realbarenziah2** (305, done in B13): "les encontró" left by A56 (referents
   unclear; lo/los if direct object); calq passive.
-- **bk_shalitjournal_deal** (317, B14): "lugareños curiosos" for
+- **bk_shalitjournal_deal** (317, done in B14): "lugareños curiosos" for
   "meddlesome folk".
-- **bk_thelostprophecy** (328, B14): "Sino un nacido de Dragón y marcado por
+- **bk_thelostprophecy** (328, done in B14): "Sino un nacido de Dragón y marcado por
   la estrella" stays (descriptive); quoted verbatim by dialogue
   1900326399200225427, so any change goes to both. Calq passive.
 - **bk_varietiesoffaithintheempire** (338, B15): descriptive epithets lower
@@ -716,7 +777,7 @@ flag; the classes are in Part 1. The English settles every item below.
   268 bk_notefromberwen (asumir, done in B12), 289 bk_onoblivion (done in B13), 295 bk_poisonsong2
   (tomar lugar, done in B13), 296 bk_poisonsong3 (done in B13), 298 bk_poisonsong5 (done in B13), 303
   bk_provinces_of_tamriel (done in B13), 306 bk_realbarenziah3 (done in B13), 321
-  bk_specialfloraoftamriel, 333 bk_truenatureoforcs, 337
+  bk_specialfloraoftamriel (done in B14), 333 bk_truenatureoforcs (done in B14), 337
   bk_vampiresofvvardenfell2, 350 axe2 ("Pero tío" is Torik's uncle and
   stays, A38), 351 block2, 353 blunt weapon3, 358 destruction4, 365 hand to
   hand4 (asumir), 366 hand to hand5 (tomar lugar), 378 marksman3 and 380
