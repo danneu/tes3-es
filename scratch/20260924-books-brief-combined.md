@@ -707,6 +707,43 @@ English changes.
   "el sabio Taheritae", "Celarus el Sabio"; the kagouti title line
   "Notas - hábitos de apareamiento kagouti" (label plus the name).
 
+### Series set by run B13 (draft DECISIONS 303)
+
+- **Poison Song** (bk_poisonsong1-7): the title line of every volume is
+  "Canción venenosa" / "Libro N", the name's words (the English heading
+  "The Poison Song / Book N" is the same title as the name "Poison Song
+  N"; DECISIONS 294(1), 289(3)). Series forms: kinship words lower case
+  ("la tía Ulliah", "el tío Triffith"); "la Canción" with the capital
+  (the motif), "la Canción Venenosa de Morrowind" as its full name
+  (vol. VII); "Serjo" before a name, "serjo" as a vocative; "legado" for
+  the ring Edebah calls Tay's "inheritance" (vols. III-V; "me había
+  robado mi legado"); "iniciado veterano" for "senior initiate";
+  "vivienda" for tenement; "blasón" for crest; "esfera de vidrio" for
+  the glass globe, "esfera/orbe de cristal" where the English says
+  crystal; "la señal de Retorno" for "the sign of Recall"; "cenagal"
+  (DECISIONS 297); "Kena Gafrisi" (the English slip "Grafisi" once).
+- **A book paragraph with a reviewed dialogue line's English takes that
+  line's Spanish**: bk_provinces_of_tamriel (the province topic lines),
+  bk_ordolegionis ("La Legión Imperial, el ejército más disciplinado y
+  eficaz de la historia, se encarga de preservar la paz y de hacer
+  respetar la ley en el Imperio.", 1620192062361913125).
+- **The council yearbooks** (bk_redbook426, bk_BrownBook426; later
+  bk_yellowbook426): the shared intro sentence "También da cuenta de los
+  acontecimientos importantes del año y de las resoluciones que tomó el
+  consejo."; "por la gracia de Almsivi" lower case (DECISIONS 299);
+  "provincia de Morrowind", "distrito de Vvardenfell" lower case.
+- **Daedra names**: "Nocturna" (bk_onoblivion; bk_BookOfDaedra and
+  bk_Yagrum's_Book changed by hand); "Puerto-Helado" (Coldharbour, as
+  BookSkill_Restoration4); "Sombra de la Luna"; "el Padre de los Hombres
+  Bestia" (bk_BookOfDaedra).
+- **Berry** (Barenziah's alias) stays in English like Straw, in
+  bk_realbarenziah2 and bk_RealBarenziah1 (by hand; "Churri" dropped).
+- **Confirmed forms**: "Mapa de la Montaña Roja de un Boyante Armiger"
+  (the fuller heading); "Ciudadela X"; "el Numidium, el falso autómata";
+  "Heirographa" as bk_progressoftruth spells it; "Taberna de Vos";
+  "Gran Bretonia" for the book's "Greater Bretony" (the dialogue's
+  "Betony" keeps "Gran Betania").
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -818,8 +855,30 @@ flag; the classes are in Part 1. The English settles every item below.
   lines "Liquen verde", "Cieno".
 - **bk_notefromberwen** (268, B12): calq "asumir que".
 
+### Run B13 (rows 289-312), done
+
+- **bk_pillowinvoice** (293, B13): item line "Almohada".
+- **bk_realbarenziah2** (305, B13): "les encontró" -> "los encontraba";
+  calq passive.
+- **bk_poisonsong6** (299, B13): "cenagal", "cenagal de cenizas".
+- **bk_realbarenziah2-3** (305-306, B13): Straw and Darkmoor in English;
+  bk_realbarenziah4 (307) is keep-listed and already has them.
+- **bk_onoblivion** (289, B13): "el Padre de los Hombres Bestia", as
+  bk_BookOfDaedra; calq.
+- Calq rows 295 bk_poisonsong2, 296 bk_poisonsong3, 298 bk_poisonsong5,
+  303 bk_provinces_of_tamriel, 306 bk_realbarenziah3.
+
 ### Later runs
 
+- **Found in run B13** (series above): **bk_yellowbook426** (346, B15):
+  "por la gracia de Almsivi" lower case, as bk_redbook426 (not "Gracia");
+  its list layout follows bk_redbook426 and bk_BrownBook426.
+  **bk_Artifacts_Tamriel** (558, B24): "la daedra Nocturna" (was
+  "Nocturnal"), as bk_Yagrum's_Book. **bk_truenatureoforcs** (333, B14):
+  its quote of Malacath takes bk_BookOfDaedra's current wording ("cuyo
+  dominio es el amparo de los despreciados y los marginados", "el
+  Juramento Solemne", "la Maldición Sangrienta"); the B05 item below
+  quotes truenatureoforcs's own old text, not bk_BookOfDaedra.
 - **Found in run B11** (series above): **bk_sharnslegionsofthedead**
   (318, B14): the same English as bk_legionsofthedead plus the line
   "[Sharn gra-Muzgob's personal copy.]"; copy bk_legionsofthedead's B11
@@ -830,7 +889,7 @@ flag; the classes are in Part 1. The English settles every item below.
   vendedor/comprador"). **bk_thelostprophecy** (328) and
   **bk_thesevencurses** (329, B14): the Apographa bracket "abad de
   Holamayan" lower case, as bk_kagrenac'stools.
-- **Found in run B10** (series above): **bk_poisonsong6** (299, B13):
+- **Found in run B10** (series above): **bk_poisonsong6** (299, done in B13):
   its scathe is already "cenagal" (changed in B10); keep "cenagal de
   cenizas" and "cenagal". **bk_widowdeed** (342, B15): "Firma de Hetman
   Abelmawia" -> "Cacique Abelmawia".
@@ -846,8 +905,8 @@ flag; the classes are in Part 1. The English settles every item below.
   (338, B15): "el Propósito Psijiic" -> "el Empeño Psijic" ("Psijic
   Endeavor", as bk_ChangedOnes).
 - **Found in run B05** (series above): **bk_realbarenziah5** (171, done in B08), **bk_realbarenziah2-4**
-  (305-307, B13): keep Straw and Darkmoor in English. **bk_onoblivion**
-  (289, B13) "el Padre de los Hombres-bestia" and **bk_truenatureoforcs**
+  (305-307, done in B13): keep Straw and Darkmoor in English. **bk_onoblivion**
+  (289, done in B13) "el Padre de los Hombres-bestia" and **bk_truenatureoforcs**
   (333, B14), which quotes Malacath's line of bk_BookOfDaedra ("el voto
   del juramento, y la maldición de la sangre"): both follow
   bk_BookOfDaedra's reviewed wording.
@@ -860,8 +919,8 @@ flag; the classes are in Part 1. The English settles every item below.
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
 - **bk_notefrombildren** (269), **bk_notefromferele** (272, done in B12),
-  **bk_pillowinvoice** (293, B13): item lines (brief).
-- **bk_realbarenziah2** (305, B13): "les encontró" left by A56 (referents
+  **bk_pillowinvoice** (293, done in B13): item lines (brief).
+- **bk_realbarenziah2** (305, done in B13): "les encontró" left by A56 (referents
   unclear; lo/los if direct object); calq passive.
 - **bk_shalitjournal_deal** (317, B14): "lugareños curiosos" for
   "meddlesome folk".
@@ -913,9 +972,9 @@ flag; the classes are in Part 1. The English settles every item below.
   bk_corpsepreperation3_c, 221 bk_firmament, 227
   bk_frontierconquestaccommodat (asumir), 233 bk_graspingfortune (ir a ser
   capaz, passive), 239 bk_guide_to_vvardenfell, 260 bk_madnessofpelagius (done in B11),
-  268 bk_notefromberwen (asumir, done in B12), 289 bk_onoblivion, 295 bk_poisonsong2
-  (tomar lugar), 296 bk_poisonsong3, 298 bk_poisonsong5, 303
-  bk_provinces_of_tamriel, 306 bk_realbarenziah3, 321
+  268 bk_notefromberwen (asumir, done in B12), 289 bk_onoblivion (done in B13), 295 bk_poisonsong2
+  (tomar lugar, done in B13), 296 bk_poisonsong3 (done in B13), 298 bk_poisonsong5 (done in B13), 303
+  bk_provinces_of_tamriel (done in B13), 306 bk_realbarenziah3 (done in B13), 321
   bk_specialfloraoftamriel, 333 bk_truenatureoforcs, 337
   bk_vampiresofvvardenfell2, 350 axe2 ("Pero tío" is Torik's uncle and
   stays, A38), 351 block2, 353 blunt weapon3, 358 destruction4, 365 hand to
