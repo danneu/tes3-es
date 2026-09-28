@@ -525,6 +525,48 @@ English changes.
   Bloodmoon's "belladona"; "la Falla de Vvardenfell" (Vvardenfell
   Rift); "Diez Peniques" (Tuen Panai's nickname).
 
+### Series set by run B15 (draft DECISIONS 305, 306)
+
+- **"the Mane"** (the Khajiit spiritual leader) is **"la Melena"**
+  (owner, 2026-09-28): the feminine noun with its article whatever the
+  holder's sex, feminine agreement ("la mismísima Melena" for "the Mane
+  itself"), capital as a title. Never "el Melenas" or "Mane". terms/core
+  `mane.title`.
+- **The catalogue of gods** (bk_varietiesoffaithintheempire): "God of X"
+  parentheticals lower case ("dios dragón del tiempo", "el dios
+  bandido"); bynames keep capitals and are table rows: "el Dios Ausente"
+  (the Missing God), "Madre Morrowind", "Devorador del Mundo",
+  "Matadioses", "Papá Alto" (Tall Papa; never "Alto Papa"), "el Nacido
+  de Dragón", "Pueblo Transmutado", "el Empeño Psijic", "las Lejanas
+  Costas", "Heredero del Trono de los Reyes Cercenados", "dioses-reyes".
+  "la anticipación de X" lower case, as bk_anticipations. "el Conflicto
+  akaviriano" (the Akaviri Trouble).
+- **"Amuleto de los Reyes"** (the Amulet of Kings) with capitals, a named
+  artifact with no record (DECISIONS 294(2)).
+- **"Danza de las Dos Lunas"** for "Two-Moons Dance" (the Riddle'Thar,
+  and the hand-to-hand school of bookskill_hand to hand5).
+- **"Cuentos y Velas"** for the holiday "Tales and Tallows" (Palla I and
+  II).
+- **Deeds**: bk_widowdeed takes the DECISIONS 299/304 formula; "Sello del
+  cacique Abelmawia" lower case (a rank before a name; only a bare
+  signature line keeps "Cacique"); "Con el refrendo de" for "Attested
+  by"; "Lord de Gnisis" as the loan title.
+- **Yearbooks**: bk_yellowbook426 follows bk_redbook426's layout and its
+  twin line "El rey Hlaalu Athyn Llethan, alto consejero y Lord de
+  Morrowind"; a landed lordship keeps the loan title ("Lady de Maar Gan",
+  "Lady de la plantación Omani").
+- **Gender the English does not give stays unmarked**: "Ruego por el alma
+  sabia" (bk_words_of_the_wind, "the wise one").
+- **A named spell with no record** takes sentence case with its capital:
+  "la Nube vampírica" (bookskill_destruction2); an effect or a generic
+  spell stays lower case ("la levitación", "rayo eléctrico").
+- **Confirmed forms**: "Vampiros de Vvardenfell / Tomo II"; "Mephala de
+  las Manos Negras"; "la Celosía Lunar"; Azurah "el anochecer y el
+  amanecer"; "Madre Fadomai"; "Editorial de la Universidad de Gwylim"
+  (the English "Gwilym"); "brujas de la Frontera" (Reachmen, as "hombres
+  de la Frontera"); "el Rey Sombrío"; "Eldengrove" kept in English;
+  "homunculosos" (Schiavas's malapropism); "piel blanda" (smoothskin).
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -662,17 +704,49 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_truenatureoforcs** (333, B14): Malacath's line as bk_BookOfDaedra.
 - Calq rows 321 bk_specialfloraoftamriel, 333 bk_truenatureoforcs.
 
+### Run B15 (rows 337-360), done
+
+- **bk_vampiresofvvardenfell2** (337, B15): vol. I's forms ("Tomo II").
+- **bk_varietiesoffaithintheempire** (338, B15): descriptive epithets lower
+  case, "dioses-reyes", "el Empeño Psijic", "el Nacido de Dragón",
+  "Reyes Cercenados" (proper-nouns row "Reyes Divididos" removed), "la
+  Melena"; the god-king.legacy exception removed.
+- **bk_wherewereyoudragonbroke** (341, B15): "los nigromantes" lower case
+  in the speaker label; "la Melena", "Amuleto de los Reyes".
+- **bk_widowdeed** (342, B15): the deed formula, "Sello del cacique
+  Abelmawia".
+- **bk_yellowbook426** (346, B15): "por la gracia de Almsivi", redbook's
+  layout and Llethan line.
+- **bookskill_destruction1** (355), **bookskill_destruction2** (356),
+  **bookskill_enchant3** (359, B15): magic schools lower case, "Es
+  destrucción."
+- Calq rows 337, 350 axe2, 351 block2, 353 blunt weapon3, 356
+  destruction2, 358 destruction4.
+
 ### Later runs
 
+- **Found in run B15** (series above): **bookskill_hand to hand5** (366,
+  B16): "El mismo Mane" -> "la mismísima Melena" (owner, DECISIONS 305
+  draft), and "Two-Moons Dance" -> "Danza de las Dos Lunas" in every use
+  (the temple in Torval, its masters, "the Two-Moons"); remove the
+  terms/core `mane.title` exception for this record in the same commit
+  (lint reports it stale once fixed). **BookSkill_Athletics2**
+  (spell-nofix, by hand, B16): "la cólera de Mane" -> "la cólera de la
+  Melena", and remove its `mane.title` exception likewise.
+  **bookskill_illusion4** (373, B16): "Cuentos y Sebos" (twice) ->
+  "Cuentos y Velas", as Palla II. **bk_manyfacesmissinggod**
+  (variety-keep, Part 3): copies bk_varietiesoffaithintheempire's B15
+  text where the English is the same, not the reverse.
+
 - **Found in run B14** (series above): **bk_vampiresofvvardenfell2**
-  (337, B15): vol. I's forms ("Tomo II", "Clan Berne", "vampiros
-  Aundae", "linaje Quarra", "no-muertos"). **bk_widowdeed** (342, B15):
+  (337, done in B15): vol. I's forms ("Tomo II", "Clan Berne", "vampiros
+  Aundae", "linaje Quarra", "no-muertos"). **bk_widowdeed** (342, done in B15):
   the stronghold deeds' forms where its English matches them. Seen, not
   changed: the topic "Las Siete Maldiciones" and the dialogue that cites
   the book so keep the capitals (the topic id); the book's name is "Las
   siete maldiciones".
 
-- **Found in run B13** (series above): **bk_yellowbook426** (346, B15):
+- **Found in run B13** (series above): **bk_yellowbook426** (346, done in B15):
   "por la gracia de Almsivi" lower case, as bk_redbook426 (not "Gracia");
   its list layout follows bk_redbook426 and bk_BrownBook426.
   **bk_Artifacts_Tamriel** (558, B24): "la daedra Nocturna" (was
@@ -685,7 +759,7 @@ flag; the classes are in Part 1. The English settles every item below.
   (318, done in B14): the same English as bk_legionsofthedead plus the line
   "[Sharn gra-Muzgob's personal copy.]"; copy bk_legionsofthedead's B11
   text and translate only that line. **bk_stronghold_c_hlaalu** (324),
-  **bk_stronghold_ld_hlaalu** (325, done in B14) and **bk_widowdeed** (342, B15):
+  **bk_stronghold_ld_hlaalu** (325, done in B14) and **bk_widowdeed** (342, done in B15):
   the deed formula ("Por la gracia de los ALMSIVI, señores y soberanos de
   todo", "Sepan todos los dunmer por la presente que", "Sello del
   vendedor/comprador"). **bk_thelostprophecy** (328) and
@@ -693,18 +767,18 @@ flag; the classes are in Part 1. The English settles every item below.
   Holamayan" lower case, as bk_kagrenac'stools.
 - **Found in run B10** (series above): **bk_poisonsong6** (299, done in B13):
   its scathe is already "cenagal" (changed in B10); keep "cenagal de
-  cenizas" and "cenagal". **bk_widowdeed** (342, B15): "Firma de Hetman
+  cenizas" and "cenagal". **bk_widowdeed** (342, done in B15): "Firma de Hetman
   Abelmawia" -> "Cacique Abelmawia".
 - **Found in run B09** (series above): **bk_wherewereyoudragonbroke**
-  (341, B15) writes the speaker label "Mannimarco, Dios de los Gusanos,
+  (341, done in B15) writes the speaker label "Mannimarco, Dios de los Gusanos,
   los Nigromantes:" with the capital; check it against the lower-case
   "nigromantes" rule (bk_ArkayTheEnemy, variety-keep, has "los
   Nigromantes" too, by hand).
 - **Found in run B07** (series above): **bk_varietiesoffaithintheempire**
-  (338, B15): "reyes-dioses" -> "dioses-reyes" (DECISIONS 70; its
+  (338, done in B15): "reyes-dioses" -> "dioses-reyes" (DECISIONS 70; its
   god-king.legacy exception in terms/core goes when it is fixed).
 - **Found in run B06** (series above): **bk_varietiesoffaithintheempire**
-  (338, B15): "el Propósito Psijiic" -> "el Empeño Psijic" ("Psijic
+  (338, done in B15): "el Propósito Psijiic" -> "el Empeño Psijic" ("Psijic
   Endeavor", as bk_ChangedOnes).
 - **Found in run B05** (series above): **bk_realbarenziah5** (171, done in B08), **bk_realbarenziah2-4**
   (305-307, done in B13): keep Straw and Darkmoor in English. **bk_onoblivion**
@@ -729,17 +803,17 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_thelostprophecy** (328, done in B14): "Sino un nacido de Dragón y marcado por
   la estrella" stays (descriptive); quoted verbatim by dialogue
   1900326399200225427, so any change goes to both. Calq passive.
-- **bk_varietiesoffaithintheempire** (338, B15): descriptive epithets lower
+- **bk_varietiesoffaithintheempire** (338, done in B15): descriptive epithets lower
   case ("Dibella (diosa de la belleza)", "dios de la sabiduría y la
   lógica", "Zenithar (dios del trabajo y el comercio, dios mercader)");
   "(Talos, el Hijo del Dragón)" -> "el Nacido de Dragón"; "Heredero del
   Trono de los Reyes Divididos" -> "Reyes Cercenados" ("Sundered Kings"),
   and in the same commit remove the `tables/proper-nouns.tsv` row "Reyes
   Divididos" (orchestrator). Calq passive.
-- **bookskill_destruction1** (355, B15): "Es Destrucción." (Vides's line, a
-  discipline) lower case. **bookskill_destruction2** (356, B15): magic
+- **bookskill_destruction1** (355, done in B15): "Es Destrucción." (Vides's line, a
+  discipline) lower case. **bookskill_destruction2** (356, done in B15): magic
   schools (26, the Bero rebuttal); calq passive.
-- **bookskill_enchant3** (359, B15): magic schools.
+- **bookskill_enchant3** (359, done in B15): magic schools.
 - **bookskill_hand to hand1** (362, B16): "San Veloth el peregrino
   apareció", "San Nerevar el capitán apareció" -> "el Peregrino", "el
   Capitán"; calq passive.
@@ -778,8 +852,8 @@ flag; the classes are in Part 1. The English settles every item below.
   (tomar lugar, done in B13), 296 bk_poisonsong3 (done in B13), 298 bk_poisonsong5 (done in B13), 303
   bk_provinces_of_tamriel (done in B13), 306 bk_realbarenziah3 (done in B13), 321
   bk_specialfloraoftamriel (done in B14), 333 bk_truenatureoforcs (done in B14), 337
-  bk_vampiresofvvardenfell2, 350 axe2 ("Pero tío" is Torik's uncle and
-  stays, A38), 351 block2, 353 blunt weapon3, 358 destruction4, 365 hand to
+  bk_vampiresofvvardenfell2 (done in B15), 350 axe2 ("Pero tío" is Torik's uncle and
+  stays, A38; done in B15), 351 block2 (done in B15), 353 blunt weapon3 (done in B15), 358 destruction4 (done in B15), 365 hand to
   hand4 (asumir), 366 hand to hand5 (tomar lugar), 378 marksman3 and 380
   marksman5 (passive, tomar lugar), 383 mercantile1 (asumir), 385
   mercantile4, 387 mystery5, 393 security2, 394 security4, 403 unarmored1,
@@ -796,7 +870,11 @@ edited by a script; DECISIONS 47/158 keep their register):
 - **variety-keep or spell-nofix, with a specific queued fix:**
   bk_varietiesoffaithintheempire is in the plan, but its sibling
   **bk_manyfacesmissinggod** is keep-listed: descriptive epithets lower case
-  (DECISIONS 244), calq passive. **bookskill_sneak3**: epithets (A95), calq
+  (DECISIONS 244), calq passive; since run B15 it copies
+  bk_varietiesoffaithintheempire's reviewed text where the English is the
+  same (the Lorkhan paragraph, "Tantán de la Perdición", "Espíritus
+  Primigenios", "Lejanas Costas") and writes "Papá Alto" for every "Alto
+  Papa" (draft DECISIONS 306). **bookskill_sneak3**: epithets (A95), calq
   passive. **bookskill_blunt weapon4**: "y parece que consume demasiado
   tiempo" for "and looks that linger too long" (miradas). **bookskill_speechcraft5**:
   "Por la palabra sugiero la muerte" for "By the word I mean the dead".

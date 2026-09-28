@@ -6588,19 +6588,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "god-king.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_varietiesoffaithintheempire",
-          "field": "text",
-          "topic": "",
-          "reason": "book: \"reyes-dioses\" left for the book pass (DECISIONS 70)",
-          "status": "deferred"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "The Tribunal as god-kings: \"dioses-reyes\" in prose, never \"reyes-dioses\" (the English puts god first). DECISIONS 70."
       ],
@@ -48191,6 +48179,80 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "mane.title",
+      "english": {
+        "canonical": "Mane",
+        "aliases": [],
+        "inflections": [
+          "the Mane"
+        ],
+        "sense": "The Khajiit spiritual leader, the office Rid-Thar-ri'Datta first held (bk_varietiesoffaithintheempire, bk_wherewereyoudragonbroke, BookSkill_Athletics2, bookskill_hand to hand5). Not Ice-Mane (Engar and Risi Melena-Helada) nor a horse's or wolf's mane."
+      },
+      "spanish": {
+        "preferred": "Melena",
+        "inflections": [
+          "la Melena",
+          "la mismísima Melena"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "the Mane"
+        ],
+        "forward_spanish_forms": [
+          "Melena"
+        ]
+      },
+      "rationale": "Owner ruling of 2026-09-28 (books run B15, draft DECISIONS 305 in scratch/20260928-b15-drafts.md): the feminine noun with its article, whatever the holder's sex, agreeing in the feminine (\"la mismísima Melena\"); capital as a title standing for the holder.",
+      "provenance": "partial",
+      "rejected": [
+        {
+          "form": "el Melenas",
+          "reason": "Owner ruling 2026-09-28: a coined masculine nickname; the title is the noun itself."
+        },
+        {
+          "form": "Mane",
+          "reason": "Owner ruling 2026-09-28: the English word left in the Spanish."
+        }
+      ],
+      "decision_refs": [],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "mane.title",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "BookSkill_Athletics2",
+          "field": "text",
+          "topic": "",
+          "reason": "pending run B16: the letter still writes \"la cólera de Mane\"; the B16 finisher applies \"la Melena\" by hand (spell-nofix) and removes this exception (owner ruling 2026-09-28, draft DECISIONS 305).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "mane.title",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_hand to hand5",
+          "field": "text",
+          "topic": "",
+          "reason": "pending run B16 (plan row 366): \"El mismo Mane\"; the B16 finisher applies \"la mismísima Melena\" and removes this exception (owner ruling 2026-09-28, draft DECISIONS 305).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": [
+        "Draft DECISIONS 305 (owner ruling, 2026-09-28) is not yet appended to DECISIONS.md; once it is, set decision_refs to [305] and provenance to documented."
+      ]
     }
   ]
 }
