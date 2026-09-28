@@ -19,7 +19,7 @@ dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
 for players. What remains in the required queue is the books. They
 resumed on 2026-09-24 with run B03 (DECISIONS 273: the book queue under
-Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day. The brief is
+Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12 on 2026-09-28. The brief is
 `scratch/20260924-books-brief-combined.md`, the books brief
 `scratch/20260909-books-brief.md` with the 2026-09-24 addendum
 `scratch/20260924-books-brief-addendum.md` (rules decided since 2026-09-10
@@ -27,7 +27,7 @@ and the queued fixes by book and run); the workflow's `brief` argument
 points at the combined file. Book units are one whole record each, 24 per
 run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh 265 288 # extract the 265th..288th book units of the plan
+    sh scripts/pass6/make_book_units.sh 289 312 # extract the 289th..312th book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
@@ -46,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B12
-(plan units 265-288, verified by a workflow and waiting for their finisher).
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B13
+(plan units 289-312; B14 and B15, rows 313-360, are pending or in progress).
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -71,6 +71,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B12 | Books 265-288 of the plan (book-bk_note .. book-bk_oldways) on the combined brief; 24 units, 24 extracted, all notes and letters but bk_note (a prose poem) and bk_oldways. No dispute logged; series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 12"; draft DECISIONS 302 in scratch/20260928-b12-drafts.md): Irgola's two letters (bk_notefromirgola, bk_notetovalvius) share the English closing "Sincerely, / Irgola the Pawnbroker" and now one Spanish "Atentamente, / Irgola el prestamista" (the irgola verifier had kept "Un cordial saludo,"; the valvius writer asked for the match); "Dear Sir," is "Estimado señor:" in bk_notefromberwen and bk_notetovalvius; every salutation takes the letter colon (brief); Bashuk and Bugrol's notes share "jefes de ciudad" for "townbosses", Bashuk's "Te busco allá" singular as her dialogue (2224_nota_de_Bugrol) and Bugrol's "junto al árbol cerca de una roca y otra roca" as it; bk_notefrombildren and bk_notefromferele take the ingredient names verbatim ("Liquen verde", "Cieno"; DECISIONS 296); bk_notebyaryon cites "¡N'Gasta! ¡Kvata! ¡Kvakis!" as the book's name; bk_notes-kagouti mating habits title line "Notas - hábitos de apareamiento kagouti" (the name after the label) and "reclamos" as Edras Oril's kagouti dialogue; bk_notefromnelos "un pícaro como yo" as Nelos's dialogue 2330831989973316120; bk_oldways "El cambio es la fuerza sin centro ni origen" as the Monomyth quotes it, "el sabio Taheritae" and "Celarus el Sabio" as bk_fragmentonartaeum's "el sabio Celarus", months from the calendar list ("el 2 de Fuego del Hogar"). Unmarked narrator where the book gives no sex (bk_note, bk_notefromradras, bk_notetotelvon). Queued fixes done: bk_notefrombildren and bk_notefromferele item lines; bk_notefromberwen "Asumiendo que". Lint: the kagouti-mating-habits.book exception for bk_notes-kagouti mating habits went stale (the title line now follows the name) and is removed from terms/core. 4 words to spell-allow (coital, lisiarlos, pegaespadazos, rielantes). No dialogue edited; linkmap and learnable unchanged (2032 ok, 0 lost). | 24 | 20 | 4 | 0 | this commit |
 | L01 | Hyperlink manifest made a required check beside topic-graph (TOOLING 301): `linkmap` and `linkmap-learnable` in scripts/pass6/checks.py and the hook's staged subset, linkmap/tests collected by tests/test_linkmap_suite.py. Drift after B10/B11: 0 findings, no row changed. The four learnable findings fixed (DECISIONS 300): topics renamed `centuriones araña` -> `centurión araña` and `encontrada muerta` -> `encontrado muerto`, 7 found-dead lines reworded, the Ordinator greeting "Fe verdadera, ley y justicia" (2 records), `addtopic "puerta cerrada"` in 259416102111428375. links.tsv +14 link / -11 en-drop rows (32719); topic-graph-keep.tsv -11 stale rows; topic-collisions-ok.tsv +1 row. learnable 2032 ok, 0 lost; check set passes | 12 | 12 | 0 | 0 | (this commit) |
 | B11 | Books 241-264 of the plan (book-bk_honorthieves .. book-bk_nemindasorders) on the combined brief; 24 units, 24 extracted (bk_messagefrommasteraryon and bk_nemindasorders no-ops: cipher text). No dispute logged; series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 11"; draft DECISIONS 299 in scratch/20260924-b11-drafts.md): the three deeds (bk_landdeed_hhrd, bk_landdeedfake_hhrd, bk_indreledeed) share one formula, "Por la gracia de los ALMSIVI, señores y soberanos de todo" (lower case: "gracia" a common noun, the style a descriptive apposition, DECISIONS 244), "Sepan todos los dunmer por la presente que", "Sello del comprador/vendedor" for Seal (was "Firma"), "muthsera" lower case as an honorific like "sera"; where the two Arvel deeds share English they share Spanish ("las tierras al sur del Feudo Arvel y al este de Pelagiad"); bk_indreledeed corrects the English slip "Velando" to Velanda (brief) and makes both parties women ("vendedora", "compradora"). bk_letterfromllaalam and _2 (identical English) carry one text ("Artefactos d.", the category lines in sentence case). bk_kagrenac'splans_excl takes bk_kagrenac'sjournal_excl's bracket sentence word for word (the English differs only in the title and "Ald Aldmeris", kept). bk_hospitality_papers repeats bk_arrilles_tradehouse's (B09) legal sentences where the English repeats them ("por la gracia de todos los dioses rey de Morrowind", "defensor del pueblo y de la ley; leal servidor", "ha otorgado fianza con sus fiadores", "cuyos nombres se escriben más abajo", "durante tres años completos contados desde hoy", "con la condición de que, si ... no observa fiel y cabalmente ..., esta licencia cesará de inmediato y quedará del todo nula"; the verifier's "dejare" goes with it). bk_madnessofpelagius keeps "la dinastía Septim" lower case (DECISIONS 290). bk_lustyargonianmaid is the only volume; "mi bomboncito" for "my dumpling", Crassius Curio's own word in dialogue. Queued fixes done: bk_letterfromllaalam/_2 item lines and the twin alignment A10 skipped; bk_madnessofpelagius calques. Lint: bk_honorthieves "gremio de oficio" -> "gremio de oficios" (trade-guild.legacy). 4 words to spell-allow (daedrones, mojigatería, planar, reconfigura). Dialogue: the Hello vocatives 746352221329031174 and 190026394271627615 "Muthsera" -> "muthsera" mid-sentence, as their twin 17081210943170810143 (no topic link involved). | 24 | 19 | 5 | 0 | this commit |
 | B10 | Books 217-240 of the plan (book-bk_enamor .. book-bk_guylainesarchitecture) on the combined brief; 24 units, 24 extracted (bk_gnisiseggmineledger a no-op). Two disputes: bk_galur_rithari's_papers keeps the title line "Escritos privados de Galur Rithari, Boyante Armiger" (the English text's own heading, fuller than the name "Escritos de Galur Rithari"; DECISIONS 294(4)); bk_guide_to_vvardenfell "Great Scathes": the English defines a scathe as an ashmire (bk_poisonsong6), whose rendering is "cenagal de cenizas", so "los Grandes Cenagales" ("Grandes Brasas" dropped), and bk_poisonsong6's two scathes "ciénaga" -> "cenagal" now (draft DECISIONS 297 in scratch/20260924-b10-drafts.md). Series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 10"; draft DECISIONS 298): the five guides share "Figuras notables", "Servicios", "Puerta Sur"/"Puerta Oeste", "sede de distrito", "puerto de zancador de ciénagas", "por un módico precio", "servidores" for retainers; the Vvardenfell guide's Vivec, Sadrith Mora and Balmora paragraphs take the city guides' sentences ("Cuartel Extranjero" for the English slip "Foreign Canton", "alberga el Consejo Telvanni", "población", "Palacio de Vivec") and "lord-hechicero" lower case (DECISIONS 46; also its 10 dialogue twins in topics Tel Fyr and Tel Aruhn); the dialogue twins keep their own wording elsewhere, bound by their hyperlinks ("Cantón Extranjero", "el palacio de Vivec"); dialogue 16878356283055619 "parientes y vasallos Redoran" -> "servidores" (retainer.legacy, as the Vivec guide); BookSkill_Athletics1 (variety-keep, by hand) "la Universidad de Gwylim Press" -> "la Editorial de la Universidad de Gwylim", as bk_frontierconquestaccommodat. Queued fixes done: bk_formygodsandemperor schools lower case, "glorificar" kept (W01); bk_great_houses "gremios de artesanos"; bk_frontierconquestaccommodat "suponer". terms/core: 5 stale exceptions removed (hide.legacy bk_firmament, magister.legacy bk_galerionthemystic, manor.legacy bk_graspingfortune, bk_great_houses, bk_guide_to_balmora). 4 words to spell-allow (nédicos, protocyrodílicos, protonórdicos, atisbos). | 24 | 13 | 10 | 2 | this commit |
@@ -294,12 +295,12 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 315. Optional units remaining: 189.
-Next required unit: book-bk_note (plan row 265; `sh scripts/pass6/make_book_units.sh 265 288`; rows 265-288 are verified by a workflow and waiting for their finisher).
+Required units remaining: 291. Optional units remaining: 189.
+Next required unit: book-bk_onoblivion (plan row 289; `sh scripts/pass6/make_book_units.sh 289 312`; rows 289-360 are runs B13-B15, pending or in progress).
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 315 | book-bk_note | required |
+| books | 291 | book-bk_onoblivion | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -526,6 +527,12 @@ B14; bk_widowdeed 342, B15), bk_sharnslegionsofthedead (318, B14, the
 same book as bk_legionsofthedead plus its owner line) and the two
 Apographa books that write "Abad de Holamayan" are in the addendum's
 "Later runs" by plan row.
+
+Book notes from run B12 (series set by the run; draft DECISIONS 302):
+A letter writer who repeats an English formula repeats one Spanish one
+(Irgola signs "Atentamente," in both letters); "Dear Sir," is
+"Estimado señor:"; Bashuk and Bugrol say "jefes de ciudad". Nothing
+queued for later runs.
 
 ## Deferred items
 

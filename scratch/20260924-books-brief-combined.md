@@ -690,6 +690,23 @@ English changes.
   sentence case ("Bienes duraderos", "Productos de papel"); "Artefactos
   d." keeps the English abbreviation unexpanded.
 
+### Series set by run B12 (draft DECISIONS 302)
+
+- **One writer, one formula**: a letter writer who repeats an English
+  formula in two books repeats one Spanish one. Irgola's "Sincerely, /
+  Irgola the Pawnbroker" is "Atentamente, / Irgola el prestamista" in
+  bk_notefromirgola and bk_notetovalvius.
+- **"Dear Sir,"** is "Estimado señor:" (bk_notefromberwen,
+  bk_notetovalvius); every salutation takes the colon, the closing line
+  its comma.
+- **Bashuk and Bugrol** (bk_notefrombashuk, bk_notefrombugrol): "jefes de
+  ciudad" for "townbosses"; Bashuk "Te busco allá" (singular, as her
+  dialogue), Bugrol "junto al árbol cerca de una roca y otra roca".
+- **Confirmed forms**: "un pícaro como yo" (Nelos, as his dialogue);
+  Taheritae's "la fuerza sin centro ni origen" as the Monomyth quotes it;
+  "el sabio Taheritae", "Celarus el Sabio"; the kagouti title line
+  "Notas - hábitos de apareamiento kagouti" (label plus the name).
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -795,6 +812,12 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bk_madnessofpelagius** (260, B11): calques; "la dinastía Septim".
 - **bk_indreledeed** (244, B11): "Velando" -> Velanda (brief).
 
+### Run B12 (rows 265-288), done
+
+- **bk_notefrombildren** (269) and **bk_notefromferele** (272, B12): item
+  lines "Liquen verde", "Cieno".
+- **bk_notefromberwen** (268, B12): calq "asumir que".
+
 ### Later runs
 
 - **Found in run B11** (series above): **bk_sharnslegionsofthedead**
@@ -836,7 +859,7 @@ flag; the classes are in Part 1. The English settles every item below.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
-- **bk_notefrombildren** (269), **bk_notefromferele** (272, B12),
+- **bk_notefrombildren** (269), **bk_notefromferele** (272, done in B12),
   **bk_pillowinvoice** (293, B13): item lines (brief).
 - **bk_realbarenziah2** (305, B13): "les encontró" left by A56 (referents
   unclear; lo/los if direct object); calq passive.
@@ -890,7 +913,7 @@ flag; the classes are in Part 1. The English settles every item below.
   bk_corpsepreperation3_c, 221 bk_firmament, 227
   bk_frontierconquestaccommodat (asumir), 233 bk_graspingfortune (ir a ser
   capaz, passive), 239 bk_guide_to_vvardenfell, 260 bk_madnessofpelagius (done in B11),
-  268 bk_notefromberwen (asumir), 289 bk_onoblivion, 295 bk_poisonsong2
+  268 bk_notefromberwen (asumir, done in B12), 289 bk_onoblivion, 295 bk_poisonsong2
   (tomar lugar), 296 bk_poisonsong3, 298 bk_poisonsong5, 303
   bk_provinces_of_tamriel, 306 bk_realbarenziah3, 321
   bk_specialfloraoftamriel, 333 bk_truenatureoforcs, 337
