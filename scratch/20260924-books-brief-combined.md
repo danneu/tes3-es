@@ -1054,6 +1054,12 @@ flag; the classes are in Part 1. The English settles every item below.
   later in the plan) still read "ha sido
   condenada a honorable ejecución..." and take this form in their run.
 
+### Run B20 (rows 457-480), done
+
+- Scrolls only, nothing queued; all 24 accepted, one changed:
+  **sc_icarianflight** (469) "DE LA TIERRA AL ÉTER... Y DE REGRESO."
+  ("AETHER"). The grey* scrolls are "WOE UPON YOU", "¡AY DE TI!".
+
 ### Later runs
 
 - **Found in run B17** (series above): **bookskill_restoration1** (389,
