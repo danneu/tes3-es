@@ -4485,19 +4485,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "desk.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_acrobatics2",
-          "field": "text",
-          "topic": "",
-          "reason": "a deliberately misspelled letter (spell-nofix); \"desk\" is not named.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Consistent across 26 containers."
       ],
@@ -43955,6 +43943,17 @@
           "field": "text",
           "topic": "",
           "reason": "\"no Imperial attacks on Morrowind\", the preposition, not the book title: \"ataques imperiales contra Morrowind\".",
+          "status": "accepted"
+        },
+        {
+          "term_id": "on-morrowind.book",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_vivecs_plan",
+          "field": "text",
+          "topic": "",
+          "reason": "\"the Blight on Morrowind\", the preposition, not the book title: \"la Plaga en Morrowind\" (DECISIONS 313).",
           "status": "accepted"
         }
       ],

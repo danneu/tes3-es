@@ -9,7 +9,7 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-10-15)
 
-Pass 6, "Naturalness in prose": one run left, the 30 protected books (P01, DECISIONS 312). Morrowind and Tribunal dialogue are done
+Pass 6, "Naturalness in prose", is done: the protected books closed it (run P01, DECISIONS 312-313). Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
 The game-opening unit is done (DECISIONS 135). Bloodmoon dialogue is
 complete (run 51) and the journals the `Espanol - Correccion Quests`
@@ -46,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: run P01,
-the protected books by hand (DECISIONS 312); then pass 6 is done. Open: the
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: every
+numbered pass in ROADMAP.md is closed. Open: the
 ROADMAP Deferred item (the player-sex split, DECISIONS 243), the Deferred
 items below, and the optional voice units.
 
@@ -73,6 +73,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| P01 | The 30 protected books (variety-keep and spell-nofix Book rows the plan cannot reach; DECISIONS 312, 313), reviewed by hand: seven Opus reviewers drafted 921 spans checked read-only (scratchpad spans.py: each old span once in its record and its file), merged into 104 regions pasted with the editor, every record then compared with its intended text (29 equal). sc_FiercelyRoastThyEnemy_unique unchanged. Keep rows protect only what their comment names (vos/vosotros of scripture and Daedra, the Barenziah 1 blessing and Barenziah 4 incantation, the letters' misspellings); the rest follows the books brief: meaning errors (many reversals), raya dialogue, leísmo, passives, series forms. Calls: Vivec's memo addresses the player as tú; English slips kept (mortal Kagrenac, Symmachus's "son", "epitaphs"); bk_playscript takes bookskill_destruction1's Spanish (same English) with "serjo" for "sargen'" and leaves spell-nofix; Barenziah's parents "el señor y la señora de Mournhold" (DECISIONS 76(3)); Nightingale usted / Barenziah tú; "el Hombre Codicioso" and the container bm_greedyman "Bolsa del Hombre Codicioso". variety-keep loses four rows with nothing left to protect (bk_BookDawnAndDusk, bk_hanginggardenswasten, bk_redbookofriddles, bk_vivecs_plan), by hand. spell-allow gains five words; terms/core gains an on-morrowind.book exception (bk_vivecs_plan, "la Plaga en Morrowind") and drops a stale desk.legacy one. New words in the five remaining spell-nofix books checked with their rows lifted: names and letter misspellings only. Pass 6 is done. | 30 | 29 | 0 | 0 | this commit |
 | A158 | Armor side labels and the fur-armor scroll, by hand (DECISIONS 310). 20 Armor names: the 14 that spelled out the side take "izq."/"der." like the other 124 (glass and dwemer right pauldrons, the adamantium pauldrons, the eight "de Su mano" pieces, the Gauntlet of Glory pair, whose terms move with them); Gah-Julan "Hombr. izq. de hueso Gah-Julan"; the Royal Guard pieces "Hombr./Guant. izq. de la Guardia Real". The snow sets keep their colon (31 characters). bk_custom_armor's three item lines quote the new names. sc_fur_armor takes bk_fur_armor's Spanish ("bastantes de esas bestias" for its "enough of the beasts"), which brings its sums to "N de oro"; no book writes a numeric "monedas de oro" now. The B24 variety-keep Deferred row is dropped: it contradicted the owner's 2026-09-11 call (Open owner calls) that those rows stay. | 23 | 23 | 0 | 0 | this commit |
 | B25 | bookskill_restoration1 ("A contrapelo") by hand, the record DECISIONS 308 deferred after a safety classifier stopped the workflow on it. Targeted span edits (scratchpad script, every span matched once; the Kazagha paragraph keeps its existing body, only its opening question, punctuation and one sentence changed), applied through apply_run.sh. Raya dialogue throughout; every spoken line opens with the next letter, A to Z, as the English does (Ñ skipped, the English has 26), and Octoplasm's reversed closing line opens with A again ("Así radical tratamiento..."), as the English's "Are". "You're quite sane" is "Estás perfectamente cuerdo"; Siyasat "su vecina"; "until Y" is "hasta la S" (Spanish "sí"); the brother's elective course and "wishing he hadn't" read as the English; the transformation paragraph fixed ("globos medio inflados", "tropezar"). "desk" stays "escritorio" (terms desk.legacy). Six words to spell-allow (Epa, Jum, apotropaicas, gíralo, hirvámoslos, semisombra). The last required book: every required unit is now reviewed once. | 1 | 0 | 1 | 0 | this commit |
 | B24 | Books 553-579 of the plan (book-writ_varro .. book-writ_hloggar), the last required run, on the combined brief; 27 units (the last three joined rather than making a run of three), 27 extracted, 25 changed, 2 already matching. Writs: the six take the B19 body; writ_vendu is plural (two targets); writ_Alen, writ_Berano and writ_Hloggar (Tribunal) say "en nombre del rey Hlaalu Helseth" as their English does. Two disputes and two pairs, decided by the dispute review (scratch/archive/20260904-prose-disputes.md "Books run 24"; draft DECISIONS 309 in scratch/20261015-b24-drafts.md): the seven book_dwe_* manuals keep their shared frame ("Este libro está escrito en lo que parece una lengua dwemer desconocida. Por los esquemas parece ser un manual ..."); bk_custom_armor writes its materials lower case as running text ("30 unidades de ébano en bruto"), its armor names verbatim from the Armor records; bk_commontongue and bk_commontongue_irano carry one text ("exenciones a la importación" for "remits"), only the Irano paragraph differing. Verifier corrections: bk_Alen_note cites "La lengua común" as a title, not caps; bk_commontongue_irano "no se encontró a nadie que testificara", "en menos de tres días"; bk_diary_sailor "Ebonheart"; book_dwe_mach00 back to the series frame. By hand: "Ciudad de Ébano" -> "Ebonheart" in DialogueInfo 937525612307228695 (TR_DBAttack), 1427848482992332617 (transporte a Vvardenfell), 1392327964637821771 (Asciene Rane), 654353502652722783 (asuntos del Fuerte); the last three now carry the English's Ebonheart link, so their three topic-graph-keep.tsv rows are removed and their linkmap/links.tsv en-accident rows become link rows. bk_artifacts_tamriel keeps "la sabiduría tamriélica" (lint: the term tamrielic-lore.book echoes it). "págueme" to spell-allow (bk_Teran_invoice). linkmap-learnable unchanged (2032 ok, 0 lost). | 27 | 21 | 4 | 2 | this commit |
@@ -602,6 +603,15 @@ bookskill_restoration1 is deferred (Deferred items).
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
+- Saryoni graces (DECISIONS 313, run P01): the Saryoni books keep the
+  shrine scripts' wording for the graces ("el reparto justo obtiene ...
+  como fruto", "me mantendré junto a ellos" for "insist upon them").
+  Fix the books, the shrine scripts in 08_Script.json and the Tribunal
+  greeting together, so the quotes stay identical.
+- Dumac's epithet (DECISIONS 313, run P01): the books write "Dumac
+  enano-Orco" and "orco-Enano" for Dumac Dwarfking/Dwarf-Orc; the
+  epithet rule (DECISIONS 155) gives one capitalized form. Settle it
+  across the books in one commit.
 - No-op records (DECISIONS 204): 4574 records byte-identical to their last
   English master stay in the plugins until the coverage pass is closed;
   deleting them fails `just coverage` (2727 en-only) and a gate that accepts
