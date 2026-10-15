@@ -19,7 +19,7 @@ dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
 for players. What remains in the required queue is the books. They
 resumed on 2026-09-24 with run B03 (DECISIONS 273: the book queue under
-Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12, B13, B14 and B15 on 2026-09-28, and B16, B17 and B18 on 2026-10-15. The brief is
+Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12, B13, B14 and B15 on 2026-09-28, and B16, B17, B18 and B19 on 2026-10-15. The brief is
 `scratch/20260924-books-brief-combined.md`, the books brief
 `scratch/20260909-books-brief.md` with the 2026-09-24 addendum
 `scratch/20260924-books-brief-addendum.md` (rules decided since 2026-09-10
@@ -27,7 +27,7 @@ and the queued fixes by book and run); the workflow's `brief` argument
 points at the combined file. Book units are one whole record each, 24 per
 run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh 433 456 # extract the 433rd..456th book units of the plan
+    sh scripts/pass6/make_book_units.sh 457 480 # extract the 457th..480th book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh "<verified files>"  # apply the reviewed batches (the argument is required; with none it applies nothing)
@@ -46,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B19
-(plan units 433-456).
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B20
+(plan units 457-480).
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -71,6 +71,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B19 | Books 433-456 of the plan (book-sc_daynarsairybubble .. book-sc_golnaraseyemaze) on the combined brief, all scrolls; 24 units, 24 extracted, all accepted: 5 changed, 19 already matching. No disputes, no corrections, no new rulings, no DECISIONS entry. The scroll texts are arbitrary in the English ("WOE UNTO YOU" on six of them), not a series. sc_elementalburstfire repeats the Morag Tong writ text and now reads "Queda señalada para su ejecución honorable la persona arriba mencionada..."; the writ_* books, later in the plan, still read "ha sido condenada a honorable ejecución..." and take the new form in their run (addendum "Run B19"). No dialogue edited. | 24 | 24 | 0 | 0 | this commit |
 | B18 | Books 409-432 of the plan (book-sc_malaki .. book-sc_daydenespanacea) on the combined brief, all scrolls; 24 units, 24 extracted, 15 changed and 9 already matching. No disputes; three verifier corrections: sc_Tyronius "tus confiados compañeros" (the English "trusting colleagues" does not blame the dead), sc_blackdespair "INVOCA CON LA FE DE QUE TUS ENEMIGOS DEBEN SER DESTRUIDOS." ("deber", not "haber de"), sc_daerirsmiracle "Por quien estuvo primero en las aguas profundas" (no gender the English does not give); its twin sc_cureblight_ranged took the same line by hand before the apply. Variety: sc_Tyronius "una que otra tumba" (DECISIONS 78) and sc_Malaki "Debes saber" (not "Has de saber"), by hand. No new rulings, no DECISIONS entry. The 10 stale variety-keep.txt rows (36 Lessons sermons) predate the run and are left for a hand edit. No dialogue edited. | 24 | 21 | 3 | 0 | this commit |
 | B17 | Books 385-408 of the plan (book-bookskill_mercantile4 .. book-sc_indie) on the combined brief, re-extracted and re-run (the batches verified on 2026-09-28 predated DECISIONS 305-307; kept in tmp/batches-b17-20260928/, not applied); 24 units, 23 extracted (bookskill_sneak5 keep-listed, a 36 Lessons sermon), 22 applied: a safety classifier stopped both the writer and the verifier of bookskill_restoration1, which is deferred to a hand edit (Deferred items). One dispute, decided by the dispute review (scratch/archive/20260904-prose-disputes.md "Books run 17"; draft DECISIONS 308 in scratch/20261015-b17-drafts.md): sc_Indie "mi fiel armadura de cuero" (leather is an armor class; not bare "cuero", "chamarra" or "chaqueta"). The review also overturned both A Dance in Fire verifiers: the Building Commission is a named company, "la Comisión de la Construcción de Atrius / de Lord Vanech" with capitals (ch. 6 and 7 here, ch. 3 BookSkill_Athletics2 by hand, ch. 5 BookSkill_Marksman2); "la Voz del Pueblo"; two tables/proper-nouns.tsv rows. Queued fixes done: bookskill_unarmored2 "cuidador" (DECISIONS 307), mysticism1, sneak1, speechcraft2 and the calq rows 385, 387, 393, 394, 403, 407; BookSkill_Mysticism5 (spell-nofix, by hand) takes the series forms "13 de Última Semilla", "Mi querido Koniinge:", "T amgo,". security2 "forúnculos" normalized to the allowed "furúnculos". Lint: accepted exceptions added for glass.legacy (security5) and master.legacy (unarmored2); five stale exceptions removed (candle sneak1, hide sneak4, manor security4, old-man unarmored2, witch restoration3). speechcraft2's markup warning (\r\n 82->81) brings it to the English's count. 29 words to spell-allow (Undrape, Ís, arnesiano, drenador and 25 inflected, diminutive or technical forms). No dialogue edited; linkmap and learnable unchanged (2032 ok, 0 lost). | 24 | 7 | 15 | 1 | this commit |
 | B16 | Books 361-384 of the plan (book-bookskill_enchant5 .. book-bookskill_mercantile2) on the combined brief; 24 units, 21 extracted (bookskill_heavy armor5, long blade3 and medium armor5 keep-listed, 36 Lessons sermons). Two disputes, decided by the dispute review before the apply (scratch/archive/20260904-prose-disputes.md "Books run 16"; draft DECISIONS 307 in scratch/20261015-b16-drafts.md): "caretaker" is "cuidador" in the four Charwich-Koniinge letters (hand to hand3 and 4 here, BookSkill_Mysticism5 by hand, spell-nofix; unarmored2 in B17, whose verified batch already has it), not "vigilante" (a watchman); bookskill_illusion1 "deshaz cualquier otra conspiración que hayas urdido" for "unhatch whatever other plots" (an order to call them off, not the dare "urde"). Queued fixes done: DECISIONS 305 applied, bookskill_hand to hand5 "la mismísima Melena" and BookSkill_Athletics2 "la cólera de la Melena" (spell-nofix, by hand); terms/core `mane.title` loses both pending exceptions and cites 305 (provenance documented); hand to hand5 "Danza de las Dos Lunas", illusion4 "Cuentos y Velas", hand to hand1 "el Peregrino", illusion5 "¿Qué significa todo esto, señor?", mercantile2 "Uriel, dándose cuenta" gone, the calq rows 365, 366, 378, 380, 383; long blade3 (keep-listed) already had "rey Tsaesci" lower case. Lint: accepted exceptions added for glass.legacy (marksman4, "a glass of wine") and recall.legacy (hand to hand2, the verb); the stale mug.legacy exception on marksman3 removed; `just term-index` regenerated terms/decisions.md. 16 words to spell-allow (clarísimo, quincunce, spiritas, trastatarabuela, Exbanquero and 11 inflected, diminutive or superlative forms). Queued for later: BookSkill_Mysticism5's old series forms (by hand); B17's verified batches date from 2026-09-28 and are checked against the addendum before they apply. No dialogue edited. | 24 | 7 | 12 | 2 | this commit |
@@ -301,12 +302,12 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 147. Optional units remaining: 189.
-Next required unit: book-sc_daynarsairybubble (plan row 433; `sh scripts/pass6/make_book_units.sh 433 456`, run B19).
+Required units remaining: 123. Optional units remaining: 189.
+Next required unit: book-sc_gonarsgoad (plan row 457; `sh scripts/pass6/make_book_units.sh 457 480`, run B20).
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 147 | book-sc_daynarsairybubble | required |
+| books | 123 | book-sc_gonarsgoad | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |

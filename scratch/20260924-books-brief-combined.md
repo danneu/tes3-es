@@ -1041,6 +1041,19 @@ flag; the classes are in Part 1. The English settles every item below.
   "me/te purifico": "Por quien estuvo primero en las aguas profundas".
   "una que otra" (sc_Tyronius), "Debes saber" (sc_Malaki).
 
+### Run B19 (rows 433-456), done
+
+- Scrolls only, nothing queued; all 24 accepted. Their texts are
+  arbitrary in the English (sc_firstbarrier, fourthbarrier, flamebane,
+  frostbane, flameguard and frostguard all say "WOE UNTO YOU"), not a
+  series. **sc_elementalburstfire** (440) repeats the Morag Tong writ
+  text, now "Queda señalada para su ejecución honorable la persona arriba
+  mencionada, conforme a la tradición y la práctica legítimas del gremio
+  de la Morag Tong. El portador de este documento inapelable tiene
+  licencia oficial para dar muerte a dicha persona." The writs (writ_*,
+  later in the plan) still read "ha sido
+  condenada a honorable ejecución..." and take this form in their run.
+
 ### Later runs
 
 - **Found in run B17** (series above): **bookskill_restoration1** (389,
