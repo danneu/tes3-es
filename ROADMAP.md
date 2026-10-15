@@ -234,8 +234,11 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       unit; DECISIONS 86-136 for the run entries, 135 for the opening)
 - [x] Books: runs B01-B25, every required book reviewed once (DECISIONS
       273-309; run log in STATUS.md)
-- [x] Done: every required batch reviewed once; the optional voice
-      units stay a backlog outside the done test (DECISIONS 311)
+- [ ] Protected books: the 30 Book records in `variety-keep.txt` and
+      `spell-nofix.txt` that the plan cannot reach, reviewed by hand
+      (DECISIONS 312)
+- [ ] Done: every required batch reviewed once; the optional voice
+      units stay a backlog outside the done test (DECISIONS 311, 312)
 
 ## 7. Flavor and whimsy
 

@@ -9,7 +9,7 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-10-15)
 
-Pass 6, "Naturalness in prose", is done (DECISIONS 311). Morrowind and Tribunal dialogue are done
+Pass 6, "Naturalness in prose": one run left, the 30 protected books (P01, DECISIONS 312). Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
 The game-opening unit is done (DECISIONS 135). Bloodmoon dialogue is
 complete (run 51) and the journals the `Espanol - Correccion Quests`
@@ -46,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: pass 6 is
-done (DECISIONS 311) and every numbered pass in ROADMAP.md is closed. Open: the
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: run P01,
+the protected books by hand (DECISIONS 312); then pass 6 is done. Open: the
 ROADMAP Deferred item (the player-sex split, DECISIONS 243), the Deferred
 items below, and the optional voice units.
 
