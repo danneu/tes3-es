@@ -3814,3 +3814,40 @@ plan hash and progress baseline count them).
 
 Consequences: ROADMAP pass 6 "Done" is checked off with this entry.
 STATUS keeps the optional units in "Remaining units".
+
+## 312. Pass 6 reopens for the protected books the plan left out (2026-10-15)
+
+Context: entry 311 closed pass 6 on the plan's count. The plan has no
+unit for a Book record listed in `variety-keep.txt` or `spell-nofix.txt`,
+because the workflow applies through `batch-apply` and no script may
+edit those records. The 36 Lessons volumes had their full review in
+pass 7 (entry 158). The other 30 had at most spot fixes: the scripture
+and liturgy (bk_ArcanaRestored, bk_BookDawnAndDusk, the Saryoni sermons,
+bk_vivec_murders and the rest), the two Barenziah novels that are
+keep-listed for one quoted passage each, and the six deliberately
+misspelt letters, journals and playscript. The two N'Gasta Kvata Kvakis
+copies are an invented language and need no prose review. Separately,
+sc_fur_armor (entry 310) turned out to be a verified batch from
+2026-09-09 that was never applied. A check of every verified batch
+against src/ found no other such book. The 39 dialogue rows it lists
+were overridden later on purpose, by the twins harmonization or by later
+rules (lower-case "mujer sabia", entry 152(4)'s gold sums).
+
+Decision: pass 6 is not done until those 30 books are reviewed once.
+They are reviewed by hand: Opus reviewers read each book whole against
+its English and the books brief. They keep what the record's keep reason
+protects (the vosotros/vos register, the named misspellings and
+elisions), and in the two Barenziah novels they protect only the quoted
+blessing and incantation. They draft exact span edits. A read-only
+script turns each span into its raw JSON form and checks that it occurs
+exactly once, and the edits are made with the editor, never by a script
+that writes src/. Words added to the spell-nofix books are spell-checked
+on their own, since `just spell` skips those records.
+
+Rejected: leaving the books as they are behind entry 311 (they are
+required text a player reads, and the keep lists protect a register,
+not a review); lifting the keep rows to run the workflow (the rows are
+the registry that stops bulk tools rewriting those records).
+
+Consequences: ROADMAP pass 6 "Done" is unchecked and gains a
+protected-books item. STATUS's position names the run.
