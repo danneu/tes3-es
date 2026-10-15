@@ -827,6 +827,16 @@ English changes.
   de la Frontera"); "el Rey Sombrío"; "Eldengrove" kept in English;
   "homunculosos" (Schiavas's malapropism); "piel blanda" (smoothskin).
 
+### Series set by run B16 (draft DECISIONS 307)
+
+- **"caretaker"** in the Charwich-Koniinge letters (bookskill_unarmored2,
+  BookSkill_Mysticism5, bookskill_hand to hand3 and 4) is **"cuidador"**
+  ("el cuidador del cementerio", "el cuidador licántropo"), as the
+  Tribunal class Caretaker; never "vigilante" (a watchman).
+- **bookskill_illusion1** "unhatch whatever other plots you have": an
+  order to call them off, "deshaz cualquier otra conspiración que hayas
+  urdido"; not "urde" (a dare, the sense reversed).
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -983,17 +993,42 @@ flag; the classes are in Part 1. The English settles every item below.
 - Calq rows 337, 350 axe2, 351 block2, 353 blunt weapon3, 356
   destruction2, 358 destruction4.
 
+### Run B16 (rows 361-384), done
+
+- **bookskill_hand to hand1** (362): "el Peregrino", "el Capitán".
+- **bookskill_hand to hand3** (364), **bookskill_hand to hand4** (365):
+  "cuidador"; BookSkill_Mysticism5 (spell-nofix) by hand likewise.
+- **bookskill_hand to hand5** (366): "la mismísima Melena", "Danza de las
+  Dos Lunas"; BookSkill_Athletics2 (spell-nofix) "la cólera de la Melena"
+  by hand; both `mane.title` exceptions removed.
+- **bookskill_illusion1** to **5** (370-374): magic schools; illusion4
+  "Cuentos y Velas"; illusion5 "¿Qué significa todo esto, señor?".
+- **bookskill_long blade3** (376, keep-listed): "rey Tsaesci",
+  "serpientes Tsaesci" were already lower case in src.
+- **bookskill_mercantile2** (384): "Uriel, dándose cuenta" gone.
+- Calq rows 365, 366, 378, 380, 383.
+
 ### Later runs
 
+- **Found in run B16** (series above): **bookskill_unarmored2** (404,
+  B17): "cuidador" at its 8 "caretaker" sites; its 2026-09-28 verified
+  batch already has them, so a re-extraction must not keep src's
+  "vigilante". **BookSkill_Mysticism5** (spell-nofix, by hand): still has
+  the old series forms "Día 13 de la Última Semilla", "Mi Querido
+  Koniinge," and "T Amgo,"; bring them to the other volumes' forms. **B17's
+  verified batches** (plan units 387-404) date from 2026-09-28, before the
+  B15 and B16 rulings and the B17 items below; check each against this
+  addendum before applying them.
+
 - **Found in run B15** (series above): **bookskill_hand to hand5** (366,
-  B16): "El mismo Mane" -> "la mismísima Melena" (owner, DECISIONS 305
+  done in B16): "El mismo Mane" -> "la mismísima Melena" (owner, DECISIONS 305
   draft), and "Two-Moons Dance" -> "Danza de las Dos Lunas" in every use
   (the temple in Torval, its masters, "the Two-Moons"); remove the
   terms/core `mane.title` exception for this record in the same commit
   (lint reports it stale once fixed). **BookSkill_Athletics2**
-  (spell-nofix, by hand, B16): "la cólera de Mane" -> "la cólera de la
+  (spell-nofix, by hand, done in B16): "la cólera de Mane" -> "la cólera de la
   Melena", and remove its `mane.title` exception likewise.
-  **bookskill_illusion4** (373, B16): "Cuentos y Sebos" (twice) ->
+  **bookskill_illusion4** (373, done in B16): "Cuentos y Sebos" (twice) ->
   "Cuentos y Velas", as Palla II. **bk_manyfacesmissinggod**
   (variety-keep, Part 3): copies bk_varietiesoffaithintheempire's B15
   text where the English is the same, not the reverse.
@@ -1050,7 +1085,7 @@ flag; the classes are in Part 1. The English settles every item below.
   (193, done in B09): the calque "Las siguientes son notas" (Huleeya's notes now
   open without it). **bk_darkestdarkness** (210, done in B09): "Padre de las
   Intrigas" -> "Padre de las Conspiraciones". **bookskill_long blade3**
-  (376, B16): "rey Tsaesci", "serpientes Tsaesci" lower case.
+  (376, done by B16): "rey Tsaesci", "serpientes Tsaesci" lower case.
   **bookskill_speechcraft2** (401, B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
@@ -1074,15 +1109,15 @@ flag; the classes are in Part 1. The English settles every item below.
   discipline) lower case. **bookskill_destruction2** (356, done in B15): magic
   schools (26, the Bero rebuttal); calq passive.
 - **bookskill_enchant3** (359, done in B15): magic schools.
-- **bookskill_hand to hand1** (362, B16): "San Veloth el peregrino
+- **bookskill_hand to hand1** (362, done in B16): "San Veloth el peregrino
   apareció", "San Nerevar el capitán apareció" -> "el Peregrino", "el
   Capitán"; calq passive.
-- **bookskill_illusion1** to **4** (370-373, B16): magic schools; 2 and 3
+- **bookskill_illusion1** to **4** (370-373, done in B16): magic schools; 2 and 3
   calq passive.
-- **bookskill_illusion5** (374, B16): "¿De qué se trata todo esto, señor?"
+- **bookskill_illusion5** (374, done in B16): "¿De qué se trata todo esto, señor?"
   -> "¿Qué significa todo esto, señor?" ("What is this all about, sir?");
   the quote marks follow the brief (raya or straight quotes, no curly).
-- **bookskill_mercantile2** (384, B16): "Uriel, dándose cuenta" for "Uriel,
+- **bookskill_mercantile2** (384, done in B16): "Uriel, dándose cuenta" for "Uriel,
   on cue".
 - **bookskill_mysticism1** (388, B17): magic schools.
 - **bookskill_sneak1** (397, B17): "los castigados y deshojados árboles del
@@ -1114,8 +1149,8 @@ flag; the classes are in Part 1. The English settles every item below.
   bk_specialfloraoftamriel (done in B14), 333 bk_truenatureoforcs (done in B14), 337
   bk_vampiresofvvardenfell2 (done in B15), 350 axe2 ("Pero tío" is Torik's uncle and
   stays, A38; done in B15), 351 block2 (done in B15), 353 blunt weapon3 (done in B15), 358 destruction4 (done in B15), 365 hand to
-  hand4 (asumir), 366 hand to hand5 (tomar lugar), 378 marksman3 and 380
-  marksman5 (passive, tomar lugar), 383 mercantile1 (asumir), 385
+  hand4 (asumir, done in B16), 366 hand to hand5 (tomar lugar, done in B16), 378 marksman3 and 380
+  marksman5 (passive, tomar lugar, done in B16), 383 mercantile1 (asumir, done in B16), 385
   mercantile4, 387 mystery5, 393 security2, 394 security4, 403 unarmored1,
   407 note_peke_utchoo (ir a ser capaz). All "passive" unless marked;
   bookskill_* ids written without the prefix.

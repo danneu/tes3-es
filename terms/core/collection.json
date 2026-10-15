@@ -6497,6 +6497,17 @@
           "topic": "",
           "reason": "\"her glass of wine\", the drinking glass: \"su copa de vino\", not the vidrio material.",
           "status": "accepted"
+        },
+        {
+          "term_id": "glass.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_marksman4",
+          "field": "text",
+          "topic": "",
+          "reason": "\"a glass of wine\", the drinking glass: \"copa\", not the vidrio material (books run 16).",
+          "status": "accepted"
         }
       ],
       "legacy_notes": [
@@ -10570,17 +10581,6 @@
           "topic": "",
           "reason": "mug as the drink or the verb to mug, not the Jarra item.",
           "status": "accepted"
-        },
-        {
-          "term_id": "mug.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_marksman3",
-          "field": "text",
-          "topic": "",
-          "reason": "mug as the drink or the verb to mug, not the Jarra item.",
-          "status": "accepted"
         }
       ],
       "legacy_notes": [
@@ -12741,6 +12741,17 @@
           "field": "text",
           "topic": "Delyna Mandas",
           "reason": "\"I do not recall her name\" is the verb, not the spell",
+          "status": "accepted"
+        },
+        {
+          "term_id": "recall.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_hand to hand2",
+          "field": "text",
+          "topic": "",
+          "reason": "recall the verb (\"Don't you recall\", \"Yes, I recall\"), not the Retorno spell (books run 16).",
           "status": "accepted"
         }
       ],
@@ -48208,8 +48219,8 @@
           "Melena"
         ]
       },
-      "rationale": "Owner ruling of 2026-09-28 (books run B15, draft DECISIONS 305 in scratch/20260928-b15-drafts.md): the feminine noun with its article, whatever the holder's sex, agreeing in the feminine (\"la mismísima Melena\"); capital as a title standing for the holder.",
-      "provenance": "partial",
+      "rationale": "Owner ruling of 2026-09-28 (books run B15, DECISIONS 305): the feminine noun with its article, whatever the holder's sex, agreeing in the feminine (\"la mismísima Melena\"); capital as a title standing for the holder.",
+      "provenance": "documented",
       "rejected": [
         {
           "form": "el Melenas",
@@ -48220,39 +48231,16 @@
           "reason": "Owner ruling 2026-09-28: the English word left in the Spanish."
         }
       ],
-      "decision_refs": [],
+      "decision_refs": [
+        305
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "mane.title",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "BookSkill_Athletics2",
-          "field": "text",
-          "topic": "",
-          "reason": "pending run B16: the letter still writes \"la cólera de Mane\"; the B16 finisher applies \"la Melena\" by hand (spell-nofix) and removes this exception (owner ruling 2026-09-28, draft DECISIONS 305).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "mane.title",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_hand to hand5",
-          "field": "text",
-          "topic": "",
-          "reason": "pending run B16 (plan row 366): \"El mismo Mane\"; the B16 finisher applies \"la mismísima Melena\" and removes this exception (owner ruling 2026-09-28, draft DECISIONS 305).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
-      "limitations": [
-        "Draft DECISIONS 305 (owner ruling, 2026-09-28) is not yet appended to DECISIONS.md; once it is, set decision_refs to [305] and provenance to documented."
-      ]
+      "limitations": []
     }
   ]
 }

@@ -7,7 +7,7 @@ reads first to know where things stand, and the one file subagents are
 expected to edit when they finish or defer something. Update it in the same
 commit as the work. Plain ASCII except Spanish text.
 
-## Current position (2026-09-24)
+## Current position (2026-10-15)
 
 Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
@@ -19,7 +19,7 @@ dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
 for players. What remains in the required queue is the books. They
 resumed on 2026-09-24 with run B03 (DECISIONS 273: the book queue under
-Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12, B13, B14 and B15 on 2026-09-28. The brief is
+Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12, B13, B14 and B15 on 2026-09-28, and B16 on 2026-10-15. The brief is
 `scratch/20260924-books-brief-combined.md`, the books brief
 `scratch/20260909-books-brief.md` with the 2026-09-24 addendum
 `scratch/20260924-books-brief-addendum.md` (rules decided since 2026-09-10
@@ -27,10 +27,10 @@ and the queued fixes by book and run); the workflow's `brief` argument
 points at the combined file. Book units are one whole record each, 24 per
 run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh 361 384 # extract the 361st..384th book units of the plan
+    sh scripts/pass6/make_book_units.sh 385 408 # extract the 385th..408th book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
-    sh scripts/pass6/apply_run.sh                     # apply the reviewed batches
+    sh scripts/pass6/apply_run.sh "<verified files>"  # apply the reviewed batches (the argument is required; with none it applies nothing)
     sh scripts/pass6/checks.sh                        # the pre-commit check set
 
 The "Remaining units" table under "Queue and recorded completions" holds the
@@ -46,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B16
-(plan units 361-384; B17, rows 385-408, is pending or in progress).
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B17
+(plan units 385-408; 387-404 already have verified batches from 2026-09-28).
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -71,6 +71,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B16 | Books 361-384 of the plan (book-bookskill_enchant5 .. book-bookskill_mercantile2) on the combined brief; 24 units, 21 extracted (bookskill_heavy armor5, long blade3 and medium armor5 keep-listed, 36 Lessons sermons). Two disputes, decided by the dispute review before the apply (scratch/archive/20260904-prose-disputes.md "Books run 16"; draft DECISIONS 307 in scratch/20261015-b16-drafts.md): "caretaker" is "cuidador" in the four Charwich-Koniinge letters (hand to hand3 and 4 here, BookSkill_Mysticism5 by hand, spell-nofix; unarmored2 in B17, whose verified batch already has it), not "vigilante" (a watchman); bookskill_illusion1 "deshaz cualquier otra conspiración que hayas urdido" for "unhatch whatever other plots" (an order to call them off, not the dare "urde"). Queued fixes done: DECISIONS 305 applied, bookskill_hand to hand5 "la mismísima Melena" and BookSkill_Athletics2 "la cólera de la Melena" (spell-nofix, by hand); terms/core `mane.title` loses both pending exceptions and cites 305 (provenance documented); hand to hand5 "Danza de las Dos Lunas", illusion4 "Cuentos y Velas", hand to hand1 "el Peregrino", illusion5 "¿Qué significa todo esto, señor?", mercantile2 "Uriel, dándose cuenta" gone, the calq rows 365, 366, 378, 380, 383; long blade3 (keep-listed) already had "rey Tsaesci" lower case. Lint: accepted exceptions added for glass.legacy (marksman4, "a glass of wine") and recall.legacy (hand to hand2, the verb); the stale mug.legacy exception on marksman3 removed; `just term-index` regenerated terms/decisions.md. 16 words to spell-allow (clarísimo, quincunce, spiritas, trastatarabuela, Exbanquero and 11 inflected, diminutive or superlative forms). Queued for later: BookSkill_Mysticism5's old series forms (by hand); B17's verified batches date from 2026-09-28 and are checked against the addendum before they apply. No dialogue edited. | 24 | 7 | 12 | 2 | this commit |
 | B15 | Books 337-360 of the plan (book-bk_vampiresofvvardenfell2 .. book-bookskill_enchant4) on the combined brief; 24 units, 23 extracted (bookskill_enchant4 keep-listed, a 36 Lessons sermon). Three disputes, all decided before the apply: bk_widowdeed "Sello del cacique Abelmawia" lower case (a rank before a name; only a bare signature line keeps "Cacique"), bk_words_of_the_wind "Ruego por el alma sabia" (the English "the wise one" marks no gender), bookskill_destruction2 "la Nube vampírica" (a named spell with no record, sentence case). Owner ruling: "the Mane" is "la Melena" (draft DECISIONS 305 in scratch/20260928-b15-drafts.md), in bk_varietiesoffaithintheempire (was "el Melenas") and bk_wherewereyoudragonbroke; new terms/core `mane.title` (provenance partial until 305 is appended; two accepted exceptions, BookSkill_Athletics2 and bookskill_hand to hand5, that B16 removes when it applies the form). Series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 15"; draft DECISIONS 306): bk_varietiesoffaithintheempire takes every queued fix (descriptive epithets lower case, "dioses-reyes", "el Empeño Psijic", "el Nacido de Dragón", "Heredero del Trono de los Reyes Cercenados" as the 6 dialogue lines), "Danza de las Dos Lunas" for Two-Moons Dance, "Papá Alto" for Tall Papa, "el Dios Ausente", "la anticipación de X" lower case as bk_anticipations and bk_vivecandmephala (changed after the apply), "el Conflicto akaviriano" (was "Conflicto Akaviri", a capital demonym); "Amuleto de los Reyes" in it and bk_wherewereyoudragonbroke (DECISIONS 294(2)); bookskill_enchant3 "Cuentos y Velas" for Tales and Tallows; bk_yellowbook426 takes bk_redbook426's layout, "por la gracia de Almsivi" and its twin line "alto consejero y Lord de Morrowind", and Velanda is "Lady de la plantación Omani" as redbook's "Lady de Maar Gan" (finisher, over the verifier's "consejero supremo y señor"); bk_widowdeed the DECISIONS 299/304 formula. tables/proper-nouns.tsv: "Reyes Divididos" removed (no use left), the "Reyes Cercenados" note corrected to "Trono", 13 byname and name rows added. Queued fixes done: every B15 item of the addendum's "Later runs" and the calq rows 337, 350, 351, 353, 356, 358. Queued for later: bookskill_hand to hand5 and illusion4 (B16), BookSkill_Athletics2 and bk_manyfacesmissinggod (by hand). Lint: the god-king.legacy exception on bk_varietiesoffaithintheempire went stale and is removed; `just term-index` regenerated terms/decisions.md (it also picks up the terms added since it was last generated). 23 words to spell-allow (Eldengrove, Eldenwood, Matadioses, Raspahuesos, cyronórdicos, oricalco, geas, statu, sobrealma and 14 inflected or plain forms). No dialogue edited; linkmap and learnable unchanged (2032 ok, 0 lost). | 24 | 8 | 12 | 3 | this commit |
 | B14 | Books 313-336 of the plan (book-bk_saryoni_note .. book-bk_vampiresofvvardenfell1) on the combined brief; 24 units, 24 extracted (bk_sottildescodebook and bk_treasuryreport no-ops: cipher text). One dispute: bk_tamrielicreligions "the Fellows of the Imperial Society" / "the Society". Orchestrator ruling: "la Sociedad Imperial" with capitals, a named learned body; new tables/proper-nouns.tsv phrase row; the dialogue's common noun "sociedad imperial" (1805, 3167) unchanged. Series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 14"; draft DECISIONS 304 in scratch/20260928-b14-drafts.md): bk_truenatureoforcs quotes Malacath with bk_BookOfDaedra's wording and capitals ("cuyo dominio es el amparo de los despreciados y los marginados, el Juramento Solemne y la Maldición Sangrienta"; no "guardián de", as the English drops "keeper of"; orchestrator ruling over the verifier's lower case), "el Viejo Noqueador" as bk_fivesongsofkingwulfharth, and its title line back to "La verdadera naturaleza de los orcos" (DECISIONS 214: the full form the 31-character name dropped; the writer had put the name and lint reported the exception stale); bk_sharnslegionsofthedead is bk_legionsofthedead's B11 text plus "[Copia personal de Sharn gra-Muzgob.]"; the stronghold deeds take the DECISIONS 299 formula, "Su Excelencia, el duque de Vvardenfell" for "His Grace", "En fe de lo cual firmo al pie", "Sello de la parte compradora" (the player, unmarked, DECISIONS 265(1)) and "Sello del vasallo" (masculine generic, no natural unmarked form, 243); bk_thelostprophecy's verse matches its dialogue quote 1900326399200225427 word for word ("contrarresta siete maldiciones"), and both Apographa brackets read "abad de Holamayan"; bk_shalitjournal_deal takes the NPC's spelling Muvrulea (the English "Mulvrulea" once) and bk_seydaneentaxrecord Teruise Girvayne (the English "Terurise Grivayne"); bk_uleni's_papers follows bk_hospitality_papers's legal frame ("Por cuanto", "la muthsera maestra", "lady-maga" beside "lord-mago", "prefecto de hospitalidad", "Firmado:"). Coinages: "Pasamuros" (Passwall, bk_seniliasreport, no record), "Su Reverendísima" (his Reverend Honor, bk_saryoni_note). Queued fixes done: bk_shalitjournal_deal "entrometidos"; the deeds; the Apographa brackets; the calq rows 321 and 333. Spell: bk_seniliasreport's heading "n.º 11" -> "Informe 11 de la excavación de Nchuleftingth"; 8 words to spell-allow (Reverendísima, Pasamuros, boojums, snarks, redivivos, carcomernos, dañarlos, valiosísimo). No dialogue edited; linkmap and learnable unchanged (2032 ok, 0 lost). | 24 | 15 | 9 | 1 | this commit |
 | B13 | Books 289-312 of the plan (book-bk_onoblivion .. book-bk_responsefromdivaythfyr) on the combined brief; 24 units, 23 extracted (bk_realbarenziah4 keep-listed; bk_ordersforbivaleteneran, bk_propertyofjolda and bk_responsefromdivaythfyr no-ops: cipher text and a sign). Two disputes, one question: the Poison Song title line (bk_poisonsong3, 5). Orchestrator ruling: all seven volumes read "Canción venenosa / Libro N", the name's words, because the English heading "The Poison Song / Book N" is the same title as the name "Poison Song N" (DECISIONS 294(1), 289(3)); vols. II-VII changed from "La canción venenosa". Series review after the workflow (scratch/archive/20260904-prose-disputes.md "Books run 13"; draft DECISIONS 303 in scratch/20260928-b13-drafts.md): the Poison Song volumes share "la tía Ulliah", "el tío Triffith" (kinship lower case), "la Canción" with the capital, "Serjo" before a name (18 uses outside the series) and "serjo" and "kena" as vocatives (vol. II "Disculpe, kena", "Ese no, kena", DECISIONS 299(2)), "legado" for the ring Edebah calls Tay's "inheritance" (vol. III, IV, and V's "me había robado mi legado"), "iniciado veterano" (III, IV), "la señal de Retorno" (V, VI), "cenagal" (VI, DECISIONS 297); bk_ordolegionis opens with the sentence of its dialogue twin 1620192062361913125 ("La Legión Imperial, el ejército más disciplinado y eficaz de la historia, ..."); bk_redbook426 "de las resoluciones que tomó el consejo" as bk_BrownBook426's same English, "por la gracia de Almsivi" lower case (DECISIONS 299); bk_provinces_of_tamriel takes its province topic lines' Spanish; bk_onoblivion "el Padre de los Hombres Bestia" as bk_BookOfDaedra, "Puerto-Helado" as BookSkill_Restoration4, "Sombra de la Luna", "Nocturna"; bk_BookOfDaedra and bk_Yagrum's_Book "Nocturnal" -> "Nocturna" by hand (brief, B07); bk_realbarenziah2 keeps the alias "Berry", and bk_RealBarenziah1 (variety-keep, by hand) "Churri" -> "Berry" (4) and "dijo Berry" where the English says Berry; bk_reflectionsoncultworship... keeps "los nativos de las Tierras Centrales" (DECISIONS 287(3)). Queued fixes done: bk_pillowinvoice item line; bk_realbarenziah2 "les encontró"; the calq rows 289, 295, 296, 298, 303, 306. Lint: bk_redorancookingsecrets "tazón" -> "cuenco" (bowl.legacy). Variety: bk_poisonsong4 "¡Venga, por favor!" -> "¡Por favor, venga!" (a usted imperative the interjection row catches). Spell: bk_poisonsong2 "el torque" -> "la torques" (the necklace), bk_realbarenziah2's stutter "n-no..." -> "no..."; 16 words to spell-allow (Berry, daimones, ulmaria, the drawled úl, and 12 inflected forms). No dialogue edited; linkmap and learnable unchanged (2032 ok, 0 lost). | 24 | 12 | 11 | 2 | this commit |
@@ -298,12 +299,12 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 219. Optional units remaining: 189.
-Next required unit: book-bookskill_enchant5 (plan row 361; `sh scripts/pass6/make_book_units.sh 361 384`; rows 361-408 are runs B16-B17, pending or in progress).
+Required units remaining: 195. Optional units remaining: 189.
+Next required unit: book-bookskill_mercantile4 (plan row 385; `sh scripts/pass6/make_book_units.sh 385 408`, run B17). Plan units 387-404 already have verified batches from 2026-09-28; check them against the addendum (B15 and B16 rulings, the B17 items of "Later runs") before applying them.
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 219 | book-bookskill_enchant5 | required |
+| books | 195 | book-bookskill_mercantile4 | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -569,6 +570,14 @@ and "Danza de las Dos Lunas", BookSkill_Athletics2 (spell-nofix, by hand)
 bookskill_illusion4 (373, B16) "Cuentos y Velas"; bk_manyfacesmissinggod
 (variety-keep, by hand) copies the catalogue and writes "Papá Alto". The
 addendum's "Later runs" lists them by plan row.
+
+Book notes from run B16 (draft DECISIONS 307): "caretaker" in the
+Charwich-Koniinge letters is "cuidador", never "vigilante";
+bookskill_unarmored2 (404, B17) takes it, and its verified batch already
+has it. BookSkill_Mysticism5 (spell-nofix, by hand) still has the old
+series forms ("Día 13 de la Última Semilla", "Mi Querido Koniinge,", "T
+Amgo,"). The B15 items for hand to hand5, illusion4 and Athletics2 are
+done.
 
 ## Deferred items
 
