@@ -655,6 +655,17 @@ entry's status with a new entry (never edit an old one) and removing the row.
 
 ## Open owner calls
 
+### Waiting on the owner (from 2026-10-15)
+
+The owner is away and asked agents to keep working as editor and to log
+here, not ask, anything that needs the owner. Wording and register calls are
+the editor's; only destructive steps, rows of the two protected lists, and
+reversals of an earlier owner call wait here. Each row has a recommendation.
+
+- No-op records deletion (Deferred items, DECISIONS 204): needs an explicit
+  yes because it deletes data. Recommendation: keep waiting until coverage
+  is closed, as the 2026-09-11 call says.
+
 Rows of the two `Type:id` lists that no longer excuse what they were written
 for (TOOLING 181). They are a call rather than a finding because those files
 are also the tree's registry of records no script may rewrite (`just replace
