@@ -3998,3 +3998,39 @@ English).
 Consequences: four spans in 28_Book.json; new term
 `dumac-dwarf-orc.epithet`. Correction: entry 313's "orco-Enano" never
 existed in the tree.
+
+## 316. The Saryoni graces reworded in the books and the shrine scripts together (2026-10-15)
+
+Context: entry 313 kept the sermon books' grace text identical to the
+shrine scripts' MessageBox text and deferred its faults. A reading of
+all seven graces against the English found two named faults and four
+more: Justice's "el reparto justo obtiene ... como fruto" (fair dealing
+is conduct, and "como fruto" is padding); Pride's "me mantendré junto a
+ellos" ("stay beside them" for "insist upon them"); Humility's
+"grandioso mundo" ("grandiose" for "greater") with two verbs sharing one
+object; Valor's "desalentaré" ("lose heart" for "quail"); Daring's
+"evitaré ... bajo la máscara" ("shun", "behind"); Courtesy's
+"perniciosa" ("ruinous" for "hurtful").
+
+Decision: (1) The six graces read: Valor "No me arredraré ni daré la
+espalda, sino que haré frente a mis enemigos y a mi miedo"; Daring "No
+rehuiré el riesgo ni me esconderé tras la máscara del consejo prudente,
+pues la fortuna favorece a los audaces"; Justice "... pues el trato
+justo se gana el amor, la confianza y el respeto de nuestro pueblo";
+Courtesy "No diré palabra hiriente ni áspera, sino que hablaré con
+respeto, ..."; Pride "... y los haré valer, a ellos y a mis antiguos
+derechos" ("hacer valer" is the Spanish for insisting on rights);
+Humility "No me pavonearé ni me acicalaré con vanidad, sino que
+conoceré el lugar que ocupo en el ancho mundo y daré gracias por él".
+Generosity stays as aligned in run A118. (2) The books and the scripts
+change together and stay identical; the scripts change only `text`, as
+in A118, since OpenMW compiles the source at load.
+
+Rejected: Pride "me afirmaré en ellos" (with persons it reads "lean on
+them"); "los defenderé con firmeza" (adds "defend"); Courtesy "aplacar
+la ira" ("apartar" keeps the Proverbs echo).
+
+Consequences: two books (keep-listed, edited by hand) and seven Script
+records in 08_Script.json. The book headings stay lower case ("La
+gracia del valor") while the scripts write "La Gracia del Valor"; that
+casing is left for a later pass, not a fault of meaning.
