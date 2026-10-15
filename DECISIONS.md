@@ -4034,3 +4034,35 @@ Consequences: two books (keep-listed, edited by hand) and seven Script
 records in 08_Script.json. The book headings stay lower case ("La
 gracia del valor") while the scripts write "La Gracia del Valor"; that
 casing is left for a later pass, not a fault of meaning.
+
+## 317. "Lady Almalexia" and "Lady Barenziah" everywhere; "nuestra señora" stays devotional (2026-10-15)
+
+Context: entry 314 deferred the split between "Lady Almalexia" (the
+Morrowind lines and books) and "la señora Almalexia" (most Tribunal
+lines). The English itself differs: Morrowind writes "Lady Almalexia",
+Tribunal "the Lady Almalexia" 16 times and "our Lady Almalexia" 4 times.
+Entry 76(3) made Barenziah "la señora Barenziah" after "la señora
+Almalexia", but six Tribunal lines still say "Lady Barenziah". Lord
+Vivec and Lord Sotha Sil are "Lord" in every plugin, also for Tribunal's
+"the Lord Sotha Sil". Entry 46 keeps Lord and Lady as capitalized
+English loans, and entry 314(4) says a title before a name stays a
+title.
+
+Decision: (1) "Lady" or "the Lady" before Almalexia's or Barenziah's
+name is "Lady", with no article: "con Lady Almalexia", "Lady Barenziah
+regresó". One goddess or queen has one name in every plugin, and the
+triad reads "Lord Vivec, Lord Sotha Sil y Lady Almalexia". This
+supersedes 76(3). (2) "our Lady Almalexia" stays "nuestra señora
+Almalexia": it is devotional, and "servicio a nuestra señora" is a topic
+id the Greeting line must keep. A bare "the Lady" with no name stays "la
+señora" (entry 313(5)). (3) "The Most Blessed Lady Almalexia" is "La
+Santísima Almalexia", the Spanish devotional superlative, beside "la
+Bendita Almalexia" of entry 253.
+
+Rejected: "la señora Almalexia" everywhere (three edits, but it
+contradicts 314(4) and the Lords); keeping the split by the English
+article (one person would carry two names in the same quest).
+
+Consequences: 16 Almalexia lines and 6 Barenziah lines in the Tribunal
+dialogue; two Real Barenziah books (keep-listed, edited by hand). New
+terms with exceptions for the "our Lady" lines.
