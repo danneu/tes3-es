@@ -821,6 +821,15 @@ flag; the classes are in Part 1. The English settles every item below.
   **writ_alen**, **writ_berano**, **writ_hloggar** (later) take the same
   body; the target-name header is the only line that varies.
 
+### Run B24 (rows 553-579), done, the last required run
+
+- Writs as in B23; writ_vendu plural; the three Tribunal writs say "en
+  nombre del rey Hlaalu Helseth" (their English). book_dwe_* keep one
+  frame. bk_custom_armor: materials lower case, armor names verbatim.
+  bk_commontongue and bk_commontongue_irano: one text, "exenciones a la
+  importación". "Ebonheart", never "Ciudad de Ébano". bk_artifacts_tamriel
+  "la sabiduría tamriélica" (draft DECISIONS 309).
+
 ### Later runs
 
 - **Found in run B17** (series above): **bookskill_restoration1** (389,

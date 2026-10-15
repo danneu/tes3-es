@@ -17,9 +17,9 @@ plugin then carried too (run 52; that plugin was retired in run E02), so every
 dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 (class quiz, level-up messages) are done as `Ini` records in ini/ (DECISIONS
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
-for players. What remains in the required queue is the books. They
+for players. The books, the last of the required queue, are done: they
 resumed on 2026-09-24 with run B03 (DECISIONS 273: the book queue under
-Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12, B13, B14 and B15 on 2026-09-28, and B16 to B23 on 2026-10-15. The brief is
+Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12, B13, B14 and B15 on 2026-09-28, and B16 to B24 on 2026-10-15 (B24 took the last 27 units). Every required unit has been reviewed once; what is left is the Deferred items and the optional voice units. The brief was
 `scratch/20260924-books-brief-combined.md`, the books brief
 `scratch/20260909-books-brief.md` with the 2026-09-24 addendum
 `scratch/20260924-books-brief-addendum.md` (rules decided since 2026-09-10
@@ -27,7 +27,7 @@ and the queued fixes by book and run); the workflow's `brief` argument
 points at the combined file. Book units are one whole record each, 24 per
 run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh 553 576 # extract the 553rd..576th book units of the plan
+    sh scripts/pass6/make_book_units.sh <from> <to> # extract the from-th..to-th book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh "<verified files>"  # apply the reviewed batches (the argument is required; with none it applies nothing)
@@ -46,8 +46,10 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B24
-(plan units 553-576).
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: the
+required queue is empty. Open: the Deferred items (bookskill_restoration1
+by hand first), the Pass 6 done test in ROADMAP.md, and the optional voice
+units; the owner picks the order.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -71,6 +73,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B24 | Books 553-579 of the plan (book-writ_varro .. book-writ_hloggar), the last required run, on the combined brief; 27 units (the last three joined rather than making a run of three), 27 extracted, 25 changed, 2 already matching. Writs: the six take the B19 body; writ_vendu is plural (two targets); writ_Alen, writ_Berano and writ_Hloggar (Tribunal) say "en nombre del rey Hlaalu Helseth" as their English does. Two disputes and two pairs, decided by the dispute review (scratch/archive/20260904-prose-disputes.md "Books run 24"; draft DECISIONS 309 in scratch/20261015-b24-drafts.md): the seven book_dwe_* manuals keep their shared frame ("Este libro está escrito en lo que parece una lengua dwemer desconocida. Por los esquemas parece ser un manual ..."); bk_custom_armor writes its materials lower case as running text ("30 unidades de ébano en bruto"), its armor names verbatim from the Armor records; bk_commontongue and bk_commontongue_irano carry one text ("exenciones a la importación" for "remits"), only the Irano paragraph differing. Verifier corrections: bk_Alen_note cites "La lengua común" as a title, not caps; bk_commontongue_irano "no se encontró a nadie que testificara", "en menos de tres días"; bk_diary_sailor "Ebonheart"; book_dwe_mach00 back to the series frame. By hand: "Ciudad de Ébano" -> "Ebonheart" in DialogueInfo 937525612307228695 (TR_DBAttack), 1427848482992332617 (transporte a Vvardenfell), 1392327964637821771 (Asciene Rane), 654353502652722783 (asuntos del Fuerte); the last three now carry the English's Ebonheart link, so their three topic-graph-keep.tsv rows are removed and their linkmap/links.tsv en-accident rows become link rows. bk_artifacts_tamriel keeps "la sabiduría tamriélica" (lint: the term tamrielic-lore.book echoes it). "págueme" to spell-allow (bk_Teran_invoice). linkmap-learnable unchanged (2032 ok, 0 lost). | 27 | 21 | 4 | 2 | this commit |
 | B23 | Books 529-552 of the plan (book-sc_tranasasspellmire .. book-writ_therana) on the combined brief; 11 scrolls and 13 Morag Tong writs; 24 units, 24 extracted, 14 changed, 10 already matching. No disputes; one verifier correction: writ_navil's header "Navil y Ranes Ienith" (the English "Ranis" is a slip; the Npc record and every MT_WritNavil line say Ranes; DECISIONS 304). The 13 writs take the body set by sc_elementalburstfire in B19, "Queda señalada para su ejecución honorable la persona arriba mencionada, conforme a la tradición y la práctica legítimas del gremio de la Morag Tong. El portador de este documento inapelable tiene licencia oficial para dar muerte a dicha persona." (writ_navil in the plural, two targets). The one scroll changed, sc_vitality, had lost its ñ and accents ("NINA", "DEBIA"): "ERA UNA NIÑA ENCANTADORA... ME DOLIÓ ACTUAR ASÍ, PERO HICE LO QUE HABÍA QUE HACER". The last three writs (writ_alen, writ_berano, writ_hloggar) come later in the plan and take the same body. No new rulings, no DECISIONS entry. No dialogue edited. | 24 | 23 | 1 | 0 | this commit |
 | B22 | Books 505-528 of the plan (book-sc_salensvivication .. book-sc_toususabidingbeast) on the combined brief, all scrolls; 24 units, 24 extracted, all accepted: 5 changed, 19 already matching. No disputes, no corrections, no new rulings, no DECISIONS entry. sc_summonflameatronach and sc_summongoldensaint "¡CONTEMPLAD!" -> "¡CONTEMPLA!" (no vosotros); sc_summonskeletalservant, sc_supremedomination and sc_taldamsscorcher "SERVIRA" -> "SERVIRÁ". No other record in src has either old form. No dialogue edited. | 24 | 24 | 0 | 0 | this commit |
 | B21 | Books 481-504 of the plan (book-sc_manarape .. book-sc_reynosfins) on the combined brief, all scrolls; 24 units, 24 extracted, all accepted and all 24 already matching src, so no record changed. No disputes, no corrections, no new rulings, no DECISIONS entry. No dialogue edited. | 24 | 24 | 0 | 0 | this commit |
@@ -306,12 +309,12 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 27. Optional units remaining: 189.
-Next required unit: book-writ_varro (plan row 553; `sh scripts/pass6/make_book_units.sh 553 576`, run B24).
+Required units remaining: 0 (the books finished with run B24). Optional units remaining: 189.
+Next required unit: none.
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 27 | book-writ_varro | required |
+| books | 0 | (done) | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
@@ -602,6 +605,16 @@ entry's status with a new entry (never edit an old one) and removing the row.
   unreviewed. Rewrite it by hand from the defects listed in the books
   addendum's "Later runs" (the inverted "Estás bastante loco", the raya,
   the dropped "until", Siyasat's gender, the alphabetical openings).
+
+- Armor sides (DECISIONS 309, run B24): three Tribunal Armor records
+  spell out the side (glass_pauldron_right "Hombrera derecha de vidrio",
+  the two adamantium pauldrons) where the corpus abbreviates "izq./der.".
+  Settle them under DECISIONS 25; bk_custom_armor's item lines quote the
+  names verbatim and change in the same commit.
+
+- variety-keep.txt (hand-only): ten 36 Lessons rows are stale since the
+  sermons were raised (DECISIONS 158); `just variety` lists them. Delete
+  them by hand.
 
 - No-op records (DECISIONS 204): 4574 records byte-identical to their last
   English master stay in the plugins until the coverage pass is closed;
