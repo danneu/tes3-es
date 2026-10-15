@@ -811,6 +811,16 @@ flag; the classes are in Part 1. The English settles every item below.
   sc_summongoldensaint), "¡EL POLVO ME SERVIRÁ!" takes its accent
   (sc_summonskeletalservant, sc_supremedomination, sc_taldamsscorcher).
 
+### Run B23 (rows 529-552), done
+
+- **writ_baladas** .. **writ_therana** (540-552): the B19 writ body,
+  verbatim. **writ_navil** is plural ("Quedan señaladas ... las personas
+  arriba mencionadas ... dichas personas") and its header is "Navil y
+  Ranes Ienith" (the English "Ranis" is a slip; DECISIONS 304).
+  **writ_varro**, **writ_vendu**, **writ_yasalmibaal** (B24) and
+  **writ_alen**, **writ_berano**, **writ_hloggar** (later) take the same
+  body; the target-name header is the only line that varies.
+
 ### Later runs
 
 - **Found in run B17** (series above): **bookskill_restoration1** (389,
