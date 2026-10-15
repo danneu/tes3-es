@@ -3577,3 +3577,49 @@ BookSkill_Athletics5 and "Tambor de la Perdición" in dialogue
 3093529840607520818; bookskill_conjuration5's name "La carga del
 guerrero" (pass 7) reads "charge" as a burden where the English means
 the Warrior's wards, "protegidos" in the verse.
+
+## 307. Books run 16: "cuidador" for the Charwich-Koniinge caretaker, Antiochus's "unhatch", la Melena applied (2026-10-15)
+
+Context: run B16 (plan units 361-384, 21 extracted; bookskill_heavy
+armor5, bookskill_long blade3 and bookskill_medium armor5 are 36 Lessons
+sermons, keep-listed). Two disputes. The four Charwich-Koniinge letters
+(bookskill_unarmored2, BookSkill_Mysticism5, bookskill_hand to hand3 and
+4) call the werewolf "the cemetery caretaker", "the lycanthropic
+caretaker"; src had "vigilante" in three of them, and this run's
+verifiers split between "vigilante" and "cuidador". bookskill_illusion1
+has Antiochus tell Potema to "unhatch whatever other plots you have to
+keep me from the throne"; the writer read it as a dare ("urde"), the
+upstream as "aborta". The run also carried the queued B16 fixes of
+DECISIONS 305 and 306.
+
+Decision: (1) "caretaker" is "cuidador" in all four letters ("el
+cuidador del cementerio", "el cuidador licántropo"): the English is the
+graveyard's keeper, an elderly shuffling man, and the Tribunal class
+Caretaker is already "Cuidador". BookSkill_Mysticism5 (spell-nofix) takes
+it by hand; bookskill_unarmored2 (plan unit 404) takes it in B17, whose
+verified batch already has it. (2) bookskill_illusion1: the call-off
+reading, "Y luego, antes de que acabe el día, deshaz cualquier otra
+conspiración que hayas urdido para apartarme del trono": the prefix
+"un-" reverses "hatch", and the line is one of Antiochus's terms after he
+turns Potema's forgery against her ("Give me your forgery and go take a
+walk in the rain ... Now go."). "antes de que acabe el día" restores
+"later today". (3) DECISIONS 305 applied: bookskill_hand to hand5 "la
+mismísima Melena" and BookSkill_Athletics2 (spell-nofix, by hand) "la
+cólera de la Melena"; terms/core `mane.title` loses its two pending
+exceptions and now cites 305 (provenance documented). DECISIONS 306(3)
+and (4) applied: "Danza de las Dos Lunas" in hand to hand5, "Cuentos y
+Velas" in bookskill_illusion4.
+
+Rejected: "vigilante" (a watchman or guard, not a keeper); "urde" (a
+dare, the sense reversed); "desbarata" (said of foiling someone else's
+schemes); "aborta" (the plainer upstream, and it dropped "later today").
+
+Consequences: STATUS B16; the addendum's "Series set by run B16", "Run
+B16" and "Later runs". BookSkill_Mysticism5 keeps its old series forms
+("Día 13 de la Última Semilla", "Mi Querido Koniinge,", "T Amgo,") until
+a hand edit. B17's verified batches (plan units 387-404) date from
+2026-09-28, before the B15 and B16 rulings, and are checked against the
+addendum before they apply. terms/core: glass.legacy and recall.legacy
+take accepted exceptions for bookskill_marksman4 ("a glass of wine") and
+bookskill_hand to hand2 (the verb "recall"); the mug.legacy exception on
+bookskill_marksman3 went stale and is removed.
