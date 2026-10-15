@@ -3851,3 +3851,64 @@ the registry that stops bulk tools rewriting those records).
 
 Consequences: ROADMAP pass 6 "Done" is unchecked and gains a
 protected-books item. STATUS's position names the run.
+
+## 313. Run P01, the protected books: what the review settled (2026-10-15)
+
+Context: run P01 reviewed the 30 books of entry 312 by hand: seven Opus
+reviewers drafted 921 checked spans; they were merged into 104 regions
+and pasted with the editor; every record was then compared with its
+intended text. sc_FiercelyRoastThyEnemy_unique needed no change. Most
+books had never been reviewed and carried upstream meaning errors,
+several of them reversals (bk_vivec_murders said the candles were
+"incorrect" where the English says poisoned; bk_realbarenziah4 had
+conspiracies "to perpetrate" for conspirators to be executed).
+
+Decision: (1) Each keep row protects what its comment names and nothing
+more: the vosotros/vos of scripture, liturgy and the Daedra; the quoted
+blessing in Barenziah 1 (with the people's "Bendecidla, bendecidla")
+and the incantation in Barenziah 4; the deliberate misspellings of the
+letters and journals. Everything else follows the books brief. (2) The
+player is tú even in Vivec's own memo (bk_vivecs_plan), as entry 158
+and the brief say. (3) Upstream slips in the English stay as the English
+has them: "a mortal Kagrenac" in bk_vivecs_plan, Symmachus's "his son"
+for Pelagius in bk_realbarenziah4, "epitaphs" in bk_manyfacesmissinggod.
+(4) bk_playscript is the same English as bookskill_destruction1 and
+takes its reviewed Spanish (the twins rule), changing only where the
+English differs. Its "sargen'" was a misreading of "serjo", the Dunmer
+honorific the twin, playScript and the dialogue use, so the record has
+no deliberate misspelling left and leaves spell-nofix.txt. (5) Lady and
+Lord of a Dunmer house are "la señora" and "el señor" (Barenziah's
+parents, "el señor y la señora de Mournhold"), as entry 76(3) made "Lady
+Barenziah" "la señora Barenziah"; the reviewer's "la Lady" was rejected.
+(6) The Nightingale addresses Barenziah as usted and she him as tú
+throughout Barenziah 4 (entry 42's one form per ordered pair). (7) The
+Greedy Man is "el Hombre Codicioso" in bk_BM_Aevar, as the journal and
+BM_Wind say, and the container bm_greedyman becomes "Bolsa del Hombre
+Codicioso". (8) Pun names in Barenziah 4 (Know Wan, No Buddy, Dunroamin
+and the rest) stay in English, with the invented Spanish glosses
+removed. The Yellow Book's "lead" riddle keeps "plomo" and loses the pun
+rather than becoming a new riddle. (9) The two Saryoni copies and Dawn
+and Dusk share one wording for the sayings they share; the Saryoni graces
+keep the shrine scripts' wording for now. (10) Smaller rules the
+reviewers applied: a signature "-- Name" is "—Name"; quoted thoughts and
+whispers inside narration take straight double quotes with the period
+outside; speech followed by narration in one paragraph keeps straight
+quotes; "compromise" is "concesiones"; Gate Citadel is "Ciudadela
+Portón", as the dialogue has it; "the Blight on Morrowind" is a
+preposition, not the book "Sobre Morrowind" (a term exception).
+
+Rejected: "un Dagoth Ur mortal" (a correction the English does not
+make); vos from Vivec to the Nerevarine; keeping "sargen'"; "la Lady";
+coining Spanish pun names (a naming decision for its own pass).
+
+Consequences: 29 books. spell-allow gains chap'thil, corriéndole,
+ensanchándolas, joss, plantarlos. variety-keep.txt loses four rows whose
+books have nothing left to protect (bk_BookDawnAndDusk,
+bk_hanginggardenswasten, bk_redbookofriddles, bk_vivecs_plan), by hand;
+spell-nofix.txt loses bk_playscript, by hand. terms/core: an
+on-morrowind.book exception for bk_vivecs_plan; desk.legacy loses its
+stale bookskill_acrobatics2 exception. Words added to the five
+remaining spell-nofix books were spell-checked with their rows lifted:
+every unknown word is a name or a misspelling inside a letter. Left for
+later (STATUS Deferred): the Saryoni graces with the shrine scripts, and
+Dumac's epithet ("enano-Orco", "orco-Enano") across the books.
