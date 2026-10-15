@@ -27088,6 +27088,48 @@
       "limitations": []
     },
     {
+      "id": "dumac-dwarf-orc.epithet",
+      "english": {
+        "canonical": "Dwarf-Orc",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Dumac's epithet in the books (Dumac Dwarf-Orc, Dumalacath the Dwarf-Orc)."
+      },
+      "spanish": {
+        "preferred": "Enano-Orco",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dwarf-Orc"
+        ],
+        "forward_spanish_forms": [
+          "Enano-Orco"
+        ]
+      },
+      "rationale": "A hyphenated byname capitalizes each content word (DECISIONS 155(2)); 'enano' stays first, as in the English and because Dumac is Dwemer. The office 'Dwarfking' stays 'rey enano', lower case, like 'el rey chimer'.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "enano-Orco",
+          "reason": "Half lower case; breaks the byname rule of DECISIONS 155(2)."
+        }
+      ],
+      "decision_refs": [
+        315
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "fanar-fork-beard.npc",
       "english": {
         "canonical": "Fanar Fork-Beard",
