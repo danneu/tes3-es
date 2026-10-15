@@ -90,6 +90,11 @@ respect the batch's scope.
   is a flavor choice for pass 7. A rank vocative ("mi señor", "mi
   señoría", "sera") does not switch the grammar to usted: "mi señoría,
   ¿quieres...?" is the pattern.
+- A word addressing the player stays masculine when the line has no
+  player-sex filter, unless a neutral wording is free ("criatura" for "my
+  child", the item as subject instead of an adjective). Splitting lines by
+  player sex is deferred (DECISIONS 243; the design waits on the owner in
+  STATUS.md "Open owner calls").
 - Forms of address inside books follow the characters, not the player
   rule. Between characters: tú between equals, kin, friends and from a
   superior downward; usted upward where the English is deferential (a
@@ -163,6 +168,14 @@ respect the batch's scope.
   with its title keeps that capital as the first word of a label, so prose and
   label diverge on purpose: "Duque Vedam Dren" over his head, "el duque Vedam
   Dren" in what people say about him (the pass-6 rank sweep, `docs/rank-words.md`).
+  Lord and Lady before a name stay titles, with no article, whether or not
+  the English has "the": "Lord Vivec", "Lord Symmachus", "Lady Almalexia",
+  "Lady Barenziah" (DECISIONS 314(4), 317). The devotional "our Lady
+  Almalexia" is "nuestra señora Almalexia", and a bare "the Lord and Lady"
+  with no name is "el señor y la señora". A hyphenated byname capitalizes
+  each content word and takes no article: "Fanar Barba-Partida", "Dumac
+  Enano-Orco" (DECISIONS 155, 315). The seven graces are proper names: "la
+  Gracia del Valor" (DECISIONS 318).
 - One English name gets one Spanish name within its terminology scope.
   `terms/` is the authoritative store of decided concepts; `just term`
   retrieves them and `just lint` reports fields that disagree. Different
