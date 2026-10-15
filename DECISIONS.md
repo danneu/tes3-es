@@ -4095,3 +4095,34 @@ Lady Almalexia" is deliberate. Spanish devotional usage renders "Most
 Blessed" with "Santísimo" ("the Most Blessed Sacrament" is "el
 Santísimo Sacramento"), and entry 253's "Bendita" stays for the plain
 "Blessed".
+
+## 319. The last "el señor X" for "Lord X" in prose; Azura stays feminine (2026-10-15)
+
+Context: after entry 317 a survey of every "señor/señora" before a
+capitalized name in src/ (40 hits) checked each against its English.
+Most are other forms of address and stay: "Mistress Morvayn", the
+devotional "nuestra señora Almalexia", the Dunmer "Ser", "Master
+Decumus", "Mr. Beauchamp", "My lord Molag Bal". Thirteen were a "Lord X"
+or "Lady X" title rendered as "el señor X" / "la señora X", and one line
+called Azura "el sutil señor daedra", against entry 22's "la Señora
+Daedra Azura".
+
+Decision: (1) Under entries 46, 314(4) and 317(1), prose writes the
+title: "Lord Ihlendam" (nine spans of bk_ChroniclesNchuleft, heading
+included), "Lady Inga" (bk_RealBarenziah1 by hand, bk_realbarenziah2),
+and "Lord Hircine" in sc_witchnote for "the Lord Hircine". (2) Vivec's
+"the subtle Daedra Lord Azura" is "la sutil señora daedra Azura".
+(3) Names are left alone: entry 156 rejected "Cenizas de Lord Brinne"
+because names lowercase "lord" before a name, so "Cenizas de lord
+Brinne", "Perg. venganza de lord Mhas" and "Último baile de lord
+Jornibret" stay, though the Jornibret poem's body writes "Lord
+Jornibret". That split between names and prose is an owner question in
+STATUS.md. (4) Out of scope and fixed on the way: the Bloodmoon Choice
+"sé qué le pasó a su aeronave" takes its accent.
+
+Rejected: rewriting compound titles (archicanónigo, "Lord Master",
+"lord-hechicero", entries 233 and 298) or a house rank used as a title
+("la lord Hlaalu Raynasa Rethan"): each has its own ruling.
+
+Consequences: 13 book spans in three books, one Bloodmoon book span,
+one Morrowind dialogue line, one Bloodmoon Choice label.
