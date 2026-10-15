@@ -577,6 +577,19 @@ English changes.
   order to call them off, "deshaz cualquier otra conspiración que hayas
   urdido"; not "urde" (a dare, the sense reversed).
 
+### Series set by run B17 (draft DECISIONS 308)
+
+- **"the Building Commission"** of A Dance in Fire is a named company:
+  "la Comisión de la Construcción de Atrius", "la Comisión de la
+  Construcción de Lord Vanech", "la Comisión" for the company; generic,
+  indefinite or plural uses ("una comisión de construcción imperial")
+  stay lower case. proper-nouns row "Comisión de la Construcción".
+- **"the Voice of the People"** (the Silvenar's byname) is "la Voz del
+  Pueblo"; proper-nouns row.
+- **sc_Indie** "my trusty leather" is "mi fiel armadura de cuero": leather
+  is an armor class in Tamriel; never bare "cuero" (Mexican slang for an
+  attractive person), "chamarra" or "chaqueta".
+
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
 Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
@@ -748,17 +761,34 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bookskill_mercantile2** (384): "Uriel, dándose cuenta" gone.
 - Calq rows 365, 366, 378, 380, 383.
 
+### Run B17 (rows 385-408), done
+
+- **bookskill_mercantile4** (385), **bookskill_mercantile5** (386): A
+  Dance in Fire ch. 6 and 7; "Comisión de la Construcción de Lord Vanech"
+  with capitals; "Voz del Pueblo".
+- **bookskill_mysticism1** (388), **bookskill_sneak1** (397),
+  **bookskill_speechcraft2** (401), **bookskill_unarmored2** (404): the
+  queued items. BookSkill_Athletics2 (ch. 3, by hand) and
+  BookSkill_Marksman2 (ch. 5): "Comisión de la Construcción".
+- **sc_Indie** (408): "mi fiel armadura de cuero".
+- **bookskill_restoration1** (389): deferred, see "Later runs".
+- Calq rows 385, 387, 393, 394, 403, 407.
+
 ### Later runs
 
+- **Found in run B17** (series above): **bookskill_restoration1** (389,
+  deferred, by hand): a safety classifier stopped both its writer and its
+  verifier, so B17 left it unchanged. Known defects: "Estás bastante loco"
+  reverses "You're quite sane"; the curly quotes need the raya; the "Y."
+  line drops "until"; Siyasat is female but is "su vecino". Each English
+  dialogue line opens with the next letter of the alphabet; keep that where
+  Spanish allows. Title "A contrapelo" (DECISIONS 156(1)).
 - **Found in run B16** (series above): **bookskill_unarmored2** (404,
-  B17): "cuidador" at its 8 "caretaker" sites; its 2026-09-28 verified
-  batch already has them, so a re-extraction must not keep src's
-  "vigilante". **BookSkill_Mysticism5** (spell-nofix, by hand): still has
-  the old series forms "Día 13 de la Última Semilla", "Mi Querido
-  Koniinge," and "T Amgo,"; bring them to the other volumes' forms. **B17's
-  verified batches** (plan units 387-404) date from 2026-09-28, before the
-  B15 and B16 rulings and the B17 items below; check each against this
-  addendum before applying them.
+  done in B17): "cuidador" at its 8 "caretaker" sites.
+  **BookSkill_Mysticism5** (spell-nofix, by hand, done in B17): the series
+  forms "13 de Última Semilla", "Mi querido Koniinge:", "T amgo,". B17
+  was re-extracted and re-run; its 2026-09-28 batches are kept in
+  tmp/batches-b17-20260928/ and were not applied.
 
 - **Found in run B15** (series above): **bookskill_hand to hand5** (366,
   done in B16): "El mismo Mane" -> "la mismísima Melena" (owner, DECISIONS 305
@@ -826,7 +856,7 @@ flag; the classes are in Part 1. The English settles every item below.
   open without it). **bk_darkestdarkness** (210, done in B09): "Padre de las
   Intrigas" -> "Padre de las Conspiraciones". **bookskill_long blade3**
   (376, done by B16): "rey Tsaesci", "serpientes Tsaesci" lower case.
-  **bookskill_speechcraft2** (401, B17): Potema's speech repeats
+  **bookskill_speechcraft2** (401, done in B17): Potema's speech repeats
   Speechcraft1's; match its reviewed wording ("Es creencia popular" for
   "is popularly believed").
 - **bk_notefrombildren** (269), **bk_notefromferele** (272, done in B12),
@@ -859,11 +889,11 @@ flag; the classes are in Part 1. The English settles every item below.
   the quote marks follow the brief (raya or straight quotes, no curly).
 - **bookskill_mercantile2** (384, done in B16): "Uriel, dándose cuenta" for "Uriel,
   on cue".
-- **bookskill_mysticism1** (388, B17): magic schools.
-- **bookskill_sneak1** (397, B17): "los castigados y deshojados árboles del
+- **bookskill_mysticism1** (388, done in B17): magic schools.
+- **bookskill_sneak1** (397, done in B17): "los castigados y deshojados árboles del
   invierno" for "the haunted, leafless trees of winter" -> "embrujados" /
   "fantasmales".
-- **bookskill_speechcraft2** (401, B17): "una llamada de atención" (a
+- **bookskill_speechcraft2** (401, done in B17): "una llamada de atención" (a
   rebuke) for "a call to action"; "Es popularmente conocido" for "is
   popularly believed".
 - **sc_icarianflight** (469, B20): takes the reviewed text of its twin
@@ -892,7 +922,7 @@ flag; the classes are in Part 1. The English settles every item below.
   hand4 (asumir, done in B16), 366 hand to hand5 (tomar lugar, done in B16), 378 marksman3 and 380
   marksman5 (passive, tomar lugar, done in B16), 383 mercantile1 (asumir, done in B16), 385
   mercantile4, 387 mystery5, 393 security2, 394 security4, 403 unarmored1,
-  407 note_peke_utchoo (ir a ser capaz). All "passive" unless marked;
+  407 note_peke_utchoo (ir a ser capaz) (385-407 done in B17). All "passive" unless marked;
   bookskill_* ids written without the prefix.
 
 ## Part 3. Queued books the remaining plan will not reach

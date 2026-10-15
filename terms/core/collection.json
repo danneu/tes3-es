@@ -1992,19 +1992,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "candle.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_sneak1",
-          "field": "text",
-          "topic": "",
-          "reason": "\"a single tallow candle\" is dropped by a Spanish clause that says only \"a la luz de la luna\".",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Consistent across 18 records; the holder is Candelabro, and an oil lamp in prose is a candil."
       ],
@@ -6481,6 +6469,17 @@
           "direction": "forward",
           "scope": "core",
           "type": "Book",
+          "id": "bookskill_security5",
+          "field": "text",
+          "topic": "",
+          "reason": "\"glasses\" on the feast table are drinking glasses, \"copas\", not the vidrio material (books run 17).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "glass.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
           "id": "BookSkill_Alchemy1",
           "field": "text",
           "topic": "",
@@ -7570,17 +7569,6 @@
           "scope": "core",
           "type": "Book",
           "id": "bookskill_sneak2",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_sneak4",
           "field": "text",
           "topic": "",
           "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
@@ -9822,17 +9810,6 @@
           "term_id": "manor.legacy",
           "direction": "forward",
           "scope": "core",
-          "type": "Book",
-          "id": "bookskill_security4",
-          "field": "text",
-          "topic": "",
-          "reason": "manor house rendered by a paraphrase (residencia, propiedad, casa), not the Feudo cell name.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "manor.legacy",
-          "direction": "forward",
-          "scope": "core",
           "type": "DialogueInfo",
           "id": "12626227241632719685",
           "field": "text",
@@ -10127,6 +10104,17 @@
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [
+        {
+          "term_id": "master.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_unarmored2",
+          "field": "text",
+          "topic": "",
+          "reason": "\"Azura is not his only master\" is rephrased as \"no es la única a la que sirve\" (books run 17).",
+          "status": "accepted"
+        },
         {
           "term_id": "master.legacy",
           "direction": "forward",
@@ -10930,17 +10918,6 @@
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [
-        {
-          "term_id": "old-man.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_unarmored2",
-          "field": "text",
-          "topic": "",
-          "reason": "\"as far as the old man knows\": the Spanish rephrases without an age word.",
-          "status": "accepted"
-        },
         {
           "term_id": "old-man.legacy",
           "direction": "forward",
@@ -16454,17 +16431,6 @@
           "scope": "core",
           "type": "Book",
           "id": "bk_corpsepreperation1_o",
-          "field": "text",
-          "topic": "",
-          "reason": "witch kings, witch-wizards and a generic witch: not the feminine Class Bruja.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "witch.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_restoration3",
           "field": "text",
           "topic": "",
           "reason": "witch kings, witch-wizards and a generic witch: not the feminine Class Bruja.",
