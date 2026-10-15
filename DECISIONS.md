@@ -3786,3 +3786,31 @@ Consequences: 20 Armor names; three item lines of bk_custom_armor; the
 terms left-gauntlet-of-glory.armor and right-gauntlet-of-glory.armor
 move to the new form (entry 156 historical); sc_fur_armor rewritten.
 STATUS's Armor sides item is closed.
+
+## 311. Pass 6 is done; the voice units stay an optional backlog (2026-10-15)
+
+Context: ROADMAP pass 6's done test reads "every batch reviewed once".
+Every required unit of tables/prose-plan.tsv has been reviewed (dialogue
+and journals in runs 1-52, books in B01-B25), and the deferred items the
+books left are closed (entry 310). What remains are the 191 voice rows
+of the plan (189 units, 5811 lines: Hello 3845, Idle 821, Attack 482,
+Hit 397, Flee 132, Thief 100, the rest a handful). The plan marked them
+optional from the start (TOOLING 112), and STATUS listed them as "not
+planned". The engine shows a voice line as text only as a subtitle
+(entry 235(2)), and subtitles are off by default (OpenMW f4bec41,
+files/settings-default.cfg "subtitles = false"). The owner asked the
+orchestrator to act as editor and make this call.
+
+Decision: pass 6 is done. Its done test means every required batch; the
+voice units are not a gate for it. They stay in the plan as an optional
+backlog, to be run with the same workflow and brief if a later pass
+reaches them; nothing else waits on them.
+
+Rejected: reviewing the 5811 voice lines before closing (about eight
+workflow runs for text most players never see, while it is already
+checked by spell, variety, lint and twins); dropping the voice rows from
+the plan (they are real player-visible text with subtitles on, and the
+plan hash and progress baseline count them).
+
+Consequences: ROADMAP pass 6 "Done" is checked off with this entry.
+STATUS keeps the optional units in "Remaining units".
