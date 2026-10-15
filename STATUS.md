@@ -49,7 +49,8 @@ id is the name, and appends the `terms/core` entries. Pass 7 is complete and the
 (TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: every
 numbered pass in ROADMAP.md is closed. Open: the
 ROADMAP Deferred item (the player-sex split, DECISIONS 243), the Deferred
-items below, and the optional voice units.
+items below, and the optional voice units. What waits on the owner is
+listed under "Open owner calls", "Waiting on the owner"; read it first.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -678,8 +679,9 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
 - Voice units (189 optional units: mw-voice 143, tr-voice 21, bm-voice 25;
   DECISIONS 311): run them or not. Voice lines already had the J01 judgment
   and M01 mechanical passes; rewording more makes generated voice clips
-  stale (`just voice-stale`). Recommendation: leave them unless the clips
-  are to be regenerated anyway.
+  stale (`just voice-stale`; 6 clips stale on 2026-10-15, all from
+  earlier passes). Recommendation: leave them unless the clips are to be
+  regenerated anyway.
 - "lord" in names (DECISIONS 319(3)): entry 156 lowercases "lord" before a
   name in item and book names ("Cenizas de lord Brinne", "Perg. venganza
   de lord Mhas", "Último baile de lord Jornibret"), while prose and
@@ -697,6 +699,8 @@ with a new entry):
   purpose, so this reverses a considered ruling, not a slip.
 - DECISIONS 316, Pride grace: "y los haré valer, a ellos y a mis antiguos
   derechos" (the researcher's option a) over "y me afirmaré en ellos".
+- DECISIONS 319(1): the witches' "the Lord Hircine" is "Lord Hircine",
+  not a devotional "el señor Hircine".
 - DECISIONS 318: the two quest names "Templo: La gracia del valor/de la
   audacia" lose their article, as the English and the other five.
 

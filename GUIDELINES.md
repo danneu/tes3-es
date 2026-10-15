@@ -90,11 +90,12 @@ respect the batch's scope.
   is a flavor choice for pass 7. A rank vocative ("mi señor", "mi
   señoría", "sera") does not switch the grammar to usted: "mi señoría,
   ¿quieres...?" is the pattern.
-- A word addressing the player stays masculine when the line has no
-  player-sex filter, unless a neutral wording is free ("criatura" for "my
-  child", the item as subject instead of an adjective). Splitting lines by
-  player sex is deferred (DECISIONS 243; the design waits on the owner in
-  STATUS.md "Open owner calls").
+- A word that addresses or describes the player is masculine, the Spanish
+  generic default (DECISIONS 243(1)). A line rewritten for another reason
+  may take a wording with no gender ("criatura" for "my child", the item
+  as subject instead of an adjective; DECISIONS 77(7), 265), but there is
+  no neutral-rewording pass. Splitting lines by player sex is deferred
+  (243(2)); the design waits on the owner in STATUS.md "Open owner calls".
 - Forms of address inside books follow the characters, not the player
   rule. Between characters: tú between equals, kin, friends and from a
   superior downward; usted upward where the English is deferential (a

@@ -178,8 +178,10 @@ macro-based solution does not exist without an engine change.
 
 ## 3. Size
 
-The T58 candidate script, rerun read-only today on the current tree (a copy
-writing to the scratchpad):
+The T58 candidate script (`scratch/20260923-t58-candidates.py`), rerun
+read-only today on the current tree. Its outputs are kept as
+`scratch/20261015-player-sex-candidates.tsv` (the candidate lines) and
+`scratch/20261015-player-sex-unsplit.tsv` (the lines that cannot be split):
 
 | | count |
 |---|---|
