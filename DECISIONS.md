@@ -3973,3 +3973,28 @@ Consequences: 15 book spans in 9 books; five lines of 3300_acertijo.json;
 four variety-keep rows restored; `ratchet.tsv` variety stale 14. STATUS
 Deferred gains "Lady Almalexia" against "la señora Almalexia" (the
 corpus is split between Morrowind and Tribunal dialogue).
+
+## 315. Dumac's epithet is "Enano-Orco"; "rey enano" stays for the office (2026-10-15)
+
+Context: entry 313 deferred Dumac's epithet, naming two forms,
+"enano-Orco" and "orco-Enano". A survey of src/ found only the first:
+four times in three books (bookskill_mysticism4,
+bk_fivesongsofkingwulfharth, bk_vivec_murders). "orco-Enano" does not
+occur, and the English never says "Orc-Dwarf". Every "Dwarfking",
+"Dwarf King" and "Dwarven King" already reads "rey enano".
+
+Decision: (1) "Dwarf-Orc" is "Enano-Orco": a hyphenated byname
+capitalizes each content word and takes no article (entry 155(2));
+"the Dwarf-Orc" after a name is "el Enano-Orco" (155(3)). "Enano" stays
+first, in the English order. (2) The king forms stay "rey enano", lower
+case: they name his office, beside "el rey chimer". The four spans are
+edited by hand, since all three books are in variety-keep.txt; the
+bk_vivec_murders span also loses a comma between subject and verb.
+
+Rejected: "Rey-Enano" as a byname for the one glued "Dumac Dwarfking"
+(the other records treat it as a title); "Orco-Enano" (reverses the
+English).
+
+Consequences: four spans in 28_Book.json; new term
+`dumac-dwarf-orc.epithet`. Correction: entry 313's "orco-Enano" never
+existed in the tree.
