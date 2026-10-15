@@ -9,7 +9,7 @@ commit as the work. Plain ASCII except Spanish text.
 
 ## Current position (2026-10-15)
 
-Pass 6, "Naturalness in prose". Morrowind and Tribunal dialogue are done
+Pass 6, "Naturalness in prose", is done (DECISIONS 311). Morrowind and Tribunal dialogue are done
 (runs 1-30). Bloodmoon quest dialogue and journals are done (runs 31-50).
 The game-opening unit is done (DECISIONS 135). Bloodmoon dialogue is
 complete (run 51) and the journals the `Espanol - Correccion Quests`
@@ -46,10 +46,10 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: the
-required queue is empty. Open: the owner's call on the
-Pass 6 done test in ROADMAP.md (the optional voice units are unreviewed),
-the Deferred items, and the optional voice units.
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: pass 6 is
+done (DECISIONS 311) and every numbered pass in ROADMAP.md is closed. Open: the
+ROADMAP Deferred item (the player-sex split, DECISIONS 243), the Deferred
+items below, and the optional voice units.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -65,7 +65,7 @@ those 127 are copied from the ESP rather than translated. Terms are settled in
 `scratch/archive/20260909-l10n-brief.md`, and `just l10n` checks a written file
 (TOOLING 146). All eight contexts are written (DECISIONS 147), the release
 recipe ships `data/l10n`, and the two open calls are decided (DECISIONS 148),
-so the pass is closed. The books remain the required queue.
+so the pass is closed.
 
 ## Run log
 
@@ -625,7 +625,9 @@ entry's status with a new entry (never edit an old one) and removing the row.
   from the same reading: a deletion file carries one DELETED Dialogue record
   and no infos, because the engine sends an INFO after a DELETED DIAL into
   the previous topic.
-- Voice units: optional, not planned.
+- Voice units: optional, not planned; outside pass 6's done test
+  (DECISIONS 311). Run them with the same workflow and brief if a later
+  pass reaches them.
 - topic-graph retirement (TOOLING 301, linkmap/README.md "Integration
   plan"): `linkmap` is required beside `topic-graph` for now. Later,
   `topic-graph` stops being the gate, `topic-graph-keep.tsv` and
