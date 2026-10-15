@@ -658,6 +658,24 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
 - No-op records deletion (Deferred items, DECISIONS 204): needs an explicit
   yes because it deletes data. Recommendation: keep waiting until coverage
   is closed, as the 2026-09-11 call says.
+- Player-sex split (ROADMAP Deferred, DECISIONS 243). The design is
+  `scratch/20261015-player-sex-split-design.md`. Its finding: OpenMW's
+  `@word#` explicit link plus a `<plugin>.top` phrase file lets a feminine
+  form ("@forastera#") link and teach the masculine topic, which removes
+  the lost-link problem 243 deferred on. About 2050-2300 lines; at most 453
+  carry a link. Nothing is applied. Waiting on:
+  0. An in-game smoke test only the owner can run: one female line with
+     `@forastera#` and a one-row `Espanol - Morrowind.top` (space in the
+     name, Windows-1252, accented key), to confirm the link shows and
+     teaches. The design's step 0 says how.
+  1. Lost links: `@word#` with a `.top` file (recommended) or a silent
+     AddTopic. The first supersedes 243(2) with a new entry.
+  2. Scope: split the Voice lines too (recommended) or leave their 562
+     masculine.
+  3. Prophecy titles for a female player: "la Encarnada" / "la Elegida"
+     (recommended) or a fixed masculine title.
+  4. Storage: a stored female copy gated against the masculine line plus a
+     substitution table (recommended), or a copy generated at build time.
 
 Rows of the two `Type:id` lists that no longer excuse what they were written
 for (TOOLING 181). They are a call rather than a finding because those files
