@@ -833,7 +833,7 @@ flag; the classes are in Part 1. The English settles every item below.
 ### Later runs
 
 - **Found in run B17** (series above): **bookskill_restoration1** (389,
-  deferred, by hand): a safety classifier stopped both its writer and its
+  done by hand in B25): a safety classifier stopped both its writer and its
   verifier, so B17 left it unchanged. Known defects: "Estás bastante loco"
   reverses "You're quite sane"; the curly quotes need the raya; the "Y."
   line drops "until"; Siyasat is female but is "su vecino". Each English

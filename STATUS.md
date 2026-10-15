@@ -47,9 +47,9 @@ agents, one reconciliation agent for the cross-slice families, then
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
 (TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: the
-required queue is empty. Open: the Deferred items (bookskill_restoration1
-by hand first), the Pass 6 done test in ROADMAP.md, and the optional voice
-units; the owner picks the order.
+required queue is empty. Open: the owner's call on the
+Pass 6 done test in ROADMAP.md (the optional voice units are unreviewed),
+the Deferred items, and the optional voice units.
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -73,6 +73,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B25 | bookskill_restoration1 ("A contrapelo") by hand, the record DECISIONS 308 deferred after a safety classifier stopped the workflow on it. Targeted span edits (scratchpad script, every span matched once; the Kazagha paragraph keeps its existing body, only its opening question, punctuation and one sentence changed), applied through apply_run.sh. Raya dialogue throughout; every spoken line opens with the next letter, A to Z, as the English does (Ñ skipped, the English has 26), and Octoplasm's reversed closing line opens with A again ("Así radical tratamiento..."), as the English's "Are". "You're quite sane" is "Estás perfectamente cuerdo"; Siyasat "su vecina"; "until Y" is "hasta la S" (Spanish "sí"); the brother's elective course and "wishing he hadn't" read as the English; the transformation paragraph fixed ("globos medio inflados", "tropezar"). "desk" stays "escritorio" (terms desk.legacy). Six words to spell-allow (Epa, Jum, apotropaicas, gíralo, hirvámoslos, semisombra). The last required book: every required unit is now reviewed once. | 1 | 0 | 1 | 0 | this commit |
 | B24 | Books 553-579 of the plan (book-writ_varro .. book-writ_hloggar), the last required run, on the combined brief; 27 units (the last three joined rather than making a run of three), 27 extracted, 25 changed, 2 already matching. Writs: the six take the B19 body; writ_vendu is plural (two targets); writ_Alen, writ_Berano and writ_Hloggar (Tribunal) say "en nombre del rey Hlaalu Helseth" as their English does. Two disputes and two pairs, decided by the dispute review (scratch/archive/20260904-prose-disputes.md "Books run 24"; draft DECISIONS 309 in scratch/20261015-b24-drafts.md): the seven book_dwe_* manuals keep their shared frame ("Este libro está escrito en lo que parece una lengua dwemer desconocida. Por los esquemas parece ser un manual ..."); bk_custom_armor writes its materials lower case as running text ("30 unidades de ébano en bruto"), its armor names verbatim from the Armor records; bk_commontongue and bk_commontongue_irano carry one text ("exenciones a la importación" for "remits"), only the Irano paragraph differing. Verifier corrections: bk_Alen_note cites "La lengua común" as a title, not caps; bk_commontongue_irano "no se encontró a nadie que testificara", "en menos de tres días"; bk_diary_sailor "Ebonheart"; book_dwe_mach00 back to the series frame. By hand: "Ciudad de Ébano" -> "Ebonheart" in DialogueInfo 937525612307228695 (TR_DBAttack), 1427848482992332617 (transporte a Vvardenfell), 1392327964637821771 (Asciene Rane), 654353502652722783 (asuntos del Fuerte); the last three now carry the English's Ebonheart link, so their three topic-graph-keep.tsv rows are removed and their linkmap/links.tsv en-accident rows become link rows. bk_artifacts_tamriel keeps "la sabiduría tamriélica" (lint: the term tamrielic-lore.book echoes it). "págueme" to spell-allow (bk_Teran_invoice). linkmap-learnable unchanged (2032 ok, 0 lost). | 27 | 21 | 4 | 2 | this commit |
 | B23 | Books 529-552 of the plan (book-sc_tranasasspellmire .. book-writ_therana) on the combined brief; 11 scrolls and 13 Morag Tong writs; 24 units, 24 extracted, 14 changed, 10 already matching. No disputes; one verifier correction: writ_navil's header "Navil y Ranes Ienith" (the English "Ranis" is a slip; the Npc record and every MT_WritNavil line say Ranes; DECISIONS 304). The 13 writs take the body set by sc_elementalburstfire in B19, "Queda señalada para su ejecución honorable la persona arriba mencionada, conforme a la tradición y la práctica legítimas del gremio de la Morag Tong. El portador de este documento inapelable tiene licencia oficial para dar muerte a dicha persona." (writ_navil in the plural, two targets). The one scroll changed, sc_vitality, had lost its ñ and accents ("NINA", "DEBIA"): "ERA UNA NIÑA ENCANTADORA... ME DOLIÓ ACTUAR ASÍ, PERO HICE LO QUE HABÍA QUE HACER". The last three writs (writ_alen, writ_berano, writ_hloggar) come later in the plan and take the same body. No new rulings, no DECISIONS entry. No dialogue edited. | 24 | 23 | 1 | 0 | this commit |
 | B22 | Books 505-528 of the plan (book-sc_salensvivication .. book-sc_toususabidingbeast) on the combined brief, all scrolls; 24 units, 24 extracted, all accepted: 5 changed, 19 already matching. No disputes, no corrections, no new rulings, no DECISIONS entry. sc_summonflameatronach and sc_summongoldensaint "¡CONTEMPLAD!" -> "¡CONTEMPLA!" (no vosotros); sc_summonskeletalservant, sc_supremedomination and sc_taldamsscorcher "SERVIRA" -> "SERVIRÁ". No other record in src has either old form. No dialogue edited. | 24 | 24 | 0 | 0 | this commit |
@@ -599,12 +600,6 @@ bookskill_restoration1 is deferred (Deferred items).
 
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
-
-- bookskill_restoration1 (DECISIONS 308, run B17): a safety classifier
-  stopped both the workflow's writer and its verifier, so the record is
-  unreviewed. Rewrite it by hand from the defects listed in the books
-  addendum's "Later runs" (the inverted "Estás bastante loco", the raya,
-  the dropped "until", Siyasat's gender, the alphabetical openings).
 
 - Armor sides (DECISIONS 309, run B24): three Tribunal Armor records
   spell out the side (glass_pauldron_right "Hombrera derecha de vidrio",

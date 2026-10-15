@@ -232,7 +232,8 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Tribunal dialogue and journals (runs 26-30; DECISIONS 75-78, 82-84)
 - [x] Bloodmoon dialogue and journals (runs 31-51 plus the game-opening
       unit; DECISIONS 86-136 for the run entries, 135 for the opening)
-- [ ] Books
+- [x] Books: runs B01-B25, every required book reviewed once (DECISIONS
+      273-309; run log in STATUS.md)
 - [ ] Done: every batch reviewed once
 
 ## 7. Flavor and whimsy
