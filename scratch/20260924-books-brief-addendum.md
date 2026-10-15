@@ -774,6 +774,13 @@ flag; the classes are in Part 1. The English settles every item below.
 - **bookskill_restoration1** (389): deferred, see "Later runs".
 - Calq rows 385, 387, 393, 394, 403, 407.
 
+### Run B18 (rows 409-432), done
+
+- Scrolls only, nothing queued. **sc_daerirsmiracle** (430) and its twin
+  **sc_cureblight_ranged** (429) share every line but the heading and
+  "me/te purifico": "Por quien estuvo primero en las aguas profundas".
+  "una que otra" (sc_Tyronius), "Debes saber" (sc_Malaki).
+
 ### Later runs
 
 - **Found in run B17** (series above): **bookskill_restoration1** (389,
