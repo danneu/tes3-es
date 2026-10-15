@@ -73,6 +73,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A162 | Grace names (DECISIONS 318): the seven graces are proper names, "la Gracia del Valor"; 14 headings in bk_SaryonisSermons and bk_saryonisermonsmanuscript by hand, and the seven TT_* quest names in Tribunal and Bloodmoon recased ("Templo: Gracia de X"; the two with an article the English lacks lose it). "Tienes la gracia de la cortesía" stays lower case. | 16 | 16 | 0 | 0 | this commit |
 | A161 | Lady Almalexia and Lady Barenziah (DECISIONS 317): "(the) Lady X" is "Lady X" with no article, like the Lords; 16 Almalexia and 6 Barenziah Tribunal lines and two Real Barenziah books (keep-listed, by hand). "our Lady Almalexia" stays "nuestra señora Almalexia" (devotional; the "servicio a nuestra señora" link); "The Most Blessed Lady Almalexia" is "La Santísima Almalexia". New terms `lady-almalexia.title` (5 exceptions) and `lady-barenziah.title`. | 24 | 24 | 0 | 0 | this commit |
 | A160 | The Saryoni graces (DECISIONS 316): six of the seven graces reworded against the English, identically in bk_SaryonisSermons, bk_saryonisermonsmanuscript (keep-listed, by hand) and the shrine scripts' MessageBox literals (shrineKoalCave, shrineStopMoon, shrineGnisis, shrineGnisisSecret, shrinePuzzleCanal, shrineGhostgate x5, shrineKummu; only `text`, as in A118). Generosity was already aligned (A118); the dialogue quotes only it. | 9 | 9 | 0 | 0 | this commit |
 | A159 | Dumac's epithet (DECISIONS 315): "Dwarf-Orc" is "Enano-Orco" by the byname rule of entry 155, four spans in three keep-listed books edited by hand; the "rey enano" office stays. New term `dumac-dwarf-orc.epithet`. | 3 | 3 | 0 | 0 | this commit |
@@ -673,6 +674,22 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
      (recommended) or a fixed masculine title.
   4. Storage: a stored female copy gated against the masculine line plus a
      substitution table (recommended), or a copy generated at build time.
+- Voice units (189 optional units: mw-voice 143, tr-voice 21, bm-voice 25;
+  DECISIONS 311): run them or not. Voice lines already had the J01 judgment
+  and M01 mechanical passes; rewording more makes generated voice clips
+  stale (`just voice-stale`). Recommendation: leave them unless the clips
+  are to be regenerated anyway.
+
+Editor calls made while the owner was away, open to veto (each reversible
+with a new entry):
+
+- DECISIONS 317 supersedes 76(3): "Lady Barenziah" and "Lady Almalexia"
+  replace "la señora X". 76(3) had declined entry 46's "Lady" licence on
+  purpose, so this reverses a considered ruling, not a slip.
+- DECISIONS 316, Pride grace: "y los haré valer, a ellos y a mis antiguos
+  derechos" (the researcher's option a) over "y me afirmaré en ellos".
+- DECISIONS 318: the two quest names "Templo: La gracia del valor/de la
+  audacia" lose their article, as the English and the other five.
 
 Rows of the two `Type:id` lists that no longer excuse what they were written
 for (TOOLING 181). They are a call rather than a finding because those files
