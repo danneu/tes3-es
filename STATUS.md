@@ -19,7 +19,7 @@ dialogue and journal unit has been reviewed once. The Morrowind.ini strings
 139, TOOLING 137-138), and `just release` builds the one-line-install folder
 for players. What remains in the required queue is the books. They
 resumed on 2026-09-24 with run B03 (DECISIONS 273: the book queue under
-Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12, B13, B14 and B15 on 2026-09-28, and B16 to B21 on 2026-10-15. The brief is
+Remaining units is folded into the runs); B04, B05, B06, B07, B08, B09, B10 and B11 followed the same day, and B12, B13, B14 and B15 on 2026-09-28, and B16 to B22 on 2026-10-15. The brief is
 `scratch/20260924-books-brief-combined.md`, the books brief
 `scratch/20260909-books-brief.md` with the 2026-09-24 addendum
 `scratch/20260924-books-brief-addendum.md` (rules decided since 2026-09-10
@@ -27,7 +27,7 @@ and the queued fixes by book and run); the workflow's `brief` argument
 points at the combined file. Book units are one whole record each, 24 per
 run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh 505 528 # extract the 505th..528th book units of the plan
+    sh scripts/pass6/make_book_units.sh 529 552 # extract the 529th..552nd book units of the plan
     # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
     # dispute review: an Opus agent decides each dispute and patches the verified files
     sh scripts/pass6/apply_run.sh "<verified files>"  # apply the reviewed batches (the argument is required; with none it applies nothing)
@@ -46,8 +46,8 @@ agents, one reconciliation agent for the cross-slice families, then
 `tmp/pass7/apply_names.py <Type> <glob> --write --decision N` (untracked)
 sets the names, sweeps prose that quotes them, renames topics whose English
 id is the name, and appends the `terms/core` entries. Pass 7 is complete and the legacy-term freeze is retired
-(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B22
-(plan units 505-528).
+(TOOLING 160, DECISIONS 161: the 39 held rows applied). DECISIONS 163 is complete: the Spanish dialogue offers exactly the English's hyperlinks, and `just topic-graph` keeps it so (DECISIONS 173, TOOLING 174). Next: books run B23
+(plan units 529-552).
 
 A side track opened on 2026-09-09: the OpenMW Options menu still shows English
 for the strings that belong to the engine rather than to any content file.
@@ -71,6 +71,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| B22 | Books 505-528 of the plan (book-sc_salensvivication .. book-sc_toususabidingbeast) on the combined brief, all scrolls; 24 units, 24 extracted, all accepted: 5 changed, 19 already matching. No disputes, no corrections, no new rulings, no DECISIONS entry. sc_summonflameatronach and sc_summongoldensaint "¡CONTEMPLAD!" -> "¡CONTEMPLA!" (no vosotros); sc_summonskeletalservant, sc_supremedomination and sc_taldamsscorcher "SERVIRA" -> "SERVIRÁ". No other record in src has either old form. No dialogue edited. | 24 | 24 | 0 | 0 | this commit |
 | B21 | Books 481-504 of the plan (book-sc_manarape .. book-sc_reynosfins) on the combined brief, all scrolls; 24 units, 24 extracted, all accepted and all 24 already matching src, so no record changed. No disputes, no corrections, no new rulings, no DECISIONS entry. No dialogue edited. | 24 | 24 | 0 | 0 | this commit |
 | B20 | Books 457-480 of the plan (book-sc_gonarsgoad .. book-sc_mageweal) on the combined brief, all scrolls; 24 units, 24 extracted, all accepted: 1 changed, 23 already matching. No disputes, no corrections, no new rulings, no DECISIONS entry. The one change: sc_icarianflight "DE LA TIERRA AL ÉTER... Y DE REGRESO." (the English says "AETHER", not "air"). The seven grey* scrolls say "WOE UPON YOU" ("¡AY DE TI!"); their English differs from the black* scrolls of B18, so nothing is shared. No dialogue edited. | 24 | 24 | 0 | 0 | this commit |
 | B19 | Books 433-456 of the plan (book-sc_daynarsairybubble .. book-sc_golnaraseyemaze) on the combined brief, all scrolls; 24 units, 24 extracted, all accepted: 5 changed, 19 already matching. No disputes, no corrections, no new rulings, no DECISIONS entry. The scroll texts are arbitrary in the English ("WOE UNTO YOU" on six of them), not a series. sc_elementalburstfire repeats the Morag Tong writ text and now reads "Queda señalada para su ejecución honorable la persona arriba mencionada..."; the writ_* books, later in the plan, still read "ha sido condenada a honorable ejecución..." and take the new form in their run (addendum "Run B19"). No dialogue edited. | 24 | 24 | 0 | 0 | this commit |
@@ -304,12 +305,12 @@ Runs 1-8 predate the counts in the run headers; their details are in
 Hand-kept: `tables/prose-plan.tsv` minus the runs in the run log
 above. Update it in the same commit as the run.
 
-Required units remaining: 75. Optional units remaining: 189.
-Next required unit: book-sc_salensvivication (plan row 505; `sh scripts/pass6/make_book_units.sh 505 528`, run B22).
+Required units remaining: 51. Optional units remaining: 189.
+Next required unit: book-sc_tranasasspellmire (plan row 529; `sh scripts/pass6/make_book_units.sh 529 552`, run B23).
 
 | Family | Remaining | Next unit | Priority |
 |---|---:|---|---|
-| books | 75 | book-sc_salensvivication | required |
+| books | 51 | book-sc_tranasasspellmire | required |
 | mw-voice | 143 | mw-voice-001 | optional |
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |

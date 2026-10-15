@@ -804,6 +804,13 @@ flag; the classes are in Part 1. The English settles every item below.
 
 - Scrolls only, nothing queued; all 24 accepted unchanged.
 
+### Run B22 (rows 505-528), done
+
+- Scrolls only, nothing queued; all 24 accepted, 5 changed: "BEHOLD!" is
+  "¡CONTEMPLA!" (no vosotros; sc_summonflameatronach,
+  sc_summongoldensaint), "¡EL POLVO ME SERVIRÁ!" takes its accent
+  (sc_summonskeletalservant, sc_supremedomination, sc_taldamsscorcher).
+
 ### Later runs
 
 - **Found in run B17** (series above): **bookskill_restoration1** (389,
