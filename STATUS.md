@@ -73,6 +73,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A163 | Lord and Lady titles in prose (DECISIONS 319): a survey of the 40 "señor/señora + Name" hits against the English; "Lord Ihlendam" (9 spans, bk_ChroniclesNchuleft), "Lady Inga" (bk_RealBarenziah1 by hand, bk_realbarenziah2), "Lord Hircine" (sc_witchnote); Vivec's line 3226014863257239147 "la sutil señora daedra Azura" (entry 22); Bloodmoon Choice "qué le pasó". Names with "lord" left as entry 156 ruled (owner question). | 6 | 6 | 0 | 0 | this commit |
 | A162 | Grace names (DECISIONS 318): the seven graces are proper names, "la Gracia del Valor"; 14 headings in bk_SaryonisSermons and bk_saryonisermonsmanuscript by hand, and the seven TT_* quest names in Tribunal and Bloodmoon recased ("Templo: Gracia de X"; the two with an article the English lacks lose it). "Tienes la gracia de la cortesía" stays lower case. | 16 | 16 | 0 | 0 | this commit |
 | A161 | Lady Almalexia and Lady Barenziah (DECISIONS 317): "(the) Lady X" is "Lady X" with no article, like the Lords; 16 Almalexia and 6 Barenziah Tribunal lines and two Real Barenziah books (keep-listed, by hand). "our Lady Almalexia" stays "nuestra señora Almalexia" (devotional; the "servicio a nuestra señora" link); "The Most Blessed Lady Almalexia" is "La Santísima Almalexia". New terms `lady-almalexia.title` (5 exceptions) and `lady-barenziah.title`. | 24 | 24 | 0 | 0 | this commit |
 | A160 | The Saryoni graces (DECISIONS 316): six of the seven graces reworded against the English, identically in bk_SaryonisSermons, bk_saryonisermonsmanuscript (keep-listed, by hand) and the shrine scripts' MessageBox literals (shrineKoalCave, shrineStopMoon, shrineGnisis, shrineGnisisSecret, shrinePuzzleCanal, shrineGhostgate x5, shrineKummu; only `text`, as in A118). Generosity was already aligned (A118); the dialogue quotes only it. | 9 | 9 | 0 | 0 | this commit |
@@ -679,6 +680,14 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
   and M01 mechanical passes; rewording more makes generated voice clips
   stale (`just voice-stale`). Recommendation: leave them unless the clips
   are to be regenerated anyway.
+- "lord" in names (DECISIONS 319(3)): entry 156 lowercases "lord" before a
+  name in item and book names ("Cenizas de lord Brinne", "Perg. venganza
+  de lord Mhas", "Último baile de lord Jornibret"), while prose and
+  GUIDELINES keep the loan capitalized ("Lord Jornibret" in that poem's
+  own body). Recommendation: capitalize "Lord" in the five names (two
+  MiscItem, one Container, two Book) and the Mhas term, so one person's
+  title reads one way. Rejected: leave the split. Waits because 156
+  rejected the capital on purpose.
 
 Editor calls made while the owner was away, open to veto (each reversible
 with a new entry):
