@@ -3623,3 +3623,52 @@ addendum before they apply. terms/core: glass.legacy and recall.legacy
 take accepted exceptions for bookskill_marksman4 ("a glass of wine") and
 bookskill_hand to hand2 (the verb "recall"); the mug.legacy exception on
 bookskill_marksman3 went stale and is removed.
+
+## 308. Books run 17: the Building Commission as a named company, la Voz del Pueblo, Indie's leather, restoration1 deferred (2026-10-15)
+
+Context: run B17 (plan units 385-408, 23 extracted; bookskill_sneak5 is
+a 36 Lessons sermon, keep-listed). The run was re-extracted and re-run
+rather than applying batches verified on 2026-09-28, which predated
+DECISIONS 305-307. Both verifiers of A Dance in Fire ch. 6 and 7
+(bookskill_mercantile4, bookskill_mercantile5) lowered "Comisión" under
+DECISIONS 290. sc_Indie's "my trusty leather, my steel and, most
+importantly, my token hat" was disputed. A safety classifier stopped
+both the writer and the verifier of bookskill_restoration1.
+
+Decision: (1) The Building Commission of A Dance in Fire is a named
+company, so it keeps its capitals: "la Comisión de la Construcción de
+Atrius", "la Comisión de la Construcción de Lord Vanech", and "la
+Comisión" when it means the company. Ch. 1's English (BookSkill_Acrobatics2)
+names it ("the Atrius Building Commission, the company of clerks and
+estate agents", the gilt "ATRIUS BUILDING COMMISSION BY APPOINTMENT OF
+HIS IMPERIAL MAJESTY"), and GUIDELINES Names keeps an organization's
+name, as "Compañía del Imperio del Este". DECISIONS 290 covers a common
+noun before a dynasty name, not this. Generic, indefinite or plural uses
+stay lower case (ch. 4's "an Imperial building commission"). Ch. 3
+(BookSkill_Athletics2, spell-nofix, by hand) and ch. 5
+(BookSkill_Marksman2) take the series form. (2) "the Voice of the
+People", the Silvenar's byname, is "la Voz del Pueblo". Both go to
+tables/proper-nouns.tsv. (3) sc_Indie: "mi fiel armadura de cuero".
+The list is an adventurer's kit (armor, weapon, hat), and leather is an
+armor class in Tamriel ("clad in leather mail", BookSkill_Block3); the
+game has no jackets. (4) bookskill_restoration1 is deferred to a hand
+edit. Its known defects are listed in the books addendum ("Later
+runs"), and it stays out of the remaining-units count as a deferred item.
+(5) BookSkill_Mysticism5 (spell-nofix, by hand) takes the series forms
+of the Charwich-Koniinge letters: "13 de Última Semilla, 411 3E", "Mi
+querido Koniinge:", "T amgo," (the English's misspelled "Yr Frend").
+
+Rejected: lower-case "comisión de construcción" for the named company
+(the verifiers' reading of DECISIONS 290); bare "mi fiel cuero" (a
+material, and Mexican slang for an attractive person); "chamarra" (a
+garment the game does not have); "chaqueta" (vulgar in Mexico);
+retrying restoration1 through the workflow.
+
+Consequences: STATUS B17 and its deferred items; the addendum's "Series
+set by run B17", "Run B17" and "Later runs". The 2026-09-28 B17 batches
+are kept in tmp/batches-b17-20260928/ and were not applied. terms/core:
+glass.legacy (bookskill_security5, "glasses" on the table) and
+master.legacy (bookskill_unarmored2, "his only master" rephrased) take
+accepted exceptions; five exceptions went stale with the new text and
+are removed (candle.legacy sneak1, hide.legacy sneak4, manor.legacy
+security4, old-man.legacy unarmored2, witch.legacy restoration3).
