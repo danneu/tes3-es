@@ -3732,3 +3732,57 @@ for later: three Tribunal Armor records spell out "derecha/izquierda"
 corpus abbreviates "izq./der."; DECISIONS 25 sets the rule and
 bk_custom_armor's item lines change with them. Gold amounts are written
 both "N de oro" and "N monedas de oro" across the armor flyers.
+
+## 310. Armor side labels are "izq."/"der." in every family; sc_fur_armor takes bk_fur_armor's text (2026-10-15)
+
+Context: entry 309 deferred three Tribunal pauldrons that spell out the
+side. A count of every Armor name with a side found 124 abbreviated
+("Hombrera izq. de hierro", "Brazal de ébano der.", "Guant. izq. de
+cuero de netch") and 14 spelled out: glass_pauldron_right and
+dwemer_pauldron_right (whose left halves say "izq."), the two adamantium
+pauldrons, the eight "de Su mano" pieces and the Gauntlet of Glory pair,
+which entry 156 had un-abbreviated under entry 25 because it fits in 31
+characters. Two pairs also drifted in punctuation: the Gah-Julan
+pauldrons wrote a bare "izq"/"der", and the Royal Guard pauldrons and
+gauntlets wrote "izq:" with no "de la", unlike the rest of their set
+("Coraza de la Guardia Real"). The fur-armor scroll sc_fur_armor kept an
+old upstream text ("6000 oro", "osos de la nieve", "pieles ligeras de
+cuero blanco") although its English is the flyer bk_fur_armor's, word
+for word, but for "bring down enough of the beasts".
+
+Decision: (1) An armor side label is "izq."/"der." in every family,
+pauldrons, bracers and gauntlets alike, whether or not the spelled-out
+word would fit. Entry 25's "the abbreviation is undone where the name
+fits" covers the rest of a name, not the side label: applied to sides it
+would rename about a hundred records and still leave every family mixed,
+because the long members ("Hombrera izq. de cuero de netch",
+"Hombrera templar imperial izq.") cannot spell it out. The 14 records
+take "izq."/"der."; Gah-Julan takes the period ("Hombr. izq. de hueso
+Gah-Julan", the head noun abbreviated as the snow-wolf pauldrons already
+do, 30 characters); the Royal Guard pieces take their set's "de la"
+under the same abbreviation ("Hombr. izq. de la Guardia Real",
+"Guant. izq. de la Guardia Real", 30 each). The snow bear and snow wolf
+pieces keep their colon ("Hombrera izq: oso de las nieves"): "de" would
+take them past 31. Gloves (Clothing) spell the side out and fit, so their
+family stays as it is, and "Mano izquierda de Zenithar" is an artifact's
+name, not a side label. bk_custom_armor quotes the renamed records
+verbatim. Dialogue Choice menus and the fur flyers' price lines are
+prose, not item names, and keep the spelled-out side. (2) sc_fur_armor
+carries bk_fur_armor's Spanish, with "para abatir bastantes de esas
+bestias" for its own "enough of the beasts", as entry 309(3) did for the
+two Common Tongue copies. That also brings its sums to "N de oro"
+(entries 60 and 153). Entry 309's note on gold sums is closed: no book
+writes a numeric "N monedas de oro" now. The narrative "cincuenta
+monedas de oro" of the novels stays, as entry 152(4) allowed, and
+"3645 piezas de oro" stays under entry 153(4).
+
+Rejected: spelling the side out wherever it fits (entry 25 read
+literally; the families would stay mixed); keeping the Glory pair
+spelled out as an artifact (its name is a side label on a gauntlet like
+any other); "Hombrera izq. Guardia Real" without "de la" (it drops the
+set's own preposition when the head noun can be abbreviated instead).
+
+Consequences: 20 Armor names; three item lines of bk_custom_armor; the
+terms left-gauntlet-of-glory.armor and right-gauntlet-of-glory.armor
+move to the new form (entry 156 historical); sc_fur_armor rewritten.
+STATUS's Armor sides item is closed.
