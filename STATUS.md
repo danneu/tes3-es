@@ -73,6 +73,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A161 | Lady Almalexia and Lady Barenziah (DECISIONS 317): "(the) Lady X" is "Lady X" with no article, like the Lords; 16 Almalexia and 6 Barenziah Tribunal lines and two Real Barenziah books (keep-listed, by hand). "our Lady Almalexia" stays "nuestra señora Almalexia" (devotional; the "servicio a nuestra señora" link); "The Most Blessed Lady Almalexia" is "La Santísima Almalexia". New terms `lady-almalexia.title` (5 exceptions) and `lady-barenziah.title`. | 24 | 24 | 0 | 0 | this commit |
 | A160 | The Saryoni graces (DECISIONS 316): six of the seven graces reworded against the English, identically in bk_SaryonisSermons, bk_saryonisermonsmanuscript (keep-listed, by hand) and the shrine scripts' MessageBox literals (shrineKoalCave, shrineStopMoon, shrineGnisis, shrineGnisisSecret, shrinePuzzleCanal, shrineGhostgate x5, shrineKummu; only `text`, as in A118). Generosity was already aligned (A118); the dialogue quotes only it. | 9 | 9 | 0 | 0 | this commit |
 | A159 | Dumac's epithet (DECISIONS 315): "Dwarf-Orc" is "Enano-Orco" by the byname rule of entry 155, four spans in three keep-listed books edited by hand; the "rey enano" office stays. New term `dumac-dwarf-orc.epithet`. | 3 | 3 | 0 | 0 | this commit |
 | P01v | Verification of run P01 (DECISIONS 314): seven fresh Opus verifiers read the 29 committed books against the English for meaning, lost content, register and broken Spanish only; 15 fixes in 9 books (applied by hand as in P01, checked against their targets). The riddle books share the acertijo dialogue's Spanish where the English matches; the dialogue takes the book's lead riddle line and "Este libro lo escribió un oso" (3 twins) and one gender fix, 5 lines in 3300_acertijo.json. The four variety-keep rows P01 dropped are restored (a row goes only by an owner call, TOOLING 181) and ratchet.tsv's variety stale is 14. The 39 dialogue rows of the unapplied-batch check were each applied and later changed by a named ruling or link repair, none lost. Citation corrections to entries 310, 312, 313 recorded in 314. | 29 | 20 | 9 | 0 | this commit |
@@ -606,10 +607,6 @@ bookskill_restoration1 is deferred (Deferred items).
 Each has an owning DECISIONS entry; close it by doing the work, updating the
 entry's status with a new entry (never edit an old one) and removing the row.
 
-- Lady Almalexia (DECISIONS 314): Morrowind dialogue and the books say
-  "Lady Almalexia", the Tribunal dialogue mostly "la señora Almalexia";
-  entry 76(3) went to "la señora" for Barenziah. Count every form, pick
-  one by speaker and register, and sweep it with the terms row.
 - No-op records (DECISIONS 204): 4574 records byte-identical to their last
   English master stay in the plugins until the coverage pass is closed;
   deleting them fails `just coverage` (2727 en-only) and a gate that accepts

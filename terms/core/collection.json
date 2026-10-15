@@ -27130,6 +27130,150 @@
       "limitations": []
     },
     {
+      "id": "lady-almalexia.title",
+      "english": {
+        "canonical": "Lady Almalexia",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Almalexia's title before her name, with or without 'the'."
+      },
+      "spanish": {
+        "preferred": "Lady Almalexia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lady Almalexia"
+        ],
+        "forward_spanish_forms": [
+          "Lady Almalexia"
+        ]
+      },
+      "rationale": "Lord and Lady stay capitalized English loans before a name (DECISIONS 46, 314(4)), like Lord Vivec and Lord Sotha Sil; one goddess keeps one name in every plugin. 'our Lady Almalexia' is devotional and stays 'nuestra señora Almalexia'.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "la señora Almalexia",
+          "reason": "Gives the goddess a second name beside 'Lady Almalexia' and breaks the parallel with the Lords."
+        }
+      ],
+      "decision_refs": [
+        317
+      ],
+      "historical_decision_refs": [
+        76
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "lady-almalexia.title",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "1341214310488912053",
+          "field": "text",
+          "topic": "servicio a nuestra señora",
+          "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DECISIONS 317(2)).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "lady-almalexia.title",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "145226262087910773",
+          "field": "text",
+          "topic": "nuevos reclutas",
+          "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DECISIONS 317(2)).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "lady-almalexia.title",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "1461824651463326415",
+          "field": "text",
+          "topic": "Greeting 1",
+          "reason": "\"our Lady Almalexia\" is devotional and carries the topic \"servicio a nuestra señora\" (DECISIONS 317(2)).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "lady-almalexia.title",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "238876082309514988",
+          "field": "text",
+          "topic": "las Manos",
+          "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DECISIONS 317(2)).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "lady-almalexia.title",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "27775206891496915092",
+          "field": "text",
+          "topic": "Almalexia",
+          "reason": "\"The Most Blessed Lady Almalexia\" is \"La Santísima Almalexia\" (DECISIONS 317(3)).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lady-barenziah.title",
+      "english": {
+        "canonical": "Lady Barenziah",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Barenziah's title before her name, with or without 'the'."
+      },
+      "spanish": {
+        "preferred": "Lady Barenziah",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lady Barenziah"
+        ],
+        "forward_spanish_forms": [
+          "Lady Barenziah"
+        ]
+      },
+      "rationale": "Lord and Lady stay capitalized English loans before a name (DECISIONS 46, 314(4)); Barenziah follows Almalexia, as entry 76(3) already tied them.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "la señora Barenziah",
+          "reason": "Entry 76(3)'s form, superseded by entry 317 with Almalexia's."
+        }
+      ],
+      "decision_refs": [
+        317
+      ],
+      "historical_decision_refs": [
+        76
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "fanar-fork-beard.npc",
       "english": {
         "canonical": "Fanar Fork-Beard",
