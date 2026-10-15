@@ -3912,3 +3912,64 @@ remaining spell-nofix books were spell-checked with their rows lifted:
 every unknown word is a name or a misspelling inside a letter. Left for
 later (STATUS Deferred): the Saryoni graces with the shrine scripts, and
 Dumac's epithet ("enano-Orco", "orco-Enano") across the books.
+
+## 314. Run P01 verified; the riddle books follow the acertijo dialogue; corrections to entries 310, 312 and 313 (2026-10-15)
+
+Context: every other book had a writer and a separate Opus verifier; P01
+had one reviewer per book. Seven fresh Opus verifiers then read the
+committed text of the 29 books against the English, for meaning, lost or
+invented content, register and broken Spanish only. A search of the
+non-Book records for sentences of the old text found the riddle books
+quoted in the dialogue topic "acertijo", and the Saryoni sermons and
+the Dagoth Ur letter quoted in scripts and dialogue. A check of the
+citations in entries 310-313 found wrong entry numbers.
+
+Decision: (1) The verifiers' 15 fixes are applied the same way as P01:
+grammar (leísmo, agreement, "practicar cómo ser", "me asombran incluso
+a mí"), "cerrados y atrancados" for "locked and barred", "con la
+sorpresa de su parte" for "with surprise on his side", the signature
+"—Vivec". (2) Where a riddle's English is the same in a riddle book and
+in "acertijo", the two say the same Spanish: the books take the
+dialogue's "corazones", "bofetada ... por todos lados", "la codicia por
+el oro de un hombre" and the Bosmer riddle's two sentences. The dialogue
+takes the book's wording where it was wrong: the lead riddle's "Lo que
+hacesss para ir por delante" for "What you do to ssstay ahead" (it said
+"what you wield from now on", which lost the answer's pun), and "Este
+libro lo escribió un oso" in its three twins. One more line of the
+topic, 1917828747684414781, takes "los escalofríos". The Saryoni and
+Dagoth Ur quotes still match their books. (3) An English slip that only
+changes a fact stays (entry 313(3)); a slip that makes a sentence
+contradict itself is rendered by its evident intent (BookSkill_Athletics1's
+"not too often ... but not too often": "ni tan a menudo ... ni tan
+poco"). (4) A title before a name stays a title: "Lord Symmachus", like
+"Lord Vivec"; entry 313(5) covers the bare "the Lord and Lady".
+
+Corrections. (a) Entry 313(2) names entry 158 for "the player is tú";
+the rule is entry 42 ("NPC lines and letters to the player stay tú
+everywhere"). (b) Entries 310, 312 and 313 cite "entry 152(4)" for the
+books' narrative "monedas de oro"; it is entry 151(4). (c) Entry 313
+removed four variety-keep rows (bk_BookDawnAndDusk,
+bk_hanginggardenswasten, bk_redbookofriddles, bk_vivecs_plan). The rows
+are also the registry of records no script may rewrite, and
+`ratchet.tsv` says a row is removed only by an owner call (TOOLING 181),
+as the owner kept the stale 36 Lessons rows on 2026-09-11. The four are
+restored by hand and the variety stale baseline is 14. (d) Entry 312
+said the 39 dialogue rows of the unapplied-batch check were overridden
+later on purpose, on four spot checks. A pickaxe search of each row's
+reviewed text now shows every one reached src/ and was later changed by
+a named commit: the twin rulings ("Muy bien. Continúa", Carnius Magius's
+"Muy bien. Aquí tienes", the twin-drift groups), the hyperlink-graph
+restoration and the inverted-mark rewording, the "mujer sabia" casing,
+the gold-sum sweep, the pass 7 item names and the plugin fold. None was
+lost by a missed apply. The "un minero de huevos" line (14236281672144830895)
+is spoken by either sex but carries the "minero de huevos" link; it waits
+for the player-sex split (entry 243).
+
+Rejected: re-applying the 39 dialogue rows (each later change was a
+ruling or a link repair, not an accident); taking the dialogue's
+passive "fue escrito por" into the book.
+
+Consequences: 15 book spans in 9 books; five lines of 3300_acertijo.json;
+four variety-keep rows restored; `ratchet.tsv` variety stale 14. STATUS
+Deferred gains "Lady Almalexia" against "la señora Almalexia" (the
+corpus is split between Morrowind and Tribunal dialogue).
