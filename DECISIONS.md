@@ -4066,3 +4066,32 @@ article (one person would carry two names in the same quest).
 Consequences: 16 Almalexia lines and 6 Barenziah lines in the Tribunal
 dialogue; two Real Barenziah books (keep-listed, edited by hand). New
 terms with exceptions for the "our Lady" lines.
+
+## 318. The seven graces are proper names: "la Gracia del Valor" (2026-10-15)
+
+Context: entry 316 left the sermon books' headings lower case ("La
+gracia del valor") while the shrine scripts, the Morrowind journal
+entries and Ienas Sarandas write "la Gracia de la Generosidad", and the
+books themselves "las Siete Gracias". The seven TT_* quest names in the
+Tribunal and Bloodmoon plugins were lower case too, and two of them
+carried an article the English lacks ("Templo: La gracia del valor" for
+"Temple: Grace of Valor").
+
+Decision: (1) Each grace's name capitalizes both content words: "la
+Gracia del Valor", "la Gracia de la Audacia", "la Gracia de la
+Justicia", "la Gracia de la Cortesía", "la Gracia del Orgullo", "la
+Gracia de la Generosidad", "la Gracia de la Humildad". It is the name
+of a sermon and a shrine prayer, like "las Siete Gracias". (2) The quest
+names read "Templo: Gracia de X", with no article, as five already did
+and as the English does. (3) A line that praises the quality in the
+player stays lower case: "Tienes la gracia de la cortesía" (English
+"You have the grace of courtesy", lower case too).
+
+Consequences: 14 headings in two keep-listed books, edited by hand; 14
+quest names (seven ids, each in the Tribunal and the Bloodmoon plugin).
+
+Note on entry 317(3): "La Santísima Almalexia" for "The Most Blessed
+Lady Almalexia" is deliberate. Spanish devotional usage renders "Most
+Blessed" with "Santísimo" ("the Most Blessed Sacrament" is "el
+Santísimo Sacramento"), and entry 253's "Bendita" stays for the plain
+"Blessed".
