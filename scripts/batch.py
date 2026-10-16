@@ -436,8 +436,10 @@ def unprotected(pairs: Sequence[tuple[str, str]]) -> list[str]:
 
     `topic_graph.py` reports a stray link -- a topic the Spanish line
     hyperlinks and the English line never did -- and the rewrite exists to
-    remove it, so the link check has to be told which ids may go. Every
-    other id in the text stays protected as before.
+    remove it, so the link check has to be told which ids may go. On a
+    spoken line the ids come from linkmap/links.tsv and an unprotected id
+    removes the line's own `link` row (TOOLING 325); on any other text
+    every other id in the text stays protected as before.
     """
     seen: dict[str, None] = {}
     for category, _match in pairs:

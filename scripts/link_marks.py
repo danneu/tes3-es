@@ -38,7 +38,7 @@ another line, or the mark is the natural wording and the link does not
 matter). A row that excuses nothing is stale: it is printed one line per
 row and the check exits 1, as it does for every exception file.
 
-Summary on stderr, so `just lint --json` keeps a JSON stdout:
+Summary on stderr, so stdout carries only the report:
     links: N lines lose a topic to an inverted mark, K stale (J kept) -> <out>
 
 Exit code is 1 on a stale row; the line count is the report.
