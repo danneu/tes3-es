@@ -759,6 +759,23 @@ with a new entry):
 - DECISIONS 329: "master of security" (Hecerinde, the South Wall quest) is
   "maestro de la seguridad" everywhere, as the quest title and journal
   already had it, not "jefe de seguridad".
+- DECISIONS 331: the five Tribunal "Hand X" NPC names are "Mano X";
+  "golem" is "gólem" by the DLE spelling; English interjections become
+  Spanish only on unvoiced lines, so 11 voiced barks (Hiss, Hah, Oomph,
+  Humph) keep their English with their clips.
+- DECISIONS 333, banners: entry 215 ("the Vivec district signs carry their
+  cells' names") is read as covering every shop banner, so 55 Activator
+  banners went back to their cells' Title Case, reversing the DECISIONS
+  26/30 sentence case on those records, and `sentence_case.py` now keeps
+  them. The likeliest veto: the alternative is banners in sentence case
+  that differ from their cell only in case.
+- DECISIONS 333, cells: "Balmora, Gremio de la Morag Tong", "Tel Branora,
+  Mazmorras de la Torre", "Tel Vos, Mazmorra", "Ebonheart, Misión
+  argoniana", and the feminine "Milie Hastien: Ropera Exquisita" for a
+  female shopkeeper.
+- DECISIONS 333, "Jon Buhonero": the Choice follows the NPC record and its
+  journals; the alternative is restoring the English surname "Hawker"
+  everywhere.
 - DECISIONS 330: the Imperial greetings' "Drake" is "Draque" ("Draque y
   Dragón", "Salve bajo el Draque"), the coin's word, which is itself the
   dragon; and Ennbjof's "old reaver" is "viejo asolador", the reaver.npc
