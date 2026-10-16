@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A197 | Follow-up to A196 (DECISIONS 341): the DA_Sheogorath journal says "el Tenedor de la horripilación" five times and "me lo puedo quedar", "llevarle el Tenedor"; the Tenedor topic line "Tienes el Tenedor. ¡El Tenedor es tuyo!" (entry 156's name; the old "Horca" and feminine article). The E1 clip question joins the Voice units owner call; a stale Deferred note on the 1035 pairs (read in DECISIONS 339) is corrected. | 7 | 0 | 7 | 0 | this commit |
 | A196 | The voiced lines read for meaning (DECISIONS 341, drafted in scratch/20261016-d341.md; sample scratch/20261016-voice-sample-audit.md, full read scratch/20261016-voice-full-read.md): all 3,789 voiced texts read, 13 meaning errors, 12 with no clip fixed, each checked again against the English. Hello 15335240891496512603 "Confío en tu honor"; Flee 6323218861113626602 "Peleas sucio"; the female copies 80341682443658297 "una sanadora", 1236628697264093373 "Llamada", 28101294053248424393 and 22291988676145012 "ocupada"; Tribunal Hello 30238241231299129790 "negocios"; the Say literals of TribEnd "estaba destinado a poseer", DaedraMolagBal "Fue engendrado para ser una criatura del terror", DaedraSheogorath "el Tenedor" (and its three "la Tenedor"), playScript "dos semanas", WolfDoorScript "Una voz atronadora resuena", hircine1Script "un cazador digno". The 9 High Elf female "the pleasure" greetings (Hlo_HF119-127; the audit said 8) say "el placer". CavernIncarnateDoor's evening branch says "aurora", as the English and its one recording do. E1 (295937765471428980, clip n/m/Hlo_NM019) waits for the owner's voice call. `just voice-stale` still lists the same 6 clips. Left: "la Tenedor" and "la Horca" in the DA_Sheogorath journal and the Tenedor topic line (not voiced, outside the ruling). | 23 | 0 | 23 | 0 | this commit |
 | A195 | Short-book read (DECISIONS 340, scratch/20261016-short-books-audit.md): all 250 books under 150 English words that the sample audit had not read, 0 meaning errors; with the sample, 290 of the 396 books not keep-listed are now read whole for sense. Fixed from its minor list: "Posada A Medio Camino" becomes the cell's "Taberna A Medio Camino" in bk_fortpelagiadprisonerlog (with "de la taberna") and one Ligereza sanguínea line. | 2 | 0 | 2 | 0 | this commit |
 | A194 | The sample audit of the regular text (DECISIONS 340, drafted in scratch/20261016-d340.md; audit scratch/20261016-sample-audit.md): 400 dialogue lines and 40 books read for meaning found one error, 0.08 per 1000 English words in dialogue and none in books, so no full reread. The error is fixed: the topic "Engaño de Azura" (English "Azura's Fool") is renamed "Necio de Azura" through `rename_topic.py` (Dialogue record, split file 2036_Necio_de_Azura.json, topics.tsv row, links.tsv row), and Dagoth Ulen's greeting 2113134302501210239 says "¡Es el Necio de Azura!", so it still links. No AddTopic, keep row, voiced line or term names it. tables/prose-plan.tsv keeps the old id as a record of an earlier pass. | 2 | 0 | 2 | 0 | this commit |
@@ -688,17 +689,15 @@ entry's status with a new entry (never edit an old one) and removing the row.
   Nerevar addresses Ayem in tú, a mortal to a goddess, where 158(1)
   gives vos; sermon 30's City-Face addresses Vivec in tú (kept, the pair
   is consistent). The
-  rest of the meaning audit's notes and the 1035 unread pairs in
-  scratch/20261016-meaning-audit/flags-negES-suppressed.json are a
-  possible second pass.
+  1035 pairs the first meaning audit set aside were read in the second
+  pass (DECISIONS 339).
 - The voiced lines meaning read (DECISIONS 341): 12 of 13 errors fixed
   (A196). Left: E1, the Nord bounty greeting 295937765471428980
   ("Deberían colgarte" for "hang the lot of you"), waits for the owner's
-  call on regenerating its clip n/m/Hlo_NM019.mp3. Outside the ruling:
-  the DA_Sheogorath journal's five "la Tenedor de la horripilación" and
-  "llevarle la Horca", and "Tienes la Horca. ¡La Horca es tuya!" in the
-  Tenedor de la horripilación topic, both against entry 156. The audits'
-  minor lists are a possible sweep.
+  call on regenerating its clip n/m/Hlo_NM019.mp3 (logged under "Voice
+  units" in Open owner calls). The DA_Sheogorath journal and the Tenedor
+  topic line now say "el Tenedor" too (A197). The audits' minor lists are
+  a possible sweep.
 
 ## Open owner calls
 
@@ -756,7 +755,14 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
   and M01 mechanical passes; rewording more makes generated voice clips
   stale (`just voice-stale`; 6 clips stale on 2026-10-15, all from
   earlier passes). Recommendation: leave them unless the clips are to be
-  regenerated anyway.
+  regenerated anyway. Since then every voiced line was read for meaning
+  (DECISIONS 341): 13 errors in 6,250 lines, 12 fixed where no clip
+  depends on the text. The one left sits under a clip: the Nord bounty
+  greeting 295937765471428980 says "Deberían colgarte" for "They should
+  hang the lot of you" (proposed "Deberían colgarlos a todos ustedes", as
+  its twin 64262202887432566 says); fixing it makes n/m/Hlo_NM019.mp3
+  stale. Recommendation: fix it whenever clips are next regenerated, with
+  the 6 already stale.
 - "lord" in names (DECISIONS 319(3)): entry 156 lowercases "lord" before a
   name in item and book names ("Cenizas de lord Brinne", "Perg. venganza
   de lord Mhas", "Último baile de lord Jornibret"), while prose and
