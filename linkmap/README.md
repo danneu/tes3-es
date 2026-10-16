@@ -9,7 +9,8 @@ must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
 file, `topics.tsv` or `linkmap/` is staged. `topic-graph` is no longer in
 the check set (TOOLING 323); `just topic-graph` still runs as a diagnostic.
 Its two keep files stay until the owner approves their deletion (the
-integration plan is at the end). The keep files are frozen
+integration plan is at the end). `scripts/batch.py` shows each spoken
+line's rows in an extracted batch and holds `apply` to them (TOOLING 325). The keep files are frozen
 (TOOLING 321): a new exception, of any kind, goes only into
 `linkmap/links.tsv`, never into `topic-graph-keep.tsv` or
 `topic-collisions-ok.tsv`.
@@ -19,7 +20,7 @@ integration plan is at the end). The keep files are frozen
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> After editing dialogue, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic, and `python3 scripts/keep_freeze.py` 0 added and 0 uncarried (an `uncarried` keep row lost its links.tsv row: delete the keep row too; never add one).
+> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic, and `python3 scripts/keep_freeze.py` 0 added and 0 uncarried (an `uncarried` keep row lost its links.tsv row: delete the keep row too; never add one).
 
 Files:
 
@@ -28,6 +29,7 @@ Files:
 | `linkmap/linkmap.py` | the commands: `seed`, `check`, `learnable` |
 | `linkmap/links.tsv` | the manifest (sidecar data, never under `src/`) |
 | `linkmap/tests/test_linkmap.py` | behavioral fixture tests, also collected by `tests/test_linkmap_suite.py` |
+| `linkmap/tests/test_batch_links.py` | the batch round trip against the manifest (`scripts/batch.py` extract and apply), collected the same way |
 | `linkmap/TOOLING-draft.md`, `linkmap/DECISIONS-draft.md` | the entries 301 and 300 for the orchestrator to append |
 | `linkmap/ORCHESTRATOR-todo.md` | the justfile recipe and root README paragraph to add |
 
@@ -391,35 +393,52 @@ rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 
 Steps 1 (TOOLING 301), 2 (TOOLING 321), 3 (TOOLING 323) and 5 (TOOLING
 320) of "the keep files retire" below are done, and the `topic_collisions.py`
-part of step 4 (TOOLING 322). What is left is the deletion of the keep
-files, which waits on the owner, and the batch-extract and batch-apply
-work.
+part of step 4 (TOOLING 322). The batch-extract and batch-apply work is done
+too (TOOLING 325). What is left is the deletion of the keep files, which
+waits on the owner.
 
-**batch-extract.** Each DialogueInfo item gains a `links` object built from
-the manifest rows for (id, meta.topic), sibling rows included:
+**batch-extract** (done, TOOLING 325). The text of a spoken line (Topic,
+Greeting, Persuasion; `linkmap.is_spoken`) gains a `links` object built
+from the manifest rows for (id, meta.topic), sibling rows included
+(`Spoken.rows`, which is `Manifest.for_line`):
 
     "links": {"link": ["contrabando"], "accident": [["guar", "guarda"]],
               "en": [["smuggling", "en-drop", "<note>"]]}
 
-The `protect` list keeps the cell names and replaces its topic ids with
-`links.link`, so writers are told which topics must still link, with any
-wording. The brief says that an accident may disappear freely and that a
-new link must be declared in the item (`links_new`), never silently added.
+Its `protect` list keeps only the cell names, so `links.link` is the one
+list of topics that must still link, with any wording. A journal entry
+body, which the manifest does not cover, keeps its topic ids in `protect`
+and the old whole-word check. The writer's rules are in
+`scratch/20261016-links-brief-paragraph.md`: an accident may disappear
+freely, and a new link is declared in the item (`links_new`), never
+silently added.
 
-**batch-apply.** `check_item` builds the Spanish side once (`load_tree`, or
-a lighter `scan_spanish` plus `spanish_links`) and evaluates `es_new` with
-the record's own speaker filters. The whole batch is refused when:
+**batch-apply** (done, TOOLING 325). `linkmap.check_rewrites` judges the
+whole batch at once. It walks every line that shares a row with a
+rewritten one (plugin copies, the speaker-sex sibling or copy, the other
+topic of a reused id) with the batch's text in place, against the rows
+after the batch, through `check_views` itself (rules 1 to 4; rule 5 needs
+the English masters and stays with `check`). The whole batch is refused
+when:
 
 - a `link` topic no longer links (rule 1, with the same reasons), or
 - `es_new` links a topic through a word that is neither a `link` topic nor
-  a declared accident word, unless the item's `links_new` declares it (rule
-  2 and 3).
+  a declared accident word, unless the item's `links_new` declares it
+  (rules 2 and 3), or
+- a `links_new` row is not one the new text makes.
 
-On success, `apply` rewrites the line's rows in the same write: it drops
-accident rows whose word is gone and adds the item's declared rows. So a
-committed batch never leaves a stale row behind. `unprotect` (TOOLING 168)
-becomes "the item removes this `link` row". A topic-graph stray-removal
-batch becomes an ordinary item that removes an accident.
+On success, `apply` rewrites the rows in the same run (`write_map`): it
+adds the declared rows, drops accident rows no line uses any more, and
+drops an en-* row of the line whose English topic a new `link` row now
+carries (paired through `topics.tsv`). A frozen keep row that a dropped row
+leaves uncarried is named in a warning, for deletion in the same commit.
+`unprotect` (TOOLING 168) now means
+"the item removes its own `link` row for this topic"; a row that belongs
+to the speaker-sex sibling is refused. A stray-removal batch is an
+ordinary item: an accident needs nothing, an intentional link needs
+`unprotect`. What apply cannot see is rule 5: removing a link the English
+makes, or carrying an English link through a topic `topics.tsv` does not
+pair, is reported by `check` at commit.
 
 **The keep files retire into the sidecar.** Steps:
 

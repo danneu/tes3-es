@@ -1,0 +1,48 @@
+# Topic links in a batch: brief paragraph (2026-10-16)
+
+Paste the section below into any rewrite brief whose batch holds dialogue
+lines (Topic, Greeting, Persuasion). It replaces the topic-id half of an
+older brief's `protect` wording; cell names in `protect` still stay
+verbatim. Tooling: TOOLING 325, `scripts/batch.py` (`apply`),
+`linkmap/linkmap.py#check_rewrites`.
+
+## Topic links
+
+Each dialogue item carries `links`, the line's declared hyperlinks from
+`linkmap/links.tsv`:
+
+    "links": {"link": ["contrabando"], "accident": [["guar", "guarda"]],
+              "en": [["smuggling", "en-drop", "<note>"]]}
+
+- `link`: topics the line links on purpose. Every one must still link in
+  `es_new`. Any wording does: the engine links a topic id wherever a word
+  starts with it after a space, quote or bracket, case-insensitive, so
+  "sanadora" still links "sanador". Keep the id's letters and accents.
+- `accident`: topics the line links by accident, through the word given.
+  An accident may disappear freely; do not keep a word to keep it.
+- `en`: English links the Spanish deliberately does not carry, with the
+  reason. Read them; they need no action.
+- `protect` now lists only cell names (and names that are both). Keep them
+  verbatim.
+
+A new link is never added silently. If `es_new` makes the engine link a
+topic that is not in `link`, through a word that is not in `accident`
+(for example a new "guarda" or "guardar" for the topic "guar", "lanzado"
+for "lanza", "maravilla" for "Mara"), either reword or declare it in the
+item:
+
+    "links_new": {"link": [["Contrabando", "the line is about smuggling"]],
+                  "accident": [["guar", "guardar"]]}
+
+`link` entries are a topic or [topic, note]; a new link the English line
+does not make needs the note. `accident` entries are [topic, word] or
+[topic, word, note], the word lowercased and run on to the end of the word
+it sits in. To remove a `link` on purpose (the line should not teach that
+topic), name it in `"unprotect": ["topic"]`, and say why in the note.
+
+Copy `links_new` and `unprotect` into the output item next to `es_new`;
+`batch.py apply` reads them there, refuses the whole batch when a `link`
+no longer links, when a new link is undeclared or when a declared row is
+not one the new text makes, and on success writes the rows into
+`links.tsv` itself. The dry-run prints each planned row change as
+"links.tsv: - <row>" or "+ <row>".

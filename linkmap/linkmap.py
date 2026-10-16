@@ -32,6 +32,7 @@ plan for folding this into the batch tooling. In short:
 from __future__ import annotations
 
 import argparse
+import copy
 import glob
 import os
 import re
@@ -274,6 +275,28 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
     return out
 
 
+def reused_ids(lines: Iterable[topic_graph.Line]) -> set[str]:
+    """The lowercased INFO ids that sit under more than one topic."""
+    topics_of: dict[str, set[str]] = {}
+    for line in lines:
+        topics_of.setdefault(line.id.lower(), set()).add(line.topic.lower())
+    return {i for i, t in topics_of.items() if len(t) > 1}
+
+
+def sibling_of(line: topic_graph.Line, copies: set[str]) -> str:
+    """The id whose rows a speaker-sex copy shares, when aligned.tsv pairs
+    the line as `sex-copy`; empty otherwise (TOOLING 276)."""
+    return line.copy_of if line.id.lower() in copies else ""
+
+
+def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
+                 reused: set[str], copies: set[str],
+                 en_text: str | None = None) -> View:
+    """The Spanish half of a View: the line's key and what links in it."""
+    return View(line, line.topic if line.id.lower() in reused else "",
+                sibling_of(line, copies), en_text, spanish_links(line, spanish))
+
+
 def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
               registry: "Registry | None") -> Tree:
     structural = registry is None
@@ -287,11 +310,7 @@ def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
         for en_id in en_ids:
             es_of.setdefault(en_id.lower(), []).append(es_id)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
-
-    topics_of: dict[str, set[str]] = {}
-    for line in lines:
-        topics_of.setdefault(line.id.lower(), set()).add(line.topic.lower())
-    reused = {i for i, t in topics_of.items() if len(t) > 1}
+    reused = reused_ids(lines)
 
     tree = Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics,
                 dead)
@@ -302,9 +321,7 @@ def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
         if raw is None:
             raw = by_id.get(line.id.lower())
         en_text = topic_graph.unescape(raw) if raw else None
-        sibling = line.copy_of if line.id.lower() in copies else ""
-        view = View(line, line.topic if line.id.lower() in reused else "",
-                    sibling, en_text, spanish_links(line, spanish))
+        view = spanish_view(line, spanish, reused, copies, en_text)
         if en_text:
             view.en_ref, view.en_all = english.link_sets(en_text, line.who)
             if line.dialogue_type == "Topic":
@@ -477,6 +494,218 @@ def run_check(aligned: str, src_dirs: list[str], en_paths: list[str],
         for p in unique:
             f.write("\t".join(p.fields()) + "\n")
     return unique, tree, manifest
+
+
+# --- batches: what a rewrite may do to a line's links --------------------------
+
+def is_spoken(record_type: str, dialogue_type: str | None) -> bool:
+    """True for a line the manifest declares: a Topic, Greeting or Persuasion
+    DialogueInfo (`topic_collisions.LINE_TYPES`). Its hyperlinks are governed
+    by links.tsv; every other text keeps the batch tool's `protect` check."""
+    return record_type == "DialogueInfo" and dialogue_type in topic_collisions.LINE_TYPES
+
+
+class Spoken:
+    """The Spanish tree's spoken lines and the engine model, for a batch.
+
+    The same inputs `load_tree` reads for the Spanish half (`scan_spanish`,
+    the sex copies of aligned.tsv) without the English masters, so
+    batch.py can declare a line's rows and judge a rewrite of it the way
+    `check` judges the tree.
+    """
+
+    def __init__(self, src_dirs: list[str], aligned: str,
+                 pairs: dict[str, set[str]] | None = None) -> None:
+        self.spanish, self.lines, _topics, _dead = topic_graph.scan_spanish(
+            src_dirs, structural=False)
+        _by_key, _by_id, self.copies = topic_graph.read_english_text(aligned)
+        self.reused = reused_ids(self.lines)
+        # Spanish topic (lower) -> the English topics (lower) it translates,
+        # from topics.tsv; used only to retire an en-* row a new link carries.
+        self.pairs = pairs or {}
+        self.by_key: dict[tuple[str, str], list[topic_graph.Line]] = {}
+        for line in self.lines:
+            self.by_key.setdefault((line.id.lower(), line.topic.lower()), []).append(line)
+
+    def find(self, iid: str, topic: str) -> list[topic_graph.Line]:
+        """Every plugin copy of the line (id, topic)."""
+        return self.by_key.get((iid.lower(), topic.lower()), [])
+
+    def rows(self, manifest: Manifest, iid: str, topic: str) -> list[Row]:
+        """The rows that apply to the line, a sex copy's sibling rows included."""
+        lines = self.find(iid, topic)
+        sibling = sibling_of(lines[0], self.copies) if lines else ""
+        return manifest.for_line(iid, topic, sibling)
+
+
+def links_object(rows: list[Row]) -> dict[str, list[object]]:
+    """A line's rows as batch-extract shows them to a writer."""
+    return {
+        "link": [r.topic for r in rows if r.kind == LINK],
+        "accident": [[r.topic, r.word] for r in rows if r.kind == ACCIDENT],
+        "en": [[r.topic, r.kind, r.note] for r in rows if r.kind in EN_KINDS],
+    }
+
+
+def registry_pairs(registry: "Registry | None") -> dict[str, set[str]]:
+    """Spanish topic (lower) -> English topics (lower), from topics.tsv."""
+    out: dict[str, set[str]] = {}
+    for row in registry.rows if registry is not None else ():
+        if row.kind == "Topic" and row.topic_es and row.topic_en:
+            out.setdefault(row.topic_es.lower(), set()).add(row.topic_en.lower())
+    return out
+
+
+@dataclass
+class Rewrite:
+    """One spoken line a batch rewrites, and the link changes it declares."""
+    id: str                          # the record's id, as written
+    topic: str                       # the line's own Dialogue id
+    text: str                        # es_new
+    link: list[tuple[str, str]] = field(default_factory=list)          # (topic, note)
+    accident: list[tuple[str, str, str]] = field(default_factory=list)  # (topic, word, note)
+    unprotect: list[str] = field(default_factory=list)                 # link rows to remove
+
+    @property
+    def where(self) -> str:
+        return f"{self.id}@{self.topic}"
+
+
+@dataclass
+class RewriteResult:
+    failures: list[tuple[str, str]]  # (line, message)
+    rows: list[Row]                  # the whole manifest after the batch
+    added: list[Row]
+    dropped: list[Row]
+
+
+def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
+                   ) -> RewriteResult:
+    """Judge a batch of rewrites by `check`'s rules 1-4 and plan the rows.
+
+    Every line that shares a row with a rewritten line (its plugin copies,
+    its speaker-sex sibling or copy, the other topic of a reused id) is
+    walked with the batch's text in place, against the rows its id
+    declares after the batch: the line's own rows minus the `link` rows
+    its `unprotect` removes, plus its `links_new`. A `link` that no longer
+    links (`unreachable`), a link through a word no row names (`undeclared`,
+    `new-accident`) and a declared row the new text does not use are
+    failures. An `accident` row no line uses any more is dropped, and so
+    is an en-* row of the line whose English topic a new `link` row now
+    carries (through topics.tsv). Rule 5 needs the English masters and is
+    left to `check`.
+    """
+    failures: list[tuple[str, str]] = []
+    names = spoken.spanish.names
+    texts: dict[tuple[str, str], str] = {}
+    touched: set[str] = set()
+    for rw in rewrites:
+        lines = spoken.find(rw.id, rw.topic)
+        if not lines:
+            failures.append((rw.where, "no spoken line with this id and topic "
+                                       "in the Spanish dialogue"))
+            continue
+        texts[(rw.id.lower(), rw.topic.lower())] = rw.text
+        touched.add(rw.id.lower())
+        sibling = sibling_of(lines[0], spoken.copies)
+        if sibling:
+            touched.add(sibling.lower())
+
+    def scope(row: Row) -> bool:
+        return row.kind in (LINK, ACCIDENT) and row.id.lower() in touched
+
+    local = [r for r in rows if scope(r)]
+    before = Manifest(local)
+    have = {r.key() for r in local}
+    removed: list[Row] = []
+    added: list[Row] = []
+    for rw in rewrites:
+        if (rw.id.lower(), rw.topic.lower()) not in texts:
+            continue
+        dialogue = rw.topic if rw.id.lower() in spoken.reused else ""
+
+        def own(row: Row) -> bool:
+            return (row.id.lower() == rw.id.lower()
+                    and (not row.dialogue or row.dialogue.lower() == rw.topic.lower()))
+
+        visible = spoken.rows(before, rw.id, rw.topic)
+        for name in rw.unprotect:
+            mine = [r for r in visible if r.kind == LINK and own(r)
+                    and r.topic.lower() == name.lower()]
+            theirs = [r for r in visible if r.kind == LINK and not own(r)
+                      and r.topic.lower() == name.lower()]
+            if theirs and not mine:
+                failures.append((rw.where, f'unprotect "{name}": the link row '
+                                 f"belongs to the sibling {theirs[0].id}; "
+                                 "rewrite that line instead"))
+            removed.extend(mine)
+        for name, note in rw.link:
+            if name.lower() not in names:
+                failures.append((rw.where, f'links_new link "{name}": not a live '
+                                 "Spanish topic id"))
+                continue
+            row = Row(LINK, rw.id, dialogue, names[name.lower()], "", note)
+            if row.key() not in have:
+                have.add(row.key())
+                added.append(row)
+        for name, word, note in rw.accident:
+            if name.lower() not in names:
+                failures.append((rw.where, f'links_new accident "{name}": not a '
+                                 "live Spanish topic id"))
+                continue
+            row = Row(ACCIDENT, rw.id, dialogue, names[name.lower()], word.lower(), note)
+            if row.key() not in have:
+                have.add(row.key())
+                added.append(row)
+
+    gone = {id(r) for r in removed}
+    after = [r for r in local if id(r) not in gone] + added
+    manifest = Manifest(after)
+    views: list[View] = []
+    for line in spoken.lines:
+        sibling = sibling_of(line, spoken.copies).lower()
+        if line.id.lower() not in touched and sibling not in touched:
+            continue
+        text = texts.get((line.id.lower(), line.topic.lower()), line.text)
+        if not text:
+            continue
+        if text != line.text:
+            line = copy.copy(line)
+            line.text = text
+        views.append(spanish_view(line, spoken.spanish, spoken.reused, spoken.copies))
+    tree = Tree(topic_graph.Side(), spoken.spanish, [v.line for v in views], views,
+                {}, {}, [], [], set())
+    new_ids = {id(r) for r in added}
+    dropped: list[Row] = list(removed)
+    seen: set[str] = set()
+    for problem in check_views(tree, manifest):
+        row = problem.row
+        if problem.problem == "stale" and row is not None:
+            if id(row) in new_ids:
+                failures.append((row.id + (f"@{row.dialogue}" if row.dialogue else ""),
+                                 f"links_new declares {row.shown()}, which the "
+                                 "new text does not make"))
+            elif row.kind == ACCIDENT:
+                dropped.append(row)
+            continue
+        message = problem.message().removeprefix("linkmap: ")
+        if message not in seen:
+            seen.add(message)
+            failures.append((problem.view.where if problem.view else "", message))
+
+    # An en-* row of a line is stale once a `link` row of the same line and
+    # dialogue carries its English topic.
+    carried = {(r.id.lower(), r.dialogue.lower(), en)
+               for r in added if r.kind == LINK
+               for en in spoken.pairs.get(r.topic.lower(), ())}
+    dropped.extend(r for r in rows if r.kind in EN_KINDS
+                   and (r.id.lower(), r.dialogue.lower(), r.topic.lower()) in carried)
+
+    out = {id(r) for r in dropped}
+    kept = [r for r in rows if id(r) not in out]
+    final = kept + [r for r in added if id(r) not in out]
+    return RewriteResult(failures, final, [r for r in added if id(r) not in out],
+                         [r for r in dropped if id(r) not in new_ids])
 
 
 # --- seed -------------------------------------------------------------------

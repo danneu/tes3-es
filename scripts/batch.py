@@ -27,12 +27,19 @@ Usage:
 
         "protect" lists the Dialogue topic ids and Cell names that occur in
         "es" whole-word: engine identifiers the rewrite has to keep verbatim
-        or the hyperlink and the map break (see protect.py). "unprotect" is
-        its opposite and appears only when the report row's category is
-        "stray:<topic_es>" (scripts/topic_graph.py): the Spanish line
-        hyperlinks a topic the English line never linked, so the rewrite is
-        there to take that link away and `apply` will not fail on it. Every
-        other id stays protected. "twins" lists
+        or the hyperlink and the map break (see protect.py). For the text
+        of a spoken line (a Topic, Greeting or Persuasion DialogueInfo,
+        `linkmap.is_spoken`) it lists the Cell names only, and the item
+        carries "links" instead: the line's linkmap/links.tsv rows, its
+        speaker-sex sibling's included (`linkmap.links_object`),
+
+            {"link": [topic_es], "accident": [[topic_es, word]],
+             "en": [[topic_en, kind, note]]}
+
+        A "link" topic must still link after the rewrite, in any wording;
+        an accident may disappear. "unprotect" appears only when the report
+        row's category is "stray:<topic_es>" (scripts/topic_graph.py): the
+        rewrite is there to take that link away (TOOLING 168, 325). "twins" lists
         the other DialogueInfo entries whose English is the very same, with
         their current Spanish, so the same line does not drift apart in two
         places; both are empty lists when there is nothing to say.
@@ -62,8 +69,11 @@ Usage:
         writes out.000.json, out.001.json ... of N groups each.
 
     batch.py apply <batch.json> <src_dir>... [--dry-run] [--force]
+             [--map linkmap/links.tsv] [--aligned tmp/aligned.tsv]
+             [--topics topics.tsv]
 
-        <batch.json> is a list of {"type", "id", "field", "es_new", "note"?}.
+        <batch.json> is a list of {"type", "id", "field", "es_new", "note"?,
+        "links_new"?, "unprotect"?}.
         Every plugin copy of the record has the field set to "es_new", so the
         copies keep agreeing (DECISIONS 11).
 
@@ -84,17 +94,37 @@ Usage:
           * the <BR>, <DIV>, <FONT>, </FONT> and <IMG> tags and the \\r\\n
             breaks are as many as in es (a difference of one or two is a
             warning, more is a failure);
-          * every Dialogue topic id that occurs in es whole-word still
-            occurs in es_new, so hyperlinks keep resolving -- except the ids
-            the item's "unprotect" list names, which it is there to drop;
+          * for a spoken line, its links agree with links.tsv after the
+            batch (`linkmap.check_rewrites`, the engine model and rules 1-4
+            of `linkmap check`, walked over every line that shares a row
+            with a rewritten one): every `link` topic still links, and
+            every link the new text makes is a `link` topic or an accident
+            through a declared word. The item declares what is new in
+            "links_new", {"link": [topic | [topic, note]], "accident":
+            [[topic, word] | [topic, word, note]]}, and each declared row
+            must be one the new text makes. "unprotect" names the line's
+            own `link` rows the item removes;
+          * for any other hyperlinked text (a journal entry body), every
+            Dialogue topic id that occurs in es whole-word still occurs in
+            es_new -- except the ids the item's "unprotect" list names;
           * scripts/variety.py finds no hit left in es_new, unless the
             item's "note" says the text "keeps" something.
 
         Unbalanced ¿? or ¡! in es_new that were balanced in es are a warning.
 
-        --dry-run runs the checks and prints a unified diff per item without
-        writing. Files are rewritten in split.py's format, so an untouched
-        record produces no diff.
+        On success links.tsv is rewritten in the same run, through
+        `linkmap.write_map`: the "links_new" rows are added, the removed
+        `link` rows and every `accident` row no line uses any more are
+        dropped, and so is an en-* row of the line whose English topic a
+        new `link` row carries (paired through topics.tsv). Each change is
+        printed as "links.tsv: - <row>" or "+ <row>", and a frozen keep row
+        a dropped row leaves uncarried is a warning (`orphaned_keeps`;
+        delete it in the same commit). A missing links.tsv
+        or aligned.tsv refuses a batch with a spoken line.
+
+        --dry-run runs the checks and prints the row changes and a unified
+        diff per item without writing. Files are rewritten in split.py's
+        format, so an untouched record produces no diff.
 """
 
 import argparse
@@ -108,12 +138,18 @@ from collections.abc import Mapping, Sequence
 from typing import Any, TypeAlias, TypedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import align  # noqa: E402
+import keep_freeze  # noqa: E402
+import keeps  # noqa: E402
 import protect  # noqa: E402
 import spell  # noqa: E402
 import variety  # noqa: E402
 from aligned import read_aligned as aligned_rows  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "linkmap"))
+import linkmap  # noqa: E402
+
 DEF_ALIGNED = os.path.join(HERE, "tmp", "aligned.tsv")
 
 PLACEHOLDER_RE = re.compile(r"%[A-Za-z]+")
@@ -398,6 +434,24 @@ def unprotected(pairs: Sequence[tuple[str, str]]) -> list[str]:
     return list(seen)
 
 
+def is_line(rtype: str, field: str, rec: Mapping[str, Any]) -> bool:
+    """True for the text of a spoken line, whose links links.tsv declares.
+
+    The record's own dialogue_type decides, as in `link_kind`.
+    """
+    return base_field(field) == "text" and linkmap.is_spoken(
+        rtype, (rec.get("data") or {}).get("dialogue_type"))
+
+
+def read_manifest(path: str) -> list[linkmap.Row]:
+    """links.tsv's rows. A spoken line is checked against them, so a
+    missing manifest refuses the batch instead of declaring nothing."""
+    if not os.path.exists(path):
+        raise ValueError(f"batch: {path} is missing; spoken lines are "
+                         "checked against the hyperlink manifest")
+    return linkmap.read_map(path)
+
+
 def meta_for(rec, topic, topic_type, copies):
     meta = {}
     if rec.get("type") == "DialogueInfo":
@@ -467,6 +521,11 @@ def extract(args: argparse.Namespace) -> int:
             topics[key] = (topic_id, topic_type)
         found[key].append(rec)
 
+    # Built on the first spoken line: the manifest and the Spanish lines'
+    # speaker-sex siblings, so the item shows the rows `apply` holds it to.
+    spoken: linkmap.Spoken | None = None
+    manifest: linkmap.Manifest | None = None
+
     out, missing = [], []
     for key, recs in found.items():
         rtype, rid, _topic = key
@@ -496,6 +555,17 @@ def extract(args: argparse.Namespace) -> int:
                 meta["copy_texts"] = list(dict.fromkeys(t for t in texts if t is not None))
             en = english(aligned, rtype, rid, field, topics[key][0])
             unprotect = unprotected(pairs)
+            line = is_line(rtype, field, rec)
+            if not protect.links_text(rtype, meta.get("dialogue_type"),
+                                      meta.get("quest_state")):
+                guarded = []
+            elif line:
+                # A spoken line's topics are governed by `links` (links.tsv);
+                # `protect` keeps the cell names, a name that is both included.
+                guarded = [name for name, kind in vocab.found(es)
+                           if kind == "cell" or name.lower() in vocab.cells]
+            else:
+                guarded = [name for name, _kind in vocab.found(es)]
             item: dict[str, Any] = {
                 "type": rtype,
                 "id": rec.get("id", rid),
@@ -503,12 +573,16 @@ def extract(args: argparse.Namespace) -> int:
                 "en": en,
                 "es": es,
                 "flags": order_flags(pairs, es, rtype, field, lexicon),
-                "protect": [name for name, _kind in vocab.found(es)]
-                           if protect.links_text(rtype, meta.get("dialogue_type"),
-                                                 meta.get("quest_state")) else [],
+                "protect": guarded,
                 "twins": twins_of(rtype, rid, topics[key][0], en, same_en, said),
                 "meta": meta,
             }
+            if line:
+                if spoken is None or manifest is None:
+                    spoken = linkmap.Spoken(args.src_dirs, args.aligned)
+                    manifest = linkmap.Manifest(read_manifest(args.map))
+                item["links"] = linkmap.links_object(spoken.rows(
+                    manifest, str(rec.get("id", rid)), str(topics[key][0] or "")))
             if unprotect:
                 item["unprotect"] = unprotect
             out.append(item)
@@ -617,7 +691,13 @@ def check_item(item, es, vocab, lexicon, rec=None):
     # The topic-link check applies to the text the engine hyperlinks only.
     dialogue_type, quest_state = link_kind(item, rec)
     lost_topics = set()
-    if protect.links_text(item.get("type"), dialogue_type, quest_state):
+    # A spoken line's links are judged against links.tsv for the whole
+    # batch at once (`links_check`); this whole-word rule is for the other
+    # hyperlinked texts, journal entry bodies above all.
+    spoken = linkmap.is_spoken(str(item.get("type", "")), dialogue_type) \
+        and base_field(field) == "text"
+    if not spoken and protect.links_text(item.get("type"), dialogue_type,
+                                         quest_state):
         # Only a link the old text spells as a whole word is protected; the
         # new text is credited with every link the engine would make in it.
         lost_topics = (vocab.topics_in(es, whole_word=True)
@@ -645,6 +725,74 @@ def check_item(item, es, vocab, lexicon, rec=None):
             warns.append(f"unbalanced {open_c}{close_c}: "
                          f"{es_new.count(open_c)} vs {es_new.count(close_c)}")
     return fails, warns, False
+
+
+def orphaned_keeps(before: list[linkmap.Row], after: list[linkmap.Row],
+                   root: str = HERE) -> list[str]:
+    """The frozen keep rows the batch's row changes leave uncarried.
+
+    `keep-freeze` fails on a keep row no links.tsv row carries (TOOLING
+    324), and a commit that drops a manifest row deletes its keep row with
+    it. Apply never edits the keep files; it names the rows to delete.
+    """
+    out: list[str] = []
+    for name, columns, kinds in keep_freeze.FROZEN:
+        today = keeps.read(os.path.join(root, name), columns, keep_freeze.WILDCARD)
+        was = {id(r) for r in keep_freeze.uncarried(today, before, kinds)}
+        for row in keep_freeze.uncarried(today, after, kinds):
+            if id(row) not in was:
+                out.append(f"keep row {row.where()} {row.shown()} loses its "
+                           "links.tsv row; delete it in the same commit "
+                           "(keep-freeze)")
+    return out
+
+
+LINKS_NEW_KEYS = ("link", "accident")
+
+
+def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
+               topic: str) -> tuple[linkmap.Rewrite | None, str]:
+    """(the spoken-line rewrite an item makes, or None; a failure message).
+
+    `links_new` is the item's declaration of links the new text makes that
+    links.tsv does not yet hold, in the shape of the `links` object extract
+    writes: {"link": [topic | [topic, note]], "accident": [[topic, word] |
+    [topic, word, note]]}. `unprotect` names `link` rows the item removes
+    (TOOLING 168). Both apply only to a spoken line; elsewhere `unprotect`
+    keeps its old meaning in `check_item`.
+    """
+    declared = item.get("links_new")
+    if not line:
+        if declared:
+            return None, ("links_new applies only to the text of a Topic, "
+                          "Greeting or Persuasion line")
+        return None, ""
+    rw = linkmap.Rewrite(str(rec.get("id") or item.get("id")), topic,
+                         str(item.get("es_new")))
+    names = item.get("unprotect") or []
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        return None, "unprotect must be a list of topic ids"
+    rw.unprotect = list(names)
+    if declared is None:
+        return rw, ""
+    shape = ('links_new must be {"link": [topic or [topic, note]], '
+             '"accident": [[topic, word] or [topic, word, note]]}')
+    if not isinstance(declared, dict) or set(declared) - set(LINKS_NEW_KEYS):
+        return None, shape
+    for entry in declared.get("link") or []:
+        if isinstance(entry, str):
+            entry = [entry]
+        if (not isinstance(entry, list) or not 1 <= len(entry) <= 2
+                or not all(isinstance(e, str) and e.strip() for e in entry)):
+            return None, shape
+        rw.link.append((entry[0].strip(), entry[1].strip() if len(entry) > 1 else ""))
+    for entry in declared.get("accident") or []:
+        if (not isinstance(entry, list) or not 2 <= len(entry) <= 3
+                or not all(isinstance(e, str) and e.strip() for e in entry)):
+            return None, shape
+        rw.accident.append((entry[0].strip(), entry[1].strip(),
+                            entry[2].strip() if len(entry) > 2 else ""))
+    return rw, ""
 
 
 def copies_of(index, rtype, rid, topic):
@@ -683,12 +831,16 @@ def apply(args: argparse.Namespace) -> int:
     wanted = {(str(i.get("type", "")), str(i.get("id", "")).lower())
               for i in items}
     vocab, index = protect.Vocabulary(), collections.defaultdict(list)
+    topic_as_written: dict[tuple[str, str, str], str] = {}
     for path, topic, rec in load_src(args.src_dirs):
         vocab.add(rec)
         if rec_key(rec) in wanted:
-            index[full_key(rec, topic)].append((path, rec))
+            key = full_key(rec, topic)
+            index[key].append((path, rec))
+            topic_as_written.setdefault(key, str(topic or ""))
 
     fails, warns, noops, plan = [], [], [], []
+    rewrites: list[linkmap.Rewrite] = []
     identity_failed = False
     for item in items:
         rtype = str(item.get("type", ""))
@@ -729,12 +881,34 @@ def apply(args: argparse.Namespace) -> int:
         rec = next((r for r, t in held if t == es), held[0][0])
         item_fails, item_warns, noop = check_item(item, es, vocab, lexicon,
                                                   rec)
+        line = is_line(rtype, field, rec)
+        if not noop:
+            rewrite, why = rewrite_of(item, rec, line, topic_as_written[
+                next(key for key in index if index[key] is copies)])
+            if why:
+                item_fails.append(why)
+            elif rewrite is not None:
+                rewrites.append(rewrite)
         fails.extend((where, m) for m in item_fails)
         warns.extend((where, m) for m in item_warns)
         if noop:
             noops.append(where)
         elif not item_fails or args.force:
             plan.append((item, es, copies))
+
+    # The spoken lines' links, judged for the whole batch against links.tsv,
+    # and the rows the batch leaves behind (linkmap.check_rewrites).
+    links: linkmap.RewriteResult | None = None
+    if rewrites:
+        if not os.path.exists(args.aligned):
+            sys.exit(f"batch: {args.aligned} is missing; run `just align` first")
+        rows = read_manifest(args.map)
+        spoken = linkmap.Spoken(args.src_dirs, args.aligned,
+                                linkmap.registry_pairs(align.read_topics(args.topics)))
+        links = linkmap.check_rewrites(spoken, rows, rewrites)
+        fails.extend((f"DialogueInfo:{line} links", msg)
+                     for line, msg in links.failures)
+        warns.extend(("links.tsv", msg) for msg in orphaned_keeps(rows, links.rows))
 
     for where, msg in warns:
         print(f"warning: {where}: {msg}", file=sys.stderr)
@@ -752,6 +926,12 @@ def apply(args: argparse.Namespace) -> int:
         if identity_failed or not args.force:
             return 1
 
+    changes = (links.dropped, links.added) if links else ([], [])
+    for sign, rows_changed in zip("-+", changes):
+        for row in rows_changed:
+            print(f"links.tsv: {sign} {row.shown()}"
+                  + (f" -- {row.note}" if row.note else ""))
+
     if args.dry_run:
         for item, es, _ in plan:
             where = f"{item.get('type')}:{item.get('id')} {item.get('field')}"
@@ -763,7 +943,8 @@ def apply(args: argparse.Namespace) -> int:
                 if not line.startswith(("---", "+++")):
                     print(line)
         print(f"batch apply: {len(plan)} items would change, "
-              f"{len(noops)} no-ops, {len(warns)} warnings (dry run)")
+              f"{len(noops)} no-ops, {len(warns)} warnings, links.tsv "
+              f"-{len(changes[0])} +{len(changes[1])} rows (dry run)")
         return 0
 
     by_path = collections.defaultdict(list)  # path -> [(item, full record key)]
@@ -797,8 +978,13 @@ def apply(args: argparse.Namespace) -> int:
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
                 f.write("\n")
+    # The line's rows change in the same write as its text, so a committed
+    # batch never leaves a stale or missing row behind.
+    if links is not None and (links.dropped or links.added):
+        linkmap.write_map(args.map, links.rows)
     print(f"batch apply: {changed_records} records in {changed_files} files"
-          f", {len(noops)} no-ops, {len(warns)} warnings")
+          f", {len(noops)} no-ops, {len(warns)} warnings, links.tsv "
+          f"-{len(changes[0])} +{len(changes[1])} rows")
     return 0
 
 
@@ -822,6 +1008,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     e.add_argument("--aligned", default=DEF_ALIGNED,
                    help=f"English/Spanish table (default {DEF_ALIGNED})")
     e.add_argument("--lexicon", default=variety.DEF_LEXICON)
+    e.add_argument("--map", default=linkmap.DEF_MAP,
+                   help=f"the hyperlink manifest (default {linkmap.DEF_MAP})")
     e.add_argument("--skip", action="append", metavar="FILE",
                    help="records to leave out; repeatable "
                         "(default spell-nofix.txt and variety-keep.txt)")
@@ -833,6 +1021,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     a.add_argument("--force", action="store_true",
                    help="write even when checks fail")
     a.add_argument("--lexicon", default=variety.DEF_LEXICON)
+    a.add_argument("--map", default=linkmap.DEF_MAP,
+                   help="the hyperlink manifest a spoken line is checked "
+                        f"against and rewritten in (default {linkmap.DEF_MAP})")
+    a.add_argument("--aligned", default=DEF_ALIGNED,
+                   help=f"for speaker-sex copies (default {DEF_ALIGNED})")
+    a.add_argument("--topics", default=align.DEF_TOPICS,
+                   help="the topic registry, to retire an en-* row a new link "
+                        f"carries (default {align.DEF_TOPICS})")
 
     args = p.parse_args(argv)
     try:
