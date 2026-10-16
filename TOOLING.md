@@ -1920,3 +1920,34 @@ Consequences:
 - A real extract of mw-mq-04, mw-quest-134, mw-greeting-18 and three book units leaves every other item field identical to the extract before the change.
 
 Status: applied.
+
+## 328. A term can name the English senses it does not cover (2026-10-16)
+
+Context: entry 80 left TODO 2 open: sense selection and explicit matching. The checker enforced a term wherever its English form appeared, so every other sense needed one exact exception per record. The store held 285 exceptions on 71 terms. Grouped by reason, most restate one sense many times: hide the verb (70 rows), lower-case associate (15), "drake for drake" on eight copies of one line, the inventory names that prose spells out in full (20 rows on 10 terms). A record exception names a record, not a sense, so a new line in that sense fails lint until someone adds another row. This is the TODO.md item "Explicit matching rules in the glossary checker".
+
+Decision: (1) Two optional keys of a term's `matching`, both carrying a reason. `excluded_english` is a list of `{pattern, reason}`. Each pattern is a Python regex matched against the unescaped, unfolded English, so it is case-sensitive unless it says `(?i)`. Every span it matches is blanked before the term's forms are matched. The decision is per occurrence: a row keeps its enforcement while one occurrence outside the excluded spans remains. `names_only: {reason}` enforces the term only in name fields. The store validates both at load: a pattern must compile, a list must not be empty or repeat a pattern, and a reason must not be empty.
+
+(2) Rules never apply to a name field, as exceptions never do (entry 80). They act in both directions: an excluded sense does not authorize a reserved Spanish form either. A row a rule excuses is a finding with status `allowed`, its `rule` set and its `exception` empty, so `--explain` and `--json` show it like any exception.
+
+(3) Same stale policy as exceptions (`scripts/glossary.py#analyze`). A rule is used only when it excuses a finding: it removed every occurrence of the term in a row that would otherwise diverge. A rule that excuses nothing prints `lint: stale <collection> {...}` and fails the check. Its count joins the `N stale` of the summary line, which now also reads `M allowed by sense rules`. `scripts/pass6/checks.py` reads the new line. When a rule and an exception both cover a row, the rule wins and the exception goes stale, so a migration shows up in lint.
+
+(4) Migration took a group only when the rule excused exactly the group's exceptions: same (term, record) pairs, no more, no fewer. On the 2026-10-16 tree, `check --json` before and after gives the same 285 (term, record, status) findings. 170 of them move from exceptions to rules; the dropped exceptions equal the rule-allowed rows; no exception was added. 115 exceptions remain. The groups that moved:
+- Case: associate 15, operative 5, ornate 10, "on Morrowind" 4.
+- Sense phrase: hide the verb 69 of 70, "drake for drake" 8, "melting pot" 7, "river basins/valleys" 8, master files 4, "our Lady Almalexia" 4, "sea reaver" 3, "diamond pattern" 3, "Deputy Marshal" 2, "bowl of the mine" 2, "witch kings" 2, "glass of wine" 2, "run/through the gauntlet" 2.
+- Names only: the two Sanguine belts, the Detect Enchantment ring, the Fighters Guild charter, Maryon's staff, the two intervention scrolls, the Spear of the Snow Prince, The True Nature of Orcs and Words of Clan Mother Ahnissi, 20 rows in all.
+
+(5) A rule also stops checking rows that already comply. On this tree that happens to 13 rows, and in each one the blanked occurrence is the excluded sense. Six are book lines with the verb hide ("nothing to hide", "no place to hide"). Five are "river valleys". One is "these ornate, heavy weapons". One is "the Blight ended on Morrowind".
+
+Rejected:
+- A term-wide case flag: lower-case hide, master, bolt and river are also the term's own sense ("guar hide", "the Odai river"). A case-sensitive pattern names exactly which spelling is excluded.
+- Topic or speaker scope: the evidence held no group that a topic named better than its English. The repeated lines are copies of one English line, which a phrase pattern covers whatever INFO ids they carry.
+- Record-type scope (bolt and steward exceptions are all in books): the type is not the sense, and it would stop checking every future book line.
+- Rules that would also stop checking an in-sense row that complies today. "manor house" fails because "a vacant manor house" is rendered "mansión", a Manor form. "master of security" fails because three rows render it "maestro de la seguridad". Lower-case heartland fails because the Cyrodiil lines use "Tierras Centrales". Lower-case pot fails because "redware pot" is the Vasija item. `(?i)the gauntlet` fails because it catches "the Gauntlet", a day name. Names-only for Great Houses of Morrowind fails because the book's own title line is in sense.
+- Widening a pattern for a single record: "skulk, hide, and become invisible" (bk_specialfloraoftamriel) stays an exception, not a seventeenth alternative in the hide pattern.
+
+Consequences:
+- 7 tests in tests/test_terms_checker.py: an excluded span is blanked per occurrence and case-sensitively; names-only; rules never exempt a name; a stale rule fails the check; a rule makes an overlapping exception stale; an excluded sense cannot authorize a reserved form; invalid rules are refused at load. The repo run has 564 tests.
+- `terms/decisions.md` does not change: the index renders no matching keys.
+- TODO 2 of entry 80 closes. The remaining 115 exceptions are single records or groups that no exact rule covers.
+
+Status: applied.
