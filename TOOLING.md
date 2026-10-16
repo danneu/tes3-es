@@ -1815,3 +1815,48 @@ Rejected:
 - Hashing all of `linkmap/`: the README and drafts there do not change any check result.
 
 Status: applied.
+
+## 325. The batch round trip reads and writes `linkmap/links.tsv` (2026-10-16)
+
+Context: `batch.py apply` protected a spoken line's hyperlinks with its own rule: every topic id the old text spelled as a whole word had to be linked by the new text, except the ids an item's `unprotect` named (TOOLING 168). That rule disagreed with the link gate (TOOLING 323) both ways. It protected whole-word accidents that the manifest lets vanish ("preguntas", the verb, in 1421427949619953). And it never noticed a link the rewrite added: a new "guarda" (topic "guar") or "lanzado" (topic "lanza") passed apply and failed `linkmap check` at commit, after the batch was written, with the rows then fixed by hand. A rewrite that dropped an accident's word also left a stale `accident` row behind for the same commit-time cleanup. Writers saw topic ids in `protect` with no way to tell an intended link from an accident. This is the batch-extract and batch-apply part of the integration plan in linkmap/README.md.
+
+Decision: (1) The manifest governs the text of a spoken line, a Topic, Greeting or Persuasion DialogueInfo (`linkmap/linkmap.py#is_spoken`, keyed by the record's own `dialogue_type`, as `batch.py#link_kind` is). Every other hyperlinked text keeps the whole-word `protect` check and `unprotect`, unchanged. That is a journal entry body above all, which the manifest never walks. One rule per kind of text, never both.
+
+(2) `extract` gives such an item a `links` object: `{"link": [topic], "accident": [[topic, word]], "en": [[topic_en, kind, note]]}`. It holds the line's rows plus its speaker-sex sibling's, through `linkmap.Spoken#rows`, which is `Manifest.for_line` with the sibling `load_tree` would use (`linkmap.sibling_of`). The item's `protect` keeps only the cell names, including a name that is both a cell and a topic, so `links.link` is the one list of topics that must still link. `--map` names the manifest.
+
+(3) `apply` collects every spoken item that changes its text as a `linkmap.Rewrite`, with the item's `links_new` (`{"link": [topic | [topic, note]], "accident": [[topic, word] | [topic, word, note]]}`, strictly validated) and its `unprotect`. It then calls `linkmap.check_rewrites` once for the whole batch. That function builds the Spanish side once (`topic_graph.scan_spanish`, the sex copies of aligned.tsv) and walks every line that shares a row with a rewritten one: the plugin copies, the sibling or copy, and the other topic of a reused id. It walks them with the batch's text in place, against the rows their ids hold after the batch, through `check_views` itself, so rules 1 to 4 and their messages are `check`'s. The whole batch is refused when:
+- a `link` topic no longer links (`unreachable`, with the engine reason);
+- a link goes through a word no row names (`undeclared`, `new-accident`);
+- a `links_new` row is not one the new text makes, or names no live topic;
+- an `unprotect` names a `link` row that belongs to the sibling.
+
+(4) On success the rows change in the same run as the text, through `linkmap.write_map`, so the sort order is kept:
+- the declared rows are added, on the item's own id, with `dialogue` filled for a reused id;
+- the `link` rows `unprotect` names are removed (TOOLING 168, in the new reading);
+- every `accident` row no walked line uses any more is dropped;
+- an en-* row of the same line and dialogue is dropped when its English topic is carried by a new `link` row, paired through `topics.tsv` (`--topics`).
+
+`--dry-run` prints each change as `links.tsv: - <row>` or `+ <row>` and writes nothing. The summary line ends `links.tsv -N +M rows`. A missing links.tsv or aligned.tsv refuses a batch that has a spoken line, instead of declaring nothing.
+
+A dropped row can be the last carrier of a frozen keep row, which `keep-freeze` then fails as `uncarried` (TOOLING 324). Apply warns about each such keep row (`batch.py#orphaned_keeps`): `keep row topic-collisions-ok.tsv:<line> <key> loses its links.tsv row; delete it in the same commit`. It never edits the keep files, which wait on the owner.
+
+(5) `unprotect` keeps its name and its extract rule (a `stray:<topic_es>` report category), so old batches still apply. On a spoken line it removes a `link` row. An accident needs no `unprotect`, since it may vanish anyway. If the topic still links after the row goes, that is `undeclared`, as the 2026-09-10 graph brief said ("keeps an unprotected stray id fails it").
+
+(6) Writers learn the rules from `scratch/20261016-links-brief-paragraph.md` and from `.claude/workflows/translate-batches.js`. Both prompts now describe `links`, tell the writer to declare a new link in `links_new` or reword it away, and carry `links_new` and `unprotect` into the out and verified files. Until now the output shape dropped `unprotect`, so it never reached apply through the workflow.
+
+Rejected:
+- Trusting the item's `links` at apply: the workflow's output files never carried it, and links.tsv is the one source of truth.
+- Keeping topic ids in `protect` beside `links` during a transition: two lists that disagree about accidents, and the old one was the weaker.
+- Re-deriving rules 1 to 3 in batch.py: `check_views` on a minimal `Tree` (`english` an empty `Side`, no English text) gives the same verdicts and the same messages. Rule 5 is skipped because the views carry no English.
+- Loading the English masters at apply to check rule 5 (`not-carried`, `unnoted`): it doubles apply's time for a case the commit-time `check` already reports. Removing a link the English makes, and carrying an English link through a topic `topics.tsv` does not pair, are left to it.
+- A new key for link removal (`links_drop`): `unprotect` already means that for the only batches that used it, and renaming it would break them for no gain.
+- Writing the en-* rows a removed link needs: the item cannot know the English topic without the masters. `check` reports `not-carried` and the row is written by hand.
+
+Consequences:
+- On the 2026-10-16 tree, every spoken line rewritten with its own text (21681 lines) gives 0 failures and 0 row changes in 0.9 s. `read_map` then `write_map` reproduces links.tsv byte for byte.
+- A real five-line batch from `just batch-extract` shows the `links` objects, a Female copy's sibling `en-drop` included. In dry mode apply accepts it, and refuses planted copies: a lost "Arboleda Brodir" (`unreachable`) and an added "guarda" (`new-accident`, accepted words "guarida"). With `links_new` it accepts the "guarda" copy and prints `links.tsv: + accident 30881046752024907 guar "guarda"`. A reworded "guarida" prints the dropped row. Rewording "preguntas" in 1421427949619953 drops its accident row and warns that `topic-collisions-ok.tsv:8` loses its carrier.
+- 19 fixture tests in `linkmap/tests/test_batch_links.py` cover extract (the `links` object, sibling rows, cells-only `protect`, journal entries unchanged) and apply (lost link, undeclared and new-accident, `links_new` accepted and written, unmade `links_new` refused, dropped accidents, `unprotect`, a sibling's link, an accident the sibling still uses, en-* retirement, the keep-row warning, dry run, missing manifest). The repo run has 547 tests.
+- `linkmap.load_tree` now builds each view through `spanish_view`, `sibling_of` and `reused_ids`, which the batch path shares.
+- STATUS A170.
+
+Status: applied.

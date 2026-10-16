@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A171 | Docs for A170: TOOLING 325 appended; the justfile `batch-apply` comment says it writes links.tsv rows too. The root README text it needs is parked in scratch/20261016-readme-pending.md until the owner's README edit is settled. | 0 | 0 | 0 | 0 | this commit |
 | A170 | Tooling, linkmap batch integration (draft TOOLING 325 in scratch/20261016-tooling-drafts.md): `batch-extract` gives each spoken line (Topic, Greeting, Persuasion text) a `links` object from links.tsv, sibling rows included, and its `protect` keeps only cell names; `batch-apply` judges the batch with `linkmap.check_rewrites` (check's rules 1-4 over every line sharing a row) and refuses a lost `link`, an undeclared or new-accident link, or a `links_new` row the text does not make; on success it writes links.tsv in the same run (adds `links_new`, drops vanished accident rows and en-* rows a new link carries, removes `unprotect`ed link rows). Journal bodies keep the old whole-word check. Brief paragraph scratch/20261016-links-brief-paragraph.md; translate-batches.js prompts carry `links`/`links_new`/`unprotect`. Real tree: 21681 lines re-evaluated, 0 failures, 0.9 s. | 0 | 0 | 0 | 0 | this commit |
 | A169 | Docs for A164-A168: TOOLING 320-324 appended from the drafts. justfile: `lint` depends on `linkmap`, not `topic-graph`; the `topic-graph` recipe comment calls it a diagnostic, the `topic-collisions` comment names links.tsv. AGENTS.md lists `linkmap`, `linkmap-learnable` and `keep-freeze` among the pre-commit checks. Root README waits on the owner's edit (Open owner calls). | 0 | 0 | 0 | 0 | this commit |
 | A168 | Tooling, follow-up to A165-A167 (draft TOOLING 324 in scratch/20261015-tooling-drafts.md): `keep-freeze` also fails on an uncarried keep row, one with no links.tsv row of the right kind and the same topic and id (`en-*` for topic-graph-keep.tsv, `link`/`accident` for topic-collisions-ok.tsv); summary `N added, M uncarried`, both gated at 0 (today 0 and 0; dropping the `en-drop * author` row from a copy of links.tsv gives 1). It replaces linkmap/tests/test_linkmap.py#KeepFilesCarriedTest, which ran only when code was staged; the A167 Deferred wording that said that test enforced it is corrected. `checks.py#basis` now hashes linkmap/*.tsv and linkmap/*.py, so a links.tsv edit makes a saved receipt stale. topic_collisions.py docstring and linkmap/ORCHESTRATOR-todo.md no longer call topic-graph a gate. | 0 | 0 | 0 | 0 | this commit |
@@ -677,8 +678,10 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
   live (TOOLING 323 (4)). It holds the owner's uncommitted edit, so agents
   leave it alone. Once that edit is committed, an agent updates the
   `just topic-graph` line, the keep-file table rows (frozen and checked by
-  `keep-freeze`, TOOLING 321 and 324) and the paragraphs on the link gate.
-  Recommendation: commit or drop the edit, then let an agent do this.
+  `keep-freeze`, TOOLING 321 and 324), the paragraphs on the link gate and
+  the batch round-trip paragraph (TOOLING 325); the text is in
+  `scratch/20261016-readme-pending.md`. Recommendation: commit or drop the
+  edit, then let an agent do this.
 - Notes on accident rows (linkmap/README.md open question 4): since
   `topic-graph` left the gate (TOOLING 323), a whole-word accidental link is
   excused by a links.tsv `accident` row, which needs no note; before, it

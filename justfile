@@ -308,7 +308,8 @@ batch-extract report out *args:
     mkdir -p "$(dirname "{{out}}")"
     python3 scripts/batch.py extract "{{report}}" "{{out}}" src/*/ ini {{args}}
 
-# Write a translated batch back into src/ (pass --dry-run first)
+# Write a translated batch back into src/ and its rows into linkmap/links.tsv
+# (TOOLING 325; pass --dry-run first)
 batch-apply batch *args:
     python3 scripts/batch.py apply "{{batch}}" src/*/ ini {{args}}
 
