@@ -130,9 +130,13 @@ ignored `.envrc`, keep any private environment variables there, then run
     # pass 6 batch loop
     just prose-report --plan tmp/prose-plan.tsv --out-dir tmp/prose
                               # prose selected by batch unit -> one report per unit
-    sh scripts/pass6/make_units.sh <prefix> <from> <to> [width]   # re-extract a run's units
+    just run prepare <prefix> <from> <to> --brief <brief> --what <what>
+                              # extract a run's units -> tmp/runs/<name>.args.json
     .claude/workflows/translate-batches.js                        # Sonnet writes, Opus verifies
-    sh scripts/pass6/apply_run.sh                                 # dry-run, then apply a run
+    just run finish tmp/runs/<name>.args.json [--apply --decided]
+                              # disputes, dry-run, spelling, draft row; apply and check
+    sh scripts/pass6/make_units.sh <prefix> <from> <to> [width]   # the extract step alone
+    sh scripts/pass6/apply_run.sh                                 # dry-run, then apply a file list
     nix develop -c just spell-batch tmp/batches/b.verified.json   # spellcheck proposed text
     sh scripts/pass6/checks.sh                                    # the full check set
     just run-checks --out tmp/checks/run32-1   # the whole check set, with a receipt
@@ -382,7 +386,16 @@ brief: "scratch/20260904-variety-brief.md", what: "dialogue lines"}`.
 In `scripts/pass6/`, `make_units.sh` re-extracts a range of plan units (plan
 frozen in `tables/prose-plan.tsv`) and dedupes cross-unit twins,
 `apply_run.sh` dry-runs then applies a run's verified chunks, and `checks.sh`
-forwards to `just run-checks`. `apply_run.sh` takes arbitrary file lists; the
+forwards to `just run-checks`. `run_loop.py` (`just run`) joins them for
+one run, in two halves around the workflow, which only the session can
+launch. `prepare` extracts the units and writes the workflow's args to
+`tmp/runs/<name>.args.json`. `finish` reads that file and the workflow
+journals. It lists the disputes in `tmp/runs/<name>.disputes.json`, dry-runs
+every verified file again, spellchecks the proposed text and prints a draft
+run-log row. With `--apply` it applies the files and runs the check set. It
+refuses while a chunk lacks a verified file or a passing dry-run, and while
+disputes are open, unless `--decided` is given. It keeps no state: each call
+recomputes from disk (TOOLING 345). `apply_run.sh` takes arbitrary file lists; the
 run's coverage is the owner's to track. The two halves of the casing pass
 (ROADMAP pass 4) both read
 `tables/proper-nouns.tsv` (the words that keep their capital), print

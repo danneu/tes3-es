@@ -1,0 +1,221 @@
+"""Behavioral coverage for the two halves of the pass 6 run loop."""
+from contextlib import redirect_stderr, redirect_stdout
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+from typing import Any
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/pass6'))
+import run_loop as rl
+
+DRY = 'batch apply: {} items would change, {} no-ops, 0 warnings, links.tsv -0 +0 rows (dry run)\n'
+
+
+class FakeRunner:
+    """Records commands and answers each by its first matching rule."""
+
+    def __init__(self) -> None:
+        self.calls: list[list[str]] = []
+        self.dry: dict[str, rl.Proc] = {}
+        self.apply_code: dict[str, int] = {}
+        self.spell = rl.Proc(0, json.dumps(dict(unknown=[])), '')
+        self.units = rl.Proc(0, '', '')
+
+    def __call__(self, cmd: list[str]) -> rl.Proc:
+        self.calls.append(cmd)
+        if cmd[:2] == ['sh', 'scripts/pass6/checks.sh']:
+            return rl.Proc(0, 'checks: all passed\n', '')
+        if cmd[0] == 'sh':
+            return self.units
+        if cmd[0] == 'nix':
+            return self.spell
+        verified = cmd[3]
+        if '--dry-run' in cmd:
+            return self.dry.get(verified, rl.Proc(0, DRY.format(1, 0), ''))
+        return rl.Proc(self.apply_code.get(verified, 0), 'batch apply: 1 records in 1 files\n', 'boom\n')
+
+    def applied(self) -> list[str]:
+        return [c[3] for c in self.calls if c[:3] == ['python3', 'scripts/batch.py', 'apply']
+                and '--dry-run' not in c]
+
+
+class RunLoopTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        for d in ('src/Espanol - Morrowind', 'tmp/batches', 'tmp/runs', 'journals'):
+            (self.root / d).mkdir(parents=True)
+        self.runner = FakeRunner()
+        self.chunks = ['tmp/batches/mw-mq-04.000.json', 'tmp/batches/mw-mq-05.000.json']
+        for chunk in self.chunks:
+            self.write(chunk, [dict(type='DialogueInfo', id='7', field='text', es='viejo',
+                                    meta=dict(scope='core', topic='Tema'))])
+        self.args = 'tmp/runs/mw-mq-4-5.args.json'
+        self.write(self.args, dict(chunks=self.chunks, brief='scratch/b.md', what='lines',
+                                   writer='opus', run=dict(name='mw-mq-4-5',
+                                                           units=['mw-mq-04', 'mw-mq-05'],
+                                                           extracted=['mw-mq-04', 'mw-mq-05'])))
+
+    def write(self, rel: str, data: Any) -> None:
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+
+    def verified(self, chunk: str) -> str:
+        rel = chunk.replace('.json', '.verified.json')
+        self.write(rel, [dict(type='DialogueInfo', id='7', field='text', es_new='nuevo', note='')])
+        return rel
+
+    def journal(self, name: str, results: list[dict[str, Any]], mtime: int) -> Path:
+        path = self.root / 'journals' / name / 'subagents/workflows/wf_1/journal.jsonl'
+        path.parent.mkdir(parents=True)
+        events = [dict(type='launched')] + [dict(type='result', key='k', result=r) for r in results]
+        path.write_text(''.join(json.dumps(e) + '\n' for e in events), encoding='utf-8')
+        os.utime(path, (mtime, mtime))
+        return path
+
+    def result(self, chunk: str, disputed: int = 0, absolute: bool = True) -> dict[str, Any]:
+        rel = chunk.replace('.json', '.verified.json')
+        return dict(verified=str(self.root / rel) if absolute else rel, accepted=3,
+                    corrected=[dict(id='7', reason='r')],
+                    disputed=[dict(id='7', es_writer='a', es_verifier='b', reason='taste')] * disputed,
+                    dryrun_ok=True)
+
+    def finish(self, *extra: str) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = rl.main(['finish', self.args, '--journals-root', str(self.root / 'journals'),
+                            *extra], self.runner, self.root)
+        return code, out.getvalue(), err.getvalue()
+
+    def ready(self, disputed: int = 0) -> None:
+        for chunk in self.chunks:
+            self.verified(chunk)
+        self.journal('s1', [self.result(c, disputed) for c in self.chunks], 100)
+
+    # --- prepare ----------------------------------------------------------
+
+    def test_parse_chunks_last_line_and_book_message(self) -> None:
+        out = 'dedupe noise\n"tmp/batches/a.000.json","tmp/batches/b.001.json",\n'
+        self.assertEqual(rl.parse_chunks(out), ['tmp/batches/a.000.json', 'tmp/batches/b.001.json'])
+        self.assertEqual(rl.parse_chunks('no chunks: every unit in rows 1..3 is keep-listed\n'), [])
+        self.assertEqual(rl.parse_chunks(''), [])
+        self.assertEqual(rl.unit_of('tmp/batches/book-bk_a.b.000.json'), 'book-bk_a.b')
+
+    def test_prepare_writes_workflow_args_with_run_block(self) -> None:
+        (self.root / 'tmp/prose-plan-run.tsv').write_text(
+            'unit\tx\nmw-mq-04\t1\nmw-mq-05\t2\nmw-mq-06\t3\n', encoding='utf-8')
+        self.runner.units = rl.Proc(0, '"tmp/batches/mw-mq-04.000.json","tmp/batches/mw-mq-04.001.json",'
+                                       '"tmp/batches/mw-mq-05.000.json",\n', '')
+        with redirect_stdout(io.StringIO()):
+            code = rl.main(['prepare', 'mw-mq', '4', '6', '--brief', 'scratch/b.md',
+                            '--what', 'lines'], self.runner, self.root)
+        self.assertEqual(code, 0)
+        self.assertEqual(self.runner.calls, [['sh', 'scripts/pass6/make_units.sh', 'mw-mq', '4', '6', '2']])
+        data = json.loads((self.root / 'tmp/runs/mw-mq-4-6.args.json').read_text(encoding='utf-8'))
+        self.assertEqual(data['writer'], 'opus')
+        self.assertEqual(len(data['chunks']), 3)
+        self.assertEqual(data['run'], dict(name='mw-mq-4-6', units=['mw-mq-04', 'mw-mq-05', 'mw-mq-06'],
+                                           extracted=['mw-mq-04', 'mw-mq-05']))
+
+    def test_prepare_books_uses_book_script_and_stops_on_failure(self) -> None:
+        self.runner.units = rl.Proc(1, '', 'bad\n')
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            code = rl.main(['prepare', 'book', '1', '24', '--brief', 'b', '--what', 'books'],
+                           self.runner, self.root)
+        self.assertEqual(code, 1)
+        self.assertEqual(self.runner.calls, [['sh', 'scripts/pass6/make_book_units.sh', '1', '24']])
+        self.assertFalse((self.root / 'tmp/runs/book-1-24.args.json').exists())
+
+    # --- finish -----------------------------------------------------------
+
+    def test_later_journal_wins_and_relative_paths_match(self) -> None:
+        self.ready()
+        self.journal('s2', [self.result(self.chunks[0], disputed=1, absolute=False)], 200)
+        self.journal('other', [dict(verified='/elsewhere/x.verified.json', accepted=1,
+                                    corrected=[], disputed=[])], 300)
+        code, out, _ = self.finish()
+        self.assertEqual(code, 0)
+        self.assertEqual(out.count('journal: '), 2)
+        self.assertLess(out.index('/s1/'), out.index('/s2/'))
+        disputes = json.loads((self.root / 'tmp/runs/mw-mq-4-5.disputes.json').read_text(encoding='utf-8'))
+        self.assertEqual([d['chunk'] for d in disputes], [self.chunks[0]])
+        self.assertEqual(self.runner.applied(), [])
+
+    def test_missing_verified_or_result_blocks_apply(self) -> None:
+        self.verified(self.chunks[0])
+        self.journal('s1', [self.result(self.chunks[0])], 100)
+        code, out, err = self.finish('--apply')
+        self.assertEqual(code, 1)
+        self.assertIn(f'BLOCKED {self.chunks[1]}: no verify result in any journal; no verified file', out)
+        self.assertIn('nothing applied', err)
+        self.assertEqual(self.runner.applied(), [])
+
+    def test_failed_or_unparsed_dry_run_blocks(self) -> None:
+        self.ready()
+        first = self.chunks[0].replace('.json', '.verified.json')
+        self.runner.dry[first] = rl.Proc(0, 'something else\n', '')
+        code, out, _ = self.finish('--apply', '--decided')
+        self.assertEqual(code, 1)
+        self.assertIn(f'BLOCKED {self.chunks[0]}: dry-run failed', out)
+        self.assertEqual(self.runner.applied(), [])
+
+    def test_force_is_per_file_and_must_belong_to_the_run(self) -> None:
+        self.ready()
+        first = self.chunks[0].replace('.json', '.verified.json')
+        code, _, _ = self.finish('--apply', '--no-checks', '--force', first)
+        self.assertEqual(code, 0)
+        forced = [c[3] for c in self.runner.calls if '--force' in c]
+        self.assertEqual(sorted(set(forced)), [first])
+        code, _, err = self.finish('--force', 'tmp/batches/other.verified.json')
+        self.assertEqual(code, 2)
+        self.assertIn('not a verified file of this run', err)
+
+    def test_disputes_gate_apply_until_decided(self) -> None:
+        self.ready(disputed=1)
+        code, _, err = self.finish('--apply')
+        self.assertEqual(code, 1)
+        self.assertIn('pass --decided', err)
+        self.assertEqual(self.runner.applied(), [])
+        code, out, _ = self.finish('--apply', '--decided')
+        self.assertEqual(code, 0)
+        self.assertEqual(len(self.runner.applied()), 2)
+        self.assertIn('checks: all passed', out)
+        self.assertEqual(self.runner.calls[-1], ['sh', 'scripts/pass6/checks.sh', '--out', 'tmp/checks/mw-mq-4-5'])
+
+    def test_apply_stops_at_first_failure_and_names_written_files(self) -> None:
+        self.ready()
+        second = self.chunks[1].replace('.json', '.verified.json')
+        self.runner.apply_code[second] = 1
+        code, _, err = self.finish('--apply')
+        self.assertEqual(code, 1)
+        self.assertIn('already written: tmp/batches/mw-mq-04.000.verified.json', err)
+        self.assertNotIn(['sh', 'scripts/pass6/checks.sh'], [c[:2] for c in self.runner.calls])
+
+    def test_draft_row_from_journal_and_dry_runs(self) -> None:
+        self.ready(disputed=1)
+        self.runner.dry[self.chunks[1].replace('.json', '.verified.json')] = rl.Proc(0, DRY.format(0, 1), '')
+        _, out, _ = self.finish('--run', '53')
+        self.assertIn('| 53 | mw-mq-04 .. mw-mq-05 on scratch/b.md; 2 units, 2 extracted, 1 changed, '
+                      '1 already matching | 2 | 6 | 2 | 2 | this commit |', out)
+
+    def test_spell_gets_meta_from_the_chunk(self) -> None:
+        self.ready()
+        self.runner.spell = rl.Proc(1, json.dumps(dict(unknown=[dict(
+            word='nuevoo', occurrences=1, suggestions=['nuevo'],
+            targets=[dict(target=dict(type='DialogueInfo', id='7'))])])), '')
+        _, out, _ = self.finish()
+        self.assertIn('spell: nuevoo x1 DialogueInfo:7 (suggest nuevo)', out)
+        spelled = json.loads((self.root / 'tmp/runs/mw-mq-4-5.spell/mw-mq-04.000.verified.json')
+                             .read_text(encoding='utf-8'))
+        self.assertEqual(spelled[0]['meta'], dict(scope='core', topic='Tema'))
+        self.assertEqual(spelled[0]['es_new'], 'nuevo')
+
+
+if __name__ == '__main__':
+    unittest.main()

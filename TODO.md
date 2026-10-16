@@ -19,15 +19,19 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       `matching.names_only` replace 170 of the 285 record exceptions, with
       the same stale policy (TOOLING 328). Plurals stay explicit in
       `forward_english_forms`: inflections do not add matching (entry 80).
-- [ ] **One-command run loop.** A script that owns extract, workflow launch,
+- [x] **One-command run loop.** A script that owns extract, workflow launch,
       dispute extraction from `journal.jsonl`, apply with a per-file force
       list, sweeps, checks, spell-allow prompts and the STATUS run-log row.
       Removes the hand-copied Python snippets and the "(next commit fills)"
       dance, whose per-run overhead multiplies with TR's dialogue volume.
-      Status: nothing exists beyond `scripts/pass6/make_units.sh`,
-      `scripts/pass6/apply_run.sh` and `scripts/pass6/checks.sh`; the run-state
-      layer built for this was removed (TOOLING "Removed"). The batch workflow
-      loop described in STATUS.md is the one in use.
+      Status: done as a thin loop over the existing pieces --
+      `scripts/pass6/run_loop.py` (`just run`), TOOLING 345. `prepare`
+      extracts and writes the workflow args; the session launches the
+      workflow; `finish` collects disputes from the journals, dry-runs,
+      spellchecks (spell-allow candidates), drafts the run-log row, and
+      with `--apply` applies (per-file `--force`) and runs the checks.
+      Not owned: the workflow launch (the session's Workflow tool) and the
+      sweeps (judgment, different every run).
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker
       test (DECISIONS 67, 76), the prefix-id rule (DECISIONS 75) and dead-topic

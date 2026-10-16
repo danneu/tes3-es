@@ -38,6 +38,7 @@ when using it as evidence.
     just ctx <type> <id>            # all the context for one record
     just batch-extract / batch-apply    # reviewed-batch round trip
     sh scripts/pass6/make_units.sh <prefix> <from> <to> [width]   # pass 6: extract a run's units
+    just run prepare|finish ...         # a run around the workflow (TOOLING 345)
     sh scripts/pass6/checks.sh          # the pre-commit check set in one go
 
 Topic ids only through `scripts/rename_topic.py`, cell names through

@@ -27,11 +27,11 @@ and the queued fixes by book and run); the workflow's `brief` argument
 points at the combined file. Book units are one whole record each, 24 per
 run; a keep-listed book (the 36 Lessons) extracts nothing. The loop is
 
-    sh scripts/pass6/make_book_units.sh <from> <to> # extract the from-th..to-th book units of the plan
-    # Workflow translate-batches, args {chunks:[...], brief:"scratch/20260924-books-brief-combined.md", what:"books (...)", writer:"opus"}
+    just run prepare book <from> <to> --brief scratch/20260924-books-brief-combined.md --what "books (...)"
+    # Workflow translate-batches, args: the JSON prepare wrote (tmp/runs/book-<from>-<to>.args.json)
+    just run finish tmp/runs/book-<from>-<to>.args.json   # disputes -> tmp/runs/<name>.disputes.json, dry-run, spelling, draft row
     # dispute review: an Opus agent decides each dispute and patches the verified files
-    sh scripts/pass6/apply_run.sh "<verified files>"  # apply the reviewed batches (the argument is required; with none it applies nothing)
-    sh scripts/pass6/checks.sh                        # the pre-commit check set
+    just run finish tmp/runs/book-<from>-<to>.args.json --apply --decided   # apply, then the check set
 
 The "Remaining units" table under "Queue and recorded completions" holds the
 current counts.
@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A205 | One-command run loop (TOOLING 345, owner's yes 2026-10-16): `scripts/pass6/run_loop.py` (`just run`). `prepare` runs make_units.sh or make_book_units.sh and writes the workflow args to tmp/runs/<name>.args.json; `finish` reads the journals, lists disputes, dry-runs every verified file, spellchecks with meta joined from the chunk, drafts the run-log row, and with `--apply` applies (per-file `--force`, gated on `--decided`) and runs checks.sh. No state beyond the args file. 11 tests; a dry run on mw-mq-04 left src/ untouched. apply_run.sh stays for hand runs until one real run goes through the loop. The loop block under Current position now uses it. | 0 | 0 | 0 | 0 | this commit |
 | A204 | Tooling, linkmap step 4 by owner call 2026-10-16 (TOOLING 344 drafted in scratch/20261016-t344.md; justfile and root README text in scratch/20261016-keepfiles-delete-pending.md): `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` deleted, with `scripts/keep_freeze.py`, the `keep-freeze` check and its metrics branch, `batch.py#orphaned_keeps`, their `scripts/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep` (`just topic-graph` is now raw: 1496 missing, 701 stray), `linkmap seed`'s `--ok`/`--keep` (reseeding links.tsv without them is byte-identical) and `topic_collisions.py`'s `--ok` (report byte-identical, 241 hits on 113 topics). Tests follow: tests/test_keep_freeze.py removed; topic-graph exception tests removed; seed tests now cover kept en-* rows, notes and `*` rows from links.tsv; the hook test stages `dupes-keep.tsv` and `ratchet.tsv`. links.tsv is the one list of link exceptions. | 0 | 0 | 0 | 0 | this commit |
 | A203 | "Lord" before a name keeps its capital in names too (DECISIONS 343, owner call 2026-10-16): "Cenizas de Lord Brinne", "Llave del cofre de Lord Brinne", the urn "Lord Brinne", "Perg. venganza de Lord Mhas", "Último baile de Lord Jornibret" (name and body heading). The term scroll-of-lord-mhas-vengeance.book follows. | 5 | 0 | 5 | 0 | this commit |
 | A202 | E1 of DECISIONS 341, by owner call 2026-10-16 ("fix E1, regenerate later"): the Nord bounty greeting 295937765471428980 says "Deberían colgarlos a todos ustedes." for "They should hang the lot of you", as its female twin does. Its clip n/m/Hlo_NM019.mp3 is now stale: `just voice-stale` lists 7 clips, to be regenerated together. | 1 | 0 | 1 | 0 | this commit |
@@ -760,14 +761,6 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
   its twin 64262202887432566 says); fixing it makes n/m/Hlo_NM019.mp3
   stale. Recommendation: fix it whenever clips are next regenerated, with
   the 6 already stale.
-- One-command run loop (TODO.md): a script owning extract, workflow launch,
-  dispute extraction, apply, checks and the run-log row. A run-state layer
-  doing much of this was removed on 2026-09-09 (64144871, TOOLING
-  "Removed"), and the record does not say whether that was the owner's
-  call, so it is not rebuilt without one. Recommendation: build a thin
-  loop on today's pieces (make_units.sh, the workflow, apply_run.sh,
-  checks.sh) before Tamriel Rebuilt, not the old state layer; or say no
-  and drop the TODO item.
 
 Editor calls made while the owner was away, open to veto (each reversible
 with a new entry):

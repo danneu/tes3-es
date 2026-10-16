@@ -294,6 +294,13 @@ spell-batch +args:
 run-checks *args:
     python3 scripts/pass6/checks.py "$@"
 
+# One pass 6 run around the translate-batches workflow (TOOLING 345):
+# `just run prepare mw-mq 29 42 --brief scratch/b.md --what "dialogue lines"`,
+# then `just run finish tmp/runs/mw-mq-29-42.args.json [--apply --decided]`.
+[positional-arguments]
+run *args:
+    python3 scripts/pass6/run_loop.py "$@"
+
 # Install the repository's git hooks (.githooks/pre-commit runs the check set)
 hooks:
     git config core.hooksPath .githooks
