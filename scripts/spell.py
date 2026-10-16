@@ -137,7 +137,10 @@ def location(rec):
 def tokens(text):
     text = TAG_RE.sub(" ", text)
     text = PLACEHOLDER_RE.sub(" ", text)
-    text = text.replace("\\r\\n", " ")
+    # Escaped line breaks as tes3conv writes them: `\r\n` in book text, a bare
+    # `\n` inside script MessageBox literals. Left in, the escape's letter
+    # glues onto the next word ("nAhora").
+    text = text.replace("\\r\\n", " ").replace("\\n", " ")
     for tok in TOKEN_RE.findall(text):
         if not any(c.islower() for c in tok):
             continue
