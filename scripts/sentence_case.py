@@ -33,6 +33,7 @@ What is never touched:
     engine matches on (GUIDELINES, "What never changes");
   * Npc records, whose names are proper names throughout;
   * anything the exception table keeps;
+  * an Activator whose name is a sign naming a live cell (`sign_names`);
   * the first word of a name, whatever it is;
   * words and phrases in the proper-noun table;
   * ALL-CAPS tokens (roman numerals, "NO", "LEER") and tokens with an internal
@@ -182,6 +183,28 @@ def convert(name: str, words: set[str], demonyms: set[str], phrases: list[str],
     return "".join(out), changed
 
 
+def sign_names(records) -> set[str]:
+    """Every name a sign may carry to name a live cell (DECISIONS 215, 333).
+
+    A sign names its cell verbatim, with the cell's capitals: the part after
+    the town ("Balmora, Ocho Platos" -> "Ocho Platos"). A Vivec canton cell
+    "Vivec, <Cantón>, <Lugar>" gives its sign the natural order "<Lugar>
+    <Cantón>" (DECISIONS 236(4)). An Activator whose name is one of these is
+    a sign and keeps its casing, so this pass cannot undo it.
+    """
+    names: set[str] = set()
+    for rec in records:
+        if rec.get("type") != "Cell" or "DELETED" in str(rec.get("flags", "")):
+            continue
+        parts = str(rec.get("name") or "").split(", ")
+        if len(parts) < 2:
+            continue
+        names.add(", ".join(parts[1:]))
+        if len(parts) == 3 and parts[0] == "Vivec":
+            names.add(f"{parts[2]} {parts[1]}")
+    return names
+
+
 def load_records(paths):
     for path in paths:
         with open(path, encoding="utf-8") as f:
@@ -267,6 +290,7 @@ def main(argv):
     files = list(json_files(src_dirs))
     loaded = list(load_records(files))
     prose = prose_lowercase_words(r for _, data in loaded for r in data)
+    signs = sign_names(r for _, data in loaded for r in data)
 
     stats = collections.Counter()
     unknown_words = collections.Counter()
@@ -291,6 +315,7 @@ def main(argv):
                 before = rec["name"] if idx is None else rec["rank_names"][idx]
                 fname = field if idx is None else f"{field}[{idx}]"
                 if (rtype in skip_types and idx is None) or before in skip_names \
+                        or (rtype == "Activator" and before in signs) \
                         or any(r.search(before) for r in skip_res):
                     stats["exempt"] += 1
                     continue

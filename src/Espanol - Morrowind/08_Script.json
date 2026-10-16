@@ -2787,7 +2787,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYNQcAEk8yLoA56VMJyQpnZmD+mYEtazVCVqzd+5wt+ZJkkvdthRoXA6oGoRZZob+44zi/sGWMXVc+Vh/uFpxLhN6n/SlIn2UrcbE4yGxEtGQPY3wlvWSNewdIDTSD60qBJpGp1dPJd75VskYzfuq80bw7tTD+6jtlle5NBDNwL440Y2FwY5V6VsQROus2wOivVbn7fSffj+D6VVRvNO5+cHrEUZ+1FZW4wsIkJERLB4IfflfYXwJNJgGS2wTFBADMYQ9jOAyBuBVQ/DDmZDKKCADK7XAeq9GkYXmxMzNGDEtGMcrIfiFCghQ=",
-    "text": "Begin shrineMaarGan\r\n\r\nif ( OnActivate == 0 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex TT_MaarGan < 30 )\r\n\tMessageBox \"Aquí Mehrunes Dagon alzó esta roca a gran altura sobre los dunmer. Vivec provocó a Mehrunes Dagon de manera que Dagon lanzó la roca a Vivec en vez de a la gente\"\r\n\tJournal TT_MaarGan 20\r\n\tAddtopic \"mofarse de los daedra\"\r\n\tReturn\r\nendif\r\n\r\nMessageBox \"Aquí Mehrunes Dagon alzó esta roca a gran altura sobre los dunmer. Vivec provocó a Mehrunes Dagon de manera que Dagon lanzó la roca a Vivec en vez de a la gente.\"\r\nCast shrine_maargan_sp Player\r\nJournal TT_MaarGan 60\r\n\r\nEnd"
+    "text": "Begin shrineMaarGan\r\n\r\nif ( OnActivate == 0 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetJournalIndex TT_MaarGan < 30 )\r\n\tMessageBox \"Aquí Mehrunes Dagon alzó esta roca a gran altura sobre los dunmer. Vivec provocó a Mehrunes Dagon de manera que Dagon lanzó la roca a Vivec en vez de a la gente.\"\r\n\tJournal TT_MaarGan 20\r\n\tAddtopic \"mofarse de los daedra\"\r\n\tReturn\r\nendif\r\n\r\nMessageBox \"Aquí Mehrunes Dagon alzó esta roca a gran altura sobre los dunmer. Vivec provocó a Mehrunes Dagon de manera que Dagon lanzó la roca a Vivec en vez de a la gente.\"\r\nCast shrine_maargan_sp Player\r\nJournal TT_MaarGan 60\r\n\r\nEnd"
   },
   {
     "type": "Script",

@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A182 | Editor follow-up on DECISIONS 333 (draft extended in scratch/20261016-d333.md; tooling in draft TOOLING 334, scratch/20261016-tooling-drafts.md). Through `rename_cell.py --map`: "Tel Vos, Mazmorra" (English singular "Dungeon"; 2 doors, 1 path grid) and "Balmora, Milie Hastien: Ropera Exquisita" (female owner, as R14; 2 doors, 1 path grid), with their split files renamed by `git mv`. Banners: "Vari: Encantador", "Taberna de Sethan" (the Tel Branora banner of the same tavern), "Milie Hastien: Ropera Exquisita". shrineMaarGan's first MessageBox gets its final period. `sentence_case.py#sign_names` exempts an Activator that names a live cell, so a rerun keeps the 55 banners; a `name` keep row covers "Vari: Encantador"; a `policy` row states the rule; tests/test_sentence_case.py (4 tests). The other near-match banners and the deferred list close by the editor's ruling (left as they are). | 6 | 0 | 6 | 0 | this commit |
 | A181 | Editor fix (DECISIONS 333(5), drafted in scratch/20261016-d333.md): one name per cell family, through `rename_cell.py --map`. "Balmora, Gremio de la Morag Tong" (as Sadrith Mora's; 1 door, 1 path grid); "Tel Branora, Mazmorras de la Torre" (as Tel Uvirith's, same English "Tower Dungeon"; 1 door, 1 path grid); "Ebonheart, Misión argoniana" (demonym rule; the tool refuses a case-only rename, so it ran as two map rows through a temporary name: 1 door, 1 path grid, 6 info cell filters, 5 result-script and 1 Script literal). 3 split files renamed with `git mv`. No banner or prose named the old forms. "Tel Vos, Calabozo" (English "Dungeon") is left for the editor (Deferred items). | 3 | 0 | 3 | 0 | this commit |
 | A180 | Editor fix (DECISIONS 333, drafted in scratch/20261016-d333.md) after the name drift audit scratch/20261016-name-drift-audit.md: prose and banners that drifted from their record names. R1-R18 applied: "Quebrantador", "requetecómoda", "Oso espíritu", TribEnd's four Azura subtitles say Mournhold (plus vocative comma, "él" x2, stray comma; no voice clip was generated from them), "Salón del Trono" (1 book, 7 lines), "túmulo de Hrothmund" (no link row: only Louis Beauchamp answers that topic), "Poblado Skaal", "Túmulo Kolbjorn" (4), "Sede de la Morag Tong", "arpía glacial" (2), "Jon Buhonero" (2 buttons), the Caldera ledger buttons, the Snow Prince Choice. Shrine buttons in all 16 scripts name their spells in sentence case (R5, U12), shrineRilm "Sí". 55 shop and tavern banners name their cells verbatim (entry 215 read as covering signs; canton signs keep natural order), with the two greetings that quoted the old banners lower-cased. "Llave de Menta Na" (+ proper-nouns row), "Escudo eléctrico", "'Diez-Lenguas' Weerhat" in 5 journals, "¡Que comience el duelo!", and the "repeat" mistranslation in 241682758788163302 and its twin 243683213951405453. U6, U7, U8, U11 kept. spell-allow loses Fryse, fryse, Hawker. | 109 | 0 | 109 | 0 | this commit |
 | A179 | Editor fix (DECISIONS 331, drafted in scratch/20261016-d331.md) after the spell-allow audit scratch/20261016-spell-allow-audit.md: what the allow list was hiding. The five Tribunal "Hand X" Npc names are "Mano X"; the six Sotha Sil Choice buttons read "Encontré muerto a Sotha Sil y maté a Almalexia." (953143582754326842 had "Sotha Sil dead"; three said "muerta"/"muertos"); "eI" -> "el" in Larienna's subtitle (with "daedroth", "lo encontraré"); "vicemariscal"; "subrazas" (2 lines); "Cuero de jabalí" for Bristleback Leather (154(6) over the Boarmaster term rationale, which is corrected); TGDiscountScript's "Discount" -> "Descuento" (debug script, never started); "Cáliz dwemer grande"; "ginkgo"; the 36 Lessons by hand: "prequimérica", "previda", "transinmortal", "sino minimilagros guardados en reserva" (meaning fix); "gólem"/"gólems" in four books and one line; unvoiced interjections "*glup glup glup*", "em" (one Choice, Beauchamp's NOFIX greeting by hand); the eleven voiced Hiss/Hah/Oomph/Humph lines stay. spell-allow: 375 stale rows removed (the audit's 359 plus 16 these fixes freed), 9 added, 8 reasons corrected. decision_refs 331 for riekling-boarmaster.creature wait in scratch/20261016-d331-refs.patch. | 30 | 0 | 30 | 0 | this commit |
@@ -667,14 +668,11 @@ entry's status with a new entry (never edit an old one) and removing the row.
   fails `uncarried` when a keep row has lost its links.tsv row, so a
   commit that deletes a stale `en-*`, `link` or `accident` row deletes the
   matching keep row with it.
-- Name drift follow-ups (DECISIONS 333, open part): banners whose English is
-  not their cell's name, so entry 333(1) does not reach them ("Vari:
-  hechicero" against "Llether Vari: Encantador", "Taberna de Sethans"
-  against "Taberna de Sethan", "Puchero y argamasa", "Las flores de oro",
-  Nalcarya, Tiras Sadus, Ibarnadad, Desele, the St. Olms and St. Delyn
-  hall banners); "Tel Vos, Calabozo" for the same English "Dungeon" as the
-  two "Mazmorras de la Torre"; the masculine cell "Milie Hastien: Ropero
-  Exquisito" for a female shopkeeper. Editor calls.
+- Signs a `sentence_case.py` rerun would still lower (draft TOOLING 334):
+  the two "Molag Mar" signs, "Gremio de Magos de Caldera", "Compañía
+  Minera de Caldera" and "Suministros de Mebestian". "Caldera" and
+  "Mebestian" are missing from tables/proper-nouns.tsv. Editor call;
+  nothing reruns the pass today.
 
 ## Open owner calls
 
