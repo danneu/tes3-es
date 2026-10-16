@@ -4126,3 +4126,31 @@ Rejected: rewriting compound titles (archicanónigo, "Lord Master",
 
 Consequences: 13 book spans in three books, one Bloodmoon book span,
 one Morrowind dialogue line, one Bloodmoon Choice label.
+
+## 329. "master of security" is "maestro de la seguridad" (2026-10-16)
+
+Context: in the Thieves Guild South Wall quest, Sugar-Lips Habasi sends
+the player to find "a master of security", the Altmer Hecerinde, an expert
+in locks and the Security skill who can judge the wall's defenses. The
+quest title (DialogueInfo 1950521169921429488, "Thieves Guild: Master of
+Security"), its journal line 692953783052416942 and the `trabajos` line
+3304234993260222307 render him "maestro de la seguridad". Four Muro Sur
+lines (238301920417512447, 2923615262219576824, 916227728199305439,
+929928635506023643) and Greeting 5 line 24786224653246720171 said "jefe
+de seguridad", which names an office, a head of security, that Hecerinde
+does not hold, and which five `master.legacy` exceptions excused as a
+common noun. The glossary sense-rule work (TOOLING 328) found the split.
+
+Decision: (1) "master of security" is "maestro de la seguridad" in every
+line, following the quest title the player sees in the journal; "maestro"
+is the expert in a craft and "seguridad" the skill's own name. (2) The
+five exceptions that excused "jefe de seguridad" are removed, so the term
+`master.legacy` now enforces "maestro" on these lines.
+
+Rejected: "jefe de seguridad" everywhere, which would rename the quest
+title to an office Hecerinde does not hold; a sense rule excluding
+"master of security", which would stop checking the lines that use the
+title sense.
+
+Consequences: five Morrowind dialogue lines; five term exceptions
+removed. The `smaster` GameSetting exception is unrelated and stays.
