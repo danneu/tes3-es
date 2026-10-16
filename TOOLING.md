@@ -1877,3 +1877,46 @@ Rejected:
 - Also hiding `protect` for Book, Voice and quest-name text the way extract does (`protect.links_text`): outside this change; ctx has always shown those phrases.
 
 Status: applied.
+
+## 327. `batch-extract` bundles ctx's context into each dialogue item (2026-10-16)
+
+Context: writers and verifiers in `.claude/workflows/translate-batches.js` were told to run `just ctx DialogueInfo <id>` whenever the English was missing, a referent unclear or a reading doubtful. Each call reparses src/ and aligned.tsv (4.5 s on a spoken quest line of the 2026-10-16 tree) and prints the whole of every journal the line's filters name, 1 to 8 KB a record. Lines of one quest name the same journals, so each such call repeats what the last one printed. The batch already held the English, the Spanish, `meta`, `protect`, `twins` and `links`; it lacked the speaker conditions, filters, script, journals, neighbours and candidates. This is the TODO.md item "Bundle `just ctx` output into each batch file".
+
+Decision: (1) One definition. `scripts/ctx.py#dialogue_context` computes ctx's dialogue sections as data (`DialogueContext`: speaker, topic, filters, script, journals, neighbours, candidates), and `report` prints from it through `show_dialogue`, `show_journal` and `show_candidates`. `journal_of`, `candidates_of`, `speaker_line` and `entry_index` hold the logic the old printers held. On eight real records (a quest line with four journals, a Greeting with links, a journal entry, a reused id, a Voice line with no English, two more quest lines and a Book, each with and without `--full --no-twins`) ctx's output is byte for byte what it was. `ctx.Src` now takes records one at a time (`Src.add`), so `batch.py extract` feeds it from its own pass over src/ and uses its protect vocabulary; there is no second pass. ctx builds its English index once per run instead of once per section.
+
+(2) `extract` gives every DialogueInfo item a `context` object: `dialogue_context` for the shown copy, with the item's own `en`, minus ctx's `topic` line, which `meta.topic` and `meta.dialogue_type` already carry. Twins are not bundled again; the item keeps its own `twins`. Links and protect stay where TOOLING 325 put them. `--no-context` leaves the key out.
+
+(3) Journals are hoisted. An item's `context.journals` holds only the journal names; each journal, every entry with index, English and Spanish, is written once to `<out stem>.journals.json` beside the batch file and beside each chunk (`batch.py#write_batch`), keyed by name. The sidecar is written only when an item names a journal, and a stale one at the same path is removed. Its name never matches the `*.[0-9][0-9][0-9].json` chunk globs in `scripts/pass6/make_units.sh` and `make_book_units.sh`, and their `rm -f <unit>.*.json` clears it on re-extract.
+
+(4) Books and every record other than a DialogueInfo get no `context`. ctx shows such a record its text, its plugin copies and `protect`, all of which the item already has; a book's English and Spanish are the whole text.
+
+(5) `apply` reads none of it. It reads `type`, `id`, `field`, `es_new`, `note`, `meta`, `links_new` and `unprotect` as before, so a verified file applies the same with or without `context`. The batch file stays a JSON list, which `apply` and `scripts/pass6/spell_batch.py` require.
+
+(6) The workflow prompts describe `context` and the journals file, tell writers and verifiers to read them before anything else and not to run ctx for what they hold, and keep ctx for what the bundle leaves out: a neighbour's full text, a record outside the batch, the twins' layer and scope. An item with no `context` (a batch extracted before this change, or with `--no-context`) still gets ctx as before. The "Context before interpretation" paragraphs are unchanged in substance.
+
+Size, on units extracted to the scratchpad from the 2026-10-16 tree (bytes of the chunk plus its journals file; tokens as characters / 4):
+
+| unit | items | before | after | ratio | tokens before | tokens after |
+|---|---|---|---|---|---|---|
+| mw-mq-04 (A1_1_FindSpymaster) | 38 | 45928 | 77598 + 14541 | 2.01 | 11432 | 22930 |
+| mw-quest-134 (Temple quests) | 33 | 24624 | 55547 + 23227 | 3.20 | 6129 | 19607 |
+| mw-greeting-18 | 30 | 20377 | 42638 | 2.09 | 5072 | 10608 |
+| three book units | 1 each | 502 to 12904 | same | 1.00 | | |
+
+With the journals inline in each item, mw-mq-04 was 313287 bytes (6.8 times, about 78000 tokens) and mw-quest-134 172608 (7.0 times); journals were 220 KB of mw-mq-04's 245 KB of context. Of the rest, neighbours are the bulk (about 500 bytes an item), then filters and scripts. Extract takes about 0.5 s more on a dialogue unit (4.1-4.3 s to 4.6-4.8 s) and nothing more on a book.
+
+Rejected:
+- Journals inline in every item: 7 times the batch on a quest unit, the same journal repeated on every line that names it.
+- A top-level object (`{"journals": ..., "items": [...]}`) in place of the list: `apply` and `spell_batch.py` refuse anything but a list, and every hand-written reader would need the change.
+- One journals file per unit shared by its chunks: a chunk would no longer be self-contained, and the workflow passes chunks, not units.
+- Printing a journal in full on its first item and referring to it after: `scripts/pass6/dedupe_units.py` can drop that first item.
+- Bundling ctx's twins: the item already has extract's `twins`, and two lists for one fact would disagree in shape (ctx adds layer, scope, sources and the SAME mark).
+- Bundling for books: no section ctx prints adds to a book item.
+- Referring to a neighbour by id when it is another item of the batch: it saves about half the neighbour bytes on contiguous units, but dedupe can drop the item referred to.
+- Cutting a journal to the entries up to the filter's index: GUIDELINES.md "Context before interpretation" asks for the whole quest.
+
+Consequences:
+- `tests/test_batch.py#ContextBundleTests`: the bundle and its journals file on a chunked extract; the bundle equal to `ctx.dialogue_context`; no context and no journals file for a book; `--no-context` and the stale-sidecar removal; apply giving the same result for the same item with and without `context`. The repo run has 557 tests.
+- A real extract of mw-mq-04, mw-quest-134, mw-greeting-18 and three book units leaves every other item field identical to the extract before the change.
+
+Status: applied.

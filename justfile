@@ -303,7 +303,9 @@ hooks:
 ratchet *args:
     @python3 scripts/pass6/checks.py --ratchet "$@"
 
-# Pull the records a variety report flags into a JSON batch for translation
+# Pull the records a variety report flags into a JSON batch for translation;
+# each DialogueInfo item carries ctx's context and its journals sit in
+# <out>.journals.json (TOOLING 327)
 batch-extract report out *args:
     mkdir -p "$(dirname "{{out}}")"
     python3 scripts/batch.py extract "{{report}}" "{{out}}" src/*/ ini {{args}}
