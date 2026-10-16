@@ -5237,3 +5237,33 @@ Madre y Mago". playScript's Choice "¿Cómo te llamas" also gains its
 closing "?", which no audit listed.
 
 Status: applied.
+
+## 343. "Lord" keeps its capital before a name in names too (2026-10-16)
+
+Context: entry 156 rejected "Cenizas de Lord Brinne" because the corpus
+lowercased "lord" before a name in item and book names. Entries 46, 317
+and 319 since settled that prose writes the title "Lord X", and the
+Jornibret poem's own body says "Lord Jornibret" under the book name
+"Último baile de lord Jornibret". Entry 319(3) left the split between
+names and prose to the owner. Owner, 2026-10-16: capitalize.
+
+Decision: (1) A "Lord X" title before a name is "Lord X" in record names
+as in prose, so one person's title reads one way: "Cenizas de Lord
+Brinne", "Llave del cofre de Lord Brinne", the urn 'Urna grabada "Lord Brinne"',
+"Perg. venganza de Lord Mhas", and "Último baile de Lord Jornibret" (name
+and the heading in the book's body). (2) This reverses entry 156's
+rejection of the capital and settles 319(3). (3) Untouched: "lord" as a
+common noun or a house rank ("el lord Telvanni de mayor rango", entry
+319's Rejected) and the address "mi lord Molag Bal".
+
+Rejected: leaving the split. A player reads "lord Brinne" on the urn and
+"Lord Brinne" in the same quest's prose and sees two spellings of one
+title.
+
+Consequences: 5 records: 2 MiscItem, 1 Container, 2 Book
+(bookskill_light armor3, sc_lordmhasvengeance), none keep-listed. The
+term scroll-of-lord-mhas-vengeance.book follows, and its rationale no
+longer cites entry 30 for the lower case. No topic id, cell name or
+script literal holds these names.
+
+Status: applied.
