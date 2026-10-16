@@ -7,11 +7,11 @@ the owner").
 1. TOOLING 323: `just topic-graph` is a diagnostic, not a gate; `linkmap check`
    and `linkmap learnable` are the link gate. Fix the `just topic-graph` line,
    the sentence "now that `topic-graph` gates" (should name `linkmap`), and the
-   paragraphs that describe topic-graph as the gate.
-2. TOOLING 321, 324: the `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`
-   table rows say the files are frozen, enforced by `keep-freeze` (no added
-   rows, every row carried in linkmap/links.tsv), read by no gate, and kept
-   until the owner approves their deletion.
+   paragraphs that describe topic-graph as the gate. The keep-file text of
+   the `topic-graph` paragraph is in
+   `scratch/20261016-keepfiles-delete-pending.md` item 3.
+2. Removed: the keep files are deleted (TOOLING 344); see
+   `scratch/20261016-keepfiles-delete-pending.md`.
 3. TOOLING 325: replace the paragraph that starts "`batch-extract` turns a
    variety-style report" with:
 
@@ -21,13 +21,11 @@ the owner").
    as the link gate. The README does not mention linkmap at all yet.
 5. TOOLING 323 (4): `just lint` runs `linkmap`, not `topic-graph`. Fix
    "`links` and `topic-graph` are both run by `just lint`" (neither is),
-   "Both counts must be 0 (TOOLING 167)" in the `topic-graph` paragraph, and
-   "(in `just lint`)" in the two keep-file table rows.
-6. The exception-file paragraph ("Every checker that accepts a reviewed
-   finding keeps its exceptions in a file ...") says a row that excuses
-   nothing is printed as stale. No checker does that for the two frozen
-   keep files any more; `keep-freeze` reads them for added and uncarried
-   rows instead (TOOLING 324).
+   "Both counts must be 0 (TOOLING 167)" in the `topic-graph` paragraph
+   (both covered by `scratch/20261016-keepfiles-delete-pending.md`; the two
+   keep-file table rows are deleted there).
+6. Removed: the exception-file paragraph is covered by
+   `scratch/20261016-keepfiles-delete-pending.md` item 1.
 7. A172 (draft TOOLING 326): the `ctx` paragraph ends "and `protect`: the
    topic ids and cell names in the Spanish, which a rewrite must keep
    verbatim". Replace that clause with: "`links` for a Topic, Greeting or
