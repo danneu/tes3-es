@@ -1992,3 +1992,30 @@ Consequences:
 - STATUS A182.
 
 Status: applied.
+
+## 344. The topic-graph keep files are deleted (2026-10-16)
+
+Context: step 4 of the linkmap integration plan (linkmap/README.md) deletes `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`. Since TOOLING 321 they were frozen. Since TOOLING 323 no gate read them, and since TOOLING 324 `keep-freeze` held every row to a links.tsv row; it reported 0 added and 0 uncarried. They were kept only because deleting data needs the owner's yes (STATUS "Waiting on the owner"). The owner gave it on 2026-10-16. Until then every link exception had two homes, and an agent who dropped a links.tsv row had to delete a keep row in the same commit.
+
+Decision: (1) Both files are deleted. So is everything that existed only for them:
+- `scripts/keep_freeze.py`, its `tests/test_keep_freeze.py`, and the `keep-freeze` command and its `metrics` branch in `scripts/pass6/checks.py`;
+- `scripts/batch.py#orphaned_keeps`, the apply warning that named a keep row a dropped links.tsv row left uncarried, and its test in `linkmap/tests/test_batch_links.py`;
+- the two rows of the `scripts/keeps.py` table and its paragraph on the freeze.
+
+`checks.py#basis` keeps hashing `linkmap/*.tsv` and `linkmap/*.py` (TOOLING 324 (2)): that guards the link gate's manifest, not the keep files.
+
+(2) The readers lose their keep-file inputs:
+- `scripts/topic_graph.py` drops `--ok`, `--keep`, `read_exceptions` and the stale-row exit. `check` returns `(missing, stray)`. `just topic-graph` now reports the raw differences from the English, and it exits 0. On the 2026-10-16 tree that is `1496 missing, 701 stray`; with the keep files it was `0 missing, 1 stray (2200 kept)`.
+- `linkmap/linkmap.py#seed` drops its `ok` and `keep` inputs, with the "same concept" and "accident" note heuristics. A reseed keeps the existing rows and notes, `*` rows included, and otherwise writes an unnoted `en-drop`. Measured: seeding a copy of the committed links.tsv with both files absent gives a byte-identical file, so every note the keep files gave the first seed is in the manifest.
+- `scripts/topic_collisions.py` drops `--ok` and `read_ok`. `just topic-collisions` gives a byte-identical report before and after: 241 hits on 113 topics. This is the measurement TOOLING 322 (2) predicted.
+
+(3) Tests: the topic-graph exception tests go with the inputs. The seed tests that built keep fixtures now cover kept `en-*` rows, notes, a `*` row and the unnoted `en-drop` (`linkmap/tests/test_linkmap.py#SeedTest`). `TopicGraphSubsumedTest` runs `topic_graph.check` with no exception files, as it always did in effect. `tests/test_checks.py` asserts that `keep-freeze` is gone. `tests/test_pre_commit_hook.py` still proves that a commit staging only a root `*.tsv` runs the check set, now with `dupes-keep.tsv` and `ratchet.tsv`.
+
+Rejected:
+- Making `topic_graph.py` excuse its findings through links.tsv, as TOOLING 322 did for `topic_collisions.py`. It is a diagnostic outside the check set. Every finding it can make is also a `linkmap check` finding (TOOLING 323), and linkmap reads the manifest. A second reader of the manifest would be more code for a report nothing gates.
+- Deleting `scripts/topic_graph.py`. linkmap imports its scan, its engine model and `read_english_text`, so the module stays. Only its keep-file layer goes.
+- Keeping `seed --ok/--keep` for a future reseed from scratch: the files no longer exist, and the manifest now holds their notes.
+
+Consequences: `linkmap/links.tsv` is the one list of link exceptions. A dialogue commit that drops a links.tsv row needs no second edit. The paste-in prompt in linkmap/README.md and linkmap/ORCHESTRATOR-todo.md no longer asks for `keep_freeze.py`. The root README's keep-file table rows and its paragraphs on the files follow in their own commit, from `scratch/20261016-keepfiles-delete-pending.md`.
+
+Status: applied.
