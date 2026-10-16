@@ -559,13 +559,9 @@ def extract(args: argparse.Namespace) -> int:
             if not protect.links_text(rtype, meta.get("dialogue_type"),
                                       meta.get("quest_state")):
                 guarded = []
-            elif line:
-                # A spoken line's topics are governed by `links` (links.tsv);
-                # `protect` keeps the cell names, a name that is both included.
-                guarded = [name for name, kind in vocab.found(es)
-                           if kind == "cell" or name.lower() in vocab.cells]
             else:
-                guarded = [name for name, _kind in vocab.found(es)]
+                # A spoken line's topics are governed by `links` (links.tsv).
+                guarded = [name for name, _kind in vocab.guarded(es, line)]
             item: dict[str, Any] = {
                 "type": rtype,
                 "id": rec.get("id", rid),

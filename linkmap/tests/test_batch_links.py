@@ -2,7 +2,8 @@
 
 `scripts/batch.py extract` shows a spoken line's declared rows as `links`;
 `apply` refuses a batch that loses a declared link or adds an undeclared
-one, and rewrites the line's rows in the same write. Each test builds the
+one, and rewrites the line's rows in the same write. `scripts/ctx.py` shows
+a spoken line the same rows. Each test builds the
 linkmap fixture tree, seeds its manifest, drives batch.py's command line
 and asserts on the exit code, the report, src/ and links.tsv.
 """
@@ -19,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts"))
 import batch  # noqa: E402
+import ctx  # noqa: E402
 from test_linkmap import L, Fixture, info, topic  # noqa: E402
 
 Item = Mapping[str, object]
@@ -88,9 +90,6 @@ class BatchFixture(Fixture):
         self.rows.append(("g1", "Greeting 1", en, "id"))
         self.rows.append(("g1f", "Greeting 1", en, "sex-copy"))
 
-
-class ExtractTest(BatchFixture):
-
     def extract(self, iid: str) -> dict[str, object]:
         report = os.path.join(self.root, "report.tsv")
         with open(report, "w", encoding="utf-8") as f:
@@ -107,7 +106,8 @@ class ExtractTest(BatchFixture):
             item, = json.load(f)
         return item
 
-    def test_a_spoken_item_shows_its_rows_and_protect_keeps_only_cell_names(self) -> None:
+    def balmora(self) -> None:
+        """A Greeting naming the cell Balmora, with an en-drop row."""
         cells = os.path.join(self.plugin, "20_Cell")
         os.makedirs(cells)
         with open(os.path.join(cells, "000.json"), "w", encoding="utf-8") as f:
@@ -117,6 +117,18 @@ class ExtractTest(BatchFixture):
         self.seed()
         self.edit_map(lambda r: True,
                       [L.Row("en-drop", "g1", "", "Balmora", "", "not a topic here")])
+
+    def journal(self) -> None:
+        self.spanish["MS_Quest"] = topic("MS_Quest", "Journal",
+                                         info("j1", "Journal", "Hablé del contrabando."))
+        self.rows.append(("j1", "MS_Quest", "I spoke of smuggling.", "id"))
+        self.seed()
+
+
+class ExtractTest(BatchFixture):
+
+    def test_a_spoken_item_shows_its_rows_and_protect_keeps_only_cell_names(self) -> None:
+        self.balmora()
         item = self.extract("g1")
         self.assertEqual(item["links"], {
             "link": ["contrabando"], "accident": [["Vas", "vas"]],
@@ -131,13 +143,74 @@ class ExtractTest(BatchFixture):
                                          "accident": [["Vas", "vas"]], "en": []})
 
     def test_a_journal_entry_keeps_its_topic_ids_in_protect_and_has_no_links(self) -> None:
-        self.spanish["MS_Quest"] = topic("MS_Quest", "Journal",
-                                         info("j1", "Journal", "Hablé del contrabando."))
-        self.rows.append(("j1", "MS_Quest", "I spoke of smuggling.", "id"))
-        self.seed()
+        self.journal()
         item = self.extract("j1")
         self.assertEqual(item["protect"], ["contrabando"])
         self.assertNotIn("links", item)
+
+
+class CtxTest(BatchFixture):
+    """`just ctx` shows a spoken line what batch-extract shows it."""
+
+    def ctx(self, iid: str, *options: str) -> str:
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            result = ctx.main([self.aligned, "DialogueInfo", iid, "--no-twins",
+                               "--src", self.plugin, "--map", self.map, *options])
+        self.assertEqual(result, 0)
+        return stdout.getvalue()
+
+    @staticmethod
+    def section(output: str, name: str) -> list[str]:
+        """The indented lines under `name:`, or the heading's own text."""
+        lines = output.splitlines()
+        for i, line in enumerate(lines):
+            if line.startswith(name + ":"):
+                rest = line[len(name) + 1:].strip()
+                body: list[str] = []
+                for following in lines[i + 1:]:
+                    if not following.startswith("  "):
+                        break
+                    body.append(" ".join(following.split()))
+                return [rest] if rest else body
+        return []
+
+    def test_a_spoken_line_shows_the_links_extract_gives_it_and_only_cells_in_protect(self) -> None:
+        self.balmora()
+        output = self.ctx("g1")
+        item = self.extract("g1")
+        self.assertEqual(item["links"], {
+            "link": ["contrabando"], "accident": [["Vas", "vas"]],
+            "en": [["Balmora", "en-drop", "not a topic here"]]})
+        self.assertEqual(self.section(output, "links"), [
+            "link contrabando", "accident Vas 'vas'",
+            "en-drop Balmora -- not a topic here"])
+        self.assertEqual(self.section(output, "protect"), ["cell Balmora"])
+        self.assertEqual(item["protect"], ["Balmora"])
+
+    def test_a_speaker_sex_copy_shows_its_siblings_rows(self) -> None:
+        self.split()
+        self.seed()
+        self.assertEqual(self.section(self.ctx("g1f"), "links"),
+                         ["link contrabando", "accident Vas 'vas'"])
+
+    def test_a_spoken_line_with_no_rows_says_so(self) -> None:
+        self.greeting("g1", "Hello there.", "Hola, forastero.")
+        self.seed()
+        self.assertEqual(self.section(self.ctx("g1"), "links"), ["none declared"])
+
+    def test_a_missing_manifest_is_named(self) -> None:
+        self.balmora()
+        os.remove(self.map)
+        self.assertEqual(self.section(self.ctx("g1"), "links"),
+                         [f"{self.map} is missing"])
+
+    def test_a_journal_entry_keeps_its_topic_ids_in_protect_and_has_no_links(self) -> None:
+        self.journal()
+        output = self.ctx("j1")
+        self.assertEqual(self.section(output, "protect"), ["topic contrabando"])
+        self.assertEqual(self.section(output, "links"), [])
+        self.assertEqual(self.extract("j1")["protect"], ["contrabando"])
 
 
 class ApplyTest(BatchFixture):

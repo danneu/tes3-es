@@ -19,7 +19,7 @@ hyperlink here", so it reproduces KeywordSearch instead of the whole-word
 rule (see `LINK_SEPARATORS` and `Vocabulary.topics_in`).
 
 Used by batch.py (the topic-link check in `apply`, the `protect` list in
-`extract`) and by ctx.py.
+`extract`) and by ctx.py; both build `protect` through `Vocabulary.guarded`.
 """
 
 from collections.abc import Iterable
@@ -237,6 +237,20 @@ class Vocabulary:
             seen.add(key)
             out.append(terms[key])
         return out
+
+    def guarded(self, text: str, spoken: bool = False) -> list[tuple[str, str]]:
+        """The `found` phrases a rewrite of `text` is shown in `protect`.
+
+        A spoken line's hyperlinks are declared in linkmap/links.tsv
+        (`linkmap.is_spoken`), so for it only the cell names stay, a name
+        that is both a cell and a topic included. Every other text keeps
+        its topic ids too.
+        """
+        found = self.found(text)
+        if not spoken:
+            return found
+        return [(name, kind) for name, kind in found
+                if kind == "cell" or name.lower() in self.cells]
 
     def topic_trie(self) -> Trie:
         if self._trie is None:

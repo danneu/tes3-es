@@ -29,13 +29,21 @@ have nothing to say are left out.
     twins:               other entries with the very same English, with
                          their Spanish, so a rewrite can stay consistent
                          ("SAME" marks the ones already translated alike)
-    protect:             Dialogue topic ids and Cell names that occur in the
-                         Spanish text -- engine identifiers a rewrite has to
-                         keep verbatim (see protect.py)
+    links:               a spoken line (Topic, Greeting, Persuasion): its
+                         declared hyperlinks in linkmap/links.tsv, its
+                         speaker-sex sibling's rows included -- the topics
+                         that must still link, the accidents that may
+                         vanish, and the en rows (TOOLING 325). It is the
+                         `links` object batch-extract gives the same line
+    protect:             Cell names, and for any text but a spoken line
+                         also Dialogue topic ids, that occur in the Spanish
+                         text -- engine identifiers a rewrite has to keep
+                         verbatim (see protect.py)
 
 <type> may be left out, and both it and <id> are matched case-insensitively.
 `--full` prints long text fields whole instead of the first 600 characters
 (dialogue lines are never truncated). `--no-twins` skips the twins section.
+`--map` names the hyperlink manifest (default linkmap/links.tsv).
 The English-text index the twins need is cached in tmp/ctx-twins.json and
 rebuilt whenever aligned.tsv changes.
 
@@ -59,7 +67,11 @@ from aligned import parse_aligned  # noqa: E402
 from atomic import atomic_text  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "linkmap"))
+import linkmap  # noqa: E402
+
 DEF_SRC = os.path.join(HERE, "src", "*", "")
+DEF_MAP = os.path.join(HERE, "linkmap", "links.tsv")
 TWIN_CACHE = os.path.join(HERE, "tmp", "ctx-twins.json")
 TWIN_CACHE_VERSION = 3
 TRUNC = 600      # long fields are cut here unless --full
@@ -232,6 +244,47 @@ class Src:
         return out
 
 
+class Links:
+    """A spoken line's links.tsv rows, as batch-extract shows them.
+
+    The manifest and the Spanish lines are read on the first spoken line,
+    so a record that is not one costs nothing.
+    """
+
+    def __init__(self, map_path: str, src_dirs: list[str], aligned: str) -> None:
+        self.map_path = map_path
+        self.src_dirs = src_dirs
+        self.aligned = aligned
+        self._spoken: linkmap.Spoken | None = None
+        self._manifest: linkmap.Manifest | None = None
+
+    def of(self, rid: str, topic: str) -> dict[str, list[object]] | None:
+        """The line's `links` object; None when the manifest is missing."""
+        if not os.path.exists(self.map_path):
+            return None
+        if self._spoken is None or self._manifest is None:
+            self._spoken = linkmap.Spoken(self.src_dirs, self.aligned)
+            self._manifest = linkmap.Manifest(linkmap.read_map(self.map_path))
+        return linkmap.links_object(self._spoken.rows(self._manifest, rid, topic))
+
+
+def show_links(links: Links, rid: str, topic: str) -> None:
+    found = links.of(rid, topic)
+    if found is None:
+        print(f"links: {short(links.map_path)} is missing")
+        return
+    if not any(found.values()):
+        print("links: none declared")
+        return
+    print("links:")
+    for name in found["link"]:
+        print(f"  link     {name}")
+    for name, word in found["accident"]:
+        print(f"  accident {name} {word!r}")
+    for name, kind, note in found["en"]:
+        print(f"  {kind} {name}" + (f" -- {note}" if note else ""))
+
+
 def load_src(dirs):
     """(path, record) over src/, in the order align.py reads them."""
     for d in dirs:
@@ -315,6 +368,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-twins", dest="twins", action="store_false",
                    help="skip the twins section")
     p.add_argument("--src", nargs="+", help="plugin directories (default src/*/)")
+    p.add_argument("--map", default=DEF_MAP,
+                   help="the hyperlink manifest (default linkmap/links.tsv)")
     args = p.parse_args(argv)
 
     if len(args.what) == 1:
@@ -328,6 +383,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.exit("ctx: no plugin directories under src/")
 
     rows, args.aligned_sha256 = read_snapshot(args.aligned)
+    args.links = Links(args.map, dirs, args.aligned)
     src = Src(dirs, (want_type, want_id.lower()))
     if not src.hits:
         sys.exit(f"ctx: no record matching {' '.join(args.what)} in src/")
@@ -392,7 +448,10 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
             dialogue_sections(rec, rid, topic, english,
                               rows, src, args, copies[0][0])
 
-    found = src.vocab.found("\n".join(es_parts))
+    spoken = linkmap.is_spoken(rtype, (rec.get("data") or {}).get("dialogue_type"))
+    if spoken:
+        show_links(args.links, rid, topic or "")
+    found = src.vocab.guarded("\n".join(es_parts), spoken)
     if found:
         print("protect:")
         for name, kind in found:
