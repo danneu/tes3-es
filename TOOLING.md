@@ -1951,3 +1951,24 @@ Consequences:
 - TODO 2 of entry 80 closes. The remaining 115 exceptions are single records or groups that no exact rule covers.
 
 Status: applied.
+
+## 332. `just spell` splits words at a bare escaped `\n` (2026-10-16)
+
+Context: tes3conv writes a line break inside a script string literal as the two characters `\n`. `scripts/spell.py#tokens` removed only the book form `\r\n`, so the letter of a bare `\n` stuck to the next word ("nAhora", "nColumnas"). The Bal Ur shrine poem (`Script:shrineBalUr`, one MessageBox of eight lines) could not be checked, and spell-allow.txt skipped the whole record with an `id:` row. The skip hid a real typo in player-visible text: "Encandenados" for English "Shackled". The audit scratch/20261016-spell-allow-audit.md (SUSPECT 3) found it.
+
+Decision: (1) `tokens` replaces a literal `\n` with a space, after `\r\n`, so both escapes split words the same way.
+
+(2) The `id:Script:shrineBalUr` row is removed and the poem is checked like any other text. With the row gone, its only unknown word was the typo, now "Encadenados".
+
+(3) The other seven `id:` rows were checked against the new tokenizer. None was there because of `\n`: Activator:Test_Stats, the two Npc:BM_snowarmortest records and the three sMagicCreature0*ID GameSettings hold English editor text or engine ids, and Script:SoundTest is a developer script whose button captions are engine function names. They stay. SoundTest, a developer test script (activator Test_Sounds), also says "Parardo"; it is left alone.
+
+Rejected:
+- Keeping the `id:` row and fixing the typo by hand: the next edit to the poem would again go unchecked.
+- Unescaping `\n` to a real newline in `align.texts`: other tools read those fields, and the spell check only needs a word boundary.
+
+Consequences:
+- `tests/test_spell.py`: tokens of a text with `\n` and `\r\n`, and the words of a MessageBox literal with `\n` breaks. The repo run has 566 tests.
+- No word row of spell-allow.txt held a glued form, so none went stale.
+- STATUS A178.
+
+Status: applied.
