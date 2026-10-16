@@ -1,3 +1,6 @@
+# FROZEN (TOOLING 321): add no row here; declare a new exception in
+# linkmap/links.tsv. `keep-freeze` fails on any added key; removing a
+# row is allowed.
 # Missing-link rows scripts/topic_graph.py reports but the owner accepted:
 # the English links the topic by accident (a common word in another sense)
 # and the Spanish rightly does not. Columns: topic_en<TAB>id<TAB>note

@@ -86,6 +86,14 @@ class PreCommitHook(unittest.TestCase):
         self.stage('linkmap/README.md')
         self.assertIn('skipping the check set', self.run_hook())
 
+    def test_a_frozen_keep_file_runs_the_checks(self) -> None:
+        # The check set carries keep-freeze (TOOLING 321), so a commit that
+        # stages only a frozen exception file must reach it.
+        for name in ('topic-graph-keep.tsv', 'topic-collisions-ok.tsv'):
+            self.stage(name)
+            self.assertIn(MARKER, self.run_hook())
+            git(self.repo, 'reset', '-q')
+
 
 if __name__ == '__main__':
     unittest.main()

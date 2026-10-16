@@ -8,7 +8,10 @@ is meant to make, and checks the tree against that declaration.
 `topic-graph`, and both must pass. The pre-commit hook runs them whenever
 a Dialogue file, a Script file, `topics.tsv` or `linkmap/` is staged.
 `topic-graph` and its two keep files stay until a later step retires them
-(the integration plan is at the end).
+(the integration plan is at the end). The keep files are frozen
+(TOOLING 321): a new exception, of any kind, goes only into
+`linkmap/links.tsv`, never into `topic-graph-keep.tsv` or
+`topic-collisions-ok.tsv`.
 
 ## Maintaining links.tsv when you change dialogue
 
@@ -385,8 +388,8 @@ rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 
 ## Integration plan
 
-Steps 1 (TOOLING 301) and 5 (TOOLING 320) of "the keep files retire"
-below are done. The rest is still a plan.
+Steps 1 (TOOLING 301), 2 (TOOLING 321) and 5 (TOOLING 320) of "the keep
+files retire" below are done. The rest is still a plan.
 
 **batch-extract.** Each DialogueInfo item gains a `links` object built from
 the manifest rows for (id, meta.topic), sibling rows included:
@@ -420,8 +423,13 @@ batch becomes an ordinary item that removes an accident.
    beside `topic-graph`, both required. They are skippable in `--staged`
    mode only when no Dialogue file, Script file, `topics.tsv`, `linkmap/`
    path, `scripts/`, `tests/` or `justfile` is staged.
-2. Freeze `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`: new
-   exceptions go only into `links.tsv`.
+2. Done (TOOLING 321): `topic-graph-keep.tsv` and
+   `topic-collisions-ok.tsv` are frozen. New exceptions go only into
+   `links.tsv`. A row of either file may be removed, never added: the
+   `keep-freeze` check (`scripts/keep_freeze.py`) compares each file's keys
+   with the file as it stood at the freeze commit and fails on any key the
+   frozen file lacks. It is not a structural check, so it runs on every
+   staged set, a commit that stages only a keep file included.
 3. Retire `topic-graph` as the gate. `check` is strictly stronger:
    `missing` is a subset of `not-carried` plus `unreachable`, and `stray` is
    a subset of `undeclared`, which also covers prefix links. `topic-graph`

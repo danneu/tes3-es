@@ -62,6 +62,10 @@ COMMANDS: dict[str, list[str]] = {
     # topic-graph, not instead of it, until the keep files retire.
     'linkmap': ['python3', 'linkmap/linkmap.py', 'check'],
     'linkmap-learnable': ['python3', 'linkmap/linkmap.py', 'learnable'],
+    # topic-graph-keep.tsv and topic-collisions-ok.tsv are frozen
+    # (TOOLING 321): rows may go, none may be added; new exceptions go into
+    # linkmap/links.tsv. Not structural, so it runs on every staged set.
+    'keep-freeze': ['python3', 'scripts/keep_freeze.py'],
     'topics': ['just', '_topics'],
     'coverage': ['just', '_coverage'],
     'esm-reverts': ['just', '_esm-reverts', '--json'],
@@ -277,6 +281,9 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # row calls intentional); it is recorded, not required.
         return counts, (counts['unpaired'] == 0 and counts['lost'] == 0
                         and counts['dead_addtopic'] == 0)
+    if name == 'keep-freeze':
+        added = one_count(r'^keep-freeze: (\d+) added \(.+\)$', stdout + '\n' + stderr)
+        return {'added': added}, added == 0
     if name == 'variety':
         found = re.search(r'^variety: (\d+) hits in \d+ records '
                           r'\(\d+ records skipped\), (\d+) stale \(\d+ kept\) -> .+$',
