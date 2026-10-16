@@ -13,7 +13,8 @@ Common options (defaults are the repository's own inputs, the ones
 
 linkmap/README.md is the design document: the data format, the problem
 classes and their message formats, the engine model and its limits, and the
-plan for folding this into the batch tooling. In short:
+integration plan (the batch round trip is done, TOOLING 325; the keep
+files' deletion waits on the owner). In short:
 
   * `links.tsv` declares, per dialogue line, each Spanish link as `link`
     (intentional, keyed by line and topic) or `accident` (keyed by line,

@@ -30,8 +30,11 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       test (DECISIONS 67, 76), the prefix-id rule (DECISIONS 75) and dead-topic
       links into hard failures with a reason. Needed before TR, whose topics
       overlap Morrowind's ids; it can wait until TR's topic list is in hand.
-      Status: nothing exists; the read-only advisory diagnostic built for this
-      (`just missing-topic-links`, TOOLING 113 to 124) was removed.
+      Status: partly. For a spoken line, `batch-apply` refuses a batch whose
+      links disagree with `linkmap/links.tsv`, judged with the engine model
+      `linkmap check` uses (TOOLING 325). What TR needs beyond that is not
+      assessed. The earlier advisory diagnostic (`just missing-topic-links`,
+      TOOLING 113 to 124) was removed.
 - [ ] **Bundle `just ctx` output into each batch file.** Writers and verifiers
       get the English, speaker, filters, quest journal, neighbours,
       identical-English twins and the ids to keep verbatim without running

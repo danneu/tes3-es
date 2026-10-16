@@ -29,7 +29,7 @@ Files:
 | `linkmap/linkmap.py` | the commands: `seed`, `check`, `learnable` |
 | `linkmap/links.tsv` | the manifest (sidecar data, never under `src/`) |
 | `linkmap/tests/test_linkmap.py` | behavioral fixture tests, also collected by `tests/test_linkmap_suite.py` |
-| `linkmap/tests/test_batch_links.py` | the batch round trip against the manifest (`scripts/batch.py` extract and apply), collected the same way |
+| `linkmap/tests/test_batch_links.py` | the batch round trip against the manifest (`scripts/batch.py` extract and apply) and the `links` section of `scripts/ctx.py`, collected the same way |
 | `linkmap/TOOLING-draft.md`, `linkmap/DECISIONS-draft.md` | the entries 301 and 300 for the orchestrator to append |
 | `linkmap/ORCHESTRATOR-todo.md` | the justfile recipe and root README paragraph to add |
 
@@ -408,7 +408,9 @@ from the manifest rows for (id, meta.topic), sibling rows included
 Its `protect` list keeps only the cell names, so `links.link` is the one
 list of topics that must still link, with any wording. A journal entry
 body, which the manifest does not cover, keeps its topic ids in `protect`
-and the old whole-word check. The writer's rules are in
+and the old whole-word check. `just ctx` prints the same `links` and the
+same `protect` for one line (`protect.Vocabulary.guarded` holds the
+`protect` rule for both). The writer's rules are in
 `scratch/20261016-links-brief-paragraph.md`: an accident may disappear
 freely, and a new link is declared in the item (`links_new`), never
 silently added.
@@ -443,7 +445,8 @@ pair, is reported by `check` at commit.
 **The keep files retire into the sidecar.** Steps:
 
 1. Done: `linkmap` and `linkmap-learnable` in `scripts/pass6/checks.py`
-   beside `topic-graph`, both required. They are skippable in `--staged`
+   beside `topic-graph`, both required until step 3 retired `topic-graph`
+   from the check set. They are skippable in `--staged`
    mode only when no Dialogue file, Script file, `topics.tsv`, `linkmap/`
    path, `scripts/`, `tests/` or `justfile` is staged.
 2. Done (TOOLING 321): `topic-graph-keep.tsv` and

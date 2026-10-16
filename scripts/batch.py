@@ -688,8 +688,8 @@ def check_item(item, es, vocab, lexicon, rec=None):
     dialogue_type, quest_state = link_kind(item, rec)
     lost_topics = set()
     # A spoken line's links are judged against links.tsv for the whole
-    # batch at once (`links_check`); this whole-word rule is for the other
-    # hyperlinked texts, journal entry bodies above all.
+    # batch at once (`linkmap.check_rewrites` in `apply`); this whole-word
+    # rule is for the other hyperlinked texts, journal entry bodies above all.
     spoken = linkmap.is_spoken(str(item.get("type", "")), dialogue_type) \
         and base_field(field) == "text"
     if not spoken and protect.links_text(item.get("type"), dialogue_type,
@@ -701,7 +701,8 @@ def check_item(item, es, vocab, lexicon, rec=None):
     # A topic-graph "stray" row says the engine hyperlinks a topic here that
     # the English line never linked, and the rewrite's whole job is to take
     # that link away. `unprotect` names the ids that item is allowed to
-    # lose, one per stray row; everything else stays protected.
+    # lose, one per stray row; everything else stays protected. On a spoken
+    # line `unprotect` instead removes the line's `link` row (`rewrite_of`).
     allowed = {str(t).lower() for t in (item.get("unprotect") or [])}
     lost_topics -= allowed
     if lost_topics:

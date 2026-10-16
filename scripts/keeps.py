@@ -18,6 +18,12 @@ The files, their columns and the column a `*` may stand in:
     twins-keep.tsv            kind, who, en, variants, note
     twins-sex-words.tsv       masculine, feminine, note
 
+`topic-graph-keep.tsv` and `topic-collisions-ok.tsv` are frozen (TOOLING
+321): a row may go, none may be added, and a new link exception goes into
+linkmap/links.tsv. No gate reports their stale rows any more, since
+`topic-graph` became a diagnostic (TOOLING 323); `scripts/keep_freeze.py`
+reads them instead, for added and uncarried rows (TOOLING 324).
+
 The format is the same in all of them:
 
   * a line whose first non-blank character is `#` is a comment, and a blank

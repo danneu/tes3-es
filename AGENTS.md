@@ -58,8 +58,10 @@ are never edited by a script.
 - Before translating or reviewing any record whose context is not obvious,
   run `just ctx <type> <id>`: it prints the English and Spanish, the speaker,
   the topic, the decoded filters, the journal of any quest they name, the
-  neighbouring lines, the entries with identical English, and the topic ids
-  and cell names the Spanish must keep verbatim.
+  neighbouring lines, the entries with identical English, the cell names the
+  Spanish must keep verbatim, and, for a Topic, Greeting or Persuasion line,
+  its declared links in `linkmap/links.tsv` (other texts list their topic
+  ids to keep instead).
 - For a title or disputed word sense, follow GUIDELINES.md "Context before
   interpretation": `just ctx` is a starting point, not proof of full context.
   Read the complete relevant quest or book before recommending a rendering;

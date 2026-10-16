@@ -16,3 +16,21 @@ the owner").
    variety-style report" with:
 
 > `batch-extract` turns a variety-style report into JSON batches: one object per flagged field, with the English, the current Spanish, the flags, the speaker or book, `protect` (cell names, and topic ids for texts the hyperlink manifest does not cover, such as journal entries), `links` for a Topic, Greeting or Persuasion line (its declared rows in `linkmap/links.tsv`: `link` topics that must still link in any wording, `accident` words that may vanish, `en` rows) and `twins` (other entries with identical English and their Spanish). `batch-apply` writes a translated batch back into every plugin copy of each record. It refuses the whole batch if an item drops a `%Placeholder` or a book tag, loses a declared `link`, adds a link that is neither declared nor in the item's `links_new`, or still reads peninsular. It rewrites the touched lines' rows in links.tsv in the same run (`scripts/batch.py` has the checks; TOOLING 325).
+4. The linkmap text in `linkmap/ORCHESTRATOR-todo.md` section 2: the
+   `just linkmap` line in the command list and the paragraph on `linkmap`
+   as the link gate. The README does not mention linkmap at all yet.
+5. TOOLING 323 (4): `just lint` runs `linkmap`, not `topic-graph`. Fix
+   "`links` and `topic-graph` are both run by `just lint`" (neither is),
+   "Both counts must be 0 (TOOLING 167)" in the `topic-graph` paragraph, and
+   "(in `just lint`)" in the two keep-file table rows.
+6. The exception-file paragraph ("Every checker that accepts a reviewed
+   finding keeps its exceptions in a file ...") says a row that excuses
+   nothing is printed as stale. No checker does that for the two frozen
+   keep files any more; `keep-freeze` reads them for added and uncarried
+   rows instead (TOOLING 324).
+7. A172 (draft TOOLING 326): the `ctx` paragraph ends "and `protect`: the
+   topic ids and cell names in the Spanish, which a rewrite must keep
+   verbatim". Replace that clause with: "`links` for a Topic, Greeting or
+   Persuasion line (its declared rows in `linkmap/links.tsv`, the same
+   object `batch-extract` gives it), and `protect`: the cell names, plus the
+   topic ids for any other text, which a rewrite must keep verbatim".

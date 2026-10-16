@@ -17,6 +17,11 @@ Topic dialogue ids, apps/openmw/mwgui/dialogue.cpp:634). That walk is
 mirrored by `protect.trie_matches` + `protect.resolve_overlaps` (TOOLING
 142), which this check reuses the way `link_marks.py` does.
 
+This is a diagnostic, run by `just topic-graph`. Neither the check set nor
+`just lint` runs it: `linkmap check` (linkmap/linkmap.py) is the link gate,
+and every finding this check can make is a linkmap finding too (TOOLING
+323). Its Spanish scan and engine model stay the ones linkmap imports.
+
 The player learns topics from the words NPCs say, so the Spanish line has to
 offer the same topics the English line does -- no more and no fewer:
 
@@ -25,8 +30,8 @@ offer the same topics the English line does -- no more and no fewer:
   * stray: the Spanish line links a topic the English line never linked,
     because a translated id can be an ordinary Spanish word ("Vas", a Dwemer
     ruin, is also the verb). `topic_collisions.py` reports this class too,
-    but only for single-word ids hunspell es_ES knows; this check needs no
-    hunspell and covers every id, in both directions.
+    as an ungated review list that skips what links.tsv declares; this
+    check compares against the English, in both directions.
 
 Two rules narrow a raw walk to a link that matters:
 
@@ -77,13 +82,14 @@ of the tree keeps (see its docstring):
 An id of "*" is a per-topic rule: it accepts every row of that topic, which
 is how a topic the English itself over-links is settled in one reviewed
 line. A row that excuses nothing is stale: it is printed one line per row
-and the check exits 1. Neither file is written by this script. A Female (or
+and the check exits 1. Neither file is written by this script, and both are
+frozen (TOOLING 321): a new exception goes into linkmap/links.tsv. A Female (or
 Male) copy of a line split by speaker sex, which aligned.tsv pairs with the
 English of the info before it (match "sex-copy", DECISIONS 274), shares that
 sibling's rows: both translate one English line, so an English accident or
 an accepted stray of the one is the other's too.
 
-Summary on stderr, so `just lint --json` keeps a JSON stdout:
+Summary on stderr, so stdout stays free for a JSON caller:
     topic-graph: N missing, M stray, K stale (J kept) -> <out>
 
 Exit code is 1 on a stale row; the counts are the report.

@@ -25,6 +25,9 @@ Each dialogue item carries `links`, the line's declared hyperlinks from
 - `protect` now lists only cell names (and names that are both). Keep them
   verbatim.
 
+`just ctx DialogueInfo <id>` prints the same `links` and `protect` for one
+line, beside the speaker, filters and neighbours.
+
 A new link is never added silently. If `es_new` makes the engine link a
 topic that is not in `link`, through a word that is not in `accident`
 (for example a new "guarda" or "guardar" for the topic "guar", "lanzado"
