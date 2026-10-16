@@ -4516,3 +4516,89 @@ The follow-up commit (STATUS A182) does the rest:
   "Mebestian" and "Compañía Minera de Caldera". A dry run then changes no
   sign. The 45 other names a rerun would still change are outside this
   entry; nothing reruns the pass.
+
+## 335. English left in visible names (2026-10-16)
+
+Context: an audit of every name field, cell name, topic id and GameSetting
+value (scratch/20261016-english-names-audit.md) asked which Spanish names
+still carry English the player can see. It tested each field two ways:
+equal to the English byte for byte, and holding a word that es_ES rejects
+and en_US accepts, with spell-allow.txt not allowed to hide a hit. Of
+14529 fields, fourteen records were English and visible, one was unclear,
+and the rest were proper nouns, decided loans or records the player never
+sees. Entry 155 read only the Npc names whose Spanish already differed from
+the English, so four Npc names identical to the English were never
+reviewed, and "person name" rows in spell-allow.txt then kept them out of
+`just spell`. The editor ruled on 2026-10-16.
+
+Decision: (1) Npc bynames and epithets are translated as entry 155 did:
+"Alfhedil Taja-Elfos" (Alfhedil Elf-Hewer, a Nord byname of verb and
+object, like "Horstar Rompe-Hogares"); "Livia la Roja" (Red Livia, a
+female Imperial smuggler; a personal epithet follows the name and takes
+the article, 155(3)); "Arroyo-Turbio" (Stream-Murk, an Argonian
+descriptive name; entry 155 translates those, "Pluma-de-Charrán", and
+entry 12 keeps only syllabic ones like On-Wan). Breech-Star stays as it
+is, by the editor's ruling: unresolvable, as 155(9) kept "Gacha-Simple"
+for Mush-Mere (the audit's "Estrella-Trasera" was its weakest proposal). No prose, script, journal or
+topic quotes any of the four; the book "La tercera puerta" names a
+different Alfhedil with no byname and stays.
+
+(2) The ship Fair Helas is "Bella Helas" in its three cells ("Bella Helas,
+Camarote", "Bella Helas, Nivel Inferior", "Bella Helas, Nivel Superior").
+Helas is a Dunmer family name and "Fair" an English epithet, and the
+sibling ships "Flecha" and "Conato de Falvillo" are translated. The rename
+goes through `rename_cell.py`, so the Ald Velothi doors and the doors
+between the decks follow. Grytewake and Chun-Ook stay, being bare proper
+nouns.
+
+(3) The Activators lucan_scriptholder and active_nels_pelagiad carry the
+Hlaalu banner mesh, and OpenMW shows an Activator's name on hover
+(`apps/openmw/mwclass/activator.cpp#Activator::hasToolTip`, f4bec41). They
+take the name of furn_banner_hlaalu_01, "Casa Hlaalu", so the player sees
+one name for one banner. "Scriptholder" names an editor device, not the
+object the player sees.
+
+(4) Five GameSettings that OpenMW shows (f4bec41) are Spanish: sPrefs
+"Preferencias" (the settings window's first tab; its siblings are
+"Controles", "Audio", "Video"), sScrollup and sScrolldown "Desplazar
+arriba" and "Desplazar abajo" and sInfo "Información" (controller hints),
+sEnableJoystick "Habilitar control" (the settings window). "Control" is
+the word for a game controller in Latin American Spanish; "mando" is the
+peninsular word, and the variety rule (GUIDELINES "Variety") takes the one
+every Latin American reader knows. Entry 12 keeps only the key-name
+captions in English, and these are labels. OpenMW's own English shortens
+"Prefs" for the tab bar, but its other locales use the full word
+("Einstellungen", "Préférences"), and the tab bar sizes its buttons to
+their text, so "Preferencias" is kept whole.
+
+(5) The ingredient Gravetar is "Brea de tumba". It is a transparent
+English compound (grave and tar), the shape entry 331(5) translated in
+Bristleback; entry 33's last resort, "X de Y", reads more naturally here
+than a one-word "Breatumba". No prose names it.
+
+(6) The four Bloodmoon creature abilities "Hircine Resists1" (the three
+aspects of Hircine) and "Karstaag Resists1" (the frost giant) are
+"Resistencias de Hircine" and "Resistencias de Karstaag", the shape of
+their sibling "Resistencias de hombre lobo", without the developer "1".
+No script gives them to the player; the change makes the family one shape.
+The term `hircine-resists1.spell` takes the new form.
+
+Rejected: "Cortaelfos" (one word breaks the hyphenated byname family);
+"Roja Livia" (English order) and "Livia la Pelirroja" (reads hair into an
+opaque nickname); "Estrella-Trasera" for Breech-Star; keeping "Fair
+Helas", which no decision covers; "Portaguion de Lucan" for the banners;
+"Habilitar mando" (peninsular) and "Habilitar joystick" (English); keeping
+"Info" as a short form; "Breatumba".
+
+Consequences: three Morrowind Npc names, three Morrowind cells with four
+door destinations (two at Ald Velothi, two between the decks; the three
+split files renamed), two Morrowind Activators, five Morrowind
+GameSettings, one Bloodmoon Ingredient and four Bloodmoon Spells. No other
+plugin carries these records. spell-allow.txt loses nine rows no checked
+text uses any more (Elf, Fair, Gravetar, Hewer, Murk, Prefs, Resists,
+Scriptholder, Stream) and needs none; the Info row's reason now names its
+one remaining use, the dialogue id "Info Refusal". Breech, Livia, Star,
+Joystick (sJoystickNotFound) and Scroll (the Scroll Lock key name) stay in
+use. The term `hircine-resists1.spell` takes "Resistencias de Hircine",
+with a new rationale and rejected form; its decision_refs gain 335 through
+scratch/20261016-d335-refs.patch once this entry exists.

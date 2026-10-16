@@ -777,6 +777,11 @@ with a new entry):
 - DECISIONS 333, "Jon Buhonero": the Choice follows the NPC record and its
   journals; the alternative is restoring the English surname "Hawker"
   everywhere.
+- DECISIONS 335: "Alfhedil Taja-Elfos", "Livia la Roja", "Arroyo-Turbio"
+  (Breech-Star kept in English, as 155(9)); the ship "Bella Helas";
+  "Brea de tumba" for Gravetar, a coinage; the engine strings
+  "Preferencias" (the widest tab label; unseen in game) and "Habilitar
+  control", LatAm "control" over peninsular "mando".
 - DECISIONS 330: the Imperial greetings' "Drake" is "Draque" ("Draque y
   Dragón", "Salve bajo el Draque"), the coin's word, which is itself the
   dragon; and Ennbjof's "old reaver" is "viejo asolador", the reaver.npc
