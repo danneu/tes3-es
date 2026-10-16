@@ -15,7 +15,7 @@ a Dialogue file, a Script file, `topics.tsv` or `linkmap/` is staged.
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> After editing dialogue, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. After `scripts/rename_topic.py`, rewrite that topic's `link`/`accident` rows to the new id (the script does not touch links.tsv). Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> After editing dialogue, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
@@ -385,8 +385,8 @@ rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 
 ## Integration plan
 
-Step 1 of "the keep files retire" below is done (TOOLING 301). The rest
-is still a plan.
+Steps 1 (TOOLING 301) and 5 (TOOLING 320) of "the keep files retire"
+below are done. The rest is still a plan.
 
 **batch-extract.** Each DialogueInfo item gains a `links` object built from
 the manifest rows for (id, meta.topic), sibling rows included:
@@ -430,16 +430,19 @@ batch becomes an ordinary item that removes an accident.
    rows go with them. `topic_collisions.py` reads the `accident` rows of
    `links.tsv` as its skip list. `link-keep.tsv` (inverted marks) stays: it
    serves the optional `links` diagnostic, not the graph.
-5. `rename_topic.py` rewrites the `topic` column of `links.tsv` for the
-   renamed id (Spanish rows) and leaves `en-*` rows alone.
+5. Done (TOOLING 320): `rename_topic.py` rewrites the `topic` column of
+   `links.tsv` for the renamed id (Spanish rows) and leaves the `topic`
+   of `en-*` rows alone. The `dialogue` column names a Spanish topic on
+   every kind, so it follows the rename on every row.
 
 ## Open questions for the owner
 
 1. Settled: the three lost topics and the dead AddTopic (DECISIONS 300).
-2. **`rename_topic.py` does not rewrite `links.tsv`.** After a rename,
-   `check` reports the old rows as stale and the new links as undeclared,
-   and the agent fixes them by hand. Recommendation: step 5 of the plan,
-   which lets the script rewrite the `topic` column of Spanish rows.
+2. Settled by step 5 (TOOLING 320): `rename_topic.py` rewrites
+   `links.tsv`. It renames the `topic` of `link` and `accident` rows and
+   the `dialogue` of every row, and leaves the English `topic` of `en-*`
+   rows and every `word` alone. A rename that would give two rows one key
+   stops before any file is written.
 3. **Seed heuristics on prose notes.** "same concept" in an ok note makes
    the link intentional (640 rows). "accident" in a keep note makes
    `en-accident`, otherwise `en-drop` (the 5 `*` rules land in `en-drop`).

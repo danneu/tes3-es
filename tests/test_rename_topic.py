@@ -11,8 +11,10 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 import rename_topic  # noqa: E402
+import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
 
 Record = dict[str, Any]
 
@@ -68,6 +70,11 @@ class RenameTopicTest(unittest.TestCase):
                            str(self.tree.root / 'no-registry.tsv'))
         path_patch.start()
         self.addCleanup(path_patch.stop)
+        # Never touch the real linkmap/links.tsv either: no manifest here.
+        self.manifest = self.tree.root / 'links.tsv'
+        map_patch = patch('rename_topic.LINKMAP', str(self.manifest))
+        map_patch.start()
+        self.addCleanup(map_patch.stop)
 
     def run_main(self, *args: str) -> tuple[int | None, str]:
         argv = ['rename_topic.py', *args]
@@ -146,6 +153,89 @@ class ReverseTrapTests(RenameTopicTest):
         self.assertIn('0002_duty.json', self.tree.stub_files())
 
 
+def row(kind: str, iid: str, topic: str, word: str = '', dialogue: str = '',
+        note: str = '') -> linkmap.Row:
+    return linkmap.Row(kind, iid, dialogue, topic, word, note)
+
+
+class LinkmapTests(RenameTopicTest):
+    """The manifest follows the rename (TOOLING 320): the Spanish topic of
+    `link` and `accident` rows and the line topic of every row; the English
+    topic of `en-*` rows stays."""
+
+    def rename(self, *args: str) -> tuple[int | None, str]:
+        self.tree.en_master('Morrowind', [])
+        self.tree.es_file('0002_plan.json', [dial('plan')])
+        return self.run_main(*args, str(self.tree.dialogue_dir.parent))
+
+    def rows(self) -> list[tuple[str, str, str, str, str]]:
+        return [(r.kind, r.id, r.dialogue, r.topic, r.word)
+                for r in linkmap.read_map(str(self.manifest))]
+
+    def test_spanish_rows_and_line_topics_follow_the_rename(self) -> None:
+        linkmap.write_map(str(self.manifest), [
+            row('link', '1', 'plan'),
+            row('link', '2', 'Plan'),
+            row('link', '2', 'otro'),
+            row('accident', '3', 'plan', 'planta'),
+            row('accident', '3', 'planicie', 'planicie'),
+            row('link', '4', 'otro', dialogue='plan'),
+            row('en-drop', '5', 'plan', dialogue='plan', note='n'),
+            row('en-accident', '6', 'plan', note='n'),
+            row('en-drop', '*', 'plan', note='n'),
+        ])
+        code, out = self.rename('plan', 'mi plan')
+        self.assertIsNone(code)
+        self.assertIn('links.tsv rows updated: 5', out)
+        self.assertEqual(self.rows(), [
+            ('link', '1', '', 'mi plan', ''),
+            ('link', '2', '', 'mi plan', ''),
+            ('link', '2', '', 'otro', ''),
+            ('link', '4', 'mi plan', 'otro', ''),
+            # The word is the dialogue text's, which the rename leaves alone.
+            ('accident', '3', '', 'mi plan', 'planta'),
+            ('accident', '3', '', 'planicie', 'planicie'),
+            ('en-accident', '6', '', 'plan', ''),
+            ('en-drop', '*', '', 'plan', ''),
+            ('en-drop', '5', 'mi plan', 'plan', ''),
+        ])
+        # The file stays in the order write_map gives it.
+        text = self.manifest.read_text(encoding='utf-8')
+        linkmap.write_map(str(self.manifest), linkmap.read_map(str(self.manifest)))
+        self.assertEqual(self.manifest.read_text(encoding='utf-8'), text)
+
+    def test_dry_run_and_no_dialogue_record_write_nothing(self) -> None:
+        linkmap.write_map(str(self.manifest), [row('link', '1', 'plan')])
+        text = self.manifest.read_text(encoding='utf-8')
+        code, out = self.rename('--dry-run', 'plan', 'mi plan')
+        self.assertIsNone(code)
+        self.assertIn('links.tsv rows to update: 1', out)
+        self.assertEqual(self.manifest.read_text(encoding='utf-8'), text)
+        # A rename that finds no Dialogue record leaves the manifest alone.
+        code, out = self.run_main('nada', 'algo',
+                                  str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code)
+        self.assertEqual(self.manifest.read_text(encoding='utf-8'), text)
+
+    def test_a_key_collision_stops_before_any_write(self) -> None:
+        linkmap.write_map(str(self.manifest), [row('link', '1', 'plan'),
+                                               row('link', '1', 'mi plan')])
+        text = self.manifest.read_text(encoding='utf-8')
+        code, _ = self.rename('plan', 'mi plan')
+        self.assertIsInstance(code, str)
+        self.assertIn('one key', str(code))
+        self.assertEqual(self.manifest.read_text(encoding='utf-8'), text)
+        self.assertEqual(self.tree.stub_files(), ['0002_plan.json'])
+
+    def test_the_committed_manifest_is_in_write_map_order(self) -> None:
+        # rename_topic rewrites the whole file through write_map, so a file
+        # out of that order would make every rename reorder unrelated rows.
+        real = ROOT / 'linkmap' / 'links.tsv'
+        out = self.tree.root / 'roundtrip.tsv'
+        linkmap.write_map(str(out), linkmap.read_map(str(real)))
+        self.assertEqual(out.read_bytes(), real.read_bytes())
+
+
 class RegistryMasterTests(unittest.TestCase):
     """The master comes from the plugin directory's own name, wherever the
     directory lives, and an unregistered one stops the rename."""
@@ -163,7 +253,9 @@ class RegistryMasterTests(unittest.TestCase):
         rename_topic._en_master_records_cache.clear()
         self.addCleanup(rename_topic._en_master_records_cache.clear)
         for target, value in (('rename_topic.HERE', str(self.root)),
-                              ('rename_topic.REGISTRY', str(self.registry))):
+                              ('rename_topic.REGISTRY', str(self.registry)),
+                              ('rename_topic.LINKMAP',
+                               str(self.root / 'links.tsv'))):
             patcher = patch(target, value)
             patcher.start()
             self.addCleanup(patcher.stop)

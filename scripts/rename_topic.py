@@ -49,6 +49,17 @@ the English one (case-insensitively): then no other check catches the
 survivor, because `scripts/dupes.py`'s renamed-topic check only looks at
 rows where the English and Spanish ids of the registry differ.
 
+The hyperlink manifest `linkmap/links.tsv` (linkmap/README.md, TOOLING
+320) names Spanish topic ids in two columns, and both follow the rename:
+the `topic` column of `link` and `accident` rows, and the `dialogue` column
+(the line's own topic, filled only for a reused INFO id) of every row. The
+`topic` of an `en-accident` or `en-drop` row is an English id and is left
+alone, and so is an accident row's `word`: the rename changes no dialogue
+text, so `linkmap check` then reports an accident the new id no longer
+makes as stale. A rename that would give two rows one key stops before any
+file is touched, and the file is written only when a Dialogue record was
+renamed. It is written in its sorted order (`linkmap.write_map`).
+
 A new id that itself equals a live English Topic id (of any master) is
 refused, unless --force: this is the same trap in reverse, and letting it
 through would just relocate the bug to the next rename of that topic.
@@ -70,6 +81,10 @@ import align
 import rename_cell
 import split
 import topics
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "linkmap"))
+import linkmap  # noqa: E402
 
 # Word characters for the purposes of a topic id: letters (including accented
 # ones), digits and the apostrophe that Morrowind ids use.
@@ -339,6 +354,46 @@ def update_registry(old: str, new: str, masters: set[str],
     return changed
 
 
+# The hyperlink manifest this script keeps in step; a test points it elsewhere.
+LINKMAP = linkmap.DEF_MAP
+
+# The manifest kinds whose `topic` column is a Spanish topic id.
+SPANISH_KINDS = (linkmap.LINK, linkmap.ACCIDENT)
+
+
+def renamed_manifest(old: str, new: str, path: str
+                     ) -> tuple[list[linkmap.Row], int]:
+    """The manifest's rows with `old` renamed to `new`, and how many changed.
+
+    Exits before anything is written when the rename would give two rows
+    one key (`linkmap.read_map` would refuse the file afterwards). A
+    missing manifest gives no rows.
+    """
+    low = old.lower()
+    rows: list[linkmap.Row] = []
+    changed = 0
+    for row in linkmap.read_map(path):
+        topic, dialogue = row.topic, row.dialogue
+        if row.kind in SPANISH_KINDS and topic.lower() == low:
+            topic = new
+        if dialogue.lower() == low:
+            dialogue = new
+        if (topic, dialogue) != (row.topic, row.dialogue):
+            row = linkmap.Row(row.kind, row.id, dialogue, topic, row.word,
+                              row.note, row.line)
+            changed += 1
+        rows.append(row)
+    seen: dict[tuple[str, str, str, str, str], linkmap.Row] = {}
+    for row in rows:
+        twin = seen.get(row.key())
+        if twin is not None:
+            sys.exit(f"rename_topic: {path}: renaming {old!r} to {new!r} "
+                     f"would give lines {twin.line} and {row.line} the one "
+                     f"key {row.shown()}; merge or delete one of them first")
+        seen[row.key()] = row
+    return rows, changed
+
+
 def main(argv: list[str]) -> None:
     dry_run = "--dry-run" in argv[1:]
     force = "--force" in argv[1:]
@@ -379,6 +434,7 @@ def main(argv: list[str]) -> None:
         if not os.path.isdir(d):
             sys.exit(f"rename_topic: not a directory: {d}")
     check_masters(dirs, REGISTRY)
+    manifest, manifest_rows = renamed_manifest(old, new, LINKMAP)
     masters: set[str] = set()
     master_dialogue_dirs: dict[str, list[str]] = {}
     for d in dirs:
@@ -398,6 +454,10 @@ def main(argv: list[str]) -> None:
         if not rows:
             print("  warning: no registry row named that topic; "
                   "run `python3 scripts/topics.py check`")
+        if manifest_rows and not dry_run:
+            linkmap.write_map(LINKMAP, manifest)
+        print(f"  links.tsv rows {'to update' if dry_run else 'updated'}: "
+              f"{manifest_rows}")
 
     for master in sorted(masters):
         if not live_english_topic(master, low):

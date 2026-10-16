@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A164 | Tooling, linkmap step 5 (draft TOOLING 320 in scratch/20261015-tooling-drafts.md): `scripts/rename_topic.py` rewrites linkmap/links.tsv for the renamed id, the `topic` of `link` and `accident` rows and the `dialogue` of every row, never an `en-*` row's English topic or any `word`; a rename that would give two rows one key stops before any write. links.tsv: three `link Ebonheart` rows sat in the en-accident block and move into sorted order (no row changed); a test holds the committed file in `write_map` order. linkmap/README.md open question 2 settled. | 0 | 0 | 0 | 0 | this commit |
 | A163 | Lord and Lady titles in prose (DECISIONS 319): a survey of the 40 "señor/señora + Name" hits against the English; "Lord Ihlendam" (9 spans, bk_ChroniclesNchuleft), "Lady Inga" (bk_RealBarenziah1 by hand, bk_realbarenziah2), "Lord Hircine" (sc_witchnote); Vivec's line 3226014863257239147 "la sutil señora daedra Azura" (entry 22); Bloodmoon Choice "qué le pasó". Names with "lord" left as entry 156 ruled (owner question). | 6 | 6 | 0 | 0 | this commit |
 | A162 | Grace names (DECISIONS 318): the seven graces are proper names, "la Gracia del Valor"; 14 headings in bk_SaryonisSermons and bk_saryonisermonsmanuscript by hand, and the seven TT_* quest names in Tribunal and Bloodmoon recased ("Templo: Gracia de X"; the two with an article the English lacks lose it). "Tienes la gracia de la cortesía" stays lower case. | 16 | 16 | 0 | 0 | this commit |
 | A161 | Lady Almalexia and Lady Barenziah (DECISIONS 317): "(the) Lady X" is "Lady X" with no article, like the Lords; 16 Almalexia and 6 Barenziah Tribunal lines and two Real Barenziah books (keep-listed, by hand). "our Lady Almalexia" stays "nuestra señora Almalexia" (devotional; the "servicio a nuestra señora" link); "The Most Blessed Lady Almalexia" is "La Santísima Almalexia". New terms `lady-almalexia.title` (5 exceptions) and `lady-barenziah.title`. | 24 | 24 | 0 | 0 | this commit |
@@ -642,9 +643,9 @@ entry's status with a new entry (never edit an old one) and removing the row.
   `topic-collisions-ok.tsv` retire into `linkmap/links.tsv` (their notes
   are already carried there), batch-extract shows each line's declared
   links, batch-apply refuses a rewrite that loses a `link` or adds an
-  undeclared link, and `rename_topic.py` rewrites the `topic` column of
-  links.tsv. Until then a stale keep row and a stale links.tsv row are
-  both fixed by hand.
+  undeclared link. `rename_topic.py` already rewrites the renamed topic in
+  links.tsv (A164). Until then a stale keep row and a stale links.tsv row
+  are both fixed by hand.
 
 ## Open owner calls
 
