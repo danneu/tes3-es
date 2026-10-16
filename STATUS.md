@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A206 | The owner's answers of 2026-10-16 recorded under Open owner calls: what was done (A202-A205, 9add51ad, 2d480a75), what was declined (voice units; notes on accident rows, closing linkmap/README.md open question 4; removing sermon 15's keep row; vetoes), and what stays open (No-op deletion; the player-sex smoke test, prepared in scratch/20261016-smoke/ and tracked here; 7 stale clips). linkmap/ORCHESTRATOR-todo.md section 2 marked done. | 0 | 0 | 0 | 0 | this commit |
 | A205 | One-command run loop (TOOLING 345, owner's yes 2026-10-16): `scripts/pass6/run_loop.py` (`just run`). `prepare` runs make_units.sh or make_book_units.sh and writes the workflow args to tmp/runs/<name>.args.json; `finish` reads the journals, lists disputes, dry-runs every verified file, spellchecks with meta joined from the chunk, drafts the run-log row, and with `--apply` applies (per-file `--force`, gated on `--decided`) and runs checks.sh. No state beyond the args file. 11 tests; a dry run on mw-mq-04 left src/ untouched. apply_run.sh stays for hand runs until one real run goes through the loop. The loop block under Current position now uses it. | 0 | 0 | 0 | 0 | this commit |
 | A204 | Tooling, linkmap step 4 by owner call 2026-10-16 (TOOLING 344 drafted in scratch/20261016-t344.md; justfile and root README text in scratch/20261016-keepfiles-delete-pending.md): `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` deleted, with `scripts/keep_freeze.py`, the `keep-freeze` check and its metrics branch, `batch.py#orphaned_keeps`, their `scripts/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep` (`just topic-graph` is now raw: 1496 missing, 701 stray), `linkmap seed`'s `--ok`/`--keep` (reseeding links.tsv without them is byte-identical) and `topic_collisions.py`'s `--ok` (report byte-identical, 241 hits on 113 topics). Tests follow: tests/test_keep_freeze.py removed; topic-graph exception tests removed; seed tests now cover kept en-* rows, notes and `*` rows from links.tsv; the hook test stages `dupes-keep.tsv` and `ratchet.tsv`. links.tsv is the one list of link exceptions. | 0 | 0 | 0 | 0 | this commit |
 | A203 | "Lord" before a name keeps its capital in names too (DECISIONS 343, owner call 2026-10-16): "Cenizas de Lord Brinne", "Llave del cofre de Lord Brinne", the urn "Lord Brinne", "Perg. venganza de Lord Mhas", "Último baile de Lord Jornibret" (name and body heading). The term scroll-of-lord-mhas-vengeance.book follows. | 5 | 0 | 5 | 0 | this commit |
@@ -713,33 +714,24 @@ here, not ask, anything that needs the owner. Wording and register calls are
 the editor's; only destructive steps, rows of the two protected lists, and
 reversals of an earlier owner call wait here. Each row has a recommendation.
 
-- Root README.md still names `topic-graph` as a gate and the deleted keep
-  files as live (TOOLING 323 (4), 344). The `just topic-graph` line, the
-  two keep-file table rows, the paragraphs on the link gate and the batch
-  round-trip paragraph (TOOLING 325) need updating; the text is in
-  `scratch/20261016-readme-pending.md` and, for the deletion,
-  `scratch/20261016-keepfiles-delete-pending.md`. README.md had no
-  uncommitted change on 2026-10-16 (A204), so the edit no longer blocks
-  this. Recommendation: apply both files.
-- Notes on accident rows (linkmap/README.md open question 4): since
-  `topic-graph` left the gate (TOOLING 323), a whole-word accidental link is
-  excused by a links.tsv `accident` row, which needs no note; before, it
-  needed a noted `topic-collisions-ok.tsv` row. Recommendation: no note, as
-  the README recommends; the row's `word` already makes each accident
-  visible, and DECISIONS 206 accepted the large ones at the topic level.
-- No-op records deletion (Deferred items, DECISIONS 204): needs an explicit
-  yes because it deletes data. Recommendation: keep waiting until coverage
-  is closed, as the 2026-09-11 call says.
+Owner answers of 2026-10-16 (asked interactively): the keep files deleted
+(A204, TOOLING 344); the owner's README edit committed (9add51ad) and the
+pending README text applied (2d480a75); "Lord" capitalized in names
+(A203, DECISIONS 343); E1 fixed now with its clip regenerated later (A202);
+no notes on accident rows (linkmap/README.md open question 4 closed as
+the README recommends); the run loop built (A205, TOOLING 345); the
+voice units not run; sermon 15's stale variety-keep row kept; no veto of
+the editor calls below. Still open:
+
+- No-op records deletion (Deferred items, DECISIONS 204): the owner said
+  keep waiting (2026-10-16). Revisit at the end of the project.
 - Player-sex split (ROADMAP Deferred, DECISIONS 243). The design is
-  `scratch/20261015-player-sex-split-design.md`. Its finding: OpenMW's
-  `@word#` explicit link plus a `<plugin>.top` phrase file lets a feminine
-  form ("@forastera#") link and teach the masculine topic, which removes
-  the lost-link problem 243 deferred on. About 2050-2300 lines; at most 453
-  carry a link. Nothing is applied. Waiting on:
-  0. An in-game smoke test only the owner can run: one female line with
-     `@forastera#` and a one-row `Espanol - Morrowind.top` (space in the
-     name, Windows-1252, accented key), to confirm the link shows and
-     teaches. The design's step 0 says how.
+  `scratch/20261015-player-sex-split-design.md`. Step 0, an in-game smoke
+  test only the owner can run, is prepared: `scratch/20261016-smoke/STEPS.md`
+  (a separate test plugin with one female-only greeting for Ra'Virr in
+  Balmora, and an `Espanol - Morrowind.top` with an ASCII and an accented
+  row; src/ and the build untouched). After it, the design's four
+  questions, each with a recommendation:
   1. Lost links: `@word#` with a `.top` file (recommended) or a silent
      AddTopic. The first supersedes 243(2) with a new entry.
   2. Scope: split the Voice lines too (recommended) or leave their 562
@@ -748,19 +740,9 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
      (recommended) or a fixed masculine title.
   4. Storage: a stored female copy gated against the masculine line plus a
      substitution table (recommended), or a copy generated at build time.
-- Voice units (189 optional units: mw-voice 143, tr-voice 21, bm-voice 25;
-  DECISIONS 311): run them or not. Voice lines already had the J01 judgment
-  and M01 mechanical passes; rewording more makes generated voice clips
-  stale (`just voice-stale`; 6 clips stale on 2026-10-15, all from
-  earlier passes). Recommendation: leave them unless the clips are to be
-  regenerated anyway. Since then every voiced line was read for meaning
-  (DECISIONS 341): 13 errors in 6,250 lines, 12 fixed where no clip
-  depends on the text. The one left sits under a clip: the Nord bounty
-  greeting 295937765471428980 says "Deberían colgarte" for "They should
-  hang the lot of you" (proposed "Deberían colgarlos a todos ustedes", as
-  its twin 64262202887432566 says); fixing it makes n/m/Hlo_NM019.mp3
-  stale. Recommendation: fix it whenever clips are next regenerated, with
-  the 6 already stale.
+- Voice clips: `just voice-stale` lists 7 clips (the 6 from earlier
+  passes and n/m/Hlo_NM019.mp3 since A202), to regenerate together when
+  the owner next runs voice.
 
 Editor calls made while the owner was away, open to veto (each reversible
 with a new entry):
@@ -773,7 +755,7 @@ with a new entry):
   "tablilla"). The evidence is tracked: scratch/20261016-lessons-review-*.md,
   scratch/20261016-lessons-rulings.md, scratch/20261016-d337-notes.md.
   Sermon 15's Vivec now uses tú to the Hortator (158(1)), and its
-  variety-keep row goes stale: removing it is the owner's call.
+  variety-keep row goes stale; the owner kept the row (2026-10-16).
 - DECISIONS 338: the other protected records got the same meaning read
   (13 fixes). The address ruling: 158(1)'s tú/vos/vosotros rule governs
   the 36 Lessons; elsewhere a keep-listed record's archaic vos is kept as

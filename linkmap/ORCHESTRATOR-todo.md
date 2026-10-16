@@ -32,9 +32,9 @@ comment as a diagnostic, not a gate (TOOLING 323).
 
 ## 2. Root README.md
 
-Not done: the root README holds the owner's uncommitted edit. The other
-README changes TOOLING 321 to 325 need are parked in
-`scratch/20261016-readme-pending.md`; apply both together. Two edits:
+Done in 2d480a75, after the owner's README edit was committed (9add51ad),
+with the other README changes parked in
+`scratch/20261016-readme-pending.md`. The two edits were:
 
 - A line in the "core checks" command list, beside `just topic-graph`
   (which becomes a diagnostic):

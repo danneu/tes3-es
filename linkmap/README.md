@@ -494,6 +494,7 @@ pair, is reported by `check` at commit.
    reviewable, and DECISIONS 206 accepted the big ones (`guardia`, `salud`,
    `fuerza`...) at the topic level. Require a note only for whole-word
    accidents if the owner wants parity with `topic-collisions-ok.tsv`.
+   Answered 2026-10-16: no note (STATUS A206).
 5. **English prefix links are never demanded** (rule 5 uses whole-word
    English links, TOOLING 142 policy). "overdue payments" therefore does not
    require "pago atrasado". The seed still classifies such a Spanish link as
