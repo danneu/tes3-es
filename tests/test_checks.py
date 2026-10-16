@@ -290,11 +290,24 @@ class ChecksTests(unittest.TestCase):
         # file must still run it (TOOLING 321).
         self.assertIn('keep-freeze', checks.COMMANDS)
         self.assertNotIn('keep-freeze', checks.STRUCTURAL_CHECKS)
-        clean = ('keep-freeze: 0 added (topic-graph-keep.tsv 9 rows, '
+        clean = ('keep-freeze: 0 added, 0 uncarried (topic-graph-keep.tsv 9 rows, '
                  'topic-collisions-ok.tsv 9 rows; frozen at 7bd8dc60)')
-        self.assertEqual(checks.metrics('keep-freeze', '', clean), ({'added': 0}, True))
+        self.assertEqual(checks.metrics('keep-freeze', '', clean),
+                         ({'added': 0, 'uncarried': 0}, True))
         self.assertEqual(checks.metrics('keep-freeze', '', clean.replace('0 added', '2 added')),
-                         ({'added': 2}, False))
+                         ({'added': 2, 'uncarried': 0}, False))
+        self.assertEqual(checks.metrics('keep-freeze', '',
+                                        clean.replace('0 uncarried', '1 uncarried')),
+                         ({'added': 0, 'uncarried': 1}, False))
+
+    def test_a_linkmap_edit_invalidates_a_saved_receipt(self) -> None:
+        manifest = self.root / 'linkmap' / 'links.tsv'
+        manifest.parent.mkdir()
+        manifest.write_text('# kind\tid\tdialogue\ttopic\tword\tnote\n')
+        before = checks.basis(self.root)
+        self.assertIn('linkmap/links.tsv', before)
+        manifest.write_text(manifest.read_text() + 'link\t1\t\tx\t\t\n')
+        self.assertNotEqual(before, checks.basis(self.root))
 
     def test_blank_or_structural_dialogue_edits_fail_safe(self) -> None:
         path = 'src/core/31_Dialogue/0001_topic.json'

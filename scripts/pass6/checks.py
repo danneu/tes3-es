@@ -66,7 +66,8 @@ COMMANDS: dict[str, list[str]] = {
     'linkmap-learnable': ['python3', 'linkmap/linkmap.py', 'learnable'],
     # topic-graph-keep.tsv and topic-collisions-ok.tsv are frozen
     # (TOOLING 321): rows may go, none may be added; new exceptions go into
-    # linkmap/links.tsv. Not structural, so it runs on every staged set.
+    # linkmap/links.tsv. Every remaining row must keep its links.tsv row
+    # (TOOLING 324). Not structural, so it runs on every staged set.
     'keep-freeze': ['python3', 'scripts/keep_freeze.py'],
     'topics': ['just', '_topics'],
     'coverage': ['just', '_coverage'],
@@ -196,6 +197,10 @@ def basis(root: Path) -> dict[str, str]:
         paths.update((root / directory).rglob(pattern))
     for pattern in ('*.txt', '*.tsv', 'flake.*', 'justfile'):
         paths.update(root.glob(pattern))
+    # The hyperlink manifest and its code: linkmap is the link gate
+    # (TOOLING 323), so a links.tsv edit must make a saved receipt stale.
+    for pattern in ('*.tsv', '*.py'):
+        paths.update((root / 'linkmap').glob(pattern))
     converter = root / 'tools/bin/tes3conv'
     if converter.exists():
         paths.add(converter)
@@ -267,8 +272,13 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return counts, (counts['unpaired'] == 0 and counts['lost'] == 0
                         and counts['dead_addtopic'] == 0)
     if name == 'keep-freeze':
-        added = one_count(r'^keep-freeze: (\d+) added \(.+\)$', stdout + '\n' + stderr)
-        return {'added': added}, added == 0
+        found = re.search(r'^keep-freeze: (\d+) added, (\d+) uncarried \(.+\)$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('keep-freeze summary line not found')
+        added, uncarried = int(found.group(1)), int(found.group(2))
+        return ({'added': added, 'uncarried': uncarried},
+                added == 0 and uncarried == 0)
     if name == 'variety':
         found = re.search(r'^variety: (\d+) hits in \d+ records '
                           r'\(\d+ records skipped\), (\d+) stale \(\d+ kept\) -> .+$',

@@ -439,35 +439,6 @@ class TopicGraphSubsumedTest(Fixture):
         self.assertEqual(self.check(), [("undeclared", "g1", "Vas", "vasija")])
 
 
-class KeepFilesCarriedTest(unittest.TestCase):
-    """Every row of the two frozen topic-graph keep files has its links.tsv
-    row (TOOLING 323): a `topic-graph-keep.tsv` row (English topic, id) an
-    `en-accident` or `en-drop` row, a `topic-collisions-ok.tsv` row (Spanish
-    topic, id) a `link` or `accident` row. This is what lets `linkmap
-    check` replace `topic-graph` as the gate and the files be deleted with
-    no exception lost. Skipped once the files are gone."""
-
-    ROOT = os.path.dirname(os.path.dirname(HERE))
-
-    def test_every_keep_row_has_its_manifest_row(self) -> None:
-        keep_path = os.path.join(self.ROOT, "topic-graph-keep.tsv")
-        ok_path = os.path.join(self.ROOT, "topic-collisions-ok.tsv")
-        if not (os.path.exists(keep_path) and os.path.exists(ok_path)):
-            self.skipTest("the keep files are retired")
-        rows = L.read_map(os.path.join(self.ROOT, "linkmap", "links.tsv"))
-        english = {(r.topic.lower(), r.id.lower()) for r in rows
-                   if r.kind in L.EN_KINDS}
-        spanish = {(r.topic.lower(), r.id.lower()) for r in rows
-                   if r.kind in (L.LINK, L.ACCIDENT)}
-        keep = topic_graph.read_exceptions(keep_path, topic_graph.KEEP_COLUMNS)
-        ok = topic_graph.read_exceptions(ok_path, topic_graph.OK_COLUMNS)
-        gaps = ([row.where() + " " + row.shown() for key, row in keep.rows.items()
-                 if key not in english]
-                + [row.where() + " " + row.shown() for key, row in ok.rows.items()
-                   if key not in spanish])
-        self.assertEqual(gaps, [])
-
-
 class FormatTest(Fixture):
 
     def write(self, *lines: str) -> None:

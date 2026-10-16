@@ -19,7 +19,7 @@ integration plan is at the end). The keep files are frozen
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> After editing dialogue, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> After editing dialogue, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic, and `python3 scripts/keep_freeze.py` 0 added and 0 uncarried (an `uncarried` keep row lost its links.tsv row: delete the keep row too; never add one).
 
 Files:
 
@@ -433,7 +433,9 @@ batch becomes an ordinary item that removes an accident.
    `keep-freeze` check (`scripts/keep_freeze.py`) compares each file's keys
    with the file as it stood at the freeze commit and fails on any key the
    frozen file lacks. It is not a structural check, so it runs on every
-   staged set, a commit that stages only a keep file included.
+   staged set, a commit that stages only a keep file included. Since
+   TOOLING 324 it also fails on a keep row no manifest row carries
+   (`N added, M uncarried`).
 3. Done (TOOLING 323): `topic-graph` is retired as the gate. `check` is
    strictly stronger: `missing` is a subset of `not-carried` plus
    `unreachable`, and `stray` is a subset of `undeclared`, which also
@@ -441,11 +443,13 @@ batch becomes an ordinary item that removes an accident.
    `linkmap/tests/test_linkmap.py#TopicGraphSubsumedTest` runs both checks
    on one fixture: a dropped carried link and a whole-word stray fail both,
    and a prefix stray fails `check` alone.
-   `linkmap/tests/test_linkmap.py#KeepFilesCarriedTest` holds every keep
-   row to a manifest row: each `topic-graph-keep.tsv` row has an `en-*` row
-   and each `topic-collisions-ok.tsv` row a `link` or `accident` row. On
-   2026-10-15 there were no gaps (1390 and 693 rows). `topic-graph` stays
-   as a diagnostic (`just topic-graph`).
+   The `keep-freeze` check (`scripts/keep_freeze.py`, TOOLING 324) holds
+   every keep row to a manifest row on every check run: each
+   `topic-graph-keep.tsv` row needs an `en-*` row and each
+   `topic-collisions-ok.tsv` row a `link` or `accident` row, with the same
+   topic and id, or it fails as `uncarried`. On 2026-10-15 there were no
+   gaps (1390 and 693 rows). `topic-graph` stays as a diagnostic
+   (`just topic-graph`).
 4. Delete the two keep files. The `scripts/keeps.py` table and README table
    rows go with them. Already done for this step (TOOLING 322):
    `topic_collisions.py` skips every match `links.tsv` declares (a `link`

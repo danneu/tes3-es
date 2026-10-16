@@ -67,12 +67,14 @@ Exceptions (TSV, `#` comments allowed), default topic-collisions-ok.tsv:
 One row per reviewed line the owner accepted; an id of "*" is a per-topic
 rule that accepts every line of that topic. The file is frozen (TOOLING
 321) and every row of it is also a links.tsv row; a missing file excuses
-nothing. It belongs to the
-`topic-graph` gate (DECISIONS 206), which reports a row that excuses
-nothing as stale; this review list only reads it to skip accepted lines and
-counts how many it skipped. It reports no stale rows of its own: a row the
-gate keeps can excuse a line this list never reaches (a missing or English-
-parity case), so "matched nothing here" is not "stale".
+nothing. No gate reads it now: `topic-graph`, which reported its stale
+rows (DECISIONS 206), is a diagnostic outside the check set (TOOLING 323),
+and `keep-freeze` (scripts/keep_freeze.py) only checks that no row is
+added and that every row is carried by links.tsv. This review list reads
+it only to skip accepted lines and counts how many it skipped. It reports
+no stale rows of its own: a row can excuse a line this list never reaches
+(a missing or English-parity case), so "matched nothing here" is not
+"stale".
 
 Exit code is always 0; the count is the report.
 """

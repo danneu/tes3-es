@@ -1,4 +1,5 @@
-"""keep_freeze.py: the two topic-graph exception files may lose rows, never gain one."""
+"""keep_freeze.py: the two topic-graph exception files may lose rows, never
+gain one, and every row they keep must stay carried by linkmap/links.tsv."""
 
 from __future__ import annotations
 
@@ -16,6 +17,12 @@ import keep_freeze  # noqa: E402
 
 KEEP_HEAD = '# topic_en\tid\tnote\n'
 OK_HEAD = '# topic_es\tid\tnote\n'
+MAP_HEAD = '# kind\tid\tdialogue\ttopic\tword\tnote\n'
+# One manifest row per keep row below: the `*` rule, the English drop and
+# the accepted accident.
+MAP_ROWS = ('en-accident\t*\t\tTalk\t\tnote\n'
+            'en-drop\t12\t\tduty\t\tnote\n'
+            'accident\t34\t\tlanza\tlanzado\t\n')
 
 
 def git(repo: Path, *args: str) -> str:
@@ -40,6 +47,9 @@ class KeepFreezeTests(unittest.TestCase):
         self.keep.write_text(KEEP_HEAD + 'Talk\t*\tnote\nduty\t12\tnote\n',
                              encoding='utf-8')
         self.ok.write_text(OK_HEAD + 'lanza\t34\tnote\n', encoding='utf-8')
+        self.manifest = self.repo / 'linkmap' / 'links.tsv'
+        self.manifest.parent.mkdir()
+        self.manifest.write_text(MAP_HEAD + MAP_ROWS, encoding='utf-8')
         git(self.repo, 'add', '.')
         git(self.repo, 'commit', '-q', '--no-verify', '-m', 'frozen')
         self.commit = git(self.repo, 'rev-parse', 'HEAD')
@@ -54,8 +64,8 @@ class KeepFreezeTests(unittest.TestCase):
     def test_the_frozen_files_pass(self) -> None:
         code, out = self.run_freeze()
         self.assertEqual(code, 0)
-        self.assertIn('keep-freeze: 0 added (topic-graph-keep.tsv 2 rows, '
-                      'topic-collisions-ok.tsv 1 rows; frozen at', out)
+        self.assertIn('keep-freeze: 0 added, 0 uncarried (topic-graph-keep.tsv '
+                      '2 rows, topic-collisions-ok.tsv 1 rows; frozen at', out)
 
     def test_an_added_row_fails_in_either_file(self) -> None:
         with self.ok.open('a', encoding='utf-8') as stream:
@@ -77,7 +87,27 @@ class KeepFreezeTests(unittest.TestCase):
         self.ok.unlink()
         code, out = self.run_freeze()
         self.assertEqual(code, 0, out)
-        self.assertIn('keep-freeze: 0 added', out)
+        self.assertIn('keep-freeze: 0 added, 0 uncarried', out)
+
+    def test_a_keep_row_whose_manifest_row_is_gone_is_uncarried(self) -> None:
+        # The ok row needs a link or accident row, the keep rows an en-* row
+        # with the same topic and id; the wrong kind does not carry it.
+        self.manifest.write_text(
+            MAP_HEAD + 'en-accident\t*\t\tTalk\t\tnote\n'
+            'link\t12\t\tduty\t\t\n', encoding='utf-8')
+        code, out = self.run_freeze()
+        self.assertEqual(code, 1)
+        self.assertIn('keep-freeze: uncarried topic-graph-keep.tsv:'
+                      '3 duty 12', out)
+        self.assertIn('keep-freeze: uncarried topic-collisions-ok.tsv:2 lanza 34', out)
+        self.assertIn('keep-freeze: 0 added, 2 uncarried', out)
+
+    def test_deleted_keep_files_need_no_manifest_rows(self) -> None:
+        self.keep.unlink()
+        self.ok.unlink()
+        self.manifest.write_text(MAP_HEAD, encoding='utf-8')
+        code, out = self.run_freeze()
+        self.assertEqual(code, 0, out)
 
     def test_an_unreadable_baseline_is_an_error(self) -> None:
         self.commit = '0' * 40
