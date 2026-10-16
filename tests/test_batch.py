@@ -11,6 +11,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import batch
+import ctx
 
 
 class BatchIdentityTests(unittest.TestCase):
@@ -218,6 +219,126 @@ class BatchIdentityTests(unittest.TestCase):
             self.assertEqual(result, 1, output)
             self.assertIn("only core batches", output)
             self.assertEqual(path.read_bytes(), before)
+
+
+class ContextBundleTests(unittest.TestCase):
+    """extract bundles ctx's dialogue sections; apply never reads them."""
+
+    setUp = BatchIdentityTests.setUp
+    write_records = BatchIdentityTests.write_records
+    write_alignment = BatchIdentityTests.write_alignment
+    run_batch = BatchIdentityTests.run_batch
+    apply = BatchIdentityTests.apply
+
+    QUEST_FILTER = {"filter_type": "Journal", "id": "MS_Quest", "function": "JournalType",
+                    "comparison": "GreaterEqual", "value": {"type": "Integer", "data": 10}}
+
+    def quest(self) -> None:
+        """A journal and a topic whose second line is filtered on it."""
+        self.write_records("10_quest.json", [
+            {"type": "Dialogue", "id": "MS_Quest", "dialogue_type": "Journal"},
+            {"type": "DialogueInfo", "id": "j10", "text": "Hablé con Fargoth.",
+             "data": {"dialogue_type": "Journal", "disposition": 10}},
+        ])
+        self.write_records("20_topic.json", [
+            {"type": "Dialogue", "id": "contrabando", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "a1", "text": "Primera línea.",
+             "speaker_id": "fargoth"},
+            {"type": "DialogueInfo", "id": "a2", "text": "Segunda línea.",
+             "speaker_id": "fargoth", "filters": [self.QUEST_FILTER],
+             "data": {"speaker_sex": "Male", "disposition": 30}},
+        ])
+        self.write_alignment([
+            ["DialogueInfo", "j10", "text", "I spoke with Fargoth.", "Hablé con Fargoth.",
+             "id", "MS_Quest"],
+            ["DialogueInfo", "a1", "text", "First line.", "Primera línea.", "id", "contrabando"],
+            ["DialogueInfo", "a2", "text", "Second line.", "Segunda línea.", "id", "contrabando"],
+        ])
+        self.report.write_text("type\tid\tfield\tcategory\tmatch\tsnippet\n"
+                               "DialogueInfo\ta2\ttext\tprose\t\t\n", encoding="utf-8")
+
+    def extract(self, *options: str) -> tuple[int, str]:
+        return self.run_batch("extract", self.report, self.output, self.source,
+                              "--aligned", self.aligned, "--lexicon", self.lexicon,
+                              "--skip", self.skip, *options)
+
+    def test_a_dialogue_item_carries_what_ctx_shows_and_its_journals_beside_it(self) -> None:
+        self.quest()
+        result, output = self.extract("--chunk", "1")
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertEqual(item["context"], {
+            "speaker": "fargoth  sex=Male disposition>=30",
+            "filters": ["journal 'MS_Quest' >= 10"],
+            "journals": ["MS_Quest"],
+            "neighbours": {"prev": {"id": "a1", "speaker": "fargoth",
+                                    "en": "First line.", "es": "Primera línea."}},
+        })
+        journals = {"MS_Quest": {"in_src": True, "entries": [
+            {"index": 10, "en": "I spoke with Fargoth.", "es": "Hablé con Fargoth."}]}}
+        self.assertEqual(json.loads((self.root / "batch.journals.json").read_text()), journals)
+        # Each chunk is self-contained: its own journals sit beside it.
+        chunk, = json.loads((self.root / "batch.000.json").read_text())
+        self.assertEqual(chunk, item)
+        self.assertEqual(json.loads((self.root / "batch.000.journals.json").read_text()),
+                         journals)
+
+    def test_the_bundle_is_ctx_s_own_dialogue_context(self) -> None:
+        """One definition: extract adds nothing ctx does not compute."""
+        self.quest()
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        tree = ctx.Src([str(self.source)])
+        rec = next(r for _p, r in ctx.load_src([str(self.source)]) if r.get("id") == "a2")
+        rows, digest = ctx.read_snapshot(self.aligned)
+        found = ctx.dialogue_context(rec, "a2", "contrabando", "Second line.", tree,
+                                     ctx.english_lookup(rows), str(self.aligned), digest)
+        self.assertEqual(found.pop("topic"), "contrabando (Topic)")
+        found["journals"] = [one["name"] for one in found["journals"]]
+        self.assertEqual(item["context"], found)
+
+    def test_a_book_gets_no_context_and_no_journals_file(self) -> None:
+        self.write_records("30_book.json", [
+            {"type": "Book", "id": "bk_a", "name": "Un libro", "text": "Texto del libro."}])
+        self.write_alignment([["Book", "bk_a", "text", "Book text.", "Texto del libro.", "id", ""]])
+        self.report.write_text("type\tid\tfield\tcategory\tmatch\tsnippet\n"
+                               "Book\tbk_a\ttext\tprose\t\t\n", encoding="utf-8")
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertNotIn("context", item)
+        self.assertFalse((self.root / "batch.journals.json").exists())
+
+    def test_no_context_leaves_the_item_as_before_and_removes_a_stale_journals_file(self) -> None:
+        self.quest()
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        self.assertTrue((self.root / "batch.journals.json").exists())
+        result, output = self.extract("--no-context")
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertNotIn("context", item)
+        self.assertFalse((self.root / "batch.journals.json").exists())
+
+    def test_apply_reads_the_same_item_alike_with_or_without_context(self) -> None:
+        self.quest()
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertIn("context", item)
+        bare = {k: v for k, v in item.items() if k != "context"}
+        topic = self.source / "20_topic.json"
+        before = topic.read_bytes()
+        runs = [self.apply([{**shape, "es_new": "Segunda línea, nueva."}], "--dry-run")
+                for shape in (item, bare)]
+        self.assertEqual(runs[0], runs[1])
+        self.assertEqual(runs[0][0], 0, runs[0][1])
+        self.assertEqual(topic.read_bytes(), before)
+        result, output = self.apply([{**item, "es_new": "Segunda línea, nueva."}])
+        self.assertEqual(result, 0, output)
+        self.assertEqual([r.get("text") for r in json.loads(topic.read_text())][1:],
+                         ["Primera línea.", "Segunda línea, nueva."])
 
 
 class TopicLinkCheckTests(unittest.TestCase):

@@ -34,3 +34,11 @@ the owner").
    Persuasion line (its declared rows in `linkmap/links.tsv`, the same
    object `batch-extract` gives it), and `protect`: the cell names, plus the
    topic ids for any other text, which a rewrite must keep verbatim".
+7. TOOLING 327: after item 3's paragraph (the one that starts
+   "`batch-extract` turns a variety-style report"), add:
+
+> Each DialogueInfo item also carries `context`, what `just ctx` shows beyond those fields: the speaker line, the decoded filters, the result script, the previous and next line of the topic, candidate English lines when the English is missing, and the names of the journals the filters name. Each named journal is written once, whole, to `<batch>.journals.json` beside the batch file and each chunk. Books get no `context`, since their text is already whole. `--no-context` leaves it out, and `batch-apply` never reads it.
+
+   In the workflow paragraph, after "against a brief (`scratch/*-brief.md`)",
+   add "reading each item's `context` and journals file instead of running
+   `just ctx`".

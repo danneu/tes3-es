@@ -35,12 +35,14 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       `linkmap check` uses (TOOLING 325). What TR needs beyond that is not
       assessed. The earlier advisory diagnostic (`just missing-topic-links`,
       TOOLING 113 to 124) was removed.
-- [ ] **Bundle `just ctx` output into each batch file.** Writers and verifiers
+- [x] **Bundle `just ctx` output into each batch file.** Writers and verifiers
       get the English, speaker, filters, quest journal, neighbours,
       identical-English twins and the ids to keep verbatim without running
       anything; the same format serves any mod. Removes the separate context
       lookup each writer and verifier has to make by hand.
-      Status: not started.
+      Status: done (STATUS A174, TOOLING 327 drafted): each DialogueInfo
+      item carries `context`, the journals sit once in
+      `<batch>.journals.json`, and books need none.
 
 Not planned: an Obsidian-style wiki (the knowledge is structured and should
 be queryable by scripts; generate a browsable view from the store if wanted),

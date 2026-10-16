@@ -49,6 +49,11 @@ rebuilt whenever aligned.tsv changes.
 
 Reads src/ directly, so it always shows what is on disk; the English comes
 from aligned.tsv, which `just align` writes.
+
+The speaker, topic, filters, script, journal, neighbours and candidates
+sections are computed by `dialogue_context` and printed from it;
+`batch.py extract` bundles the same data into each DialogueInfo item's
+`context` (TOOLING 327).
 """
 
 import argparse
@@ -58,7 +63,7 @@ import io
 import json
 import os
 import sys
-from typing import Any, NamedTuple, Protocol
+from typing import Any, NamedTuple, Protocol, TypedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
@@ -195,44 +200,60 @@ def digest(text):
 # --- src ------------------------------------------------------------------
 
 class Src:
-    """One pass over src/: the protect vocabulary and the dialogue tree."""
+    """The protect vocabulary and the dialogue tree, fed one record at a time.
 
-    def __init__(self, dirs, want):
+    `add` takes the records in align.py's reading order (`load_src`), so a
+    caller that already walks src/ (batch.py extract) feeds the same pass.
+    `want` is the (type, lowercased id) whose copies `hits` collects; None
+    collects nothing.
+    """
+
+    def __init__(self, dirs: list[str] | None = None,
+                 want: tuple[str | None, str] | None = None) -> None:
         self.vocab = protect.Vocabulary()
-        self.infos = []                  # compact dicts, in file order
-        self.by_id = {}                  # entry id -> [index into infos]
-        self.by_topic = {}               # topic id (lower) -> [index]
-        self.hits = []                   # (path, topic, record) for the key
-        want_type, want_id = want
-        path = topic = ttype = None
-        for p, rec in load_src(dirs):
-            if p != path:
-                path, topic, ttype = p, None, None
-            self.vocab.add(rec)
-            rtype = rec.get("type")
-            if rtype == "Dialogue":
-                topic, ttype = rec.get("id"), rec.get("dialogue_type")
-            elif rtype == "DialogueInfo" and not align.deleted(rec):
-                rid = str(rec.get("id") or "")
-                i = len(self.infos)
-                self.infos.append({
-                    "id": rid, "path": p, "topic": topic, "topic_type": ttype,
-                    "speaker": rec.get("speaker_id") or "",
-                    "text": rec.get("text") or "",
-                    "index": (rec.get("data") or {}).get("disposition"),
-                })
-                self.by_id.setdefault(rid.lower(), []).append(i)
-                if topic:
-                    self.by_topic.setdefault(topic.lower(), []).append(i)
-            rid = str(rec.get("id") or rec.get("effect_id")
-                      or rec.get("skill_id") or "")
-            if rid.lower() == want_id and (want_type is None
-                                           or str(rtype).lower() == want_type):
-                self.hits.append((p, topic, rec))
+        self.infos: list[dict[str, Any]] = []     # compact dicts, in file order
+        self.by_id: dict[str, list[int]] = {}     # entry id -> [index into infos]
+        self.by_topic: dict[str, list[int]] = {}  # topic id (lower) -> [index]
+        self.hits: list[SourceCopy] = []          # (path, topic, record) for want
+        self.want = want
+        self._path: str | None = None
+        self._topic: str | None = None
+        self._ttype: str | None = None
+        for p, rec in load_src(dirs or []):
+            self.add(p, rec)
 
-    def neighbours(self, i):
+    def add(self, p: str, rec: dict[str, Any]) -> None:
+        if p != self._path:
+            self._path, self._topic, self._ttype = p, None, None
+        self.vocab.add(rec)
+        rtype = rec.get("type")
+        if rtype == "Dialogue":
+            self._topic, self._ttype = rec.get("id"), rec.get("dialogue_type")
+        elif rtype == "DialogueInfo" and not align.deleted(rec):
+            rid = str(rec.get("id") or "")
+            i = len(self.infos)
+            self.infos.append({
+                "id": rid, "path": p, "topic": self._topic,
+                "topic_type": self._ttype,
+                "speaker": rec.get("speaker_id") or "",
+                "text": rec.get("text") or "",
+                "index": (rec.get("data") or {}).get("disposition"),
+            })
+            self.by_id.setdefault(rid.lower(), []).append(i)
+            if self._topic:
+                self.by_topic.setdefault(self._topic.lower(), []).append(i)
+        if self.want is None:
+            return
+        want_type, want_id = self.want
+        rid = str(rec.get("id") or rec.get("effect_id")
+                  or rec.get("skill_id") or "")
+        if rid.lower() == want_id and (want_type is None
+                                       or str(rtype).lower() == want_type):
+            self.hits.append((p, self._topic, rec))
+
+    def neighbours(self, i: int) -> list[dict[str, Any] | None]:
         """(previous, next) entry in the same topic, or None."""
-        out = []
+        out: list[dict[str, Any] | None] = []
         for step in (-1, 1):
             j = i + step
             if 0 <= j < len(self.infos) \
@@ -383,6 +404,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.exit("ctx: no plugin directories under src/")
 
     rows, args.aligned_sha256 = read_snapshot(args.aligned)
+    args.en_of = english_lookup(rows)
     args.links = Links(args.map, dirs, args.aligned)
     src = Src(dirs, (want_type, want_id.lower()))
     if not src.hits:
@@ -459,9 +481,60 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
     print()
 
 
-def dialogue_sections(rec: dict[str, Any], rid: str, topic: str | None, en_text: str,
-                      rows: list[ContextRow], src: Src, args: argparse.Namespace,
-                      source: str | None = None) -> None:
+class Neighbour(TypedDict):
+    id: str
+    speaker: str
+    en: str          # snippets, as ctx prints them
+    es: str
+
+
+class JournalEntry(TypedDict, total=False):
+    index: int | None    # None when the entry has no index
+    file: str            # only where two copies of an index disagree
+    en: str
+    es: str
+
+
+class Journal(TypedDict):
+    name: str
+    in_src: bool
+    entries: list[JournalEntry]
+
+
+class CandidateLine(TypedDict):
+    id: str
+    speaker: str
+    layer: str
+    en_sources: list[str]
+    en: str          # a snippet
+
+
+class Candidates(TypedDict):
+    count: int                  # how many lines the topic leaves unclaimed
+    lines: list[CandidateLine]  # the first CANDIDATES_SHOWN of them
+    file: str                   # the sidecar holding them all
+
+
+class DialogueContext(TypedDict, total=False):
+    """What ctx shows about a DialogueInfo beyond its text and twins.
+
+    `report` prints it; batch.py extract bundles it into an item's
+    `context`. Keys with nothing to say are left out, except `speaker`.
+    """
+    speaker: str
+    topic: str
+    filters: list[str]
+    script: str
+    journals: list[Journal]
+    neighbours: dict[str, Neighbour]   # "prev" and "next"
+    candidates: Candidates
+
+
+CANDIDATES_SHOWN = 12
+
+
+def speaker_line(rec: dict[str, Any]) -> str:
+    """The speaker id and every speaker condition the entry sets."""
     bits = [f"{k}={rec[s]!r}" for k, s in
             (("race", "speaker_race"), ("class", "speaker_class"),
              ("faction", "speaker_faction"), ("cell", "speaker_cell"),
@@ -477,50 +550,105 @@ def dialogue_sections(rec: dict[str, Any], rid: str, topic: str | None, en_text:
         bits.append(f"index={data['disposition']}"
                     if data.get("dialogue_type") == "Journal"
                     else f"disposition>={data['disposition']}")
-    print("speaker: " + (rec.get("speaker_id") or "(anyone)")
-          + ("  " + " ".join(bits) if bits else ""))
+    return (rec.get("speaker_id") or "(anyone)") + ("  " + " ".join(bits) if bits else "")
 
+
+def entry_index(src: Src, rid: str, topic: str | None,
+                source: str | None = None) -> int | None:
+    """The entry's place in `src.infos`, or None when src does not hold it.
+
+    The entry can sit in several plugins; the copy with the most neighbours
+    is the plugin that carries the whole topic, and it is the one shown.
+    """
     here = [i for i in src.by_id.get(rid.lower(), [])
             if (not topic or src.infos[i]["topic"] == topic)
             and (not source or src.infos[i]["path"] == source)]
-    # The entry can sit in several plugins; show the copy with the most
-    # neighbours, which is the plugin that carries the whole topic.
     here.sort(key=lambda i: -sum(1 for n in src.neighbours(i) if n))
-    info = src.infos[here[0]] if here else None
+    return here[0] if here else None
+
+
+def dialogue_context(rec: dict[str, Any], rid: str, topic: str | None, en_text: str,
+                     src: Src, en_of: EnglishLookup, tsv: str,
+                     tsv_sha256: str | None = None,
+                     source: str | None = None) -> DialogueContext:
+    """Speaker, topic, filters, script, journals, neighbours and candidates."""
+    out: DialogueContext = {"speaker": speaker_line(rec)}
+    at = entry_index(src, rid, topic, source)
+    info = src.infos[at] if at is not None else None
     if info and info["topic"]:
-        print(f"topic: {info['topic']} ({info['topic_type']})")
+        out["topic"] = f"{info['topic']} ({info['topic_type']})"
 
     filters = rec.get("filters") or []
     if filters:
-        print("filters:")
-        for flt in filters:
-            print(f"  {filter_line(flt)}")
+        out["filters"] = [filter_line(flt) for flt in filters]
     if (rec.get("script_text") or "").strip():
-        print("script: " + " ; ".join(rec["script_text"].split("\n")))
+        out["script"] = " ; ".join(rec["script_text"].split("\n"))
 
-    en_of = english_lookup(rows)
-    for flt in filters:
-        if isinstance(flt, dict) and flt.get("filter_type") == "Journal":
-            journal(flt.get("id") or "", src, en_of)
+    journals = [journal_of(flt.get("id") or "", src, en_of) for flt in filters
+                if isinstance(flt, dict) and flt.get("filter_type") == "Journal"]
+    if journals:
+        out["journals"] = journals
 
-    if info:
-        prev, nxt = src.neighbours(here[0])
-        if prev or nxt:
-            print("neighbours:")
-            for label, other in (("prev", prev), ("next", nxt)):
-                if not other:
-                    continue
-                print(f"  {label} {other['id']} "
-                      f"({other['speaker'] or 'anyone'})")
-                print(f"    en: {snippet(en_of(other['id'], other['topic'], other['path']))}")
-                print(f"    es: {snippet(other['text'])}")
+    if at is not None:
+        near: dict[str, Neighbour] = {}
+        for label, other in zip(("prev", "next"), src.neighbours(at)):
+            if other:
+                near[label] = {
+                    "id": other["id"], "speaker": other["speaker"] or "anyone",
+                    "en": snippet(en_of(other["id"], other["topic"], other["path"])),
+                    "es": snippet(other["text"])}
+        if near:
+            out["neighbours"] = near
 
     if info and not en_text.strip():
-        candidates(info, args.aligned, args.aligned_sha256)
+        found = candidates_of(info, tsv, tsv_sha256)
+        if found:
+            out["candidates"] = {
+                "count": len(found),
+                "lines": [{"id": c.id, "speaker": c.speaker or "anyone",
+                           "layer": c.layer, "en_sources": c.en_sources,
+                           "en": snippet(c.english, 240)}
+                          for c in found[:CANDIDATES_SHOWN]],
+                "file": short(align.candidates_path(tsv))}
+    return out
 
+
+def dialogue_sections(rec: dict[str, Any], rid: str, topic: str | None, en_text: str,
+                      rows: list[ContextRow], src: Src, args: argparse.Namespace,
+                      source: str | None = None) -> None:
+    found = dialogue_context(rec, rid, topic, en_text, src, args.en_of,
+                             args.aligned, args.aligned_sha256, source)
+    show_dialogue(found)
     if args.twins:
-        show_twins(rid, en_text, info["text"] if info else "",
-                   rows, src, args.aligned, topic, source)
+        at = entry_index(src, rid, topic, source)
+        mine = src.infos[at]["text"] if at is not None else ""
+        show_twins(rid, en_text, mine, rows, src, args.aligned, topic, source)
+
+
+def show_dialogue(found: DialogueContext) -> None:
+    print("speaker: " + found["speaker"])
+    if "topic" in found:
+        print(f"topic: {found['topic']}")
+    if "filters" in found:
+        print("filters:")
+        for line in found["filters"]:
+            print(f"  {line}")
+    if "script" in found:
+        print("script: " + found["script"])
+    for one in found.get("journals", []):
+        show_journal(one)
+    near = found.get("neighbours", {})
+    if near:
+        print("neighbours:")
+        for label in ("prev", "next"):
+            other = near.get(label)
+            if not other:
+                continue
+            print(f"  {label} {other['id']} ({other['speaker']})")
+            print(f"    en: {other['en']}")
+            print(f"    es: {other['es']}")
+    if "candidates" in found:
+        show_candidates(found["candidates"])
 
 
 def read_candidates(tsv: str, expected_sha256: str | None = None) -> dict[str, list[Candidate]]:
@@ -582,7 +710,8 @@ def english_lookup(rows: list[ContextRow]) -> EnglishLookup:
     return look
 
 
-def candidates(info: dict[str, Any], tsv: str, expected_sha256: str | None = None) -> None:
+def candidates_of(info: dict[str, Any], tsv: str,
+                  expected_sha256: str | None = None) -> list[Candidate]:
     """When no English matched, the English lines a reviewer can pick from.
 
     align.py cannot always pair a regenerated id with its English (see the
@@ -593,27 +722,40 @@ def candidates(info: dict[str, Any], tsv: str, expected_sha256: str | None = Non
     topic = (info["topic"] or "").lower()
     rows = read_candidates(tsv, expected_sha256).get(topic, [])
     mine = [r for r in rows if r[1].lower() == info["speaker"].lower()]
-    rows = mine or rows
-    if not rows:
+    return mine or rows
+
+
+def candidates(info: dict[str, Any], tsv: str, expected_sha256: str | None = None) -> None:
+    """Print the candidates section for an entry with no English."""
+    found = candidates_of(info, tsv, expected_sha256)
+    if not found:
         return
-    print(f"candidates: {len(rows)} English lines of this topic that no "
+    show_candidates({
+        "count": len(found),
+        "lines": [{"id": c.id, "speaker": c.speaker or "anyone",
+                   "layer": c.layer, "en_sources": c.en_sources,
+                   "en": snippet(c.english, 240)}
+                  for c in found[:CANDIDATES_SHOWN]],
+        "file": short(align.candidates_path(tsv))})
+
+
+def show_candidates(found: Candidates) -> None:
+    print(f"candidates: {found['count']} English lines of this topic that no "
           "Spanish entry claimed")
-    for candidate in rows[:12]:
-        print(f"  {candidate.id} ({candidate.speaker or 'anyone'})"
-              f" layer: {candidate.layer}")
-        if candidate.en_sources:
-            print("    en sources: " + ", ".join(candidate.en_sources))
-        print(f"    en: {snippet(candidate.english, 240)}")
-    if len(rows) > 12:
-        print(f"  ... and {len(rows) - 12} more in "
-              f"{short(align.candidates_path(tsv))}")
+    for line in found["lines"]:
+        print(f"  {line['id']} ({line['speaker']})"
+              f" layer: {line['layer']}")
+        if line["en_sources"]:
+            print("    en sources: " + ", ".join(line["en_sources"]))
+        print(f"    en: {line['en']}")
+    if found["count"] > len(found["lines"]):
+        print(f"  ... and {found['count'] - len(found['lines'])} more in "
+              f"{found['file']}")
 
 
-def journal(name: str, src: Src,
-            en_of: EnglishLookup) -> None:
+def journal_of(name: str, src: Src, en_of: EnglishLookup) -> Journal:
     """The whole of one journal topic, so the quest situation is visible."""
     entries = src.by_topic.get(name.lower(), [])
-    print(f"journal: {name}" + ("" if entries else "  (not in src)"))
     # A journal can live in more than one plugin. Merge the copies by index,
     # and name the file only where two copies of an index disagree.
     by_index: dict[int, dict[tuple[str, str], list[str]]] = {}
@@ -623,12 +765,30 @@ def journal(name: str, src: Src,
         variants = by_index.setdefault(idx, {})
         variants.setdefault((en_of(e["id"], e["topic"], e["path"]), e["text"]),
                             []).append(e["path"])
+    out: list[JournalEntry] = []
     for idx in sorted(by_index):
         for (en, es), paths in by_index[idx].items():
-            print(f"  {idx if idx >= 0 else '?'}"
-                  + (f"  ({short(paths[0])})" if len(by_index[idx]) > 1 else ""))
-            print(f"    en: {en}")
-            print(f"    es: {es}")
+            entry: JournalEntry = {"index": idx if idx >= 0 else None}
+            if len(by_index[idx]) > 1:
+                entry["file"] = short(paths[0])
+            entry["en"] = en
+            entry["es"] = es
+            out.append(entry)
+    return {"name": name, "in_src": bool(entries), "entries": out}
+
+
+def journal(name: str, src: Src, en_of: EnglishLookup) -> None:
+    show_journal(journal_of(name, src, en_of))
+
+
+def show_journal(found: Journal) -> None:
+    print(f"journal: {found['name']}" + ("" if found["in_src"] else "  (not in src)"))
+    for entry in found["entries"]:
+        idx = entry["index"]
+        print(f"  {idx if idx is not None else '?'}"
+              + (f"  ({entry['file']})" if "file" in entry else ""))
+        print(f"    en: {entry['en']}")
+        print(f"    es: {entry['es']}")
 
 
 def show_twins(rid: str, en: str, mine: str, rows: list[ContextRow], src: Src | None,

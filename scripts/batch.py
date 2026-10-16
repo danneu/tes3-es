@@ -5,6 +5,7 @@ Usage:
     batch.py extract <report.tsv> <out.json> <src_dir>...
              [--types Type,Type] [--limit N] [--chunk N] [--ids ids.txt]
              [--aligned tmp/aligned.tsv] [--lexicon <tsv>] [--skip <ids.txt>]
+             [--no-context]
 
         <report.tsv> is what `just variety` writes (type, id, field, category,
         match, snippet). Hits are grouped by (type, id, field) and written as
@@ -43,6 +44,18 @@ Usage:
         the other DialogueInfo entries whose English is the very same, with
         their current Spanish, so the same line does not drift apart in two
         places; both are empty lists when there is nothing to say.
+
+        A DialogueInfo item also carries "context": what `scripts/ctx.py`
+        shows about the line beyond the fields above, computed by its
+        `dialogue_context` -- the speaker line, the readable filters, the
+        result script, the neighbouring lines, the candidate English lines
+        when "en" is empty, and the names of the journals the filters name.
+        ctx's topic line is left out, since "meta" has it. Each named journal
+        is written once, by name, to the sidecar <out stem>.journals.json
+        beside the batch file (and beside each chunk), only when an item
+        names one. A Book or any other record gets no "context": ctx shows
+        it nothing the item lacks. --no-context leaves it out. `apply` never
+        reads it (TOOLING 327).
 
         "meta" carries what a
         translator needs to judge register: for DialogueInfo the speaker,
@@ -139,6 +152,7 @@ from typing import Any, TypeAlias, TypedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
+import ctx  # noqa: E402
 import keep_freeze  # noqa: E402
 import keeps  # noqa: E402
 import protect  # noqa: E402
@@ -477,6 +491,15 @@ def meta_for(rec, topic, topic_type, copies):
     return meta
 
 
+def bundle(found: ctx.DialogueContext) -> dict[str, Any]:
+    """The part of ctx's dialogue sections an item does not already hold.
+
+    `meta` carries the topic and its dialogue_type, so ctx's `topic` line is
+    left out; everything else is kept as ctx computes it (TOOLING 327).
+    """
+    return {k: v for k, v in found.items() if k != "topic"}
+
+
 def extract(args: argparse.Namespace) -> int:
     groups = read_report(args.report)
     skip = variety.read_skip(args.skip if args.skip else variety.DEF_SKIP)
@@ -498,12 +521,17 @@ def extract(args: argparse.Namespace) -> int:
     found: collections.OrderedDict[
         tuple[str, str, str], list[dict[str, Any]]
     ] = collections.OrderedDict()
+    paths: dict[tuple[str, str, str], list[str]] = {}   # file of each copy
     topics = {}                        # full key -> (topic id, topic type)
-    vocab = protect.Vocabulary()       # what a rewrite must keep verbatim
+    # ctx's view of src/, fed by this same pass: the protect vocabulary
+    # (what a rewrite must keep verbatim) and the dialogue tree `context`
+    # is read from.
+    tree = ctx.Src()
+    vocab = tree.vocab
     said: dict[DialogueIdentity, list[str]] = {}
     topic_type = None
     for path, topic_id, rec in load_src(args.src_dirs):
-        vocab.add(rec)
+        tree.add(path, rec)
         if rec.get("type") == "Dialogue":
             topic_type = rec.get("dialogue_type")
         elif rec.get("type") == "DialogueInfo":
@@ -518,13 +546,18 @@ def extract(args: argparse.Namespace) -> int:
             continue
         if key not in found:
             found[key] = []
+            paths[key] = []
             topics[key] = (topic_id, topic_type)
         found[key].append(rec)
+        paths[key].append(path)
 
     # Built on the first spoken line: the manifest and the Spanish lines'
     # speaker-sex siblings, so the item shows the rows `apply` holds it to.
     spoken: linkmap.Spoken | None = None
     manifest: linkmap.Manifest | None = None
+    # ctx's English (every layer, by topic and file) for the neighbours and
+    # journals `context` shows, read only when an item needs it.
+    ctx_rows: tuple[ctx.EnglishLookup, str] | None = None
 
     out, missing = [], []
     for key, recs in found.items():
@@ -547,7 +580,8 @@ def extract(args: argparse.Namespace) -> int:
                        if t is not None
                        and all(m in t for _, m in pairs)),
                       next(t for t in texts if t is not None))
-            rec = recs[texts.index(es)]
+            shown = texts.index(es)
+            rec = recs[shown]
             meta = meta_for(rec, *topics[key], len(recs))
             meta.update(layer="core", scope="core")
             if len({t for t in texts if t is not None}) > 1:
@@ -581,6 +615,14 @@ def extract(args: argparse.Namespace) -> int:
                     manifest, str(rec.get("id", rid)), str(topics[key][0] or "")))
             if unprotect:
                 item["unprotect"] = unprotect
+            if args.context and rtype == "DialogueInfo":
+                if ctx_rows is None:
+                    rows, digest = ctx.read_snapshot(args.aligned)
+                    ctx_rows = (ctx.english_lookup(rows), digest)
+                item["context"] = bundle(ctx.dialogue_context(
+                    rec, str(rec.get("id", rid)), topics[key][0], en, tree,
+                    ctx_rows[0], args.aligned, ctx_rows[1],
+                    paths[key][shown]))
             out.append(item)
 
     for key in set(by_record) - {k[:2] for k in found}:
@@ -588,13 +630,13 @@ def extract(args: argparse.Namespace) -> int:
 
     if args.limit is not None:
         out = out[:args.limit]
-    write_json(args.out, out)
+    write_batch(args.out, out)
 
     chunks = 0
     if args.chunk:
         stem = args.out[:-5] if args.out.endswith(".json") else args.out
         for i in range(0, len(out), args.chunk):
-            write_json(f"{stem}.{chunks:03d}.json", out[i:i + args.chunk])
+            write_batch(f"{stem}.{chunks:03d}.json", out[i:i + args.chunk])
             chunks += 1
 
     by_type = collections.Counter(g["type"] for g in out)
@@ -613,6 +655,42 @@ def extract(args: argparse.Namespace) -> int:
         for m in missing[:10]:
             print(f"    {m}", file=sys.stderr)
     return 0
+
+
+def journals_path(path: str) -> str:
+    """The sidecar holding the journals a batch file's items name."""
+    stem = path[:-5] if path.endswith(".json") else path
+    return f"{stem}.journals.json"
+
+
+def write_batch(path: str, items: Sequence[Mapping[str, Any]]) -> None:
+    """Write a batch file, and its journals once in the sidecar beside it.
+
+    Lines of one quest name the same journals, so an item's
+    `context.journals` keeps only their names and `journals_path` holds
+    each journal once, by name (TOOLING 327). A stale sidecar from an
+    earlier extract to the same path is removed when no item names one.
+    """
+    journals: dict[str, dict[str, Any]] = {}
+    slim: list[Mapping[str, Any]] = []
+    for item in items:
+        found = item.get("context") or {}
+        if "journals" not in found:
+            slim.append(item)
+            continue
+        names: list[str] = []
+        for one in found["journals"]:
+            journals.setdefault(one["name"], {"in_src": one["in_src"],
+                                              "entries": one["entries"]})
+            if one["name"] not in names:
+                names.append(one["name"])
+        slim.append({**item, "context": {**found, "journals": names}})
+    write_json(path, slim)
+    side = journals_path(path)
+    if journals:
+        write_json(side, journals)
+    elif os.path.exists(side):
+        os.remove(side)
 
 
 def write_json(path, data):
@@ -1001,6 +1079,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     e.add_argument("--types", help="comma separated record types to keep")
     e.add_argument("--limit", type=int, help="cap the number of groups")
     e.add_argument("--chunk", type=int, help="also write chunks of N groups")
+    e.add_argument("--no-context", dest="context", action="store_false",
+                   help="leave out each DialogueInfo item's `context`")
     e.add_argument("--ids", help="file of Type:id lines to keep")
     e.add_argument("--aligned", default=DEF_ALIGNED,
                    help=f"English/Spanish table (default {DEF_ALIGNED})")

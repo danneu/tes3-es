@@ -64,7 +64,11 @@ are never edited by a script.
   neighbouring lines, the entries with identical English, the cell names the
   Spanish must keep verbatim, and, for a Topic, Greeting or Persuasion line,
   its declared links in `linkmap/links.tsv` (other texts list their topic
-  ids to keep instead).
+  ids to keep instead). A batch item from `just batch-extract` already
+  carries all of it: a DialogueInfo item's `context` holds the speaker,
+  filters, script, neighbours and journal names, and the journals sit
+  whole in the `.journals.json` file beside the batch (TOOLING 327). Run
+  `just ctx` on a batch item only for what that leaves out.
 - For a title or disputed word sense, follow GUIDELINES.md "Context before
   interpretation": `just ctx` is a starting point, not proof of full context.
   Read the complete relevant quest or book before recommending a rendering;
