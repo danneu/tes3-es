@@ -764,6 +764,15 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
 Editor calls made while the owner was away, open to veto (each reversible
 with a new entry):
 
+- DECISIONS 337, the largest edit to protected text in this stretch: the
+  36 Lessons were read again sentence by sentence against the English and
+  about 300 meaning errors were fixed by hand in 41 keep-listed records
+  (reversals, wrong subjects, false friends, misread idioms), with one
+  word per image across the series ("Rostro de Agua", "el simulacro",
+  "tablilla"). The evidence is tracked: scratch/20261016-lessons-review-*.md,
+  scratch/20261016-lessons-rulings.md, scratch/20261016-d337-notes.md.
+  Sermon 15's Vivec now uses tú to the Hortator (158(1)), and its
+  variety-keep row goes stale: removing it is the owner's call.
 - DECISIONS 317 supersedes 76(3): "Lady Barenziah" and "Lady Almalexia"
   replace "la señora X". 76(3) had declined entry 46's "Lady" licence on
   purpose, so this reverses a considered ruling, not a slip.

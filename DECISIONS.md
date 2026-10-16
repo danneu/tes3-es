@@ -4754,3 +4754,66 @@ plano" for "the edge of the map"), so the 36 Lessons get a full meaning
 review of their own rather than spot fixes here. The airship Choice
 buttons that kept "supervivientes" follow E10's "sobrevivientes", the
 LatAm form, so the three buttons read alike.
+
+## 337. The 36 Lessons read again for meaning: about 300 errors fixed by hand (2026-10-16)
+
+Context: entry 336's screens found errors in four sermons, and sermon 17
+then showed errors no length or negation screen can see ("intentó
+atacarles" for "attempted to attach them", "el libro comodín" for "the
+pillow book", "el borde del plano" for "the edge of the map"). Run P01
+(entries 312-314) had reviewed the sermons for register and the riddles,
+not sentence by sentence for sense. Three Opus reviewers each read twelve
+sermons against the English, sentence by sentence, under one brief: flag
+meaning only, and leave the deliberate obscurity of the series alone
+(entry 158). They found 87, 94 and 134 items (scratch/
+20261016-lessons-review-01-12.md, -13-24.md, -25-36.md). The editor then
+wrote one ruling table for the items that cross sets
+(scratch/20261016-lessons-rulings.md), and three appliers worked one after
+another, because all 36 records share one file, re-checking each item
+against the English before editing it by hand. Their notes are in
+scratch/20261016-d337-notes.md.
+
+Decision: (1) The errors are fixed. They were reversals ("somos los únicos
+aspirantes" where the Dwemer are merely aspirants; Vivec asking the
+Hortator for counsel; the emperor riding under the bull), wrong subjects
+and genders (Molag Bal "hermosa", Ayem "acompañado"), false friends
+("logísticos" for logicians, "librerías", "garantizada" for granted,
+"atestada", "mística" for mythic), misread idioms and words ("unto" as
+inside, "word" as world, "star-wise" as wisdom, "of all places" as
+everywhere, "a thousand arms" as a hundred), and dropped or invented
+clauses. (2) One word for one image across the series: "Rostro de Agua"
+for Water Face (it said "Forma de Agua" in five places); "el simulacro"
+for the simulacrum (sermons 3 and 5 said "copia" and "la imagen");
+"tablilla" for the shingle in sermons 10 and 15; "andahuesos" for the
+Bonewalker (entry 161); "Esquina de Dagon" beside the "Cuatro Esquinas";
+"by which I mean" with "me refiero a", never "denoto", "sugiero" or "por
+lo que entiendo"; and a sermon that repeats another's English takes its
+wording (sermon 34's prayer from sermon 3, sermon 11's opening from 13 and
+15). (3) Address follows entry 158(1) where a line broke it: sermon 15's
+Vivec speaks to the Hortator alone, so tú, not vosotros; sermon 8's
+"Boethiah-que-eres-tú" (Vivec to Ayem, equals) and Nerevar's vos to Ayem;
+sermon 16's Nerevar keeps vos to Vivec throughout; sermon 11's lone tú
+joins the vosotros around it. (4) On the way: leísmo ("lo encontró", "Lo
+rodearon para atraparlo"), the peninsular "Se enfadó", "dwemer" in lower
+case for "Dwemeriano(s)", and the typos the reviews listed.
+
+Rejected: "INTERMITENTE TIENE ESPERANZAS SUFICIENTES" stays, as entry 336
+kept it; "hendirse" for "cleave unto" and "Kagrenac el Canalla" stay;
+"compromiso" stays in sermons 13 and 32, where the compromise is one
+cosmological pact, not the bargaining entry 313(10) renders "concesiones";
+the coinage "hiperoculares" gave way to a plain wording.
+
+Consequences: 41 records in src/Espanol - Morrowind/28_Book.json, all
+keep-listed and all edited by hand with the editor (commits 19cc1ea,
+efa76a79, f64cd6ba and d1f0b23b). spell-allow.txt gains seven
+real verb forms and "equiparación". The river.legacy term drops its
+exception for sermon 25, which now says "río". Sermon 15 has no vosotros left,
+so its `variety-keep.txt` row no longer excuses anything; it stays, since only
+the owner removes a row, and the variety stale baseline in ratchet.tsv
+follows the count. The review, ruling and notes files are tracked with
+this entry so the evidence can be checked. Open, for a later reader: the
+"lessons of ruling kings" frame is tú to the Hortator in sermons 13 and 15
+but vosotros in sermon 11, whose "Pronto seréis el abuelo" has a singular
+noun; whether lesson 1 should match lessons 2 and 3 is left as it is.
+
+Status: applied.
