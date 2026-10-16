@@ -42,3 +42,14 @@ the owner").
    In the workflow paragraph, after "against a brief (`scratch/*-brief.md`)",
    add "reading each item's `context` and journals file instead of running
    `just ctx`".
+9. TOOLING 328: in the `lint` paragraph, replace "Matching is whole-word,
+   case- and accent-folded, and only a term's listed forms are enforced:
+   contextual qualifications stay human-only and overlapping concepts
+   produce explicit non-enforcement rather than a guess (TODO item 2 owns
+   that)." with:
+
+> Matching is whole-word, case- and accent-folded, and only a term's listed forms are enforced; overlapping concepts produce explicit non-enforcement rather than a guess. A term may name the English senses it does not cover: `matching.excluded_english` lists regexes, case-sensitive unless they say `(?i)`, whose matches are blanked before the term's forms match, and `matching.names_only` enforces the term in name fields only. Neither applies to a name field, and a rule that excuses nothing is reported stale like an exception (TOOLING 328). Prefer a rule to a run of record exceptions when one English phrase or spelling names the other sense.
+
+   In the exception-file paragraph, after "plus the `exceptions` arrays
+   inside `terms/<layer>/collection.json` that `lint` reads", add "and
+   the sense rules beside them".

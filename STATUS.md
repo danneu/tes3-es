@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A176 | Editor fix (DECISIONS 329): "master of security" in the South Wall quest is "maestro de la seguridad" in the four Muro Sur lines and the Greeting 5 line that said "jefe de seguridad", matching the quest title, the journal and the `trabajos` line. The five `master.legacy` exceptions that excused "jefe" go stale and are removed. The run-loop question joins "Waiting on the owner". | 5 | 0 | 5 | 0 | this commit |
 | A175 | TODO "Explicit matching rules in the glossary checker" (TOOLING 328 drafted in scratch/20261016-tooling-drafts.md): a term's `matching.excluded_english` (case-sensitive regexes, blanked per occurrence) and `matching.names_only` narrow where its English demands the Spanish; never on a name field; a rule that excuses nothing is stale and fails lint. 170 of 285 record exceptions on 27 terms move to 27 rules (hide the verb 69, associate 15, ornate 10, names-only labels 20, ...); `check --json` before and after gives the same 285 (term, record, status) findings, and the dropped exceptions equal the rule-allowed rows. 115 exceptions remain. The lint summary now reads `N allowed by sense rules`; checks.py follows. 7 tests in tests/test_terms_checker.py (564 in all). No src/ change. | 0 | 0 | 0 | 0 | this commit |
 | A174 | TODO "Bundle `just ctx` output into each batch file" (TOOLING 327 drafted in scratch/20261016-tooling-drafts.md): `ctx.py#dialogue_context` computes the speaker, topic, filters, script, journals, neighbours and candidates as data and ctx prints from it (output byte-identical on eight real records); `batch.py extract` feeds `ctx.Src` from its own pass and gives every DialogueInfo item a `context` (no topic line, no second twins list), with each named journal written once to `<batch>.journals.json`; books get none; `--no-context` opts out; apply ignores it. Size on real units: mw-mq-04 45.9 KB to 92.1 KB, mw-quest-134 24.6 to 78.8 KB, mw-greeting-18 20.4 to 42.6 KB, books unchanged (journals inline would be 7 times). translate-batches.js and AGENTS.md tell writers and verifiers to read `context` and the journals file and run ctx only for what they omit. 5 tests in tests/test_batch.py#ContextBundleTests (557 in all). Root README text queued as item 7 of scratch/20261016-readme-pending.md; justfile recipe comment waits on the owner. | 0 | 0 | 0 | 0 | this commit |
 | A173 | Docs sweep for TOOLING 320-326: comments and live guidance no longer call `topic-graph` a gate or the keep files open. `scripts/topic_graph.py` says it is a diagnostic and its keep files frozen; `scripts/keeps.py` notes the freeze; `batch.py` comments name `linkmap.check_rewrites` and the spoken-line `unprotect`; `linkmap.py`, linkmap/README.md and ORCHESTRATOR-todo.md (done sections marked, paste-in prompt synced with the README's) updated; AGENTS.md and the links brief paragraph describe ctx's `links`; TODO.md's topic-graph item and the Current position line name `linkmap check`. scratch/20261016-readme-pending.md gains four missed root README items. | 0 | 0 | 0 | 0 | this commit |
@@ -727,6 +728,14 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
   MiscItem, one Container, two Book) and the Mhas term, so one person's
   title reads one way. Rejected: leave the split. Waits because 156
   rejected the capital on purpose.
+- One-command run loop (TODO.md): a script owning extract, workflow launch,
+  dispute extraction, apply, checks and the run-log row. A run-state layer
+  doing much of this was removed on 2026-09-09 (64144871, TOOLING
+  "Removed"), and the record does not say whether that was the owner's
+  call, so it is not rebuilt without one. Recommendation: build a thin
+  loop on today's pieces (make_units.sh, the workflow, apply_run.sh,
+  checks.sh) before Tamriel Rebuilt, not the old state layer; or say no
+  and drop the TODO item.
 
 Editor calls made while the owner was away, open to veto (each reversible
 with a new entry):
@@ -740,6 +749,9 @@ with a new entry):
   not a devotional "el señor Hircine".
 - DECISIONS 318: the two quest names "Templo: La gracia del valor/de la
   audacia" lose their article, as the English and the other five.
+- DECISIONS 329: "master of security" (Hecerinde, the South Wall quest) is
+  "maestro de la seguridad" everywhere, as the quest title and journal
+  already had it, not "jefe de seguridad".
 
 Rows of the two `Type:id` lists that no longer excuse what they were written
 for (TOOLING 181). They are a call rather than a finding because those files
