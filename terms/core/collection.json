@@ -18594,7 +18594,7 @@
         "sense": "Spell name."
       },
       "spanish": {
-        "preferred": "Hircine Resists1",
+        "preferred": "Resistencias de Hircine",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -18605,15 +18605,15 @@
           "Hircine Resists1"
         ],
         "forward_spanish_forms": [
-          "Hircine Resists1"
+          "Resistencias de Hircine"
         ]
       },
-      "rationale": "Untranslated dev placeholder on a hidden creature ability; its sibling 'Karstaag Resists1' (bm_frstgnt) keeps the English verbatim. Unify on the English form. Alternative: sentence-case the Karstaag row instead.",
+      "rationale": "Ability held only by Hircine's three aspects; no script gives it to the player. It takes the shape of its sibling 'Resistencias de hombre lobo' and drops the developer '1'; the Karstaag ability is 'Resistencias de Karstaag'. Proper nouns keep their capital.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Hircine resists1",
-          "reason": "Untranslated dev placeholder on a hidden creature ability; its sibling 'Karstaag Resists1' (bm_frstgnt) keeps the English verbatim. Unify on the English form. Alternative: sentence-case the Karstaag row instead."
+          "form": "Hircine Resists1",
+          "reason": "The developer placeholder, left in English with its '1'; a Spanish name field takes Spanish, as the sibling 'Resistencias de hombre lobo' does."
         }
       ],
       "decision_refs": [
