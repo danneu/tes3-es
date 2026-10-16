@@ -4,6 +4,7 @@
 Usage:
     topic_collisions.py <aligned.tsv> <src_dir>...
         --en <english.json>... [--out <report.tsv>] [--ok <exceptions.tsv>]
+        [--map <links.tsv>]
 
 The engine turns a topic id into a hyperlink case-insensitively in a line
 the speaker can say and that speaker has a response on the topic, but not
@@ -52,10 +53,21 @@ Output (TSV, --out, default tmp/topic-collisions.tsv):
 `snippet` 120 characters of the Spanish around the match. `type` and `id`
 address the record, so `just ctx DialogueInfo <id>` opens it.
 
+Declared links (default linkmap/links.tsv, TOOLING 322): a match the
+hyperlink manifest already declares is not reported. That is a `link` row
+for the topic, or an `accident` row for the topic whose `word` is the word
+the match sits in (`linkmap.word_at`), on the line itself or, for a
+speaker-sex copy aligned as one, on its sibling, exactly as `linkmap check`
+looks rows up (`linkmap.Manifest.for_line`). The manifest carries every
+row of topic-collisions-ok.tsv, so that file can be deleted without
+changing this report.
+
 Exceptions (TSV, `#` comments allowed), default topic-collisions-ok.tsv:
     topic_es<TAB>id<TAB>note
 One row per reviewed line the owner accepted; an id of "*" is a per-topic
-rule that accepts every line of that topic. The file belongs to the
+rule that accepts every line of that topic. The file is frozen (TOOLING
+321) and every row of it is also a links.tsv row; a missing file excuses
+nothing. It belongs to the
 `topic-graph` gate (DECISIONS 206), which reports a row that excuses
 nothing as stale; this review list only reads it to skip accepted lines and
 counts how many it skipped. It reports no stale rows of its own: a row the
@@ -134,8 +146,10 @@ def scan_src(dirs):
     """(topics, lines, es_topics, dead) over src/.
 
     topics:    Topic id as written -> [speaker filters of its responses]
-    lines:     [(id, topic id, speaker filters, Spanish text)] for every
-               spoken DialogueInfo, one entry per plugin copy.
+    lines:     [(id, topic id, speaker filters, Spanish text, sex-copy
+               sibling)] for every spoken DialogueInfo, one entry per plugin
+               copy. The sibling is `align.sex_copy_of` the previous live
+               info of the topic, "" when there is none.
     es_topics: the same dialogue in align.scan's shape, so align's own
                topic pairing can name the English topic.
     dead:      the indices of es_topics the plugin deletes -- the rename
@@ -146,9 +160,11 @@ def scan_src(dirs):
     dead: set[int] = set()
     for records in align.src_files(dirs):
         cur, kind, sig = None, None, None
+        before = None  # the previous live info of the topic
         for rec in records:
             t = rec.get("type")
             if t == "Dialogue":
+                before = None
                 cur, kind = str(rec.get("id") or ""), rec.get("dialogue_type")
                 sig = (cur, kind, [])
                 es_topics.append(sig)  # align.scan's shape: deleted ones too
@@ -171,7 +187,9 @@ def scan_src(dirs):
                     topics[cur].append(who)
                 if kind in LINE_TYPES:
                     lines.append((str(rec.get("id") or ""), cur, who,
-                                  str(rec.get("text") or "")))
+                                  str(rec.get("text") or ""),
+                                  align.sex_copy_of(rec, before) or ""))
+                before = rec
     return topics, lines, es_topics, dead
 
 
@@ -382,14 +400,21 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
             for topic, labels in origins.items()}
 
 
-def read_english(aligned: str | os.PathLike[str]) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
-    """(id (lower), topic (lower)) -> English text, plus an id-only index."""
+def read_english(aligned: str | os.PathLike[str],
+                 copies: set[str] | None = None
+                 ) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
+    """(id (lower), topic (lower)) -> English text, plus an id-only index.
+
+    `copies`, when given, collects the lower ids aligned as speaker-sex
+    copies, the ones whose sibling's manifest rows apply (TOOLING 276)."""
     by_key: dict[tuple[str, str], str] = {}
     by_id: dict[str, str] = {}
     rows = list(read_aligned(aligned, core_only=True))
     for d in rows:
         if d.get("type") != "DialogueInfo" or d.get("field") != "text":
             continue
+        if copies is not None and d.get("match") == align.MATCH_SEX_COPY:
+            copies.add(d["id"].lower())
         i, topic = d["id"].lower(), d.get("topic", "").lower()
         if (i, topic) in by_key and by_key[(i, topic)] != d["en"]:
             raise ValueError(f"topic-collisions: ambiguous English for {i} topic {topic}")
@@ -424,7 +449,42 @@ def read_ok(path):
     return allowed
 
 
+def read_manifest(path: str | None) -> Any:
+    """The hyperlink manifest as `linkmap check` indexes it, or None when
+    there is no file. linkmap imports this module, so it is imported here,
+    when the check runs."""
+    if not path or not os.path.exists(path):
+        return None
+    sys.path.insert(0, os.path.join(HERE, "linkmap"))
+    import linkmap  # noqa: E402
+    return linkmap.Manifest(linkmap.read_map(path))
+
+
+def declared(manifest: Any, iid: str, topic: str, sibling: str, t_es: str,
+             word: str) -> bool:
+    """Whether the manifest declares this match: a `link` row for the
+    topic, or an `accident` row for the topic through this word."""
+    low = t_es.lower()
+    for row in manifest.for_line(iid, topic, sibling):
+        if row.topic.lower() != low:
+            continue
+        if row.kind == "link" or (row.kind == "accident"
+                                  and row.word.lower() == word):
+            return True
+    return False
+
+
 # --- the check ------------------------------------------------------------
+
+def word_at(text: str, beg: int, end: int) -> str:
+    """The lowercased word a match sits in: the match, run on to the end of
+    the word it ends in ("vas", "guardias"). linkmap/links.tsv keys an
+    accident row by it (`linkmap.word_at` is this function)."""
+    stop = end
+    while stop < len(text) and text[stop].isalnum():
+        stop += 1
+    return text[beg:stop].lower()
+
 
 def snippet(text, start, end):
     pad = max(0, SNIPPET - (end - start)) // 2
@@ -434,8 +494,9 @@ def snippet(text, start, end):
 
 
 def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
-          ok_path: str) -> tuple[int, int]:
-    en_by_key, en_by_id = read_english(aligned)
+          ok_path: str, map_path: str | None = None) -> tuple[int, int]:
+    copies: set[str] = set()
+    en_by_key, en_by_id = read_english(aligned, copies)
     topics, lines, es_topics, dead = scan_src(src_dirs)
     en_of = english_ids(en_paths, es_topics, dead=dead, aligned=aligned,
                         report=True, registry=align.read_topics())
@@ -457,8 +518,11 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     topic_trie = protect.build_trie(cands)
 
     allowed, used = read_ok(ok_path), set()
+    manifest = read_manifest(map_path)
+    by_manifest: set[tuple[str, str, str]] = set()
     rows, seen = [], set()
-    for iid, topic, who, es in lines:
+    for iid, topic, who, es, copy_of in lines:
+        sibling = copy_of if iid.lower() in copies else ""
         # The engine model: a separator required before a match, nothing
         # required after it, longest match wins on overlap.
         matches = protect.resolve_overlaps(protect.trie_matches(es, topic_trie))
@@ -468,8 +532,15 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
                 continue
             t_es, t_en, origin_trie, responses = hit
             row_key, rule_key = (t_es.lower(), iid.lower()), (t_es.lower(), "*")
+            skip = False
             if row_key in allowed or rule_key in allowed:
                 used.add(row_key if row_key in allowed else rule_key)
+                skip = True
+            if manifest is not None and declared(
+                    manifest, iid, topic, sibling, t_es, word_at(es, beg, end)):
+                by_manifest.add((t_es.lower(), iid.lower(), topic.lower()))
+                skip = True
+            if skip:
                 continue
             copy_key = (t_es.lower(), iid.lower(), topic.lower(), es,
                         tuple(who[f] for f in SPEAKER_FIELDS))
@@ -502,6 +573,9 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     if allowed:
         print(f"topic-collisions: {len(used)} rows of {ok_path} skipped lines",
               file=sys.stderr)
+    if manifest is not None:
+        print(f"topic-collisions: {len(by_manifest)} line links declared in "
+              f"{map_path} skipped", file=sys.stderr)
     return len(rows), len({r[0] for r in rows})
 
 
@@ -514,11 +588,13 @@ def main(argv):
                                                  "topic-collisions.tsv"))
     p.add_argument("--ok", default=os.path.join(HERE,
                                                 "topic-collisions-ok.tsv"))
+    p.add_argument("--map", default=os.path.join(HERE, "linkmap",
+                                                 "links.tsv"))
     p.add_argument("-h", "--help", action="store_true")
     args = p.parse_args(argv[1:])
     if args.help:
         sys.exit(__doc__)
-    n, m = check(args.aligned, args.src, args.en, args.out, args.ok)
+    n, m = check(args.aligned, args.src, args.en, args.out, args.ok, args.map)
     print(f"topic-collisions: {n} hits on {m} topics -> {args.out}")
     return 0
 

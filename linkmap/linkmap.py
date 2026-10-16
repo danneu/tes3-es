@@ -247,13 +247,10 @@ class Tree:
         return {n.lower() for n in self.en_of.get(topic_es, [topic_es])}
 
 
-def word_at(text: str, beg: int, end: int) -> str:
-    """The lowercased word a match sits in: the match, run on to the end of
-    the word it ends in ("vas", "guardias", "gremio de luchadores")."""
-    stop = end
-    while stop < len(text) and text[stop].isalnum():
-        stop += 1
-    return text[beg:stop].lower()
+# The lowercased word a match sits in: the match, run on to the end of the
+# word it ends in ("vas", "guardias", "gremio de luchadores"). One
+# definition, shared with topic_collisions' skip list (TOOLING 322).
+word_at = topic_collisions.word_at
 
 
 def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side

@@ -153,7 +153,7 @@ committed `topics.tsv`, read as `topic_graph.py` reads it. Warm runtimes:
 parses the English masters a second time to reach every English line and
 script.
 
-Tests: `python3 -m unittest discover -s linkmap/tests` (33 tests). The
+Tests: `python3 -m unittest discover -s linkmap/tests`. The
 repo's own `python3 -m unittest discover -s tests` collects them too,
 through the `load_tests` hook in `tests/test_linkmap_suite.py`, so the
 pre-commit hook runs them whenever `scripts/`, `tests/` or
@@ -435,8 +435,14 @@ batch becomes an ordinary item that removes an accident.
    a subset of `undeclared`, which also covers prefix links. `topic-graph`
    stays as a diagnostic for a while.
 4. Delete the two keep files. The `scripts/keeps.py` table and README table
-   rows go with them. `topic_collisions.py` reads the `accident` rows of
-   `links.tsv` as its skip list. `link-keep.tsv` (inverted marks) stays: it
+   rows go with them. Already done for this step (TOOLING 322):
+   `topic_collisions.py` skips every match `links.tsv` declares (a `link`
+   row for the topic, or an `accident` row through the same word, on the
+   line or its speaker-sex sibling), beside the ok file. With the manifest
+   the ok file skips nothing more: on the 2026-10-15 tree the report has
+   241 hits with or without it (1728 with the ok file alone), all of them
+   self-echo lines, which the manifest never declares. So deleting the ok
+   file changes nothing in that report. `link-keep.tsv` (inverted marks) stays: it
    serves the optional `links` diagnostic, not the graph.
 5. Done (TOOLING 320): `rename_topic.py` rewrites the `topic` column of
    `links.tsv` for the renamed id (Spanish rows) and leaves the `topic`

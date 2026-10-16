@@ -5,6 +5,8 @@ aligned table, then drives the public commands (seed, check, learnable)
 and asserts on what they report, never on how they compute it.
 """
 
+import contextlib
+import io
 import json
 import os
 import sys
@@ -15,6 +17,7 @@ from collections.abc import Callable, Sequence
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import linkmap as L  # noqa: E402
+import topic_collisions  # noqa: E402  (on sys.path through linkmap)
 import topic_graph  # noqa: E402  (on sys.path through linkmap)
 
 Record = dict[str, object]
@@ -338,6 +341,53 @@ class CheckTest(Fixture):
                          {("link", "Greeting 1", "contrabando"),
                           ("accident", "Greeting 2", "Vas")})
         self.assertEqual(self.check(), [])
+
+
+class CollisionsTest(Fixture):
+    """`topic-collisions` skips what links.tsv declares (TOOLING 322): a
+    `link` row for the topic, an `accident` row through the same word, on
+    the line or on its speaker-sex sibling. With the manifest it needs no
+    topic-collisions-ok.tsv."""
+
+    def hits(self, use_map: bool = True) -> list[tuple[str, str]]:
+        self.write_tree()
+        out = os.path.join(self.root, "collisions.tsv")
+        with contextlib.redirect_stderr(io.StringIO()):
+            topic_collisions.check(self.aligned, [self.plugin], [self.en_path],
+                                   out, os.path.join(self.root, "none.tsv"),
+                                   self.map if use_map else None)
+        with open(out, encoding="utf-8") as f:
+            return [(r.split("\t")[0], r.split("\t")[3])
+                    for r in f.read().splitlines()[1:]]
+
+    def test_a_declared_accident_or_link_is_not_a_hit(self) -> None:
+        self.greeting("g1", "Nothing here.", "Nada, ya vas a ver.")
+        self.greeting("g2", "Nothing there.", "Nada, el contrabando.", name="Greeting 2")
+        self.seed()
+        self.assertEqual(sorted(self.hits(use_map=False)),
+                         [("Vas", "g1"), ("contrabando", "g2")])
+        self.assertEqual(self.hits(), [])
+        # The same stray declared intentional ("same concept") is skipped too.
+        self.edit_map(lambda r: r.id != "g2",
+                      [L.Row("link", "g2", "", "contrabando", "", "same concept")])
+        self.assertEqual(self.hits(), [])
+        self.edit_map(lambda r: r.id != "g2")
+        self.assertEqual(self.hits(), [("contrabando", "g2")])
+
+    def test_an_accident_through_another_word_is_still_a_hit(self) -> None:
+        self.greeting("g1", "Nothing here.", "Nada, ya vas a ver.")
+        self.seed()
+        self.rewrite("g1", "Nada, ya verás la vasija.")
+        self.assertEqual(self.hits(), [("Vas", "g1")])
+
+    def test_a_speaker_sex_copy_uses_its_siblings_rows(self) -> None:
+        self.split("sex-copy")
+        self.assertEqual({r.id for r in self.seed()}, {"g1"})
+        self.assertEqual(self.hits(), [])
+        self.rows[-1] = ("g1f", "Greeting 1", self.rows[-1][2], "id")
+        self.assertEqual(self.hits(), [("Vas", "g1f")])
+
+    split = CheckTest.split
 
 
 class FormatTest(Fixture):
