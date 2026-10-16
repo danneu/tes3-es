@@ -8,19 +8,17 @@ runs `linkmap` (`check`) and `linkmap-learnable` (`learnable`), and both
 must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
 file, `topics.tsv` or `linkmap/` is staged. `topic-graph` is no longer in
 the check set (TOOLING 323); `just topic-graph` still runs as a diagnostic.
-Its two keep files stay until the owner approves their deletion (the
-integration plan is at the end). `scripts/batch.py` shows each spoken
-line's rows in an extracted batch and holds `apply` to them (TOOLING 325). The keep files are frozen
-(TOOLING 321): a new exception, of any kind, goes only into
-`linkmap/links.tsv`, never into `topic-graph-keep.tsv` or
-`topic-collisions-ok.tsv`.
+Its two keep files were deleted with the owner's yes (TOOLING 344; the
+integration plan is at the end), so `links.tsv` is the one list of link
+exceptions, of any kind. `scripts/batch.py` shows each spoken line's rows
+in an extracted batch and holds `apply` to them (TOOLING 325).
 
 ## Maintaining links.tsv when you change dialogue
 
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic, and `python3 scripts/keep_freeze.py` 0 added and 0 uncarried (an `uncarried` keep row lost its links.tsv row: delete the keep row too; never add one).
+> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
@@ -37,9 +35,9 @@ Files:
 
 `topic_graph.py` treats the English as the oracle. It reports a `missing` row
 when the English links a topic and the Spanish does not, and a `stray` row
-for the reverse. The accepted exceptions live in `topic-graph-keep.tsv` and
-`topic-collisions-ok.tsv`, keyed by (topic, id). Three things slip through
-that design:
+for the reverse. The accepted exceptions lived in two keep files,
+`topic-graph-keep.tsv` and `topic-collisions-ok.tsv`, keyed by (topic, id)
+(deleted, TOOLING 344). Three things slipped through that design:
 
 - A keep row does not say which word makes the link. When a rewrite swaps
   one accident for another ("vas a" becomes "vasija"), the row still
@@ -150,7 +148,7 @@ The script needs no nix environment. Run it from the repo root after
 
 Options, all defaulting to the repository's own inputs: `--map`,
 `--aligned`, `--src` (default `src/*/`), `--en` (the three master dumps),
-`--out`, and for `seed` only, `--ok` and `--keep`. The topic pairing is the
+and `--out`. The topic pairing is the
 committed `topics.tsv`, read as `topic_graph.py` reads it. Warm runtimes:
 `seed` about 4.7 s, `check` about 4.4 s, `learnable` about 10 s. `learnable`
 parses the English masters a second time to reach every English line and
@@ -173,19 +171,18 @@ makes:
    for the topic.
 2. Otherwise the link is `link` when the aligned English line links a
    paired English topic, as a whole word or as a prefix. "overdue payments"
-   links "overdue payment", so "pago atrasado" is intended. The link is
-   also `link` when its `topic-collisions-ok.tsv` row says "same concept"
-   (640 of the 692 rows: the owner accepted the stray because it names the
-   line's own subject). The row carries that note.
-3. Anything else becomes `accident` rows, one per word, carrying the
-   `topic-collisions-ok.tsv` note when one exists.
+   links "overdue payment", so "pago atrasado" is intended.
+3. Anything else becomes `accident` rows, one per word.
 
 For every English whole-word link that no `link` row carries, `seed` keeps
-the existing `en-*` row. Failing that it writes one from the
-`topic-graph-keep.tsv` row: `en-accident` when the note says "accident",
-`en-drop` otherwise. A `*` keep rule becomes one `*` row. With neither, it
-writes an `en-drop` with an empty note, which `check` then reports as
-`unnoted`.
+the existing `en-*` row, a `*` row included. Failing that it writes an
+`en-drop` with an empty note, which `check` then reports as `unnoted`.
+
+The first seed also read the two keep files: a "same concept" note in
+`topic-collisions-ok.tsv` made a stray `link`, and a `topic-graph-keep.tsv`
+note became an `en-accident` or `en-drop` row. Every such row is now in
+`links.tsv`, so the files and those inputs were deleted (TOOLING 344);
+reseeding the committed manifest without them is a byte-identical no-op.
 
 Notes already written are always kept, whatever else changes. Reseeding a
 current file is a byte-identical no-op. Reseeding after edits to `src/`
@@ -195,7 +192,7 @@ keep-file edit. It is a bless command, not a check.
 
 Summary on stderr:
 
-    linkmap seed: L lines with links (C plugin copies, U copies without English); N link (n noted), N accident (n noted), N en-accident (n noted), N en-drop (n noted); O/O topic-collisions-ok rows and K/K topic-graph-keep rows mapped; M notes kept -> <map>
+    linkmap seed: L lines with links (C plugin copies, U copies without English); N link (n noted), N accident (n noted), N en-accident (n noted), N en-drop (n noted); M notes kept -> <map>
 
 ### check
 
@@ -391,11 +388,9 @@ rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 
 ## Integration plan
 
-Steps 1 (TOOLING 301), 2 (TOOLING 321), 3 (TOOLING 323) and 5 (TOOLING
-320) of "the keep files retire" below are done, and the `topic_collisions.py`
-part of step 4 (TOOLING 322). The batch-extract and batch-apply work is done
-too (TOOLING 325). What is left is the deletion of the keep files, which
-waits on the owner.
+Every step is done: 1 (TOOLING 301), 2 (TOOLING 321), 3 (TOOLING 323),
+4 (TOOLING 322, 344) and 5 (TOOLING 320) of "the keep files retire" below,
+and the batch-extract and batch-apply work (TOOLING 325).
 
 **batch-extract** (done, TOOLING 325). The text of a spoken line (Topic,
 Greeting, Persuasion; `linkmap.is_spoken`) gains a `links` object built
@@ -432,9 +427,7 @@ when:
 On success, `apply` rewrites the rows in the same run (`write_map`): it
 adds the declared rows, drops accident rows no line uses any more, and
 drops an en-* row of the line whose English topic a new `link` row now
-carries (paired through `topics.tsv`). A frozen keep row that a dropped row
-leaves uncarried is named in a warning, for deletion in the same commit.
-`unprotect` (TOOLING 168) now means
+carries (paired through `topics.tsv`). `unprotect` (TOOLING 168) now means
 "the item removes its own `link` row for this topic"; a row that belongs
 to the speaker-sex sibling is refused. A stray-removal batch is an
 ordinary item: an accident needs nothing, an intentional link needs
@@ -442,7 +435,7 @@ ordinary item: an accident needs nothing, an intentional link needs
 makes, or carrying an English link through a topic `topics.tsv` does not
 pair, is reported by `check` at commit.
 
-**The keep files retire into the sidecar.** Steps:
+**The keep files retire into the sidecar.** Steps, all done:
 
 1. Done: `linkmap` and `linkmap-learnable` in `scripts/pass6/checks.py`
    beside `topic-graph`, both required until step 3 retired `topic-graph`
@@ -450,14 +443,10 @@ pair, is reported by `check` at commit.
    mode only when no Dialogue file, Script file, `topics.tsv`, `linkmap/`
    path, `scripts/`, `tests/` or `justfile` is staged.
 2. Done (TOOLING 321): `topic-graph-keep.tsv` and
-   `topic-collisions-ok.tsv` are frozen. New exceptions go only into
-   `links.tsv`. A row of either file may be removed, never added: the
-   `keep-freeze` check (`scripts/keep_freeze.py`) compares each file's keys
-   with the file as it stood at the freeze commit and fails on any key the
-   frozen file lacks. It is not a structural check, so it runs on every
-   staged set, a commit that stages only a keep file included. Since
-   TOOLING 324 it also fails on a keep row no manifest row carries
-   (`N added, M uncarried`).
+   `topic-collisions-ok.tsv` were frozen. New exceptions went only into
+   `links.tsv`. A `keep-freeze` check failed on a row added to either file
+   and, since TOOLING 324, on a keep row no manifest row carried. It left
+   with the files in step 4.
 3. Done (TOOLING 323): `topic-graph` is retired as the gate. `check` is
    strictly stronger: `missing` is a subset of `not-carried` plus
    `unreachable`, and `stray` is a subset of `undeclared`, which also
@@ -465,22 +454,22 @@ pair, is reported by `check` at commit.
    `linkmap/tests/test_linkmap.py#TopicGraphSubsumedTest` runs both checks
    on one fixture: a dropped carried link and a whole-word stray fail both,
    and a prefix stray fails `check` alone.
-   The `keep-freeze` check (`scripts/keep_freeze.py`, TOOLING 324) holds
-   every keep row to a manifest row on every check run: each
-   `topic-graph-keep.tsv` row needs an `en-*` row and each
-   `topic-collisions-ok.tsv` row a `link` or `accident` row, with the same
-   topic and id, or it fails as `uncarried`. On 2026-10-15 there were no
+   Until step 4, `keep-freeze` (TOOLING 324) held every keep row to a
+   manifest row with the same topic and id; on 2026-10-15 there were no
    gaps (1390 and 693 rows). `topic-graph` stays as a diagnostic
    (`just topic-graph`).
-4. Delete the two keep files. The `scripts/keeps.py` table and README table
-   rows go with them. Already done for this step (TOOLING 322):
+4. Done (TOOLING 344, the owner's yes of 2026-10-16): the two keep files
+   are deleted, with `keep-freeze`, `scripts/keep_freeze.py`, their
+   `scripts/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep`, `seed`'s
+   keep-file inputs and `topic_collisions.py`'s `--ok`. `just topic-graph`
+   now reports raw differences from the English. Done before it (TOOLING 322):
    `topic_collisions.py` skips every match `links.tsv` declares (a `link`
    row for the topic, or an `accident` row through the same word, on the
-   line or its speaker-sex sibling), beside the ok file. With the manifest
-   the ok file skips nothing more: on the 2026-10-15 tree the report has
-   241 hits with or without it (1728 with the ok file alone), all of them
-   self-echo lines, which the manifest never declares. So deleting the ok
-   file changes nothing in that report. `link-keep.tsv` (inverted marks) stays: it
+   line or its speaker-sex sibling). With the manifest the ok file skipped
+   nothing more: the report had 241 hits with or without it (1728 with the
+   ok file alone), all of them self-echo lines, which the manifest never
+   declares. On the 2026-10-16 tree the report after the deletion is
+   byte-identical to the one before (241 hits on 113 topics). `link-keep.tsv` (inverted marks) stays: it
    serves the optional `links` diagnostic, not the graph.
 5. Done (TOOLING 320): `rename_topic.py` rewrites the `topic` column of
    `links.tsv` for the renamed id (Spanish rows) and leaves the `topic`

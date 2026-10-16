@@ -11,18 +11,14 @@ files reports its stale rows one line each and exits 1, exactly as
 The files, their columns and the column a `*` may stand in:
 
     link-keep.tsv             id, topic, note
-    topic-graph-keep.tsv      topic_en, id, note          (`*` id)
-    topic-collisions-ok.tsv   topic_es, id, note          (`*` id)
     coverage-keep.tsv         side, type, id, field, note (`*` field)
     dupes-keep.tsv            kind, topic, id, note       (`*` id)
     twins-keep.tsv            kind, who, en, variants, note
     twins-sex-words.tsv       masculine, feminine, note
 
-`topic-graph-keep.tsv` and `topic-collisions-ok.tsv` are frozen (TOOLING
-321): a row may go, none may be added, and a new link exception goes into
-linkmap/links.tsv. No gate reports their stale rows any more, since
-`topic-graph` became a diagnostic (TOOLING 323); `scripts/keep_freeze.py`
-reads them instead, for added and uncarried rows (TOOLING 324).
+A hyperlink exception is a row of linkmap/links.tsv, which has its own
+reader (`linkmap.read_map`) and its own stale rule (`linkmap check`). The
+two topic-graph keep files it replaced were deleted (TOOLING 344).
 
 The format is the same in all of them:
 

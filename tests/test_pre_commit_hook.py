@@ -86,10 +86,11 @@ class PreCommitHook(unittest.TestCase):
         self.stage('linkmap/README.md')
         self.assertIn('skipping the check set', self.run_hook())
 
-    def test_a_frozen_keep_file_runs_the_checks(self) -> None:
-        # The check set carries keep-freeze (TOOLING 321), so a commit that
-        # stages only a frozen exception file must reach it.
-        for name in ('topic-graph-keep.tsv', 'topic-collisions-ok.tsv'):
+    def test_a_root_exception_file_runs_the_checks(self) -> None:
+        # A root *.tsv is an exception file a check reads (dupes, coverage,
+        # twins) or the ratchet, so a commit that stages only one of them
+        # must reach the check set.
+        for name in ('dupes-keep.tsv', 'ratchet.tsv'):
             self.stage(name)
             self.assertIn(MARKER, self.run_hook())
             git(self.repo, 'reset', '-q')

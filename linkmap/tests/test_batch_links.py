@@ -299,7 +299,9 @@ class ApplyTest(BatchFixture):
 
     def test_unprotect_removes_the_link_row_the_rewrite_drops(self) -> None:
         self.greeting("g1", "Dark dealings here.", "Aquí hay contrabando.")
-        self.seed(ok=[("contrabando", "g1", "keeps: same concept")])
+        self.seed()
+        self.edit_map(lambda r: False,
+                      [L.Row("link", "g1", "", "contrabando", "", "keeps: same concept")])
         self.assertEqual(self.manifest_rows(), {("link", "g1", "contrabando", "",
                                         "keeps: same concept")})
         result, output = self.apply([self.item("g1", "Aquí hay trapicheos.",
@@ -311,7 +313,9 @@ class ApplyTest(BatchFixture):
 
     def test_unprotect_of_a_link_the_text_still_makes_is_undeclared(self) -> None:
         self.greeting("g1", "Dark dealings here.", "Aquí hay contrabando.")
-        self.seed(ok=[("contrabando", "g1", "keeps: same concept")])
+        self.seed()
+        self.edit_map(lambda r: False,
+                      [L.Row("link", "g1", "", "contrabando", "", "keeps: same concept")])
         result, output = self.apply([self.item("g1", "Aquí sí hay contrabando.",
                                                unprotect=["contrabando"])])
         self.assertEqual(result, 1, output)
@@ -355,17 +359,6 @@ class ApplyTest(BatchFixture):
         self.assertIn("links.tsv: - accident g1 Vas \"vas\"", output)
         self.assertIn("links.tsv -1 +0 rows (dry run)", output)
         self.assertEqual(self.snapshot(), before)
-
-    def test_a_dropped_row_names_the_keep_row_it_carried(self) -> None:
-        before = [L.Row("accident", "g1", "", "Vas", "vas", ""),
-                  L.Row("link", "g2", "", "contrabando", "", "")]
-        with open(os.path.join(self.root, "topic-collisions-ok.tsv"), "w",
-                  encoding="utf-8") as f:
-            f.write("# topic_es\tid\tnote\nVas\tg1\tthe verb\ncontrabando\tg2\tsame concept\n")
-        self.assertEqual(batch.orphaned_keeps(before, before, self.root), [])
-        found = batch.orphaned_keeps(before, before[1:], self.root)
-        self.assertEqual(len(found), 1)
-        self.assertIn("topic-collisions-ok.tsv:2 Vas g1 loses its links.tsv row", found[0])
 
     def test_a_missing_manifest_refuses_a_spoken_line(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando está aquí.")

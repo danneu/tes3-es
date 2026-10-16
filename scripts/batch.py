@@ -130,9 +130,7 @@ Usage:
         `link` rows and every `accident` row no line uses any more are
         dropped, and so is an en-* row of the line whose English topic a
         new `link` row carries (paired through topics.tsv). Each change is
-        printed as "links.tsv: - <row>" or "+ <row>", and a frozen keep row
-        a dropped row leaves uncarried is a warning (`orphaned_keeps`;
-        delete it in the same commit). A missing links.tsv
+        printed as "links.tsv: - <row>" or "+ <row>". A missing links.tsv
         or aligned.tsv refuses a batch with a spoken line.
 
         --dry-run runs the checks and prints the row changes and a unified
@@ -153,8 +151,6 @@ from typing import Any, TypeAlias, TypedDict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import ctx  # noqa: E402
-import keep_freeze  # noqa: E402
-import keeps  # noqa: E402
 import protect  # noqa: E402
 import spell  # noqa: E402
 import variety  # noqa: E402
@@ -804,26 +800,6 @@ def check_item(item, es, vocab, lexicon, rec=None):
     return fails, warns, False
 
 
-def orphaned_keeps(before: list[linkmap.Row], after: list[linkmap.Row],
-                   root: str = HERE) -> list[str]:
-    """The frozen keep rows the batch's row changes leave uncarried.
-
-    `keep-freeze` fails on a keep row no links.tsv row carries (TOOLING
-    324), and a commit that drops a manifest row deletes its keep row with
-    it. Apply never edits the keep files; it names the rows to delete.
-    """
-    out: list[str] = []
-    for name, columns, kinds in keep_freeze.FROZEN:
-        today = keeps.read(os.path.join(root, name), columns, keep_freeze.WILDCARD)
-        was = {id(r) for r in keep_freeze.uncarried(today, before, kinds)}
-        for row in keep_freeze.uncarried(today, after, kinds):
-            if id(row) not in was:
-                out.append(f"keep row {row.where()} {row.shown()} loses its "
-                           "links.tsv row; delete it in the same commit "
-                           "(keep-freeze)")
-    return out
-
-
 LINKS_NEW_KEYS = ("link", "accident")
 
 
@@ -985,7 +961,6 @@ def apply(args: argparse.Namespace) -> int:
         links = linkmap.check_rewrites(spoken, rows, rewrites)
         fails.extend((f"DialogueInfo:{line} links", msg)
                      for line, msg in links.failures)
-        warns.extend(("links.tsv", msg) for msg in orphaned_keeps(rows, links.rows))
 
     for where, msg in warns:
         print(f"warning: {where}: {msg}", file=sys.stderr)

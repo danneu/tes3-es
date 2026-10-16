@@ -58,23 +58,10 @@ hyperlink manifest already declares is not reported. That is a `link` row
 for the topic, or an `accident` row for the topic whose `word` is the word
 the match sits in (`linkmap.word_at`), on the line itself or, for a
 speaker-sex copy aligned as one, on its sibling, exactly as `linkmap check`
-looks rows up (`linkmap.Manifest.for_line`). The manifest carries every
-row of topic-collisions-ok.tsv, so that file can be deleted without
-changing this report.
-
-Exceptions (TSV, `#` comments allowed), default topic-collisions-ok.tsv:
-    topic_es<TAB>id<TAB>note
-One row per reviewed line the owner accepted; an id of "*" is a per-topic
-rule that accepts every line of that topic. The file is frozen (TOOLING
-321) and every row of it is also a links.tsv row; a missing file excuses
-nothing. No gate reads it now: `topic-graph`, which reported its stale
-rows (DECISIONS 206), is a diagnostic outside the check set (TOOLING 323),
-and `keep-freeze` (scripts/keep_freeze.py) only checks that no row is
-added and that every row is carried by links.tsv. This review list reads
-it only to skip accepted lines and counts how many it skipped. It reports
-no stale rows of its own: a row can excuse a line this list never reaches
-(a missing or English-parity case), so "matched nothing here" is not
-"stale".
+looks rows up (`linkmap.Manifest.for_line`). The manifest is the only
+exception list: the separate ok file this script also read was deleted
+(TOOLING 344), and the manifest carried every row of it. This review list
+reports no stale rows: `linkmap check` does that for the manifest.
 
 Exit code is always 0; the count is the report.
 """
@@ -429,28 +416,6 @@ def read_english(aligned: str | os.PathLike[str],
 
 # --- exceptions -----------------------------------------------------------
 
-def read_ok(path):
-    """{(topic (lower), id (lower))} of reviewed, accepted lines.
-
-    An id of "*" accepts every line of that topic, for a topic whose
-    accidental link the owner has ruled on once and for all; it counts as
-    stale on the same terms as any other row, when it matched nothing.
-    """
-    allowed = set()
-    if not path or not os.path.exists(path):
-        return allowed
-    with open(path, encoding="utf-8") as f:
-        for lineno, line in enumerate(f, 1):
-            line = line.rstrip("\n")
-            if not line or line.startswith("#"):
-                continue
-            parts = line.split("\t")
-            if len(parts) < 3 or not parts[2].strip():
-                sys.exit(f"{path}:{lineno}: need topic_es<TAB>id<TAB>note")
-            allowed.add((parts[0].strip().lower(), parts[1].strip().lower()))
-    return allowed
-
-
 def read_manifest(path: str | None) -> Any:
     """The hyperlink manifest as `linkmap check` indexes it, or None when
     there is no file. linkmap imports this module, so it is imported here,
@@ -496,7 +461,7 @@ def snippet(text, start, end):
 
 
 def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
-          ok_path: str, map_path: str | None = None) -> tuple[int, int]:
+          map_path: str | None = None) -> tuple[int, int]:
     copies: set[str] = set()
     en_by_key, en_by_id = read_english(aligned, copies)
     topics, lines, es_topics, dead = scan_src(src_dirs)
@@ -519,7 +484,6 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         return 0, 0
     topic_trie = protect.build_trie(cands)
 
-    allowed, used = read_ok(ok_path), set()
     manifest = read_manifest(map_path)
     by_manifest: set[tuple[str, str, str]] = set()
     rows, seen = [], set()
@@ -533,16 +497,9 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
             if hit is None:
                 continue
             t_es, t_en, origin_trie, responses = hit
-            row_key, rule_key = (t_es.lower(), iid.lower()), (t_es.lower(), "*")
-            skip = False
-            if row_key in allowed or rule_key in allowed:
-                used.add(row_key if row_key in allowed else rule_key)
-                skip = True
             if manifest is not None and declared(
                     manifest, iid, topic, sibling, t_es, word_at(es, beg, end)):
                 by_manifest.add((t_es.lower(), iid.lower(), topic.lower()))
-                skip = True
-            if skip:
                 continue
             copy_key = (t_es.lower(), iid.lower(), topic.lower(), es,
                         tuple(who[f] for f in SPEAKER_FIELDS))
@@ -572,9 +529,6 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         for row in rows:
             f.write("\t".join(row) + "\n")
 
-    if allowed:
-        print(f"topic-collisions: {len(used)} rows of {ok_path} skipped lines",
-              file=sys.stderr)
     if manifest is not None:
         print(f"topic-collisions: {len(by_manifest)} line links declared in "
               f"{map_path} skipped", file=sys.stderr)
@@ -588,15 +542,13 @@ def main(argv):
     p.add_argument("--en", nargs="+", required=True)
     p.add_argument("--out", default=os.path.join(HERE, "tmp",
                                                  "topic-collisions.tsv"))
-    p.add_argument("--ok", default=os.path.join(HERE,
-                                                "topic-collisions-ok.tsv"))
     p.add_argument("--map", default=os.path.join(HERE, "linkmap",
                                                  "links.tsv"))
     p.add_argument("-h", "--help", action="store_true")
     args = p.parse_args(argv[1:])
     if args.help:
         sys.exit(__doc__)
-    n, m = check(args.aligned, args.src, args.en, args.out, args.ok, args.map)
+    n, m = check(args.aligned, args.src, args.en, args.out, args.map)
     print(f"topic-collisions: {n} hits on {m} topics -> {args.out}")
     return 0
 

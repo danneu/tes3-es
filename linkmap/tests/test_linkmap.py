@@ -56,8 +56,6 @@ class Fixture(unittest.TestCase):
         self.en_path = os.path.join(self.root, "english.json")
         self.aligned = os.path.join(self.root, "aligned.tsv")
         self.map = os.path.join(self.root, "links.tsv")
-        self.ok = os.path.join(self.root, "ok.tsv")
-        self.keep = os.path.join(self.root, "keep.tsv")
         self.out = os.path.join(self.root, "check.tsv")
         self.english: list[Record] = []
         self.spanish: dict[str, list[Record]] = {}
@@ -107,27 +105,14 @@ class Fixture(unittest.TestCase):
                 f.write("\t".join(["DialogueInfo", iid, "text", en, "", match,
                                    es_topic, "core", "core", "[]", "[]"]) + "\n")
 
-    def keep_file(self, path: str, columns: tuple[str, ...],
-                  rows: list[tuple[str, str, str]]) -> None:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write("# " + "\t".join(columns) + "\n")
-            for row in rows:
-                f.write("\t".join(row) + "\n")
-
     # --- driving the commands ---------------------------------------------
 
     def tree(self) -> L.Tree:
         self.write_tree()
         return L.load_tree(self.aligned, [self.plugin], [self.en_path], None)
 
-    def seed(self, ok: Sequence[tuple[str, str, str]] = (),
-             keep: Sequence[tuple[str, str, str]] = ()) -> list[L.Row]:
-        self.keep_file(self.ok, topic_graph.OK_COLUMNS, list(ok))
-        self.keep_file(self.keep, topic_graph.KEEP_COLUMNS, list(keep))
-        rows, _stats = L.seed(
-            self.tree(), L.read_map(self.map),
-            topic_graph.read_exceptions(self.ok, topic_graph.OK_COLUMNS),
-            topic_graph.read_exceptions(self.keep, topic_graph.KEEP_COLUMNS))
+    def seed(self) -> list[L.Row]:
+        rows, _stats = L.seed(self.tree(), L.read_map(self.map))
         L.write_map(self.map, rows)
         return L.read_map(self.map)
 
@@ -169,30 +154,34 @@ class SeedTest(Fixture):
         self.assertEqual(self.declared(self.seed()),
                          {("accident", "g1", "Vas", "vasallo")})
 
-    def test_the_keep_files_become_notes_and_english_side_rows(self) -> None:
+    def test_an_uncarried_english_link_becomes_an_unnoted_en_drop(self) -> None:
+        self.greeting("g1", "More smuggling.", "Más trapicheos.")
+        self.assertEqual({(r.kind, r.id, r.topic, r.note) for r in self.seed()},
+                         {("en-drop", "g1", "smuggling", "")})
+        self.assertEqual(self.check(), [("unnoted", "g1", "smuggling", "")])
+
+    def test_reseeding_keeps_english_side_rows_and_accident_notes(self) -> None:
         self.greeting("g1", "Smuggling talk, nothing more.", "Solo habladurías y vas.")
         self.greeting("g2", "More smuggling.", "Más trapicheos.")
-        rows = self.seed(
-            ok=[("Vas", "g1", "the verb, harmless")],
-            keep=[("smuggling", "g1", "keeps: English accident, gossip"),
-                  ("smuggling", "g2", "keeps: inflection, no Spanish form")])
+        self.seed()
+        self.edit_map(lambda r: False, [
+            L.Row("accident", "g1", "", "Vas", "vas", "the verb, harmless"),
+            L.Row("en-accident", "g1", "", "smuggling", "", "English accident, gossip"),
+            L.Row("en-drop", "g2", "", "smuggling", "", "inflection, no Spanish form")])
+        rows = self.seed()
         got = {(r.kind, r.id, r.topic, r.word, r.note) for r in rows}
         self.assertEqual(got, {
             ("accident", "g1", "Vas", "vas", "the verb, harmless"),
-            ("en-accident", "g1", "smuggling", "", "keeps: English accident, gossip"),
-            ("en-drop", "g2", "smuggling", "", "keeps: inflection, no Spanish form")})
+            ("en-accident", "g1", "smuggling", "", "English accident, gossip"),
+            ("en-drop", "g2", "smuggling", "", "inflection, no Spanish form")})
         self.assertEqual(self.check(), [])
 
-    def test_an_accepted_stray_on_the_lines_own_concept_is_intentional(self) -> None:
-        self.greeting("g1", "Dark dealings here.", "Aquí hay contrabando.")
-        rows = self.seed(ok=[("contrabando", "g1", "keeps: same concept, the line is about it")])
-        self.assertEqual({(r.kind, r.topic) for r in rows}, {("link", "contrabando")})
-        self.assertEqual(self.check(), [])
-
-    def test_a_star_keep_rule_becomes_one_star_row(self) -> None:
+    def test_a_star_row_stays_one_star_row(self) -> None:
         self.greeting("g1", "Smuggling here.", "Nada.")
         self.greeting("g2", "Smuggling there.", "Nada tampoco.")
-        rows = self.seed(keep=[("smuggling", "*", "keeps: English accident everywhere")])
+        self.edit_map(lambda r: False, [
+            L.Row("en-accident", "*", "", "smuggling", "", "English accident everywhere")])
+        rows = self.seed()
         self.assertEqual(self.declared(rows), {("en-accident", "*", "smuggling", "")})
         self.assertEqual(self.check(), [])
 
@@ -295,7 +284,7 @@ class CheckTest(Fixture):
 
     def test_an_english_side_row_needs_a_note(self) -> None:
         self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
-        self.seed()  # no keep row: an en-drop row with no note
+        self.seed()  # an en-drop row with no note
         self.assertEqual(self.check(), [("unnoted", "g1", "smuggling", "")])
         self.edit_map(lambda r: False,
                       [L.Row("en-drop", "g1", "", "smuggling", "", "no Spanish form")])
@@ -346,16 +335,14 @@ class CheckTest(Fixture):
 class CollisionsTest(Fixture):
     """`topic-collisions` skips what links.tsv declares (TOOLING 322): a
     `link` row for the topic, an `accident` row through the same word, on
-    the line or on its speaker-sex sibling. With the manifest it needs no
-    topic-collisions-ok.tsv."""
+    the line or on its speaker-sex sibling."""
 
     def hits(self, use_map: bool = True) -> list[tuple[str, str]]:
         self.write_tree()
         out = os.path.join(self.root, "collisions.tsv")
         with contextlib.redirect_stderr(io.StringIO()):
             topic_collisions.check(self.aligned, [self.plugin], [self.en_path],
-                                   out, os.path.join(self.root, "none.tsv"),
-                                   self.map if use_map else None)
+                                   out, self.map if use_map else None)
         with open(out, encoding="utf-8") as f:
             return [(r.split("\t")[0], r.split("\t")[3])
                     for r in f.read().splitlines()[1:]]
@@ -399,15 +386,11 @@ class TopicGraphSubsumedTest(Fixture):
     never reports, fails linkmap all the same."""
 
     def graph(self) -> tuple[int, int]:
-        """(missing, stray) of topic_graph.check on the fixture, no keeps."""
+        """(missing, stray) of topic_graph.check on the fixture."""
         self.write_tree()
-        self.keep_file(self.ok, topic_graph.OK_COLUMNS, [])
-        self.keep_file(self.keep, topic_graph.KEEP_COLUMNS, [])
         with contextlib.redirect_stderr(io.StringIO()):
-            missing, stray, _kept, _stale = topic_graph.check(
-                self.aligned, [self.plugin], [self.en_path],
-                os.path.join(self.root, "graph.tsv"), self.ok, self.keep)
-        return missing, stray
+            return topic_graph.check(self.aligned, [self.plugin], [self.en_path],
+                                     os.path.join(self.root, "graph.tsv"))
 
     def setUp(self) -> None:
         super().setUp()

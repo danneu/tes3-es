@@ -56,9 +56,9 @@ and each English link the Spanish does not carry as `en-accident` or
 new-accident, not-carried, unnoted and stale rows. `learnable` reports
 any English-learnable topic the Spanish game no longer teaches, and any
 AddTopic naming a dead id. `linkmap/README.md` has the format and the
-maintenance rules. `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`
-are frozen (TOOLING 321, 324): every row is carried in links.tsv, and they
-wait on the owner's approval to be deleted.
+maintenance rules. It is the one list of link exceptions: the old keep
+files `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`, whose every
+row it carried, were deleted (TOOLING 344).
 ```
 
 ## 3. Finisher-prompt snippet
@@ -66,7 +66,7 @@ wait on the owner's approval to be deleted.
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic. It is the same text as in `linkmap/README.md`:
 
-> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic, and `python3 scripts/keep_freeze.py` 0 added and 0 uncarried (an `uncarried` keep row lost its links.tsv row: delete the keep row too; never add one).
+> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 ## 4. Drafts to append
 

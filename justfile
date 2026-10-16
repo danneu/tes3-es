@@ -198,9 +198,9 @@ topic-collisions: align
              "{{tmp}}/en/Bloodmoon.json" \
         --out "{{tmp}}/topic-collisions.tsv"
 
-# Diagnostic (TOOLING 323): report dialogue lines whose links differ from the
-# English. Not in the check set; linkmap is the link gate. Reads the frozen
-# keep files topic-collisions-ok.tsv (stray) and topic-graph-keep.tsv (missing)
+# Diagnostic (TOOLING 323, 344): report dialogue lines whose links differ from
+# the English, raw (nothing excused; the accepted differences are rows of
+# linkmap/links.tsv). Not in the check set; linkmap is the link gate.
 topic-graph: align
     just _topic-graph
 

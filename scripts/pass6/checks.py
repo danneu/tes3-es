@@ -64,11 +64,6 @@ COMMANDS: dict[str, list[str]] = {
     # topic-graph` stays as a diagnostic.
     'linkmap': ['python3', 'linkmap/linkmap.py', 'check'],
     'linkmap-learnable': ['python3', 'linkmap/linkmap.py', 'learnable'],
-    # topic-graph-keep.tsv and topic-collisions-ok.tsv are frozen
-    # (TOOLING 321): rows may go, none may be added; new exceptions go into
-    # linkmap/links.tsv. Every remaining row must keep its links.tsv row
-    # (TOOLING 324). Not structural, so it runs on every staged set.
-    'keep-freeze': ['python3', 'scripts/keep_freeze.py'],
     'topics': ['just', '_topics'],
     'coverage': ['just', '_coverage'],
     'esm-reverts': ['just', '_esm-reverts', '--json'],
@@ -272,14 +267,6 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # row calls intentional); it is recorded, not required.
         return counts, (counts['unpaired'] == 0 and counts['lost'] == 0
                         and counts['dead_addtopic'] == 0)
-    if name == 'keep-freeze':
-        found = re.search(r'^keep-freeze: (\d+) added, (\d+) uncarried \(.+\)$',
-                          stdout + '\n' + stderr, re.MULTILINE)
-        if found is None:
-            raise ValueError('keep-freeze summary line not found')
-        added, uncarried = int(found.group(1)), int(found.group(2))
-        return ({'added': added, 'uncarried': uncarried},
-                added == 0 and uncarried == 0)
     if name == 'variety':
         found = re.search(r'^variety: (\d+) hits in \d+ records '
                           r'\(\d+ records skipped\), (\d+) stale \(\d+ kept\) -> .+$',

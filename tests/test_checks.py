@@ -286,20 +286,10 @@ class ChecksTests(unittest.TestCase):
         self.assertFalse(checks.metrics('linkmap-learnable', '',
                                         learn.replace('0 lost', '1 lost'))[1])
 
-    def test_keep_freeze_runs_on_every_staged_set_and_gates_added_rows(self) -> None:
-        # Not structural, so `--staged` never skips it: staging only a keep
-        # file must still run it (TOOLING 321).
-        self.assertIn('keep-freeze', checks.COMMANDS)
-        self.assertNotIn('keep-freeze', checks.STRUCTURAL_CHECKS)
-        clean = ('keep-freeze: 0 added, 0 uncarried (topic-graph-keep.tsv 9 rows, '
-                 'topic-collisions-ok.tsv 9 rows; frozen at 7bd8dc60)')
-        self.assertEqual(checks.metrics('keep-freeze', '', clean),
-                         ({'added': 0, 'uncarried': 0}, True))
-        self.assertEqual(checks.metrics('keep-freeze', '', clean.replace('0 added', '2 added')),
-                         ({'added': 2, 'uncarried': 0}, False))
-        self.assertEqual(checks.metrics('keep-freeze', '',
-                                        clean.replace('0 uncarried', '1 uncarried')),
-                         ({'added': 0, 'uncarried': 1}, False))
+    def test_keep_freeze_left_with_the_keep_files(self) -> None:
+        # The two frozen keep files were deleted, and the check that froze
+        # them went with them (TOOLING 344); links.tsv is the one list.
+        self.assertNotIn('keep-freeze', checks.COMMANDS)
 
     def test_a_linkmap_edit_invalidates_a_saved_receipt(self) -> None:
         manifest = self.root / 'linkmap' / 'links.tsv'

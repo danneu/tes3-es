@@ -171,7 +171,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             result = topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                           str(report), str(self.root / "none.tsv"))
+                                           str(report))
         self.assertEqual(result, (1, 1))
         text = report.read_text()
         self.assertIn("Empire; Imperial province", text)
@@ -199,7 +199,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             result = topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                           str(report), str(self.root / "none.tsv"))
+                                           str(report))
         self.assertEqual(result, (1, 1))
         self.assertIn("\tg1\t", report.read_text())
 
@@ -221,7 +221,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                   str(report), str(self.root / "none.tsv"))
+                                   str(report))
         return report.read_text()
 
     def test_topic_collisions_check_ids_that_are_not_words(self) -> None:
@@ -277,7 +277,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                   str(report), str(self.root / "none.tsv"))
+                                   str(report))
         text = report.read_text()
         self.assertNotIn("\tletter\t", text)
         self.assertNotIn("\tcomma\t", text)
@@ -306,7 +306,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                   str(report), str(self.root / "none.tsv"))
+                                   str(report))
         text = report.read_text()
         self.assertNotIn("\tbark\t", text)
         self.assertIn("\tgreet\t", text)

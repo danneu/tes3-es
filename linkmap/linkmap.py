@@ -9,12 +9,11 @@ Usage:
 Common options (defaults are the repository's own inputs, the ones
 `just topic-graph` reads):
     --aligned tmp/aligned.tsv  --src src/*/  --en tmp/en/{Morrowind,Tribunal,Bloodmoon}.json
-    --ok topic-collisions-ok.tsv  --keep topic-graph-keep.tsv   (seed only)
 
 linkmap/README.md is the design document: the data format, the problem
 classes and their message formats, the engine model and its limits, and the
-integration plan (the batch round trip is done, TOOLING 325; the keep
-files' deletion waits on the owner). In short:
+integration plan (done: the batch round trip, TOOLING 325, and the keep
+files' deletion, TOOLING 344). In short:
 
   * `links.tsv` declares, per dialogue line, each Spanish link as `link`
     (intentional, keyed by line and topic) or `accident` (keyed by line,
@@ -27,7 +26,7 @@ files' deletion waits on the owner). In short:
     linking line or an AddTopic), whether the Spanish still makes one of its
     Spanish topics learnable.
   * `seed` writes the file from the current tree, splitting today's links by
-    the English and the two keep files, and keeps every note already written.
+    the English, and keeps every row and note already written.
 """
 
 from __future__ import annotations
@@ -58,8 +57,6 @@ DEF_TMP = os.path.join(HERE, "tmp", "linkmap")
 DEF_ALIGNED = os.path.join(HERE, "tmp", "aligned.tsv")
 DEF_EN = [os.path.join(HERE, "tmp", "en", m + ".json")
           for m in ("Morrowind", "Tribunal", "Bloodmoon")]
-DEF_OK = topic_graph.DEF_OK
-DEF_KEEP = topic_graph.DEF_KEEP
 
 # --- the manifest ------------------------------------------------------------
 
@@ -715,35 +712,18 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
 class SeedStats:
     views_with_links: int = 0
     lines_with_links: int = 0
-    ok_mapped: int = 0
-    ok_rows: int = 0
-    keep_mapped: int = 0
-    keep_rows: int = 0
     kept_notes: int = 0
     rows: dict[str, int] = field(default_factory=dict)
     noted: dict[str, int] = field(default_factory=dict)
     unaligned_views: int = 0
 
 
-# An accepted stray whose note says the Spanish links the line's own concept
-# ("keeps: same concept, ...") is an intentional link the English lacks.
-SAME_CONCEPT = re.compile(r"\bsame concept\b", re.I)
-
-
-def en_kind(note: str) -> str:
-    """en-accident when a keep note calls the English link an accident."""
-    return EN_ACCIDENT if "accident" in note.lower() else EN_DROP
-
-
-def seed(tree: Tree, existing: list[Row], ok: keeps.Keeps, keep: keeps.Keeps
-         ) -> tuple[list[Row], SeedStats]:
+def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
     """The manifest the current tree declares, keeping written notes and
     earlier classifications of links that still exist."""
     old = Manifest(existing)
-    stats = SeedStats(ok_rows=len(ok), keep_rows=len(keep))
+    stats = SeedStats()
     out: dict[tuple[str, str, str, str, str], Row] = {}
-    ok_used: set[keeps.Key] = set()
-    keep_used: set[keeps.Key] = set()
     names_es = tree.spanish.names
     names_en = tree.english.names
 
@@ -760,18 +740,6 @@ def seed(tree: Tree, existing: list[Row], ok: keeps.Keeps, keep: keeps.Keeps
             stats.kept_notes += 1
             return prior.note
         return next((n for n in fallback if n), "")
-
-    def exception(table: keeps.Keeps, topic: str, view: View,
-                  used: set[keeps.Key]) -> tuple[str, bool]:
-        """(note, is a `*` rule) of the keep row excusing this finding."""
-        for iid in (view.line.id, view.sibling):
-            if not iid:
-                continue
-            key = table.match((topic.lower(), iid.lower()))
-            if key is not None:
-                used.add(key)
-                return table.note(key), key[1] == ANY
-        return "", False
 
     # Originals first, so a speaker-sex copy can lean on its sibling's rows.
     views = sorted(tree.views, key=lambda v: bool(v.sibling))
@@ -803,26 +771,21 @@ def seed(tree: Tree, existing: list[Row], ok: keeps.Keeps, keep: keeps.Keeps
         for topic, words in view.es_links.items():
             shown = names_es.get(topic, topic)
             had_acc = any(t == topic for t, _w in prior_acc)
-            ok_note, _rule = exception(ok, shown, view, ok_used)
             if topic in prior_link:
                 intentional = True
             elif had_acc:
                 intentional = False
             else:
-                # The English links the same topic here (as a whole word or
-                # a prefix: "overdue payments" for "pago atrasado"), or the
-                # owner accepted the stray as the line's own concept.
-                intentional = bool(
-                    (view.en_text is not None and tree.paired(topic) & view.en_all)
-                    or SAME_CONCEPT.search(ok_note))
+                # The English links the same topic here, as a whole word or
+                # a prefix: "overdue payments" for "pago atrasado".
+                intentional = bool(view.en_text is not None
+                                   and tree.paired(topic) & view.en_all)
             if intentional:
                 intent.add(topic)
-                emit(LINK, shown, "", noted(prior_link.get(topic),
-                                            ok_note if SAME_CONCEPT.search(ok_note) else ""))
+                emit(LINK, shown, "", noted(prior_link.get(topic)))
                 continue
             for word in sorted(words):
-                emit(ACCIDENT, shown, word,
-                     noted(prior_acc.get((topic, word)), ok_note))
+                emit(ACCIDENT, shown, word, noted(prior_acc.get((topic, word))))
         if view.en_text is None:
             continue
         for en_topic in view.en_ref:
@@ -838,14 +801,10 @@ def seed(tree: Tree, existing: list[Row], ok: keeps.Keeps, keep: keeps.Keeps
                 else:
                     emit(before.kind, shown, "", noted(before))
                 continue
-            note, rule = exception(keep, shown, view, keep_used)
-            if rule:
-                put(Row(en_kind(note), ANY, "", shown, "", note))
-            else:
-                emit(en_kind(note) if note else EN_DROP, shown, "", note)
+            # An uncarried English link nobody has explained: `check`
+            # reports the empty note as `unnoted`.
+            emit(EN_DROP, shown, "", "")
     stats.lines_with_links = len(lines_with_links)
-    stats.ok_mapped = len(ok_used)
-    stats.keep_mapped = len(keep_used)
     rows = list(out.values())
     for row in rows:
         stats.rows[row.kind] = stats.rows.get(row.kind, 0) + 1
@@ -1067,8 +1026,6 @@ def main(argv: list[str]) -> int:
     p.add_argument("--aligned", default=DEF_ALIGNED)
     p.add_argument("--src", nargs="+", default=None, help="Spanish plugin dirs")
     p.add_argument("--en", nargs="+", default=DEF_EN, help="English master JSON")
-    p.add_argument("--ok", default=DEF_OK, help="seed: topic-collisions-ok.tsv")
-    p.add_argument("--keep", default=DEF_KEEP, help="seed: topic-graph-keep.tsv")
     p.add_argument("--out", default=None, help="TSV report")
     args = p.parse_args(argv)
     src = args.src or default_src()
@@ -1077,17 +1034,13 @@ def main(argv: list[str]) -> int:
     if args.command == "seed":
         existing = read_map(args.map)
         tree = load_tree(args.aligned, src, args.en, registry)
-        ok = topic_graph.read_exceptions(args.ok, topic_graph.OK_COLUMNS)
-        keep = topic_graph.read_exceptions(args.keep, topic_graph.KEEP_COLUMNS)
-        rows, stats = seed(tree, existing, ok, keep)
+        rows, stats = seed(tree, existing)
         write_map(args.map, rows)
         kinds = ", ".join(f"{stats.rows.get(k, 0)} {k} ({stats.noted.get(k, 0)} noted)"
                           for k in KINDS)
         print(f"linkmap seed: {stats.lines_with_links} lines with links "
               f"({stats.views_with_links} plugin copies, {stats.unaligned_views} "
               f"copies without English); {kinds}; "
-              f"{stats.ok_mapped}/{stats.ok_rows} topic-collisions-ok rows and "
-              f"{stats.keep_mapped}/{stats.keep_rows} topic-graph-keep rows mapped; "
               f"{stats.kept_notes} notes kept -> {args.map}", file=sys.stderr)
         return 0
 

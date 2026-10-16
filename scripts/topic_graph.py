@@ -4,7 +4,6 @@
 Usage:
     topic_graph.py <aligned.tsv> <src_dir>...
         --en <english.json>... [--out tmp/topic-graph.tsv]
-        [--ok topic-collisions-ok.tsv] [--keep topic-graph-keep.tsv]
 
 The engine turns a topic id into a hyperlink wherever its keyword walk finds
 it: a match may start at the text start or right after one of the seven
@@ -75,24 +74,15 @@ Spanish id(s) that carry that English topic (empty when the pairing found
 none), for a stray row `topic_en` names the English id(s) the Spanish topic
 pairs with. `en` and `es` are escaped like aligned.tsv (\\n, \\r, \\t).
 
-Exceptions are read by `scripts/keeps.py`, on the terms every exception file
-of the tree keeps (see its docstring):
-    --ok   topic-collisions-ok.tsv   topic_es<TAB>id<TAB>note   (stray rows)
-    --keep topic-graph-keep.tsv      topic_en<TAB>id<TAB>note   (missing rows)
-An id of "*" is a per-topic rule: it accepts every row of that topic, which
-is how a topic the English itself over-links is settled in one reviewed
-line. A row that excuses nothing is stale: it is printed one line per row
-and the check exits 1. Neither file is written by this script, and both are
-frozen (TOOLING 321): a new exception goes into linkmap/links.tsv. A Female (or
-Male) copy of a line split by speaker sex, which aligned.tsv pairs with the
-English of the info before it (match "sex-copy", DECISIONS 274), shares that
-sibling's rows: both translate one English line, so an English accident or
-an accepted stray of the one is the other's too.
+The report is raw: nothing is excused. The accepted exceptions are rows of
+linkmap/links.tsv (`en-accident`/`en-drop` for a missing link, `link` or
+`accident` for a stray one), and `linkmap check` reads them; the two keep
+files this script used to read were deleted (TOOLING 344).
 
 Summary on stderr, so stdout stays free for a JSON caller:
-    topic-graph: N missing, M stray, K stale (J kept) -> <out>
+    topic-graph: N missing, M stray -> <out>
 
-Exit code is 1 on a stale row; the counts are the report.
+Exit code is 0; the counts are the report.
 """
 
 import argparse
@@ -102,7 +92,6 @@ from typing import TYPE_CHECKING, Any
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
-import keeps  # noqa: E402
 import protect  # noqa: E402
 import topic_collisions  # noqa: E402
 from aligned import read_aligned  # noqa: E402
@@ -112,11 +101,6 @@ if TYPE_CHECKING:
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_OUT = os.path.join(HERE, "tmp", "topic-graph.tsv")
-DEF_OK = os.path.join(HERE, "topic-collisions-ok.tsv")
-DEF_KEEP = os.path.join(HERE, "topic-graph-keep.tsv")
-OK_COLUMNS = ("topic_es", "id", "note")
-KEEP_COLUMNS = ("topic_en", "id", "note")
-KEEP_WILDCARD = ("id",)
 
 COLUMNS = ["kind", "topic_en", "topic_es", "type", "id", "dialogue_type",
            "speaker", "en", "es"]
@@ -312,18 +296,6 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
     return side, lines, es_topics, dead
 
 
-def read_exceptions(path: str, columns: tuple[str, ...]) -> keeps.Keeps:
-    """The exception rows, on the shared terms of scripts/keeps.py.
-
-    An id of "*" is a per-topic rule: it accepts every row of that topic,
-    which is how a topic the English itself over-links ("Talk", answered by
-    everyone with no filters, so every English line with the word in it
-    links) is accepted without listing its hundreds of lines. A "*" rule is
-    stale on the same terms as any other row: it matched nothing.
-    """
-    return keeps.read(path, columns, KEEP_WILDCARD)
-
-
 def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[str, str],
                                              set[str]]:
     """(id lower, topic lower) -> English text, an id-only index, and the
@@ -394,10 +366,8 @@ def compare(line: Line, en_text: str, english: Side, spanish: Side,
 
 
 def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
-          ok_path: str, keep_path: str,
-          registry: "Registry | None" = None
-          ) -> tuple[int, int, int, list[keeps.Row]]:
-    """Write the report; return (missing, stray, kept, stale rows).
+          registry: "Registry | None" = None) -> tuple[int, int]:
+    """Write the report; return (missing, stray).
 
     `registry` is the committed `topics.tsv`; `main` reads it, so a caller
     that builds its own tiny tree is not told the repository's rows are
@@ -414,14 +384,10 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         for en_id in en_ids:
             es_of.setdefault(en_id.lower(), []).append(es_id)
 
-    by_key, by_id, copies = read_english_text(aligned)
-    ok = read_exceptions(ok_path, OK_COLUMNS)
-    keep = read_exceptions(keep_path, KEEP_COLUMNS)
-    used: set[tuple[str, keeps.Key]] = set()
+    by_key, by_id, _copies = read_english_text(aligned)
 
     findings: list[Finding] = []
     seen: set[tuple[str, ...]] = set()
-    kept = 0
     for line in lines:
         raw = by_key.get((line.id.lower(), line.topic.lower()))
         if raw is None:
@@ -430,27 +396,15 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
             continue
         en_text = unescape(raw)
         missing, stray = compare(line, en_text, english, spanish, en_of, es_of)
-        sibling = line.copy_of.lower() if line.id.lower() in copies else ""
         for kind, topics in (("missing", missing), ("stray", stray)):
             for topic in topics:
                 if kind == "missing":
                     topic_en = english.names.get(topic, topic)
                     topic_es = "; ".join(sorted(
                         spanish.names.get(t, t) for t in es_of.get(topic, [])))
-                    key = (topic_en.lower(), line.id.lower())
-                    exceptions = keep
                 else:
                     topic_es = spanish.names.get(topic, topic)
                     topic_en = "; ".join(en_of.get(topic, []))
-                    key = (topic_es.lower(), line.id.lower())
-                    exceptions = ok
-                excuse = exceptions.match(key)
-                if excuse is None and sibling:
-                    excuse = exceptions.match((key[0], sibling))
-                if excuse is not None:
-                    used.add((kind, excuse))
-                    kept += 1
-                    continue
                 row: Finding = {
                     "kind": kind, "topic_en": topic_en, "topic_es": topic_es,
                     "type": "DialogueInfo", "id": line.id,
@@ -471,10 +425,8 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         for row in findings:
             f.write("\t".join(row[c] for c in COLUMNS) + "\n")
 
-    stale = (keep.stale({k for kind, k in used if kind == "missing"})
-             + ok.stale({k for kind, k in used if kind == "stray"}))
     missing_n = sum(1 for f in findings if f["kind"] == "missing")
-    return missing_n, len(findings) - missing_n, kept, stale
+    return missing_n, len(findings) - missing_n
 
 
 def main(argv: list[str]) -> int:
@@ -483,18 +435,12 @@ def main(argv: list[str]) -> int:
     p.add_argument("src_dirs", nargs="+", help="unpacked Spanish plugin directories")
     p.add_argument("--en", nargs="+", required=True, help="English master JSON")
     p.add_argument("--out", default=DEF_OUT, help="TSV report to write")
-    p.add_argument("--ok", default=DEF_OK, help="accepted stray rows (topic_es, id, note)")
-    p.add_argument("--keep", default=DEF_KEEP,
-                   help="accepted missing rows (topic_en, id, note)")
     args = p.parse_args(argv)
-    missing, stray, kept, stale = check(args.aligned, args.src_dirs, args.en,
-                                        args.out, args.ok, args.keep,
-                                        align.read_topics())
-    for row in stale:
-        print(row.stale_line("topic-graph"), file=sys.stderr)
-    print(f"topic-graph: {missing} missing, {stray} stray, "
-          f"{keeps.summary(len(stale), kept)} -> {args.out}", file=sys.stderr)
-    return 1 if stale else 0
+    missing, stray = check(args.aligned, args.src_dirs, args.en, args.out,
+                           align.read_topics())
+    print(f"topic-graph: {missing} missing, {stray} stray -> {args.out}",
+          file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":

@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A204 | Tooling, linkmap step 4 by owner call 2026-10-16 (TOOLING 344 drafted in scratch/20261016-t344.md; justfile and root README text in scratch/20261016-keepfiles-delete-pending.md): `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` deleted, with `scripts/keep_freeze.py`, the `keep-freeze` check and its metrics branch, `batch.py#orphaned_keeps`, their `scripts/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep` (`just topic-graph` is now raw: 1496 missing, 701 stray), `linkmap seed`'s `--ok`/`--keep` (reseeding links.tsv without them is byte-identical) and `topic_collisions.py`'s `--ok` (report byte-identical, 241 hits on 113 topics). Tests follow: tests/test_keep_freeze.py removed; topic-graph exception tests removed; seed tests now cover kept en-* rows, notes and `*` rows from links.tsv; the hook test stages `dupes-keep.tsv` and `ratchet.tsv`. links.tsv is the one list of link exceptions. | 0 | 0 | 0 | 0 | this commit |
 | A203 | "Lord" before a name keeps its capital in names too (DECISIONS 343, owner call 2026-10-16): "Cenizas de Lord Brinne", "Llave del cofre de Lord Brinne", the urn "Lord Brinne", "Perg. venganza de Lord Mhas", "Último baile de Lord Jornibret" (name and body heading). The term scroll-of-lord-mhas-vengeance.book follows. | 5 | 0 | 5 | 0 | this commit |
 | A202 | E1 of DECISIONS 341, by owner call 2026-10-16 ("fix E1, regenerate later"): the Nord bounty greeting 295937765471428980 says "Deberían colgarlos a todos ustedes." for "They should hang the lot of you", as its female twin does. Its clip n/m/Hlo_NM019.mp3 is now stale: `just voice-stale` lists 7 clips, to be regenerated together. | 1 | 0 | 1 | 0 | this commit |
 | A201 | The voiced items DECISIONS 336-340 froze for a clip, checked against DECISIONS 341's rule: apart from A199's Navaja, only DECISIONS 338's D7 was rejected as voiced. Its sound path Vo\ord\Idl_ORM001.mp3 has no key in voice/provenance.json. The Temple guard bark 2823228763200130073 mixed tú and vos in one sentence ("Sométete ... Vuestros Señores"). It now says "Someteos a los Tres, los Espíritus y vuestros Señores.", edited by hand. The verb follows the possessive, not the review's "tus": the record is keep-listed for its archaic register, and DECISIONS 338 keeps a keep-listed record's vos. The keep row stays live, and the variety stale count stays at 14. | 1 | 0 | 1 | 0 | this commit |
@@ -677,18 +678,13 @@ entry's status with a new entry (never edit an old one) and removing the row.
   (DECISIONS 311). Run them with the same workflow and brief if a later
   pass reaches them.
 - topic-graph retirement (TOOLING 301, linkmap/README.md "Integration
-  plan"): `linkmap` is the link gate and `topic-graph` left the check set
-  (A167; `just topic-graph` stays as a diagnostic). The keep files are
-  frozen (A165), `rename_topic.py` rewrites links.tsv (A164) and
-  `topic-collisions` reads links.tsv (A166). Left: deleting
-  `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` with their
-  `scripts/keeps.py` and README rows (waits on the owner, see Open owner
-  calls). `batch-apply` keeps links.tsv for a batch itself (A170); a
-  hand edit of dialogue still fixes its rows by hand. No gate reports
-  a stale keep row any more, but `keep-freeze` (every check set, A168)
-  fails `uncarried` when a keep row has lost its links.tsv row, so a
-  commit that deletes a stale `en-*`, `link` or `accident` row deletes the
-  matching keep row with it.
+  plan"): closed. `linkmap` is the link gate and `topic-graph` left the
+  check set (A167; `just topic-graph` stays as a raw diagnostic).
+  `rename_topic.py` rewrites links.tsv (A164), `topic-collisions` reads
+  links.tsv (A166), and the two keep files are deleted (A204, TOOLING 344),
+  so links.tsv is the one list of link exceptions. `batch-apply` keeps
+  links.tsv for a batch itself (A170); a hand edit of dialogue still fixes
+  its rows by hand. Left: the root README rows (Open owner calls).
 - The 36 Lessons meaning review (DECISIONS 336, 337): closed. Sermons
   1-12 (A188), 13-24 (A189) and 25-36 with the cross-set rulings (A190)
   are applied by hand. Left for the owner, not blocking: sermon 8's
@@ -716,21 +712,14 @@ here, not ask, anything that needs the owner. Wording and register calls are
 the editor's; only destructive steps, rows of the two protected lists, and
 reversals of an earlier owner call wait here. Each row has a recommendation.
 
-- Deleting `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` (linkmap
-  step 4, A164-A167): needs an explicit yes because it deletes data. Every
-  row is carried in linkmap/links.tsv (`keep-freeze` reports 0 uncarried) and
-  `topic-collisions` gives the same report without the ok file (A166).
-  The deletion also drops their `scripts/keeps.py` and README table rows,
-  and `scripts/keep_freeze.py` with its `keep-freeze` command and metrics
-  branch in scripts/pass6/checks.py. Recommendation: yes.
-- Root README.md still names `topic-graph` as a gate and the keep files as
-  live (TOOLING 323 (4)). It holds the owner's uncommitted edit, so agents
-  leave it alone. Once that edit is committed, an agent updates the
-  `just topic-graph` line, the keep-file table rows (frozen and checked by
-  `keep-freeze`, TOOLING 321 and 324), the paragraphs on the link gate and
-  the batch round-trip paragraph (TOOLING 325); the text is in
-  `scratch/20261016-readme-pending.md`. Recommendation: commit or drop the
-  edit, then let an agent do this.
+- Root README.md still names `topic-graph` as a gate and the deleted keep
+  files as live (TOOLING 323 (4), 344). The `just topic-graph` line, the
+  two keep-file table rows, the paragraphs on the link gate and the batch
+  round-trip paragraph (TOOLING 325) need updating; the text is in
+  `scratch/20261016-readme-pending.md` and, for the deletion,
+  `scratch/20261016-keepfiles-delete-pending.md`. README.md had no
+  uncommitted change on 2026-10-16 (A204), so the edit no longer blocks
+  this. Recommendation: apply both files.
 - Notes on accident rows (linkmap/README.md open question 4): since
   `topic-graph` left the gate (TOOLING 323), a whole-word accidental link is
   excused by a links.tsv `accident` row, which needs no note; before, it

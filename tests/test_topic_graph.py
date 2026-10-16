@@ -38,8 +38,6 @@ class TopicGraphTest(unittest.TestCase):
         self.en_path = os.path.join(self.root, "english.json")
         self.aligned = os.path.join(self.root, "aligned.tsv")
         self.out = os.path.join(self.root, "topic-graph.tsv")
-        self.ok = os.path.join(self.root, "topic-collisions-ok.tsv")
-        self.keep = os.path.join(self.root, "topic-graph-keep.tsv")
         self.english: list[Record] = []
         self.rows: list[tuple[str, str, str, str]] = []  # (info id, topic, English, match)
 
@@ -59,16 +57,7 @@ class TopicGraphTest(unittest.TestCase):
     def add_alignment(self, iid: str, es_topic: str, en: str, match: str = "id") -> None:
         self.rows.append((iid, es_topic, en, match))
 
-    def write_exceptions(self, path: str, rows: list[tuple[str, str, str]]) -> None:
-        columns = (topic_graph.KEEP_COLUMNS if path == self.keep
-                   else topic_graph.OK_COLUMNS)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write("# note required\n")
-            f.write("# " + "\t".join(columns) + "\n")
-            for row in rows:
-                f.write("\t".join(row) + "\n")
-
-    def run_check(self) -> tuple[list[dict[str, str]], int, int]:
+    def run_check(self) -> list[dict[str, str]]:
         with open(self.en_path, "w", encoding="utf-8") as f:
             json.dump(self.english, f, ensure_ascii=False)
         with open(self.aligned, "w", encoding="utf-8") as f:
@@ -77,9 +66,8 @@ class TopicGraphTest(unittest.TestCase):
                 f.write("\t".join([
                     "DialogueInfo", iid, "text", en, "", match, es_topic,
                     "core", "core", "[]", "[]"]) + "\n")
-        missing, stray, kept, stale = topic_graph.check(
-            self.aligned, [os.path.dirname(self.src)], [self.en_path],
-            self.out, self.ok, self.keep)
+        missing, stray = topic_graph.check(
+            self.aligned, [os.path.dirname(self.src)], [self.en_path], self.out)
         with open(self.out, encoding="utf-8") as f:
             head = f.readline().rstrip("\n").split("\t")
             found = [dict(zip(head, line.rstrip("\n").split("\t")))
@@ -87,7 +75,7 @@ class TopicGraphTest(unittest.TestCase):
         self.assertEqual((missing, stray), (
             sum(1 for r in found if r["kind"] == "missing"),
             sum(1 for r in found if r["kind"] == "stray")))
-        return found, kept, len(stale)
+        return found
 
     def smuggling(self, *, speaker: str = "") -> None:
         """One paired topic: English "smuggling", Spanish "contrabando"."""
@@ -113,7 +101,7 @@ class TopicGraphTest(unittest.TestCase):
         self.smuggling()
         self.greeting("g1", "I hear talk of smuggling here.",
                       "Aquí se habla de asuntos turbios.")
-        found, _kept, _stale = self.run_check()
+        found = self.run_check()
         self.assertEqual([(r["kind"], r["topic_en"], r["topic_es"], r["id"])
                           for r in found],
                          [("missing", "smuggling", "contrabando", "g1")])
@@ -122,7 +110,7 @@ class TopicGraphTest(unittest.TestCase):
         self.smuggling()
         self.greeting("g1", "I hear talk of dark dealings here.",
                       "Aquí se habla de contrabando.")
-        found, _kept, _stale = self.run_check()
+        found = self.run_check()
         self.assertEqual([(r["kind"], r["topic_es"], r["topic_en"], r["id"])
                           for r in found],
                          [("stray", "contrabando", "smuggling", "g1")])
@@ -131,7 +119,7 @@ class TopicGraphTest(unittest.TestCase):
         self.smuggling()
         self.greeting("g1", "I hear talk of smuggling here.",
                       "Aquí se habla de contrabando.")
-        found, _kept, _stale = self.run_check()
+        found = self.run_check()
         self.assertEqual(found, [])
 
     # --- the two rules that narrow a walk ----------------------------------
@@ -144,7 +132,7 @@ class TopicGraphTest(unittest.TestCase):
             "contrabando", "Topic",
             info("s1", "Topic", "Contrabando? No sé nada.")))
         self.add_alignment("s1", "contrabando", "Smuggling? I know nothing.")
-        found, _kept, _stale = self.run_check()
+        found = self.run_check()
         self.assertEqual(found, [])
 
     def test_a_speaker_with_no_compatible_response_does_not_link(self) -> None:
@@ -152,7 +140,7 @@ class TopicGraphTest(unittest.TestCase):
         self.smuggling(speaker="otro")
         self.greeting("g1", "I hear talk of smuggling here.",
                       "Aquí se habla de contrabando.", speaker="npc")
-        found, _kept, _stale = self.run_check()
+        found = self.run_check()
         self.assertEqual(found, [])
 
     def test_a_voice_line_links_nothing_in_either_language(self) -> None:
@@ -170,116 +158,9 @@ class TopicGraphTest(unittest.TestCase):
                 self.add_spanish(f"{name} {iid}", topic(
                     name, kind, info(rid, kind, es)))
                 self.add_alignment(rid, name, en)
-        found, _kept, _stale = self.run_check()
+        found = self.run_check()
         self.assertEqual(sorted((r["kind"], r["id"]) for r in found),
                          [("missing", "gm"), ("stray", "gs")])
-
-    # --- exceptions --------------------------------------------------------
-
-    def test_an_exception_silences_a_row_and_is_counted_as_kept(self) -> None:
-        self.smuggling()
-        self.greeting("g1", "I hear talk of dark dealings here.",
-                      "Aquí se habla de contrabando.")
-        self.write_exceptions(self.ok, [("contrabando", "g1", "reviewed")])
-        found, kept, stale = self.run_check()
-        self.assertEqual((found, kept, stale), ([], 1, 0))
-
-    def test_a_missing_row_is_silenced_by_the_keep_file(self) -> None:
-        self.smuggling()
-        self.greeting("g1", "I hear talk of smuggling here.",
-                      "Aquí se habla de asuntos turbios.")
-        self.write_exceptions(self.keep, [("smuggling", "g1", "reviewed")])
-        found, kept, stale = self.run_check()
-        self.assertEqual((found, kept, stale), ([], 1, 0))
-
-    def split_greeting(self, copy_match: str) -> None:
-        """g1 split by speaker sex (DECISIONS 274): the Male original and a
-        Spanish-only Female copy after it, both dropping "smuggling"."""
-        en = "I hear talk of smuggling here."
-        self.smuggling()
-        self.add_english(topic("Greeting 1", "Greeting", info("g1", "Greeting", en, "npc")))
-        male = dict(info("g1", "Greeting", "Aquí se habla de asuntos turbios, amigo.", "npc"),
-                    prev_id="", next_id="g1f", data={"dialogue_type": "Greeting",
-                                                     "speaker_sex": "Male"})
-        female = dict(male, id="g1f", prev_id="g1", next_id="",
-                      text="Aquí se habla de asuntos turbios, amiga.",
-                      data={"dialogue_type": "Greeting", "speaker_sex": "Female"})
-        self.add_spanish("Greeting 1", topic("Greeting 1", "Greeting", male, female))
-        self.add_alignment("g1", "Greeting 1", en)
-        self.add_alignment("g1f", "Greeting 1", en, copy_match)
-        self.write_exceptions(self.keep, [("smuggling", "g1", "reviewed")])
-
-    def test_a_sex_copy_shares_its_siblings_exception_rows(self) -> None:
-        self.split_greeting("sex-copy")
-        found, kept, stale = self.run_check()
-        self.assertEqual((found, kept, stale), ([], 2, 0))
-
-    def test_an_info_not_aligned_as_a_sex_copy_needs_its_own_row(self) -> None:
-        self.split_greeting("id")
-        found, kept, stale = self.run_check()
-        self.assertEqual([(r["kind"], r["id"]) for r in found], [("missing", "g1f")])
-        self.assertEqual((kept, stale), (1, 0))
-
-    def test_an_exception_that_matches_nothing_is_counted_stale(self) -> None:
-        self.smuggling()
-        self.greeting("g1", "I hear talk of smuggling here.",
-                      "Aquí se habla de contrabando.")
-        self.write_exceptions(self.ok, [("contrabando", "g1", "reviewed")])
-        self.write_exceptions(self.keep, [("smuggling", "g1", "reviewed")])
-        found, kept, stale = self.run_check()
-        self.assertEqual((found, kept, stale), ([], 0, 2))
-
-    def test_an_exception_row_without_a_note_is_rejected(self) -> None:
-        self.write_exceptions(self.keep, [])
-        with open(self.keep, "a", encoding="utf-8") as f:
-            f.write("smuggling\tg1\n")
-        with self.assertRaises(ValueError):
-            topic_graph.read_exceptions(self.keep, topic_graph.KEEP_COLUMNS)
-
-    # --- per-topic "*" rules ----------------------------------------------
-
-    def two_lines(self) -> None:
-        self.smuggling()
-        self.add_english(topic(
-            "Greeting 1", "Greeting",
-            info("g1", "Greeting", "Smuggling is everywhere.", "npc"),
-            info("g2", "Greeting", "More smuggling talk.", "npc")))
-        self.add_spanish("Greeting 1", topic(
-            "Greeting 1", "Greeting",
-            info("g1", "Greeting", "Hay trapicheo por todas partes.", "npc"),
-            info("g2", "Greeting", "Mas charla de trapicheo.", "npc")))
-        self.add_alignment("g1", "Greeting 1", "Smuggling is everywhere.")
-        self.add_alignment("g2", "Greeting 1", "More smuggling talk.")
-
-    def test_a_star_rule_accepts_every_row_of_its_topic(self) -> None:
-        self.two_lines()
-        self.write_exceptions(self.keep, [("smuggling", "*", "English over-links")])
-        found, kept, stale = self.run_check()
-        self.assertEqual((found, kept, stale), ([], 2, 0))
-
-    def test_a_star_rule_that_matches_nothing_is_stale(self) -> None:
-        self.smuggling()
-        self.greeting("g1", "I hear talk of smuggling here.",
-                      "Aqui se habla de contrabando.")
-        self.write_exceptions(self.keep, [("smuggling", "*", "English over-links")])
-        found, kept, stale = self.run_check()
-        self.assertEqual((found, kept, stale), ([], 0, 1))
-
-    def test_a_star_rule_in_the_ok_file_accepts_every_stray_row(self) -> None:
-        self.smuggling()
-        self.add_english(topic(
-            "Greeting 1", "Greeting",
-            info("g1", "Greeting", "Nothing to report.", "npc"),
-            info("g2", "Greeting", "Nothing at all.", "npc")))
-        self.add_spanish("Greeting 1", topic(
-            "Greeting 1", "Greeting",
-            info("g1", "Greeting", "Nada de contrabando.", "npc"),
-            info("g2", "Greeting", "Ni rastro de contrabando.", "npc")))
-        self.add_alignment("g1", "Greeting 1", "Nothing to report.")
-        self.add_alignment("g2", "Greeting 1", "Nothing at all.")
-        self.write_exceptions(self.ok, [("contrabando", "*", "ordinary word")])
-        found, kept, stale = self.run_check()
-        self.assertEqual((found, kept, stale), ([], 2, 0))
 
 
 class TopicPairingTest(unittest.TestCase):
