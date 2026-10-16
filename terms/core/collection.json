@@ -450,6 +450,12 @@
           "Asociados",
           "Asociada",
           "Asociadas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bassociate\\b",
+            "reason": "lower-case associate is the verb (asociar, juntarse) or a colleague; the guild rank is capitalized."
+          }
         ]
       },
       "rationale": "Mages Guild, Fighters Guild and Morag Tong rank 1, DECISIONS 72; replaces \"Afiliado\", which stays only as the plain verb/adjective.",
@@ -467,173 +473,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_ancestorsandthedunmer",
-          "field": "text",
-          "topic": "",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_vivec_murders",
-          "field": "text",
-          "topic": "",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "13666162131264821855",
-          "field": "text",
-          "topic": "Greeting 4",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "14064224683174427359",
-          "field": "text",
-          "topic": "Greeting 4",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1761623156148938047",
-          "field": "text",
-          "topic": "Hello",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "18760185912240831745",
-          "field": "text",
-          "topic": "Morag Tong",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "20853211632188221626",
-          "field": "text",
-          "topic": "Morag Tong",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "212403159750086488",
-          "field": "text",
-          "topic": "Hello",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "218541500069228263",
-          "field": "text",
-          "topic": "Greeting 7",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "23618236412307718290",
-          "field": "text",
-          "topic": "asesino podía atacar",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2591227408173299954",
-          "field": "text",
-          "topic": "Hello",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2605131512188323420",
-          "field": "text",
-          "topic": "Greeting 4",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "3134028020260168750",
-          "field": "text",
-          "topic": "Greeting 4",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "7675162242993210857",
-          "field": "text",
-          "topic": "Morag Tong",
-          "reason": "associate the verb (asociar, juntarse), not the guild rank Afiliado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "associate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "22936171001125416541",
-          "field": "text",
-          "topic": "pequeño secreto",
-          "reason": "\"an associate\" as a colleague, not the guild rank",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Mages Guild, Fighters Guild and Morag Tong rank 1, DECISIONS 72; replaces \"Afiliado\", which stays only as the plain verb/adjective."
       ],
@@ -1683,6 +1523,12 @@
         "forward_spanish_forms": [
           "Cuenco",
           "Cuencos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bbowl of the mine\\b",
+            "reason": "the bowl of the mine, a landform, not the Cuenco vessel."
+          }
         ]
       },
       "rationale": "Majority; Tazón and Taza dropped.",
@@ -1693,30 +1539,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "bowl.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "10287309621206803",
-          "field": "text",
-          "topic": "minas de ébano de Caldera",
-          "reason": "the bowl of the mine, a landform, not the Cuenco vessel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "bowl.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "3614114532609917037",
-          "field": "text",
-          "topic": "minas de ébano de Caldera",
-          "reason": "the bowl of the mine, a landform, not the Cuenco vessel.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Majority; Tazón and Taza dropped."
       ],
@@ -4403,6 +4226,12 @@
           "Delegado",
           "Delegados",
           "Delegada"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bdeputy marshal\\b",
+            "reason": "\"Deputy Marshal\" of the Buoyant Armigers, a compound office, not the East Empire Company rank."
+          }
         ]
       },
       "rationale": "East Empire Company rank 8, DECISIONS 72; replaces \"Comisionado\".",
@@ -4420,30 +4249,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "deputy.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "198632767870215793",
-          "field": "text",
-          "topic": "deudas de reparación de armadura",
-          "reason": "\"Deputy Marshal\" of the Buoyant Armigers, a compound office, not the East Empire Company rank.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "deputy.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2605812792617620127",
-          "field": "text",
-          "topic": "alguien en particular",
-          "reason": "\"Deputy Marshal\" of the Buoyant Armigers, a compound office, not the East Empire Company rank.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "East Empire Company rank 8, DECISIONS 72; replaces \"Comisionado\"."
       ],
@@ -4520,6 +4326,12 @@
           "Diamante",
           "Veta de diamantes",
           "Diamantes"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bdiamond pattern\\b",
+            "reason": "\"diamond pattern\" is the rhombus print, \"estampado de rombos\", not the gem (DECISIONS 78 and 84)."
+          }
         ]
       },
       "rationale": "Veta de Diamantes is the mineable rock Container.",
@@ -4532,41 +4344,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "diamond.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "190728058268904100",
-          "field": "text",
-          "topic": "mi colección",
-          "reason": "\"diamond pattern\" is the rhombus print, \"estampado de rombos\", not the gem (run 29)",
-          "status": "accepted"
-        },
-        {
-          "term_id": "diamond.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "27565137991632925745",
-          "field": "text",
-          "topic": "mi colección",
-          "reason": "\"diamond pattern\" is the rhombus print, \"estampado de rombos\", not the gem (run 29)",
-          "status": "accepted"
-        },
-        {
-          "term_id": "diamond.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "21811258015411882",
-          "field": "text",
-          "topic": "MS_ClutterCollector",
-          "reason": "Diamond pattern describes geometric rhombi on the fabric, not the gemstone (DECISIONS 78 and 84).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Veta de Diamantes is the mineable rock Container."
       ],
@@ -4661,6 +4439,12 @@
         "forward_spanish_forms": [
           "Draque",
           "Draques"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bdrake for drake\\b",
+            "reason": "the idiom \"pound for pound and drake for drake\", not the coin Draque."
+          }
         ]
       },
       "rationale": "The septim; \"draques\" is the currency word throughout.",
@@ -4679,97 +4463,9 @@
           "direction": "forward",
           "scope": "core",
           "type": "DialogueInfo",
-          "id": "13261247872688832685",
-          "field": "text",
-          "topic": "estilos de armadura ligera",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "13668241971705831167",
-          "field": "text",
-          "topic": "estilos de armadura ligera",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "17958291341163422651",
-          "field": "text",
-          "topic": "estilos de armadura ligera",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "226371357053325416",
-          "field": "text",
-          "topic": "estilos de armadura ligera",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "23296139855178278",
-          "field": "text",
-          "topic": "estilos de armadura ligera",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "26155226611790424302",
-          "field": "text",
-          "topic": "estilos de armadura ligera",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
           "id": "2642629656327448334",
           "field": "text",
           "topic": "Hello",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "269463199827123017",
-          "field": "text",
-          "topic": "estilos de armadura ligera",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "27508144572074118082",
-          "field": "text",
-          "topic": "estilos de armadura ligera",
           "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
           "status": "accepted"
         },
@@ -6339,6 +6035,12 @@
           "Guantelete",
           "Guanteletes",
           "Guant."
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:ran|run|runs|running|through) the gauntlet\\b",
+            "reason": "\"run the gauntlet\" and \"through the gauntlet\", the idiom, not the Guantelete armor piece."
+          }
         ]
       },
       "rationale": "Guante is Glove (Clothing), so it cannot also be Gauntlet; \"Guant.\" is the upstream abbreviation used where 31 characters bite.",
@@ -6360,30 +6062,7 @@
         }
       ],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "gauntlet.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_light armor1",
-          "field": "text",
-          "topic": "",
-          "reason": "\"run the gauntlet\", the idiom, not the Guantelete armor piece.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "gauntlet.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_medium armor3",
-          "field": "text",
-          "topic": "",
-          "reason": "\"run the gauntlet\", the idiom, not the Guantelete armor piece.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Guante is Glove (Clothing), so it cannot also be Gauntlet; \"Guant.\" is the upstream abbreviation used where 31 characters bite.",
         "Guante is Glove; the two cannot share a word (DECISIONS 18)."
@@ -6434,6 +6113,12 @@
           "vítrea",
           "vítreos",
           "vítreas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bglass of wine\\b",
+            "reason": "\"a glass of wine\", the drinking glass (copa), not the vidrio material."
+          }
         ]
       },
       "rationale": "The material, in names and prose alike (DECISIONS 50); cristal is kept only for crystal, and the drinking Green/Yellow Glass is a Vaso. \"glass-like\" is vítreo.",
@@ -6472,28 +6157,6 @@
           "field": "text",
           "topic": "",
           "reason": "\"raise a glass to his lips\" is the drinking glass, \"copa\", not the material (books run 02)",
-          "status": "accepted"
-        },
-        {
-          "term_id": "glass.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_mercantile3",
-          "field": "text",
-          "topic": "",
-          "reason": "\"her glass of wine\", the drinking glass: \"su copa de vino\", not the vidrio material.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "glass.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_marksman4",
-          "field": "text",
-          "topic": "",
-          "reason": "\"a glass of wine\", the drinking glass: \"copa\", not the vidrio material (books run 16).",
           "status": "accepted"
         }
       ],
@@ -7428,6 +7091,12 @@
           "Ocultarse",
           "Piel",
           "Pieles"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:to|he|they|them|you|can|can't|cannot|must|will|may|not|nor|still|always|longer|gotta|people --) hide\\b|\\band hide,|\\bhide(?:-out| out| behind)\\b",
+            "reason": "hide the verb (esconderse, ocultar): after a modal, \"to\" or a subject, or before \"out\" or \"behind\"; not the Hide spell or the animal-skin Piel (DECISIONS 214)."
+          }
         ]
       },
       "rationale": "The Spell (Spell:hide) is the verb, so Ocultarse; the animal-skin noun is Piel, which every \"X Hide\" ingredient uses.",
@@ -7446,769 +7115,10 @@
           "direction": "forward",
           "scope": "core",
           "type": "Book",
-          "id": "bk_bm_aevar",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_mixedunittactics",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_saryonisermonsmanuscript",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_saryonissermons",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
           "id": "bk_specialfloraoftamriel",
           "field": "text",
           "topic": "",
           "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_wordsclanmother",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_blunt weapon4",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_destruction4",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_marksman4",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_medium armor5",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_sneak2",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_spear3",
-          "field": "text",
-          "topic": "",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "10575313451653717284",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1138821410253995635",
-          "field": "text",
-          "topic": "mi oficio",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1149344969763724",
-          "field": "text",
-          "topic": "pequeño secreto",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "118258642054619141",
-          "field": "text",
-          "topic": "Thief",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "121811262528182595",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "13214166372160117024",
-          "field": "text",
-          "topic": "lo que has aprendido",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1460882643163512764",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "152712966473895580",
-          "field": "text",
-          "topic": "deslealtad entre los guardias",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1586618639181528156",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "163866067196863534",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "16827207742654928769",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "168792232029707820",
-          "field": "text",
-          "topic": "limosnas para los pobres",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "17123274931877423977",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "17290138162284619603",
-          "field": "text",
-          "topic": "TR_Assassins",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "17349247982972627264",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "17608309432745315343",
-          "field": "text",
-          "topic": "IC6_Rat",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "18187623347789218",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1928413707324032726",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "199192365597155084",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "20003557271645921",
-          "field": "text",
-          "topic": "regalo",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "20013219441605812658",
-          "field": "text",
-          "topic": "Ilunibi",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2042127785674821826",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "206761854481713449",
-          "field": "text",
-          "topic": "ayudarme",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "210412859139614537",
-          "field": "text",
-          "topic": "IC25_JonHawker_free",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "225312121524552673",
-          "field": "text",
-          "topic": "Ald Sotha",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2345746810339228",
-          "field": "text",
-          "topic": "A2_2_6thHouse",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "235328504303744698",
-          "field": "text",
-          "topic": "pequeño secreto",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "23576163852842721428",
-          "field": "text",
-          "topic": "asignación",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "242948734166397219",
-          "field": "text",
-          "topic": "esperanza de escapar",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2508418713134878230",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2528519293960621012",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "25630505260411398",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "262162221543512886",
-          "field": "text",
-          "topic": "pequeño secreto",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "277244506254615141",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "27919282561018216137",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2897213806961523909",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "296521538634238918",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "30608150332894615031",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "3076022391730410549",
-          "field": "text",
-          "topic": "Sorkvild el Cuervo",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "3161226813520917814",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "31700697639112591",
-          "field": "text",
-          "topic": "últimos rumores",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "3634127492333627256",
-          "field": "text",
-          "topic": "Su profesión",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "5492146632351213630",
-          "field": "text",
-          "topic": "A2_4_MiloGone",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "573911971773620585",
-          "field": "text",
-          "topic": "limosnas para los pobres",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "733229981219630379",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "7369323042729617853",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "73952271467114264",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "778188862443512121",
-          "field": "text",
-          "topic": "Dram Bero",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "7783853278979516",
-          "field": "text",
-          "topic": "Oculta Sus Ojos es Haj-Ei",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "8780137472545931892",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "9950264823186126056",
-          "field": "text",
-          "topic": "unirte a la Casa Redoran",
-          "reason": "hide the verb (esconderse), not the Hide spell or the animal-skin Piel.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "276181128340255511",
-          "field": "text",
-          "topic": "pequeño secreto",
-          "reason": "\"things that like to hide out\": the verb, not the skill",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_ThirskHistory",
-          "field": "text",
-          "topic": "",
-          "reason": "the verb \"hide out\" (Alain Montrose hiding in Thirsk), not the Hide skill (books run 02)",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_ThirskHistory_revised_f",
-          "field": "text",
-          "topic": "",
-          "reason": "the verb \"hide out\" (Alain Montrose hiding in Thirsk), not the Hide skill (books run 02)",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_ThirskHistory_revised_m",
-          "field": "text",
-          "topic": "",
-          "reason": "the verb \"hide out\" (Alain Montrose hiding in Thirsk), not the Hide skill (books run 02)",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "149368167362757",
-          "field": "text",
-          "topic": "Orcos en una ruina daédrica",
-          "reason": "the English verb \"hide out\" for where the orcs are hiding, not the Hide skill or hide the material (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1653215253471010588",
-          "field": "text",
-          "topic": "proteger a Barenziah",
-          "reason": "the English verb \"hide behind the screens\", not the Hide skill or hide the material (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "hide.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "32152301212691826536",
-          "field": "text",
-          "topic": "proteger a Barenziah",
-          "reason": "the English verb \"hide behind the screens\", not the Hide skill or hide the material (DECISIONS 214).",
           "status": "accepted"
         }
       ],
@@ -10079,6 +8989,12 @@
           "dominio",
           "maestría",
           "experto"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bmaster(?: files|/plugin)\\b",
+            "reason": "a master file is the .esm a plugin depends on, the loader's word, not the Maestro title."
+          }
         ]
       },
       "rationale": "Telvanni and guild title: Maestro Neloth, Maestra Therana; the common-noun senses are variants (\"master burial\" is the sepulcro of a tomb).",
@@ -10174,51 +9090,7 @@
           "direction": "forward",
           "scope": "core",
           "type": "GameSetting",
-          "id": "sGeneralMastPlugMismatchMsg",
-          "field": "value",
-          "topic": "",
-          "reason": "master file is the .esm a plugin depends on, the loader's word, not the Maestro title.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "master.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "GameSetting",
-          "id": "schangedmastersmsg",
-          "field": "value",
-          "topic": "",
-          "reason": "master as a common noun (jefe de seguridad, amo, experto), not the Maestro title.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "master.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "GameSetting",
-          "id": "sloadingmessage1",
-          "field": "value",
-          "topic": "",
-          "reason": "master as a common noun (jefe de seguridad, amo, experto), not the Maestro title.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "master.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "GameSetting",
           "id": "smaster",
-          "field": "value",
-          "topic": "",
-          "reason": "master as a common noun (jefe de seguridad, amo, experto), not the Maestro title.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "master.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "GameSetting",
-          "id": "smissingmastersmsg",
           "field": "value",
           "topic": "",
           "reason": "master as a common noun (jefe de seguridad, amo, experto), not the Maestro title.",
@@ -10991,6 +9863,12 @@
           "Operativo",
           "Operativos",
           "Operativa"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\boperative\\b",
+            "reason": "lower-case operative is an informant such as Addhiranirr (agente); the Blades and Thieves Guild rank is capitalized."
+          }
         ]
       },
       "rationale": "Thieves Guild rank 5, Blades rank 6 and Census and Excise rank 6, DECISIONS 72; replaces \"Operario\", a manual worker. Topic id \"ascendido a Operario\" still to be renamed.",
@@ -11008,63 +9886,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "operative.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_a1_v_vivecinformants",
-          "field": "text",
-          "topic": "",
-          "reason": "lower-case \"operative\" for Addhiranirr the informant, not the Blades or Thieves Guild rank.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "operative.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "140525241648531121",
-          "field": "text",
-          "topic": "Órdenes",
-          "reason": "lower-case \"operative\" for Addhiranirr the informant; agente is right.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "operative.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1505014022672216914",
-          "field": "text",
-          "topic": "Addhiranirr",
-          "reason": "lower-case \"operative\" for Addhiranirr the informant; agente is right.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "operative.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2452072631834729659",
-          "field": "text",
-          "topic": "Órdenes",
-          "reason": "lower-case \"operative\" for Addhiranirr the informant; agente is right.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "operative.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "31063204821378011980",
-          "field": "text",
-          "topic": "A1_V_VivecInformants",
-          "reason": "journal: lower-case \"operative\" for Addhiranirr the informant, not a rank.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Thieves Guild rank 5, Blades rank 6 and Census and Excise rank 6, DECISIONS 72; replaces \"Operario\", a manual worker. Topic id \"ascendido a Operario\" still to be renamed."
       ],
@@ -11345,6 +10167,12 @@
           "Decorada",
           "Decorados",
           "Decoradas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bornate\\b",
+            "reason": "lower-case ornate is the plain adjective; the Ornate item prefix Decorado is capitalized."
+          }
         ]
       },
       "rationale": "Majority; Adornado dropped.",
@@ -11355,118 +10183,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_acrobatics1",
-          "field": "text",
-          "topic": "",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_conjuration1",
-          "field": "text",
-          "topic": "",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_light armor3",
-          "field": "text",
-          "topic": "",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1073221625313808102",
-          "field": "text",
-          "topic": "tipos de armadura exótica",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1433124739157622171",
-          "field": "text",
-          "topic": "tipos de armadura exótica",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "17364246801593522284",
-          "field": "text",
-          "topic": "tipos de armadura exótica",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "275052597188132118",
-          "field": "text",
-          "topic": "tipos de armadura exótica",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "3075976112588917522",
-          "field": "text",
-          "topic": "tipos de armadura exótica",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "970820214929715523",
-          "field": "text",
-          "topic": "tipos de armadura exótica",
-          "reason": "ornate as a plain adjective, not the Ornate item prefix Decorado.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "ornate.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "BookSkill_Acrobatics4",
-          "field": "text",
-          "topic": "",
-          "reason": "\"ornate railings\" describes the fence, not the Ornate item prefix (books run 02)",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Majority; Adornado dropped."
       ],
@@ -11949,6 +10666,12 @@
           "Vasija",
           "Vasijas",
           "Puchero"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bmelting pot\\b",
+            "reason": "\"melting pot\", the figure for a mix of cultures, not the Vasija item."
+          }
         ]
       },
       "rationale": "The misc_de_pot_* meshes are ceramic vessels; the Container \"Pot\" (pot_01) is a cooking Puchero.",
@@ -11987,83 +10710,6 @@
           "id": "bookskill_alchemy3",
           "field": "text",
           "topic": "",
-          "reason": "melting pot or the alchemist's pot, not the Vasija item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "pot.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1188696531473425662",
-          "field": "text",
-          "topic": "cultura imperial",
-          "reason": "melting pot or the alchemist's pot, not the Vasija item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "pot.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "13147147122740218542",
-          "field": "text",
-          "topic": "Imperio",
-          "reason": "melting pot or the alchemist's pot, not the Vasija item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "pot.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1722344857439856",
-          "field": "text",
-          "topic": "cultura imperial",
-          "reason": "melting pot or the alchemist's pot, not the Vasija item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "pot.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1806422946233012774",
-          "field": "text",
-          "topic": "Imperio",
-          "reason": "melting pot or the alchemist's pot, not the Vasija item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "pot.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "18576225031714718718",
-          "field": "text",
-          "topic": "Imperio",
-          "reason": "melting pot or the alchemist's pot, not the Vasija item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "pot.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2250770692576229666",
-          "field": "text",
-          "topic": "Imperio",
-          "reason": "melting pot or the alchemist's pot, not the Vasija item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "pot.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "29205294936762893",
-          "field": "text",
-          "topic": "Imperio",
           "reason": "melting pot or the alchemist's pot, not the Vasija item.",
           "status": "accepted"
         },
@@ -12523,6 +11169,12 @@
           "Asolador",
           "Asoladores",
           "Segador"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bsea reavers?\\b",
+            "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction."
+          }
         ]
       },
       "rationale": "Owner call 2026-09-11: the Bloodmoon topic id \"Reavers\" is renamed \"Asoladores\", so every line that links it writes the Spanish word. Asolador keeps the menace the English carries; raider is a separate term (raider.legacy, Saqueador, for the Riekling Raider).",
@@ -12541,39 +11193,6 @@
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [
-        {
-          "term_id": "reaver.npc",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Class",
-          "id": "barbarian",
-          "field": "description",
-          "topic": "",
-          "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "reaver.npc",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2851582567448671",
-          "field": "text",
-          "topic": "pequeño secreto",
-          "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "reaver.npc",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "456720023181477534",
-          "field": "text",
-          "topic": "pequeño secreto",
-          "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction.",
-          "status": "accepted"
-        },
         {
           "term_id": "reaver.npc",
           "direction": "forward",
@@ -13002,6 +11621,12 @@
         "forward_spanish_forms": [
           "Río",
           "Ríos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\briver (?:basins|valleys)\\b",
+            "reason": "\"river basins\" and \"river valleys\" are geography (cuencas fluviales, valles), not the Río of a place name."
+          }
         ]
       },
       "rationale": "Iggnir River -> río Iggnir.",
@@ -13024,94 +11649,6 @@
           "field": "text",
           "topic": "",
           "reason": "\"running river language\", a poem's image, not the Río of a place name.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "river.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "12225288403258219610",
-          "field": "text",
-          "topic": "Elsweyr",
-          "reason": "\"river basins\" as geography: \"cuencas fluviales\", not a river name",
-          "status": "accepted"
-        },
-        {
-          "term_id": "river.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "15208233622466731668",
-          "field": "text",
-          "topic": "Elsweyr",
-          "reason": "\"river basins\" as geography: \"cuencas fluviales\", not a river name",
-          "status": "accepted"
-        },
-        {
-          "term_id": "river.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1738223040718611553",
-          "field": "text",
-          "topic": "Elsweyr",
-          "reason": "\"river basins\" as geography: \"cuencas fluviales\", not a river name",
-          "status": "accepted"
-        },
-        {
-          "term_id": "river.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "20351268971232418370",
-          "field": "text",
-          "topic": "Elsweyr",
-          "reason": "\"river basins\" as geography: \"cuencas fluviales\", not a river name",
-          "status": "accepted"
-        },
-        {
-          "term_id": "river.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "391292302890118000",
-          "field": "text",
-          "topic": "Elsweyr",
-          "reason": "\"river basins\" as geography: \"cuencas fluviales\", not a river name",
-          "status": "accepted"
-        },
-        {
-          "term_id": "river.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "10810221091046128251",
-          "field": "text",
-          "topic": "Morrowind",
-          "reason": "geography of Morrowind: rivers as landscape, not a river name",
-          "status": "accepted"
-        },
-        {
-          "term_id": "river.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "219685084866713461",
-          "field": "text",
-          "topic": "Morrowind",
-          "reason": "geography of Morrowind: rivers as landscape, not a river name",
-          "status": "accepted"
-        },
-        {
-          "term_id": "river.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "31955135431556021582",
-          "field": "text",
-          "topic": "Morrowind",
-          "reason": "geography of Morrowind: rivers as landscape, not a river name",
           "status": "accepted"
         }
       ],
@@ -16391,6 +14928,12 @@
           "Brujos-guerreros",
           "Guerrero-brujo",
           "Guerreros-brujos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bwitch kings\\b",
+            "reason": "the witch kings of High Rock, not the feminine Class Bruja."
+          }
         ]
       },
       "rationale": "Feminine: the Glenmoril and Bloodmoon witches are women. Warlock is Brujo, so the Class \"Witch\" cannot be. The Ashlander witch-warrior is male, so the compound is masculine.",
@@ -16402,28 +14945,6 @@
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [
-        {
-          "term_id": "witch.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_corpsepreperation1_c",
-          "field": "text",
-          "topic": "",
-          "reason": "witch kings, witch-wizards and a generic witch: not the feminine Class Bruja.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "witch.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_corpsepreperation1_o",
-          "field": "text",
-          "topic": "",
-          "reason": "witch kings, witch-wizards and a generic witch: not the feminine Class Bruja.",
-          "status": "accepted"
-        },
         {
           "term_id": "witch.legacy",
           "direction": "forward",
@@ -27150,6 +25671,12 @@
         ],
         "forward_spanish_forms": [
           "Lady Almalexia"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bour lady almalexia\\b",
+            "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DECISIONS 317(2))."
+          }
         ]
       },
       "rationale": "Lord and Lady stay capitalized English loans before a name (DECISIONS 46, 314(4)), like Lord Vivec and Lord Sotha Sil; one goddess keeps one name in every plugin. 'our Lady Almalexia' is devotional and stays 'nuestra señora Almalexia'.",
@@ -27170,50 +25697,6 @@
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [
-        {
-          "term_id": "lady-almalexia.title",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1341214310488912053",
-          "field": "text",
-          "topic": "servicio a nuestra señora",
-          "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DECISIONS 317(2)).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "lady-almalexia.title",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "145226262087910773",
-          "field": "text",
-          "topic": "nuevos reclutas",
-          "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DECISIONS 317(2)).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "lady-almalexia.title",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1461824651463326415",
-          "field": "text",
-          "topic": "Greeting 1",
-          "reason": "\"our Lady Almalexia\" is devotional and carries the topic \"servicio a nuestra señora\" (DECISIONS 317(2)).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "lady-almalexia.title",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "238876082309514988",
-          "field": "text",
-          "topic": "las Manos",
-          "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DECISIONS 317(2)).",
-          "status": "accepted"
-        },
         {
           "term_id": "lady-almalexia.title",
           "direction": "forward",
@@ -30937,7 +29420,10 @@
         ],
         "forward_spanish_forms": [
           "Bastón de Maryon"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name drops the personal name for the 31-character inventory width; prose keeps \"Felen Maryon\", so only name fields must use the name form (DECISIONS 214)."
+        }
       },
       "rationale": "The English says only 'Maryon's Staff'; 'de ébano' is an addition. Quoted in prose (1).",
       "provenance": "documented",
@@ -30954,30 +29440,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "maryon-s-staff.weapon",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1225078603247526709",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "the English says \"Felen Maryon's Staff\"; the prose keeps the full personal name that the Weapon name drops for width (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "maryon-s-staff.weapon",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "19880206552472026882",
-          "field": "text",
-          "topic": "trabajos",
-          "reason": "the English says \"Felen Maryon's staff\"; the prose keeps the full personal name that the Weapon name drops for width (DECISIONS 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -31170,7 +29633,10 @@
         ],
         "forward_spanish_forms": [
           "Lanza del Prínc. de las Nieves"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
+        }
       },
       "rationale": "The book bk_snowprince and every dialogue line say 'Príncipe de las Nieves' (capitalized epithet); the unabbreviated form is 32 characters, so it takes the abbreviation the book title itself uses ('Caída del Prínc. de las Nieves').",
       "provenance": "documented",
@@ -31187,19 +29653,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "spear-of-the-snow-prince.weapon",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_snowprince",
-          "field": "text",
-          "topic": "",
-          "reason": "prose about the armor and spear of the Snow Prince; the Weapon name is abbreviated for the inventory width (DECISIONS 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -34232,7 +32686,10 @@
         ],
         "forward_spanish_forms": [
           "Cinto de arm. media sanguínea"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
+        }
       },
       "rationale": "The spell Sanguine Balanced Armor is 'Armadura media sanguínea'; 'equilibr.' is an invented abbreviation that disagrees with it.",
       "provenance": "documented",
@@ -34249,41 +32706,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "belt-of-sanguine-balanced-armor.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "42698712920931994",
-          "field": "text",
-          "topic": "Armadura media sanguínea",
-          "reason": "the Clothing name abbreviates \"arm. media\" for the inventory width; prose spells the belt out (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "belt-of-sanguine-balanced-armor.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "70495852196721631",
-          "field": "text",
-          "topic": "MT_S_BalancedArmor",
-          "reason": "the Clothing name abbreviates \"arm. media\" for the inventory width; prose spells the belt out (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "belt-of-sanguine-balanced-armor.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "760532696120096908",
-          "field": "text",
-          "topic": "Armadura media sanguínea",
-          "reason": "the Clothing name abbreviates \"arm. media\" for the inventory width; prose spells the belt out (DECISIONS 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -34476,7 +32899,10 @@
         ],
         "forward_spanish_forms": [
           "Cinto de artes marc. sanguíneas"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
+        }
       },
       "rationale": "The preposition fits in 31; the spell is 'Artes marciales sanguíneas'.",
       "provenance": "documented",
@@ -34493,41 +32919,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "belt-of-sanguine-martial-craft.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "19449303251641231983",
-          "field": "text",
-          "topic": "Artes Marciales sanguíneas",
-          "reason": "the Clothing name abbreviates \"artes marc.\" for the inventory width; prose spells the belt out (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "belt-of-sanguine-martial-craft.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "206802147221039148",
-          "field": "text",
-          "topic": "Artes Marciales sanguíneas",
-          "reason": "the Clothing name abbreviates \"artes marc.\" for the inventory width; prose spells the belt out (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "belt-of-sanguine-martial-craft.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "29439180751115513648",
-          "field": "text",
-          "topic": "MT_S_MartialCraft",
-          "reason": "the Clothing name abbreviates \"artes marc.\" for the inventory width; prose spells the belt out (DECISIONS 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -36743,7 +35135,10 @@
         ],
         "forward_spanish_forms": [
           "Perg. intervención de Almsivi"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
+        }
       },
       "rationale": "Spell 'Almsivi Intervention' = 'Intervención de Almsivi' (DECISIONS 152); both prepositions restored, 'Perg.' rung so the two Interventions share one shape.",
       "provenance": "documented",
@@ -36760,19 +35155,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "scroll-of-almsivi-intervention.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_pilgrimspath",
-          "field": "text",
-          "topic": "",
-          "reason": "a generic reference to a scroll of ALMSIVI Intervention; the Book name is abbreviated for the inventory width (DECISIONS 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -37301,7 +35684,10 @@
         ],
         "forward_spanish_forms": [
           "Perg. intervención divina"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form (DECISIONS 214)."
+        }
       },
       "rationale": "Spell 'Divine Intervention' = 'Intervención divina'; shares the Almsivi scroll's shape.",
       "provenance": "documented",
@@ -37318,19 +35704,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "scroll-of-divine-intervention.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "199701931547912601",
-          "field": "text",
-          "topic": "Intervención divina",
-          "reason": "a generic reference to a scroll of Divine Intervention; the Book name is abbreviated for the inventory width (DECISIONS 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -42857,7 +41231,10 @@
         ],
         "forward_spanish_forms": [
           "Estatutos: Gremio de Luchadores"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name uses the \"Estatutos: X\" list form; prose says \"los Estatutos del Gremio de Luchadores\", so only name fields must use the name form (DECISIONS 214)."
+        }
       },
       "rationale": "Inner title \"Imperial Charter of the Guild of Fighters\": a charter is estatutos/carta constitutiva, not a convenio (agreement). 31 chars forces the colon. bk_chartermg (\"Convenio: Gremio de Magos\", other slice) should follow.",
       "provenance": "documented",
@@ -42874,30 +41251,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "fighters-guild-charter.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "16586289352405617021",
-          "field": "text",
-          "topic": "unirte al Gremio de Luchadores",
-          "reason": "the Book name uses the \"Estatutos: X\" list form; speech says \"los Estatutos del Gremio de Luchadores\" (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "fighters-guild-charter.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2739375643256517662",
-          "field": "text",
-          "topic": "unirte al Gremio de Luchadores",
-          "reason": "the Book name uses the \"Estatutos: X\" list form; speech says \"los Estatutos del Gremio de Luchadores\" (DECISIONS 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -44080,6 +42434,12 @@
         ],
         "forward_spanish_forms": [
           "Sobre Morrowind"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bon Morrowind\\b",
+            "reason": "lower-case \"on Morrowind\" is the preposition (a curse on, the Blight on, attacks on), not the book On Morrowind (DECISIONS 214 and 313)."
+          }
         ]
       },
       "rationale": "An essay on the province ('On Morrowind, the Imperial Province, by Erramanwe of Sunhold'); 'En Morrowind' read the preposition as a location. Text heading needs the same sweep.",
@@ -44097,52 +42457,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "on-morrowind.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_poisonsong4",
-          "field": "text",
-          "topic": "",
-          "reason": "the English preposition phrase \"a curse on Morrowind\", not the book \"On Morrowind\" (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "on-morrowind.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "64656832201369265",
-          "field": "text",
-          "topic": "vecinos de Morrowind",
-          "reason": "the English preposition phrase \"a greedy eye on Morrowind's borders\", not the book \"On Morrowind\" (DECISIONS 214).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "on-morrowind.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_heavy armor2",
-          "field": "text",
-          "topic": "",
-          "reason": "\"no Imperial attacks on Morrowind\", the preposition, not the book title: \"ataques imperiales contra Morrowind\".",
-          "status": "accepted"
-        },
-        {
-          "term_id": "on-morrowind.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_vivecs_plan",
-          "field": "text",
-          "topic": "",
-          "reason": "\"the Blight on Morrowind\", the preposition, not the book title: \"la Plaga en Morrowind\" (DECISIONS 313).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -45847,7 +44162,10 @@
         ],
         "forward_spanish_forms": [
           "La verdadera naturaleza orca"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form; the book's own title line keeps the full title (DECISIONS 157 and 214)."
+        }
       },
       "rationale": "'real' was a calque of 'true'. 'La verdadera naturaleza de los orcos' is 36; the race word goes adjectival as in DECISIONS 152(4) ('Fuerza orca').",
       "provenance": "documented",
@@ -45864,19 +44182,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "the-true-nature-of-orcs.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_truenatureoforcs",
-          "field": "text",
-          "topic": "",
-          "reason": "the book's own title line keeps \"La verdadera naturaleza de los orcos\" (36 characters); the Book name is the 31-character form (DECISIONS 157 and 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -46363,7 +44669,10 @@
         ],
         "forward_spanish_forms": [
           "Palabras de la madre Ahnissi"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name is shortened for the 31-character inventory width; prose spells the full name out, so only name fields must use the name form; the book's own title line keeps \"madre del clan\" (DECISIONS 157 and 214)."
+        }
       },
       "rationale": "FLAG for owner. 'Palabras madre clan Ahnissi' dropped both prepositions. The full title is 'Palabras de la madre del clan Ahnissi' (37 characters; the corpus prose writes 'madre del clan Ahnissi'), and no rung of DECISIONS 25 reaches 31 without losing either the clan or the name -- 'Palabras de madre del clan Ahnissi' is still 34. This drops 'del clan'; the title line inside the book keeps the full form.",
       "provenance": "documented",
@@ -46380,19 +44689,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "words-of-clan-mother-ahnissi.book",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_wordsclanmother",
-          "field": "text",
-          "topic": "",
-          "reason": "the title line inside the book keeps \"madre del clan\", which the Book name drops for width, as DECISIONS 157 records (DECISIONS 214).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -46635,7 +44932,10 @@
         ],
         "forward_spanish_forms": [
           "Anillo detectar encantamiento"
-        ]
+        ],
+        "names_only": {
+          "reason": "the name drops the preposition for the 31-character inventory width; prose keeps it, \"un anillo de Detectar encantamiento\", so only name fields must use the name form (DECISIONS 159)."
+        }
       },
       "rationale": "Mangled 'd' removed; follows 'Poción detectar encantamiento', which drops the preposition the same way (DECISIONS 156).",
       "provenance": "documented",
@@ -46652,63 +44952,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "detect-enchantment-ring.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "12249215252745012615",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "detect-enchantment-ring.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1578829326764123625",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "detect-enchantment-ring.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2535447501761520275",
-          "field": "text",
-          "topic": "IC18_Silver_Staff",
-          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "detect-enchantment-ring.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "29088146022719413342",
-          "field": "text",
-          "topic": "IC18_Silver_Staff",
-          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "detect-enchantment-ring.clothing",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "567632522863720191",
-          "field": "text",
-          "topic": "Bastón de Plata de la Deshonra",
-          "reason": "The English says 'a Detect Enchantment ring' in running prose; the Spanish keeps the preposition the 31-character name drops, 'un anillo de Detectar encantamiento' (DECISIONS 159).",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },

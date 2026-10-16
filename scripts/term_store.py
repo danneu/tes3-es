@@ -37,10 +37,28 @@ class Spanish(TypedDict):
     unclassified: list[str]
 
 
+class EnglishExclusion(TypedDict):
+    """An English sense that is not this term (TOOLING 328).
+
+    `pattern` is a Python regex matched against the unescaped, unfolded
+    English, so it is case-sensitive unless it says `(?i)`. Every span it
+    matches is blanked before the term's forms are matched.
+    """
+    pattern: str
+    reason: str
+
+
+class NamesOnly(TypedDict):
+    """The term is an inventory label: it is enforced in name fields only."""
+    reason: str
+
+
 class Matching(TypedDict):
     policy: Literal["legacy-v1"]
     forward_english_forms: list[str]
     forward_spanish_forms: list[str]
+    excluded_english: NotRequired[list[EnglishExclusion]]
+    names_only: NotRequired[NamesOnly]
 
 
 class Reservation(TypedDict):
@@ -210,9 +228,32 @@ def _term(value: Any, where: str, decisions: set[int]) -> Term:
     for key in ("inflections", "unclassified"):
         _strings(spanish[key], f"{where}.spanish.{key}")
     _qualified(spanish["alternatives"], f"{where}.spanish.alternatives")
-    matching = _object(obj["matching"], set(Matching.__required_keys__), set(), where)
+    # `from __future__ import annotations` hides NotRequired from TypedDict,
+    # so the optional keys are named here, as `override` is for Term.
+    optional_matching = {"excluded_english", "names_only"}
+    matching = _object(obj["matching"], set(Matching.__annotations__) - optional_matching,
+                       optional_matching, where)
     if matching["policy"] != "legacy-v1":
         raise ValueError(f"{where}: unsupported matching policy {matching['policy']!r}")
+    if "excluded_english" in matching:
+        exclusions = _list(matching["excluded_english"], f"{where}.excluded_english")
+        if not exclusions:
+            raise ValueError(f"{where}: excluded_english must be nonempty when present")
+        patterns: set[str] = set()
+        for exclusion in exclusions:
+            exclusion = _object(exclusion, set(EnglishExclusion.__required_keys__), set(), where)
+            pattern = _string(exclusion["pattern"], f"{where}.excluded_english.pattern")
+            _string(exclusion["reason"], f"{where}.excluded_english.reason")
+            try:
+                re.compile(pattern)
+            except re.error as error:
+                raise ValueError(f"{where}: invalid excluded_english pattern {pattern!r}: {error}") from error
+            if pattern in patterns:
+                raise ValueError(f"{where}: duplicate excluded_english pattern {pattern!r}")
+            patterns.add(pattern)
+    if "names_only" in matching:
+        names_only = _object(matching["names_only"], set(NamesOnly.__required_keys__), set(), where)
+        _string(names_only["reason"], f"{where}.names_only.reason")
     forward_en = _strings(matching["forward_english_forms"], where, nonempty=True)
     forward_es = _strings(matching["forward_spanish_forms"], where, nonempty=True)
     known_en = {normalize(s) for s in [english["canonical"], *english["aliases"],

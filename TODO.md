@@ -9,13 +9,16 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       former TSV authorities and the guesswork about which layer owns a term.
       Status: done -- `terms/` with `just term` lookup, `terms/decisions.md` as
       the generated index and `terms/migration-report.md` (DECISIONS 80).
-- [ ] **Explicit matching rules in the glossary checker.** Per term: whole
+- [x] **Explicit matching rules in the glossary checker.** Per term: whole
       word, case sensitivity, plurals via the inflection list, and an optional
       context regex for "this English sense only". Removes the remaining sense
       ambiguity and most record exceptions.
-      Status: whole-word, case/accent folding and escaped-whitespace
-      normalization are implemented and tested; `legacy-v1` enforces only a
-      term's listed forms, and contextual qualification is not implemented.
+      Status: done -- whole-word, case/accent folding and escaped-whitespace
+      normalization as before; a term's `matching.excluded_english`
+      (case-sensitive regexes for the senses it does not cover) and
+      `matching.names_only` replace 170 of the 285 record exceptions, with
+      the same stale policy (TOOLING 328). Plurals stay explicit in
+      `forward_english_forms`: inflections do not add matching (entry 80).
 - [ ] **One-command run loop.** A script that owns extract, workflow launch,
       dispute extraction from `journal.jsonl`, apply with a per-file force
       list, sweeps, checks, spell-allow prompts and the STATUS run-log row.

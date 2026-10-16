@@ -13,6 +13,11 @@ The term exceptions live in the `exceptions` array of each term of
 every other exception file of the tree keeps (see `scripts/keeps.py`): a row
 names what it excuses, and a row that excuses nothing is stale. `check`
 prints one line per stale row and exits 1.
+
+A term's sense rules (`matching.excluded_english`, `matching.names_only`,
+TOOLING 328) narrow where its English demands the Spanish, for a whole class
+of records at once. They never touch a name field, and they follow the same
+stale policy: a rule that excuses no finding is printed and fails the check.
 """
 
 import argparse
@@ -27,13 +32,15 @@ from typing import Any
 import unicodedata
 
 from aligned import AlignedRow, read_aligned, require_unique
-from term_store import Store, ResolvedTerm, ExceptionRule
+from term_store import Store, ResolvedTerm, ExceptionRule, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
 NAME_LIMIT = 31
 HERE = Path(__file__).resolve().parents[1]
 UNESCAPE = re.compile(r"\\[nrt]")
 ExceptionKey = tuple[str, str, str, str, str, str, str]
+# A sense rule: (defining layer, term id, rule kind, pattern or "").
+RuleKey = tuple[str, str, str, str]
 
 
 def fold(text: str) -> str:
@@ -103,6 +110,7 @@ class Diagnostic:
     explanation: str = ""
     expected_forms: list[str] = field(default_factory=list)
     exception: ExceptionRule | None = None
+    rule: dict[str, str] | None = None
 
 
 def collection_path(store: Store, scope: str) -> str:
@@ -122,11 +130,38 @@ def stale_line(store: Store, exception: ExceptionRule) -> str:
             + json.dumps(exception, ensure_ascii=False))
 
 
+def stale_rule_line(store: Store, rule: dict[str, str]) -> str:
+    """One stale sense rule, in the style of a stale exception."""
+    return (f"lint: stale {collection_path(store, rule['layer'])} "
+            + json.dumps(rule, ensure_ascii=False))
+
+
+def sense_rules(layer: str, term: Term) -> list[dict[str, str]]:
+    """The sense rules one layer's own definition of a term declares."""
+    matching = term["matching"]
+    rules = [{"term_id": term["id"], "layer": layer, "rule": "excluded_english",
+              "pattern": exclusion["pattern"], "reason": exclusion["reason"]}
+             for exclusion in matching.get("excluded_english", [])]
+    if "names_only" in matching:
+        rules.append({"term_id": term["id"], "layer": layer, "rule": "names_only",
+                      "pattern": "", "reason": matching["names_only"]["reason"]})
+    return rules
+
+
+def rule_key(rule: dict[str, str]) -> RuleKey:
+    return (rule["layer"], rule["term_id"], rule["rule"], rule["pattern"])
+
+
 @dataclass
 class CheckReport:
     findings: list[Diagnostic] = field(default_factory=list)
     stale_exceptions: list[ExceptionRule] = field(default_factory=list)
     used_exceptions: int = 0
+    stale_rules: list[dict[str, str]] = field(default_factory=list)
+    rule_allowances: int = 0
+
+    def stale(self) -> int:
+        return len(self.stale_exceptions) + len(self.stale_rules)
 
     def count(self, status: str, direction: str | None = None) -> int:
         return sum(item.status == status and (direction is None or item.direction == direction)
@@ -139,6 +174,38 @@ class CompiledTerm:
     english: list[tuple[str, re.Pattern[str]]]
     spanish: list[re.Pattern[str]]
     reservations: list[tuple[list[re.Pattern[str]], list[re.Pattern[str]]]]
+    exclusions: list[tuple[re.Pattern[str], dict[str, str]]] = field(default_factory=list)
+    names_only: dict[str, str] | None = None
+
+    def narrowed(self, english: str, field_name: str) -> tuple[str, list[dict[str, str]]]:
+        """The folded English this term is matched against, and the rules that narrowed it.
+
+        `english` is the unescaped, unfolded text. A names-only term is
+        matched against nothing outside a name field; otherwise each
+        exclusion's spans are blanked. A rule is credited when it alone
+        removes at least one of the term's occurrences. Name fields are
+        never narrowed.
+        """
+        if is_name(field_name) or (not self.exclusions and self.names_only is None):
+            return fold(english), []
+        if self.names_only is not None:
+            return "", [self.names_only]
+        before = self.occurrences(fold(english))
+        blanked, credited, touched = english, [], []
+        for pattern, rule in self.exclusions:
+            if pattern.search(english):
+                touched.append(rule)
+                if self.occurrences(fold(pattern.sub(" ", english))) < before:
+                    credited.append(rule)
+            blanked = pattern.sub(" ", blanked)
+        folded = fold(blanked)
+        # Rules that only remove occurrences together share the credit.
+        if not credited and self.occurrences(folded) < before:
+            credited = touched
+        return folded, credited
+
+    def occurrences(self, folded: str) -> int:
+        return sum(len(pattern.findall(folded)) for _, pattern in self.english)
 
 
 EnglishIndex = dict[str, list[tuple[int, str, re.Pattern[str]]]]
@@ -166,15 +233,21 @@ def first_word(folded_form: str) -> str:
 
 
 def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
-    return [CompiledTerm(
-        resolved,
-        [(fold(form), word_re(form)) for form in
-         resolved.definition["matching"]["forward_english_forms"]],
-        [word_re(form) for form in resolved.definition["matching"]["forward_spanish_forms"]],
-        [([word_re(form) for form in reservation["spanish_forms"]],
-          [word_re(form) for form in reservation["required_english_forms"]])
-         for reservation in resolved.definition["reservations"]])
-        for resolved in store.resolve(scope).values()]
+    compiled = []
+    for resolved in store.resolve(scope).values():
+        rules = sense_rules(resolved.ancestry[-1].layer, resolved.definition)
+        compiled.append(CompiledTerm(
+            resolved,
+            [(fold(form), word_re(form)) for form in
+             resolved.definition["matching"]["forward_english_forms"]],
+            [word_re(form) for form in resolved.definition["matching"]["forward_spanish_forms"]],
+            [([word_re(form) for form in reservation["spanish_forms"]],
+              [word_re(form) for form in reservation["required_english_forms"]])
+             for reservation in resolved.definition["reservations"]],
+            [(re.compile(rule["pattern"]), rule) for rule in rules
+             if rule["rule"] == "excluded_english"],
+            next((rule for rule in rules if rule["rule"] == "names_only"), None)))
+    return compiled
 
 
 def compile_scope(store: Store, scope: str) -> CompiledScope:
@@ -219,16 +292,29 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
                 if exception["scope"] == scope:
                     allowed[key_for_exception(exception)] = exception
     used: set[ExceptionKey] = set()
+    # Every layer's own rules, so a rule of a layer absent from the input is
+    # still visibly stale, as an exception is.
+    rules: dict[RuleKey, dict[str, str]] = {
+        rule_key(rule): rule
+        for layer, collection in store.collections.items()
+        for definition in collection["terms"] for rule in sense_rules(layer, definition)}
+    used_rules: set[RuleKey] = set()
     report = CheckReport()
 
     def emit(row: AlignedRow, term: CompiledTerm, direction: str,
-             trigger: str, expected: str, expected_forms: list[str], ambiguous: bool = False) -> None:
+             trigger: str, expected: str, expected_forms: list[str], ambiguous: bool = False,
+             credited: list[dict[str, str]] | None = None) -> None:
         definition = term.resolved.definition
         key = exception_key(definition["id"], direction, row["scope"], row["type"],
                             row["id"], row["field"], row["topic"])
         status, explanation = "divergence", ""
         applied_exception: ExceptionRule | None = None
-        if ambiguous:
+        applied_rule: dict[str, str] | None = None
+        if credited:
+            status, explanation, applied_rule = "allowed", credited[0]["reason"], credited[0]
+            used_rules.update(rule_key(rule) for rule in credited)
+            report.rule_allowances += 1
+        elif ambiguous:
             status = "non-enforcement"
             explanation = "overlapping senses; legacy-v1 cannot select a concept"
         elif key in allowed and not is_name(row["field"]):
@@ -239,10 +325,11 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
         report.findings.append(Diagnostic(
             status, direction, definition["id"], trigger, expected, row,
             term.resolved.origin, definition["rationale"], definition["decision_refs"],
-            explanation, expected_forms, applied_exception))
+            explanation, expected_forms, applied_exception, applied_rule))
 
     for row in rows:
-        english, spanish = fold(unescape(row["en"])), fold(unescape(row["es"]))
+        original = unescape(row["en"])
+        english, spanish = fold(original), fold(unescape(row["es"]))
         ambiguous_forms = ambiguities[row["scope"]]
         scope = compiled[row["scope"]]
         matches = english_matches(scope, english)
@@ -251,25 +338,44 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
             definition = term.resolved.definition
             hits = matches.get(position, set())
             matched = [form for form, _ in term.english if form in hits]
+            term_english, credited = english, []
+            if term.exclusions or term.names_only is not None:
+                term_english, credited = term.narrowed(original, row["field"])
+            if credited:
+                narrowed = [form for form, pattern in term.english
+                            if form in hits and pattern.search(term_english)]
+                if matched and not narrowed:
+                    # The rule removed every occurrence: report it as an
+                    # allowance only where the term would have fired.
+                    if (all(form in ambiguous_forms for form in matched)
+                            or not any(pattern.search(spanish) for pattern in term.spanish)):
+                        emit(row, term, "forward", definition["english"]["canonical"],
+                             definition["spanish"]["preferred"],
+                             definition["matching"]["forward_spanish_forms"], credited=credited)
+                matched = narrowed
             if matched:
                 ambiguous = all(form in ambiguous_forms for form in matched)
                 if ambiguous or not any(pattern.search(spanish) for pattern in term.spanish):
                     emit(row, term, "forward", definition["english"]["canonical"],
                          definition["spanish"]["preferred"],
                          definition["matching"]["forward_spanish_forms"], ambiguous)
+            if term.names_only is not None and not is_name(row["field"]):
+                continue
             for reservation, (es_patterns, en_patterns) in zip(
                     definition["reservations"], term.reservations):
                 if any(pattern.search(spanish) for pattern in es_patterns):
                     # An English spelling shared by senses cannot authorize a
                     # reverse semantic claim either. Unique aliases can select.
+                    # An excluded English sense does not authorize it either.
                     ambiguous = (any(form in ambiguous_forms for form, _ in term.english)
                                  and not any(form not in ambiguous_forms for form in matched))
-                    if ambiguous or not any(pattern.search(english) for pattern in en_patterns):
+                    if ambiguous or not any(pattern.search(term_english) for pattern in en_patterns):
                         emit(row, term, "reverse", reservation["spanish_forms"][0],
                              reservation["required_english_forms"][0],
                              reservation["required_english_forms"], ambiguous)
     report.used_exceptions = len(used)
     report.stale_exceptions = [allowed[key] for key in sorted(allowed.keys() - used)]
+    report.stale_rules = [rules[key] for key in sorted(rules.keys() - used_rules)]
     return report
 
 
@@ -292,14 +398,17 @@ def check(terms: str, aligned: str, explain: bool = False,
                 columns += [item.explanation, item.rationale,
                             ",".join(map(str, item.decision_refs)),
                             json.dumps(item.expected_forms, ensure_ascii=False),
-                            json.dumps(item.exception, ensure_ascii=False)]
+                            json.dumps(item.exception or item.rule, ensure_ascii=False)]
             print("\t".join(columns))
     for exception in report.stale_exceptions:
         print(stale_line(store, exception), file=sys.stderr)
+    for rule in report.stale_rules:
+        print(stale_rule_line(store, rule), file=sys.stderr)
     print(f"check: {report.count('divergence', 'forward')} divergences, "
           f"{report.count('divergence', 'reverse')} reserved-word misuses, "
           f"{report.used_exceptions} allowed by term exceptions, "
-          f"{len(report.stale_exceptions)} stale, "
+          f"{report.rule_allowances} allowed by sense rules, "
+          f"{report.stale()} stale, "
           f"{report.count('non-enforcement')} non-enforcement", file=sys.stderr)
     return report
 
@@ -481,7 +590,7 @@ def main(argv: list[str]) -> int:
             candidates(args.aligned, args.min_count)
         elif args.command == "check":
             report = check(args.terms, args.aligned, args.explain, args.machine)
-            if report.stale_exceptions:
+            if report.stale():
                 return 1
         else:
             fix(args.terms, args.aligned, args.src_dirs, args.dry_run)

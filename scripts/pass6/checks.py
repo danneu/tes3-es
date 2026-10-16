@@ -240,7 +240,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # for every other exception file: a term exception that excuses
         # nothing is a decision that no longer describes the tree.
         stale = one_count(r'^check: \d+ divergences, \d+ reserved-word misuses, '
-                          r'\d+ allowed by term exceptions, (\d+) stale, '
+                          r'\d+ allowed by term exceptions, '
+                          r'\d+ allowed by sense rules, (\d+) stale, '
                           r'\d+ non-enforcement$', stdout + '\n' + stderr)
         # Prose findings are a gate like the name rows since L02 closed the
         # last of them; the ratchet row that held them down is gone.

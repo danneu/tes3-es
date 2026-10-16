@@ -39,7 +39,8 @@ class ChecksTests(unittest.TestCase):
         # count the runner reads from it -- arrives on stderr.
         self.errors = {
             'lint': 'check: 0 divergences, 0 reserved-word misuses, '
-                    '0 allowed by term exceptions, 0 stale, 0 non-enforcement',
+                    '0 allowed by term exceptions, 0 allowed by sense rules, '
+                    '0 stale, 0 non-enforcement',
         }
 
     def commands(self, exit_codes: dict[str, int] | None = None,

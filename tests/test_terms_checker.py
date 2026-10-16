@@ -219,6 +219,106 @@ class TermsCheckerTest(unittest.TestCase):
         self.assertIn('"id": "gone"', errors.getvalue())
         self.assertIn("0 divergences", errors.getvalue())
 
+    def test_excluded_english_sense_is_blanked_per_occurrence_and_case_sensitive(self) -> None:
+        hide = term("hide", "Hide", "Piel")
+        hide["matching"]["excluded_english"] = [
+            {"pattern": r"\bto hide\b", "reason": "The verb, not the skin."}]
+        self.collection("core", [hide])
+        for english, spanish, status in (
+                ("You must learn to hide.", "Debes aprender a esconderte.", "allowed"),
+                # Case-sensitive unless the pattern says (?i).
+                ("To hide is wise.", "Esconderse es sabio.", "divergence"),
+                # A remaining occurrence of the term is still enforced.
+                ("Sell guar hide, then go to hide.", "Vende cuero y escóndete.", "divergence"),
+                ("Sell guar hide, then go to hide.", "Vende piel y escóndete.", None),
+                # A row that already complies is not reported at all.
+                ("Learn to hide.", "Aprende a ocultar la piel.", None)):
+            with self.subTest(english=english, spanish=spanish):
+                findings = self.report([self.row(english, spanish)]).findings
+                self.assertEqual([hit.status for hit in findings], [status] if status else [])
+        allowed = self.report([self.row("Learn to hide.", "Escóndete.")]).findings[0]
+        self.assertEqual(allowed.explanation, "The verb, not the skin.")
+        self.assertEqual(allowed.rule, {"term_id": "hide", "layer": "core", "rule": "excluded_english",
+                                        "pattern": r"\bto hide\b", "reason": "The verb, not the skin."})
+        self.assertIsNone(allowed.exception)
+
+    def test_names_only_term_is_enforced_in_names_but_not_prose(self) -> None:
+        ring = term("ring", "Detect Ring", "Anillo detectar")
+        ring["matching"]["names_only"] = {"reason": "Shortened inventory label."}
+        self.collection("core", [ring])
+        report = self.report([self.row("a Detect Ring here", "un anillo de detectar"),
+                              self.row("Detect Ring", "Anillo", kind="Clothing", field="name",
+                                       identifier="ring")])
+        self.assertEqual([(hit.status, hit.row["field"]) for hit in report.findings],
+                         [("allowed", "text"), ("divergence", "name")])
+        self.assertEqual(report.rule_allowances, 1)
+        self.assertEqual(report.stale_rules, [])
+
+    def test_sense_rules_never_exempt_names(self) -> None:
+        hide = term("hide", "Hide", "Piel")
+        hide["matching"]["excluded_english"] = [{"pattern": r"(?i)hide", "reason": "Too broad."}]
+        self.collection("core", [hide])
+        report = self.report([self.row("Hide", "Cuero", kind="Ingredient", field="name")])
+        self.assertEqual(report.count("divergence"), 1)
+        self.assertEqual(len(report.stale_rules), 1)
+
+    def test_a_stale_sense_rule_is_reported_and_fails_the_check(self) -> None:
+        """A rule that excuses nothing is stale, exactly as an exception is."""
+        ring = term()
+        ring["matching"]["excluded_english"] = [
+            {"pattern": r"\bring the bell\b", "reason": "The verb."}]
+        ring["matching"]["names_only"] = {"reason": "Inventory label."}
+        self.collection("core", [ring])
+        # The pattern removes an occurrence of a row that already complies:
+        # it excused no finding, so it is still stale.
+        self.table([self.row("ring the bell", "Anillo"), self.row("Ring", "Anillo")])
+        errors = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errors):
+            code = glossary.main(["glossary.py", "check", str(self.terms), str(self.tsv)])
+        self.assertEqual(code, 1)
+        self.assertEqual(errors.getvalue().count("lint: stale"), 2)
+        self.assertIn('"rule": "excluded_english"', errors.getvalue())
+        self.assertIn('"rule": "names_only"', errors.getvalue())
+        self.assertIn("0 allowed by sense rules, 2 stale", errors.getvalue())
+
+    def test_a_rule_excusing_an_excepted_row_makes_the_exception_stale(self) -> None:
+        ring = term()
+        ring["matching"]["excluded_english"] = [{"pattern": r"\bring\b", "reason": "The verb."}]
+        ring["exceptions"] = [{"term_id": "ring", "direction": "forward", "status": "accepted",
+                               "scope": "core", "type": "DialogueInfo", "id": "same",
+                               "field": "text", "topic": "one", "reason": "The verb."}]
+        self.collection("core", [ring])
+        report = self.report([self.row("ring it", "tócala")])
+        self.assertEqual(report.rule_allowances, 1)
+        self.assertEqual(report.used_exceptions, 0)
+        self.assertEqual(report.stale_exceptions, ring["exceptions"])
+
+    def test_excluded_sense_cannot_authorize_a_reserved_spanish_form(self) -> None:
+        outlander = term("outlander", "Outlander", "Forastero")
+        outlander["matching"]["excluded_english"] = [
+            {"pattern": r"\boutlander-hating\b", "reason": "Compressed adjective."}]
+        outlander["reservations"] = [{"spanish_forms": ["forastero"],
+                                      "required_english_forms": ["outlander"],
+                                      "reason": "Reserved for the local social distinction."}]
+        self.collection("core", [outlander])
+        report = self.report([self.row("outlander-hating wizards", "magos que odian al forastero")])
+        self.assertEqual(report.count("divergence", "reverse"), 1)
+
+    def test_invalid_sense_rules_are_refused_at_load(self) -> None:
+        for matching, message in (
+                ({"excluded_english": [{"pattern": "(", "reason": "Broken."}]}, "invalid"),
+                ({"excluded_english": []}, "nonempty"),
+                ({"excluded_english": [{"pattern": "a", "reason": "x"},
+                                       {"pattern": "a", "reason": "y"}]}, "duplicate"),
+                ({"excluded_english": [{"pattern": "a"}]}, "missing"),
+                ({"names_only": {"reason": ""}}, "nonempty"),
+                ({"unknown_rule": True}, "unknown")):
+            ring = term()
+            ring["matching"].update(matching)  # type: ignore[typeddict-item]
+            self.collection("core", [ring])
+            with self.subTest(matching=matching), self.assertRaisesRegex(ValueError, message):
+                Store.load(self.terms)
+
     def test_missing_or_forged_provenance_fails_closed(self) -> None:
         self.collection("core", [term()])
         self.collection("mod", [], "core")
