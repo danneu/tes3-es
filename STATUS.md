@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A203 | "Lord" before a name keeps its capital in names too (DECISIONS 343, owner call 2026-10-16): "Cenizas de Lord Brinne", "Llave del cofre de Lord Brinne", the urn "Lord Brinne", "Perg. venganza de Lord Mhas", "Último baile de Lord Jornibret" (name and body heading). The term scroll-of-lord-mhas-vengeance.book follows. | 5 | 0 | 5 | 0 | this commit |
 | A202 | E1 of DECISIONS 341, by owner call 2026-10-16 ("fix E1, regenerate later"): the Nord bounty greeting 295937765471428980 says "Deberían colgarlos a todos ustedes." for "They should hang the lot of you", as its female twin does. Its clip n/m/Hlo_NM019.mp3 is now stale: `just voice-stale` lists 7 clips, to be regenerated together. | 1 | 0 | 1 | 0 | this commit |
 | A201 | The voiced items DECISIONS 336-340 froze for a clip, checked against DECISIONS 341's rule: apart from A199's Navaja, only DECISIONS 338's D7 was rejected as voiced. Its sound path Vo\ord\Idl_ORM001.mp3 has no key in voice/provenance.json. The Temple guard bark 2823228763200130073 mixed tú and vos in one sentence ("Sométete ... Vuestros Señores"). It now says "Someteos a los Tres, los Espíritus y vuestros Señores.", edited by hand. The verb follows the possessive, not the review's "tus": the record is keep-listed for its archaic register, and DECISIONS 338 keeps a keep-listed record's vos. The keep row stays live, and the variety stale count stays at 14. | 1 | 0 | 1 | 0 | this commit |
 | A200 | Follow-up to A198: the play's Anara (playScript, Tribunal) opens with "Buenas noches, serjo." She says tú to the serjo in every other line, and DECISIONS 342 already gave her "ofrecerte"; the lone "a usted" was the last usted. voice/provenance.json has no key on ms_performers1.mp3. The sweep's side finding, English "ANARA: ..." MessageBox literals in the same script, needs no pass: all eight are commented out (`;MessageBox`), and the player never sees them. | 1 | 0 | 1 | 0 | this commit |
@@ -770,14 +771,6 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
   its twin 64262202887432566 says); fixing it makes n/m/Hlo_NM019.mp3
   stale. Recommendation: fix it whenever clips are next regenerated, with
   the 6 already stale.
-- "lord" in names (DECISIONS 319(3)): entry 156 lowercases "lord" before a
-  name in item and book names ("Cenizas de lord Brinne", "Perg. venganza
-  de lord Mhas", "Último baile de lord Jornibret"), while prose and
-  GUIDELINES keep the loan capitalized ("Lord Jornibret" in that poem's
-  own body). Recommendation: capitalize "Lord" in the five names (two
-  MiscItem, one Container, two Book) and the Mhas term, so one person's
-  title reads one way. Rejected: leave the split. Waits because 156
-  rejected the capital on purpose.
 - One-command run loop (TODO.md): a script owning extract, workflow launch,
   dispute extraction, apply, checks and the run-log row. A run-state layer
   doing much of this was removed on 2026-09-09 (64144871, TOOLING
