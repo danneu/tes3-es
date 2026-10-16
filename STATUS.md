@@ -804,6 +804,12 @@ with a new entry):
   BookSkill_Athletics1; Nerevar and Dumac in bk_vivec_murders; the frost
   atronach). The alternative is to apply 158(1) to every keep-listed
   record (the spans are in scratch/20261016-protected-review-b.md).
+- DECISIONS 342 reverses one item of 339: Mehrunes Dagon's Say line now
+  says "digno portador de la Navaja de Mehrunes". 339 had frozen "del
+  Navaja" on the belief that the line had a clip, but provenance.json has
+  none, so 341's rule applies. It is the editor's correction of the
+  editor's own ruling. The other 99 dropped minor items are listed with
+  their reasons in scratch/20261016-minor-sweep.md.
 - DECISIONS 317 supersedes 76(3): "Lady Barenziah" and "Lady Almalexia"
   replace "la señora X". 76(3) had declined entry 46's "Lady" licence on
   purpose, so this reverses a considered ruling, not a slip.
