@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A187 | DECISIONS 336 appended. The two sibling airship buttons of A186's E10 (Greeting 1, 267223209468811046 and 12477278821875413117) say "no hay sobrevivientes" like the third, the LatAm form, so the choice reads one way. The 36 Lessons meaning review is queued in Deferred items. | 2 | 0 | 2 | 0 | this commit |
 | A186 | Editor fix (DECISIONS 336, drafted in scratch/20261016-d336.md) after the meaning audit scratch/20261016-meaning-audit.md (length and negation screens). E1-E31 applied, each checked again against the English: "unless" exceptions restored (the Gateway papers, Divayth Fyr's potions), sermon 32's lost "no", SothaOilLever's "Nadie" (the box shows only below Strength 100), the Suran barkeeper sentence with no English deleted (all links kept), the third airship button's "no survivors", the sleepers dream simile (worded as the A1_Dreams journal), "a vuelo de riscazor" (3 lines), "mi amiga Berwen" (2), "la sortija" (2), "el guion" (2), Gaenor's and Zabamund's buttons, the ash poet's "wilt", sermons 3, 10 (7 "dice al adalid que recuerde"), 19 by hand. Adjusted: E20 "ancestros", not "antepasados", which is a topic id the English does not link; E12 follows the A1_Dreams journal; E4, E14, E27 and E29 reworded; sermon 3's typo "a su captores" fixed on the way. U1 "campo de larvas" (no other Lesson has "grub"), U2 "demonios de la letanía" in both sermon 26 lines; U3, U4 kept. The siblings' "supervivientes" stay (not in the lexicon). 3 Script MessageBoxes, 27 dialogue records (1 keep-listed, by hand), 7 keep-listed books by hand. Noticed: sermon 17's "atacarles" for "attach them". | 37 | 0 | 37 | 0 | this commit |
 | A185 | Follow-ups to A184: the term hircine-resists1.spell cites DECISIONS 335. sJoystickNotFound reads "Control no encontrado.", as sEnableJoystick. data/l10n: the five strings A184 changed get their GameSetting values in the l10n copy (DECISIONS 147: keys a GameSetting covers are copied from the ESP), and 26 more keys whose copy kept the Title Case the GameSettings lost in pass 4 are synced to sentence case; AskLoadLastSave keeps its ICU placeholder and is lowercased by hand. `just l10n` goes from 36 warnings to 10 (eight "identical to the English" engine labels, AskLoadLastSave's placeholder syntax). | 33 | 0 | 33 | 0 | this commit |
 | A184 | Editor fix (DECISIONS 335, drafted in scratch/20261016-d335.md) after the English names audit scratch/20261016-english-names-audit.md: English left in visible names. Npc names "Alfhedil Taja-Elfos", "Livia la Roja" (FEMALE), "Arroyo-Turbio"; Breech-Star kept (as 155(9)). Through `rename_cell.py --map`: "Bella Helas, Camarote / Nivel Inferior / Nivel Superior" (4 door destinations), split files renamed with `git mv`. Banners lucan_scriptholder and active_nels_pelagiad "Casa Hlaalu". GameSettings sPrefs "Preferencias", sScrollup/sScrolldown "Desplazar arriba/abajo", sInfo "Información", sEnableJoystick "Habilitar control" (LatAm, not "mando"). "Brea de tumba" (Gravetar). "Resistencias de Hircine" x3 and "Resistencias de Karstaag"; term hircine-resists1.spell follows, its decision_refs 335 wait in scratch/20261016-d335-refs.patch. No prose, script, journal or topic quoted any of them. spell-allow loses Elf, Fair, Gravetar, Hewer, Murk, Prefs, Resists, Scriptholder, Stream; the Info reason now names "Info Refusal". Note: sJoystickNotFound still says "Joystick no encontrado." (outside the ruling; OpenMW shows no use). | 18 | 0 | 18 | 0 | this commit |
@@ -672,9 +673,11 @@ entry's status with a new entry (never edit an old one) and removing the row.
   fails `uncarried` when a keep row has lost its links.tsv row, so a
   commit that deletes a stale `en-*`, `link` or `accident` row deletes the
   matching keep row with it.
-- Sermon 17 (`bookskill_long blade3`, keep-listed, by hand): "Él intentó
-  atacarles" reads "He attempted to attach them" as attack, and the
-  meaning audit's "En este momento" note waits too (DECISIONS 336). The
+- The 36 Lessons need a full meaning review (DECISIONS 336): sermon 17
+  alone still has "intentó atacarles" for "attempted to attach them",
+  "el libro comodín" for "the pillow book" and "el borde del plano" for
+  "the edge of the map", which no length or negation screen catches. All
+  36 are keep-listed, so fixes are by hand. In progress (A187). The
   rest of the meaning audit's notes and the 1035 unread pairs in
   scratch/20261016-meaning-audit/flags-negES-suppressed.json are a
   possible second pass.
@@ -790,6 +793,10 @@ with a new entry):
   "Brea de tumba" for Gravetar, a coinage; the engine strings
   "Preferencias" (the widest tab label; unseen in game) and "Habilitar
   control", LatAm "control" over peninsular "mando".
+- DECISIONS 336: meaning fixes in seven keep-listed books (sermons 3, 10,
+  17, 19, 26 and 32, and bk_manyfacesmissinggod), made by hand after the
+  length and negation screens; the sermons keep the register of entry
+  158.
 - DECISIONS 330: the Imperial greetings' "Drake" is "Draque" ("Draque y
   Dragón", "Salve bajo el Draque"), the coin's word, which is itself the
   dragon; and Ennbjof's "old reaver" is "viejo asolador", the reaver.npc
