@@ -54,7 +54,10 @@ are never edited by a script.
   Opus verifies and reports disputes, nothing inside it writes `src/`. Use
   it for any pass that edits many records against a written spec; write
   the pass's brief in `scratch/` first (`scratch/20260904-variety-brief.md`
-  is the model). The loop is described in README.md.
+  is the model; its topic-id wording for `protect` predates TOOLING 325, so
+  a new brief takes its "Topic links" section from
+  `scratch/20261016-links-brief-paragraph.md` instead). The loop is
+  described in README.md.
 - Before translating or reviewing any record whose context is not obvious,
   run `just ctx <type> <id>`: it prints the English and Spanish, the speaker,
   the topic, the decoded filters, the journal of any quest they name, the
