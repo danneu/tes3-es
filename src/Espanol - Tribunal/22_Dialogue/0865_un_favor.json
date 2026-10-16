@@ -797,7 +797,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Espléndido! De veras te lo agradezco y, debo decirlo, tienes un alma muy generosa. De hecho, ya que estamos hablando y nos llevamos tan bien, ¿no podrías prestarme otras cien? Estoy casi seguro de que te las devuelvo en unos cuantos días. Siempre he tenido una suerte excelente para estas cosas. Entonces, ¿qué dices?",
+    "text": "¡Espléndido! De veras te lo agradezco y, debo decirlo, tienes un alma muy generosa. De hecho, ya que estamos hablando y nos llevamos tan bien, ¿no podrías prestarme otras cien? Estoy seguro de que te las devuelvo en unos cuantos días. Siempre he tenido una suerte excelente para estas cosas. Entonces, ¿qué dices?",
     "filters": [
       {
         "index": 0,
@@ -893,7 +893,7 @@
     "sound_path": "",
     "text": "Me alegra que preguntes. Como habrás notado, no ando en mi mejor momento. Estoy un poco, digamos, falto de suerte, cosa a la que NO estoy acostumbrado, te lo aseguro. En fin, busco un pequeño capital inicial para arrancar aquí en Mournhold, yo también acabo de llegar, y pensé que quizá podrías ayudarme. ¿Crees que podrías desprenderte de, digamos, cincuenta piezas de oro?",
     "filters": [],
-    "script_text": "Choice: \"Claro, porque no.\" 1 \"No, no lo creo. Lo siento.\" 2\r\nStartScript GetPCGold"
+    "script_text": "Choice: \"Claro, aquí tienes.\" 1 \"No, no lo creo. Lo siento.\" 2\r\nStartScript GetPCGold"
   },
   {
     "type": "DialogueInfo",

@@ -447,7 +447,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBY5QYAQs4yMmBt0gEwGIQGQRAEQRA4gGNLkF3iiLvVktzaQSNUDbNeUFjIuNfzI6pmNBMcsHFxa3IHqtq0acJaC/x4VvulLhtyeDtfaqmzHNl+3K9Hx1tWy/m7pOCmgjx7+SKz9zJGOPtNj++yd5reY8TKcEuiANrcw/CHW2b1IGa2ZAkpcxmg7kKiH6gyjSg/lhcDwkIA84KJBmhzj6XScMjhTqMrqDJekBc7TClL0pqLiQqNtNGQKaRNBSPHQpYyl4ePMFFWOQTdGURvFGVrKUEEAKZVizzhcq2yS5KgoA==",
-    "text": "Begin karstaagdoor2Script\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( BM_riekling_Krish_UNIQU.opendoor == 1 )\r\n\t\tif ( Player->GetDistance BM_riekling_Krish_UNIQU <= 512 )\r\n\t\t\tActivate\r\n\t\tendif\r\n\telseif ( PCWerewolf == 1 )\r\n\t\tif ( GetJournalIndex BM_FrostGiant2 > 0 )\r\n\t\t\tActivate\r\n\t\tendif\r\n\telse\r\n\t\tMessageBox \"El acceso al castillo está restringido a menos que el señor del castillo de permiso de entrar.\"\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd karstaagdoor2Script"
+    "text": "Begin karstaagdoor2Script\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( BM_riekling_Krish_UNIQU.opendoor == 1 )\r\n\t\tif ( Player->GetDistance BM_riekling_Krish_UNIQU <= 512 )\r\n\t\t\tActivate\r\n\t\tendif\r\n\telseif ( PCWerewolf == 1 )\r\n\t\tif ( GetJournalIndex BM_FrostGiant2 > 0 )\r\n\t\t\tActivate\r\n\t\tendif\r\n\telse\r\n\t\tMessageBox \"No se puede entrar en el castillo de arriba hasta que el señor del castillo dé permiso.\"\r\n\t\treturn\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd karstaagdoor2Script"
   },
   {
     "type": "Script",
