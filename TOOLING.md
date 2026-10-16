@@ -1972,3 +1972,23 @@ Consequences:
 - STATUS A178.
 
 Status: applied.
+
+## 334. `sentence_case.py` keeps a sign that names a cell (2026-10-16)
+
+Context: DECISIONS 333(1) gave 55 shop and tavern banners their cells' names verbatim, with the cells' capitals ("Ocho Platos", "Meldor: Armero"). These are the names that `scripts/sentence_case.py` lowered in the pass of DECISIONS 26 and 30. Nothing in the script or its tables protected them, so a rerun would undo the ruling. A row per banner in `tables/case-exceptions.tsv` would work, but it goes stale when a cell or a banner is renamed and has to be added again for every new sign.
+
+Decision: (1) `sentence_case.py#sign_names` derives the names a sign may carry from the live Spanish cells, following the ruling's own rule. That is the part after the town ("Balmora, Ocho Platos" -> "Ocho Platos"). A Vivec canton cell "Vivec, <Cantón>, <Lugar>" also gives "<Lugar> <Cantón>", the natural order of DECISIONS 236(4) ("Mercancías Generales Hlaalu"). An Activator whose name is one of these is exempt. A DELETED cell names no sign. Other record types are never exempt, so an item that happens to share a cell's name still converts.
+
+(2) A sign whose name shortens its cell's name cannot be derived. "Vari: Encantador", for "Ald-ruhn, Llether Vari: Encantador", takes a `name` keep row. `tables/case-exceptions.tsv` also gains a `policy` row that states the rule.
+
+Rejected:
+- A `name` row per banner: it is stale-prone, and the rule already says which names qualify.
+- Exempting every Activator: that would also keep the descriptive signs that entries 26 and 30 meant to convert.
+
+Consequences:
+- `tests/test_sentence_case.py`: the derived names, including the canton order and a DELETED cell, and a dry run in which two signs keep their capitals while a non-matching Activator and a MiscItem with a cell's name still convert. The repo run has 570 tests.
+- A dry run over the tree no longer touches any of the 55 banners.
+- Still exposed, outside this entry: five older signs a rerun would lower. The Molag Mar road marker and town sign would become "Molag mar". The Caldera signs ("Gremio de Magos de Caldera", "Compañía Minera de Caldera") and "Suministros de Mebestian" would lose capitals, because "Caldera" and "Mebestian" are missing from tables/proper-nouns.tsv.
+- STATUS A182.
+
+Status: applied.
