@@ -155,7 +155,7 @@ term-index:
 
 # Report Spanish text that diverges from its field's term scope; a stale term exception fails it
 [positional-arguments]
-lint *args: align topic-graph topics coverage dupes
+lint *args: align linkmap topics coverage dupes
     just _lint "$@"
 
 [positional-arguments]
@@ -190,15 +190,17 @@ lint-fix *args: align
     python3 scripts/glossary.py fix terms "{{tmp}}/aligned.tsv" src/*/ "$@"
 
 # Report dialogue lines that accidentally hyperlink a Spanish topic id
-# (every topic id; speaker and cell filters)
+# (every topic id; speaker and cell filters), skipping what
+# linkmap/links.tsv declares (TOOLING 322)
 topic-collisions: align
     python3 scripts/topic_collisions.py "{{tmp}}/aligned.tsv" src/*/ \
         --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" \
              "{{tmp}}/en/Bloodmoon.json" \
         --out "{{tmp}}/topic-collisions.tsv"
 
-# Exceptions: topic-collisions-ok.tsv (stray), topic-graph-keep.tsv (missing)
-# Report dialogue lines whose links differ from the English; must report 0 missing, 0 stray, 0 stale
+# Diagnostic (TOOLING 323): report dialogue lines whose links differ from the
+# English. Not in the check set; linkmap is the link gate. Reads the frozen
+# keep files topic-collisions-ok.tsv (stray) and topic-graph-keep.tsv (missing)
 topic-graph: align
     just _topic-graph
 

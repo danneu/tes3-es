@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A169 | Docs for A164-A168: TOOLING 320-324 appended from the drafts. justfile: `lint` depends on `linkmap`, not `topic-graph`; the `topic-graph` recipe comment calls it a diagnostic, the `topic-collisions` comment names links.tsv. AGENTS.md lists `linkmap`, `linkmap-learnable` and `keep-freeze` among the pre-commit checks. Root README waits on the owner's edit (Open owner calls). | 0 | 0 | 0 | 0 | this commit |
 | A168 | Tooling, follow-up to A165-A167 (draft TOOLING 324 in scratch/20261015-tooling-drafts.md): `keep-freeze` also fails on an uncarried keep row, one with no links.tsv row of the right kind and the same topic and id (`en-*` for topic-graph-keep.tsv, `link`/`accident` for topic-collisions-ok.tsv); summary `N added, M uncarried`, both gated at 0 (today 0 and 0; dropping the `en-drop * author` row from a copy of links.tsv gives 1). It replaces linkmap/tests/test_linkmap.py#KeepFilesCarriedTest, which ran only when code was staged; the A167 Deferred wording that said that test enforced it is corrected. `checks.py#basis` now hashes linkmap/*.tsv and linkmap/*.py, so a links.tsv edit makes a saved receipt stale. topic_collisions.py docstring and linkmap/ORCHESTRATOR-todo.md no longer call topic-graph a gate. | 0 | 0 | 0 | 0 | this commit |
 | A167 | Tooling, linkmap step 3 (draft TOOLING 323 in scratch/20261015-tooling-drafts.md): `topic-graph` leaves scripts/pass6/checks.py (so the full and the staged runs both drop it); `linkmap` and `linkmap-learnable` are the link gate. Proof first: every topic-graph-keep.tsv row (1390) has an `en-*` links.tsv row and every topic-collisions-ok.tsv row (693) a `link`/`accident` row, 0 gaps (linkmap/tests/test_linkmap.py#KeepFilesCarriedTest), and a fixture runs both checks: a dropped carried link and a whole-word stray fail both, a prefix stray fails linkmap alone (#TopicGraphSubsumedTest). `just topic-graph` stays runnable; `just lint` still depends on it until the justfile changes (owner). The keep files and their keeps.py rows stay for the owner. | 0 | 0 | 0 | 0 | this commit |
 | A166 | Tooling, linkmap step 4 prep (draft TOOLING 322 in scratch/20261015-tooling-drafts.md): `scripts/topic_collisions.py` skips every match linkmap/links.tsv declares (`--map`; a `link` row for the topic or an `accident` row through the same word, on the line or its aligned speaker-sex sibling), beside topic-collisions-ok.tsv. `just topic-collisions` 1728 hits on 226 topics before; 241 on 113 after, the same with or without the ok file, all a subset of the old hits and all self-echo lines (a Topic response naming its own topic, which the manifest never declares). `linkmap.word_at` is now `topic_collisions.word_at`, one definition. | 0 | 0 | 0 | 0 | this commit |
@@ -672,6 +673,18 @@ reversals of an earlier owner call wait here. Each row has a recommendation.
   The deletion also drops their `scripts/keeps.py` and README table rows,
   and `scripts/keep_freeze.py` with its `keep-freeze` command and metrics
   branch in scripts/pass6/checks.py. Recommendation: yes.
+- Root README.md still names `topic-graph` as a gate and the keep files as
+  live (TOOLING 323 (4)). It holds the owner's uncommitted edit, so agents
+  leave it alone. Once that edit is committed, an agent updates the
+  `just topic-graph` line, the keep-file table rows (frozen and checked by
+  `keep-freeze`, TOOLING 321 and 324) and the paragraphs on the link gate.
+  Recommendation: commit or drop the edit, then let an agent do this.
+- Notes on accident rows (linkmap/README.md open question 4): since
+  `topic-graph` left the gate (TOOLING 323), a whole-word accidental link is
+  excused by a links.tsv `accident` row, which needs no note; before, it
+  needed a noted `topic-collisions-ok.tsv` row. Recommendation: no note, as
+  the README recommends; the row's `word` already makes each accident
+  visible, and DECISIONS 206 accepted the large ones at the topic level.
 - No-op records deletion (Deferred items, DECISIONS 204): needs an explicit
   yes because it deletes data. Recommendation: keep waiting until coverage
   is closed, as the 2026-09-11 call says.

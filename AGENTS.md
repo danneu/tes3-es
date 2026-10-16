@@ -78,7 +78,8 @@ are never edited by a script.
 - Other Spanish translations (ESO, Skyrim, fandom wiki) are informative
   only; prefer the project's own coinage over a plain dictionary word.
 - Before a commit: `sh scripts/pass6/checks.sh` all passed (lint, typecheck,
-  build, spell, variety, topic-graph, topics, coverage, dupes, and the ratchet).
+  build, spell, variety, linkmap, linkmap-learnable, keep-freeze, topics,
+  coverage, dupes, and the ratchet).
   `just hooks` installs the pre-commit hook; it runs the staged subset and
   omits structural topic checks only for changes that cannot affect them. See
   the commit rule above.
