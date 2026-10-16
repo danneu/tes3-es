@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A190 | 36 Lessons meaning review, sermons 25-36 and the cross-set follow-ups (DECISIONS 337; review scratch/20261016-lessons-review-25-36.md, editor rulings scratch/20261016-lessons-rulings.md items 11-17, notes scratch/20261016-d337-notes.md). 132 of 134 items applied by hand, each checked again against the English, 14 of them adjusted (ruling 3's "me refiero a" in 35.2 and 35.5; 27.4 "me refiero a los muertos" as sermon 6; ruling 12's "Con lo cual me refiero a muerta" in sermon 32; 28.1 "dejó a Seht para que se ocupara", since "al cuidado del" reversed it; sermon 34's prayer takes sermon 3's wording whole). 35.19 and 36.8 kept as the review recommends (ruling 8). Ruling 17: "the compromise" of sermons 13 and 32 is a cosmological name, not 313(10)'s concessions, so both keep "compromiso". Rulings 11, 13-16: sermon 8 "Boethiah-que-eres-tú" (Vivec to Ayem, equals), sermon 11 "Llevad las vuestras" (the sermon's group address) and its frame sentence as sermon 13's, sermon 10 "tablilla", sermon 17 "Pero ambos sabían", sermon 16 "guardaros" in both copies. river.legacy loses its stale bookskill_armorer4 exception (sermon 25 now says "río"). spell-allow gains equiparación. Variety stale stays 16. Words checked against the variety lexicon by hand. | 18 | 0 | 18 | 0 | this commit |
 | A189 | 36 Lessons meaning review, sermons 13-24 (DECISIONS 337; review scratch/20261016-lessons-review-13-24.md, editor rulings scratch/20261016-lessons-rulings.md, notes scratch/20261016-d337-notes.md). 93 of 94 items applied by hand, each checked again against the English, 14 of them adjusted (sermon 15's "La tablilla eres tú o es él", which needs no plural verb in a tú sermon; sermon 22's "Lo he colocado en la Esquina de Dagon"; sermon 24's "a una espada de distancia"). 24.3 dropped: ruling 8 keeps "hendirse". Ruling 1: "Rostro de Agua" in all five places (sermon 16's two copies twice each, sermon 31 once), with "El" and "aprendido". Ruling 6: sermon 15 speaks to the Hortator in tú (nine spans); it had no other vosotros, so its keep row is now stale: the row stays, and the ratchet's variety stale goes from 15 to 16. Also "Quinto", "la puerta", "Una era ópalo", "de los Ra'athim", "del tamaño de". Sermons 13 and 18 needed no change. spell-allow gains Contémplalo, deshacerlo. Words checked against the variety lexicon by hand. | 12 | 0 | 12 | 0 | this commit |
 | A188 | 36 Lessons meaning review, sermons 1-12 (DECISIONS 337; review scratch/20261016-lessons-review-01-12.md, editor rulings scratch/20261016-lessons-rulings.md, notes scratch/20261016-d337-notes.md). 92 of 93 items applied by hand, each checked again against the English, 10 of them adjusted (L85 takes ruling 3's "con lo cual me refiero a"; L89 "¡Qué hermoso eres...!"; L91 active "Trajeron"; sermon 5 keeps "dentro de ella", which agrees with "esta cosa"). L80 dropped: DECISIONS 336 kept that span (U3). Ruling 2: "el simulacro" in sermon 5 (five "la imagen" and their agreement) and in sermon 3 (two "copia"). Also "verlo" for the simulacrum in sermon 4, "¿Cuál", "Una supervivencia". Sermon 2 needed no change. Sermon 8's only vosotros was the false imperative "No uséis" (L54), so its keep row is now stale: the row stays, and the ratchet's variety stale goes from 14 to 15. spell-allow gains Avivaos, desposadlo, Removeos. Words checked against the variety lexicon by hand. | 11 | 0 | 11 | 0 | this commit |
 | A187 | DECISIONS 336 appended. The two sibling airship buttons of A186's E10 (Greeting 1, 267223209468811046 and 12477278821875413117) say "no hay sobrevivientes" like the third, the LatAm form, so the choice reads one way. The 36 Lessons meaning review is queued in Deferred items. | 2 | 0 | 2 | 0 | this commit |
@@ -675,11 +676,12 @@ entry's status with a new entry (never edit an old one) and removing the row.
   fails `uncarried` when a keep row has lost its links.tsv row, so a
   commit that deletes a stale `en-*`, `link` or `accident` row deletes the
   matching keep row with it.
-- The 36 Lessons need a full meaning review (DECISIONS 336, 337): the
-  length and negation screens missed errors such as sermon 17's
-  "intentó atacarles" for "attempted to attach them". All 36 are
-  keep-listed, so fixes are by hand. Sermons 1-12 (A188) and 13-24
-  (A189) are applied; 25-36 remain. The
+- The 36 Lessons meaning review (DECISIONS 336, 337): closed. Sermons
+  1-12 (A188), 13-24 (A189) and 25-36 with the cross-set rulings (A190)
+  are applied by hand. Left for the owner, not blocking: sermon 8's
+  Nerevar addresses Ayem in tú, a mortal to a goddess, where 158(1)
+  gives vos; sermon 30's City-Face addresses Vivec in tú (kept, the pair
+  is consistent). The
   rest of the meaning audit's notes and the 1035 unread pairs in
   scratch/20261016-meaning-audit/flags-negES-suppressed.json are a
   possible second pass.
