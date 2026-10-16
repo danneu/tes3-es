@@ -774,6 +774,13 @@ with a new entry):
   scratch/20261016-lessons-rulings.md, scratch/20261016-d337-notes.md.
   Sermon 15's Vivec now uses tú to the Hortator (158(1)), and its
   variety-keep row goes stale: removing it is the owner's call.
+- DECISIONS 338: the other protected records got the same meaning read
+  (13 fixes). The address ruling: 158(1)'s tú/vos/vosotros rule governs
+  the 36 Lessons; elsewhere a keep-listed record's archaic vos is kept as
+  written (bk_LegendaryScourge, as run P01 kept it; the mother and son of
+  BookSkill_Athletics1; Nerevar and Dumac in bk_vivec_murders; the frost
+  atronach). The alternative is to apply 158(1) to every keep-listed
+  record (the spans are in scratch/20261016-protected-review-b.md).
 - DECISIONS 317 supersedes 76(3): "Lady Barenziah" and "Lady Almalexia"
   replace "la señora X". 76(3) had declined entry 46's "Lady" licence on
   purpose, so this reverses a considered ruling, not a slip.

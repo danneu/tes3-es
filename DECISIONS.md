@@ -4817,3 +4817,82 @@ but vosotros in sermon 11, whose "Pronto seréis el abuelo" has a singular
 noun; whether lesson 1 should match lessons 2 and 3 is left as it is.
 
 Status: applied.
+
+## 338. The other protected records read for meaning: 13 fixes by hand, and the address ruling outside the 36 Lessons (2026-10-16)
+
+Context: entry 337 read the 36 Lessons sentence by sentence. The other
+keep-listed and spell-nofix records had been reviewed in run P01
+(entries 312-314) for register, riddles and the books brief, and the
+dialogue lines among them had never had a meaning review. Two Opus
+reviewers read them whole, English beside Spanish, for meaning only.
+Review A (scratch/20261016-protected-review-a.md) read 15 books and
+found 3 errors and 3 unclear items. Review B
+(scratch/20261016-protected-review-b.md) read 14 books and 8 dialogue
+lines and found 11 errors (8 of meaning, 3 of address), 1 unclear item
+and 1 mechanical one. Review B put one question first: does entry
+158(1) reach a keep-listed record outside the 36 Lessons? The editor
+ruled on 2026-10-16, and each item applied was checked again against
+the English before it was made.
+
+Decision: (1) Meaning errors are fixed:
+- bk_BookDawnAndDusk: "atribuidos ya al Tribunal, ya a sus santos y
+  servidores" for "attributed variously". "indistintamente" said every
+  saying belonged to all of them alike.
+- bk_fivesongsofkingwulfharth: "A casi todos los nórdicos les devoraron
+  los años hasta dejarlos en seis." for "eaten down to six years old".
+  The Time-Eater's image had been lost.
+- bk_HomiliesOfBlessedAlmalexia: "si un kagouti se mete en una charca
+  hirviendo" for "steps into". "colarse" adds stealth.
+- bk_realbarenziah4: "una lustrosa yegua ruana" for "a shiny roan
+  mare". "pinta" is a different coat. The line is outside the
+  incantation the keep row protects (entry 313(1)).
+- Dagoth Gares, 108707789268526921 and 14148643117627102: "bids you
+  come" is "te pide que vengas", not a proposal, as the dream line
+  165644507137825997 already says. "pledge that friendship anew" is
+  "con solo que le jurases de nuevo esa amistad", an oath the player
+  swears, not an offer accepted. The two lines share the English
+  sentences, so they now share the Spanish: 14148643117627102 also
+  takes "el honor" and the conditional "te concedería".
+- Arethan Mandas, 280595387110124720: "hija mía, ¿por qué no quisiste
+  escuchar?" for "my daughter would you not listen?". The father
+  reproaches his daughter; the old text asked the player whether they
+  had listened to her. "Audaz y estúpida espía": the spy is Delyna.
+- The frost atronach, 31338133502524219876: "¿O se os hiela la
+  sangre?" for "does thy blood run cold?". "corre fría" is a calque the
+  reader does not take as fear. "para mí" goes as a calque too. The
+  vos stays (see Rejected).
+(2) The prayer in bk_BookDawnAndDusk, "By Breath and Blood protect us
+all!", is "protegednos": the faithful address the gods, an inferior to
+a god under 158(1), and the plural fits the three of Almsivi. The
+book's maxims to the reader keep tú.
+(3) A double space in Dagoth Ur's 28643110711167622166 is removed.
+
+Rejected:
+- Review B's A1 (Nerevar and Dumac in bk_vivec_murders), A2
+  (Jalemmil and Zarek in BookSkill_Athletics1) and the address half of
+  D8 (the frost atronach to the player), all to tú. Entry 158(1) states
+  the convention of the 36 Lessons and governs them. Outside them, a
+  keep-listed record's archaic vos is deliberate: its keep row names
+  that register, as run P01 kept bk_LegendaryScourge's. One ruling
+  settles all three, and review A's bk_LegendaryScourge item with them.
+- D7, the Temple guard's "Vuestros Señores" (2823228763200130073). The
+  line is voiced and stays frozen with its clip.
+- U2, the vosotros of Vivec's closing warning in bk_vivec_no_murder.
+  The English "you" does not mark number, and the magistrates are
+  present.
+- Review A's "la visión élfica" for "the Elder view" in
+  bk_manyfacesmissinggod. "Elder" may also read as the old order's
+  view, so "la visión antigua" stays.
+
+Consequences: 9 records, all edited by hand: 4 Morrowind books in
+src/Espanol - Morrowind/28_Book.json and 5 Morrowind dialogue lines.
+All 9 are rows of variety-keep.txt; none of the dialogue lines is
+voiced. Every edited span existed once in src/. links.tsv needs no
+change, and spell-allow.txt needs no row. bk_BookDawnAndDusk had no
+vos left after run P01; "protegednos" makes its keep row live again, so
+the variety stale baseline in ratchet.tsv goes from 15 to 14. The
+frost atronach's keep row still names its register, since the vos
+stays. The two reviews are tracked with this entry so the evidence can
+be checked.
+
+Status: applied.
