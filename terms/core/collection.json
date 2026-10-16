@@ -3734,19 +3734,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "daedra-lord.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "31295116372823213211",
-          "field": "text",
-          "topic": "Maar Gan",
-          "reason": "the Maar Gan line is a paraphrase that never names Mehrunes Dagon's rank.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "The English uses both Daedra Lord and Daedric Prince, so the Spanish does too: 1:1, no unification. Prose only (no names); applied in pass 4, lower-cased with the ranks in pass 6."
       ],
@@ -4458,28 +4446,6 @@
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2642629656327448334",
-          "field": "text",
-          "topic": "Hello",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "drake.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "626620566947113538",
-          "field": "text",
-          "topic": "Hello",
-          "reason": "the Imperial dragon standard or the \"drake for drake\" idiom, not the coin Draque.",
-          "status": "accepted"
-        },
         {
           "term_id": "drake.legacy",
           "direction": "forward",
@@ -6153,7 +6119,7 @@
           "direction": "forward",
           "scope": "core",
           "type": "Book",
-          "id": "BookSkill_Alchemy1",
+          "id": "bookskill_alchemy1",
           "field": "text",
           "topic": "",
           "reason": "\"raise a glass to his lips\" is the drinking glass, \"copa\", not the material (books run 02)",
@@ -7792,7 +7758,7 @@
           "direction": "forward",
           "scope": "core",
           "type": "Book",
-          "id": "BookSkill_Acrobatics4",
+          "id": "bookskill_acrobatics4",
           "field": "text",
           "topic": "",
           "reason": "\"gate-keeper\" is the porter, \"portero\", not the Keeper rank (books run 02)",
@@ -8597,30 +8563,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "magister.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_enchant3",
-          "field": "text",
-          "topic": "",
-          "reason": "Mages Guild teacher title in the Palla story, not the Telvanni rank",
-          "status": "accepted"
-        },
-        {
-          "term_id": "magister.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_illusion4",
-          "field": "text",
-          "topic": "",
-          "reason": "Mages Guild teacher title in the Palla story, not the Telvanni rank",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Telvanni rank 9, below Archmagister; the Faction rank name said \"Maestro supremo\" twice until 2026-09-04."
       ],
@@ -8690,7 +8633,7 @@
           "id": "bookskill_medium armor3",
           "field": "text",
           "topic": "",
-          "reason": "manor house rendered by a paraphrase (residencia, propiedad, casa), not the Feudo cell name.",
+          "reason": "\"the lord of the manor\", \"the master of the manor\": the household's head, \"señor de la casa\", not the Feudo cell name.",
           "status": "accepted"
         },
         {
@@ -8701,7 +8644,7 @@
           "id": "bookskill_mercantile5",
           "field": "text",
           "topic": "",
-          "reason": "manor house rendered by a paraphrase (residencia, propiedad, casa), not the Feudo cell name.",
+          "reason": "\"his manor house\", Decumus Scotti's home: \"su casa señorial\", not the Feudo cell name.",
           "status": "accepted"
         },
         {
@@ -9039,7 +8982,7 @@
           "id": "smaster",
           "field": "value",
           "topic": "",
-          "reason": "master as a common noun (jefe de seguridad, amo, experto), not the Maestro title.",
+          "reason": "the audio options' master volume label (OpenMW AudioMaster: \"sMaster\" in files/data-mw/l10n/OMWEngine/gmst.yaml, references/openmw f4bec41): \"General\" as in \"volumen general\", not the Maestro title.",
           "status": "accepted"
         }
       ],
@@ -9214,7 +9157,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "mistress.legacy",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_enchant3",
+          "field": "text",
+          "topic": "",
+          "reason": "\"my mistress\" is Palla, the narrator's beloved, not a title: \"mi amada\". The Magister spans hid the line until DECISIONS 330 replaced \"gran maestro\".",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [
         "Telvanni title: Maestra Therana; \"mistress\" as lover is amante."
       ],
@@ -9353,30 +9308,7 @@
         }
       ],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "mug.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_bartendersguide",
-          "field": "text",
-          "topic": "",
-          "reason": "mug as the drink or the verb to mug, not the Jarra item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "mug.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_bartendersguide_01",
-          "field": "text",
-          "topic": "",
-          "reason": "mug as the drink or the verb to mug, not the Jarra item.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Mug is Jarra, Cup is Taza, Pitcher is Jarro, Goblet is Cáliz, Tankard is Pichel. The Mug variant is the Orc Npc of that name.",
         "Taza is Cup."
@@ -10423,19 +10355,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "pickpocket.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_restoration3",
-          "field": "text",
-          "topic": "",
-          "reason": "skill book paraphrases the pickpocket; book pass (DECISIONS 73)",
-          "status": "deferred"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "The person and the act (\"pickpocketing\" is \"el carterismo\"); \"robar bolsillos\" was a calque. DECISIONS 73."
       ],
@@ -11138,19 +11058,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "reaver.npc",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "6404234940546818",
-          "field": "text",
-          "topic": "Greeting 5",
-          "reason": "\"sea reaver\", the generic English word for a pirate, not the Bloodmoon faction.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": [
         "Owner call of 2026-09-11 (topic-id cleanup, run C07); its DECISIONS entry is not written yet, so no decision reference is recorded."
@@ -11493,7 +11401,7 @@
           "id": "bk_talmarogkersresearches",
           "field": "text",
           "topic": "",
-          "reason": "a retainer of the Direnni clan, not a Great House rank; miembro is right.",
+          "reason": "a retainer of the Direnni clan, not a Great House rank (DECISIONS 71(8)): \"vasallo de los Direnni\".",
           "status": "accepted"
         }
       ],
@@ -13949,30 +13857,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "trama-shrub.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "15618316922347218542",
-          "field": "text",
-          "topic": "raíz de trama",
-          "reason": "the Spanish names the root and drops \"shrub\".",
-          "status": "accepted"
-        },
-        {
-          "term_id": "trama-shrub.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "263807669600124810",
-          "field": "text",
-          "topic": "raíz de trama",
-          "reason": "the Spanish names the root and drops \"shrub\".",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Pairs with Raíz de trama."
       ],
@@ -45241,19 +45126,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "mercy-seat.lore",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_unarmored3",
-          "field": "text",
-          "topic": "",
-          "reason": "Sermon 30 is one of the 22 kept volumes (variety-keep, DECISIONS 158 rejected a lexical sweep of them); 'en ellas reside la piedad' awaits a hand alignment.",
-          "status": "deferred"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
