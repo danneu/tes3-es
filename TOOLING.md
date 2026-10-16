@@ -1860,3 +1860,20 @@ Consequences:
 - STATUS A170.
 
 Status: applied.
+
+## 326. `just ctx` shows a spoken line its links.tsv rows (2026-10-16)
+
+Context: TOOLING 325 took topic ids out of a spoken line's `protect` in `batch-extract` and gave the item a `links` object. `scripts/ctx.py`, which writers and verifiers run on any unclear item, still printed every topic id in the Spanish under `protect`. A writer reading both saw an accident listed as a phrase to keep in one and as free to vanish in the other.
+
+Decision: (1) For a spoken line (`linkmap.is_spoken`, keyed by the record's own `dialogue_type`, as `batch.py#is_line` is), ctx prints a `links:` section: the `link` topics, the `accident` rows with their word, and the en-* rows with their note. It builds them through `linkmap.Spoken#rows` and `linkmap.links_object`, the functions `batch.py extract` calls, so the line's sibling rows are included the same way. "links: none declared" and "links: <path> is missing" say when there is nothing to show. `--map` names the manifest. The manifest and the Spanish lines are read only when the record is a spoken line (about 1 s on the 2026-10-16 tree).
+
+(2) `protect.py#Vocabulary.guarded` is the one rule for what `protect` lists: `found`, cut to the cell names for a spoken line (a name that is both a cell and a topic included). `batch.py extract` and ctx both call it. A journal entry and every other text keep their topic ids, unchanged.
+
+(3) `linkmap/tests/test_batch_links.py#CtxTest` runs ctx and extract on the same fixtures: a Greeting with a cell, a link, an accident and an en-drop row; a speaker-sex copy; a line with no rows; a missing manifest; a journal entry.
+
+Rejected:
+- Printing the `links` object as JSON: ctx prints readable labelled lines everywhere else.
+- Importing `batch.py` into ctx for `is_line` and the `protect` rule: it pulls in the whole batch tool for one predicate that `linkmap.is_spoken` already is.
+- Also hiding `protect` for Book, Voice and quest-name text the way extract does (`protect.links_text`): outside this change; ctx has always shown those phrases.
+
+Status: applied.
