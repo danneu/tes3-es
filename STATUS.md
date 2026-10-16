@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A167 | Tooling, linkmap step 3 (draft TOOLING 323 in scratch/20261015-tooling-drafts.md): `topic-graph` leaves scripts/pass6/checks.py (so the full and the staged runs both drop it); `linkmap` and `linkmap-learnable` are the link gate. Proof first: every topic-graph-keep.tsv row (1390) has an `en-*` links.tsv row and every topic-collisions-ok.tsv row (693) a `link`/`accident` row, 0 gaps (linkmap/tests/test_linkmap.py#KeepFilesCarriedTest), and a fixture runs both checks: a dropped carried link and a whole-word stray fail both, a prefix stray fails linkmap alone (#TopicGraphSubsumedTest). `just topic-graph` stays runnable; `just lint` still depends on it until the justfile changes (owner). The keep files and their keeps.py rows stay for the owner. | 0 | 0 | 0 | 0 | this commit |
 | A166 | Tooling, linkmap step 4 prep (draft TOOLING 322 in scratch/20261015-tooling-drafts.md): `scripts/topic_collisions.py` skips every match linkmap/links.tsv declares (`--map`; a `link` row for the topic or an `accident` row through the same word, on the line or its aligned speaker-sex sibling), beside topic-collisions-ok.tsv. `just topic-collisions` 1728 hits on 226 topics before; 241 on 113 after, the same with or without the ok file, all a subset of the old hits and all self-echo lines (a Topic response naming its own topic, which the manifest never declares). `linkmap.word_at` is now `topic_collisions.word_at`, one definition. | 0 | 0 | 0 | 0 | this commit |
 | A165 | Tooling, linkmap step 2 (draft TOOLING 321 in scratch/20261015-tooling-drafts.md): topic-graph-keep.tsv and topic-collisions-ok.tsv are frozen. New check `keep-freeze` (`scripts/keep_freeze.py`, in scripts/pass6/checks.py, not structural, so every staged set runs it) fails on any key either file lacks at commit 7bd8dc60 (1390 and 693 rows); removing a row or editing a note passes. A FROZEN comment heads both files; linkmap/README.md says new exceptions go only in links.tsv. | 0 | 0 | 0 | 0 | this commit |
 | A164 | Tooling, linkmap step 5 (draft TOOLING 320 in scratch/20261015-tooling-drafts.md): `scripts/rename_topic.py` rewrites linkmap/links.tsv for the renamed id, the `topic` of `link` and `accident` rows and the `dialogue` of every row, never an `en-*` row's English topic or any `word`; a rename that would give two rows one key stops before any write. links.tsv: three `link Ebonheart` rows sat in the en-accident block and move into sorted order (no row changed); a test holds the committed file in `write_map` order. linkmap/README.md open question 2 settled. | 0 | 0 | 0 | 0 | this commit |
@@ -640,14 +641,18 @@ entry's status with a new entry (never edit an old one) and removing the row.
   (DECISIONS 311). Run them with the same workflow and brief if a later
   pass reaches them.
 - topic-graph retirement (TOOLING 301, linkmap/README.md "Integration
-  plan"): `linkmap` is required beside `topic-graph` for now. Later,
-  `topic-graph` stops being the gate, `topic-graph-keep.tsv` and
-  `topic-collisions-ok.tsv` retire into `linkmap/links.tsv` (their notes
-  are already carried there), batch-extract shows each line's declared
-  links, batch-apply refuses a rewrite that loses a `link` or adds an
-  undeclared link. `rename_topic.py` already rewrites the renamed topic in
-  links.tsv (A164). Until then a stale keep row and a stale links.tsv row
-  are both fixed by hand.
+  plan"): `linkmap` is the link gate and `topic-graph` left the check set
+  (A167; `just topic-graph` stays as a diagnostic). The keep files are
+  frozen (A165), `rename_topic.py` rewrites links.tsv (A164) and
+  `topic-collisions` reads links.tsv (A166). Left: deleting
+  `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` with their
+  `scripts/keeps.py` and README rows (waits on the owner, see Open owner
+  calls), batch-extract showing each line's declared links, and
+  batch-apply refusing a rewrite that loses a `link` or adds an undeclared
+  link. Until then a stale links.tsv row is fixed by hand. A stale keep
+  row is no longer reported by any gate; `KeepFilesCarriedTest` fails
+  instead when a keep row loses its links.tsv row, so remove the keep row
+  with it.
 
 ## Open owner calls
 
@@ -658,6 +663,13 @@ here, not ask, anything that needs the owner. Wording and register calls are
 the editor's; only destructive steps, rows of the two protected lists, and
 reversals of an earlier owner call wait here. Each row has a recommendation.
 
+- Deleting `topic-graph-keep.tsv` and `topic-collisions-ok.tsv` (linkmap
+  step 4, A164-A167): needs an explicit yes because it deletes data. Every
+  row is carried in linkmap/links.tsv (KeepFilesCarriedTest) and
+  `topic-collisions` gives the same report without the ok file (A166).
+  The deletion also drops their `scripts/keeps.py` and README table rows,
+  `scripts/keep_freeze.py` with its `keep-freeze` check, and
+  KeepFilesCarriedTest skips itself. Recommendation: yes.
 - No-op records deletion (Deferred items, DECISIONS 204): needs an explicit
   yes because it deletes data. Recommendation: keep waiting until coverage
   is closed, as the 2026-09-11 call says.

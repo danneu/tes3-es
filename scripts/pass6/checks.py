@@ -55,11 +55,13 @@ COMMANDS: dict[str, list[str]] = {
     'build': ['just', 'build'],
     'spell': ['nix', 'develop', '-c', 'just', 'spell'],
     'variety': ['just', 'variety'],
-    'topic-graph': ['just', '_topic-graph'],
     # The declared hyperlink manifest (linkmap/README.md, TOOLING 301): every
     # link of every spoken line declared in linkmap/links.tsv, and every topic
-    # the English makes learnable still learnable in Spanish. Beside
-    # topic-graph, not instead of it, until the keep files retire.
+    # the English makes learnable still learnable in Spanish. It is the link
+    # gate: `topic-graph` is no longer run here (TOOLING 323), because every
+    # missing or stray link it reports is also a linkmap problem
+    # (linkmap/tests/test_linkmap.py#TopicGraphSubsumedTest). `just
+    # topic-graph` stays as a diagnostic.
     'linkmap': ['python3', 'linkmap/linkmap.py', 'check'],
     'linkmap-learnable': ['python3', 'linkmap/linkmap.py', 'learnable'],
     # topic-graph-keep.tsv and topic-collisions-ok.tsv are frozen
@@ -239,23 +241,6 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # last of them; the ratchet row that held them down is gone.
         return ({'name_issues': names, 'prose_issues': prose, 'stale': stale},
                 names == 0 and prose == 0 and stale == 0)
-    if name == 'topic-graph':
-        found = re.search(r'^topic-graph: (\d+) missing, (\d+) stray, (\d+) stale '
-                          r'\(\d+ kept\) -> .+$', stdout + '\n' + stderr, re.MULTILINE)
-        if found is None:
-            raise ValueError('topic-graph summary line not found')
-        missing, stray, stale = (int(found.group(n)) for n in (1, 2, 3))
-        # The pairing diagnostics ride on the same run: a Spanish topic the
-        # pairing cannot place is not a gate (it falls back to an identical
-        # English id) but it is a number that must not grow, so it is
-        # recorded here and ratcheted in ratchet.tsv.
-        paired = re.search(r'^topic-pairing: (\d+) tied, (\d+) unpaired$',
-                           stdout + '\n' + stderr, re.MULTILINE)
-        if paired is None:
-            raise ValueError('topic-pairing summary line not found')
-        return ({'missing': missing, 'stray': stray, 'stale': stale,
-                 'tied': int(paired.group(1)), 'unpaired': int(paired.group(2))},
-                missing == 0 and stray == 0 and stale == 0)
     if name == 'linkmap':
         found = re.search(r'^linkmap: (\d+) unreachable, (\d+) undeclared, '
                           r'(\d+) new-accident, (\d+) not-carried, (\d+) unnoted, '

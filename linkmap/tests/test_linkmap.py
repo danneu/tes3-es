@@ -390,6 +390,84 @@ class CollisionsTest(Fixture):
     split = CheckTest.split
 
 
+class TopicGraphSubsumedTest(Fixture):
+    """`linkmap check` is the gate in place of `topic-graph` (TOOLING 323)
+    because every finding topic-graph can make is a linkmap finding too.
+    Each mutation runs both checks on one seeded fixture: topic-graph's
+    `missing` must come with a linkmap `unreachable` or `not-carried`, and
+    its `stray` with an `undeclared`. A prefix stray, which topic-graph
+    never reports, fails linkmap all the same."""
+
+    def graph(self) -> tuple[int, int]:
+        """(missing, stray) of topic_graph.check on the fixture, no keeps."""
+        self.write_tree()
+        self.keep_file(self.ok, topic_graph.OK_COLUMNS, [])
+        self.keep_file(self.keep, topic_graph.KEEP_COLUMNS, [])
+        with contextlib.redirect_stderr(io.StringIO()):
+            missing, stray, _kept, _stale = topic_graph.check(
+                self.aligned, [self.plugin], [self.en_path],
+                os.path.join(self.root, "graph.tsv"), self.ok, self.keep)
+        return missing, stray
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.greeting("g1", "Smuggling is everywhere.",
+                      "El contrabando está por todas partes.")
+        self.seed()
+        self.assertEqual(self.graph(), (0, 0))
+        self.assertEqual(self.check(), [])
+
+    def test_dropping_a_carried_link_fails_both(self) -> None:
+        self.rewrite("g1", "Hay trapicheo en cada esquina.")
+        self.assertEqual(self.graph(), (1, 0))
+        self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
+
+    def test_dropping_a_carried_link_and_its_row_fails_both(self) -> None:
+        self.rewrite("g1", "Hay trapicheo en cada esquina.")
+        self.edit_map(lambda r: r.kind != "link")
+        self.assertEqual(self.graph(), (1, 0))
+        self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
+
+    def test_adding_a_whole_word_stray_link_fails_both(self) -> None:
+        self.rewrite("g1", "El contrabando está por todas partes, ya vas a ver.")
+        self.assertEqual(self.graph(), (0, 1))
+        self.assertEqual(self.check(), [("undeclared", "g1", "Vas", "vas")])
+
+    def test_a_prefix_stray_fails_linkmap_though_topic_graph_passes(self) -> None:
+        self.rewrite("g1", "El contrabando está por todas partes, como en la vasija.")
+        self.assertEqual(self.graph(), (0, 0))
+        self.assertEqual(self.check(), [("undeclared", "g1", "Vas", "vasija")])
+
+
+class KeepFilesCarriedTest(unittest.TestCase):
+    """Every row of the two frozen topic-graph keep files has its links.tsv
+    row (TOOLING 323): a `topic-graph-keep.tsv` row (English topic, id) an
+    `en-accident` or `en-drop` row, a `topic-collisions-ok.tsv` row (Spanish
+    topic, id) a `link` or `accident` row. This is what lets `linkmap
+    check` replace `topic-graph` as the gate and the files be deleted with
+    no exception lost. Skipped once the files are gone."""
+
+    ROOT = os.path.dirname(os.path.dirname(HERE))
+
+    def test_every_keep_row_has_its_manifest_row(self) -> None:
+        keep_path = os.path.join(self.ROOT, "topic-graph-keep.tsv")
+        ok_path = os.path.join(self.ROOT, "topic-collisions-ok.tsv")
+        if not (os.path.exists(keep_path) and os.path.exists(ok_path)):
+            self.skipTest("the keep files are retired")
+        rows = L.read_map(os.path.join(self.ROOT, "linkmap", "links.tsv"))
+        english = {(r.topic.lower(), r.id.lower()) for r in rows
+                   if r.kind in L.EN_KINDS}
+        spanish = {(r.topic.lower(), r.id.lower()) for r in rows
+                   if r.kind in (L.LINK, L.ACCIDENT)}
+        keep = topic_graph.read_exceptions(keep_path, topic_graph.KEEP_COLUMNS)
+        ok = topic_graph.read_exceptions(ok_path, topic_graph.OK_COLUMNS)
+        gaps = ([row.where() + " " + row.shown() for key, row in keep.rows.items()
+                 if key not in english]
+                + [row.where() + " " + row.shown() for key, row in ok.rows.items()
+                   if key not in spanish])
+        self.assertEqual(gaps, [])
+
+
 class FormatTest(Fixture):
 
     def write(self, *lines: str) -> None:

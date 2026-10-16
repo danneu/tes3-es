@@ -3,12 +3,13 @@
 `linkmap/` declares, line by line, which topic hyperlinks the Spanish dialogue
 is meant to make, and checks the tree against that declaration.
 
-**Status: live and required** (TOOLING 301). `scripts/pass6/checks.py` runs
-`linkmap` (`check`) and `linkmap-learnable` (`learnable`) beside
-`topic-graph`, and both must pass. The pre-commit hook runs them whenever
-a Dialogue file, a Script file, `topics.tsv` or `linkmap/` is staged.
-`topic-graph` and its two keep files stay until a later step retires them
-(the integration plan is at the end). The keep files are frozen
+**Status: live and the link gate** (TOOLING 301, 323). `scripts/pass6/checks.py`
+runs `linkmap` (`check`) and `linkmap-learnable` (`learnable`), and both
+must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
+file, `topics.tsv` or `linkmap/` is staged. `topic-graph` is no longer in
+the check set (TOOLING 323); `just topic-graph` still runs as a diagnostic.
+Its two keep files stay until the owner approves their deletion (the
+integration plan is at the end). The keep files are frozen
 (TOOLING 321): a new exception, of any kind, goes only into
 `linkmap/links.tsv`, never into `topic-graph-keep.tsv` or
 `topic-collisions-ok.tsv`.
@@ -388,8 +389,11 @@ rows, for 32719 rows. `check` reports 0 problems. `learnable` reports
 
 ## Integration plan
 
-Steps 1 (TOOLING 301), 2 (TOOLING 321) and 5 (TOOLING 320) of "the keep
-files retire" below are done. The rest is still a plan.
+Steps 1 (TOOLING 301), 2 (TOOLING 321), 3 (TOOLING 323) and 5 (TOOLING
+320) of "the keep files retire" below are done, and the `topic_collisions.py`
+part of step 4 (TOOLING 322). What is left is the deletion of the keep
+files, which waits on the owner, and the batch-extract and batch-apply
+work.
 
 **batch-extract.** Each DialogueInfo item gains a `links` object built from
 the manifest rows for (id, meta.topic), sibling rows included:
@@ -430,10 +434,18 @@ batch becomes an ordinary item that removes an accident.
    with the file as it stood at the freeze commit and fails on any key the
    frozen file lacks. It is not a structural check, so it runs on every
    staged set, a commit that stages only a keep file included.
-3. Retire `topic-graph` as the gate. `check` is strictly stronger:
-   `missing` is a subset of `not-carried` plus `unreachable`, and `stray` is
-   a subset of `undeclared`, which also covers prefix links. `topic-graph`
-   stays as a diagnostic for a while.
+3. Done (TOOLING 323): `topic-graph` is retired as the gate. `check` is
+   strictly stronger: `missing` is a subset of `not-carried` plus
+   `unreachable`, and `stray` is a subset of `undeclared`, which also
+   covers prefix links. Two tests hold the claim.
+   `linkmap/tests/test_linkmap.py#TopicGraphSubsumedTest` runs both checks
+   on one fixture: a dropped carried link and a whole-word stray fail both,
+   and a prefix stray fails `check` alone.
+   `linkmap/tests/test_linkmap.py#KeepFilesCarriedTest` holds every keep
+   row to a manifest row: each `topic-graph-keep.tsv` row has an `en-*` row
+   and each `topic-collisions-ok.tsv` row a `link` or `accident` row. On
+   2026-10-15 there were no gaps (1390 and 693 rows). `topic-graph` stays
+   as a diagnostic (`just topic-graph`).
 4. Delete the two keep files. The `scripts/keeps.py` table and README table
    rows go with them. Already done for this step (TOOLING 322):
    `topic_collisions.py` skips every match `links.tsv` declares (a `link`

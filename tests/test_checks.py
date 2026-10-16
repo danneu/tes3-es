@@ -63,9 +63,12 @@ class ChecksTests(unittest.TestCase):
     def test_production_commands_align_once_then_use_leaf_recipes(self) -> None:
         self.assertEqual(checks.COMMANDS['align'], ['just', 'align'])
         self.assertEqual(list(checks.COMMANDS).count('align'), 1)
-        for name in ('lint', 'typecheck', 'topic-graph', 'topics',
+        for name in ('lint', 'typecheck', 'topics',
                      'coverage', 'esm-reverts', 'dupes'):
             self.assertTrue(checks.COMMANDS[name][1].startswith('_'))
+        # linkmap is the link gate; topic-graph is a diagnostic (TOOLING 323).
+        self.assertNotIn('topic-graph', checks.COMMANDS)
+        self.assertIn('linkmap', checks.COMMANDS)
         self.assertEqual(checks.metrics('align', '', ''), ({}, True))
 
     def test_success_retains_full_logs_and_readonly_status(self) -> None:
