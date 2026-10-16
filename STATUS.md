@@ -74,6 +74,7 @@ Older rows (runs before 2026-09-10) are in docs/run-log-archive.md; nothing ther
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A201 | The voiced items DECISIONS 336-340 froze for a clip, checked against DECISIONS 341's rule: apart from A199's Navaja, only DECISIONS 338's D7 was rejected as voiced. Its sound path Vo\ord\Idl_ORM001.mp3 has no key in voice/provenance.json. The Temple guard bark 2823228763200130073 mixed tú and vos in one sentence ("Sométete ... Vuestros Señores"). It now says "Someteos a los Tres, los Espíritus y vuestros Señores.", edited by hand. The verb follows the possessive, not the review's "tus": the record is keep-listed for its archaic register, and DECISIONS 338 keeps a keep-listed record's vos. The keep row stays live, and the variety stale count stays at 14. | 1 | 0 | 1 | 0 | this commit |
 | A200 | Follow-up to A198: the play's Anara (playScript, Tribunal) opens with "Buenas noches, serjo." She says tú to the serjo in every other line, and DECISIONS 342 already gave her "ofrecerte"; the lone "a usted" was the last usted. voice/provenance.json has no key on ms_performers1.mp3. The sweep's side finding, English "ANARA: ..." MessageBox literals in the same script, needs no pass: all eight are commented out (`;MessageBox`), and the player never sees them. | 1 | 0 | 1 | 0 | this commit |
 | A199 | Follow-up to A198 (DECISIONS 342): Mehrunes Dagon's shrine (DaedraMehrunes) says "un digno portador de la Navaja de Mehrunes". DECISIONS 339 had frozen "del Navaja" on the belief that the Say line had a clip, but voice/provenance.json has no key on Vo\Misc\DA_MehrunesChoice1.wav, so DECISIONS 341's rule allows the fix. `just voice-stale` still lists the same 6 clips. | 1 | 0 | 1 | 0 | this commit |
 | A198 | The audits' clear-cut minor items (DECISIONS 342, drafted in scratch/20261016-d342.md; table scratch/20261016-minor-sweep.md). 174 rows were collected from the 2026-10-16 audits' minor lists, notes and side findings, and 14 were already fixed. 61 rows were kept and applied, each checked again against the English: accents, inverted marks, stray periods and doubled spaces, leísmo in the Daedra speeches, agreement ("comparadas", "Háblales", "la esclava"), mood ("te haya dado", "Que los dioses te concedan"), "Club de las Naciones Élficas" (9), "Copa Amarga" (6), "Boyantes Armiger", "madre de clan Ahnissi", "¡Lord, Madre y Mago!" (tables/proper-nouns.tsv gains the oath's spelling of the ALMSIVI triad), calques that do not read as Spanish ("Ya veo que", "No quiero tener nada que ver contigo", "Que el sol te caliente", "Ni siquiera eso cubre", "al igual que todos sus hijos"). 99 rows were dropped: style, defensible nuance, topic ids, clip lines, term questions, and DECISIONS 339's frozen "del Navaja" (owner may reopen). Sermons 14, 24 and 31 were edited by hand; Script records changed only in Say and Choice literals. `just voice-stale` still lists the same 6 clips, and the variety stale stays at 14. | 95 | 0 | 95 | 0 | this commit |
@@ -701,9 +702,8 @@ entry's status with a new entry (never edit an old one) and removing the row.
   units" in Open owner calls). The DA_Sheogorath journal and the Tenedor
   topic line now say "el Tenedor" too (A197). The audits' minor lists
   were swept in A198 (DECISIONS 342, scratch/20261016-minor-sweep.md).
-  Left from it: DaedraMehrunes' voiced "del Navaja de Mehrunes", which
-  DECISIONS 339 kept frozen although no generated clip sits on its
-  sound path.
+  DaedraMehrunes' "del Navaja de Mehrunes", the item the sweep set aside,
+  was fixed in A199.
 
 ## Open owner calls
 
@@ -811,6 +811,10 @@ with a new entry):
   none, so 341's rule applies. It is the editor's correction of the
   editor's own ruling. The other 99 dropped minor items are listed with
   their reasons in scratch/20261016-minor-sweep.md.
+- A201 reverses 338's rejection of D7 for the same reason: the Temple
+  guard bark has no clip. It now says "Someteos a los Tres, los Espíritus
+  y vuestros Señores." The alternative is review B's tú ("Sométete ... y
+  tus Señores"), which would leave the record's variety-keep row stale.
 - DECISIONS 317 supersedes 76(3): "Lady Barenziah" and "Lady Almalexia"
   replace "la señora X". 76(3) had declined entry 46's "Lady" licence on
   purpose, so this reverses a considered ruling, not a slip.
