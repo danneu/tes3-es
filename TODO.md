@@ -51,6 +51,18 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       item carries `context`, the journals sit once in
       `<batch>.journals.json`, and books need none.
 
+## Owner
+
+- [ ] **Female-form smoke test** (player-sex split, DECISIONS 243, ROADMAP
+      Deferred). Only the owner can run it, in game. Follow
+      `scratch/20261016-smoke/STEPS.md`: a throwaway test plugin gives
+      Ra'Virr in Balmora one greeting for a female player. Its three links
+      show whether OpenMW reads `Espanol - Morrowind.top` and maps
+      `@forastera#` to the topic `forastero`, and an accented row too.
+      Nothing in `src/` or the build changes. The result unblocks the
+      design's four questions (`scratch/20261015-player-sex-split-design.md`,
+      listed in STATUS.md#open-owner-calls).
+
 Not planned: an Obsidian-style wiki (the knowledge is structured and should
 be queryable by scripts; generate a browsable view from the store if wanted),
 and merging the ESP sources into one layout before the term store exists.
