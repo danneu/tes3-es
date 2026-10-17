@@ -686,7 +686,7 @@ entry's status with a new entry (never edit an old one) and removing the row.
   links.tsv (A166), and the two keep files are deleted (A204, TOOLING 344),
   so links.tsv is the one list of link exceptions. `batch-apply` keeps
   links.tsv for a batch itself (A170); a hand edit of dialogue still fixes
-  its rows by hand. Left: the root README rows (Open owner calls).
+  its rows by hand. The root README says so (2d480a75).
 - The 36 Lessons meaning review (DECISIONS 336, 337): closed. Sermons
   1-12 (A188), 13-24 (A189) and 25-36 with the cross-set rulings (A190)
   are applied by hand. Left for the owner, not blocking: sermon 8's
@@ -695,11 +695,10 @@ entry's status with a new entry (never edit an old one) and removing the row.
   is consistent). The
   1035 pairs the first meaning audit set aside were read in the second
   pass (DECISIONS 339).
-- The voiced lines meaning read (DECISIONS 341): 12 of 13 errors fixed
-  (A196). Left: E1, the Nord bounty greeting 295937765471428980
-  ("Deberían colgarte" for "hang the lot of you"), waits for the owner's
-  call on regenerating its clip n/m/Hlo_NM019.mp3 (logged under "Voice
-  units" in Open owner calls). The DA_Sheogorath journal and the Tenedor
+- The voiced lines meaning read (DECISIONS 341): closed. 12 of 13 errors
+  fixed in A196; E1, the Nord bounty greeting 295937765471428980, in A202
+  ("Deberían colgarlos a todos ustedes"), its clip n/m/Hlo_NM019.mp3 to
+  be regenerated with the others (Open owner calls). The DA_Sheogorath journal and the Tenedor
   topic line now say "el Tenedor" too (A197). The audits' minor lists
   were swept in A198 (DECISIONS 342, scratch/20261016-minor-sweep.md).
   DaedraMehrunes' "del Navaja de Mehrunes", the item the sweep set aside,
