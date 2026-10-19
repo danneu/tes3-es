@@ -30,6 +30,8 @@ maps, menu textures and journal buttons.
 The Spanish audio overrides live in `data/Sound/Vo/`; the total covers the
 voice files shipped with Morrowind, Tribunal, and Bloodmoon. Run `just
 voice-progress` after adding audio to regenerate the counts and progress bar.
+`just voice-stale` lists generated clips whose record text has changed since
+they were voiced (letters only, so respellings and *emphasis* do not count).
 `just voice-ui` starts a local browser tool that pairs every English voice
 file with its Spanish line, generates candidates through ElevenLabs and
 promotes the chosen take into `data/Sound/Vo/`. The voice assigned to each
@@ -117,6 +119,9 @@ ignored `.envrc`, keep any private environment variables there, then run
     just linkmap              # declared links (linkmap/links.tsv) and topic learnability -> tmp/linkmap/
     just topics               # the committed topic registry vs the records -> tmp/topics.tsv
     just coverage             # fields of either language with no partner in the aligned table -> tmp/coverage.tsv
+    just cell-refs            # every dialogue cell filter and script cell literal names a live cell (cell-refs-keep.tsv)
+    just cell-parity          # every Spanish cell filter and GetPCCell/ShowMap literal covers its English cells (cell-parity-keep.tsv)
+    just l10n                 # data/l10n/*/es.yaml (engine UI) against the pinned English; must report 0 errors
     just esm-reverts          # records that revert an expansion master's patch to an earlier master (DECISIONS 200); must report 0
     just dupes                # Spanish lines or topics the English still says beside them -> tmp/dupes.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
@@ -419,7 +424,7 @@ Linux `~/.config/openmw/openmw.cfg`, on Windows `Documents\My Games\OpenMW\openm
     config="/ruta/a/tes3-es"
 
 Then restart OpenMW. The folder's own `openmw.cfg` carries its `data=`,
-the four `content=` lines and the character-creation questions and level-up
+the three `content=` lines and the character-creation questions and level-up
 messages as `fallback=` lines, and OpenMW composes all of them with the
 user's config (OpenMW 0.48 or later). The line must come after the user's
 game `data=` so the Spanish plugins load over the English masters; the end
@@ -429,8 +434,8 @@ of the file guarantees that. Removing the line uninstalls the translation.
 
 openmw.cfg points at this repo directly, after the game's own data directory:
 
-    data="/Users/dan/Code/tes3-es/data"
-    data="/Users/dan/Code/tes3-es/out"
+    data="/path/to/tes3-es/data"
+    data="/path/to/tes3-es/out"
     content=Espanol - Morrowind.esp
     content=Espanol - Tribunal.esp
     content=Espanol - Bloodmoon.esp
@@ -452,7 +457,7 @@ config, paste its output into openmw.cfg, or run the importer once:
 
 ## Dependencies
 
-- tes3conv (Greatness7/tes3conv), built by `just setup`. Does the esp<->JSON
+- tes3conv (Greatness7/tes3conv), provided by `nix develop` (flake.nix). Does the esp<->JSON
   conversion. Handles the Windows-1252 encoding of the plugins, so JSON is UTF-8.
 - tes3cmd, expected at `../tes3cmd/tes3cmd` (sibling checkout). Used only by
   `just check` and for ad hoc inspection, e.g.

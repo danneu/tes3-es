@@ -47,7 +47,7 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       identical-English twins and the ids to keep verbatim without running
       anything; the same format serves any mod. Removes the separate context
       lookup each writer and verifier has to make by hand.
-      Status: done (STATUS A174, TOOLING 327 drafted): each DialogueInfo
+      Status: done (STATUS A174, TOOLING 327): each DialogueInfo
       item carries `context`, the journals sit once in
       `<batch>.journals.json`, and books need none.
 
@@ -65,4 +65,4 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
 
 Not planned: an Obsidian-style wiki (the knowledge is structured and should
 be queryable by scripts; generate a browsable view from the store if wanted),
-and merging the ESP sources into one layout before the term store exists.
+and merging the ESP sources into one layout.

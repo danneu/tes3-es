@@ -6,7 +6,7 @@ settled text. The in-game loop (see a bad line, `just find`, edit, `just
 build`) runs alongside every pass; fixes found that way go wherever they
 belong.
 
-Background and findings: `scratch/20260903-project-status.md`.
+Background and findings: `scratch/archive/20260903-project-status.md`.
 
 ## 1. Correctness: spelling and accents
 
@@ -28,14 +28,14 @@ Mechanical, no style judgment. Shrinks noise for every later pass.
 - [x] Decided "yurt" -> "yurta": 54 Cell names renamed with
       `rename_cell.py --map` (doors, path grids and the cell literals in
       scripts and result scripts followed), plus 74 text uses replaced from
-      `scratch/20260903-yurta-fixes.tsv`; term recorded in `glossary.tsv`
+      `scratch/archive/20260903-yurta-fixes.tsv`; term recorded in `glossary.tsv`
 - [x] Done: `just spell` reports zero unallowed words
 
 ## 2. Correctness: translation errors
 
 Every fix defensible by pointing at the English.
 
-- [x] Fix the errors in `scratch/20260903-glossary-report.md`
+- [x] Fix the errors in `scratch/archive/20260903-glossary-report.md`
       (untranslated "Assassin" rank, "Anillo del Warlock", Robe of Burdens
       as a ring, Storm Helm as a shield, the lowercase and trailing-space
       slips, "Nada-en-Pozos" for Swims-In-Swells). The accent typos in the
@@ -45,7 +45,7 @@ Every fix defensible by pointing at the English.
 - [x] Translate the 389 English words in `spell-allow.txt`'s untranslated
       section (rank names, GameSetting strings, MessageBox "Ok"/"Continue",
       bilingual book passages); remove each from the allowlist when done.
-      Batched by record family in `scratch/20260903-untranslated-inventory.md`.
+      Batched by record family in `scratch/archive/20260903-untranslated-inventory.md`.
       The section is empty; deliberately English words moved to permanent
       sections with a reason each.
   - [x] 1. Allowlist hygiene: move the deliberately-English words
@@ -74,7 +74,7 @@ Settle terms before prose passes so prose is written against them.
 
 - [x] Decide Chest: Cofre (DECISIONS 16; drove 239 lint rows)
 - [x] Decide the other 12 judgment calls in the glossary report
-      (`scratch/20260904-term-decisions.md` is the decision sheet)
+      (`scratch/archive/20260904-term-decisions.md` is the decision sheet)
 - [x] Decide whether "Sanguíneo/a" agrees with the effect or the item:
       the effect, "Cinto de Negativa Sanguínea" (DECISIONS 21; 5 records
       agreed with the item)
@@ -99,12 +99,12 @@ Settle terms before prose passes so prose is written against them.
 
 One scripted pass and one commit, run before the prose passes so that
 dialogue and books are written against final casing (DECISIONS 2 is
-superseded). Sizing in `scratch/20260903-case-inventory.md`.
+superseded). Sizing in `scratch/archive/20260903-case-inventory.md`.
 
 - [x] Build the proper-noun table (people, places, gods, factions,
       artifacts that keep their capital) and the phrase exception list
-      (`scratch/20260904-proper-nouns.tsv`, `-case-exceptions.tsv`,
-      sizing in `-case-dryrun.md`)
+      (now `tables/proper-nouns.tsv` and `tables/case-exceptions.tsv`,
+      sizing in `scratch/archive/20260904-case-dryrun.md`)
 - [x] Convert every name field and `glossary.tsv` from Title Case to
       sentence case ("Zapato común", "Espada de hierro"); commit as one
       mechanical diff (4625 names, 101 glossary rows)
@@ -128,11 +128,11 @@ naturalness is judged against the target variety.
 - [x] `scripts/variety.py` / `just variety`: report vosotros forms, the
       "os" clitic, vuestro, second-person-plural verbs and the peninsular
       lexicon in `variety-lexicon.tsv`; inventory in
-      `scratch/20260904-variety-inventory.md`
+      `scratch/archive/20260904-variety-inventory.md`
 - [x] Decide the register allowlist: 51 records keep vosotros / vos
       reverencial (22 Lessons volumes, sermons and scripture, Dagoth speech,
       7 archaic-English records) in `variety-keep.txt`; review in
-      `scratch/20260904-register-draft.md`. Deity dialogue stays plain.
+      `scratch/archive/20260904-register-draft.md`. Deity dialogue stays plain.
 - [x] Extend `variety-lexicon.tsv` from the inventory; settle the
       replacement for each word (coger, vale, venga, enfadar, ...)
 - [x] Pilot: 30 dialogue lines, Sonnet writes, Opus verifies, batch
@@ -141,7 +141,7 @@ naturalness is judged against the target variety.
 - [x] Lexicon sweep over names (few hits expected); glossary lines updated
 - [x] Dialogue text, all categories, in reviewed batches: 665 lines in 45
       chunks through `translate-batches` (525 accepted, 105 corrected, 38
-      disputed; `scratch/20260904-dialogue-disputes.md`)
+      disputed; `scratch/archive/20260904-dialogue-disputes.md`)
 - [x] Decide the 38 dialogue disputes (Fable review, owner approval);
       coger and vale tables rewritten by sense (DECISIONS 41)
 - [x] Script literals (67 records, 7 chunks): MessageBox dismiss buttons
@@ -153,7 +153,7 @@ naturalness is judged against the target variety.
       protected phrases in one call; alignment fallback by topic and
       filters recovers 2979 dialogue rows
 - [x] Books (135 records, 106 chunks, Opus writes and verifies: 62
-      accepted, 67 corrected, 13 disputed; `scratch/20260904-book-disputes.md`)
+      accepted, 67 corrected, 13 disputed; `scratch/archive/20260904-book-disputes.md`)
 - [x] Decide the 13 book disputes; forms of address inside books follow
       the characters, usted upward (DECISIONS 42); sweep over 13 books
 - [x] "haber de", "llevar razón", "atracar" batch (97 dialogue records,
@@ -170,7 +170,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Choose a batching unit (journal quest, dialogue topic, or book) and a
       review workflow (subagent proposes, human approves): quest units for
       quest lines and journal text, topic units for the rest, one book per
-      unit, about 1645 units (DECISIONS 48, `scratch/20260904-batching.md`,
+      unit, about 1645 units (DECISIONS 48, `scratch/archive/20260904-batching.md`,
       `scripts/prose_report.py`); the workflow is `translate-batches.js`
       with the brief `scratch/20260904-prose-brief.md`
 - [x] Lowercase the demonym in the topic ids that still carry a capital
@@ -182,7 +182,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       (type, id, topic) (DECISIONS 45, commit 1c2310a); Neminda's Ascenso
       copy carried the Thieves Guild text and is fixed (ac54a19)
 - [x] Audit the other 97 duplicated ids copy by copy against their own
-      English (`scratch/20260904-duplicate-ids.md`): 305 copies fine, 3
+      English (`scratch/archive/20260904-duplicate-ids.md`): 305 copies fine, 3
       more Requisitos/Ascenso copies carried another entry's text, fixed
       (b266a59); `align.py` now pairs sibling topics one-to-one (18bc961)
 - [x] Drop the pre-2010 accents on demonstratives (ésto, éso, éste, aquél):
@@ -199,10 +199,10 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
 - [x] Leísmo: "matarle" 49x vs "matarlo" 25x; Latin American Spanish
       uses lo/la for a direct object. Decided: normalized (DECISIONS 47,
       `scripts/leismo.py`); the unambiguous class is scripted, the rest
-      (`scratch/20260904-leismo-check.tsv`) is finished inside the batches
+      (`scratch/archive/20260904-leismo-check.tsv`) is finished inside the batches
 - [x] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
       still capitalized while names lowercase them: decided lower case
-      (DECISIONS 46, brief in `scratch/20260904-rank-words.md`), run with
+      (DECISIONS 46, brief in `docs/rank-words.md`), run with
       `scripts/ranks.py`: 5912 occurrences in 3031 records plus 128 by
       hand, 48 topic ids (fe1600b, 48cb3a1, 56557ef), diff sample-verified
 - [x] Book title headings inside book text are still Title Case: 251 books
@@ -210,7 +210,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       titles cited inside prose are left to the prose batches
 - [x] Inventory of calques and English word order: literal idioms,
       progressive tenses, over-frequent "Vale", English punctuation:
-      `scratch/20260904-calques-dialogue.md` and `-books.md` with regex
+      `scratch/archive/20260904-calques-dialogue.md` and `-books.md` with regex
       tables; the rulings they needed are DECISIONS 49
 - [x] Fix the 421 prose glossary divergences: 684 by the time the
       checker matched across line breaks; 4 left (glass, DECISIONS 50),
@@ -220,14 +220,14 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       approved terms and live Tribunal copies (DECISIONS 81)
 - [x] Main quest dialogue (Morrowind): 81 units in six workflow runs,
       about 2200 records; disputes and the rules they taught in
-      `scratch/20260904-prose-disputes.md` (DECISIONS 51, 52)
+      `scratch/archive/20260904-prose-disputes.md` (DECISIONS 51, 52)
 - [x] Faction and side quest dialogue (Morrowind): 142 dialogue units in
       eight workflow runs and 41 journal units in one, about 5600
-      records; disputes in `scratch/20260904-prose-disputes.md`
+      records; disputes in `scratch/archive/20260904-prose-disputes.md`
       (DECISIONS 53 to 60)
 - [x] Generic topics, greetings and persuasion (Morrowind): 254 topic
       units and 16 persuasion units in nine workflow runs, about 8700
-      records; disputes in `scratch/20260904-prose-disputes.md`
+      records; disputes in `scratch/archive/20260904-prose-disputes.md`
       (DECISIONS 61 to 74)
 - [x] Tribunal dialogue and journals (runs 26-30; DECISIONS 75-78, 82-84)
 - [x] Bloodmoon dialogue and journals (runs 31-51 plus the game-opening
@@ -289,4 +289,7 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       female line would lose its clickable link. Journals, script
       MessageBoxes and game settings cannot be split and need another
       answer. The female version says "señora"/"hermana" where the English
-      says "sir"/"brother" to either sex (owner, 2026-09-23).
+      says "sir"/"brother" to either sex (owner, 2026-09-23). Current
+      design: `scratch/20261015-player-sex-split-design.md`; it waits on
+      the owner's in-game smoke test, `scratch/20261016-smoke/STEPS.md`
+      (TODO.md "Owner").

@@ -26,7 +26,7 @@ The check is data-driven, so it also covers Tamriel Rebuilt:
   * every live Topic id is a candidate. Until 2026-09-23 only single-word
     ids hunspell es_ES knew were, which hid ids that are not words but
     prefix ones: `guar` paints "guardia" and "guarida", `Mara` paints
-    "maravilloso" (scratch/2026-09-23-cleanup-audit.md, class 7);
+    "maravilloso" (TOOLING 231);
   * a line is reported when its Spanish contains the topic id the way the
     engine would link it (leading separator, no trailing check, overlaps
     resolved longest-first), its English does NOT already spell the English

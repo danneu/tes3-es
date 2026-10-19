@@ -11,8 +11,7 @@ stripping surrounding whitespace) whose Spanish twins do not all read the
 same. A player who repeats the choice or reloads hears both, and the
 conventions rule is that identical English and filters get identical
 Spanish. The count is a ratchet metric in `ratchet.tsv`, held at 0 since
-the sweep (DECISIONS 258); the audit that found it is
-scratch/2026-09-23-cleanup-audit.md, classes 1-2.
+the sweep (DECISIONS 258); the check is TOOLING 229.
 
 The speaker is the DialogueInfo's `speaker_id` in the Spanish plugins (the
 last plugin that carries the id wins, as the loader has it).

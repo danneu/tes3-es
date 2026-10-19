@@ -3,7 +3,7 @@
 # so twins are fresh. Book units are named book-<record id>, not numbered.
 # Usage: sh scripts/pass6/make_book_units.sh 1 24
 set -e
-cd /Users/dan/Code/tes3-es
+cd "$(dirname "$0")/../.."
 from=$1; to=$2
 head -1 tables/prose-plan.tsv > tmp/prose-plan-run.tsv
 grep "^book-" tables/prose-plan.tsv | sed -n "${from},${to}p" >> tmp/prose-plan-run.tsv
