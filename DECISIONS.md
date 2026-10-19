@@ -5386,3 +5386,47 @@ for later: "el Lord Despertado", the capitalized topic ids
 book names of the prophecy verses follow (7).
 
 Status: applied, except (9).
+
+## 348. The project's scope: vanilla GOTY on its own terms (2026-10-19)
+
+Context: the drift review of 347(9) found that the plugins carry more
+than a translation. The upstream import (58e569ca) brought third-party
+bug fixes, one script named `PfP_umbraScript` (Patch for Purists), and
+gates on a foreign mod's variable (`LtM_MaduraQuest`), all present in
+the upstream plugin itself. The owner was asked what the project is
+for.
+
+Decision: (1) The target is vanilla Morrowind GOTY (Morrowind,
+Tribunal, Bloodmoon) as GOG ships it, translated end to end on the
+project's own terms. (2) The upstream community translation (Josseh,
+Eiduk, Clan DLAN) was a bootstrap. The project replaces it completely
+and keeps nothing of it alive. Upstream wording that passed the
+project's review counts as the project's own. (3) The plugins carry
+only the translation. Every non-text value equals the GOG masters,
+except what translating requires: renamed topics and cells with their
+DELETED stubs, speaker-sex splits, and journal flags. Anything else
+that differs from the masters is restored, third-party fixes included.
+This extends 200(1) to records one master alone defines. (4) Only once
+vanilla is done might the scope grow to popular mods, each as its own
+1:1 plugin in this repository, translating that mod and nothing else.
+(5) `original/` and `just unpack` are retired; `src/` is the only
+source. (6) The upstream art in `data/` (book maps, menu textures,
+journal buttons) stays in the private 0.0.1, credited, and is replaced
+after it. (7) What was never reviewed gets a targeted pass: the Voice
+lines, the Topic and Greeting lines outside every unit, and the
+GameSettings and descriptions. Voiced lines with clips are listed, not
+changed (341).
+
+Rejected: (1) Keeping the third-party fixes with a keep row each. It is
+a defensible product choice, but it makes the translation a partial
+Patch for Purists that nobody can audit without that patch's own notes.
+A player who wants the fixes installs the patch. (2) A full reread of
+the upstream text: the measurement found 4.5% of it by English words
+still byte-identical to upstream, prose 0.4 to 1.9%, the rest names
+that passes 3 and 7 decided and the unreviewed text of (7)
+(scratch/20261019-upstream/report.md).
+
+Consequences: the drift work of 347(9) restores the third-party fixes
+and drops the foreign gates. ROADMAP Deferred gains the art item.
+
+Status: (1)-(4) in force; (5)-(7) to do.

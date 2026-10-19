@@ -293,3 +293,6 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       design: `scratch/20261015-player-sex-split-design.md`; it waits on
       the owner's in-game smoke test, `scratch/20261016-smoke/STEPS.md`
       (TODO.md "Owner").
+- [ ] After 0.0.1, replace the upstream art in `data/` (the book maps in
+      `data/Bookart/`, the menu and journal textures in `data/Textures/`)
+      with the project's own (DECISIONS 348(6)).
