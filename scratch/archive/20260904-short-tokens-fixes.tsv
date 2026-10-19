@@ -1,9 +1,0 @@
-# Mechanical fixes from the short-lowercase-token audit (2026-09-04).
-# Phrase-scoped on purpose: the bare tokens ("s", "n", "l") are far too
-# common to replace whole-word. Each `from` was verified unique in src/.
-# from	to
-Gan s un	Gan es un
-más´s	más
-a´n	aún
-a l Gremio	al Gremio
-sir	señor
