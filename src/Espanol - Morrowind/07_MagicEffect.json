@@ -13,7 +13,7 @@
     "bolt_visual": "VFX_AlterationBolt",
     "hit_visual": "VFX_AlterationHit",
     "area_visual": "VFX_AlterationArea",
-    "description": "Este efecto permite al sujeto respirar debajo del agua durante la duración.",
+    "description": "Este efecto permite al sujeto respirar debajo del agua mientras dure el efecto.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -71,7 +71,7 @@
     "bolt_visual": "VFX_AlterationBolt",
     "hit_visual": "VFX_AlterationHit",
     "area_visual": "VFX_AlterationArea",
-    "description": "Este efecto permite al sujeto caminar sobre la superficie del agua durante la duración.",
+    "description": "Este efecto permite al sujeto caminar sobre la superficie del agua mientras dure el efecto.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -187,7 +187,7 @@
     "bolt_visual": "VFX_FrostBolt",
     "hit_visual": "VFX_FrostShield",
     "area_visual": "VFX_FrostArea",
-    "description": "Este efecto crea un escudo de hielo elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce el daño de ataques de hielo.",
+    "description": "Este efecto crea un escudo de hielo elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce en gran medida el daño de los ataques de hielo.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -680,7 +680,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de salud de un víctima. Cualquier atributo derivado es recalculado. La salud no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar salud. La magnitud son los puntos de salud perdidos cada segundo de duración.\r\n",
+    "description": "Este efecto baja el valor de salud de una víctima. Cualquier atributo derivado es recalculado. La salud no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar salud. La magnitud son los puntos de salud perdidos cada segundo de duración.\r\n",
     "data": {
       "school": "Destruction",
       "base_cost": 8.0,
@@ -796,7 +796,7 @@
     "bolt_visual": "VFX_PoisonBolt",
     "hit_visual": "VFX_PoisonHit",
     "area_visual": "VFX_PoisonArea",
-    "description": "Este hechizo crea una rociada de ácido venenoso que provoca daño a la salud de la víctima. Una víctima continúa perdiendo salud debido al efecto del veneno durante la duración del hechizo, a menos que el efecto del veneno sea cancelado con un hechizo o poción de curar veneno.",
+    "description": "Este hechizo crea una rociada de ácido venenoso que provoca daño a la salud de la víctima. Una víctima continúa perdiendo salud debido al efecto del veneno mientras dure el hechizo, a menos que el efecto del veneno sea cancelado con un hechizo o poción de curar veneno.",
     "data": {
       "school": "Destruction",
       "base_cost": 9.0,
@@ -941,7 +941,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto disminuye la resistencia del objetivo a la Enfermedad Común.",
+    "description": "Este efecto disminuye la resistencia del objetivo a la enfermedad común.",
     "data": {
       "school": "Destruction",
       "base_cost": 2.0,
@@ -1057,7 +1057,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto disminuye la resistencia del objetivo al daño por armas normales (por ejemplo, armas no encantadas ni bañadas en plata).",
+    "description": "Este efecto disminuye la resistencia del objetivo al daño por armas normales (es decir, armas no encantadas ni bañadas en plata).",
     "data": {
       "school": "Destruction",
       "base_cost": 2.0,
@@ -1144,7 +1144,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto oculta la presencia del sujeto evitando que nadie le vea. Si el sujeto ataca, habla o activa un objeto el efecto se disipa. La magnitud de este efecto no es variable; el sujeto es siempre invisible al 100%.",
+    "description": "Este efecto oculta la presencia del sujeto evitando que nadie lo vea. Si el sujeto ataca, habla o activa un objeto el efecto se disipa. La magnitud de este efecto no es variable; el sujeto es siempre invisible al 100%.",
     "data": {
       "school": "Illusion",
       "base_cost": 20.0,
@@ -1202,7 +1202,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto crea un proyectil de luz coherente. Una vez golpea un objetivo, el proyectil ilumina el área durante la duración del efecto. El proyectil de luz no provoca daño alguno.",
+    "description": "Este efecto crea un proyectil de luz coherente. Una vez golpea un objetivo, el proyectil ilumina el área mientras dure el efecto. El proyectil de luz no provoca daño alguno.",
     "data": {
       "school": "Illusion",
       "base_cost": 0.2,
@@ -1405,7 +1405,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto produce un ruido desorientador en la mente de la víctima. La magnitud es la reducción de las posibilidades de la víctima para lanzar hechizos con éxitos (y la magnitud relativa del volumen del ruido).\r\n",
+    "description": "Este efecto produce un ruido desorientador en la mente de la víctima. La magnitud es la reducción de las posibilidades de la víctima para lanzar hechizos con éxito (y la magnitud relativa del volumen del ruido).\r\n",
     "data": {
       "school": "Illusion",
       "base_cost": 3.0,
@@ -1434,7 +1434,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto reduce temporalmente la agresividad de un humanoide (por ejemplo, su propensión a atacar). La magnitud del hechizo es el valor de la reducción de su agresividad. Cuando el efecto acaba, la agresividad del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, daedra y artefactos.",
+    "description": "Este efecto reduce temporalmente la agresividad de un humanoide (es decir, su propensión a atacar). La magnitud del hechizo es el valor de la reducción de su agresividad. Cuando el efecto acaba, la agresividad del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, daedra ni artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 1.0,
@@ -1463,7 +1463,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto reduce temporalmente la agresividad de una criatura (por ejemplo, su propensión a atacar). La magnitud del efecto es el valor de la reducción de su agresividad. Cuando el efecto acaba, la agresividad de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, daedra y artefactos.",
+    "description": "Este efecto reduce temporalmente la agresividad de una criatura (es decir, su propensión a atacar). La magnitud del efecto es el valor de la reducción de su agresividad. Cuando el efecto acaba, la agresividad de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, daedra ni artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 1.0,
@@ -1492,7 +1492,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto aumenta temporalmente la agresividad de un humanoide (por ejemplo, su propensión a atacar). La magnitud del efecto es el valor del incremento en la agresividad. Cuando el efecto acaba, la agresividad del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, daedra, y artefactos.",
+    "description": "Este efecto aumenta temporalmente la agresividad de un humanoide (es decir, su propensión a atacar). La magnitud del efecto es el valor del incremento en la agresividad. Cuando el efecto acaba, la agresividad del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, daedra ni artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 1.0,
@@ -1521,7 +1521,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto aumenta temporalmente la agresividad de una criatura (por ejemplo, su propensión a atacar). La magnitud del efecto es el valor del incremento de la agresividad. Cuando el efecto acaba, la agresividad de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, daedra, y artefactos.",
+    "description": "Este efecto aumenta temporalmente la agresividad de una criatura (es decir, su propensión a atacar). La magnitud del efecto es el valor del incremento de la agresividad. Cuando el efecto acaba, la agresividad de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, daedra ni artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 1.0,
@@ -1550,7 +1550,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto temporalmente aumenta las posibilidades de que un humanoide huya (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huida. Cuando el efecto acaba, el comportamiento del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, daedra y artefactos.",
+    "description": "Este efecto temporalmente aumenta las posibilidades de que un humanoide huya (es decir, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huida. Cuando el efecto acaba, el comportamiento del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, daedra ni artefactos.",
     "data": {
       "school": "Mysticism",
       "base_cost": 1.0,
@@ -1579,7 +1579,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto temporalmente aumenta las posibilidades de que una criatura huya (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huida. Cuando el efecto acaba, el comportamiento de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, daedra, y artefactos.",
+    "description": "Este efecto temporalmente aumenta las posibilidades de que una criatura huya (es decir, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de las posibilidades de huida. Cuando el efecto acaba, el comportamiento de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, daedra ni artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 1.0,
@@ -1608,7 +1608,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto disminuye temporalmente la posibilidad de huida de un humanoide (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución en la posibilidad de huida. Cuando el efecto acaba, la posibilidad de huida del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, daedra, y artefactos.",
+    "description": "Este efecto disminuye temporalmente la posibilidad de huida de un humanoide (es decir, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución en la posibilidad de huida. Cuando el efecto acaba, la posibilidad de huida del humanoide vuelve a la normalidad. No afecta a criaturas, no-muertos, daedra ni artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 0.2,
@@ -1637,7 +1637,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto disminuye temporalmente la posibilidad de huida de una criatura (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución de la posibilidad de huida. Cuando el efecto acaba, la posibilidad de huida de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, daedra, y artefactos.",
+    "description": "Este efecto disminuye temporalmente la posibilidad de huida de una criatura (es decir, su propensión a huir de un atacante). La magnitud del efecto es el valor de la disminución de la posibilidad de huida. Cuando el efecto acaba, la posibilidad de huida de la criatura vuelve a la normalidad. No afecta a humanoides, no-muertos, daedra ni artefactos.",
     "data": {
       "school": "Illusion",
       "base_cost": 0.2,
@@ -1695,7 +1695,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_SoulTrapHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Atrapa el alma de la criatura objetivo en la gema de alma vacía más pequeña del inventario del lanzador, si la criatura es matada durante la duración del efecto.\r\n",
+    "description": "Atrapa el alma de la criatura objetivo en la gema de alma vacía más pequeña del inventario del lanzador, si la criatura es matada mientras dure el efecto.\r\n",
     "data": {
       "school": "Mysticism",
       "base_cost": 2.0,
@@ -2478,7 +2478,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto temporalmente transfiere una parte del atributo de la víctima al lanzador. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. El lanzador puede exceder el máximo del atributo durante la duración. Cuando el efecto acaba, tanto los atributos del lanzador como de la víctima vuelven a sus valores originales.",
+    "description": "Este efecto temporalmente transfiere una parte del atributo de la víctima al lanzador. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. El lanzador puede exceder el máximo del atributo mientras dure el efecto. Cuando el efecto acaba, tanto los atributos del lanzador como de la víctima vuelven a sus valores originales.",
     "data": {
       "school": "Mysticism",
       "base_cost": 2.0,
@@ -2507,7 +2507,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto transfiere salud de la víctima al lanzador, hiriendo a la víctima y revitalizando al lanzador. El lanzador puede exceder la salud máxima durante la duración. Cuando el efecto acaba, el lanzador pierde la salud tomada, y la víctima recupera la salud perdida.",
+    "description": "Este efecto transfiere salud de la víctima al lanzador, hiriendo a la víctima y revitalizando al lanzador. El lanzador puede exceder la salud máxima mientras dure el efecto. Cuando el efecto acaba, el lanzador pierde la salud tomada, y la víctima recupera la salud perdida.",
     "data": {
       "school": "Mysticism",
       "base_cost": 8.0,
@@ -2536,7 +2536,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto transfiere magicka de la víctima al lanzador, reduciendo las reservas de magicka de la víctima y aumentando las del lanzador. El lanzador puede exceder su máximo de magicka durante la duración. Cuando el efecto acaba, el lanzador pierde la magicka tomada, y la víctima recupera la magicka perdida.",
+    "description": "Este efecto transfiere magicka de la víctima al lanzador, reduciendo las reservas de magicka de la víctima y aumentando las del lanzador. El lanzador puede exceder su máximo de magicka mientras dure el efecto. Cuando el efecto acaba, el lanzador pierde la magicka tomada, y la víctima recupera la magicka perdida.",
     "data": {
       "school": "Mysticism",
       "base_cost": 8.0,
@@ -2565,7 +2565,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto transfiere fatiga de la víctima al lanzador, cansando a la víctima y vigorizando al lanzador. El lanzador puede exceder su máximo de fatiga durante la duración. Cuando el efecto acaba, el lanzador pierde la fatiga tomada y la víctima recupera la fatiga drenada.",
+    "description": "Este efecto transfiere fatiga de la víctima al lanzador, cansando a la víctima y vigorizando al lanzador. El lanzador puede exceder su máximo de fatiga mientras dure el efecto. Cuando el efecto acaba, el lanzador pierde la fatiga tomada y la víctima recupera la fatiga drenada.",
     "data": {
       "school": "Mysticism",
       "base_cost": 4.0,
@@ -2710,7 +2710,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta la resistencia del objetivo al daño por ataques basados en la magicka (por ejemplo, ataques mágicos no basados en fuerzas elementales). La magnitud es el porcentaje de reducción del daño causado por los efectos mágicos no elementales.",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño por ataques basados en la magicka (es decir, ataques mágicos no basados en fuerzas elementales). La magnitud es el porcentaje de reducción del daño causado por los efectos mágicos no elementales.",
     "data": {
       "school": "Restoration",
       "base_cost": 2.0,
@@ -2855,7 +2855,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta la resistencia del objetivo al daño provocado por armas normales (por ejemplo, no encantadas ni bañadas en plata). La magnitud es el porcentaje de reducción del daño causado por armas normales.",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño provocado por armas normales (es decir, no encantadas ni bañadas en plata). La magnitud es el porcentaje de reducción del daño causado por armas normales.",
     "data": {
       "school": "Restoration",
       "base_cost": 5.0,
@@ -2942,7 +2942,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "Este efecto aumenta temporalmente la posibilidad de huida de una criatura no-muerta (por ejemplo, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de la posibilidad de huida. ",
+    "description": "Este efecto aumenta temporalmente la posibilidad de huida de una criatura no-muerta (es decir, su propensión a huir de un atacante). La magnitud del efecto es el valor del incremento de la posibilidad de huida. ",
     "data": {
       "school": "Conjuration",
       "base_cost": 0.2,
@@ -2971,7 +2971,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un bribón de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un bribón de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 12.0,
@@ -3000,7 +3000,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un clannfear de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un clannfear de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 22.0,
@@ -3029,7 +3029,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un daedroth de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un daedroth de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 32.0,
@@ -3058,7 +3058,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un dremora de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un dremora de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 28.0,
@@ -3087,7 +3087,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca a un fantasma ancestral de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al mismo hasta que el efecto acabe o la invocación sea matada. Cuando muere o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores.  Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca a un fantasma ancestral de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al mismo hasta que el efecto acabe o la invocación muera. Cuando muere o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores.  Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 7.0,
@@ -3116,7 +3116,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un siervo esqueleto de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un siervo esqueleto de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 13.0,
@@ -3145,7 +3145,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un andahuesos menor de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un andahuesos menor de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 13.0,
@@ -3174,7 +3174,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un andahuesos mayor de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un andahuesos mayor de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 15.0,
@@ -3203,7 +3203,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un señor de los huesos de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un señor de los huesos de los Reinos Exteriores. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a los Reinos Exteriores. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 25.0,
@@ -3232,7 +3232,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca una penumbra alada de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca una penumbra alada de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 52.0,
@@ -3261,7 +3261,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un devorador de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un devorador de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 29.0,
@@ -3290,7 +3290,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un santo dorado de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.\r\n",
+    "description": "Este efecto invoca un santo dorado de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.\r\n",
     "data": {
       "school": "Conjuration",
       "base_cost": 55.0,
@@ -3319,7 +3319,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un atronach de fuego de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un atronach de fuego de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 23.0,
@@ -3348,7 +3348,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un atronach de hielo de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un atronach de hielo de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 27.0,
@@ -3377,7 +3377,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un atronach de tormenta de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un atronach de tormenta de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 38.0,
@@ -3435,7 +3435,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "Este efecto obliga a una criatura a luchar contra los enemigos del lanzador durante la duración del efecto. La magnitud es el nivel de la criatura afectada. Cuando el efecto acaba, la criatura recupera su comportamiento normal.",
+    "description": "Este efecto obliga a una criatura a luchar contra los enemigos del lanzador mientras dure el efecto. La magnitud es el nivel de la criatura afectada. Cuando el efecto acaba, la criatura recupera su comportamiento normal.",
     "data": {
       "school": "Conjuration",
       "base_cost": 15.0,
@@ -3464,7 +3464,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "Este efecto obliga a un humanoide a luchar contra los enemigos del lanzador durante la duración del efecto. La magnitud es el nivel del humanoide afectado. Cuando el efecto acaba, el humanoide recupera su comportamiento normal.",
+    "description": "Este efecto obliga a un humanoide a luchar contra los enemigos del lanzador mientras dure el efecto. La magnitud es el nivel del humanoide afectado. Cuando el efecto acaba, el humanoide recupera su comportamiento normal.",
     "data": {
       "school": "Conjuration",
       "base_cost": 15.0,
@@ -3493,7 +3493,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera daga daédrica. La daga aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario. Cuando el efecto acaba, la daga desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera daga daédrica. La daga aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario. Cuando el efecto acaba, la daga desaparece, y cualquier arma previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3522,7 +3522,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera espada larga daédrica. La espada larga aparece automáticamente en el lanzador, desplazando cualquier arma actualmente equipada al inventario. Cuando el efecto acaba, la espada larga desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera espada larga daédrica. La espada larga aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario. Cuando el efecto acaba, la espada larga desaparece, y cualquier arma previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3551,7 +3551,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera maza daédrica. La maza aparece automáticamente en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, la maza desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera maza daédrica. La maza aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, la maza desaparece, y cualquier arma previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3580,7 +3580,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera hacha de batalla daédrica. El hacha de batalla aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, el hacha de batalla desaparece y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera hacha de batalla daédrica. El hacha de batalla aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, el hacha de batalla desaparece y cualquier arma previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3609,7 +3609,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera lanza daédrica. La lanza aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, la lanza desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera lanza daédrica. La lanza aparece automáticamente equipada en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, la lanza desaparece, y cualquier arma previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3638,7 +3638,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de un mágico y maravillosamente ligero arco largo daédrico. El arco largo aparece automáticamente equipado en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, el arco largo desaparece, y cualquier arma previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de un mágico y maravillosamente ligero arco largo daédrico. El arco largo aparece automáticamente equipado en el lanzador, desplazando cualquier arma actualmente equipada al inventario.  Cuando el efecto acaba, el arco largo desaparece, y cualquier arma previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3696,7 +3696,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera coraza daédrica. La coraza aparece automáticamente equipada en el lanzador, desplazando cualquier armadura de pecho actualmente equipada al inventario.  Cuando el efecto acaba, la coraza desaparece, y cualquier armadura de pecho previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de una mágica y maravillosamente ligera coraza daédrica. La coraza aparece automáticamente equipada en el lanzador, desplazando cualquier armadura de pecho actualmente equipada al inventario.  Cuando el efecto acaba, la coraza desaparece, y cualquier armadura de pecho previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3725,7 +3725,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de un mágico y maravillosamente ligero casco daédrico. El casco aparece automáticamente equipado en el lanzador, desplazando cualquier armadura de cabeza actualmente equipada al inventario.  Cuando el efecto acaba, el casco desaparece, y cualquier armadura de cabeza previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de un mágico y maravillosamente ligero casco daédrico. El casco aparece automáticamente equipado en el lanzador, desplazando cualquier armadura de cabeza actualmente equipada al inventario.  Cuando el efecto acaba, el casco desaparece, y cualquier armadura de cabeza previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3754,7 +3754,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de un mágico y maravillosamente ligero par de botas daédricas. Las botas aparecen automáticamente equipadas en el lanzador, desplazando cualquier protección de los pies actualmente equipada al inventario. Cuando el efecto acaba, las botas desaparecen, y cualquier protección de los pies previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de un mágico y maravillosamente ligero par de botas daédricas. Las botas aparecen automáticamente equipadas en el lanzador, desplazando cualquier protección de los pies actualmente equipada al inventario. Cuando el efecto acaba, las botas desaparecen, y cualquier protección de los pies previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3783,7 +3783,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de un mágico y maravillosamente ligero escudo daédrico. El escudo aparece automáticamente equipado en el lanzador, desplazando cualquier escudo actualmente equipado al inventario.  Cuando el efecto acaba, el escudo desaparece, y cualquier escudo previamente equipado es automáticamente re-equipado.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de un mágico y maravillosamente ligero escudo daédrico. El escudo aparece automáticamente equipado en el lanzador, desplazando cualquier escudo actualmente equipado al inventario.  Cuando el efecto acaba, el escudo desaparece, y cualquier escudo previamente equipado se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3812,7 +3812,7 @@
     "bolt_visual": "VFX_ConjureBolt",
     "hit_visual": "",
     "area_visual": "VFX_ConjureArea",
-    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de unos mágicos y maravillosamente ligeros guantes blindados daédricos. Los guantes blindados aparecen automáticamente equipados sobre el lanzador, desplazando cualquier armadura de manos actualmente equipada al inventario.  Cuando el efecto acaba, los guantes blindados desaparecen, y cualquier armadura de manos previamente equipada es automáticamente re-equipada.",
+    "description": "El efecto de hechizo conjura un daedra menor vinculado en forma de unos mágicos y maravillosamente ligeros guantes blindados daédricos. Los guantes blindados aparecen automáticamente equipados sobre el lanzador, desplazando cualquier armadura de manos actualmente equipada al inventario.  Cuando el efecto acaba, los guantes blindados desaparecen, y cualquier armadura de manos previamente equipada se vuelve a equipar automáticamente.",
     "data": {
       "school": "Conjuration",
       "base_cost": 2.0,
@@ -3841,7 +3841,7 @@
     "bolt_visual": "",
     "hit_visual": "VFX_CorprusHit",
     "area_visual": "",
-    "description": "Este efecto causa en la víctima la enfermedad de corprus. El Corprus es una enfermedad especial con propiedades únicas. La víctima permanece afectada por la enfermedad hasta que sea curada.",
+    "description": "Este efecto causa en la víctima la enfermedad de corprus. El corprus es una enfermedad especial con propiedades únicas. La víctima permanece afectada por la enfermedad hasta que sea curada.",
     "data": {
       "school": "Destruction",
       "base_cost": 2500.0,
@@ -3899,7 +3899,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Este efecto invoca un centurión esfera de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que le ataque hasta que el efecto acabe o la invocación sea matada. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
+    "description": "Este efecto invoca un centurión esfera de Oblivion. Aparece seis pies por delante del lanzador y ataca a cualquier entidad que ataque al lanzador hasta que el efecto acabe o la invocación muera. Al morir o cuando el efecto acaba, la invocación desaparece, volviendo a Oblivion. Si es invocado en una población, los guardias te atacarán a ti y a la invocación cuando los vean.",
     "data": {
       "school": "Conjuration",
       "base_cost": 25.0,
@@ -3957,7 +3957,7 @@
     "bolt_visual": "",
     "hit_visual": "",
     "area_visual": "",
-    "description": "Impide al objetivo regenerar Magicka mientras duerme durante la duración del efecto.",
+    "description": "Mientras dure el efecto, impide al objetivo regenerar Magicka al dormir.",
     "data": {
       "school": "Destruction",
       "base_cost": 1.0,

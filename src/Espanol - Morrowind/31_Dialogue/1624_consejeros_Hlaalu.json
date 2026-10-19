@@ -299,7 +299,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una edición reciente del Libro Amarillo de la Gran Casa Hlaalu. Enumera a los consejeros Hlaalu actuales y sus residencias. Por una pequeña gratificación podría contarte más.",
+    "text": "Aquí tienes una edición reciente del Libro amarillo de la Gran Casa Hlaalu. Enumera a los consejeros Hlaalu actuales y sus residencias. Por una pequeña gratificación podría contarte más.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_YellowBook426\" 1\r\nJournal B6_HlaaluBook 1\r\nStartScript CouncilorTopicsHlaalu\r\nChoice \"La sobornas con 50 draques.\" 1 \"No importa.\" 2"
   },
@@ -359,7 +359,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una edición reciente del Libro Amarillo de la Gran Casa Hlaalu. Enumera a los consejeros Hlaalu actuales y sus residencias.",
+    "text": "Aquí tienes una edición reciente del Libro amarillo de la Gran Casa Hlaalu. Enumera a los consejeros Hlaalu actuales y sus residencias.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_YellowBook426\" 1\r\nJournal B6_HlaaluBook 1\r\nStartScript CouncilorTopicsHlaalu"
   }

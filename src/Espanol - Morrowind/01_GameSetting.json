@@ -3218,7 +3218,7 @@
     "id": "sAgiDesc",
     "value": {
       "type": "String",
-      "data": "Afecta a tu habilidad para esquivar y golpear blancos así como tu fatiga máxima."
+      "data": "Afecta a tu habilidad para esquivar y golpear blancos en cuerpo a cuerpo, así como a tu fatiga máxima."
     }
   },
   {
@@ -4379,7 +4379,7 @@
     "id": "sDialogMenu1",
     "value": {
       "type": "String",
-      "data": "Configuración final: "
+      "data": "Disposición final: "
     }
   },
   {
@@ -5936,7 +5936,7 @@
     "id": "sEnchantmentMenu10",
     "value": {
       "type": "String",
-      "data": "El costo de lanzamiento no puede exceder la cantidad de carga puesta en el tiempo."
+      "data": "El costo de lanzamiento no puede exceder la cantidad de carga puesta en el objeto."
     }
   },
   {
@@ -5999,7 +5999,7 @@
     "id": "sEnchantmentMenu6",
     "value": {
       "type": "String",
-      "data": "Cambiar"
+      "data": "Probabilidad"
     }
   },
   {
@@ -6125,7 +6125,7 @@
     "id": "sFatDesc",
     "value": {
       "type": "String",
-      "data": "Lo cansado que estás. La baja fatiga hace más duro realizar acciones con éxito."
+      "data": "Lo cansado que estás. La baja fatiga hace más difícil realizar acciones con éxito."
     }
   },
   {
@@ -6242,7 +6242,7 @@
     "id": "sGold",
     "value": {
       "type": "String",
-      "data": " Oro"
+      "data": "Oro"
     }
   },
   {
@@ -6359,7 +6359,7 @@
     "id": "sInPrisonTitle",
     "value": {
       "type": "String",
-      "data": "Tiempo de servicio..."
+      "data": "Cumpliendo condena..."
     }
   },
   {
@@ -6395,7 +6395,7 @@
     "id": "sInputMenu1",
     "value": {
       "type": "String",
-      "data": "Entrar"
+      "data": "Aceptar"
     }
   },
   {
@@ -6539,7 +6539,7 @@
     "id": "sInventorySelectNoSoul",
     "value": {
       "type": "String",
-      "data": "No has llenado gemas de alma"
+      "data": "No tienes gemas de alma llenas"
     }
   },
   {
@@ -9851,7 +9851,7 @@
     "id": "sMastPlugMismatchMsg",
     "value": {
       "type": "String",
-      "data": "Uno de los archivos de los que depende \"%s\" ha cambiado desde la última vez que se guardó.\r\nEsto puede provocar errores. Guardando de nuevo desaparecerá este mensaje\r\npero no necesariamente reparará error alguno.\r\n"
+      "data": "Uno de los archivos de los que depende \"%s\" ha cambiado desde la última vez que se guardó.\r\nEsto puede provocar errores. Si vuelves a guardar, desaparecerá este mensaje\r\npero no necesariamente reparará error alguno.\r\n"
     }
   },
   {
@@ -10508,7 +10508,7 @@
     "id": "sNotifyMessage20",
     "value": {
       "type": "String",
-      "data": "Por favor quita el objeto aún en el espacio de maja y mortero."
+      "data": "Por favor quita el objeto que ya está en el espacio de maja y mortero."
     }
   },
   {
@@ -10517,7 +10517,7 @@
     "id": "sNotifyMessage21",
     "value": {
       "type": "String",
-      "data": "Por favor quita el objeto aún en el espacio de alambique."
+      "data": "Por favor quita el objeto que ya está en el espacio de alambique."
     }
   },
   {
@@ -10526,7 +10526,7 @@
     "id": "sNotifyMessage22",
     "value": {
       "type": "String",
-      "data": "Por favor quita el objeto aún en el espacio de calcinador."
+      "data": "Por favor quita el objeto que ya está en el espacio de calcinador."
     }
   },
   {
@@ -10535,7 +10535,7 @@
     "id": "sNotifyMessage23",
     "value": {
       "type": "String",
-      "data": "Por favor quita el objeto aún en el espacio de retorta."
+      "data": "Por favor quita el objeto que ya está en el espacio de retorta."
     }
   },
   {
@@ -10823,7 +10823,7 @@
     "id": "sNotifyMessage51",
     "value": {
       "type": "String",
-      "data": "%s ha sido usado."
+      "data": "%s se ha agotado."
     }
   },
   {
@@ -10904,7 +10904,7 @@
     "id": "sNotifyMessage6",
     "value": {
       "type": "String",
-      "data": "Solo puede utilizarse un ingrediente de cada para hacer una poción."
+      "data": "Solo puede utilizarse uno de cada ingrediente para hacer una poción."
     }
   },
   {
@@ -11012,7 +11012,7 @@
     "id": "sNotifyMessage9",
     "value": {
       "type": "String",
-      "data": "Tu oferta es rechazada."
+      "data": "Rechazan tu oferta."
     }
   },
   {
@@ -11669,7 +11669,7 @@
     "id": "sRangeDes",
     "value": {
       "type": "String",
-      "data": "Que el hechizo está dirigido a ti mismo, a un blanco o a alguien que tocas"
+      "data": "A qué se dirige el hechizo: a ti mismo, a un objetivo o a quien tocas"
     }
   },
   {
@@ -11993,7 +11993,7 @@
     "id": "sSaveGameTooBig",
     "value": {
       "type": "String",
-      "data": "No hay suficiente espacio para guardar esta partida. Libera al menos %i del disco duro e inténtalo de nuevo."
+      "data": "No hay suficiente espacio para guardar esta partida. Libera al menos %i bloques e inténtalo de nuevo."
     }
   },
   {
@@ -12182,7 +12182,7 @@
     "id": "sSellerGold",
     "value": {
       "type": "String",
-      "data": "ORO VENDEDOR"
+      "data": "ORO DEL VENDEDOR"
     }
   },
   {
@@ -13299,7 +13299,7 @@
     "id": "sUntilHealed",
     "value": {
       "type": "String",
-      "data": "Curarse"
+      "data": "Hasta curarse"
     }
   },
   {
@@ -13499,7 +13499,7 @@
     "id": "sWornTab",
     "value": {
       "type": "String",
-      "data": "Usado"
+      "data": "Equipado"
     }
   },
   {
