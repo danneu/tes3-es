@@ -28,8 +28,7 @@ Files:
 | `linkmap/links.tsv` | the manifest (sidecar data, never under `src/`) |
 | `linkmap/tests/test_linkmap.py` | behavioral fixture tests, also collected by `tests/test_linkmap_suite.py` |
 | `linkmap/tests/test_batch_links.py` | the batch round trip against the manifest (`scripts/batch.py` extract and apply) and the `links` section of `scripts/ctx.py`, collected the same way |
-| `linkmap/TOOLING-draft.md`, `linkmap/DECISIONS-draft.md` | the entries 301 and 300 for the orchestrator to append |
-| `linkmap/ORCHESTRATOR-todo.md` | the justfile recipe and root README paragraph to add |
+| `linkmap/ORCHESTRATOR-todo.md` | the orchestrator's to-do for wiring linkmap in; all done, kept because TOOLING cites it |
 
 ## Why
 
@@ -489,6 +488,7 @@ pair, is reported by `check` at commit.
    `en-accident`, otherwise `en-drop` (the 5 `*` rules land in `en-drop`).
    Recommendation: accept both as the initial reading. The rows are now
    individually editable, and a reclassification is a one-field change.
+   Answered 2026-10-19: accepted as recommended.
 4. **Should accident rows need a note?** 518 prefix accidents carry none.
    Recommendation: no. The word key already makes each one visible and
    reviewable, and DECISIONS 206 accepted the big ones (`guardia`, `salud`,
@@ -500,7 +500,9 @@ pair, is reported by `check` at commit.
    require "pago atrasado". The seed still classifies such a Spanish link as
    intentional when it exists. Recommendation: keep the policy. Demanding
    prefix links would bring back the "entrega"/"entregado" false demands.
+   Answered 2026-10-19: accepted as recommended.
 6. **Plugin copies with different text** share one key and must both
    satisfy it. On today's tree only 2 ids have more than one linking copy.
    Recommendation: keep one key. A per-plugin key would double rows for no
    benefit.
+   Answered 2026-10-19: accepted as recommended.

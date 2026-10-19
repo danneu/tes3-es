@@ -11,7 +11,9 @@ embedded `SCDT` bytecode, which still contains the old script strings and cell
 names. The plugins are therefore not compatible with the original engine.
 
 Upstream: "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The
-untouched upstream plugins live in `original/`.
+untouched upstream plugins live in `original/`, except its fourth plugin,
+`Espanol - Correccion Quests.esp`, which was folded into the other three
+and removed (DECISIONS 202).
 
 ## Credits
 

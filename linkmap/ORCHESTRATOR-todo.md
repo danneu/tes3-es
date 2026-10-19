@@ -1,3 +1,5 @@
+Everything in this file is done. It is kept because TOOLING 324 and 344 cite it.
+
 # linkmap: items for the orchestrator
 
 Text for the files the linkmap agent may not edit. Since TOOLING 323
@@ -33,8 +35,8 @@ comment as a diagnostic, not a gate (TOOLING 323).
 ## 2. Root README.md
 
 Done in 2d480a75, after the owner's README edit was committed (9add51ad),
-with the other README changes parked in
-`scratch/20261016-readme-pending.md`. The two edits were:
+with the other README changes that TOOLING 323, 325 and 344 called for.
+The two edits were:
 
 - A line in the "core checks" command list, beside `just topic-graph`
   (which becomes a diagnostic):
@@ -70,5 +72,5 @@ topic. It is the same text as in `linkmap/README.md`:
 
 ## 4. Drafts to append
 
-Done: DECISIONS 300 (`linkmap/DECISIONS-draft.md`), TOOLING 301
-(`linkmap/TOOLING-draft.md`) and TOOLING 320 to 325 are in the root files.
+Done: DECISIONS 300, TOOLING 301 and TOOLING 320 to 325 are in the root
+files. Their drafts were deleted once appended; the entries are the record.
