@@ -84,17 +84,6 @@
           "type": "Integer",
           "data": 1
         }
-      },
-      {
-        "index": 2,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "HR_CalderaCorrupt",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
       }
     ],
     "script_text": "Journal HR_CalderaDisrupt 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 10"
@@ -130,17 +119,6 @@
         "value": {
           "type": "Integer",
           "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "HR_CalderaCorrupt",
-        "value": {
-          "type": "Integer",
-          "data": 100
         }
       }
     ],
@@ -224,17 +202,6 @@
         "value": {
           "type": "Integer",
           "data": 10
-        }
-      },
-      {
-        "index": 4,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "HR_CalderaCorrupt",
-        "value": {
-          "type": "Integer",
-          "data": 100
         }
       }
     ],

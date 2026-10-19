@@ -119,7 +119,7 @@
         }
       }
     ],
-    "script_text": "Journal HT_DwemerLaw 100\r\nPlayer->RemoveItem \"bk_AntecedantsDwemerLaw\" 1\r\nAddItem \"bk_AntecedantsDwemerLaw\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10\r\nSet givenReward to 1\r\nPlayer->AddItem \"ondusi's key\" 1\r\nPlayer->AddItem \"amulet of admonition\" 1\r\nPlayer->AddItem \"second barrier belt\" 1\r\nPlayer->AddItem \"common_shoes_02_surefeet\" 1"
+    "script_text": "Journal HT_DwemerLaw 100\r\nJournal HT_DwemerLaw 130\r\nPlayer->RemoveItem \"bk_AntecedantsDwemerLaw\" 1\r\nAddItem \"bk_AntecedantsDwemerLaw\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10\r\nSet givenReward to 1\r\nPlayer->AddItem \"ondusi's key\" 1\r\nPlayer->AddItem \"amulet of admonition\" 1\r\nPlayer->AddItem \"second barrier belt\" 1\r\nPlayer->AddItem \"common_shoes_02_surefeet\" 1"
   },
   {
     "type": "DialogueInfo",

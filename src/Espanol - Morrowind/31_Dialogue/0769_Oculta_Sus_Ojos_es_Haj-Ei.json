@@ -217,19 +217,7 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Descubriste mi secreto, ¿verdad? No voy a ocultártelo. Soy yo a quien busca el cazarrecompensas. ¿Y qué? Me llevaría de vuelta con los esclavistas. Eso no es para mí. Así que lo paseé un buen rato por los yermos... ¿Y qué? ¿No se lo merece, ese borracho idiota? ¡Y me pagó bien! Conque ya sabes mi secreto. ¿Qué vas a hacer con él? No lo vas a contar, ¿verdad?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Less",
-        "id": "MV_BountyHunter",
-        "value": {
-          "type": "Integer",
-          "data": 110
-        }
-      }
-    ],
+    "filters": [],
     "script_text": "Journal \"MV_BountyHunter\" 110\r\nChoice \"Tu secreto está a salvo conmigo, amigo.\" 1 \"Estoy obligado por honor a contarle a Bielle lo que sé.\" 2"
   }
 ]

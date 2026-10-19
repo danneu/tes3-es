@@ -610,7 +610,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Habla con Trebonius.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "trebonius artorius",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
     "script_text": ""
   },
   {

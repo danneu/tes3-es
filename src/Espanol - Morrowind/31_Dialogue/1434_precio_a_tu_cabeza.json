@@ -346,6 +346,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCHasGoldDiscount",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->RemoveItem Gold_001 CrimeGoldDiscount\r\nSetPCCrimeLevel 0\r\nPayFineThief\r\n;StartScript TGDiscountScript"

@@ -141,7 +141,7 @@
         }
       }
     ],
-    "script_text": "Journal \"VA_VampHunter\" 90\r\nPlayer->AddItem \"amulet_aundae\" 1"
+    "script_text": "Journal \"VA_VampHunter\" 90\r\nPlayer->AddItem \"amulet_aundae\" 1\r\nAddTopic \"futuros incentivos\""
   },
   {
     "type": "DialogueInfo",
@@ -221,7 +221,7 @@
         }
       }
     ],
-    "script_text": ""
+    "script_text": "\nAddTopic \"futuros incentivos\""
   },
   {
     "type": "DialogueInfo",
@@ -359,7 +359,7 @@
         }
       }
     ],
-    "script_text": "Journal \"VA_VampHunter\" 20"
+    "script_text": "Journal \"VA_VampHunter\" 20\r\nAddTopic \"futuros incentivos\""
   },
   {
     "type": "DialogueInfo",
@@ -428,7 +428,7 @@
         }
       }
     ],
-    "script_text": "Journal \"VA_VampHunter\" 10\r\n\"ano vando\"->enable\r\nChoice \"Mataré a este cazavampiros para que todos lo vean.\" 1 \"No haré esto por ti.\" 2"
+    "script_text": "Journal \"VA_VampHunter\" 10\r\n\"ano vando\"->enable\r\nAddTopic \"futuros incentivos\"\r\nChoice \"Mataré a este cazavampiros para que todos lo vean.\" 1 \"No haré esto por ti.\" 2"
   },
   {
     "type": "DialogueInfo",
@@ -475,6 +475,6 @@
         }
       }
     ],
-    "script_text": "Journal \"VA_VampHunter\" 50"
+    "script_text": "Journal \"VA_VampHunter\" 50\r\nAddTopic \"futuros incentivos\""
   }
 ]

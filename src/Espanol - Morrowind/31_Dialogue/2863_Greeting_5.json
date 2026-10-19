@@ -7389,19 +7389,7 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Bienvenido a la Taberna de Arrille. Comercio con mercancías o con oro. También tengo una pequeña selección de hechizos a la venta. No fío. ¿Quieres un pequeño consejo? Ese es gratis. Es lo ÚNICO gratis. ¿Te hablo de nuestras pociones populares? ¿O de nuestros pergaminos populares?",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "TalkedToPc",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      }
-    ],
+    "filters": [],
     "script_text": ""
   },
   {
@@ -22629,17 +22617,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "MS_ArenimTomb",
-        "value": {
-          "type": "Integer",
-          "data": 50
-        }
       }
     ],
     "script_text": "AiWander 256 0 0 40 30 20 0 0 0 0 0 0\r\nChoice \"Le das el amuleto de su padre.\" 1 \"Te quedas el amuleto.\" 2"
@@ -29019,10 +28996,21 @@
     "filters": [
       {
         "index": 0,
-        "filter_type": "Function",
-        "function": "TalkedToPc",
+        "filter_type": "Journal",
+        "function": "JournalType",
         "comparison": "Equal",
-        "id": "",
+        "id": "FG_Vas",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "daris adram",
         "value": {
           "type": "Integer",
           "data": 0
@@ -38032,6 +38020,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_FalseIncarnate",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
       }
     ],
     "script_text": ""
@@ -39556,7 +39555,7 @@
         "index": 3,
         "filter_type": "Journal",
         "function": "JournalType",
-        "comparison": "Equal",
+        "comparison": "GreaterEqual",
         "id": "MG_Guildmaster",
         "value": {
           "type": "Integer",
@@ -39624,7 +39623,7 @@
         }
       }
     ],
-    "script_text": "PCRaiseRank\r\nPCRaiseRank\r\nPlayer->ModReputation 2\r\nJournal MG_Guildmaster 100\r\nPlayer->RemoveItem \"bk_ocato_recommendation\" 1"
+    "script_text": "PCRaiseRank\r\nPCRaiseRank\r\nPlayer->ModReputation 2"
   },
   {
     "type": "DialogueInfo",
@@ -40872,17 +40871,6 @@
         }
       },
       {
-        "index": 1,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "NotEqual",
-        "id": "MV_FakeSlave",
-        "value": {
-          "type": "Integer",
-          "data": 50
-        }
-      },
-      {
         "index": 2,
         "filter_type": "Journal",
         "function": "JournalType",
@@ -40890,7 +40878,7 @@
         "id": "MV_FakeSlave",
         "value": {
           "type": "Integer",
-          "data": 55
+          "data": 45
         }
       }
     ],
@@ -49562,7 +49550,7 @@
         }
       }
     ],
-    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 56"
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 56\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -49609,7 +49597,7 @@
         }
       }
     ],
-    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 56"
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 56\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -49979,17 +49967,6 @@
     "text": "No. ¡Nada de interrupciones! Cuántas veces... Oh. ¿Eres uno de los asociados de Caius? Eso es otra cosa. Caius y yo tenemos un arreglo muy satisfactorio, y estoy segura de que podemos llegar a algún tipo de acuerdo si haces un encargo pequeño para mí.",
     "filters": [
       {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "TalkedToPc",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
-      {
         "index": 3,
         "filter_type": "Journal",
         "function": "JournalType",
@@ -50033,7 +50010,7 @@
         "id": "A1_4_MuzgobInformant",
         "value": {
           "type": "Integer",
-          "data": 1
+          "data": 10
         }
       }
     ],
@@ -52352,17 +52329,6 @@
         "value": {
           "type": "Integer",
           "data": 1
-        }
-      },
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Greater",
-        "id": "A2_1_MeetSulMatuul",
-        "value": {
-          "type": "Integer",
-          "data": 0
         }
       }
     ],

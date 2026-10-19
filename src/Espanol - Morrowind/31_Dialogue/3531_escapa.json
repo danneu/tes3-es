@@ -145,6 +145,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "doorLocked",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "Journal HR_Stronghold 141\r\nAiFollow Player 0 0 0 0 0"

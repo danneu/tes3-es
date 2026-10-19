@@ -86,7 +86,7 @@
         }
       }
     ],
-    "script_text": ";Hlormar Wine-Sot\r\nAiWander 0 0 0 0 0 0\r\nModDisposition -100\r\nStartCombat Player\r\nGoodbye"
+    "script_text": ";Hlormar Wine-Sot\r\nAiWander 0 0 0 0 0 0\r\nModDisposition -100\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -158,7 +158,7 @@
         }
       }
     ],
-    "script_text": ";Hlormar Wine-Sot\r\nAiWander 0 0 0 0 0 0\r\nJournal \"MV_AbusedHealer\" 80\r\nModDisposition -100\r\nStartCombat Player\r\nGoodbye"
+    "script_text": ";Hlormar Wine-Sot\r\nAiWander 0 0 0 0 0 0\r\nJournal \"MV_AbusedHealer\" 80\r\nModDisposition -100\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -265,17 +265,6 @@
     "sound_path": "",
     "text": "Sí, deja que la sostenga entre las manos. Ah, preciosa mía, te he extrañado tanto...",
     "filters": [
-      {
-        "index": 0,
-        "filter_type": "Dead",
-        "function": "DeadType",
-        "comparison": "Greater",
-        "id": "sosia caristiana",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      },
       {
         "index": 1,
         "filter_type": "Item",

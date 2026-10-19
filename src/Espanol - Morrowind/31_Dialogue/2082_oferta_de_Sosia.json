@@ -39,7 +39,7 @@
         }
       }
     ],
-    "script_text": "Journal \"MV_AbusedHealer\" 70\r\nAiWander 0 0 0 0 0 0 0\r\nStartCombat Player"
+    "script_text": "Journal \"MV_AbusedHealer\" 70\r\nAiWander 0 0 0 0 0 0 0\r\nModDisposition -100\r\nSetFight 100\r\nStartCombat Player"
   },
   {
     "type": "DialogueInfo",

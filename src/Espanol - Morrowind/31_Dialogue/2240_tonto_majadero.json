@@ -120,6 +120,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "EB_Actor",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
       }
     ],
     "script_text": "Journal \"EB_Actor\" 90\r\nModDisposition 5\r\nRemoveItem \"Gold_001\" 250\r\nPlayer->AddItem \"Gold_001\" 250"

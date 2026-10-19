@@ -13283,7 +13283,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "Vo\\k\\f\\Hlo_KF101.mp3",
+    "sound_path": "vo\\k\\f\\Hlo_KF102.mp3",
     "text": "Cálidos saludos. ¿El argoniano habla?",
     "filters": [
       {
@@ -13319,7 +13319,7 @@
     "speaker_faction": "",
     "speaker_cell": "",
     "player_faction": "",
-    "sound_path": "Vo\\k\\f\\Hlo_KF102.mp3",
+    "sound_path": "vo\\k\\f\\Hlo_KF101.mp3",
     "text": "Cálidos saludos. ¿El bosmer habla?",
     "filters": [
       {
@@ -40491,7 +40491,7 @@
         "id": "PCRace",
         "value": {
           "type": "Integer",
-          "data": 1
+          "data": 10
         }
       }
     ],
@@ -40527,7 +40527,7 @@
         "id": "PCRace",
         "value": {
           "type": "Integer",
-          "data": 10
+          "data": 2
         }
       }
     ],
@@ -40563,7 +40563,7 @@
         "id": "PCRace",
         "value": {
           "type": "Integer",
-          "data": 2
+          "data": 3
         }
       }
     ],
@@ -40599,7 +40599,7 @@
         "id": "PCRace",
         "value": {
           "type": "Integer",
-          "data": 3
+          "data": 4
         }
       }
     ],
@@ -40635,7 +40635,7 @@
         "id": "PCRace",
         "value": {
           "type": "Integer",
-          "data": 4
+          "data": 5
         }
       }
     ],
@@ -40671,7 +40671,7 @@
         "id": "PCRace",
         "value": {
           "type": "Integer",
-          "data": 5
+          "data": 6
         }
       }
     ],
@@ -40707,7 +40707,7 @@
         "id": "PCRace",
         "value": {
           "type": "Integer",
-          "data": 6
+          "data": 7
         }
       }
     ],
@@ -40743,7 +40743,7 @@
         "id": "PCRace",
         "value": {
           "type": "Integer",
-          "data": 7
+          "data": 8
         }
       }
     ],
@@ -50459,7 +50459,7 @@
         "id": "",
         "value": {
           "type": "Integer",
-          "data": 6
+          "data": 5
         }
       }
     ],
@@ -53421,7 +53421,19 @@
     "player_faction": "",
     "sound_path": "Vo\\i\\m\\Hlo_IM116.mp3",
     "text": "Sigue andando.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
     "script_text": ""
   },
   {
@@ -88918,10 +88930,10 @@
     "filters": [
       {
         "index": 0,
-        "filter_type": "Function",
-        "function": "PcCrimeLevel",
-        "comparison": "Equal",
-        "id": "",
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
         "value": {
           "type": "Integer",
           "data": 100

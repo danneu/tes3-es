@@ -5036,19 +5036,7 @@
     "player_faction": "Telvanni",
     "sound_path": "",
     "text": "Ahora eres magíster de la Casa Telvanni. Debes derrotar al archimagíster Gothren.",
-    "filters": [
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "HT_AttackIndarys",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
-      }
-    ],
+    "filters": [],
     "script_text": ""
   },
   {

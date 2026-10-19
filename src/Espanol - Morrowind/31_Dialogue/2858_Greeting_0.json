@@ -171,17 +171,6 @@
     "text": "Dicen que han puesto precio a tu cabeza, %PCRank. Por una pequeña suma, me encargo de eso.",
     "filters": [
       {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "PCHasCrimeGold",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
         "index": 1,
         "filter_type": "Function",
         "function": "PcCrimeLevel",
@@ -217,7 +206,7 @@
       "disposition": 0,
       "speaker_rank": -1,
       "speaker_sex": "Any",
-      "player_rank": 2
+      "player_rank": -1
     },
     "speaker_id": "arantamo",
     "speaker_race": "",
@@ -228,17 +217,6 @@
     "sound_path": "",
     "text": "Dicen que han puesto precio a tu cabeza, %PCRank. Por una pequeña suma, me encargo de eso.",
     "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "PCHasCrimeGold",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
       {
         "index": 1,
         "filter_type": "Function",
@@ -275,7 +253,7 @@
       "disposition": 0,
       "speaker_rank": -1,
       "speaker_sex": "Any",
-      "player_rank": 2
+      "player_rank": -1
     },
     "speaker_id": "tongue_toad",
     "speaker_race": "",
@@ -286,17 +264,6 @@
     "sound_path": "",
     "text": "Dicen que han puesto precio a tu cabeza, %PCRank. Por una pequeña suma, me encargo de eso.",
     "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "PCHasCrimeGold",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
       {
         "index": 1,
         "filter_type": "Function",
@@ -333,7 +300,7 @@
       "disposition": 0,
       "speaker_rank": -1,
       "speaker_sex": "Any",
-      "player_rank": 2
+      "player_rank": -1
     },
     "speaker_id": "rissinia",
     "speaker_race": "",
@@ -344,17 +311,6 @@
     "sound_path": "",
     "text": "Dicen que han puesto precio a tu cabeza, %PCRank. Por una pequeña suma, me encargo de eso.",
     "filters": [
-      {
-        "index": 0,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "PCHasCrimeGold",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
       {
         "index": 1,
         "filter_type": "Function",
@@ -870,7 +826,7 @@
         }
       }
     ],
-    "script_text": "StartScript BILL_MT_redeem_writs\r\nPayFine\r\nGoodbye"
+    "script_text": "StartScript BILL_MT_redeem_writs\r\nPayFineThief\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",

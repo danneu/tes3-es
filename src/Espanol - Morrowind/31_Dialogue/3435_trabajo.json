@@ -2701,17 +2701,6 @@
           "type": "Integer",
           "data": 1
         }
-      },
-      {
-        "index": 5,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Less",
-        "id": "town_balmora",
-        "value": {
-          "type": "Integer",
-          "data": 10
-        }
       }
     ],
     "script_text": ";Larrius Varro"
@@ -2944,19 +2933,7 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Por varios conductos me enteré de algo sobre tu situación. Quiero contarte una pequeña historia. Y cuando termine, podrás hacerme algunas preguntas. Y luego, quizá decidas salir a hacer algunas cosas. O quizá no. Eso es cosa tuya. También quiero hablarte de un bonito regalo que, creo, el emperador quiere que tengas. No estoy seguro de dónde está. Pero a lo mejor quieres volver a ver si ya lo encontré. Más tarde. Después de que hayas hecho algunas cosas.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "town_balmora",
-        "value": {
-          "type": "Integer",
-          "data": 10
-        }
-      }
-    ],
+    "filters": [],
     "script_text": ";Larrius Varro"
   },
   {

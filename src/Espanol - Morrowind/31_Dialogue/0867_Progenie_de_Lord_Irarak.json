@@ -77,15 +77,26 @@
         "index": 2,
         "filter_type": "Journal",
         "function": "JournalType",
-        "comparison": "Equal",
+        "comparison": "GreaterEqual",
         "id": "VA_VampCult",
         "value": {
           "type": "Integer",
-          "data": 90
+          "data": 70
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 110
         }
       }
     ],
-    "script_text": "Journal \"VA_VampCult\" 130\r\nModDisposition -30\r\nGoodbye"
+    "script_text": "Journal \"VA_VampCult\" 130\r\nModDisposition -30"
   },
   {
     "type": "DialogueInfo",
@@ -135,11 +146,11 @@
         "index": 2,
         "filter_type": "Journal",
         "function": "JournalType",
-        "comparison": "Equal",
+        "comparison": "GreaterEqual",
         "id": "VA_VampCult",
         "value": {
           "type": "Integer",
-          "data": 110
+          "data": 10
         }
       }
     ],

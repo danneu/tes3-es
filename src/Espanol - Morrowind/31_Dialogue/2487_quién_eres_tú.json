@@ -566,7 +566,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No te conozco, forastero. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
   },
   {
@@ -614,7 +626,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No te conozco, forastero. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
   }
 ]

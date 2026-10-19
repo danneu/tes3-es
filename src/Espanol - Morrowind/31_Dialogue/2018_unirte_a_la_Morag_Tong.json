@@ -444,7 +444,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿La Morag Tong? Pero yo solo soy un sencillo campesino. ¿Qué sé yo sobre matar y todo eso?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MT_DB_Darys",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
     "script_text": "Choice \"Sabemos quién eres. Si no te unes te proporcionaré una honorable muerte.\" 1 \"No importa.\" 2"
   },
   {

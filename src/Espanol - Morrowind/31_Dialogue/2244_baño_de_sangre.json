@@ -37,17 +37,6 @@
           "type": "Integer",
           "data": 20
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "Less",
-        "id": "town_balmora",
-        "value": {
-          "type": "Integer",
-          "data": 30
-        }
       }
     ],
     "script_text": ";Larrius Varro; Journal town_balmora >= 30"

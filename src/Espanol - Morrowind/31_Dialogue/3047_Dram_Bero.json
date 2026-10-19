@@ -670,11 +670,11 @@
         "index": 3,
         "filter_type": "Journal",
         "function": "JournalType",
-        "comparison": "Equal",
+        "comparison": "GreaterEqual",
         "id": "MT_WritNavil",
         "value": {
           "type": "Integer",
-          "data": 0
+          "data": 100
         }
       },
       {
@@ -692,11 +692,11 @@
         "index": 5,
         "filter_type": "Journal",
         "function": "JournalType",
-        "comparison": "Equal",
+        "comparison": "GreaterEqual",
         "id": "MT_WritBrilnosu",
         "value": {
           "type": "Integer",
-          "data": 0
+          "data": 100
         }
       }
     ],

@@ -65,7 +65,7 @@
       "speaker_sex": "Any",
       "player_rank": -1
     },
-    "speaker_id": "",
+    "speaker_id": "ulfgar the unending",
     "speaker_race": "",
     "speaker_class": "",
     "speaker_faction": "",
@@ -2895,7 +2895,7 @@
         "id": "MV_RichPilgrim",
         "value": {
           "type": "Integer",
-          "data": 120
+          "data": 30
         }
       }
     ],
@@ -21106,7 +21106,7 @@
         }
       }
     ],
-    "script_text": "StartScript CountTelvanniHortator"
+    "script_text": "StartScript CountTelvanniHortator\r\nStartScript CountWizardSpells"
   },
   {
     "type": "DialogueInfo",

@@ -1548,9 +1548,20 @@
       {
         "index": 0,
         "filter_type": "Function",
-        "function": "PcBlightDisease",
+        "function": "PcExpelled",
         "comparison": "Equal",
         "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ExpRedoran",
         "value": {
           "type": "Integer",
           "data": 1
@@ -3053,7 +3064,7 @@
     "sound_path": "",
     "text": "Mmm... ¿Tareas, dices? Sí, hay varias cosas que el Gremio de Magos necesita resolver. Veamos. Mmm... Averigua lo que puedas sobre la desaparición de los enanos. Sí, esa es una tarea excelente para ti, %PCRank.",
     "filters": [],
-    "script_text": "Journal MG_Dwarves 10\r\nAddTopic \"Trebonius\""
+    "script_text": "Journal MG_Dwarves 10\r\nAddTopic \"Trebonius\"\r\naddtopic \"Huevo del Tiempo\"\r\naddtopic \"Metafísica Divina\""
   },
   {
     "type": "DialogueInfo",
@@ -5423,6 +5434,28 @@
         "function": "JournalType",
         "comparison": "GreaterEqual",
         "id": "TT_MaarGan",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_Compassion",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_FalseIncarnate",
         "value": {
           "type": "Integer",
           "data": 100
