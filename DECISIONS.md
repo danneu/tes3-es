@@ -5342,3 +5342,47 @@ The brief, manifest, verified report and owner answers are tracked
 beside this entry.
 
 Status: applied.
+
+## 347. The owner's calls on the pre-release evaluation (2026-10-19)
+
+Context: the verifier of entry 346 left twelve findings for the owner.
+Nine questions came out of them (scratch/20261019-eval/owner-calls.md);
+each answer followed the recommendation.
+
+Decision: (1) A bare or possessive "Lord" for Dagoth Ur is "señor" in
+lower case: "Sirve a tu señor, Dagoth Ur", the way the Temple says
+"nuestra señora Almalexia". 21 lines change. "Lord Dagoth" before a
+name keeps its capital (343). Rejected: "tu lord". (2) "Durmiente" is
+lower case mid-sentence, as a member noun of the Sixth House (46) and
+as the quest titles already wrote it: 47 records. Rejected: a
+capitalized proper noun. (3) A %Faction line with no faction filter
+reads "la facción %Faction": the variable expands to masculine and
+feminine names, so no bare article fits every speaker. Filtered copies
+keep "del/de la %Faction". Rejected: "de tu facción, %Faction". (4)
+"Moverme con ocultación" is "moverme a escondidas" in four thief lines;
+the two "pequeño consejo" lines keep "ocultación", where the English
+links the topic "sneak". (5) Forced labor is "trabajo forzado" in 55
+records, as 163(2) chose; "labores forzadas" had drifted back in.
+Rejected: "trabajos forzados", which links "trabajos". (6) The frost
+giant is "gigante de hielo" in every record, matching the other Frost
+records ("Atronach de hielo"). "Escarcha" stays in the names that hold
+it. Rejected: "gigante de escarcha". (7) Prophecy-verse titles in the
+journals keep their capitals ("El Extraño", "Las Siete Maldiciones"),
+per 264(2). Rejected: sentence case. (8) 314(3) is amended: an English
+slip that misdirects the player in a way the game itself contradicts
+is corrected. The one case is the Balmora line that put the Commercial
+District east of the river; bk_guide_to_balmora puts it west. (9) The
+plugins' non-text drift from the masters is reviewed and fixed before
+0.0.1, the partial DELETED stubs are repaired, and the esm-reverts
+check is extended to catch both. That work gets its own entry.
+
+Consequences: 05991ea4, e79676a6, 6a348153, 034b1390, d180f010; STATUS
+A210. No touched record is voiced or keep-listed. "Trabajo forzado"
+links the topic "trabajo", which only nine named NPCs answer; the 46
+lines are declared as accident rows in linkmap/links.tsv, as 206
+allows. linkmap check reports 0 problems and learnable 2032 ok. Left
+for later: "el Lord Despertado", the capitalized topic ids
+"Durmientes" and "ataques de Durmientes", "Soñadores", and whether the
+book names of the prophecy verses follow (7).
+
+Status: applied, except (9).
