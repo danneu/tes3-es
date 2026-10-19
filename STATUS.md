@@ -42,6 +42,7 @@ Older rows (every run before A200) are in docs/run-log-archive.md; nothing there
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A208 | The four per-book notes left open in A207, by owner call 2026-10-19, all by hand. A school in running text is lower case (DECISIONS 250): BookSkill_Alchemy1 "Ningún hechizo de restauración", BookSkill_Alteration1 "La escuela de alteración trata" and "los hechizos de alteración"; no other school name in either book. The people are lower case (DECISIONS 288(2)): bookskill_long blade3 (variety-keep) "del rey tsaesci", "Las serpientes tsaesci"; nothing else in the sermon touched. "Wastes" is "los Yermos" in every other text (8 dialogue lines, bk_a1_11_zainsubaninotes and bk_a1_7_huleeyainformant): Huleeya 54798713897229548 "las tribus de los Yermos". "khan" is kept with its kh by DECISIONS 331(6), as in "ashkhan", the Nerevar retelling and Erabenimsun's "khanes de guerra": Sul-Matuul's Casa Redoran 1799429480260485692, Casa Hlaalu 1249730581815419782 and Casa Telvanni 20296190472462631138 say "khanes" (two each). All four dialogue lines are unvoiced (empty sound path); linkmap check and learnable clean. | 7 | 0 | 7 | 0 | this commit |
 | A207 | Pre-release cleanup by owner call 2026-10-19 (from the audit scratch/20261019-cleanup-audit.md, a local file that is not tracked), in five commits. 6db994b2: `MW_DATA` has no default (justfile `_need-mw-data`, `scripts/voice_ui/server.py#mw_data_dir` stop with a message; README and .envrc.example say how to set it), `apply_run.sh` finds the repo root itself, `checks.py#basis` stops hashing tools/bin/tes3conv, the release openmw.cfg comments say "español" and "línea", the keeps.py docstring names the cell keep files, TODO gains the licence item. 6e01c413: removed the finished structured-term-store plan (and plans/), topic-pairings.json (no reader), the linkmap DECISIONS/TOOLING drafts and `original/Espanol - Correccion Quests.esp` (retired by DECISIONS 202; `just unpack` would have rebuilt it); linkmap/README.md open questions 3, 5 and 6 answered as recommended. cc2d1e5f: removed 21 scratch drafts byte-identical to DECISIONS 288-309, 339-342 and TOOLING 344-345, the two applied pending notes and 24 uncited archive files (20260911-prefix-link-triage.md kept: row E06 cites it). ee3601ec: `git add -f` of the 68 ignored scratch files that DECISIONS, TOOLING or STATUS name by exact path (scratch/20260924-writer25/ stays local), and 20260904-leismo.md and -dialogue-case.md restored from b9e3024c^ into scratch/archive/ under the names DECISIONS cites. This commit: run-log rows before A200 moved to docs/run-log-archive.md; the finished per-book notes cut (the four left open are kept); the closed Deferred rows removed, their loose end (sermons 8 and 30) moved to Open owner calls; Current position and the owner preamble brought up to date. | 0 | 0 | 0 | 0 | this commit |
 | A206 | The owner's answers of 2026-10-16 recorded under Open owner calls: what was done (A202-A205, 9add51ad, 2d480a75), what was declined (voice units; notes on accident rows, closing linkmap/README.md open question 4; removing sermon 15's keep row; vetoes), and what stays open (No-op deletion; the player-sex smoke test, prepared in scratch/20261016-smoke/ and tracked here; 7 stale clips). linkmap/ORCHESTRATOR-todo.md section 2 marked done. | 0 | 0 | 0 | 0 | this commit |
 | A205 | One-command run loop (TOOLING 345, owner's yes 2026-10-16): `scripts/pass6/run_loop.py` (`just run`). `prepare` runs make_units.sh or make_book_units.sh and writes the workflow args to tmp/runs/<name>.args.json; `finish` reads the journals, lists disputes, dry-runs every verified file, spellchecks with meta joined from the chunk, drafts the run-log row, and with `--apply` applies (per-file `--force`, gated on `--decided`) and runs checks.sh. No state beyond the args file. 11 tests; a dry run on mw-mq-04 left src/ untouched. apply_run.sh stays for hand runs until one real run goes through the loop. The loop block under Current position now uses it. | 0 | 0 | 0 | 0 | this commit |
@@ -74,18 +75,8 @@ Next required unit: none.
 | bm-voice | 25 | bm-voice-01 | optional |
 
 The per-book notes the runs queued are done, or recorded in DECISIONS
-283-313 (git history keeps the notes). Four were still open on 2026-10-19:
-
-- BookSkill_Alchemy1 "hechizo de Restauración" and BookSkill_Alteration1
-  "La Escuela de Alteración", "hechizos de Alteración": a school in running
-  text is lower case (DECISIONS 250).
-- bookskill_long blade3 (variety-keep, 36 Lessons sermon 17; by hand):
-  "rey Tsaesci", "serpientes Tsaesci" -> lower case, the people
-  (DECISIONS 288(2)).
-- Dialogue seen by the B04 verifiers: Huleeya 54798713897229548 "tribus de
-  los Eriales" for "Wastes tribes" (the majority says "Yermos").
-- Dialogue seen by the B04 verifiers: the Great House topics say "kanes"
-  where the retelling says "khanes".
+283-313 (git history keeps the notes). The last four were fixed in A208;
+none is open.
 
 ## Deferred items
 
