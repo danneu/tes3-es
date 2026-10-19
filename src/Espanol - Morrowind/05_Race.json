@@ -5,9 +5,9 @@
     "id": "Argonian",
     "name": "Argoniano",
     "spells": [
-      "argonian breathing",
+      "resist disease_75",
       "immune to poison",
-      "resist disease_75"
+      "argonian breathing"
     ],
     "description": "Tan a gusto en el agua como en tierra, los argonianos del Pantano Negro están bien preparados para los traicioneros lodazales de su tierra natal, con inmunidades naturales que los protegen de la enfermedad y el veneno. En su fase femenina son muy inteligentes y tienen un don especial para las artes mágicas. La fase masculina, más agresiva, posee los rasgos del cazador: sigilo, velocidad y agilidad. Los argonianos son reservados con los desconocidos, aunque ferozmente leales a aquellos que aceptan como amigos.",
     "data": {
@@ -217,12 +217,12 @@
     "id": "High Elf",
     "name": "Alto elfo",
     "spells": [
-      "resist disease_75",
-      "weakness shock_25",
-      "weakness frost_25",
-      "weakness fire_50",
+      "magicka mult bonus_15",
       "weakness magicka_50",
-      "magicka mult bonus_15"
+      "weakness fire_50",
+      "weakness frost_25",
+      "weakness shock_25",
+      "resist disease_75"
     ],
     "description": "Los altos elfos se consideran a sí mismos la cultura más civilizada de Tamriel; la lengua común del Imperio, el tamriélico, está basada en la forma de hablar y escribir de los altmer, y la mayoría de las artes, oficios y ciencias del Imperio provienen de las tradiciones de los altos elfos. Hábiles, inteligentes y de voluntad fuerte, los altos elfos a menudo están dotados para las artes arcanas, y presumen de que sus sublimes naturalezas físicas los hacen mucho más resistentes a las enfermedades que las \"razas inferiores\".",
     "data": {
@@ -291,8 +291,8 @@
     "id": "Imperial",
     "name": "Imperial",
     "spells": [
-      "voice of the emperor",
-      "star of the west"
+      "star of the west",
+      "voice of the emperor"
     ],
     "description": "Los muy educados y bien hablados nativos de Cyrodiil son conocidos por la disciplina y el entrenamiento de sus ejércitos de ciudadanos. Aunque físicamente menos imponentes que las demás razas, los imperiales son astutos diplomáticos y mercaderes, y estos rasgos, además de su notable habilidad y entrenamiento como infantería ligera, les han permitido someter a todas las demás naciones y razas, y erigir el monumento a la paz y la prosperidad que constituye el Glorioso Imperio.",
     "data": {
@@ -361,8 +361,8 @@
     "id": "Khajiit",
     "name": "Khajiita",
     "spells": [
-      "eye of fear",
-      "eye of night"
+      "eye of night",
+      "eye of fear"
     ],
     "description": "Los khajiitas de Elsweyr pueden variar en apariencia desde los casi elfos, pasando por los \"hombres jaguar\" cathay-raht, hasta los grandes Tigre-Senche. La especie más común en Morrowind, los suthay-raht, son inteligentes, rápidos y ágiles. Los khajiitas de todas las especies tienen una debilidad especial por los dulces, particularmente por la droga conocida como skooma. Muchos khajiitas desprecian las armas en favor de sus propias garras naturales. Son excelentes ladrones debido a su agilidad innata y una habilidad acrobática sin igual.",
     "data": {
@@ -431,10 +431,10 @@
     "id": "Nord",
     "name": "Nórdico",
     "spells": [
-      "thunder fist",
-      "woad",
+      "immune to frost",
       "resist shock_50",
-      "immune to frost"
+      "woad",
+      "thunder fist"
     ],
     "description": "Los habitantes de Skyrim son agresivos y valientes en la guerra, trabajadores y emprendedores en el comercio y la exploración. Fuertes, obstinados y vigorosos, los nórdicos son famosos por su resistencia al frío, incluso a la congelación mágica. La violencia es un aspecto aceptado y normal en la cultura nórdica; los nórdicos de todas las clases son diestros con gran variedad de estilos de armas y armaduras, y afrontan la batalla con entusiasmo y una frenética ferocidad que sorprende y horroriza a sus enemigos.",
     "data": {
@@ -573,9 +573,9 @@
     "id": "Redguard",
     "name": "Guardia rojo",
     "spells": [
-      "adrenaline rush",
+      "resist disease_75",
       "resist poison_75",
-      "resist disease_75"
+      "adrenaline rush"
     ],
     "description": "Los guerreros con más talento natural de Tamriel. De piel oscura y crespo cabello, los guardias rojos de Hammerfell parecen haber nacido para la batalla, aunque su orgullo y fiera independencia de espíritu los hacen más aptos como exploradores o hostigadores, o como héroes por cuenta propia y aventureros, que como soldados rasos. Además de sus afinidades culturales con muchos estilos de arma y armadura, los guardias rojos también están dotados físicamente con una constitución vigorosa y rapidez de piernas.",
     "data": {
@@ -644,8 +644,8 @@
     "id": "Wood Elf",
     "name": "Elfo del bosque",
     "spells": [
-      "beast tongue",
-      "resist disease_75"
+      "resist disease_75",
+      "beast tongue"
     ],
     "description": "Los elfos del bosque son los diversos clanes bárbaros élficos del occidental Bosque de Valen. Estos primos rústicos de los altos elfos y los elfos oscuros son ágiles y rápidos en cuerpo e ingenio, y debido a sus curiosas naturalezas y agilidad innata, los elfos del bosque son especialmente aptos como exploradores, agentes y ladrones. Pero sobre todo, los elfos del bosque son conocidos por sus habilidades con los arcos; no hay arqueros mejores en todo Tamriel.",
     "data": {

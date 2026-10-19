@@ -593,7 +593,7 @@
     "id": "Ahzini",
     "name": "Ahzini",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -2303,7 +2303,7 @@
     "id": "Baadargo",
     "name": "Baadargo",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -2491,7 +2491,7 @@
     "id": "Banalz",
     "name": "Banalz",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -7428,7 +7428,7 @@
     "flags": "BLOCKED",
     "id": "Drarayne Girith",
     "name": "Drarayne Girith",
-    "script": "Pub_TelAruhn_Plot",
+    "script": "",
     "mesh": "",
     "inventory": [
       [
@@ -7515,7 +7515,7 @@
     ],
     "travel_destinations": [],
     "race": "Dark Elf",
-    "class": "Publican",
+    "class": "Trader",
     "faction": "",
     "head": "b_n_dark elf_m_head_10",
     "hair": "b_n_dark elf_m_hair_15",
@@ -13672,7 +13672,7 @@
   },
   {
     "type": "Npc",
-    "flags": "BLOCKED",
+    "flags": "PERSISTENT | BLOCKED",
     "id": "Goris the Maggot King",
     "name": "Goris el Rey Larva",
     "script": "",
@@ -13743,7 +13743,7 @@
     ],
     "ai_data": {
       "hello": 30,
-      "fight": 30,
+      "fight": 90,
       "flee": 30,
       "alarm": 0,
       "services": ""
@@ -13771,7 +13771,7 @@
     "faction": "",
     "head": "b_n_dark elf_m_head_15",
     "hair": "b_n_dark elf_m_hair_02",
-    "npc_flags": "ESSENTIAL | IS_BASE",
+    "npc_flags": "IS_BASE",
     "blood_type": 0,
     "data": {
       "level": 15,
@@ -19857,7 +19857,7 @@
   },
   {
     "type": "Npc",
-    "flags": "",
+    "flags": "PERSISTENT",
     "id": "Luven",
     "name": "Luven",
     "script": "",
@@ -19919,7 +19919,7 @@
     "spells": [],
     "ai_data": {
       "hello": 30,
-      "fight": 30,
+      "fight": 90,
       "flee": 30,
       "alarm": 0,
       "services": ""
@@ -19947,7 +19947,7 @@
     "faction": "",
     "head": "b_n_imperial_m_head_04",
     "hair": "B_N_Imperial_M_Hair_09",
-    "npc_flags": "ESSENTIAL | IS_BASE",
+    "npc_flags": "IS_BASE",
     "blood_type": 0,
     "data": {
       "level": 8,
@@ -22207,7 +22207,7 @@
     "id": "Neetinei",
     "name": "Neetinei",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -23126,7 +23126,7 @@
     "id": "Okaw",
     "name": "Okaw",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -24079,7 +24079,7 @@
       "fight": 30,
       "flee": 30,
       "alarm": 100,
-      "services": "BARTERS_WEAPONS | BARTERS_ARMOR | BARTERS_CLOTHING | BARTERS_INGREDIENTS | BARTERS_LOCKPICKS | BARTERS_PROBES | BARTERS_LIGHTS | BARTERS_REPAIR_ITEMS | BARTERS_MISC_ITEMS | BARTERS_ENCHANTED_ITEMS | BARTERS_ALCHEMY"
+      "services": "BARTERS_WEAPONS | BARTERS_ARMOR | BARTERS_CLOTHING | BARTERS_BOOKS | BARTERS_INGREDIENTS | BARTERS_LOCKPICKS | BARTERS_PROBES | BARTERS_LIGHTS | BARTERS_APPARATUS | BARTERS_REPAIR_ITEMS | BARTERS_MISC_ITEMS | BARTERS_ENCHANTED_ITEMS | BARTERS_ALCHEMY"
     },
     "ai_packages": [
       {
@@ -27636,7 +27636,7 @@
       "fight": 30,
       "flee": 30,
       "alarm": 100,
-      "services": "BARTERS_WEAPONS | BARTERS_ARMOR | BARTERS_REPAIR_ITEMS | OFFERS_TRAINING | OFFERS_REPAIRS"
+      "services": "BARTERS_WEAPONS | BARTERS_ARMOR | BARTERS_REPAIR_ITEMS | OFFERS_REPAIRS"
     },
     "ai_packages": [
       {
@@ -29310,7 +29310,7 @@
       "hello": 30,
       "fight": 30,
       "flee": 30,
-      "alarm": 0,
+      "alarm": 100,
       "services": ""
     },
     "ai_packages": [
@@ -29332,7 +29332,7 @@
     ],
     "travel_destinations": [],
     "race": "Nord",
-    "class": "Barbarian",
+    "class": "Guard",
     "faction": "",
     "head": "b_n_nord_f_head_03",
     "hair": "b_n_nord_f_hair_02",
@@ -32789,7 +32789,7 @@
     "id": "abanji",
     "name": "Abanji",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -34150,7 +34150,7 @@
     "id": "adharanji",
     "name": "Adharanji",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -35012,7 +35012,7 @@
     "id": "affri",
     "name": "Affri",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -35484,7 +35484,7 @@
     "id": "ah-meesei",
     "name": "Ah-Meesei",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -35550,7 +35550,7 @@
     "id": "ahaht",
     "name": "Ahaht",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -35949,7 +35949,7 @@
     "id": "ahdni",
     "name": "Ahdni",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -36007,7 +36007,7 @@
     "id": "ahdri",
     "name": "Ahdri",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -36291,7 +36291,7 @@
     "id": "ahndahra",
     "name": "Ahndahra",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -36349,7 +36349,7 @@
     "id": "ahnisa",
     "name": "Ahnisa",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -36407,7 +36407,7 @@
     "id": "aina",
     "name": "Aina",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -36890,7 +36890,7 @@
     "id": "akish",
     "name": "Akish",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -39955,7 +39955,7 @@
     "id": "am-ra",
     "name": "Am-Ra",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -42665,7 +42665,7 @@
     "id": "anjari",
     "name": "Anjari",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -44101,7 +44101,7 @@
     "id": "aravi",
     "name": "Aravi",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -48204,7 +48204,7 @@
     "id": "ashidasha",
     "name": "Ashidasha",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -53108,7 +53108,7 @@
     "id": "bahdahna",
     "name": "Bahdahna",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -53170,7 +53170,7 @@
     "id": "bahdrashi",
     "name": "Bahdrashi",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -59153,7 +59153,7 @@
     "id": "bhusari",
     "name": "Bhusari",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -63167,7 +63167,7 @@
     "id": "breech-star",
     "name": "Breech-Star",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -63939,7 +63939,7 @@
     "id": "breton dancer girl",
     "name": "Marelle",
     "script": "dancingGirlScript",
-    "mesh": "anim_dancingGirl.nif",
+    "mesh": "anim_dancingGirl.NIF",
     "inventory": [],
     "spells": [],
     "ai_data": {
@@ -66330,7 +66330,7 @@
     "id": "bun-teemeeta",
     "name": "Bun-Teemeeta",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -66388,7 +66388,7 @@
     "id": "bunish",
     "name": "Bunish",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -67973,7 +67973,7 @@
     "id": "cattle_arg_f01",
     "name": "Ganado",
     "script": "cattleScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -68039,7 +68039,7 @@
     "id": "cattle_arg_f02",
     "name": "Ganado",
     "script": "cattleScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -68105,7 +68105,7 @@
     "id": "cattle_arg_m01",
     "name": "Ganado",
     "script": "cattleScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -68699,7 +68699,7 @@
     "id": "cattle_kha_f01",
     "name": "Ganado",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -68765,7 +68765,7 @@
     "id": "cattle_kha_f02",
     "name": "Ganado",
     "script": "cattleScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -68831,7 +68831,7 @@
     "id": "cattle_kha_m01",
     "name": "Ganado",
     "script": "cattleScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -69587,7 +69587,7 @@
     "id": "chalureel",
     "name": "Chalureel",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -70635,7 +70635,7 @@
     "id": "cheesh-meeus",
     "name": "Cheesh-Meeus",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -70955,7 +70955,7 @@
     "id": "chulz",
     "name": "Chulz",
     "script": "Vampire_Berne",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -72953,7 +72953,7 @@
     "faction": "",
     "head": "b_n_nord_m_head_01",
     "hair": "b_n_nord_m_hair00",
-    "npc_flags": "IS_BASE",
+    "npc_flags": "ESSENTIAL | IS_BASE",
     "blood_type": 0,
     "data": {
       "level": 16,
@@ -80549,7 +80549,7 @@
     "id": "deesh-meeus",
     "name": "Deesh-Meeus",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -82041,7 +82041,7 @@
     "id": "dialog placeholder",
     "name": "marcador de diálogo",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [],
     "spells": [],
     "ai_data": {
@@ -82155,7 +82155,7 @@
       }
     ],
     "race": "Dark Elf",
-    "class": "Pauper",
+    "class": "Caravaner",
     "faction": "",
     "head": "b_n_dark elf_f_head_09",
     "hair": "b_n_dark elf_f_hair_21",
@@ -84929,7 +84929,7 @@
       "fight": 30,
       "flee": 30,
       "alarm": 100,
-      "services": "BARTERS_WEAPONS | BARTERS_ARMOR | BARTERS_CLOTHING | BARTERS_INGREDIENTS | BARTERS_LOCKPICKS | BARTERS_PROBES | BARTERS_LIGHTS | BARTERS_REPAIR_ITEMS | BARTERS_MISC_ITEMS | BARTERS_ENCHANTED_ITEMS | BARTERS_ALCHEMY"
+      "services": "BARTERS_WEAPONS | BARTERS_ARMOR | BARTERS_CLOTHING | BARTERS_BOOKS | BARTERS_INGREDIENTS | BARTERS_LOCKPICKS | BARTERS_PROBES | BARTERS_LIGHTS | BARTERS_APPARATUS | BARTERS_REPAIR_ITEMS | BARTERS_MISC_ITEMS | BARTERS_ENCHANTED_ITEMS | BARTERS_ALCHEMY"
     },
     "ai_packages": [
       {
@@ -90018,7 +90018,7 @@
     "id": "dro'zhirr",
     "name": "Dro'Zhirr",
     "script": "nolore",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -94201,7 +94201,7 @@
     "id": "ekapi",
     "name": "Ekapi",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -102118,7 +102118,7 @@
     "id": "eutei",
     "name": "Eutei",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -112545,7 +112545,7 @@
       "fight": 30,
       "flee": 30,
       "alarm": 100,
-      "services": "BARTERS_INGREDIENTS"
+      "services": "BARTERS_WEAPONS | BARTERS_ARMOR | BARTERS_CLOTHING | BARTERS_BOOKS | BARTERS_INGREDIENTS | BARTERS_LOCKPICKS | BARTERS_PROBES | BARTERS_APPARATUS | BARTERS_REPAIR_ITEMS | BARTERS_MISC_ITEMS | BARTERS_ENCHANTED_ITEMS | BARTERS_ALCHEMY"
     },
     "ai_packages": [
       {
@@ -115445,7 +115445,7 @@
     "id": "gam-kur",
     "name": "Gam-Kur",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -118963,7 +118963,7 @@
     "id": "gih-ja",
     "name": "Gih-Ja",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -121145,7 +121145,7 @@
     "id": "gish",
     "name": "Gish",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -126730,7 +126730,7 @@
     "id": "han-tulm",
     "name": "Han-Tulm",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -127273,7 +127273,7 @@
     "id": "haran",
     "name": "Haran",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -127331,7 +127331,7 @@
     "id": "harassa",
     "name": "Harassa",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -127711,7 +127711,7 @@
     "id": "hathei",
     "name": "Hathei",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -127808,16 +127808,8 @@
         "netch_leather_greaves"
       ],
       [
-        -1,
-        "pick_secretmaster"
-      ],
-      [
         12,
         "Gold_001"
-      ],
-      [
-        -1,
-        "probe_secretmaster"
       ]
     ],
     "spells": [
@@ -128008,7 +128000,7 @@
     "id": "heedul",
     "name": "Heedul",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -128394,7 +128386,7 @@
     "id": "heir-zish",
     "name": "Heir-Zish",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -129302,7 +129294,7 @@
     "id": "hides_his_foot",
     "name": "Oculta-Su-Pie",
     "script": "hidesFootScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -129404,7 +129396,7 @@
     "id": "high-heart",
     "name": "Gran-Corazón",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -133268,7 +133260,7 @@
       "hello": 30,
       "fight": 30,
       "flee": 30,
-      "alarm": 100,
+      "alarm": 0,
       "services": "BARTERS_LOCKPICKS | BARTERS_PROBES | OFFERS_TRAINING"
     },
     "ai_packages": [
@@ -133658,7 +133650,7 @@
     "id": "huzei",
     "name": "Huzei",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -139504,7 +139496,7 @@
     "id": "j'jarsha",
     "name": "J'Jarsha",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -139624,7 +139616,7 @@
     "id": "j'kara",
     "name": "J'Kara",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -139740,7 +139732,7 @@
     "id": "j'othri_dar",
     "name": "Jo'Thri-Dar",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -139896,7 +139888,7 @@
     "id": "j'ram-dar",
     "name": "J'Ram-Dar",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -140117,7 +140109,7 @@
     "id": "j'zamha",
     "name": "J'Zamha",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -140175,7 +140167,7 @@
     "id": "j_saddha",
     "name": "J'Saddha",
     "script": "jsaddhaScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -141290,7 +141282,7 @@
     "id": "jeer-maht",
     "name": "Jeer-Maht",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -142007,7 +141999,7 @@
     "id": "junal_lei",
     "name": "Junal-Lei",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -142065,7 +142057,7 @@
     "id": "kaasha",
     "name": "Kaasha",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -142123,7 +142115,7 @@
     "id": "kal_ma",
     "name": "Kal-Ma",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -143025,7 +143017,7 @@
     "id": "kasa",
     "name": "Kasa",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -143606,7 +143598,7 @@
     "id": "keel_raniur",
     "name": "Keel-Raniur",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -143950,7 +143942,7 @@
     "id": "khamuzi",
     "name": "Khamuzi",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -144432,7 +144424,7 @@
     "id": "kishni",
     "name": "Kishni",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -144494,7 +144486,7 @@
     "id": "kisimba",
     "name": "Kisimba",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -153147,7 +153139,7 @@
     "id": "m'aiq",
     "name": "M'Aiq el Embustero",
     "script": "nolore",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -153313,7 +153305,7 @@
     "id": "ma'dara",
     "name": "Ma'Dara",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -153371,7 +153363,7 @@
     "id": "ma'jidarr",
     "name": "Ma'Jidarr",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -153487,7 +153479,7 @@
     "id": "ma'zahn",
     "name": "Ma'Zahn",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -161107,10 +161099,10 @@
       "detect_creature"
     ],
     "ai_data": {
-      "hello": 0,
-      "fight": 0,
-      "flee": 0,
-      "alarm": 0,
+      "hello": 30,
+      "fight": 30,
+      "flee": 30,
+      "alarm": 100,
       "services": "BARTERS_WEAPONS | BARTERS_ARMOR | BARTERS_CLOTHING | BARTERS_BOOKS | BARTERS_INGREDIENTS | BARTERS_LIGHTS | BARTERS_REPAIR_ITEMS | BARTERS_MISC_ITEMS | BARTERS_ENCHANTED_ITEMS | BARTERS_ALCHEMY"
     },
     "ai_packages": [
@@ -161511,7 +161503,7 @@
     "id": "meeh-mei",
     "name": "Meeh-Mei",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -165651,7 +165643,7 @@
     "id": "milah",
     "name": "Milah",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -173396,7 +173388,7 @@
     "id": "muz-ra",
     "name": "Muz-Ra",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -181982,7 +181974,7 @@
     "id": "nord dancer girl",
     "name": "Runa",
     "script": "",
-    "mesh": "anim_dancingGirl.nif",
+    "mesh": "anim_dancingGirl.NIF",
     "inventory": [],
     "spells": [],
     "ai_data": {
@@ -182896,7 +182888,7 @@
     "id": "nuralg",
     "name": "Nuralg",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -183037,7 +183029,7 @@
     "id": "nush",
     "name": "Nush",
     "script": "Vampire_Aundae",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -183898,7 +183890,7 @@
     "id": "olank-neeus",
     "name": "Olank-Neeus",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -183956,7 +183948,7 @@
     "id": "oleen-gei",
     "name": "Oleen-Gei",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -184014,7 +184006,7 @@
     "id": "olink-nur",
     "name": "Olink-Nur",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -184366,7 +184358,7 @@
     "id": "on-wazei",
     "name": "On-Wazei",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -187280,7 +187272,7 @@
   },
   {
     "type": "Npc",
-    "flags": "",
+    "flags": "BLOCKED",
     "id": "paur maston",
     "name": "Paur Maston",
     "script": "paur_maston",
@@ -187311,7 +187303,13 @@
         "Gold_001"
       ]
     ],
-    "spells": [],
+    "spells": [
+      "sotha's mirror",
+      "vivec's feast",
+      "spell absorption",
+      "dispel",
+      "detect_creature"
+    ],
     "ai_data": {
       "hello": 60,
       "fight": 30,
@@ -187342,14 +187340,58 @@
     "faction": "",
     "head": "b_n_breton_m_head_03",
     "hair": "b_n_breton_m_hair_01",
-    "npc_flags": "IS_BASE | AUTO_CALCULATE",
+    "npc_flags": "IS_BASE",
     "blood_type": 0,
     "data": {
       "level": 6,
       "disposition": 50,
       "reputation": 0,
       "rank": 0,
-      "gold": 0
+      "gold": 0,
+      "stats": {
+        "attributes": [
+          56,
+          58,
+          58,
+          41,
+          90,
+          33,
+          61,
+          40
+        ],
+        "skills": [
+          28,
+          13,
+          13,
+          13,
+          28,
+          13,
+          13,
+          13,
+          13,
+          6,
+          6,
+          10,
+          10,
+          16,
+          45,
+          16,
+          10,
+          20,
+          35,
+          35,
+          6,
+          20,
+          6,
+          6,
+          35,
+          35,
+          20
+        ],
+        "health": 69,
+        "magicka": 116,
+        "fatigue": 188
+      }
     }
   },
   {
@@ -187358,7 +187400,7 @@
     "id": "peeradeeh",
     "name": "Peeradeeh",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -190015,7 +190057,7 @@
     "id": "ra'karim",
     "name": "Ra'Karim",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -190167,7 +190209,7 @@
     "id": "ra'mhirr",
     "name": "Ra'Mhirr",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -190225,7 +190267,7 @@
     "id": "ra'sava",
     "name": "Ra'Sava",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -194540,7 +194582,7 @@
     "id": "redguard dancer girl",
     "name": "Caminda",
     "script": "",
-    "mesh": "anim_dancingGirl.nif",
+    "mesh": "anim_dancingGirl.NIF",
     "inventory": [],
     "spells": [],
     "ai_data": {
@@ -195684,7 +195726,7 @@
     "id": "reeh_jah",
     "name": "Reeh-Jah",
     "script": "reeh_jahScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -197139,7 +197181,7 @@
     "id": "ri'darsha",
     "name": "Ri'Darsha",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -197197,7 +197239,7 @@
     "id": "ri'dumiwa",
     "name": "Ri'Dumiwa",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -197388,7 +197430,7 @@
     "id": "ri'vassa",
     "name": "Ri'Vassa",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -200224,7 +200266,7 @@
     "id": "s'bakha",
     "name": "S'Bakha",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -200282,7 +200324,7 @@
     "id": "s'radirr",
     "name": "S'Radirr",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -209899,7 +209941,7 @@
     "id": "shatalg",
     "name": "Shatalg",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -210918,7 +210960,7 @@
     "id": "sholani",
     "name": "Sholani",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -216466,7 +216508,7 @@
     "id": "stream-murk",
     "name": "Arroyo-Turbio",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -220449,7 +220491,7 @@
     "id": "tasha",
     "name": "Tasha",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -223966,7 +224008,7 @@
     "id": "tern-feather",
     "name": "Pluma-de-Charrán",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -229004,7 +229046,7 @@
     "id": "todd_khajiit",
     "name": "Gatita Bonita",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -231709,7 +231751,7 @@
     "id": "tsabhi",
     "name": "Tsabhi",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -231771,7 +231813,7 @@
     "id": "tsajadhi",
     "name": "Tsajadhi",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -231887,7 +231929,7 @@
     "id": "tsani",
     "name": "Tsani",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -233624,7 +233666,7 @@
     "id": "ubaasi",
     "name": "Ubaasi",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -233682,7 +233724,7 @@
     "id": "udarra",
     "name": "Udarra",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -233880,7 +233922,7 @@
     "id": "ula",
     "name": "Ula",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -236024,7 +236066,7 @@
     "flags": "BLOCKED",
     "id": "umbra",
     "name": "Umbra",
-    "script": "PfP_umbraScript",
+    "script": "nolore",
     "mesh": "",
     "inventory": [
       [
@@ -240529,7 +240571,7 @@
     "id": "vanjirra",
     "name": "Vanjirra",
     "script": "nolore",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -244547,7 +244589,7 @@
   },
   {
     "type": "Npc",
-    "flags": "",
+    "flags": "BLOCKED",
     "id": "viras guls",
     "name": "Cacique Guls",
     "script": "virasGulsScript",
@@ -244861,7 +244903,7 @@
     "id": "vistha_kai",
     "name": "Vistha-Kai",
     "script": "",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -247107,7 +247149,7 @@
     "id": "weeltul",
     "name": "Weeltul",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -247165,7 +247207,7 @@
     "id": "weer",
     "name": "Weer",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -247705,7 +247747,7 @@
     "id": "wuleen-shei",
     "name": "Wuleen-Shei",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -247841,7 +247883,7 @@
     "id": "wusha",
     "name": "Wusha",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
@@ -248339,7 +248381,7 @@
     "id": "yakov",
     "name": "Yakov",
     "script": "",
-    "mesh": "",
+    "mesh": "anim_dancingGirl.NIF",
     "inventory": [
       [
         1,
@@ -251035,7 +251077,7 @@
     "id": "zahraji",
     "name": "Zahraji",
     "script": "slaveScript",
-    "mesh": "",
+    "mesh": "base_animKnA.nif",
     "inventory": [
       [
         1,
