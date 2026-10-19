@@ -2,21 +2,6 @@
   {
     "type": "Script",
     "flags": "",
-    "id": "BAR_packrat_scr",
-    "header": {
-      "num_shorts": 1,
-      "num_longs": 0,
-      "num_floats": 4,
-      "bytecode_length": 287,
-      "variables_length": 28
-    },
-    "variables": "KLUv/QBYAQEAHAAAAGNvbXBhbmlvbgB0aW1lcgBteXgAbXl5AG15egA=",
-    "bytecode": "KLUv/QBYJQYA4gsoKqAn6f7/rRqQqmos0XbCYjtveDXH3GSFeDC2/MBnuVO/BTQhe8mXhJCdZLaVQlyeQx1E5TXUQUxv1WFP0RfN4iy4BuzR7wv9zDAWfXFGSq7eCwC4MQHEXtkN9LBX6DS4c9eJvXqcVlZGlWB2tjv3BUX7pTgdS0PB1bVPTM+MJOLwWGBIP+0JPTHDWrv7pCHCgDwOFBIQFuQasVconIgeCA0ACYyMn+eMaXjrCQUzRgBfA3fymHvBPjAwcAQMl5GbUA==",
-    "text": "begin BAR_packrat_scr\r\n\r\nshort companion\r\nfloat timer\r\nfloat myx\r\nfloat myy\r\nfloat myz\r\n\r\nif ( getjournalindex MS_BadPets = 110 )\r\n\tset companion to 1\r\n\r\n\tset myx to ( Player->GetPos x )\r\n\tset myy to ( Player->GetPos y )\r\n\tset myz to ( Player->GetPos z )\r\n\r\n\tif ( Player->GetEffect, sEffectLevitate == 1 )\r\n  \t\tif ( GetEffect, sEffectLevitate == 0 )\r\n    \t\t\tAIWander 0 0 0 0\r\n  \t\tendif\r\n\tendif\r\n\r\n; WARPING TO PLAYER (  Used to improve \"following\" ability)\r\n; Companion will automatically \"warp\" to the player when specified\r\n; distance has been exceeded and specified amount of time has elapsed.\r\n\r\n\tif ( GetCurrentAiPackage == 3 )\r\n \t \tif ( GetWeaponDrawn == 1 )\r\n    \t\telseif ( GetSpellReadied == 1 )\r\n    \t\treturn\r\n      \telseif ( GetDistance Player > 800 )\r\n      \tset timer to timer + GetSecondsPassed\r\n        \t\tif ( timer > 8 )\r\n        \t\t\tset timer to 0\r\n        \t\t\tSetPos x myx\r\n        \t\t\tSetPos y myy\r\n        \t\t\tSetPos z myz\r\n    \t\t\tendif\r\n  \t\tendif\r\n\tendif\r\n\r\n\r\nendif\r\n\r\nend packrat"
-  },
-  {
-    "type": "Script",
-    "flags": "",
     "id": "DrothPost",
     "header": {
       "num_shorts": 0,

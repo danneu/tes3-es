@@ -252,7 +252,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYVQQAtAeZAAAABgEEGSBYzRAgZA1CTV9NaXNzaW9uYXJ5IDwgNjAMAQZtaXJpc2EGAQIIIFiMECA+IAUQAEBjRABAskQAAJrCAAC0QxNTb2xzdGhlaW0sIFNvbHZqb3Jk+RAAAABEAAgAFAAUAAIJAQkBHBAOTVRlbGVwb3J0AQEEAGwQDuCluFwKt7kH",
-    "text": "Begin MirisaTeleport\r\n\r\nif ( GetJournalIndex \"BM_Missionary\" < 60 )\r\n\tif ( \"mirisa\"->GetHealth > 0 )\r\n\t\t\"mirisa\"->PositionCell, 909, 1426, -77, 360, \"Solstheim, Solvjord\"\r\n\t\tAiWander 512 0 0 40 20 20 0 0 0 0 0 0\r\n\tendif\r\nendif\r\n\r\nStopScript MirisaTeleport\r\n\r\nEnd MirisaTeleport\r\n\r\n"
+    "text": "Begin MirisaTeleport\r\n\r\nif ( GetJournalIndex \"BM_Missionary\" < 60 )\r\n\tif ( \"mirisa\"->GetHealth > 0 )\r\n\t\t\"mirisa\"->PositionCell, 909, 1426, -77, 360, \"Solstheim, Solvjord\"\r\n\t\tAiWander 512 0 0 40 20 20 0 0 0 0 0 0\r\n\t\tStopScript MirisaTeleport\r\n\tendif\r\nendif\r\n\r\n\r\nEnd MirisaTeleport\r\n\r\n"
   },
   {
     "type": "Script",
@@ -327,7 +327,7 @@
     },
     "variables": "KLUv/QBYWQAABwAAAGRvT25jZQA=",
     "bytecode": "KLUv/QBY/QMA5AbAAAAABgEEGyBYzRAgZA5CTV9Gcm9zdEdpYW50MSA+PSA3MAYBAgkgcwEAID09IDC3EQUBcwEAAiAxCQEJATIFGQtCTV9XaWxkSHVudCA+PSAxMDG4MgkBHBAPYmxvb2Rtb29uU2NyaXB0CQEBAQUAQGB1OAEMDSCFd1BBAQ==",
-    "text": "Begin bloodmoonScript\r\n\r\nshort doOnce\r\n\r\nif ( GetJournalIndex BM_FrostGiant1 >= 70 )\r\n\tif ( doOnce == 0 )\r\n\t\tTurnMoonRed\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_FrostGiant2 >= 70 )\r\n\tif ( doOnce == 0 )\r\n\t\tTurnMoonRed\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_WildHunt >= 100 )\r\n\tif ( doOnce == 1 )\r\n\t\tTurnMoonWhite\r\n\t\tset doOnce to 2\r\n\tendif\r\n\tStopScript bloodmoonScript\r\nendif\r\n\r\n\r\n\r\n\r\nEnd bloodmoonScript"
+    "text": "Begin bloodmoonScript\r\n\r\nshort doOnce\r\n\r\nif ( GetJournalIndex BM_FrostGiant1 >= 70 )\r\n\tif ( doOnce == 0 )\r\n\t\tTurnMoonRed\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_FrostGiant2 >= 70 )\r\n\tif ( doOnce == 0 )\r\n\t\tTurnMoonRed\r\n\t\tset doOnce to 1\r\n\tendif\r\nendif\r\n\r\n\tif ( doOnce == 1 )\r\n\tif ( GetJournalIndex BM_WildHunt >= 100 )\r\n\t\tTurnMoonWhite\r\n\t\tset doOnce to 2\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\nEnd bloodmoonScript"
   },
   {
     "type": "Script",
@@ -342,7 +342,7 @@
     },
     "variables": "KLUv/QBYUQAABgAAAGRibmV3AA==",
     "bytecode": "KLUv/QBY1QQAogggJ3BV0wF8rv7////LE7QAUWvJ5fFt7tnHxiYvN/MMGraj3zT0u4GdZLahqrU7au3Q+TUOGEJ3dnSg1uxE331ABJJH5xd995iUl/RsSozKJoTqBcN0RLNdLEwlZawINZ+YgBjfxq9KbpuDmhZK5ZmPAdMPzs/QC+i7j4rp0H6qChAIAE8FIOEWURuwKi+Ye+QYxAPn93FQUA==",
-    "text": "Begin dbFixScript\r\n\r\nshort dbnew\r\n\r\nif ( CellChanged == 0 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex TR_dbAttack >= 50 )\r\n\tStopScript dbFixScript\r\n\treturn\r\nendif\r\n\r\nif ( GetPCCell \"Poblado Skaal\" == 1 )\r\n\tif ( dbattack == 1 )\r\n\t\tset dbnew to dbattack\r\n\t\tset dbattack to 0\r\n\tendif\r\nelse\r\n\tif ( dbnew == 1 )\r\n\t\tset dbattack to dbnew\r\n\t\tset dbnew to 0\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd dbFixScript"
+    "text": "Begin dbFixScript\r\n\r\nshort dbnew\r\n\r\nif ( CellChanged == 0 )\r\n\r\n\treturn\r\nendif\r\n\r\nif ( GetPCCell \"Poblado Skaal\" == 1 )\r\n\tif ( dbattack == 1 )\r\n\t\tset dbnew to dbattack\r\n\t\tset dbattack to 0\r\n\tendif\r\nelse\r\n\tif ( dbnew == 1 )\r\n\t\tset dbattack to dbnew\r\n\t\tset dbnew to 0\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd dbFixScript"
   },
   {
     "type": "Script",
@@ -522,7 +522,7 @@
     },
     "variables": "KLUv/QBYAQEAHAAAAGN1cnJlbnREYXkAZGF5c1Bhc3NlZABzdGF0ZQA=",
     "bytecode": "KLUv/QBYfQYAggsoKYApzQFEURRFUaQp7e2t5ZZosiOD4n7Hxf66u6uXRwODpG1s220yspMM/9dXt0hb56pbwjXX3OrHaBF9YhGORV5FYDxph676MTxYpCsCbryHsmIPfVLs6dPXlV2IVEgsnDLAr76udHcBQwNuHedsGuJ8QNRGZEiIdZEBDbM78MCvmgmRDkY9+bpSmYdmabj6kA4mYQL9GEJeRHlxrna/BBIAXgkEmRnAK6APZAYKAd6BmcERKRYomPbb4Lx4b42jZF5xLzesIQBiF44C",
-    "text": "Begin plant2Script\r\n\r\n;ENABLES/DISABLES TREE TO SIMULATE GROWTH\r\n\r\nshort currentDay\r\nshort daysPassed\r\nshort state\r\n\r\nif ( state == 30 )\r\n\tStopScript plant2Script\r\n\treturn\r\nendif\r\n\r\nif ( player->GetDistance act_BM_Stone_Tree_01 <= 5000 )\r\n\treturn\r\nendif\r\n\r\nif ( currentDay == Day )\r\n\tReturn\r\nendif\r\n\r\nSet currentDay to Day\r\nSet daysPassed to ( daysPassed + 1 )\r\n\r\nif ( daysPassed >= 30 )\r\n\tif ( state == 20 )\r\n\t\tAct_BM_Tree_03->Enable\r\n\t\tAct_BM_Tree_02->Disable\r\n\t\tset state to 30\r\n\tendif\r\nendif\r\n\r\nif ( daysPassed >= 20 )\r\n\tif ( state == 10 )\r\n\t\tAct_BM_Tree_02->Enable\r\n\t\tAct_BM_Tree_01->Disable\r\n\t\tset state to 20\r\n\tendif\r\nendif\r\n\r\nif ( daysPassed >= 10 )\r\n\tif ( state == 0 )\r\n\t\tAct_BM_Tree_01->Enable\r\n\t\tset state to 10\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd plant2Script"
+    "text": "Begin plant2Script\r\n\r\n;ENABLES/DISABLES TREE TO SIMULATE GROWTH\r\n\r\nshort currentDay\r\nshort daysPassed\r\nshort state\r\n\r\nif ( state == 30 )\r\n\treturn\r\nendif\r\n\r\nif ( player->GetDistance act_BM_Stone_Tree_01 <= 5000 )\r\n\treturn\r\nendif\r\n\r\nif ( currentDay == Day )\r\n\tReturn\r\nendif\r\n\r\nSet currentDay to Day\r\nSet daysPassed to ( daysPassed + 1 )\r\n\r\nif ( daysPassed >= 30 )\r\n\tif ( state == 20 )\r\n\t\tAct_BM_Tree_03->Enable\r\n\t\tAct_BM_Tree_02->Disable\r\n\t\tset state to 30\r\n\tendif\r\nendif\r\n\r\nif ( daysPassed >= 20 )\r\n\tif ( state == 10 )\r\n\t\tAct_BM_Tree_02->Enable\r\n\t\tAct_BM_Tree_01->Disable\r\n\t\tset state to 20\r\n\tendif\r\nendif\r\n\r\nif ( daysPassed >= 10 )\r\n\tif ( state == 0 )\r\n\t\tAct_BM_Tree_01->Enable\r\n\t\tset state to 10\r\n\tendif\r\nendif\r\n\r\n\r\n\r\nEnd plant2Script"
   },
   {
     "type": "Script",
