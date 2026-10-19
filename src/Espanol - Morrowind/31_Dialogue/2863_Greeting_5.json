@@ -12186,7 +12186,7 @@
         }
       }
     ],
-    "script_text": "player->additem \"gold_001\" 200\r\nJournal IC16_Haunting 1"
+    "script_text": "Journal IC16_Haunting 1"
   },
   {
     "type": "DialogueInfo",
@@ -58374,17 +58374,6 @@
         "value": {
           "type": "Integer",
           "data": 100
-        }
-      },
-      {
-        "index": 2,
-        "filter_type": "Local",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "LtM_MaduraQuest",
-        "value": {
-          "type": "Integer",
-          "data": 1
         }
       }
     ],

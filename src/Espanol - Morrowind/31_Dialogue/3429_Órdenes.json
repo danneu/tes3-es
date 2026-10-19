@@ -5113,28 +5113,6 @@
           "type": "Integer",
           "data": 0
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Local",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "LtM_MaduraQuest",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 2,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "Equal",
-        "id": "MaduraRescued",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
       }
     ],
     "script_text": ""
@@ -5171,9 +5149,20 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MaduraRescued",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
-    "script_text": "SET LtM_MaduraQuest TO 1"
+    "script_text": ""
   },
   {
     "type": "DialogueInfo",
