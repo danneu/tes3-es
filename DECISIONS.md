@@ -5267,3 +5267,78 @@ longer cites entry 30 for the lower case. No topic id, cell name or
 script literal holds these names.
 
 Status: applied.
+
+## 346. The pre-release evaluation and its fixes (2026-10-19)
+
+Context: before the first release (0.0.1) the owner asked for one more
+read of the translation. Entry 340 had estimated the regular text's
+meaning-error rate from a sample and ruled out a full reread. This pass
+read in full what every player sees, plus a fresh sample comparable to
+340, and counted four kinds of issue: meaning, naturalness, consistency,
+and typos and grammar (scratch/20261019-eval/brief.md).
+
+Method: (1) Set A, the player path, read in full: the opening, the Ini
+strings, GameSettings, the OMWEngine l10n context, the race, class,
+birthsign, skill, attribute and magic effect descriptions, the common
+item and spell names, the greetings and the topics every NPC answers
+where Seyda Neen or Balmora can reach them, all Persuasion lines, the
+main quest of act A1, and the main-quest journals of all three games:
+4,681 items, 99,025 English words. The full player path is about 214,000
+words; the owner chose this trim (scratch/20261019-eval/manifest.md).
+(2) Set B, a sample by 340's method with seed 20261019: 400 dialogue
+lines and 40 books, 50,184 words, excluding set A. (3) Nineteen Opus
+readers, one of them an independent second reader of a sample chunk.
+(4) One verifier checked all 171 findings against the English, the
+decisions, terms/ and the engine source (references/openmw f4bec41):
+115 clear, 7 needing a topic or link change, 12 calls for the owner, 37
+rejected (scratch/20261019-eval/verified.md).
+
+Result: (1) Set B dialogue: 0 meaning errors in 400 lines (Wilson 95%
+upper bound 0.95 per 100 lines); pooled with 340, 1 in 800 lines. All
+upheld findings: 1.5 per 100 lines. (2) Set B books: 0 meaning errors in
+38,918 words; pooled with 340, 0 in 72,271 words. (3) Set A: 105 upheld
+findings, 1.06 per 1000 words, 5 of them meaning errors, densest in the
+GameSettings and the descriptions. (4) The two readers of one chunk
+shared about half their findings, so every count is a lower bound.
+
+Decision: (1) The clear findings are applied, expanded to every twin
+and plugin copy: 265 entries on 270 records (707c00c9, 8079b44b). (2)
+Four topics are renamed through scripts/rename_topic.py: "altos cargos"
+-> "lugares altos" (Ajira sells levitation, "a way to get to those high
+places"), "Informar a Caius Cosades" -> "Presentarse ante Caius Cosades"
+(the quest title), "amistad del Lord" -> "amistad del señor", and "esta
+materia" -> "este asunto" (61b7d182, 0b5abc2c, 019779b4, 5a664dcc). (3)
+Two build bugs are fixed (1c672742). sMagicFabricantID was "Fabricant"
+since the upstream import; the expansions set "Fabricant_summon", and
+apps/openmw/mwmechanics/summoning.cpp looks the value up as a creature
+id, so Summon Fabricant (Barilzar's Mazed Band) spawned nothing. It is
+"Fabricant_summon" again, kept in the Morrowind plugin by 204(1).
+sLevelUpMenu1 is "Has subido al nivel": apps/openmw/mwgui/levelupdialog.cpp
+appends a space and the level. (4) The owner's calls (scratch/20261019-eval/owner-calls.md)
+are applied in a later commit and recorded in the next entry. (5)
+Entry 340's book population was wrong: it looked books up by exact-case
+id while tmp/aligned.tsv stores Book ids in lower case, so every book
+with a capital in its id fell out. The population is 564 books with
+text (429 of 10 or more words, 261,604 words), not 396 (268, 138,177).
+340's "290 of the 396 books read whole" is 290 of 564. Its bound of 0
+meaning errors in the sampled books stands on the larger frame
+(scratch/20261019-eval/bookpop.py reproduces both counts).
+
+Rejected: (1) A full reread of the player path (about 32 readers): the
+journals carry the main quest at a fraction of the words. (2) Applying
+the verifier's six SummonWolf and SummonBear visual entries: their
+direction was reversed. Bloodmoon.esm leaves those visuals blank and the
+Bloodmoon plugin sets them; the plugin's other non-text changes are the
+next entry's subject. (3) Changing "Hacha. batalla" in four weapon names
+and "sabiduría tamriélica" in bk_Artifacts_Tamriel: entry 156 and the
+term tamrielic-lore.book settle both.
+
+Consequences: no touched record is voiced or keep-listed. linkmap check
+reports 0 problems and learnable 2032 ok, unchanged. The four "amigos
+en altos cargos" rumor lines keep their text; their rows are now
+en-accident "high places". Six Helseth lines that the "este asunto"
+rename would have linked by accident say "al respecto". STATUS A209.
+The brief, manifest, verified report and owner answers are tracked
+beside this entry.
+
+Status: applied.
