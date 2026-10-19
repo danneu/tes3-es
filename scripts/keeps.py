@@ -8,13 +8,19 @@ that no longer describes the tree. Every checker that reads one of these
 files reports its stale rows one line each and exits 1, exactly as
 `coverage` and `dupes` did first (TOOLING 177, 179).
 
-The files, their columns and the column a `*` may stand in:
+The exception files, their columns and the column a `*` may stand in:
 
     link-keep.tsv             id, topic, note
     coverage-keep.tsv         side, type, id, field, note (`*` field)
     dupes-keep.tsv            kind, topic, id, note       (`*` id)
     twins-keep.tsv            kind, who, en, variants, note
     twins-sex-words.tsv       masculine, feminine, note
+    cell-refs-keep.tsv        record, value, note
+    cell-parity-keep.tsv      kind, value, note
+
+Each checker names its own columns in its `keeps.read` call, which is the
+authority; other TSV files of the tree (ratchet.tsv, read by
+scripts/pass6/checks.py) use this reader too.
 
 A hyperlink exception is a row of linkmap/links.tsv, which has its own
 reader (`linkmap.read_map`) and its own stale rule (`linkmap check`). The

@@ -196,9 +196,6 @@ def basis(root: Path) -> dict[str, str]:
     # (TOOLING 323), so a links.tsv edit must make a saved receipt stale.
     for pattern in ('*.tsv', '*.py'):
         paths.update((root / 'linkmap').glob(pattern))
-    converter = root / 'tools/bin/tes3conv'
-    if converter.exists():
-        paths.add(converter)
     return {str(p.relative_to(root)): sha(p) for p in sorted(paths) if p.is_file()}
 
 

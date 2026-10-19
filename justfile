@@ -90,11 +90,21 @@ check:
 find phrase:
     grep -rn --include='*.json' -i -- "{{phrase}}" src
 
-# Directory holding the English Morrowind.esm / Tribunal.esm / Bloodmoon.esm
-export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/morrowind-goty/Data Files")
+# Directory holding the English Morrowind.esm / Tribunal.esm / Bloodmoon.esm.
+# No default: each machine sets it, for example in .envrc (see .envrc.example).
+export MW_DATA := env_var_or_default("MW_DATA", "")
+
+# Stop with a clear message when MW_DATA is not set
+_need-mw-data:
+    @if [ -z "$MW_DATA" ]; then \
+        echo 'MW_DATA is not set. Point it at the "Data Files" directory that holds the English' >&2; \
+        echo 'Morrowind.esm, Tribunal.esm and Bloodmoon.esm, for example in .envrc:' >&2; \
+        echo '  export MW_DATA="$HOME/Games/Morrowind/Data Files"' >&2; \
+        exit 1; \
+    fi
 
 # Regenerate README voice-porting progress from the English and Spanish audio.
-voice-progress:
+voice-progress: _need-mw-data
     python3 scripts/voice_progress.py "$MW_DATA/Sound/Vo" data/Sound/Vo README.md --provenance voice/provenance.json
 
 # List generated clips whose record text no longer matches what was voiced
@@ -107,7 +117,7 @@ voice-ui:
     python3 scripts/voice_ui/server.py
 
 # Build tmp/aligned.tsv: English vs Spanish text, one row per field
-align:
+align: _need-mw-data
     mkdir -p "{{tmp}}/en"
     for esm in Morrowind Tribunal Bloodmoon; do \
         "{{tes3conv}}" --overwrite "$MW_DATA/$esm.esm" "{{tmp}}/en/$esm.json"; \
@@ -337,8 +347,8 @@ release: build
     (cd data && git ls-files -z Bookart Sound Textures l10n) \
         | rsync -a --from0 --files-from=- data/ release/tes3-es/
     { \
-        echo '# tes3-es: Morrowind en espanol para OpenMW.'; \
-        echo '# Agrega esta linea al final de tu openmw.cfg y reinicia OpenMW:'; \
+        echo '# tes3-es: Morrowind en español para OpenMW.'; \
+        echo '# Agrega esta línea al final de tu openmw.cfg y reinicia OpenMW:'; \
         echo '#   config="/ruta/a/tes3-es"'; \
         echo 'data="."'; \
         echo 'content=Espanol - Morrowind.esp'; \

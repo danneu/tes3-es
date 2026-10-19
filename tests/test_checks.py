@@ -350,17 +350,17 @@ class ChecksTests(unittest.TestCase):
         shutil.copy(repo / 'justfile', self.root / 'justfile')
         (self.root / 'scripts').mkdir()
         shutil.copy(repo / 'scripts/split.py', self.root / 'scripts/split.py')
-        (self.root / 'tools/bin').mkdir(parents=True)
-        converter = self.root / 'tools/bin/tes3conv'
+        converter = self.root / 'failing-tes3conv'
         converter.write_text('#!/bin/sh\nexit 17\n')
         converter.chmod(0o755)
+        build = ['just', f'tes3conv={converter}', 'build']
         (self.root / 'src/second').mkdir()
         (self.root / 'src/second/records.json').write_text('[]')
-        result = subprocess.run(['just', 'build'], cwd=self.root, capture_output=True, text=True)
+        result = subprocess.run(build, cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertNotIn('build: second', result.stdout)
         self.source.write_text('invalid json')
-        result = subprocess.run(['just', 'build'], cwd=self.root, capture_output=True, text=True)
+        result = subprocess.run(build, cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertNotIn('build: second', result.stdout)
 

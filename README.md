@@ -94,6 +94,12 @@ With direnv installed, copy `use flake` from `.envrc.example` into the local
 ignored `.envrc`, keep any private environment variables there, then run
 `direnv allow`. Entering the checkout will activate the same Nix shell.
 
+Set `MW_DATA` to the English game's `Data Files` directory (the one holding
+`Morrowind.esm`, `Tribunal.esm`, `Bloodmoon.esm` and `Sound/Vo`). It has no
+default: `just align`, every check built on it, `just voice-progress` and
+`just voice-ui` stop with a message until it is set. `.envrc.example` has a
+commented line to copy into `.envrc`.
+
 ## Consistency tools
 
     just                      # list every recipe
@@ -169,8 +175,8 @@ whose English is identical (`SAME` where the Spanish matches too),
 rewrite must keep verbatim. `--full` prints long book text whole, `--no-twins` skips the
 twin scan (its index is cached in `tmp/`).
 
-`align` needs the English masters, read from `$MW_DATA` (default: the GOG
-install path in the justfile). A DialogueInfo id is unique only inside its
+`align` needs the English masters, read from `$MW_DATA` (no default; see
+"Workflow" above). A DialogueInfo id is unique only inside its
 topic -- Bethesda reused a few vanilla INFO ids in two topics -- so such an id
 gets one row per topic in a `topic` column, `en` and `ctx` print both copies
 headed by their topic, and `batch-apply` addresses a record by its item's

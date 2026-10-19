@@ -26,7 +26,6 @@ else:
 
 HOST: str = "127.0.0.1"
 PORT: int = 8765
-DEFAULT_MW_DATA: str = "/Users/dan/Documents/morrowind-goty/Data Files"
 JOB_WORKERS: int = 3
 MAX_SAMPLE_FILES: int = 25
 MAX_SAMPLE_SECONDS: float = 600.0
@@ -920,10 +919,20 @@ class Handler(BaseHTTPRequestHandler):
         }
 
 
+def mw_data_dir() -> Path:
+    """The English "Data Files" directory from MW_DATA; exit with a hint when unset."""
+    value = os.environ.get("MW_DATA", "")
+    if not value:
+        sys.exit('MW_DATA is not set. Point it at the "Data Files" directory that holds '
+                 'the English Morrowind.esm and Sound/Vo, for example in .envrc:\n'
+                 '  export MW_DATA="$HOME/Games/Morrowind/Data Files"')
+    return Path(value)
+
+
 def main() -> None:
     """Start the server and print its URL."""
     mimetypes.init()
-    mw_data = Path(os.environ.get("MW_DATA", DEFAULT_MW_DATA))
+    mw_data = mw_data_dir()
     state = State(REPO_ROOT, mw_data)
     migrated = state.store.migrate_candidates()
     if migrated:
