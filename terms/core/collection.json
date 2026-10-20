@@ -46604,6 +46604,63 @@
       "limitations": [
         "Decision entry pending: draft scratch/20261019-review/entries/decisions-names.md."
       ]
+    },
+    {
+      "id": "feather.effect",
+      "english": {
+        "canonical": "Feather",
+        "aliases": [
+          "Potion of Feather",
+          "Great Feather",
+          "Strong Feather",
+          "Feather Belt",
+          "Feather Shield",
+          "burden, feather"
+        ],
+        "inflections": [],
+        "sense": "The Alteration effect Feather (sEffectFeather), the spells, potions and enchanted items named for it. Not a real feather (Juicedaw, Tern-Feather, cliff racer plumes), which is \"pluma\"."
+      },
+      "spanish": {
+        "preferred": "Levedad",
+        "inflections": [
+          "levedad"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Potion of Feather",
+          "Great Feather",
+          "Strong Feather",
+          "Feather Belt",
+          "Feather Shield",
+          "burden, feather"
+        ],
+        "forward_spanish_forms": [
+          "Levedad",
+          "levedad"
+        ]
+      },
+      "rationale": "Owner call 2026-10-20 after the targeted review: the effect is \"Levedad\", a noun as the English is, beside \"Sobrecarga\" for Burden. The spells follow DECISIONS 152 (\"Levedad mayor\", \"Levedad superior\"), the potions keep their quality words. Only effect-specific English forms are matched: a bare \"Feather\" would catch the kept names Juicedaw Feather Ring, Ulms's Juicedaw's Feather, Scroll of Ulm Juiceda's Feather and Tern-Feather. Do not reopen.",
+      "provenance": "partial",
+      "rejected": [
+        {
+          "form": "Emplumar",
+          "reason": "a verb where the English has a noun, and it reads as covering with feathers"
+        }
+      ],
+      "decision_refs": [],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Decision entry pending: draft scratch/20261019-review/entries/decisions-names.md."
+      ]
     }
   ]
 }
