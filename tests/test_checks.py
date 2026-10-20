@@ -272,6 +272,23 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(checks.metrics('cell-stubs', '{"missing": 0, "orphan": 1}', ''),
                          ({'missing': 0, 'orphan': 1}, False))
 
+    def test_digest_runs_when_a_log_or_the_digest_is_staged(self) -> None:
+        empty: checks.BlobReader = lambda side, name: b'[]'
+        for path in ('DECISIONS.md', 'TOOLING.md', 'DIGEST.md'):
+            self.assertTrue(checks.affects_structure('digest', [path], empty), path)
+        for path in ('STATUS.md', 'README.md', 'src/core/13_MiscItem.json'):
+            self.assertFalse(checks.affects_structure('digest', [path], empty), path)
+
+    def test_digest_metric_gates_missing_and_unknown(self) -> None:
+        self.assertEqual(checks.metrics('digest', '{"missing": 0, "unknown": 0}', ''),
+                         ({'missing': 0, 'unknown': 0}, True))
+        self.assertFalse(checks.metrics('digest', '{"missing": 1, "unknown": 0}', '')[1])
+        self.assertFalse(checks.metrics('digest', '{"missing": 0, "unknown": 2}', '')[1])
+
+    def test_digest_inputs_are_in_the_receipt_basis(self) -> None:
+        (self.root / 'DIGEST.md').write_text('- (D1)\n')
+        self.assertIn('DIGEST.md', checks.basis(self.root))
+
     def test_cell_stubs_is_a_structural_gate(self) -> None:
         self.assertIn('cell-stubs', checks.STRUCTURAL_CHECKS)
         self.assertEqual(checks.COMMANDS['cell-stubs'], ['just', '_cell-stubs', '--json'])

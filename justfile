@@ -248,6 +248,15 @@ dupes: align
 _dupes:
     python3 scripts/dupes.py check
 
+# Every DECISIONS.md and TOOLING.md entry is cited in DIGEST.md (D<N>, T<N>),
+# and every cite names a real entry. Must report 0 missing, 0 unknown.
+digest:
+    just _digest
+
+[positional-arguments]
+_digest *args:
+    python3 scripts/digest_check.py "$@"
+
 clean:
     rm -rf "{{tmp}}" out
 

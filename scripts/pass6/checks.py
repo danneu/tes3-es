@@ -76,11 +76,15 @@ COMMANDS: dict[str, list[str]] = {
     'twins': ['python3', 'scripts/twin_drift.py', 'tmp/aligned.tsv',
               'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
               'src/Espanol - Bloodmoon'],
+    # Every DECISIONS and TOOLING entry is cited in DIGEST.md, and every
+    # cite names a real entry (scripts/digest_check.py).
+    'digest': ['just', '_digest', '--json'],
 }
 
 STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts', 'cell-stubs',
-                                       'linkmap', 'linkmap-learnable')
+                                       'linkmap', 'linkmap-learnable', 'digest')
 LINKMAP_CHECKS: tuple[str, ...] = ('linkmap', 'linkmap-learnable')
+DIGEST_INPUTS: tuple[str, ...] = ('DECISIONS.md', 'TOOLING.md', 'DIGEST.md')
 DIALOGUE_PATH = re.compile(r'^src/[^/]+/\d+_Dialogue/.*\.json$')
 SCRIPT_PATH = re.compile(r'^src/[^/]+/\d+_Script\.json$')
 SRC_TYPE_PATH = re.compile(r'^src/[^/]+/\d+_[^/]+\.json$')
@@ -165,6 +169,8 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bo
             return True
         if check == 'cell-stubs' and (CELL_PATH.match(path) or HEADER_PATH.match(path)):
             return True
+        if check == 'digest' and path in DIGEST_INPUTS:
+            return True
         if path.startswith('terms/') and path.endswith('/collection.json'):
             before = source_shape(read_blob('head', path))
             after = source_shape(read_blob('index', path))
@@ -201,7 +207,7 @@ def basis(root: Path) -> dict[str, str]:
     for directory, pattern in [('src', '*.json'), ('terms', '*.json'),
                                ('scripts', '*.py'), ('scripts', '*.sh')]:
         paths.update((root / directory).rglob(pattern))
-    for pattern in ('*.txt', '*.tsv', 'flake.*', 'justfile'):
+    for pattern in ('*.txt', '*.tsv', 'flake.*', 'justfile', *DIGEST_INPUTS):
         paths.update(root.glob(pattern))
     # The hyperlink manifest and its code: linkmap is the link gate
     # (TOOLING 323), so a links.tsv edit must make a saved receipt stale.
@@ -358,6 +364,12 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         counts = {key: report[key] for key in ('missing', 'orphan')}
         if not all(isinstance(value, int) for value in counts.values()):
             raise ValueError('invalid cell-stubs counts')
+        return counts, not any(counts.values())
+    if name == 'digest':
+        report = json.loads(stdout)
+        counts = {key: report[key] for key in ('missing', 'unknown')}
+        if not all(isinstance(value, int) for value in counts.values()):
+            raise ValueError('invalid digest counts')
         return counts, not any(counts.values())
     if name in ('align', 'build'):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.
