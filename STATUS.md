@@ -163,11 +163,6 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **In-game check of the project font** (TOOLING 374; owner). With a zip
-  built after A274, paste the new block (its last line is
-  `fallback=Fonts_Font_0,TES3ES_Cards`) and check that "¿", "¡", "Ñ" and
-  "Á" display, and that a Divayth key shows "637ª": in the console,
-  `player->additem key_divayth00 1`, then read its name in the inventory.
 - **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
   lines that gender the player: a female DialogueInfo with the PcSex filter
   right before each masculine line, a pair list, and a lint so one half of a
@@ -306,8 +301,10 @@ earlier owner call go to the owner.
 - 2026-10-20, "¿" and "¡" do not show in game (TOOLING 374): the release
   makes the project's own TrueType font, TES3ES Cards (OpenMW's
   MysticCards renamed, with "ª" and "º" added), the default font, and
-  `just glyphs` gates every character of the text against it. Pending the
-  owner's in-game check of "ª" and "º" above.
+  `just glyphs` gates every character of the text against it. The owner
+  checked 0.0.3 in game: `key_divayth00` reads "637ª llave de Divayth".
+  With OpenMW's MysticCards, before the copy, "¿Puedo ayudarte en algo?",
+  "¡SEÑOR!" and "¡Solo Él…!" showed; the name keeps TES3ES Cards.
 - 2026-10-20, the in-game install test of 0.0.2 (TOOLING 366, 367, 370):
   the owner installed the rebuilt zip with the paste block on OpenMW for
   macOS, and it works. The zip was rebuilt after A273, so it holds every
