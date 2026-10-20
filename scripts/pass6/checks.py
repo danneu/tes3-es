@@ -157,8 +157,11 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bo
                                         or DIALOGUE_PATH.match(path)
                                         or SCRIPT_PATH.match(path)):
             return True
-        if check == 'esm-reverts' and SRC_TYPE_PATH.match(path) \
-                and not DIALOGUE_PATH.match(path):
+        # Every non-text value is compared with the masters (TOOLING 212 as
+        # amended): records, cells, the keep file, and dialogue whose shape
+        # outside the text changed.
+        if check == 'esm-reverts' and (path == 'esm-drift-keep.tsv' or CELL_PATH.match(path)
+                                       or (SRC_TYPE_PATH.match(path) and not DIALOGUE_PATH.match(path))):
             return True
         if check == 'cell-stubs' and (CELL_PATH.match(path) or HEADER_PATH.match(path)):
             return True
@@ -167,9 +170,10 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bo
             after = source_shape(read_blob('index', path))
             if before is None or after is None or before != after:
                 return True
-        if check in ('topics', 'dupes') and DIALOGUE_PATH.match(path):
-            before = dialogue_shape(read_blob('head', path), check)
-            after = dialogue_shape(read_blob('index', path), check)
+        if check in ('topics', 'dupes', 'esm-reverts') and DIALOGUE_PATH.match(path):
+            shape = 'topics' if check == 'esm-reverts' else check
+            before = dialogue_shape(read_blob('head', path), shape)
+            after = dialogue_shape(read_blob('index', path), shape)
             if before is None or after is None or before != after:
                 return True
     return False
@@ -345,10 +349,10 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                 stale == 0)
     if name == 'esm-reverts':
         report = json.loads(stdout)
-        reverts = report['reverts']
-        if not isinstance(reverts, int):
-            raise ValueError('invalid esm-reverts count')
-        return {'reverts': reverts}, reverts == 0
+        counts = {key: report[key] for key in ('reverts', 'drift', 'stale')}
+        if not all(isinstance(value, int) for value in counts.values()):
+            raise ValueError('invalid esm-reverts counts')
+        return counts, counts['drift'] == 0 and counts['stale'] == 0
     if name == 'cell-stubs':
         report = json.loads(stdout)
         counts = {key: report[key] for key in ('missing', 'orphan')}

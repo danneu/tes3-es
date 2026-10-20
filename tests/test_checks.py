@@ -232,8 +232,15 @@ class ChecksTests(unittest.TestCase):
                 self.assertFalse(other.exists())
 
     def test_esm_reverts_metric_parses_json_receipt(self) -> None:
-        self.assertEqual(checks.metrics('esm-reverts', '{"reverts": 0}', ''), ({'reverts': 0}, True))
-        self.assertEqual(checks.metrics('esm-reverts', '{"reverts": 3}', ''), ({'reverts': 3}, False))
+        clean = {'reverts': 0, 'drift': 0, 'stale': 0}
+        self.assertEqual(checks.metrics('esm-reverts', json.dumps(clean), ''), (clean, True))
+        for bad in ({'reverts': 0, 'drift': 2, 'stale': 0}, {'reverts': 0, 'drift': 0, 'stale': 1}):
+            self.assertEqual(checks.metrics('esm-reverts', json.dumps(bad), ''), (bad, False))
+
+    def test_esm_reverts_runs_for_staged_cell_file(self) -> None:
+        empty: checks.BlobReader = lambda side, name: b'[]'
+        for path in ('src/core/30_Cell/0001_Hall.json', 'esm-drift-keep.tsv'):
+            self.assertTrue(checks.affects_structure('esm-reverts', [path], empty), path)
 
     def test_esm_reverts_skipped_for_dialogue_only_staged_set(self) -> None:
         path = 'src/core/31_Dialogue/0001_topic.json'
@@ -334,11 +341,12 @@ class ChecksTests(unittest.TestCase):
 
         self.assertFalse(checks.affects_structure('topics', [path], changed(speaking)))
         self.assertTrue(checks.affects_structure('dupes', [path], changed(speaking)))
-        # esm-reverts never inspects DialogueInfo (SKIP_TYPES); only topics
-        # and dupes read dialogue shape, so only they must fail safe here.
-        for name in ('topics', 'dupes'):
+        # esm-reverts compares an info's non-text fields with the masters
+        # (TOOLING 212 as amended): a speaker change runs it, a text change
+        # does not.
+        for name in ('topics', 'dupes', 'esm-reverts'):
             self.assertTrue(checks.affects_structure(name, [path], changed(filtered)))
-        self.assertFalse(checks.affects_structure('esm-reverts', [path], changed(filtered)))
+        self.assertFalse(checks.affects_structure('esm-reverts', [path], changed(speaking)))
 
     def test_registry_checker_and_source_changes_force_their_checks(self) -> None:
         empty: checks.BlobReader = lambda side, path: b'{}'

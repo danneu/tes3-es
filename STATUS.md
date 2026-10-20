@@ -42,6 +42,7 @@ Older rows (every run before A200) are in docs/run-log-archive.md; nothing there
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A223 | Drift phase 2, commit 7 (second half), plan 4.1: scripts/check_esm_reverts.py compares every non-text value with the masters (records any master defines, cells and clones, path grids, DialogueInfo fields, info order, unpaired infos, journal indexes written). `--json` {"reverts", "drift", "stale"}; 0/0/0 now, 855 drift on the tree before A211. The structural exceptions of DECISIONS 348(3) need no row; esm-drift-keep.tsv holds the two journal slips the owner kept ('compasión' 613064632292223605, 'falso encarnado' 98417052332465). checks.py reads the new receipt and, in --staged mode, also runs it for Cell files, the keep file and dialogue whose non-text shape changed; keeps.py lists the keep file. tests/test_check_esm_reverts.py (27) and 1 more in test_checks.py; 603 tests. Draft entry scratch/20261019-eval/drift/entries/tooling-esm-reverts-drift.md. | 0 | 0 | 0 | 0 | this commit |
 | A222 | 'Botas del apóstol': each re-created info once in every install (orchestrator's call). Bloodmoon.esm re-saves Tribunal.esm's infos under the same ids, and neither expansion masters the other. The Bloodmoon plugin's copies 931617458253864008 and 484428438144599013 take the Tribunal plugin's ids 2453316687458629356 and 9517257952310121711, so they override in a full install. prev_id/next_id in both plugins name the Spanish topic's ids in the English order (1972225609398918055, 29065245643252516221, 14011281241423210826); the Tribunal copies had come first (empty prev_id). The other three Bloodmoon re-saves have no Bloodmoon-plugin copy; the Morrowind plugin carries them under their own ids. Checked by scratch/20261019-eval/drift/phase2/installs.py, which replays the topic for Tribunal only (20 infos), Bloodmoon only (11) and both (20): same order as English, each once. linkmap/links.tsv drops the 7 rows of the old Bloodmoon id 484428438144599013 (the Tribunal id carries the same links). | 4 | 0 | 4 | 0 | this commit |
 | A221 | Prophecy verse titles in sentence case and in quotes, owner call 2026-10-19 (amends DECISIONS 347(7)), by hand through scratch/20261019-eval/drift/phase2/titles.py: "El extraño", "Las siete maldiciones" (and "Las siete maldiciones del Sharmat", the same prophecy), "La profecía perdida". 9 lines and journal entries lose the capitals (A2_4 journal 210245154569010987 and 253481798128665567, 'Las Siete Maldiciones' ×2, 'profecías perdidas' ×3, 'siete maldiciones', A2_1 2590938892420412739); 5 unquoted title uses gain quotes ('Herramientas de Kagrenac', 'profecías Nerevarine', 'pasar la prueba', 'Primera prueba', Sharn's notes). "las Siete Visiones" keeps its capitals (264(2)); book headings that are the verse stay unquoted. None of the 14 records is voiced or keep-listed. The `Siete Maldiciones` row leaves tables/proper-nouns.tsv. Not done, for the orchestrator: the topic ids "La Profecía Perdida", "Las Siete Maldiciones", "el Extraño" (a case-only rename). Draft entry scratch/20261019-eval/drift/entries/decisions-prophecy-titles.md. | 14 | 0 | 14 | 0 | this commit |
 | A220 | 'Tumbas de Skaalara' removed by owner call 2026-10-19 (vanilla parity, DECISIONS 348(3); amends 185(3)): the upstream Spanish-only topic and its one Korst Wind-Eye info 1287921638283156835 are gone, with their topics.tsv, coverage-keep.tsv and links.tsv rows. No AddTopic or test named it. The directions stay in journal BM_Ceremony1 index 20; other mentions of the place are unchanged. Draft entry scratch/20261019-eval/drift/entries/decisions-skaalara-removed.md. | 1 | 0 | 1 | 0 | this commit |
@@ -149,23 +150,9 @@ the editor calls below. Still open:
 - Voice clips: `just voice-stale` lists 7 clips (the 6 from earlier
   passes and n/m/Hlo_NM019.mp3 since A202), to regenerate together when
   the owner next runs voice.
-- Drift phase 2 (A211-A219), what blocks the extended esm-reverts check
-  (written and tested in scratch/20261019-eval/drift/phase2/check_drift.py;
-  `--json` reports 5, or 4 with the drafted compasión keep row):
-  1. 'Tumbas de Skaalara' (DECISIONS 185(3)): an upstream Spanish-only
-     topic with one Korst Wind-Eye info (1287921638283156835). It has no
-     English counterpart and fits none of 348(3)'s exceptions, and removing
-     it removes Spanish text.
-  2. 'botas del apóstol': the Tribunal plugin (2453316687458629356,
-     9517257952310121711) and the Bloodmoon plugin (931617458253864008,
-     484428438144599013) re-created the same two Bloodmoon.esm infos under
-     different ids, so a full install has both copies.
-  3. 'falso encarnado' 98417052332465 writes TT_FalseIncarnate 55, which
-     exists ("I showed Elvil Vidron the Moon-and-Star ring"); Morrowind.esm
-     writes TT_Compassion 55, which does not. Recommended: keep, as
-     'compasión' (draft scratch/20261019-eval/drift/entries/decisions-journal-slips.md).
-  4. The ten journal flags that 202/208 kept are read as 348(3)'s
-     "journal flags" and left alone.
+- Topic ids that keep a verse title's capitals (A221): "La Profecía
+  Perdida", "Las Siete Maldiciones", "el Extraño". A case-only rename,
+  which rename_topic.py does not handle safely; with "Durmientes" (347).
 
 Editor calls made while the owner was away (to 2026-10-16), open to veto
 (each reversible with a new entry):

@@ -17,6 +17,7 @@ The exception files, their columns and the column a `*` may stand in:
     twins-sex-words.tsv       masculine, feminine, note
     cell-refs-keep.tsv        record, value, note
     cell-parity-keep.tsv      kind, value, note
+    esm-drift-keep.tsv        type, id, field, note       (`*` field)
 
 Each checker names its own columns in its `keeps.read` call, which is the
 authority; other TSV files of the tree (ratchet.tsv, read by
