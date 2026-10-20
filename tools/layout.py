@@ -73,6 +73,7 @@ PARTS: dict[str, Part] = {
     'ratchet': Part('keep/ratchet.tsv'),
     'variety-keep': Part('keep/variety-keep.txt'),
     'spell-nofix': Part('keep/spell-nofix.txt'),
+    'spell-skip': Part('keep/spell-skip.txt'),
     'spell-allow': Part('keep/spell-allow.txt', INHERITED),
     'variety-lexicon': Part('keep/variety-lexicon.tsv', INHERITED),
     'twins-sex-words': Part('keep/twins-sex-words.tsv', INHERITED),

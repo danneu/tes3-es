@@ -600,7 +600,7 @@ each.
   layout module's convention, the docs that cite the moved paths, and
   the dev `openmw.cfg` lines in README. Force a re-align; new receipt;
   PO7.
-- [ ] C6. Split `spell-allow.txt` (D10): the `id:` rows go to an own
+- [x] C6. Split `spell-allow.txt` (D10): the `id:` rows go to an own
   keep file, the words stay core's inherited list; `spell.py` reads
   both.
 - [ ] C7. Docs and scratch. `git mv` DECISIONS, TOOLING, DIGEST,
@@ -735,3 +735,9 @@ each.
   `linkmap/README.md` and `linkmap/ORCHESTRATOR-todo.md` stay where they
   are until C7. DIGEST.md gets path-only edits for the moved paths and the
   three `scripts/` cites from C2 (orchestrator's go for this task).
+- C6. The `id:` rows go to `keep/spell-skip.txt` (part `spell-skip`, own),
+  written `Type:id  # reason` like `spell-nofix.txt`. `spell.parse_allow`
+  refuses an `id:` row instead of reading it, so a record skip can no
+  longer ride an inherited word list into another layer. `spell` and
+  `spell_batch` default their record lists to the layer's misspellings and
+  skips (`spell.record_lists`). `just spell` still reports 0.

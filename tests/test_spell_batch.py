@@ -60,14 +60,20 @@ class SpellBatchTests(unittest.TestCase):
             sb.inspect(self.allow, self.skip, [self.batch])
         dictionary.assert_called_once_with(['ambito', 'hola', 'mundo'], strict=True)
 
-    def test_nofix_and_allowance_id_exclusions(self) -> None:
-        (self.root / 'spell-allow.txt').write_text('id:DialogueInfo:1\n', encoding='utf-8')
+    def test_every_record_list_excludes_its_records(self) -> None:
+        skips = self.root / 'spell-skip.txt'
+        skips.write_text('DialogueInfo:1 # test record\n', encoding='utf-8')
         (self.root / 'spell-nofix.txt').write_text('DialogueInfo:2 # deliberate\n', encoding='utf-8')
         self.write([self.item(), self.item(identifier='2'), self.item(identifier='3', text='hola')])
         with patch.object(sb.spell, 'hunspell', return_value={}) as dictionary:
-            report = sb.inspect(self.allow, self.skip, [self.batch])
+            report = sb.inspect(self.allow, [*self.skip, skips], [self.batch])
         dictionary.assert_called_once_with(['hola'], strict=True)
         self.assertEqual(len(report['skipped']), 2)
+
+    def test_a_record_row_in_a_word_list_is_refused(self) -> None:
+        (self.root / 'spell-allow.txt').write_text('id:DialogueInfo:1\n', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'record row in a word list'):
+            sb.inspect(self.allow, self.skip, [self.batch])
 
     def test_rejects_duplicate_identity_across_files(self) -> None:
         second = self.root / 'second.json'

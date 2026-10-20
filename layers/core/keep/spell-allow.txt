@@ -6,7 +6,7 @@
 # !!! them silently breaks every bound-weapon and summoned-atronach spell in
 # (ROADMAP pass 2, inventory batch 1). None of these is translation debt.
 # Abbreviations
-# accent-sensitive. `id:Type:id` skips a whole record.
+# accent-sensitive. Records exempt from spellcheck are in spell-skip.txt.
 # already knows; hunspell es_ES generates only some clitic combinations.
 # DECISIONS 47). Every one is a regular clitic form of a verb the dictionary
 # Deliberately English, moved out of the untranslated section 2026-09-03
@@ -3298,13 +3298,6 @@ Ibarnadad	# English masters, 4x
 Ibasour	# English masters, 1x
 Ibishammus	# English masters, 1x
 Ichidag	# English masters, 7x
-id:Activator:Test_Stats	# editor test object
-id:GameSetting:sMagicCreature01ID	# value is a creature id the engine looks up, never shown
-id:GameSetting:sMagicCreature02ID	# value is a creature id the engine looks up, never shown
-id:GameSetting:sMagicCreature03ID	# value is a creature id the engine looks up, never shown
-id:Npc:BM_snowarmortest	# editor test NPC "Snow Bear armor test guy", never player-visible
-id:Npc:BM_snowarmortest_2	# editor test NPC "Snow Bear armor test guy", never player-visible
-id:Script:SoundTest	# developer sound test script
 Idan	# English masters, 1x
 Idantus	# English masters, 1x
 Iddan	# English masters, 1x

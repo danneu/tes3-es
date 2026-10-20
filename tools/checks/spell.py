@@ -7,7 +7,10 @@ Usage:
 
 The defaults come from the layer (tools/layout.py): its own plugin
 directories and ini text, its ancestry's word lists (the list is inherited,
-plan/261020-0900/D4) and its own list of deliberate misspellings.
+plan/261020-0900/D4), and its own two record lists: the deliberate
+misspellings and the records exempt from spellcheck (D10). A record list is
+the layer's own because it names the layer's records; a word list is shared
+down the ancestry, so it holds words only.
 
 Checks every translatable field align.py knows about, plus Cell names,
 Topic/Greeting/Persuasion dialogue ids (the topic name shown to the player),
@@ -30,8 +33,9 @@ accent case bought little -- the report is read by someone who can spell --
 so this asks the dictionary the one question it answers cheaply.
 
 A word list (`--allow`) holds accepted words one per line (`# reason` after
-the word), matched case-insensitively but accent-sensitively. `--skip` names a
-file of `Type:id` records to leave unchecked. Skipped without checking: tokens
+the word), matched case-insensitively but accent-sensitively; a record row
+(`id:...`, the old form) there is an error. `--skip` names a file of
+`Type:id` records to leave unchecked. Skipped without checking: tokens
 with no lowercase letter (acronyms, roman numerals), `%Placeholders`, HTML
 tags, and anything with a digit.
 
@@ -42,12 +46,13 @@ provided by `nix develop`.
 import collections
 import itertools
 import json
-import os
+from pathlib import Path
 import re
 import subprocess
 import sys
 import unicodedata
 
+from tools.layout import Tree
 from tools.tree import align  # noqa: E402
 
 TAG_RE = re.compile(r"<[^>]*>")
@@ -65,7 +70,6 @@ STRING_RE = re.compile(r'"([^"]*)"')
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 APOSTROPHE_RE = re.compile(r"['’]")
 TOPIC_TYPES = {"Topic", "Greeting", "Persuasion"}
-SKIP_IDS = set()  # filled from allow.txt lines starting with "id:"
 
 
 def fold(s):
@@ -151,26 +155,33 @@ def tokens(text):
         yield tok
 
 
-def parse_allow(text: str) -> tuple[set[str], set[str]]:
-    """Parse allowance bytes already captured by a caller's snapshot."""
+def parse_allow(text: str) -> set[str]:
+    """The folded words of a word list, from bytes a caller already holds.
+
+    A record row (`id:Type:id`) is refused: a word list is inherited down the
+    ancestry, so a record skip there would reach records of other layers
+    (plan/261020-0900/D10). Skips go in the layer's own record list."""
     words: set[str] = set()
-    ids: set[str] = set()
     for line in text.splitlines():
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
         if line.startswith("id:"):
-            ids.add(line[3:].strip().lower())
-        else:
-            words.add(fold(line))
-    return words, ids
+            raise ValueError(f"record row in a word list: {line}; "
+                             "list the record in the layer's spell-skip list")
+        words.add(fold(line))
+    return words
 
 
-def read_allow(path: str) -> tuple[set[str], set[str]]:
-    if not os.path.exists(path):
-        return set(), set()
-    with open(path, encoding="utf-8") as f:
-        return parse_allow(f.read())
+def parse_skip(text: str) -> set[str]:
+    """The lower-cased `Type:id` keys of a record list."""
+    return {line.split("#", 1)[0].strip().lower() for line in text.splitlines()} - {""}
+
+
+def record_lists(layout: Tree, layer: str) -> list[Path]:
+    """The layer's own record lists that exist: misspellings, then skips."""
+    return [layout.path(layer, part) for part in ("spell-nofix", "spell-skip")
+            if layout.has(layer, part)]
 
 
 # A word the dictionary must reject and one it must accept, sent with every
@@ -263,7 +274,7 @@ def main(argv: list[str]) -> None:
                         help="accepted words; repeatable (default: the layer's word lists)")
     parser.add_argument("--skip", action="append", metavar="FILE",
                         help="records to leave unchecked; repeatable "
-                             "(default: the layer's deliberate misspellings)")
+                             "(default: the layer's misspellings and skips)")
     args = parser.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
@@ -271,17 +282,16 @@ def main(argv: list[str]) -> None:
     src_dirs = args.src_dirs or [str(d) for d in layout.plugin_dirs(layer)] + (
         [str(layout.path(layer, "ini"))] if layout.has(layer, "ini") else [])
     allow_paths = args.allow or [str(p) for p in layout.chain(layer, "spell-allow")]
-    skip_files = args.skip if args.skip is not None else (
-        [str(layout.path(layer, "spell-nofix"))] if layout.has(layer, "spell-nofix") else [])
+    skip_files = args.skip if args.skip is not None else [
+        str(p) for p in record_lists(layout, layer)]
     allow: set[str] = set()
     skip_ids: set[str] = set()
     for allow_path in allow_paths:
-        words, ids = read_allow(allow_path)
-        allow |= words
-        skip_ids |= ids
+        with open(allow_path, encoding="utf-8") as f:
+            allow |= parse_allow(f.read())
     for path in skip_files:
         with open(path, encoding="utf-8") as f:
-            skip_ids |= {line.split("#", 1)[0].strip().lower() for line in f} - {""}
+            skip_ids |= parse_skip(f.read())
 
     counts = collections.Counter()
     examples = collections.defaultdict(list)

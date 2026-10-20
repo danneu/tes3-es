@@ -1,0 +1,11 @@
+# Records `just spell` leaves unchecked: developer and test records no player
+# sees, and settings whose value is an engine id. One `Type:id` per line with
+# the reason after `#`. Moved out of spell-allow.txt (plan/261020-0900/D10):
+# a word list is shared down the layers, a record list is the layer's own.
+Activator:Test_Stats	# editor test object
+GameSetting:sMagicCreature01ID	# value is a creature id the engine looks up, never shown
+GameSetting:sMagicCreature02ID	# value is a creature id the engine looks up, never shown
+GameSetting:sMagicCreature03ID	# value is a creature id the engine looks up, never shown
+Npc:BM_snowarmortest	# editor test NPC "Snow Bear armor test guy", never player-visible
+Npc:BM_snowarmortest_2	# editor test NPC "Snow Bear armor test guy", never player-visible
+Script:SoundTest	# developer sound test script

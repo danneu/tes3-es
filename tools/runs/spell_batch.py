@@ -54,12 +54,9 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
     allow: set[str] = set()
     skip: set[str] = set()
     for path in allow_rules:
-        words, ids = spell.parse_allow(snapshots[path].decode('utf-8'))
-        allow |= words
-        skip |= ids
+        allow |= spell.parse_allow(snapshots[path].decode('utf-8'))
     for path in skip_rules:
-        skip |= {line.split('#', 1)[0].strip().lower()
-                 for line in snapshots[path].decode('utf-8').splitlines()} - {''}
+        skip |= spell.parse_skip(snapshots[path].decode('utf-8'))
     counts: Counter[str] = Counter()
     locations: dict[str, dict[tuple[str, ...], JsonObject]] = {}
     seen: set[tuple[str, ...]] = set()
@@ -110,15 +107,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--allow', action='append', type=Path,
                         help="a word list; repeatable (default: the layer's)")
     parser.add_argument('--skip', action='append', type=Path,
-                        help="a list of deliberate misspellings; repeatable (default: the layer's)")
+                        help="a record list; repeatable (default: the layer's misspellings and skips)")
     parser.add_argument('batches', nargs='+', type=Path)
     args = parser.parse_args(argv)
     try:
         layout = tree()
         layer = layout.layer(args.layer).id
         allow = args.allow or layout.chain(layer, 'spell-allow')
-        skip = args.skip if args.skip is not None else (
-            [layout.path(layer, 'spell-nofix')] if layout.has(layer, 'spell-nofix') else [])
+        skip = args.skip if args.skip is not None else spell.record_lists(layout, layer)
         report: JsonObject = inspect(allow, skip, args.batches)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f'spell-batch: {exc}', file=sys.stderr)
