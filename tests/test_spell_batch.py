@@ -13,8 +13,8 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import spell_batch as sb
+from tools.repo import ROOT
+from tools.runs import spell_batch as sb
 
 
 class SpellBatchTests(unittest.TestCase):
@@ -141,8 +141,8 @@ class SpellBatchTests(unittest.TestCase):
         before: dict[str, bytes] = {str(p.relative_to(self.root)): p.read_bytes()
                                   for p in self.root.rglob('*') if p.is_file()}
         environment: dict[str, str] = dict(os.environ, PATH=str(self.root) + os.pathsep + os.environ['PATH'])
-        result = subprocess.run([sys.executable, '-B', str(Path(sb.__file__)), '--root',
-                                 str(self.root), str(batch)], env=environment,
+        result = subprocess.run([sys.executable, '-B', '-m', 'tools.runs.spell_batch', '--root',
+                                 str(self.root), str(batch)], env=environment, cwd=ROOT,
                                 text=True, capture_output=True, check=False)
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertEqual(json.loads(result.stdout)['occurrences'], 2)

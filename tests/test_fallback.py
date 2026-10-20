@@ -2,8 +2,7 @@
 
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import fallback
+from tools.build import fallback
 
 
 def full_ini(**overrides: str) -> dict[tuple[str, str], str]:

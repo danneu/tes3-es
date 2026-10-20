@@ -8,9 +8,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import batch
-import ctx
+from tools.edit import batch
+from tools.edit import ctx
 
 
 class BatchIdentityTests(unittest.TestCase):

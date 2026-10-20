@@ -13,11 +13,10 @@ from typing import Any, TextIO
 import unittest
 from unittest.mock import patch
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import align
-import aligned
-import atomic
-import ctx
+from tools.tree import align
+from tools.tree import aligned
+from tools.tree import atomic
+from tools.edit import ctx
 
 
 class AtomicAlignmentTests(unittest.TestCase):

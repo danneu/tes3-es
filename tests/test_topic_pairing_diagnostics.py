@@ -2,8 +2,7 @@
 from typing import Any
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import align
+from tools.tree import align
 
 
 def topic(name: str, signatures: list[str], prefix: str = '') -> align.Topic:

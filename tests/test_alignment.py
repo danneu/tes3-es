@@ -8,10 +8,10 @@ import sys
 import tempfile
 from typing import Any
 import unittest
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
+from tools.repo import ROOT
 
 
-ALIGN = ROOT / "tools" / "align.py"
+ALIGN = "tools.tree.align"
 
 
 class AlignmentTests(unittest.TestCase):
@@ -52,8 +52,8 @@ class AlignmentTests(unittest.TestCase):
                          "--es", str(self.root / self.layers[0]["es"][0])]
         else:
             arguments = ["--layers", str(self.manifest)]
-        result = subprocess.run([sys.executable, str(ALIGN), str(self.output), *arguments],
-                                capture_output=True, text=True)
+        result = subprocess.run([sys.executable, "-m", ALIGN, str(self.output), *arguments],
+                                cwd=ROOT, capture_output=True, text=True)
         self.assertEqual({path: path.read_bytes() for path in self.sources}, before)
         return result
 

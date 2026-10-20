@@ -6,8 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import keeps  # noqa: E402
+from tools.tree import keeps  # noqa: E402
 
 COLUMNS = ('side', 'id', 'field', 'note')
 HEADER = '# ' + '\t'.join(COLUMNS) + '\n'

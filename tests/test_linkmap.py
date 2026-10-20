@@ -1,4 +1,4 @@
-"""Behavioral tests for tools/linkmap.py on small fixture trees.
+"""Behavioral tests for tools/links/linkmap.py on small fixture trees.
 
 Each test builds a tiny English master, a Spanish plugin directory and an
 aligned table, then drives the public commands (seed, check, learnable)
@@ -14,10 +14,9 @@ import tempfile
 import unittest
 from collections.abc import Callable, Sequence
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import linkmap as L  # noqa: E402
-import topic_collisions  # noqa: E402
-import topic_graph  # noqa: E402
+from tools.links import linkmap as L  # noqa: E402
+from tools.links import topic_collisions  # noqa: E402
+from tools.links import topic_graph  # noqa: E402
 
 Record = dict[str, object]
 

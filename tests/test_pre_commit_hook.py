@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
+from tools.repo import ROOT
 
 HOOK = ROOT / '.githooks' / 'pre-commit'
 MARKER = 'stub checks ran'
@@ -39,9 +39,11 @@ class PreCommitHook(unittest.TestCase):
         git(self.repo, 'init', '-q')
         git(self.repo, 'config', 'user.email', 'test@example.invalid')
         git(self.repo, 'config', 'user.name', 'test')
-        # The hook runs `python3 tools/pass6/checks.py --staged` at the root.
-        stub = self.repo / 'tools' / 'pass6' / 'checks.py'
+        # The hook runs `python3 -m tools.checks.runner --staged` at the root.
+        stub = self.repo / 'tools' / 'checks' / 'runner.py'
         stub.parent.mkdir(parents=True)
+        for package in ('tools', 'tools/checks'):
+            (self.repo / package / '__init__.py').write_text('', encoding='utf-8')
         stub.write_text(f'print("{MARKER}")\n', encoding='utf-8')
         (self.repo / 'README.md').write_text('x\n', encoding='utf-8')
         git(self.repo, 'add', 'README.md')

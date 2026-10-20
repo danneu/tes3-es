@@ -6,8 +6,7 @@ import tempfile
 import unicodedata
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import split
+from tools.tree import split
 
 
 class SafeNameTests(unittest.TestCase):

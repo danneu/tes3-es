@@ -2,8 +2,7 @@
 import unittest
 from typing import Any
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import check_cell_stubs as stubs  # noqa: E402
+from tools.checks import check_cell_stubs as stubs  # noqa: E402
 
 Record = dict[str, Any]
 

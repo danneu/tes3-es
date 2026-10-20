@@ -1,0 +1,756 @@
+#!/usr/bin/env python3
+"""Report every non-text value in src/ that differs from the GOG masters.
+
+DECISIONS 348(3): the plugins carry only the translation. Every non-text
+value equals the last master that defines it (Morrowind.esm, Tribunal.esm,
+Bloodmoon.esm load in that order and every ESP loads after them), except
+what translating requires: renamed topics and cells with their DELETED
+stubs, speaker-sex splits, and journal flags. Those three are structural
+excuses below; anything else needs a row in esm-drift-keep.tsv citing its
+DECISIONS entry. A finding that equals an earlier master's value is also
+counted as a "revert", the class DECISIONS 200 first gated (TOOLING 212).
+
+What is compared:
+  records    every record a master defines, ids case-folded; text paths
+             (name, description, text, rank_names, String GameSettings
+             other than `*ID`) are skipped; Script logic is compared with
+             comments dropped and literals masked, bytecode ignored
+             (200(4)); a travel or AI cell must be the master's cell or its
+             Spanish clone; mesh and icon paths fold case and slashes; a
+             record no master defines is a finding;
+  cells      a reference naming a vanilla RefNum against that reference; a
+             renamed interior's clone (every plugin's record of the Spanish
+             name) against the English cell's merged references, by object
+             and position; cell data against the last master (an
+             interior's data.grid is not read by the engine); a clone's
+             path grid against the English cell's;
+  dialogue   each info against the master info of the same id (or the one
+             cell_parity.refit_keys pairs a re-created info with): speakers,
+             data, sound path, filters other than Cell/NotCell, script logic
+             (the arguments of ShowMap, AddTopic and Choice are text), and
+             quest_state on Topic infos; the merged order of each topic
+             against the English order; an info with no English partner
+             that is not a Female copy; a Journal index a script writes
+             that no journal defines.
+
+Usage: python3 -m tools.checks.check_esm_reverts [--json] [--en DIR] [--keep FILE] [src-layer ...]
+--json prints {"reverts": N, "drift": M, "stale": K}. Exit status 1 if any
+finding is left or any keep row is stale.
+"""
+from __future__ import annotations
+
+import argparse
+import bisect
+import collections
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass, field
+from typing import Any, Iterable
+
+EN_DIR = "tmp/en"
+MASTERS: list[str] = ["Morrowind", "Tribunal", "Bloodmoon"]
+DEFAULT_ROOTS: list[str] = [
+    "src/Espanol - Morrowind",
+    "src/Espanol - Tribunal",
+    "src/Espanol - Bloodmoon",
+]
+KEEP = "esm-drift-keep.tsv"
+KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
+
+Record = dict[str, Any]
+Key = tuple[str, str]
+RefNum = tuple[str, int]
+
+WORLD = frozenset({"Cell", "PathGrid", "Landscape"})
+DIALOGUE = frozenset({"Dialogue", "DialogueInfo"})
+TEXT_FIELDS = frozenset({"name", "description", "text", "rank_names"})
+PATH_FIELDS = frozenset({"mesh", "icon", "model", "texture", "sound", "sound_path"})
+CELL_FILTERS = frozenset({"Cell", "NotCell"})
+INFO_IDS = ("speaker_id", "speaker_race", "speaker_class", "speaker_faction", "player_faction")
+
+
+@dataclass(frozen=True)
+class Finding:
+    type: str
+    id: str
+    field: str
+    ours: str
+    master: str
+    revert: bool = False
+
+    def line(self) -> str:
+        tag = "revert" if self.revert else "drift"
+        return f"{tag}: {self.type} {self.id}: {self.field}\n  ours   {self.ours}\n  master {self.master}"
+
+
+@dataclass
+class Layer:
+    """One file of the load order: its name, masters and records."""
+    name: str
+    masters: list[str]
+    records: list[Record]
+    paths: list[str] = field(default_factory=list)   # source path per record (plugins)
+
+
+# --- small helpers -------------------------------------------------------
+
+def is_deleted(rec: Record) -> bool:
+    flags = rec.get("flags")
+    return (isinstance(flags, str) and "DELETED" in flags) or bool(rec.get("deleted"))
+
+
+def is_interior(rec: Record) -> bool:
+    return "IS_INTERIOR" in str(rec.get("data", {}).get("flags", ""))
+
+
+def show(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False)[:300]
+
+
+def same(a: Any, b: Any) -> bool:
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(float(a) - float(b)) <= 1e-3 * max(1.0, abs(float(a)), abs(float(b)))
+    if isinstance(a, str) and isinstance(b, str):
+        return a.replace("/", "\\").lower() == b.replace("/", "\\").lower()
+    if isinstance(a, dict) and isinstance(b, dict):
+        keys = {k for k in a if not k.startswith("_")} | {k for k in b if not k.startswith("_")}
+        return all(k in a and k in b and same(a[k], b[k]) for k in keys)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+    return bool(a == b)
+
+
+def walk(path: str, ours: Any, last: Any, skip: frozenset[str], out: list[tuple[str, Any, Any]]) -> None:
+    """Every leaf of ours that differs from last; a list of other length is one leaf."""
+    if path in skip or same(ours, last):
+        return
+    if isinstance(ours, dict) and isinstance(last, dict):
+        for k in sorted({k for k in ours if not k.startswith("_")} | set(last)):
+            walk(f"{path}.{k}", ours.get(k, "<missing>"), last.get(k, "<missing>"), skip, out)
+        return
+    if isinstance(ours, list) and isinstance(last, list) and len(ours) == len(last) \
+            and any(isinstance(x, (dict, list)) for x in ours + last):
+        for x, y in zip(ours, last):
+            walk(f"{path}[]", x, y, skip, out)
+        return
+    out.append((path, ours, last))
+
+
+def lookup(value: Any, path: str) -> Any:
+    """The leaf at `path` (as walk spells it) of value, or a marker."""
+    cur = value
+    for part in [p for p in path.split(".") if p]:
+        if part.endswith("[]"):
+            return "<list>"
+        if not isinstance(cur, dict) or part not in cur:
+            return "<missing>"
+        cur = cur[part]
+    return cur
+
+
+QUOTED = re.compile(r'"[^"\r\n]*"?')
+TEXT_ARG = re.compile(r"^(showmap|addtopic|choice)\b")
+
+
+def norm_line(raw: str) -> str:
+    """The logic of one script line: comment dropped, literals masked, the
+    arguments of ShowMap, AddTopic and Choice (cell names, topic ids,
+    labels: text) masked, case and blanks folded."""
+    line = QUOTED.sub('"S"', raw)
+    if ";" in line:
+        line = line[: line.index(";")]
+    line = " ".join(line.lower().replace(",", " ").split())
+    m = TEXT_ARG.match(line)
+    if m and m.group(1) in ("showmap", "addtopic"):
+        return m.group(1) + " S"
+    if m:
+        nums = [p for p in re.findall(r'"S"|\d+|[^\s"]+', line[len("choice"):]) if p.isdigit()]
+        return "choice " + " ".join(nums)
+    return line
+
+
+def logic(text: str) -> list[str]:
+    return [n for n in (norm_line(r) for r in str(text or "").replace("\r", "").split("\n")) if n]
+
+
+JOURNAL = re.compile(r'^\s*(?:[\w"\-\' ]+->)?\s*(journal|setjournalindex)\s*,?\s*"?([\w\-]+)"?\s*,?\s*(-?\d+)', re.I)
+
+
+def journal_writes(text: str) -> list[tuple[str, int]]:
+    out: list[tuple[str, int]] = []
+    for raw in str(text or "").replace("\r", "").split("\n"):
+        line = raw.split(";", 1)[0]
+        m = JOURNAL.match(line)
+        if m:
+            out.append((m.group(2).lower(), int(m.group(3))))
+    return out
+
+
+# --- records -------------------------------------------------------------
+
+def record_key(rec: Record) -> Key | None:
+    rtype = rec.get("type")
+    if not isinstance(rtype, str) or rtype in ("Header", "TES3") or rtype in WORLD or rtype in DIALOGUE:
+        return None
+    if rtype == "Skill":
+        return (rtype, str(rec.get("skill_id")).lower())
+    if rtype == "MagicEffect":
+        return (rtype, str(rec.get("effect_id")).lower())
+    return (rtype, str(rec.get("id", "")).lower())
+
+
+def record_skip(rec: Record) -> frozenset[str]:
+    skip = {"." + f for f in TEXT_FIELDS}
+    if rec.get("type") == "GameSetting":
+        value = rec.get("value", {})
+        if isinstance(value.get("data"), str) and not str(rec.get("id", "")).endswith("ID"):
+            skip.add(".value.data")
+    if rec.get("type") == "Script":
+        skip |= {".text", ".bytecode", ".header.bytecode_length"}
+    skip |= {".travel_destinations[].cell", ".ai_packages[].cell"}
+    return frozenset(skip)
+
+
+def cell_ok(ours: str, master: str, clone: dict[str, str]) -> bool:
+    a, b = ours.lower(), master.lower()
+    return a == b or clone.get(b) == a
+
+
+def check_records(masters: list[Layer], plugins: list[Layer], clone: dict[str, str]) -> list[Finding]:
+    tables: list[dict[Key, Record]] = []
+    for layer in masters:
+        table: dict[Key, Record] = {}
+        for rec in layer.records:
+            key = record_key(rec)
+            if key is not None and not is_deleted(rec):
+                table[key] = rec
+        tables.append(table)
+    out: list[Finding] = []
+    for layer in plugins:
+        for rec in layer.records:
+            key = record_key(rec)
+            if key is None or is_deleted(rec):
+                continue
+            found = [t[key] for t in tables if key in t]
+            if not found:
+                out.append(Finding(key[0], key[1], "<record>", "defined", "no master defines it"))
+                continue
+            last, earlier = found[-1], found[:-1]
+            leaves: list[tuple[str, Any, Any]] = []
+            walk("", rec, last, record_skip(rec), leaves)
+            for path, ours, theirs in leaves:
+                revert = any(same(ours, lookup(e, path)) for e in earlier)
+                out.append(Finding(key[0], key[1], path, show(ours), show(theirs), revert))
+            if key[0] == "Script" and logic(rec.get("text", "")) != logic(last.get("text", "")):
+                revert = any(logic(rec.get("text", "")) == logic(e.get("text", "")) for e in earlier)
+                out.append(Finding(key[0], key[1], ".text(logic)", "", "", revert))
+            for listname in ("travel_destinations", "ai_packages"):
+                mine, theirs_l = rec.get(listname) or [], last.get(listname) or []
+                if len(mine) == len(theirs_l):
+                    for a, b in zip(mine, theirs_l):
+                        if isinstance(a, dict) and isinstance(b, dict) and ("cell" in a or "cell" in b) \
+                                and not cell_ok(str(a.get("cell", "")), str(b.get("cell", "")), clone):
+                            out.append(Finding(key[0], key[1], f".{listname}[].cell",
+                                               show(a.get("cell")), show(b.get("cell"))))
+    return out
+
+
+# --- cells ---------------------------------------------------------------
+
+def cell_key(rec: Record) -> str:
+    if is_interior(rec):
+        return "int:" + str(rec.get("name", "")).lower()
+    return "ext:%d,%d" % tuple(rec.get("data", {}).get("grid", [0, 0]))
+
+
+def pos_key(ref: Record) -> tuple[str, int, int, int]:
+    t = ref.get("translation", [0, 0, 0])
+    return (str(ref.get("id", "")).lower(), round(t[0]), round(t[1]), round(t[2]))
+
+
+def owner(layer: Layer, ref: Record) -> str:
+    mi = int(ref.get("mast_index", 0))
+    return layer.name if mi == 0 else layer.masters[mi - 1]
+
+
+REF_SKIP = frozenset({".mast_index", ".refr_index", ".destination.cell", ".id"})
+CELL_DATA_SKIP = frozenset({".references", ".type", ".name", ".flags"})
+
+
+def ref_diff(ours: Record, van: Record) -> list[tuple[str, Any, Any]]:
+    a, b = dict(ours), dict(van)
+    for d in (a, b):   # explicit tes3conv defaults equal absence
+        if d.get("object_count") == 1:
+            d.pop("object_count")
+    leaves: list[tuple[str, Any, Any]] = []
+    walk("", a, b, REF_SKIP, leaves)
+    return leaves
+
+
+def vanilla_world(masters: list[Layer]) -> tuple[dict[str, dict[RefNum, Record]], dict[str, Record], dict[str, Record]]:
+    refs: dict[str, dict[RefNum, Record]] = collections.defaultdict(dict)
+    cells: dict[str, Record] = {}
+    grids: dict[str, Record] = {}
+    for layer in masters:
+        for rec in layer.records:
+            if rec.get("type") == "Cell":
+                k = cell_key(rec)
+                cells[k] = rec
+                for ref in rec.get("references", []) or []:
+                    num = (owner(layer, ref), int(ref["refr_index"]))
+                    if ref.get("deleted"):
+                        refs[k].pop(num, None)
+                    else:
+                        refs[k][num] = ref
+            elif rec.get("type") == "PathGrid":
+                cell = str(rec.get("cell", ""))
+                grids["int:" + cell.lower() if cell else "ext:%d,%d" % tuple(rec["data"]["grid"])] = rec
+    return refs, cells, grids
+
+
+def clone_map(masters: list[Layer], plugins: list[Layer]) -> dict[str, str]:
+    """English interior name -> Spanish clone name (both folded), by the
+    clone that shares the most (object, position) pairs."""
+    van_refs, _cells, _grids = vanilla_world(masters)
+    stubs: set[str] = set()
+    index: dict[tuple[str, int, int, int], set[str]] = collections.defaultdict(set)
+    for layer in plugins:
+        for rec in layer.records:
+            if rec.get("type") != "Cell" or not is_interior(rec):
+                continue
+            if is_deleted(rec):
+                stubs.add(str(rec.get("name", "")).lower())
+                continue
+            for ref in rec.get("references", []) or []:
+                if int(ref.get("mast_index", 0)) == 0 and not ref.get("deleted"):
+                    index[pos_key(ref)].add(str(rec.get("name", "")).lower())
+    out: dict[str, str] = {}
+    for name in stubs:
+        votes: collections.Counter[str] = collections.Counter()
+        for ref in van_refs.get("int:" + name, {}).values():
+            for c in index.get(pos_key(ref), set()):
+                if c not in stubs:
+                    votes[c] += 1
+        if votes:
+            out[name] = votes.most_common(1)[0][0]
+    return out
+
+
+def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str]) -> list[Finding]:
+    van_refs, van_cell, van_grid = vanilla_world(masters)
+    out: list[Finding] = []
+    live: dict[str, list[tuple[Layer, Record]]] = collections.defaultdict(list)
+    grids: dict[str, list[Record]] = collections.defaultdict(list)
+    for layer in plugins:
+        for rec in layer.records:
+            if rec.get("type") == "PathGrid":
+                cell = str(rec.get("cell", ""))
+                grids["int:" + cell.lower() if cell else "ext:%d,%d" % tuple(rec["data"]["grid"])].append(rec)
+            elif rec.get("type") == "Cell" and not is_deleted(rec):
+                live[cell_key(rec)].append((layer, rec))
+    cell_skip = CELL_DATA_SKIP
+
+    def data_diff(k: str, rec: Record, van: Record, label: str) -> None:
+        skip = cell_skip | ({".data.grid"} if is_interior(van) else set())
+        leaves: list[tuple[str, Any, Any]] = []
+        walk("", rec, van, frozenset(skip), leaves)
+        for path, a, b in leaves:
+            out.append(Finding("Cell", label, path, show(a), show(b)))
+
+    for k, entries in sorted(live.items()):
+        for layer, rec in entries:
+            for ref in rec.get("references", []) or []:
+                if int(ref.get("mast_index", 0)) == 0 or ref.get("deleted"):
+                    continue
+                num = (owner(layer, ref), int(ref["refr_index"]))
+                v = van_refs.get(k, {}).get(num)
+                if v is None:
+                    out.append(Finding("Cell", k, f"{num[0]}#{num[1]}", str(ref.get("id")), "no vanilla reference"))
+                    continue
+                for path, a, b in ref_diff(ref, v):
+                    out.append(Finding("Cell", k, f"{num[0]}#{num[1]} {ref.get('id')}{path}", show(a), show(b)))
+            if k in van_cell:
+                data_diff(k, rec, van_cell[k], k)
+        if k in van_grid:
+            for g in grids.get(k, []):
+                if not same({x: y for x, y in g.items() if x not in ("cell", "type")},
+                            {x: y for x, y in van_grid[k].items() if x not in ("cell", "type")}):
+                    out.append(Finding("PathGrid", k, "<grid>", "differs", "vanilla"))
+    for name, cname in sorted(clone.items()):
+        k, ck = "int:" + name, "int:" + cname
+        label = f"{k} -> {cname}"
+        vrefs = van_refs.get(k, {})
+        own = [ref for _l, rec in live.get(ck, []) for ref in rec.get("references", []) or []
+               if int(ref.get("mast_index", 0)) == 0 and not ref.get("deleted")]
+        free: dict[tuple[str, int, int, int], list[int]] = collections.defaultdict(list)
+        for i, ref in enumerate(own):
+            free[pos_key(ref)].append(i)
+        used: set[int] = set()
+        for num, v in sorted(vrefs.items()):
+            cands = [i for i in free.get(pos_key(v), []) if i not in used]
+            if not cands:
+                out.append(Finding("Cell", label, f"{num[0]}#{num[1]} {v.get('id')}", "missing", show(v.get("translation"))))
+                continue
+            used.add(cands[0])
+            for path, a, b in ref_diff(own[cands[0]], v):
+                out.append(Finding("Cell", label, f"{num[0]}#{num[1]} {v.get('id')}{path}", show(a), show(b)))
+        for i, ref in enumerate(own):
+            if i not in used:
+                out.append(Finding("Cell", label, f"#{ref.get('refr_index')} {ref.get('id')}", "added", show(ref.get("translation"))))
+        if k in van_cell:
+            for _l, rec in live.get(ck, []):
+                data_diff(k, rec, van_cell[k], label)
+        vg = van_grid.get(k)
+        cg = grids.get(ck, [])
+        if vg is not None and not cg:
+            out.append(Finding("PathGrid", label, "<grid>", "missing", "vanilla"))
+        for g in cg:
+            if vg is None or not same({x: y for x, y in g.items() if x not in ("cell", "type")},
+                                      {x: y for x, y in vg.items() if x not in ("cell", "type")}):
+                out.append(Finding("PathGrid", label, "<grid>", "differs", "vanilla" if vg else "none"))
+    return out
+
+
+# --- dialogue ------------------------------------------------------------
+
+class Order:
+    """OpenMW's info order (components/esm3/infoorder.hpp#InfoOrder::insertInfo)."""
+
+    def __init__(self) -> None:
+        self.items: list[Record] = []
+        self.dead: set[str] = set()
+
+    def insert(self, info: Record) -> None:
+        iid, prev = info["id"], info.get("prev_id") or ""
+        at = next((n for n, it in enumerate(self.items) if it["id"] == iid), -1)
+        if at >= 0 and (self.items[at].get("prev_id") or "") == prev:
+            self.items[at] = info
+        else:
+            if at >= 0:
+                self.items.pop(at)
+            if not prev:
+                pos = 0
+            else:
+                p = next((n for n, it in enumerate(self.items) if it["id"] == prev), -1)
+                pos = p + 1 if p >= 0 else len(self.items)
+            self.items.insert(pos, info)
+        (self.dead.add if is_deleted(info) else self.dead.discard)(iid)
+
+    def final(self) -> list[Record]:
+        return [i for i in self.items if i["id"] not in self.dead]
+
+
+def merged_topics(layers: Iterable[Layer]) -> tuple[dict[str, list[Record]], dict[str, Record]]:
+    orders: dict[str, Order] = {}
+    dials: dict[str, Record] = {}
+    for layer in layers:
+        cur: Order | None = None
+        for rec in layer.records:
+            t = rec.get("type")
+            if t == "Dialogue":
+                key = str(rec["id"]).lower()
+                if is_deleted(rec):
+                    orders.pop(key, None)
+                    dials.pop(key, None)
+                    cur = None
+                    continue
+                cur = orders.setdefault(key, Order())
+                dials[key] = rec
+            elif t == "DialogueInfo" and cur is not None:
+                cur.insert(dict(rec, _layer=layer.name))
+            elif t != "DialogueInfo":
+                cur = None
+    return {k: v.final() for k, v in orders.items()}, dials
+
+
+def lis_keep(seq: list[int]) -> set[int]:
+    tails: list[int] = []
+    tails_at: list[int] = []
+    parent = [-1] * len(seq)
+    for i, v in enumerate(seq):
+        k = bisect.bisect_left(tails, v)
+        if k == len(tails):
+            tails.append(v)
+            tails_at.append(i)
+        else:
+            tails[k] = v
+            tails_at[k] = i
+        parent[i] = tails_at[k - 1] if k > 0 else -1
+    keep: set[int] = set()
+    i = tails_at[-1] if tails_at else -1
+    while i >= 0:
+        keep.add(i)
+        i = parent[i]
+    return keep
+
+
+def norm_filters(fs: list[Record]) -> list[Any]:
+    return [dict(f, id=str(f.get("id", "")).lower()) for f in fs or [] if f.get("filter_type") not in CELL_FILTERS]
+
+
+def info_diff(rec: Record, last: Record, sex_split: bool) -> list[tuple[str, Any, Any]]:
+    out: list[tuple[str, Any, Any]] = []
+    for f in INFO_IDS:
+        if str(rec.get(f, "")).lower() != str(last.get(f, "")).lower():
+            out.append(("." + f, rec.get(f), last.get(f)))
+    for k in sorted(set(rec.get("data", {})) | set(last.get("data", {}))):
+        if k == "speaker_sex" and sex_split:
+            continue
+        if not same(rec.get("data", {}).get(k), last.get("data", {}).get(k)):
+            out.append((".data." + k, rec.get("data", {}).get(k), last.get("data", {}).get(k)))
+    if not same(str(rec.get("sound_path", "")), str(last.get("sound_path", ""))):
+        out.append((".sound_path", rec.get("sound_path"), last.get("sound_path")))
+    if not same(norm_filters(rec.get("filters", [])), norm_filters(last.get("filters", []))):
+        out.append((".filters", rec.get("filters"), last.get("filters")))
+    if logic(rec.get("script_text", "")) != logic(last.get("script_text", "")):
+        out.append((".script_text(logic)", rec.get("script_text"), last.get("script_text")))
+    if rec.get("data", {}).get("dialogue_type") != "Journal" and rec.get("quest_state") != last.get("quest_state"):
+        out.append((".quest_state", rec.get("quest_state"), last.get("quest_state")))
+    return out
+
+
+def copy_of(rec: Record, by_id: dict[str, Record]) -> Record | None:
+    """The original a Female copy follows (DECISIONS 274): it is chained
+    after the original or after another copy of it, speaks for Female
+    speakers, and equals the original in every other non-text field."""
+    if rec.get("data", {}).get("speaker_sex") != "Female":
+        return None
+    seen: set[str] = set()
+    prev = by_id.get(str(rec.get("prev_id") or ""))
+    while prev is not None and prev["id"] not in seen:
+        seen.add(prev["id"])
+        if prev.get("data", {}).get("speaker_sex") == "Male":
+            return prev if not info_diff(rec, prev, True) else None
+        if prev.get("data", {}).get("speaker_sex") != "Female":
+            return None
+        prev = by_id.get(str(prev.get("prev_id") or ""))
+    return None
+
+
+def check_dialogue(masters: list[Layer], plugins: list[Layer],
+                   refit: dict[int, tuple[str, str, str]], es_to_en: dict[str, set[str]]) -> list[Finding]:
+    out: list[Finding] = []
+    en_order, en_dials = merged_topics(masters)
+    by_info_id: dict[str, list[tuple[str, Record]]] = collections.defaultdict(list)
+    for topic, infos in en_order.items():
+        for info in infos:
+            by_info_id[info["id"]].append((topic, info))
+    journal_index: dict[str, set[int]] = collections.defaultdict(set)
+    for topic, infos in en_order.items():
+        if en_dials[topic].get("dialogue_type") == "Journal":
+            for info in infos:
+                journal_index[topic].add(int(info.get("data", {}).get("disposition", 0)))
+    es_order, es_dials = merged_topics(list(masters) + list(plugins))
+    for topic, infos in es_order.items():
+        if es_dials[topic].get("dialogue_type") == "Journal":
+            for info in infos:
+                journal_index[topic].add(int(info.get("data", {}).get("disposition", 0)))
+    # pairing of every plugin info
+    partner: dict[int, tuple[str, Record]] = {}
+    for layer in plugins:
+        topic = ""
+        for rec in layer.records:
+            if rec.get("type") == "Dialogue":
+                topic = str(rec["id"]).lower()
+                if not is_deleted(rec):
+                    mine = rec.get("dialogue_type")
+                    for en in sorted(es_to_en.get(topic, set()) | {topic}):
+                        if en in en_dials and en_dials[en].get("dialogue_type") != mine:
+                            out.append(Finding("Dialogue", topic, ".dialogue_type", show(mine),
+                                               show(en_dials[en].get("dialogue_type"))))
+                continue
+            if rec.get("type") != "DialogueInfo" or is_deleted(rec):
+                continue
+            cands = by_info_id.get(rec["id"], [])
+            if not cands and id(rec) in refit:
+                _t, en_topic, en_id = refit[id(rec)]
+                cands = [(t, i) for t, i in by_info_id.get(en_id, []) if t == en_topic] or \
+                        [(en_topic, i) for i in [x for _t, x in by_info_id.get(en_id, [])]]
+            if cands:
+                partner[id(rec)] = min(cands, key=lambda c: len(info_diff(rec, c[1], True)))
+    # field comparison, with Female copies and their originals
+    for layer in plugins:
+        by_id = {r["id"]: r for r in layer.records if r.get("type") == "DialogueInfo"}
+        has_copy: set[str] = set()
+        copies: dict[str, Record] = {}
+        for rec in layer.records:
+            if rec.get("type") == "DialogueInfo" and id(rec) not in partner:
+                orig = copy_of(rec, by_id)
+                if orig is not None:
+                    has_copy.add(orig["id"])
+                    copies[rec["id"]] = orig
+        topic = ""
+        for rec in layer.records:
+            if rec.get("type") == "Dialogue":
+                topic = str(rec["id"]).lower()
+                continue
+            if rec.get("type") != "DialogueInfo" or is_deleted(rec):
+                continue
+            p = partner.get(id(rec))
+            theirs = set(journal_writes(p[1].get("script_text", ""))) if p else set()
+            for name, index in journal_writes(rec.get("script_text", "")):
+                if (name, index) not in theirs and name in journal_index and index not in journal_index[name]:
+                    out.append(Finding("DialogueInfo", rec["id"], ".script_text(journal)",
+                                       f"{name} {index}", "no such journal index"))
+            if rec["id"] in copies:
+                continue
+            if p is None:
+                out.append(Finding("DialogueInfo", rec["id"], "<info>", topic, "no English partner"))
+                continue
+            split = rec["id"] in has_copy and rec.get("data", {}).get("speaker_sex") == "Male"
+            for path, a, b in info_diff(rec, p[1], split):
+                out.append(Finding("DialogueInfo", rec["id"], path, show(a), show(b)))
+    # Script records' journal writes the master's script does not make
+    master_scripts = {str(r.get("id", "")).lower(): r for layer in masters for r in layer.records
+                      if r.get("type") == "Script"}
+    for layer in plugins:
+        for rec in layer.records:
+            if rec.get("type") == "Script":
+                m = master_scripts.get(str(rec.get("id", "")).lower())
+                theirs = set(journal_writes(m.get("text", ""))) if m else set()
+                for name, index in journal_writes(rec.get("text", "")):
+                    if (name, index) not in theirs and name in journal_index and index not in journal_index[name]:
+                        out.append(Finding("Script", str(rec.get("id")), ".text(journal)",
+                                           f"{name} {index}", "no such journal index"))
+    # order
+    copy_ids = {rec["id"] for layer in plugins for rec in layer.records
+                if rec.get("type") == "DialogueInfo" and id(rec) not in partner
+                and copy_of(rec, {r["id"]: r for r in layer.records if r.get("type") == "DialogueInfo"})}
+    refit_by_id: dict[str, tuple[str, str]] = {}
+    for layer in plugins:
+        for rec in layer.records:
+            if rec.get("type") == "DialogueInfo" and id(rec) in refit:
+                refit_by_id[rec["id"]] = (refit[id(rec)][1], refit[id(rec)][2])
+    en_pos = {t: {i["id"]: n for n, i in enumerate(infos)} for t, infos in en_order.items()}
+    for topic, infos in sorted(es_order.items()):
+        targets = sorted(es_to_en.get(topic, set()) | ({topic} if topic in en_order else set()))
+        per: dict[str, list[tuple[int, Record]]] = collections.defaultdict(list)
+        for info in infos:
+            if info["id"] in copy_ids:
+                continue
+            et, eid = refit_by_id.get(info["id"], ("", info["id"]))
+            for t in ([et] if et else targets):
+                if t in en_pos and eid in en_pos[t]:
+                    per[t].append((en_pos[t][eid], info))
+                    break
+        for t, seq in per.items():
+            keep = lis_keep([p for p, _i in seq])
+            for n, (_p, info) in enumerate(seq):
+                if n not in keep:
+                    out.append(Finding("DialogueInfo", info["id"], ".prev_id(order)",
+                                       show(info.get("prev_id")), f"out of the English order of '{t}'"))
+    return out
+
+
+# --- driver --------------------------------------------------------------
+
+def load(path: str) -> list[Record]:
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    return data if isinstance(data, list) else [data]
+
+
+def header_masters(recs: list[Record]) -> list[str]:
+    for rec in recs:
+        if rec.get("type") in ("Header", "TES3"):
+            return [name for name, _size in (rec.get("masters") or [])]
+    return []
+
+
+def load_masters(en_dir: str) -> list[Layer]:
+    out: list[Layer] = []
+    for m in MASTERS:
+        recs = load(os.path.join(en_dir, m + ".json"))
+        out.append(Layer(m + ".esm", header_masters(recs), [r for r in recs if r.get("type") not in ("Header", "TES3")]))
+    return out
+
+
+def load_plugin(root: str) -> Layer:
+    masters = header_masters(load(os.path.join(root, "00_Header.json")))
+    recs: list[Record] = []
+    paths: list[str] = []
+    for entry in sorted(os.listdir(root)):
+        p = os.path.join(root, entry)
+        files = [os.path.join(p, f) for f in sorted(os.listdir(p)) if f.endswith(".json")] if os.path.isdir(p) \
+            else ([p] if entry.endswith(".json") and entry != "00_Header.json" else [])
+        for f in files:
+            got = load(f)
+            recs.extend(got)
+            paths.extend([f] * len(got))
+    return Layer(os.path.basename(os.path.normpath(root)) + ".esp", masters, recs, paths)
+
+
+def refit_pairs(en_dir: str, plugins: list[Layer], roots: list[str]) -> dict[int, tuple[str, str, str]]:
+    from tools.tree import align  # noqa: E402  (tools/)
+    from tools.checks import cell_parity  # noqa: E402
+    from tools.links import topics  # noqa: E402
+    masters = {m + ".json": cell_parity.load_json(os.path.join(en_dir, m + ".json")) for m in MASTERS}
+    corpus: dict[str, list[Record]] = {}
+    file_master: dict[str, str] = {}
+    for layer, root in zip(plugins, roots):
+        by_path: dict[str, list[Record]] = collections.defaultdict(list)
+        for path, rec in zip(layer.paths, layer.records):
+            by_path[path].append(rec)
+        # refit_keys keys on id(record), so it must see these very objects
+        for path, recs in by_path.items():
+            corpus[path] = recs
+            file_master[path] = align.master_of_dir(root)
+    return cell_parity.refit_keys(masters, corpus, topics.read_registry(topics.DEF_REGISTRY), file_master)
+
+
+def registry_map(path: str | None = None) -> dict[str, set[str]]:
+    """Spanish topic id -> the English topic ids topics.tsv pairs it with (folded)."""
+    from tools.links import topics  # noqa: E402
+    out: dict[str, set[str]] = collections.defaultdict(set)
+    for row in topics.read_registry(path or topics.DEF_REGISTRY).rows:
+        if row.topic_es and row.topic_en:
+            out[row.topic_es.lower()].add(row.topic_en.lower())
+    return out
+
+
+def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str, str, str]],
+          es_to_en: dict[str, set[str]]) -> list[Finding]:
+    clone = clone_map(masters, plugins)
+    return (check_records(masters, plugins, clone) + check_cells(masters, plugins, clone)
+            + check_dialogue(masters, plugins, refit, es_to_en))
+
+
+def main(argv: list[str]) -> int:
+    from tools.tree import keeps  # noqa: E402
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    ap.add_argument("--json", action="store_true", help='print {"reverts": N, "drift": M, "stale": K}')
+    ap.add_argument("--en", default=EN_DIR)
+    ap.add_argument("--keep", default=KEEP)
+    ap.add_argument("roots", nargs="*", default=DEFAULT_ROOTS)
+    args = ap.parse_args(argv[1:])
+    masters = load_masters(args.en)
+    plugins = [load_plugin(r) for r in args.roots]
+    findings = check(masters, plugins, refit_pairs(args.en, plugins, args.roots), registry_map())
+    kept = keeps.read(args.keep, KEEP_COLUMNS, wildcard=("field",))
+    used: set[keeps.Key] = set()
+    left: list[Finding] = []
+    for f in findings:
+        hit = kept.match((f.type.lower(), f.id.lower(), f.field.lower()))
+        if hit is None:
+            left.append(f)
+        else:
+            used.add(hit)
+    stale = kept.stale(used)
+    reverts = sum(1 for f in left if f.revert)
+    if args.json:
+        print(json.dumps({"reverts": reverts, "drift": len(left), "stale": len(stale)}))
+    else:
+        for f in left:
+            print(f.line())
+        for row in stale:
+            print(row.stale_line("esm-reverts"))
+        print(f"esm-reverts: {len(left)} drift ({reverts} reverts), {keeps.summary(len(stale), len(kept))}")
+    return 1 if left or stale else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

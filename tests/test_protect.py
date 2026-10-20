@@ -1,7 +1,6 @@
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import protect  # noqa: E402
+from tools.tree import protect  # noqa: E402
 
 
 def _index_class() -> type:

@@ -2,8 +2,7 @@
 
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import ctx
+from tools.edit import ctx
 
 
 def function_filter(function: str, comparison: str, value: int) -> dict[str, object]:

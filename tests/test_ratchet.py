@@ -6,8 +6,7 @@ import tempfile
 import unittest
 from typing import Any, TypeAlias
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import checks
+from tools.checks import runner as checks
 
 JsonObject: TypeAlias = dict[str, Any]
 

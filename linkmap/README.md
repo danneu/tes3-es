@@ -3,14 +3,14 @@
 `linkmap/` declares, line by line, which topic hyperlinks the Spanish dialogue
 is meant to make, and checks the tree against that declaration.
 
-**Status: live and the link gate** (TOOLING 301, 323). `tools/pass6/checks.py`
+**Status: live and the link gate** (TOOLING 301, 323). `tools/checks/runner.py`
 runs `linkmap` (`check`) and `linkmap-learnable` (`learnable`), and both
 must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
 file, `topics.tsv` or `linkmap/` is staged. `topic-graph` is no longer in
 the check set (TOOLING 323); `just topic-graph` still runs as a diagnostic.
 Its two keep files were deleted with the owner's yes (TOOLING 344; the
 integration plan is at the end), so `links.tsv` is the one list of link
-exceptions, of any kind. `tools/batch.py` shows each spoken line's rows
+exceptions, of any kind. `tools/edit/batch.py` shows each spoken line's rows
 in an extracted batch and holds `apply` to them (TOOLING 325).
 
 ## Maintaining links.tsv when you change dialogue
@@ -18,16 +18,16 @@ in an extracted batch and holds `apply` to them (TOOLING 325).
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 tools/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 tools/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
 | path | what |
 |---|---|
-| `tools/linkmap.py` | the commands: `seed`, `check`, `learnable` |
+| `tools/links/linkmap.py` | the commands: `seed`, `check`, `learnable` |
 | `linkmap/links.tsv` | the manifest (sidecar data, never under `src/`) |
 | `tests/test_linkmap.py` | behavioral fixture tests |
-| `tests/test_batch_links.py` | the batch round trip against the manifest (`tools/batch.py` extract and apply) and the `links` section of `tools/ctx.py` |
+| `tests/test_batch_links.py` | the batch round trip against the manifest (`tools/edit/batch.py` extract and apply) and the `links` section of `tools/edit/ctx.py` |
 | `linkmap/ORCHESTRATOR-todo.md` | the orchestrator's to-do for wiring linkmap in; all done, kept because TOOLING cites it |
 
 ## Why
@@ -55,7 +55,7 @@ agree.
 ## Data format: `links.tsv`
 
 The format is TSV, the same as every other exception file in the tree
-(`tools/keeps.py`): `#` comment lines, one required header line, tab
+(`tools/tree/keeps.py`): `#` comment lines, one required header line, tab
 separated, keys compared case-folded, a duplicate key is an error. TSV was
 chosen over JSON for four reasons:
 
@@ -141,9 +141,9 @@ accidents of one topic sit together (all `guar` rows, all `lanza` rows).
 The script needs no nix environment. Run it from the repo root after
 `just align` has written `tmp/aligned.tsv` and `tmp/en/*.json`:
 
-    python3 tools/linkmap.py seed        # write linkmap/links.tsv
-    python3 tools/linkmap.py check       # 0 problems or exit 1
-    python3 tools/linkmap.py learnable   # per-topic learnability, exit 1 on a loss
+    python3 -m tools.links.linkmap seed        # write linkmap/links.tsv
+    python3 -m tools.links.linkmap check       # 0 problems or exit 1
+    python3 -m tools.links.linkmap learnable   # per-topic learnability, exit 1 on a loss
 
 Options, all defaulting to the repository's own inputs: `--map`,
 `--aligned`, `--src` (default `src/*/`), `--en` (the three master dumps),
@@ -433,7 +433,7 @@ pair, is reported by `check` at commit.
 
 **The keep files retire into the sidecar.** Steps, all done:
 
-1. Done: `linkmap` and `linkmap-learnable` in `tools/pass6/checks.py`
+1. Done: `linkmap` and `linkmap-learnable` in `tools/checks/runner.py`
    beside `topic-graph`, both required until step 3 retired `topic-graph`
    from the check set. They are skippable in `--staged`
    mode only when no Dialogue file, Script file, `topics.tsv`, `linkmap/`
@@ -456,7 +456,7 @@ pair, is reported by `check` at commit.
    (`just topic-graph`).
 4. Done (TOOLING 344, the owner's yes of 2026-10-16): the two keep files
    are deleted, with `keep-freeze`, `scripts/keep_freeze.py`, their
-   `tools/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep`, `seed`'s
+   `tools/tree/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep`, `seed`'s
    keep-file inputs and `topic_collisions.py`'s `--ok`. `just topic-graph`
    now reports raw differences from the English. Done before it (TOOLING 322):
    `topic_collisions.py` skips every match `links.tsv` declares (a `link`

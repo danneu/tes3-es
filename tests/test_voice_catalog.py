@@ -8,9 +8,8 @@ import unittest
 from unittest import mock
 import uuid
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import voice_progress
-from voice_ui import audio, catalog, eleven, server, store
+from tools.voice import voice_progress
+from tools.voice.ui import audio, catalog, eleven, server, store
 
 
 class NormalizationTests(unittest.TestCase):
@@ -478,7 +477,7 @@ class DeleteOtherCandidatesTests(unittest.TestCase):
 
     def test_keeps_promoted_only(self) -> None:
         import tempfile
-        from voice_ui import store as store_mod
+        from tools.voice.ui import store as store_mod
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

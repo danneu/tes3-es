@@ -4,9 +4,8 @@ import tempfile
 import unittest
 from typing import Any
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import check_esm_reverts as drift  # noqa: E402
-import keeps  # noqa: E402
+from tools.checks import check_esm_reverts as drift  # noqa: E402
+from tools.tree import keeps  # noqa: E402
 
 Record = dict[str, Any]
 Layer = drift.Layer

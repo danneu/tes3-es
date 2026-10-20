@@ -1,8 +1,8 @@
 # The topic registry: which English dialogue topic each Spanish one
-# translates. Read by tools/align.py as stage 0 of `pair_topics` (a topic
+# translates. Read by tools/tree/align.py as stage 0 of `pair_topics` (a topic
 # named here is never guessed at) and checked by `just topics`, which is part
-# of `just lint`. Written by `python3 tools/topics.py seed`; edited by hand
-# for the rows the pairing cannot settle, and by tools/rename_topic.py when
+# of `just lint`. Written by `python3 -m tools.links.topics seed`; edited by hand
+# for the rows the pairing cannot settle, and by tools/edit/rename_topic.py when
 # a Spanish topic id changes.
 #
 # Columns: master<TAB>kind<TAB>topic_en<TAB>topic_es<TAB>note

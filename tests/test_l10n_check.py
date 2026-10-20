@@ -4,8 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import l10n_check
+from tools.checks import l10n_check
 
 
 class L10nCheckTests(unittest.TestCase):

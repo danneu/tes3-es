@@ -2,7 +2,7 @@
 #
 # ROADMAP pass 4 groundwork. Every row is a word that appears capitalized in a
 # non-initial position of a Spanish `name` (or `rank_names`) field and must not
-# be lowercased by tools/sentence_case.py. A word not listed here is
+# be lowercased by tools/edit/sentence_case.py. A word not listed here is
 # lowercased when it is not the first word of the name.
 #
 # Sources: the classification in scratch/20260903-case-inventory.md (classes b,

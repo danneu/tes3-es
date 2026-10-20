@@ -8,10 +8,9 @@ import tempfile
 from typing import Any
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-from aligned import AlignedRow
-import glossary
-from term_store import Collection, ExceptionRule, Store, Term
+from tools.tree.aligned import AlignedRow
+from tools.terms import glossary
+from tools.terms.term_store import Collection, ExceptionRule, Store, Term
 
 
 def term(identifier: str = "ring", english: str = "Ring", spanish: str = "Anillo") -> Term:

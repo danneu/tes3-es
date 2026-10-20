@@ -8,8 +8,7 @@ import tempfile
 from typing import Any
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import run_loop as rl
+from tools.runs import run_loop as rl
 
 DRY = 'batch apply: {} items would change, {} no-ops, 0 warnings, links.tsv -0 +0 rows (dry run)\n'
 
@@ -26,19 +25,19 @@ class FakeRunner:
 
     def __call__(self, cmd: list[str]) -> rl.Proc:
         self.calls.append(cmd)
-        if cmd[:2] == ['python3', 'tools/pass6/checks.py']:
+        if cmd[:3] == ['python3', '-m', 'tools.checks.runner']:
             return rl.Proc(0, 'checks: all passed\n', '')
         if cmd[0] == 'sh':
             return self.units
         if cmd[0] == 'nix':
             return self.spell
-        verified = cmd[3]
+        verified = cmd[4]
         if '--dry-run' in cmd:
             return self.dry.get(verified, rl.Proc(0, DRY.format(1, 0), ''))
         return rl.Proc(self.apply_code.get(verified, 0), 'batch apply: 1 records in 1 files\n', 'boom\n')
 
     def applied(self) -> list[str]:
-        return [c[3] for c in self.calls if c[:3] == ['python3', 'tools/batch.py', 'apply']
+        return [c[4] for c in self.calls if c[:4] == ['python3', '-m', 'tools.edit.batch', 'apply']
                 and '--dry-run' not in c]
 
 
@@ -115,7 +114,7 @@ class RunLoopTests(unittest.TestCase):
             code = rl.main(['prepare', 'mw-mq', '4', '6', '--brief', 'scratch/b.md',
                             '--what', 'lines'], self.runner, self.root)
         self.assertEqual(code, 0)
-        self.assertEqual(self.runner.calls, [['sh', 'tools/pass6/make_units.sh', 'mw-mq', '4', '6', '2']])
+        self.assertEqual(self.runner.calls, [['sh', 'tools/runs/make_units.sh', 'mw-mq', '4', '6', '2']])
         data = json.loads((self.root / 'tmp/runs/mw-mq-4-6.args.json').read_text(encoding='utf-8'))
         self.assertEqual(data['writer'], 'opus')
         self.assertEqual(len(data['chunks']), 3)
@@ -128,7 +127,7 @@ class RunLoopTests(unittest.TestCase):
             code = rl.main(['prepare', 'book', '1', '24', '--brief', 'b', '--what', 'books'],
                            self.runner, self.root)
         self.assertEqual(code, 1)
-        self.assertEqual(self.runner.calls, [['sh', 'tools/pass6/make_book_units.sh', '1', '24']])
+        self.assertEqual(self.runner.calls, [['sh', 'tools/runs/make_book_units.sh', '1', '24']])
         self.assertFalse((self.root / 'tmp/runs/book-1-24.args.json').exists())
 
     # --- finish -----------------------------------------------------------
@@ -169,7 +168,7 @@ class RunLoopTests(unittest.TestCase):
         first = self.chunks[0].replace('.json', '.verified.json')
         code, _, _ = self.finish('--apply', '--no-checks', '--force', first)
         self.assertEqual(code, 0)
-        forced = [c[3] for c in self.runner.calls if '--force' in c]
+        forced = [c[4] for c in self.runner.calls if '--force' in c]
         self.assertEqual(sorted(set(forced)), [first])
         code, _, err = self.finish('--force', 'tmp/batches/other.verified.json')
         self.assertEqual(code, 2)
@@ -185,7 +184,7 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(len(self.runner.applied()), 2)
         self.assertIn('checks: all passed', out)
-        self.assertEqual(self.runner.calls[-1], ['python3', 'tools/pass6/checks.py', '--out', 'tmp/checks/mw-mq-4-5'])
+        self.assertEqual(self.runner.calls[-1], ['python3', '-m', 'tools.checks.runner', '--out', 'tmp/checks/mw-mq-4-5'])
 
     def test_apply_stops_at_first_failure_and_names_written_files(self) -> None:
         self.ready()
@@ -194,7 +193,7 @@ class RunLoopTests(unittest.TestCase):
         code, _, err = self.finish('--apply')
         self.assertEqual(code, 1)
         self.assertIn('already written: tmp/batches/mw-mq-04.000.verified.json', err)
-        self.assertNotIn(['python3', 'tools/pass6/checks.py'], [c[:2] for c in self.runner.calls])
+        self.assertNotIn(['python3', '-m', 'tools.checks.runner'], [c[:3] for c in self.runner.calls])
 
     def test_draft_row_from_journal_and_dry_runs(self) -> None:
         self.ready(disputed=1)

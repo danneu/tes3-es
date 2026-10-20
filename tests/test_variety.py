@@ -3,8 +3,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import variety
+from tools.repo import ROOT
+from tools.checks import variety
 
 
 def reference_lexicon_hits(text: str, lexicon: variety.Lexicon) -> list[tuple[int, int, str]]:

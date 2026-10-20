@@ -64,8 +64,11 @@ mark counts as done in the progress bar.
                          directory) and its zip (ignored by git)
     dist/LEEME.txt       the Spanish install notes `just release` ships
     flake.nix            reproducible shell with tes3conv and archive tooling
-    tools/               the Python and shell tools (tools/split.py splits a
-                         tes3conv JSON dump into src/ and joins it back)
+    tools/               the tools, one Python package per concern (tree, terms,
+                         links, checks, edit, build, runs, voice); run one from
+                         the repository root as `python3 -m tools.<concern>.<module>`
+                         (tools/tree/split.py splits a tes3conv JSON dump into
+                         src/ and joins it back)
     tests/               the unit tests: python3 -m unittest discover -s tests
     terms/<layer>/      versioned JSON terminology collections and source inputs
     terms/legacy/       frozen migration inputs, not editable terminology
@@ -157,8 +160,8 @@ commented line to copy into `.envrc`.
     .claude/workflows/translate-batches.js                        # Sonnet writes, Opus verifies
     just run finish tmp/runs/<name>.args.json [--apply --decided]
                               # disputes, dry-run, spelling, draft row; apply and check
-    sh tools/pass6/make_units.sh <prefix> <from> <to> [width]   # the extract step alone
-    sh tools/pass6/apply_run.sh                                 # dry-run, then apply a file list
+    sh tools/runs/make_units.sh <prefix> <from> <to> [width]   # the extract step alone
+    sh tools/runs/apply_run.sh                                 # dry-run, then apply a file list
     nix develop -c just spell-batch tmp/batches/b.verified.json   # spellcheck proposed text
     sh scripts/pass6/checks.sh                                    # the full check set
     just run-checks --out tmp/checks/run32-1   # the whole check set, with a receipt
@@ -167,9 +170,9 @@ commented line to copy into `.envrc`.
 
     python3 -m unittest discover -s tests -v   # the tooling's behavioral fixtures
 
-    python3 tools/rename_topic.py "old topic" "new topic" src/*/
-    python3 tools/rename_cell.py "old cell" "new cell" src/*/   # or --map <tsv>
-    python3 tools/sentence_case.py --demonyms src/*/   # names: Title Case -> sentence case
+    python3 -m tools.edit.rename_topic "old topic" "new topic" src/*/
+    python3 -m tools.edit.rename_cell "old cell" "new cell" src/*/   # or --map <tsv>
+    python3 -m tools.edit.sentence_case --demonyms src/*/   # names: Title Case -> sentence case
 
 `en` reads `tmp/aligned.tsv` and runs `just align` first if it is missing; type
 and id match case-insensitively, and with the type left out every record with
@@ -193,7 +196,7 @@ gets one row per topic in a `topic` column, `en` and `ctx` print both copies
 headed by their topic, and `batch-apply` addresses a record by its item's
 `meta.topic`, refusing a reused id that carries none. The `match` column marks
 entries whose id the Spanish plugins regenerated: they match by topic and
-filter signature instead (`tools/align.py` documents the fallback), and what
+filter signature instead (`tools/tree/align.py` documents the fallback), and what
 stays unmatched goes to `tmp/aligned.candidates.tsv`, which `ctx` offers as
 candidates. The table also carries `layer` (the plugin copy's owner), `scope`
 (the field's terminology scope) and `en_sources` / `es_sources`, and keeps
@@ -215,7 +218,7 @@ fields in `align.FIELDS`, no DELETED record and no blank field, with Cell names
 and Dialogue topic ids left to `just topics` and `rename_cell.py` because they
 are a record's identity rather than a field of it (TOOLING 177).
 
-`just dupes` (`tools/dupes.py`) is the duplicate-dialogue gate. It replays
+`just dupes` (`tools/checks/dupes.py`) is the duplicate-dialogue gate. It replays
 the four Spanish plugins over the three English masters the way OpenMW loads
 them -- topics shared by case-folded id, an info overriding a known id and
 re-assigning its deleted flag, deleted infos dropped once at the end, a
@@ -233,7 +236,7 @@ were found. The OpenMW lines it depends on are cited in the module docstring
 (TOOLING 179).
 
 Every checker that accepts a reviewed finding keeps its exceptions in a file,
-and they all keep one policy (`tools/keeps.py`): `link-keep.tsv` (id, topic,
+and they all keep one policy (`tools/tree/keeps.py`): `link-keep.tsv` (id, topic,
 note), `coverage-keep.tsv` (side, type, id, field, note) and `dupes-keep.tsv`
 (kind, topic, id, note), plus the `exceptions` arrays inside
 `terms/<layer>/collection.json` that `lint` reads and the sense rules beside
@@ -258,15 +261,15 @@ English dialogue topic each Spanish one translates.
 
 | file                      | columns (or line shape)                                                                                        | a row means                                                                                                                                       | read by                                                                                                         | stale or wrong row                                                                                                                                                                                                                                                                                                           |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `coverage-keep.tsv`       | side, type, id, field, note (`*` field)                                                                        | a field `align` reports en-only/es-only that is not a real gap                                                                                    | `tools/coverage.py` via `keeps.py`                                                                            | `just coverage` (in `just lint`): `coverage: stale coverage-keep.tsv:<line> <key> <note>`; must be 0 en-only, 0 es-only, 0 stale                                                                                                                                                                                             |
-| `dupes-keep.tsv`          | kind, topic, id, note (`*` id)                                                                                 | a duplicate Spanish line, or a renamed topic's live English twin, the owner accepted                                                              | `tools/dupes.py` via `keeps.py`                                                                               | `just dupes` (in `just lint`): `dupes: stale dupes-keep.tsv:<line> <key> <note>`; must be 0 line, 0 topic, 0 stale                                                                                                                                                                                                           |
-| `link-keep.tsv`           | id, topic, note                                                                                                | a dialogue line whose hidden link (an inverted `¿`/`¡`) the owner accepted                                                                        | `tools/link_marks.py` via `keeps.py`                                                                          | `just links`, an optional narrow diagnostic now that `linkmap` gates the resulting link behavior: `links: stale link-keep.tsv:<line> <key> <note>`                                                                                                                                                                         |
-| `ratchet.tsv`             | check, metric, value, note                                                                                     | the accepted baseline for a count that is not a gate yet (variety-keep rows with no usage left, topics warnings, same-speaker twin groups) | `tools/pass6/checks.py` via `keeps.py`                                                                        | `just run-checks` / `sh scripts/pass6/checks.sh`: above the baseline is `ratchet: <check>.<metric> <value> > <baseline>`, below it is `... < <baseline>, lower it`, and a row whose metric the run did not produce is `ratchet: stale ratchet.tsv:<line> <key> <note>`. `just ratchet` rewrites the values                   |
-| `spell-allow.txt`         | `word  # reason` (case-insensitive, accent-sensitive), or `id:Type:id  # reason` to skip a record's spellcheck | a Spanish word hunspell es_ES does not know but is correct, or a record exempt from spellcheck                                                    | `tools/spell.py`, and `tools/pass6/spell_batch.py` for proposed text                                        | `just spell` (inside `nix develop`): the word/record reappears in `tmp/spell.tsv`, `spell: N unknown words...` nonzero. Not a "never edit" list like spell-nofix.txt: no script refuses to rewrite a record for being listed here                                                                                            |
-| `spell-nofix.txt`         | `Type:id  # reason`                                                                                            | a record with a deliberate misspelling                                                                                                            | `tools/spell.py` (skips its check)                                                                            | listed records are never rewritten by `just replace` (`--exclude`), `tools/glossary.py lint-fix`, `tools/batch.py`, the book scripts, the case scripts or `tools/prose_report.py`; a stale row (a fix already applied but still listed) silently keeps protecting a record that no longer needs it                     |
-| `topics.tsv`              | master, kind, topic_en, topic_es, note                                                                         | the registry row pairing one English topic to its Spanish translation (not an exception)                                                          | `tools/align.py` (`pair_topics` stage 0), `tools/topics.py check`                                           | `just topics` (in `just lint`): `topics: N problems (rows M) -> ...`, must be 0. Maintained by `python3 tools/topics.py seed` and `tools/rename_topic.py`, hand-edited only for rows the pairing cannot settle                                                                                                           |
-| `variety-keep.txt`        | `Type:id  # reason`                                                                                            | a record that deliberately keeps vosotros/vos (36 Lessons, Tribunal/Daedric speech, prophecies, quoted ancient books)                             | `tools/variety.py` (skips it; also its own keep file)                                                         | `just variety`: a row with no peninsular usage left is reported but does not fail (`hits` must be 0). Listed records are never rewritten by `tools/glossary.py lint-fix`, `tools/batch.py`, the book scripts, the case scripts or `tools/prose_report.py` (not by `just replace`, which only excludes spell-nofix.txt) |
-| `variety-lexicon.tsv`     | pattern, note, replacement (tab separated)                                                                     | one peninsular usage `variety` flags and its neutral Latin American replacement                                                                   | `tools/variety.py`                                                                                            | not read by `keeps.py`, no staleness rule; a wrong pattern shows up as wrong or missing hits in `tmp/variety.tsv` under `just variety`                                                                                                                                                                                       |
+| `coverage-keep.tsv`       | side, type, id, field, note (`*` field)                                                                        | a field `align` reports en-only/es-only that is not a real gap                                                                                    | `tools/checks/coverage.py` via `keeps.py`                                                                            | `just coverage` (in `just lint`): `coverage: stale coverage-keep.tsv:<line> <key> <note>`; must be 0 en-only, 0 es-only, 0 stale                                                                                                                                                                                             |
+| `dupes-keep.tsv`          | kind, topic, id, note (`*` id)                                                                                 | a duplicate Spanish line, or a renamed topic's live English twin, the owner accepted                                                              | `tools/checks/dupes.py` via `keeps.py`                                                                               | `just dupes` (in `just lint`): `dupes: stale dupes-keep.tsv:<line> <key> <note>`; must be 0 line, 0 topic, 0 stale                                                                                                                                                                                                           |
+| `link-keep.tsv`           | id, topic, note                                                                                                | a dialogue line whose hidden link (an inverted `¿`/`¡`) the owner accepted                                                                        | `tools/links/link_marks.py` via `keeps.py`                                                                          | `just links`, an optional narrow diagnostic now that `linkmap` gates the resulting link behavior: `links: stale link-keep.tsv:<line> <key> <note>`                                                                                                                                                                         |
+| `ratchet.tsv`             | check, metric, value, note                                                                                     | the accepted baseline for a count that is not a gate yet (variety-keep rows with no usage left, topics warnings, same-speaker twin groups) | `tools/checks/runner.py` via `keeps.py`                                                                        | `just run-checks` / `sh scripts/pass6/checks.sh`: above the baseline is `ratchet: <check>.<metric> <value> > <baseline>`, below it is `... < <baseline>, lower it`, and a row whose metric the run did not produce is `ratchet: stale ratchet.tsv:<line> <key> <note>`. `just ratchet` rewrites the values                   |
+| `spell-allow.txt`         | `word  # reason` (case-insensitive, accent-sensitive), or `id:Type:id  # reason` to skip a record's spellcheck | a Spanish word hunspell es_ES does not know but is correct, or a record exempt from spellcheck                                                    | `tools/checks/spell.py`, and `tools/runs/spell_batch.py` for proposed text                                        | `just spell` (inside `nix develop`): the word/record reappears in `tmp/spell.tsv`, `spell: N unknown words...` nonzero. Not a "never edit" list like spell-nofix.txt: no script refuses to rewrite a record for being listed here                                                                                            |
+| `spell-nofix.txt`         | `Type:id  # reason`                                                                                            | a record with a deliberate misspelling                                                                                                            | `tools/checks/spell.py` (skips its check)                                                                            | listed records are never rewritten by `just replace` (`--exclude`), `tools/terms/glossary.py lint-fix`, `tools/edit/batch.py`, the book scripts, the case scripts or `tools/edit/prose_report.py`; a stale row (a fix already applied but still listed) silently keeps protecting a record that no longer needs it                     |
+| `topics.tsv`              | master, kind, topic_en, topic_es, note                                                                         | the registry row pairing one English topic to its Spanish translation (not an exception)                                                          | `tools/tree/align.py` (`pair_topics` stage 0), `tools/links/topics.py check`                                           | `just topics` (in `just lint`): `topics: N problems (rows M) -> ...`, must be 0. Maintained by `python3 -m tools.links.topics seed` and `tools/edit/rename_topic.py`, hand-edited only for rows the pairing cannot settle                                                                                                           |
+| `variety-keep.txt`        | `Type:id  # reason`                                                                                            | a record that deliberately keeps vosotros/vos (36 Lessons, Tribunal/Daedric speech, prophecies, quoted ancient books)                             | `tools/checks/variety.py` (skips it; also its own keep file)                                                         | `just variety`: a row with no peninsular usage left is reported but does not fail (`hits` must be 0). Listed records are never rewritten by `tools/terms/glossary.py lint-fix`, `tools/edit/batch.py`, the book scripts, the case scripts or `tools/edit/prose_report.py` (not by `just replace`, which only excludes spell-nofix.txt) |
+| `variety-lexicon.tsv`     | pattern, note, replacement (tab separated)                                                                     | one peninsular usage `variety` flags and its neutral Latin American replacement                                                                   | `tools/checks/variety.py`                                                                                            | not read by `keeps.py`, no staleness rule; a wrong pattern shows up as wrong or missing hits in `tmp/variety.tsv` under `just variety`                                                                                                                                                                                       |
 
 `.githooks/pre-commit` runs the staged check subset before a commit, and `git
 config core.hooksPath .githooks` (or `just hooks`) installs it. It runs
@@ -316,7 +319,7 @@ touches `name`, lists rather than writes a name that would pass the engine's
 conflicting copies. Run it with `--dry-run` first.
 
 `variety` flags peninsular Spanish for the neutral Latin American pass: the
-vosotros rules are in `tools/variety.py`, the word list and the keep file
+vosotros rules are in `tools/checks/variety.py`, the word list and the keep file
 are in the exceptions table above. It only reports.
 
 `topic-collisions` reports dialogue lines that accidentally hyperlink a topic:
@@ -356,7 +359,7 @@ id of another kind the English does not carry. Only what the registry does
 not name reaches the four heuristic stages, the last of which pairs by
 master, entry count and cell-insensitive filter sequence (TOOLING 175).
 
-`linkmap` (`tools/linkmap.py`, TOOLING 301) is the declared form of the
+`linkmap` (`tools/links/linkmap.py`, TOOLING 301) is the declared form of the
 same graph and the link gate of the check set (TOOLING 323;
 `topic-graph` is a diagnostic now). For every
 spoken line, `linkmap/links.tsv` lists each Spanish link as `link`
@@ -381,7 +384,7 @@ Spanish). `batch-apply` writes a translated batch back into every plugin copy
 of each record. It refuses the whole batch if an item drops a `%Placeholder`
 or a book tag, loses a declared `link`, adds a link that is neither declared
 nor in the item's `links_new`, or still reads peninsular. It rewrites the
-touched lines' rows in links.tsv in the same run (`tools/batch.py` has the
+touched lines' rows in links.tsv in the same run (`tools/edit/batch.py` has the
 checks; TOOLING 325).
 
 Each DialogueInfo item also carries `context`, what `just ctx` shows beyond
@@ -405,7 +408,7 @@ model writes and the strong one reviews on the pilot's evidence, DECISIONS
 40). Nothing in the workflow writes `src/`. Run it with `args: {chunks: [...],
 brief: "scratch/20260904-variety-brief.md", what: "dialogue lines"}`.
 
-In `tools/pass6/`, `make_units.sh` re-extracts a range of plan units (plan
+In `tools/runs/`, `make_units.sh` re-extracts a range of plan units (plan
 frozen in `tables/prose-plan.tsv`) and dedupes cross-unit twins,
 `apply_run.sh` dry-runs then applies a run's verified chunks, and `checks.sh`
 forwards to `just run-checks`. `run_loop.py` (`just run`) joins them for
@@ -485,12 +488,12 @@ The character-creation questions and level-up messages live in
 `data/Morrowind.ini`, not in a plugin. They are edited as `Ini` records in
 `ini/Morrowind.json`, which spell, variety and the batch tools scan like any
 plugin directory; `just build` packs the JSON back into the ini
-(`tools/ini_text.py`). `tools/fallback.py` then turns the text-bearing
+(`tools/build/ini_text.py`). `tools/build/fallback.py` then turns the text-bearing
 ini keys into the `fallback=` lines OpenMW reads, the same way
 `openmw-iniimporter` would (`just release` does this). For a development
 config, paste its output into openmw.cfg, or run the importer once:
 
-    python3 tools/fallback.py data/Morrowind.ini >> ~/Library/Preferences/openmw/openmw.cfg
+    python3 -m tools.build.fallback data/Morrowind.ini >> ~/Library/Preferences/openmw/openmw.cfg
 
 ## Dependencies
 
@@ -517,5 +520,5 @@ output is a fixed point. The changes are cosmetic to the game engine:
 - cell references are written in tes3conv's own order, so they may come
   back reordered
 - the header's `num_objects` is recomputed from the records written
-- `tools/split.py split` of a built plugin need not number its `NN_`
+- `tools/tree/split.py split` of a built plugin need not number its `NN_`
   files as `src/` does; compare records, not filenames

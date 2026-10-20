@@ -1,8 +1,7 @@
-"""Tokenizing of the text `tools/spell.py` checks."""
+"""Tokenizing of the text `tools/checks/spell.py` checks."""
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import spell  # noqa: E402
+from tools.checks import spell  # noqa: E402
 
 
 class TokensTests(unittest.TestCase):

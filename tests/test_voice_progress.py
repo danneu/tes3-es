@@ -4,8 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import voice_progress
+from tools.voice import voice_progress
 
 
 class VoiceProgressTests(unittest.TestCase):

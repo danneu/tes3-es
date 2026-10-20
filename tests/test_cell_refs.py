@@ -10,9 +10,8 @@ import tempfile
 from typing import Any
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import cell_refs  # noqa: E402
-import rename_cell  # noqa: E402
+from tools.checks import cell_refs  # noqa: E402
+from tools.edit import rename_cell  # noqa: E402
 
 Record = dict[str, Any]
 

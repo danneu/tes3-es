@@ -3,8 +3,7 @@ import os
 import tempfile
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import link_marks  # noqa: E402
+from tools.links import link_marks  # noqa: E402
 
 
 def topic(name: str, *lines: tuple[str, str, str]) -> list[dict]:

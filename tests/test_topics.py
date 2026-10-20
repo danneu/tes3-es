@@ -1,7 +1,7 @@
 """The topic registry: its file format, the seed, and what `check` reports.
 
 `topics.tsv` is the committed pairing of English and Spanish dialogue topics
-(tools/topics.py). The pairing itself is exercised in test_topic_pairs.py;
+(tools/links/topics.py). The pairing itself is exercised in test_topic_pairs.py;
 here the subject is the file and the checker that keeps it true.
 """
 import os
@@ -9,9 +9,8 @@ import tempfile
 import unittest
 from typing import Any
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import align  # noqa: E402
-import topics  # noqa: E402
+from tools.tree import align  # noqa: E402
+from tools.links import topics  # noqa: E402
 
 Record = dict[str, Any]
 SourceFile = tuple[str, list[Record]]
@@ -235,7 +234,7 @@ class CheckTest(unittest.TestCase):
 
 
 class RenameTest(unittest.TestCase):
-    """tools/rename_topic.py keeps the registry row in step with a rename."""
+    """tools/edit/rename_topic.py keeps the registry row in step with a rename."""
 
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
@@ -248,7 +247,7 @@ class RenameTest(unittest.TestCase):
         self.temp.cleanup()
 
     def test_only_the_renamed_master_s_row_moves(self) -> None:
-        import rename_topic
+        from tools.edit import rename_topic
         changed = rename_topic.update_registry("nieve", "nevada",
                                                {"Bloodmoon"}, self.path)
         self.assertEqual(changed, 1)
@@ -257,7 +256,7 @@ class RenameTest(unittest.TestCase):
                          {("Bloodmoon", "nevada"), ("Tribunal", "nieve")})
 
     def test_a_dry_run_writes_nothing(self) -> None:
-        import rename_topic
+        from tools.edit import rename_topic
         changed = rename_topic.update_registry("nieve", "nevada", {"Bloodmoon"},
                                                self.path, dry_run=True)
         self.assertEqual(changed, 1)
@@ -265,7 +264,7 @@ class RenameTest(unittest.TestCase):
         self.assertEqual({r.topic_es for r in back.rows}, {"nieve"})
 
     def test_the_plugin_directory_names_its_master(self) -> None:
-        import rename_topic
+        from tools.edit import rename_topic
         self.assertEqual(rename_topic.master_of_dir("src/Espanol - Bloodmoon"),
                          "Bloodmoon")
         self.assertEqual(rename_topic.master_of_dir("src/Espanol - Bloodmoon/"),

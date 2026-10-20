@@ -12,9 +12,9 @@ import json
 from typing import Any
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
+from tools.repo import ROOT
 
-from term_store import Store
+from tools.terms.term_store import Store
 
 REPO = ROOT
 

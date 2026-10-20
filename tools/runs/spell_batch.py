@@ -1,0 +1,116 @@
+"""Read-only proposed-text spelling diagnostic; never application evidence."""
+import sys
+
+sys.dont_write_bytecode = True
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+from typing import Any
+
+from tools.repo import ROOT
+from tools.checks import spell
+
+JsonObject = dict[str, Any]
+
+
+def target(item: Any) -> dict[str, str]:
+    if not isinstance(item, dict) or not isinstance(item.get('meta', {}), dict):
+        raise ValueError('batch item and meta must be objects')
+    meta: JsonObject = item.get('meta', {})
+    if any(value != 'core' for value in (item.get('scope', 'core'),
+                                        meta.get('scope', 'core'))):
+        raise ValueError('batch target must have core scope')
+    if item.get('type') not in ('DialogueInfo', 'Book') or item.get('field') != 'text':
+        raise ValueError('batch target must be DialogueInfo.text or Book.text')
+    if not isinstance(item.get('id'), str) or not item['id'].strip():
+        raise ValueError('batch target requires a nonblank string id')
+    if not isinstance(item.get('es_new'), str):
+        raise ValueError('batch target requires es_new text')
+    ref: dict[str, str] = dict(scope='core', type=item['type'], id=item['id'], field='text')
+    if item['type'] == 'DialogueInfo':
+        topic: Any = meta.get('topic', item.get('topic'))
+        if not isinstance(topic, str) or not topic.strip():
+            raise ValueError('DialogueInfo target requires exact topic')
+        if 'topic' in item and item['topic'] != topic:
+            raise ValueError('conflicting target topics')
+        ref['topic'] = topic
+    return ref
+
+
+def inspect(root: Path, paths: list[Path]) -> JsonObject:
+    """Check complete proposals with the corpus rules, then recheck input bytes."""
+    if not paths:
+        raise ValueError('at least one explicit batch is required')
+    root = root.resolve()
+    inputs: list[Path] = [path.resolve() for path in paths]
+    rules: list[Path] = [root / 'spell-allow.txt', root / 'spell-nofix.txt']
+    snapshots: dict[Path, bytes] = {path: path.read_bytes() for path in inputs + rules}
+    allow: set[str]
+    skip: set[str]
+    allow, skip = spell.parse_allow(snapshots[rules[0]].decode('utf-8'))
+    skip |= {line.split('#', 1)[0].strip().lower()
+             for line in snapshots[rules[1]].decode('utf-8').splitlines()} - {''}
+    counts: Counter[str] = Counter()
+    locations: dict[str, dict[tuple[str, ...], JsonObject]] = {}
+    seen: set[tuple[str, ...]] = set()
+    skipped: list[dict[str, str]] = []
+    for path in inputs:
+        items: Any = json.loads(snapshots[path])
+        if not isinstance(items, list) or not items:
+            raise ValueError(f'{path}: expected a nonempty batch array')
+        for item in items:
+            ref: dict[str, str] = target(item)
+            key: tuple[str, ...] = tuple(ref.get(name, '').lower()
+                                        for name in ('scope', 'type', 'id', 'field', 'topic'))
+            if key in seen:
+                raise ValueError(f'duplicate batch target: {ref}')
+            seen.add(key)
+            if f"{ref['type']}:{ref['id']}".lower() in skip:
+                skipped.append(ref)
+                continue
+            for word in spell.tokens(item['es_new']):
+                if spell.fold(word) in allow:
+                    continue
+                counts[word] += 1
+                entry: JsonObject = locations.setdefault(word, {}).setdefault(
+                    key, dict(target=ref, occurrences=0))
+                entry['occurrences'] += 1
+    bad: dict[str, list[str]] = spell.hunspell(sorted(counts), strict=True)
+    rows: list[JsonObject] = [dict(word=word, occurrences=counts[word],
+                                 kind=spell.kind(word, suggestions), suggestions=suggestions,
+                                 targets=list(locations[word].values()))
+                              for word, suggestions in bad.items()]
+    rows.sort(key=lambda row: (-row['occurrences'], row['word']))
+    for path, data in snapshots.items():
+        if path.read_bytes() != data:
+            raise ValueError(f'input changed during spelling check: {path}')
+
+    def binding(path: Path) -> dict[str, str]:
+        return dict(path=str(path), sha256=hashlib.sha256(snapshots[path]).hexdigest())
+
+    return dict(version=1, advisory=True, root=str(root), inputs=[binding(p) for p in inputs],
+                rules=[binding(p) for p in rules], items=len(seen), skipped=skipped,
+                unknown_words=len(rows), occurrences=sum(row['occurrences'] for row in rows),
+                unknown=rows)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('batches', nargs='+', type=Path)
+    args = parser.parse_args(argv)
+    try:
+        report: JsonObject = inspect(args.root, args.batches)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f'spell-batch: {exc}', file=sys.stderr)
+        return 2
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 1 if report['unknown_words'] else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

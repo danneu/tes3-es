@@ -25,7 +25,7 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Removes the hand-copied Python snippets and the "(next commit fills)"
       dance, whose per-run overhead multiplies with TR's dialogue volume.
       Status: done as a thin loop over the existing pieces --
-      `tools/pass6/run_loop.py` (`just run`), TOOLING 345. `prepare`
+      `tools/runs/run_loop.py` (`just run`), TOOLING 345. `prepare`
       extracts and writes the workflow args; the session launches the
       workflow; `finish` collects disputes from the journals, dry-runs,
       spellchecks (spell-allow candidates), drafts the run-log row, and

@@ -11,9 +11,8 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import align  # noqa: E402
-import coverage  # noqa: E402
+from tools.tree import align  # noqa: E402
+from tools.checks import coverage  # noqa: E402
 
 GAP_HEADER = "\t".join(align.COVERAGE_COLUMNS) + "\n"
 KEEP_HEADER = "# " + "\t".join(coverage.KEEP_COLUMNS) + "\n"

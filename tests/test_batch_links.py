@@ -1,8 +1,8 @@
 """The batch round trip and links.tsv (linkmap/README.md "Integration plan").
 
-`tools/batch.py extract` shows a spoken line's declared rows as `links`;
+`tools/edit/batch.py extract` shows a spoken line's declared rows as `links`;
 `apply` refuses a batch that loses a declared link or adds an undeclared
-one, and rewrites the line's rows in the same write. `tools/ctx.py` shows
+one, and rewrites the line's rows in the same write. `tools/edit/ctx.py` shows
 a spoken line the same rows. Each test builds the
 linkmap fixture tree, seeds its manifest, drives batch.py's command line
 and asserts on the exit code, the report, src/ and links.tsv.
@@ -16,9 +16,8 @@ import sys
 import unittest
 from collections.abc import Mapping, Sequence
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import batch  # noqa: E402
-import ctx  # noqa: E402
+from tools.edit import batch  # noqa: E402
+from tools.edit import ctx  # noqa: E402
 from test_linkmap import L, Fixture, info, topic  # noqa: E402
 
 Item = Mapping[str, object]

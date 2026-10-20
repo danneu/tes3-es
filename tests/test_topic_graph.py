@@ -3,10 +3,9 @@ import os
 import tempfile
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import topic_collisions  # noqa: E402
-import topic_graph  # noqa: E402
-import topics as topic_registry  # noqa: E402
+from tools.links import topic_collisions  # noqa: E402
+from tools.links import topic_graph  # noqa: E402
+from tools.links import topics as topic_registry  # noqa: E402
 
 Record = dict[str, object]
 

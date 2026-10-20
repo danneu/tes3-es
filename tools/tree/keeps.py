@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""One reader and one policy for the TSV exception files the checkers read.
+
+An exception file names what it excuses, one row per finding the owner
+reviewed and accepted, with the reason in the last column. A row that
+excuses nothing is a problem of its own: it is the record of a decision
+that no longer describes the tree. Every checker that reads one of these
+files reports its stale rows one line each and exits 1, exactly as
+`coverage` and `dupes` did first (TOOLING 177, 179).
+
+The exception files, their columns and the column a `*` may stand in:
+
+    link-keep.tsv             id, topic, note
+    coverage-keep.tsv         side, type, id, field, note (`*` field)
+    dupes-keep.tsv            kind, topic, id, note       (`*` id)
+    twins-keep.tsv            kind, who, en, variants, note
+    twins-sex-words.tsv       masculine, feminine, note
+    cell-refs-keep.tsv        record, value, note
+    cell-parity-keep.tsv      kind, value, note
+    esm-drift-keep.tsv        type, id, field, note       (`*` field)
+
+Each checker names its own columns in its `keeps.read` call, which is the
+authority; other TSV files of the tree (ratchet.tsv, read by
+tools/checks/runner.py) use this reader too.
+
+A hyperlink exception is a row of linkmap/links.tsv, which has its own
+reader (`linkmap.read_map`) and its own stale rule (`linkmap check`). The
+two topic-graph keep files it replaced were deleted (TOOLING 344).
+
+The format is the same in all of them:
+
+  * a line whose first non-blank character is `#` is a comment, and a blank
+    line is ignored. `#` is not a comment character inside a row: the notes
+    are prose;
+  * one comment line is the header, and names the columns separated by tabs
+    (`# side<TAB>type<TAB>id<TAB>field<TAB>note`). It is required: a file
+    whose header does not match what the checker asks for is an error, not
+    a silently mis-read file;
+  * a row has exactly as many tab-separated fields as the header names.
+    Every field is required and is stripped of surrounding blanks -- the
+    note included, so a row always says why;
+  * a key column may hold `*` only where the checker allows it, and a `*`
+    row is stale on the same terms as any other: it matched nothing;
+  * two rows with the same key are an error, not a silent overwrite.
+
+Keys are compared case-folded, as the checkers compare the ids and topics
+they name. `Keeps.match` returns the key that excuses a finding -- the exact
+row, else the wildcard rule -- and the caller collects those in a `used`
+set. `Keeps.stale(used)` turns that into the rows nothing used, and
+`summary` writes the standard `K stale (J kept)` fragment of the summary
+line every one of these checkers ends with.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+
+ANY = "*"
+
+# One row's key: the key columns, case-folded, in the file's own order.
+Key = tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Row:
+    """One exception row, with the place it was written."""
+    key: Key                    # the key columns, case-folded
+    values: tuple[str, ...]     # the key columns as the file spells them
+    note: str
+    path: str
+    line: int
+
+    def where(self) -> str:
+        return f"{os.path.basename(self.path)}:{self.line}"
+
+    def shown(self) -> str:
+        return " ".join(self.values)
+
+    def stale_line(self, check: str) -> str:
+        """The one line a checker prints for a stale row."""
+        return f"{check}: stale {self.where()} {self.shown()} {self.note}"
+
+
+@dataclass(frozen=True)
+class Keeps:
+    """The rows of one exception file, keyed case-folded."""
+    path: str
+    columns: tuple[str, ...]    # the key columns, the note column dropped
+    wildcard: tuple[str, ...]   # the key columns a `*` may stand in
+    rows: dict[Key, Row]
+
+    def __contains__(self, key: Key) -> bool:
+        return key in self.rows
+
+    def __len__(self) -> int:
+        return len(self.rows)
+
+    def note(self, key: Key) -> str:
+        return self.rows[key].note
+
+    def match(self, key: Key) -> Key | None:
+        """The key that excuses this finding: the exact row, else a rule."""
+        if key in self.rows:
+            return key
+        for column in self.wildcard:
+            index = self.columns.index(column)
+            rule = key[:index] + (ANY,) + key[index + 1:]
+            if rule in self.rows:
+                return rule
+        return None
+
+    def stale(self, used: set[Key]) -> list[Row]:
+        """The rows nothing used, in the order the file lists them."""
+        return [row for key, row in self.rows.items() if key not in used]
+
+
+def read(path: str, columns: tuple[str, ...], wildcard: tuple[str, ...] = (),
+         choices: dict[str, tuple[str, ...]] | None = None) -> Keeps:
+    """Read one exception file. A missing file excuses nothing.
+
+    `columns` names every column, the note last; `wildcard` names the key
+    columns a `*` may stand in; `choices` restricts a column to a fixed set
+    of values (`side`, `kind`).
+    """
+    if len(columns) < 2 or columns[-1] != "note":
+        raise ValueError(f"{path}: the last column must be the note")
+    keys = columns[:-1]
+    for column in wildcard:
+        if column not in keys:
+            raise ValueError(f"{path}: no key column named {column!r}")
+    rows: dict[Key, Row] = {}
+    if not path or not os.path.exists(path):
+        return Keeps(path, keys, wildcard, rows)
+    header = False
+    with open(path, encoding="utf-8") as stream:
+        for number, raw in enumerate(stream, 1):
+            body = raw.rstrip("\n")
+            if not body.strip():
+                continue
+            if body.lstrip().startswith("#"):
+                named = tuple(p.strip() for p in
+                              body.lstrip().lstrip("#").split("\t"))
+                if named == columns:
+                    header = True
+                continue
+            parts = [p.strip() for p in body.split("\t")]
+            if len(parts) != len(columns):
+                raise ValueError(f"{path}:{number}: need "
+                                 + "<TAB>".join(columns))
+            values, note = tuple(parts[:-1]), parts[-1]
+            for column, value in zip(keys, values):
+                if not value:
+                    raise ValueError(f"{path}:{number}: {column} is required")
+                if value == ANY and column not in wildcard:
+                    raise ValueError(f"{path}:{number}: {column} cannot be *")
+                allowed = (choices or {}).get(column)
+                if allowed is not None and value not in allowed:
+                    raise ValueError(f"{path}:{number}: {column} must be "
+                                     + " or ".join(allowed))
+            if not note:
+                raise ValueError(f"{path}:{number}: a row needs a note")
+            key: Key = tuple(v.lower() for v in values)
+            if key in rows:
+                raise ValueError(f"{path}:{number}: duplicate row, "
+                                 f"already at line {rows[key].line}")
+            rows[key] = Row(key, values, note, path, number)
+    if not header:
+        raise ValueError(f"{path}: no `# " + "<TAB>".join(columns)
+                         + "` header line")
+    return Keeps(path, keys, wildcard, rows)
+
+
+def summary(stale: int, kept: int) -> str:
+    """The standard fragment every one of these summary lines ends with."""
+    return f"{stale} stale ({kept} kept)"

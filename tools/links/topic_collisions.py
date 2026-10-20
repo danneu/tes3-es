@@ -1,0 +1,556 @@
+#!/usr/bin/env python3
+"""Report dialogue lines that accidentally hyperlink a Spanish topic id.
+
+Usage:
+    topic_collisions.py <aligned.tsv> <src_dir>...
+        --en <english.json>... [--out <report.tsv>] [--ok <exceptions.tsv>]
+        [--map <links.tsv>]
+
+The engine turns a topic id into a hyperlink case-insensitively in a line
+the speaker can say and that speaker has a response on the topic, but not
+on whole-word edges: in openmw f4bec41444214a7903bebd178389ca22ca13f646,
+apps/openmw/mwdialogue/keywordsearch.cpp:36-64
+`KeywordSearch::highlightKeywords` only requires a separator from the set
+"\n\r \t'\"([" (`wordSeparators`) *before* a candidate match; nothing is
+required after it, so a topic id also links as the prefix of a longer word
+("guard" inside "guardia"). English topic ids are proper nouns, so this
+never bites; a translated id can be an ordinary Spanish word. "Vas" is a
+Dwemer ruin answered by Ulyne Henim and Percius Mercius, and it is also the
+verb: every line they can say with "vas a" in it links to the ruin. This
+module shares that engine model with `protect.py`
+(`protect.trie_matches`/`protect.resolve_overlaps`) rather than
+re-approximating it with a whole-word regex.
+
+The check is data-driven, so it also covers Tamriel Rebuilt:
+
+  * every live Topic id is a candidate. Until 2026-09-23 only single-word
+    ids hunspell es_ES knew were, which hid ids that are not words but
+    prefix ones: `guar` paints "guardia" and "guarida", `Mara` paints
+    "maravilloso" (TOOLING 231);
+  * a line is reported when its Spanish contains the topic id the way the
+    engine would link it (leading separator, no trailing check, overlaps
+    resolved longest-first), its English does NOT already spell the English
+    topic id as a deliberate whole-word link (a reporting filter -- project
+    policy via `protect.whole_word_only`, not the engine's own rule -- so a
+    real, deliberate link is not reported), and the line's speaker filters
+    are compatible with at least one response of the topic.
+
+Compatibility is field by field over speaker_id, race, class, faction, sex
+and cell: compatible when either side is empty or the two are equal, and
+for the cell when one is a case-insensitive prefix of the other. The engine
+tests a cell filter as a prefix of the player's cell name
+(apps/openmw/mwdialogue/filter.cpp:196-203 `Filter::testActor`,
+`ciStartsWith`, openmw f4bec41444214a7903bebd178389ca22ca13f646), and a
+topic only paints in the window of an NPC who answers it (DECISIONS 206), so
+a line said in one cell cannot link a topic answered only in another.
+Rank, disposition and the script filters are ignored. A line with no speaker
+filters is compatible with everything, which is the case that matters: a
+generic Greeting the named NPC can also say links just the same.
+
+Output (TSV, --out, default tmp/topic-collisions.tsv):
+    topic_es, topic_en, type, id, field, speaker, snippet
+`speaker` is the non-empty filter values of the line joined by ";", and
+`snippet` 120 characters of the Spanish around the match. `type` and `id`
+address the record, so `just ctx DialogueInfo <id>` opens it.
+
+Declared links (default linkmap/links.tsv, TOOLING 322): a match the
+hyperlink manifest already declares is not reported. That is a `link` row
+for the topic, or an `accident` row for the topic whose `word` is the word
+the match sits in (`linkmap.word_at`), on the line itself or, for a
+speaker-sex copy aligned as one, on its sibling, exactly as `linkmap check`
+looks rows up (`linkmap.Manifest.for_line`). The manifest is the only
+exception list: the separate ok file this script also read was deleted
+(TOOLING 344), and the manifest carried every row of it. This review list
+reports no stale rows: `linkmap check` does that for the manifest.
+
+Exit code is always 0; the count is the report.
+"""
+
+import argparse
+import os
+import re
+import sys
+from collections import Counter
+from typing import TYPE_CHECKING, Any
+
+from tools.tree import align  # noqa: E402
+from tools.tree import protect  # noqa: E402
+from tools.tree.aligned import read_aligned  # noqa: E402
+
+if TYPE_CHECKING:
+    from tools.links.topics import Registry
+
+from tools.repo import ROOT  # noqa: E402
+HERE = str(ROOT)
+
+# Dialogue kinds whose entries are spoken lines the engine hyperlinks. Not
+# Voice (Hello, Idle, Attack, Hit, Flee, Thief...): `DialogueManager::say`
+# shows those only as a subtitle message box, never through the dialogue
+# window's hypertext (openmw f4bec41444214a7903bebd178389ca22ca13f646,
+# apps/openmw/mwdialogue/dialoguemanagerimp.cpp:625-656; TOOLING 238).
+LINE_TYPES = {"Topic", "Greeting", "Persuasion"}
+
+# The speaker filters that are compared; rank and the script filters are
+# ignored, as is the disposition. The cell compares by prefix (`compatible`).
+SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
+                  "speaker_faction", "sex", "speaker_cell")
+
+SNIPPET = 120
+
+
+def esc(s):
+    return align.esc(s)
+
+
+# --- src ------------------------------------------------------------------
+
+def speaker(rec):
+    """The filters of one DialogueInfo, lowercased, empty string for "any"."""
+    out = {f: str(rec.get(f) or "").strip().lower()
+           for f in SPEAKER_FIELDS if f != "sex"}
+    sex = str((rec.get("data") or {}).get("speaker_sex") or "").strip().lower()
+    out["sex"] = "" if sex in ("", "any") else sex
+    return out
+
+
+def compatible(line, resp, cells: bool = True) -> bool:
+    """Could one actor pass both filter sets? Empty means "any".
+
+    The engine matches a cell filter as a prefix of the current cell's name,
+    so two cell filters can both pass when one is a prefix of the other.
+    `cells=False` ignores the cell: `topic_graph.py` tests the English side
+    with the Spanish line's filters, and cell names are translated.
+    """
+    for f in SPEAKER_FIELDS:
+        a, b = line[f], resp[f]
+        if not a or not b or a == b or (f == "speaker_cell" and not cells):
+            continue
+        if f == "speaker_cell" and (a.startswith(b) or b.startswith(a)):
+            continue
+        return False
+    return True
+
+
+def scan_src(dirs):
+    """(topics, lines, es_topics, dead) over src/.
+
+    topics:    Topic id as written -> [speaker filters of its responses]
+    lines:     [(id, topic id, speaker filters, Spanish text, sex-copy
+               sibling)] for every spoken DialogueInfo, one entry per plugin
+               copy. The sibling is `align.sex_copy_of` the previous live
+               info of the topic, "" when there is none.
+    es_topics: the same dialogue in align.scan's shape, so align's own
+               topic pairing can name the English topic.
+    dead:      the indices of es_topics the plugin deletes -- the rename
+               stubs, which are not topics of the built game (see
+               `english_ids`).
+    """
+    topics, lines, es_topics = {}, [], []
+    dead: set[int] = set()
+    for records in align.src_files(dirs):
+        cur, kind, sig = None, None, None
+        before = None  # the previous live info of the topic
+        for rec in records:
+            t = rec.get("type")
+            if t == "Dialogue":
+                before = None
+                cur, kind = str(rec.get("id") or ""), rec.get("dialogue_type")
+                sig = (cur, kind, [])
+                es_topics.append(sig)  # align.scan's shape: deleted ones too
+                if align.deleted(rec):
+                    dead.add(len(es_topics) - 1)
+                    # The English topic the Spanish plugin replaced with a
+                    # renamed copy: no longer a topic in the built plugin.
+                    cur, kind = None, None
+                elif kind == "Topic" and cur.strip():
+                    topics.setdefault(cur, [])
+            elif t == "DialogueInfo" and cur is not None:
+                if align.deleted(rec):
+                    continue
+                sig[2].append((str(rec.get("id") or "").lower(),
+                               align.info_sig(rec),
+                               str(rec.get("speaker_id") or ""),
+                               str(rec.get("script_text") or "")))
+                who = speaker(rec)
+                if kind == "Topic":
+                    topics[cur].append(who)
+                if kind in LINE_TYPES:
+                    lines.append((str(rec.get("id") or ""), cur, who,
+                                  str(rec.get("text") or ""),
+                                  align.sex_copy_of(rec, before) or ""))
+                before = rec
+    return topics, lines, es_topics, dead
+
+
+# --- English --------------------------------------------------------------
+
+def english_topic_index(en_topics: list[align.Topic],
+                        in_topic: dict[tuple[int, str], dict[str, str]]
+                        ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """(entry id (lower) -> English topic ids, English text -> topic ids).
+
+    Both indexes are restricted to Topic dialogue and are used as votes, so
+    each maps to the *set* of topics that hold the evidence: an entry id or
+    a line of text that two topics share proves nothing about either.
+    """
+    by_entry: dict[str, set[str]] = {}
+    by_text: dict[str, set[str]] = {}
+    for i, (tid, dtype, infos) in enumerate(en_topics):
+        if dtype != "Topic" or not tid.strip():
+            continue
+        for iid, _s, _sp, _st in infos:
+            by_entry.setdefault(iid, set()).add(tid.lower())
+            text = (in_topic.get((i, iid)) or {}).get("text", "")
+            if text.strip():
+                by_text.setdefault(align.esc(text), set()).add(tid.lower())
+    return by_entry, by_text
+
+
+def vote_pairs(aligned: str | os.PathLike[str], wanted: set[str],
+               by_entry: dict[str, set[str]], by_text: dict[str, set[str]]
+               ) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """({Spanish topic (lower): English topic (lower)}, {topic: tied names}).
+
+    The vote that pairs a topic whose entry ids were all regenerated. Every
+    aligned DialogueInfo row names its Spanish topic and carries the English
+    text align.py paired it with; whichever English Topic that line belongs
+    to is one vote for "this Spanish topic is that English topic". A row
+    votes only when the evidence names exactly one English topic, by entry
+    id where the id survived translation and by the English text otherwise.
+    The majority wins; a tie pairs nothing and is reported.
+    """
+    votes: dict[str, Counter[str]] = {}
+    for row in read_aligned(aligned, core_only=True):
+        if row.get("type") != "DialogueInfo" or row.get("field") != "text":
+            continue
+        topic = row.get("topic", "").lower()
+        if topic not in wanted:
+            continue
+        cands = by_entry.get(row["id"].lower()) or by_text.get(row["en"]) or set()
+        if len(cands) == 1:
+            votes.setdefault(topic, Counter())[next(iter(cands))] += 1
+    pairs: dict[str, str] = {}
+    ties: dict[str, list[str]] = {}
+    for topic, counted in votes.items():
+        best = max(counted.values())
+        winners = sorted(name for name, n in counted.items() if n == best)
+        if len(winners) == 1:
+            pairs[topic] = winners[0]
+        else:
+            ties[topic] = winners
+    return pairs, ties
+
+
+def english_ids(en_paths: list[str], es_topics: list[align.Topic],
+                failures: list[dict[str, Any]] | None = None,
+                dead: set[int] | None = None,
+                aligned: str | os.PathLike[str] | None = None,
+                report: bool = False,
+                registry: "Registry | None" = None,
+                en_snapshot: tuple[list[align.Topic],
+                                   dict[tuple[int, str], dict[str, str]]]
+                | None = None) -> dict[str, list[str]]:
+    """Spanish topic id (lower) -> all paired English topic names.
+
+    align.py already pairs the two dialogue trees -- by shared entry id, by
+    topic id, then by structural signature -- because the Spanish plugins
+    regenerated ~4000 entry ids. Reusing it keeps one answer in the project
+    for "which English topics share this translated name".
+
+    Two corrections sit on top of it:
+
+      * `dead` names the indices of the `DELETED` Dialogue stubs
+        `rename_topic.py` leaves where a topic was renamed. They are not
+        topics of the built game, and offering them to `align.pair_topics`
+        loses the rename: the empty `pilgrimage` stub wins stage 2 (same
+        topic id) against the English `pilgrimage`, so the live
+        `peregrinaje` is left to pair with Bethesda's typo topic
+        `pligrimage`, and both `topic_collisions.py` and `topic_graph.py`
+        then read the graph wrong on either side. Excluding them is not a
+        change of pairing policy: `protect.Vocabulary.add` already refuses
+        the same records (DECISIONS 78(1), 130).
+      * `aligned` turns the remaining unpaired live topics over to
+        `vote_pairs`, which reads the pairing align.py already committed to
+        line by line instead of guessing from signature overlap. That is
+        what places the Bloodmoon topics whose entry ids were all
+        regenerated and whose names were translated, `snow`/`nieve` and
+        `wolves`/`lobos` among them, which `MIN_TOPIC_OVERLAP` never
+        reaches.
+
+      * `registry` is the committed `topics.tsv` (`align.read_topics`) and is
+        read directly as the authority. Rows for the same Spanish id across
+        masters are unioned. Only callers without a registry use the older
+        heuristic stages and aligned-row vote.
+
+      * `en_snapshot` lets a caller that already read the English masters
+        provide their topics and text index. It changes no pairing result.
+
+    An English topic absent from the registry whose entries all belong to
+    one Spanish topic is still attached as an alias (Bethesda's duplicate
+    `pilgrimage`/`pligrimage` entries). A topic still unpaired falls back to
+    an identical English id, which is what a topic named after a place has
+    ("Vas"). A registry row with an empty English side is settled, not
+    unpaired. With `report`, actual ties and unpaired live topics are listed
+    on stderr and counted on a summary line of their own.
+    """
+    if en_snapshot is None:
+        _en, en_topics, in_topic = align.scan(align.json_files(en_paths))
+    else:
+        en_topics, in_topic = en_snapshot
+    names: dict[str, str] = {}
+    for tid, dtype, _infos in en_topics:
+        if dtype == "Topic" and tid.strip():
+            names.setdefault(tid.lower(), tid)
+
+    dropped = set(dead or ())
+    live = [n for n in range(len(es_topics)) if n not in dropped]
+    subset = [es_topics[n] for n in live]
+    origins: dict[str, dict[str, str]] = {}
+    if registry is not None:
+        # The committed registry is the answer, and unlike pair_topics it can
+        # be read without reparsing master metadata or guessing through the
+        # merged three-master tree. Unioning rows with the same Spanish id is
+        # intentional: the id can patch the same topic in several masters.
+        live_ids = {tid.lower() for tid, kind, _infos in subset
+                    if kind == "Topic" and tid.strip()}
+        for row in registry.rows:
+            es_id = row.topic_es.lower()
+            if (row.kind == "Topic" and es_id in live_ids
+                    and row.topic_en):
+                origins.setdefault(es_id, {}).setdefault(
+                    row.topic_en.lower(), row.topic_en)
+    else:
+        for i, j in align.pair_topics(en_topics, subset, failures):
+            es_id, en_id = subset[i][0].lower(), en_topics[j][0]
+            if es_id and en_id:
+                origins.setdefault(es_id, {}).setdefault(en_id.lower(), en_id)
+
+    settled_without_english: set[str] = set()
+    if registry is not None:
+        paired_names = {row.topic_es.lower() for row in registry.rows
+                        if row.kind == "Topic" and row.topic_es and row.topic_en}
+        settled_without_english = {
+            row.topic_es.lower() for row in registry.rows
+            if row.kind == "Topic" and row.topic_es and not row.topic_en
+            and row.topic_es.lower() not in paired_names
+        }
+
+    # An English topic no Spanish topic claimed, all of whose entries live in
+    # one live Spanish topic, is another name for that topic rather than a
+    # topic the translation dropped. Bethesda shipped the single entry of
+    # "pilgrimage" a second time under the typo "pligrimage": pair_topics is
+    # one-to-one, so the Spanish "peregrinaje" can only win one of the two,
+    # and the other would read as a missing link on every line.
+    owner: dict[str, set[str]] = {}
+    for n in live:
+        tid, dtype, infos = es_topics[n]
+        if dtype != "Topic" or not tid.strip():
+            continue
+        for iid, _s, _sp, _st in infos:
+            owner.setdefault(iid, set()).add(tid.lower())
+    claimed = {name for labels in origins.values() for name in labels}
+    for tid, dtype, infos in en_topics:
+        if dtype != "Topic" or not infos or tid.lower() in claimed:
+            continue
+        owners = [owner.get(iid) for iid, _s, _sp, _st in infos]
+        if all(o and o == owners[0] for o in owners) and len(owners[0]) == 1:
+            es_id = next(iter(owners[0]))
+            if es_id not in settled_without_english:
+                origins.setdefault(es_id, {})[tid.lower()] = tid
+    unpaired = {es_topics[n][0].lower() for n in live
+                if es_topics[n][1] == "Topic" and es_topics[n][0].strip()
+                and not origins.get(es_topics[n][0].lower())
+                and es_topics[n][0].lower() not in settled_without_english}
+    ties: dict[str, list[str]] = {}
+    if aligned and unpaired and os.path.exists(aligned):
+        by_entry, by_text = english_topic_index(en_topics, in_topic)
+        voted, ties = vote_pairs(aligned, unpaired, by_entry, by_text)
+        for es_id, en_id in voted.items():
+            origins.setdefault(es_id, {}).setdefault(en_id, names[en_id])
+            unpaired.discard(es_id)
+
+    for n in live:  # a topic that kept its English id needs no pairing
+        tid = es_topics[n][0]
+        if (not origins.get(tid.lower()) and tid.lower() in names
+                and tid.lower() not in settled_without_english):
+            origins[tid.lower()] = {tid.lower(): names[tid.lower()]}
+            unpaired.discard(tid.lower())
+    if report:
+        if ties:
+            print(f"topic-pairing: {len(ties)} topics tied and stayed unpaired: "
+                  + ", ".join(sorted(ties)), file=sys.stderr)
+        if unpaired:
+            print(f"topic-pairing: {len(unpaired)} live topics unpaired: "
+                  + ", ".join(sorted(unpaired)), file=sys.stderr)
+        # Unconditional summary, so the check runner can ratchet the counts.
+        print(f"topic-pairing: {len(ties)} tied, {len(unpaired)} unpaired",
+              file=sys.stderr)
+    return {topic: sorted(labels.values(), key=str.lower)
+            for topic, labels in origins.items()}
+
+
+def read_english(aligned: str | os.PathLike[str],
+                 copies: set[str] | None = None
+                 ) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
+    """(id (lower), topic (lower)) -> English text, plus an id-only index.
+
+    `copies`, when given, collects the lower ids aligned as speaker-sex
+    copies, the ones whose sibling's manifest rows apply (TOOLING 276)."""
+    by_key: dict[tuple[str, str], str] = {}
+    by_id: dict[str, str] = {}
+    rows = list(read_aligned(aligned, core_only=True))
+    for d in rows:
+        if d.get("type") != "DialogueInfo" or d.get("field") != "text":
+            continue
+        if copies is not None and d.get("match") == align.MATCH_SEX_COPY:
+            copies.add(d["id"].lower())
+        i, topic = d["id"].lower(), d.get("topic", "").lower()
+        if (i, topic) in by_key and by_key[(i, topic)] != d["en"]:
+            raise ValueError(f"topic-collisions: ambiguous English for {i} topic {topic}")
+        by_key[(i, topic)] = d["en"]
+        # Only genuinely topic-less legacy rows allow an id-only lookup.
+        if not topic:
+            by_id[i] = d["en"]
+    return by_key, by_id
+
+
+# --- exceptions -----------------------------------------------------------
+
+def read_manifest(path: str | None) -> Any:
+    """The hyperlink manifest as `linkmap check` indexes it, or None when
+    there is no file. linkmap imports this module, so it is imported here,
+    when the check runs."""
+    if not path or not os.path.exists(path):
+        return None
+    from tools.links import linkmap  # noqa: E402
+    return linkmap.Manifest(linkmap.read_map(path))
+
+
+def declared(manifest: Any, iid: str, topic: str, sibling: str, t_es: str,
+             word: str) -> bool:
+    """Whether the manifest declares this match: a `link` row for the
+    topic, or an `accident` row for the topic through this word."""
+    low = t_es.lower()
+    for row in manifest.for_line(iid, topic, sibling):
+        if row.topic.lower() != low:
+            continue
+        if row.kind == "link" or (row.kind == "accident"
+                                  and row.word.lower() == word):
+            return True
+    return False
+
+
+# --- the check ------------------------------------------------------------
+
+def word_at(text: str, beg: int, end: int) -> str:
+    """The lowercased word a match sits in: the match, run on to the end of
+    the word it ends in ("vas", "guardias"). linkmap/links.tsv keys an
+    accident row by it (`linkmap.word_at` is this function)."""
+    stop = end
+    while stop < len(text) and text[stop].isalnum():
+        stop += 1
+    return text[beg:stop].lower()
+
+
+def snippet(text, start, end):
+    pad = max(0, SNIPPET - (end - start)) // 2
+    a, b = max(0, start - pad), min(len(text), end + pad)
+    s = text[a:b]
+    return ("..." if a else "") + esc(s) + ("..." if b < len(text) else "")
+
+
+def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
+          map_path: str | None = None) -> tuple[int, int]:
+    copies: set[str] = set()
+    en_by_key, en_by_id = read_english(aligned, copies)
+    topics, lines, es_topics, dead = scan_src(src_dirs)
+    en_of = english_ids(en_paths, es_topics, dead=dead, aligned=aligned,
+                        report=True, registry=align.read_topics())
+
+    words = sorted(t for t in topics if t.strip())
+
+    cands = {}
+    for t in words:
+        origins = en_of.get(t.lower(), [])
+        # The English side is a reporting filter, not the engine model: a
+        # deliberate whole-word link in the English line means the Spanish
+        # occurrence is a real, intended translation of it, so it is
+        # narrowed with protect.whole_word_only rather than left as an
+        # engine-true (prefix-permitting) match.
+        origin_trie = protect.build_trie(o.lower() for o in origins) if origins else None
+        cands[t.lower()] = (t, "; ".join(origins), origin_trie, topics[t])
+    if not cands:
+        return 0, 0
+    topic_trie = protect.build_trie(cands)
+
+    manifest = read_manifest(map_path)
+    by_manifest: set[tuple[str, str, str]] = set()
+    rows, seen = [], set()
+    for iid, topic, who, es, copy_of in lines:
+        sibling = copy_of if iid.lower() in copies else ""
+        # The engine model: a separator required before a match, nothing
+        # required after it, longest match wins on overlap.
+        matches = protect.resolve_overlaps(protect.trie_matches(es, topic_trie))
+        for beg, end, key in matches:
+            hit = cands.get(key)
+            if hit is None:
+                continue
+            t_es, t_en, origin_trie, responses = hit
+            if manifest is not None and declared(
+                    manifest, iid, topic, sibling, t_es, word_at(es, beg, end)):
+                by_manifest.add((t_es.lower(), iid.lower(), topic.lower()))
+                continue
+            copy_key = (t_es.lower(), iid.lower(), topic.lower(), es,
+                        tuple(who[f] for f in SPEAKER_FIELDS))
+            if copy_key in seen:
+                continue
+            en = en_by_key.get((iid.lower(), topic.lower()))
+            if en is None:
+                en = en_by_id.get(iid.lower(), "")
+            en = en.replace("\\n", " ")
+            if origin_trie is not None:
+                en_matches = protect.resolve_overlaps(
+                    protect.trie_matches(en, origin_trie))
+                if protect.whole_word_only(en, en_matches):
+                    continue
+            if not any(compatible(who, r) for r in responses):
+                continue
+            seen.add(copy_key)
+            rows.append((t_es, t_en, "DialogueInfo", iid, "text",
+                         ";".join(v for v in
+                                  (who[f] for f in SPEAKER_FIELDS) if v),
+                         snippet(es, beg, end), topic))
+
+    rows.sort(key=lambda r: (r[0].lower(), r[3]))
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("topic_es\ttopic_en\ttype\tid\tfield\tspeaker\tsnippet\ttopic\n")
+        for row in rows:
+            f.write("\t".join(row) + "\n")
+
+    if manifest is not None:
+        print(f"topic-collisions: {len(by_manifest)} line links declared in "
+              f"{map_path} skipped", file=sys.stderr)
+    return len(rows), len({r[0] for r in rows})
+
+
+def main(argv):
+    p = argparse.ArgumentParser(add_help=False)
+    p.add_argument("aligned")
+    p.add_argument("src", nargs="+")
+    p.add_argument("--en", nargs="+", required=True)
+    p.add_argument("--out", default=os.path.join(HERE, "tmp",
+                                                 "topic-collisions.tsv"))
+    p.add_argument("--map", default=os.path.join(HERE, "linkmap",
+                                                 "links.tsv"))
+    p.add_argument("-h", "--help", action="store_true")
+    args = p.parse_args(argv[1:])
+    if args.help:
+        sys.exit(__doc__)
+    n, m = check(args.aligned, args.src, args.en, args.out, args.map)
+    print(f"topic-collisions: {n} hits on {m} topics -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

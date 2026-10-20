@@ -1,0 +1,1095 @@
+#!/usr/bin/env python3
+"""Round-trip batches of Spanish text out of src/ and back, for the variety pass.
+
+Usage:
+    batch.py extract <report.tsv> <out.json> <src_dir>...
+             [--types Type,Type] [--limit N] [--chunk N] [--ids ids.txt]
+             [--aligned tmp/aligned.tsv] [--lexicon <tsv>] [--skip <ids.txt>]
+             [--no-context]
+
+        <report.tsv> is what `just variety` writes (type, id, field, category,
+        match, snippet). Hits are grouped by (type, id, field) and written as
+        a JSON list, one object per group:
+
+            {"type", "id", "field", "en", "es", "flags": ["category:match"],
+             "protect": [...], "twins": [{"id", "topic", "es"}], "meta": {...}}
+
+        "es" is the field's current Spanish text in src/. `meta.copies` says
+        how many plugin files hold the id when more than one does, and
+        `meta.copies_disagree` that their text differs; `meta.copy_texts`
+        retains each distinct value. The copy carrying
+        the reported hits is the one shown, and `apply` overwrites them all
+        (DECISIONS 11). "en" is the English of the same field from
+        tmp/aligned.tsv (`just align` writes it), empty when the aligner
+        does not cover the field, which it does not for a record whose id
+        differs between the English and Spanish plugins. "flags"
+        lists the distinct "category:match" pairs the report holds for the
+        group, in the order they occur in the text.
+
+        "protect" lists the Dialogue topic ids and Cell names that occur in
+        "es" whole-word: engine identifiers the rewrite has to keep verbatim
+        or the hyperlink and the map break (see protect.py). For the text
+        of a spoken line (a Topic, Greeting or Persuasion DialogueInfo,
+        `linkmap.is_spoken`) it lists the Cell names only, and the item
+        carries "links" instead: the line's linkmap/links.tsv rows, its
+        speaker-sex sibling's included (`linkmap.links_object`),
+
+            {"link": [topic_es], "accident": [[topic_es, word]],
+             "en": [[topic_en, kind, note]]}
+
+        A "link" topic must still link after the rewrite, in any wording;
+        an accident may disappear. "unprotect" appears only when the report
+        row's category is "stray:<topic_es>" (tools/links/topic_graph.py): the
+        rewrite is there to take that link away (TOOLING 168, 325). "twins" lists
+        the other DialogueInfo entries whose English is the very same, with
+        their current Spanish, so the same line does not drift apart in two
+        places; both are empty lists when there is nothing to say.
+
+        A DialogueInfo item also carries "context": what `tools/edit/ctx.py`
+        shows about the line beyond the fields above, computed by its
+        `dialogue_context` -- the speaker line, the readable filters, the
+        result script, the neighbouring lines, the candidate English lines
+        when "en" is empty, and the names of the journals the filters name.
+        ctx's topic line is left out, since "meta" has it. Each named journal
+        is written once, by name, to the sidecar <out stem>.journals.json
+        beside the batch file (and beside each chunk), only when an item
+        names one. A Book or any other record gets no "context": ctx shows
+        it nothing the item lacks. --no-context leaves it out. `apply` never
+        reads it (TOOLING 327).
+
+        "meta" carries what a
+        translator needs to judge register: for DialogueInfo the speaker,
+        race, class, faction and cell, the Dialogue topic the entry lives
+        under and its dialogue_type; for Book the item name. "meta.topic"
+        is also part of the record's identity -- see `apply` -- so an item
+        keeps it. "meta.quest_state" carries the record's quest state, so
+        that both halves can tell a quest name, whose text the engine never
+        hyperlinks (protect.links_text), from a journal entry body.
+
+        Batches currently support core only. Extraction refuses non-core
+        alignment rows and marks items with core layer and scope. Apply
+        refuses non-core item metadata; legacy items default to core.
+
+        Script literals are reported by variety.py as "<field>:script"
+        (DialogueInfo result scripts as "script_text:script", Script records
+        as "text:script"). They are grouped under the bare field name and
+        carry the whole script as "es", because a MessageBox literal cannot
+        be edited out of its script; only the literals are rescanned.
+
+        Records listed in spell-nofix.txt and variety-keep.txt are skipped.
+        --types keeps only those record types, --ids only the "Type:id" lines
+        of a file, --limit caps the number of groups, and --chunk N also
+        writes out.000.json, out.001.json ... of N groups each.
+
+    batch.py apply <batch.json> <src_dir>... [--dry-run] [--force]
+             [--map linkmap/links.tsv] [--aligned tmp/aligned.tsv]
+             [--topics topics.tsv]
+
+        <batch.json> is a list of {"type", "id", "field", "es_new", "note"?,
+        "links_new"?, "unprotect"?}.
+        Every plugin copy of the record has the field set to "es_new", so the
+        copies keep agreeing (DECISIONS 11).
+
+        A DialogueInfo is addressed by its topic as well as its id, taken
+        from the item's "meta.topic" (which `extract` writes): Bethesda
+        reused a handful of vanilla INFO ids in two topics, and tes3conv
+        keys an INFO inside its DIAL group, so the id alone names two
+        different records. Without a meta.topic the id is looked up on its
+        own, which is refused when it is one of the reused ones.
+        Identity and scope errors refuse the whole batch even with --force.
+
+        The whole batch is checked before anything is written, and refused
+        (exit 1) if any item fails, unless --force:
+
+          * es_new is a non-empty string (an item equal to the current text
+            is reported as a no-op, not a failure);
+          * the %Placeholders in es_new are the same multiset as in es;
+          * the <BR>, <DIV>, <FONT>, </FONT> and <IMG> tags and the \\r\\n
+            breaks are as many as in es (a difference of one or two is a
+            warning, more is a failure);
+          * for a spoken line, its links agree with links.tsv after the
+            batch (`linkmap.check_rewrites`, the engine model and rules 1-4
+            of `linkmap check`, walked over every line that shares a row
+            with a rewritten one): every `link` topic still links, and
+            every link the new text makes is a `link` topic or an accident
+            through a declared word. The item declares what is new in
+            "links_new", {"link": [topic | [topic, note]], "accident":
+            [[topic, word] | [topic, word, note]]}, and each declared row
+            must be one the new text makes. "unprotect" names the line's
+            own `link` rows the item removes;
+          * for any other hyperlinked text (a journal entry body), every
+            Dialogue topic id that occurs in es whole-word still occurs in
+            es_new -- except the ids the item's "unprotect" list names;
+          * tools/checks/variety.py finds no hit left in es_new, unless the
+            item's "note" says the text "keeps" something.
+
+        Unbalanced ¿? or ¡! in es_new that were balanced in es are a warning.
+
+        On success links.tsv is rewritten in the same run, through
+        `linkmap.write_map`: the "links_new" rows are added, the removed
+        `link` rows and every `accident` row no line uses any more are
+        dropped, and so is an en-* row of the line whose English topic a
+        new `link` row carries (paired through topics.tsv). Each change is
+        printed as "links.tsv: - <row>" or "+ <row>". A missing links.tsv
+        or aligned.tsv refuses a batch with a spoken line.
+
+        --dry-run runs the checks and prints the row changes and a unified
+        diff per item without writing. Files are rewritten in split.py's
+        format, so an untouched record produces no diff.
+"""
+
+import argparse
+import collections
+import difflib
+import json
+import os
+import re
+import sys
+from collections.abc import Mapping, Sequence
+from typing import Any, TypeAlias, TypedDict
+
+from tools.tree import align  # noqa: E402
+from tools.edit import ctx  # noqa: E402
+from tools.tree import protect  # noqa: E402
+from tools.checks import spell  # noqa: E402
+from tools.checks import variety  # noqa: E402
+from tools.tree.aligned import read_aligned as aligned_rows  # noqa: E402
+
+from tools.repo import ROOT  # noqa: E402
+HERE = str(ROOT)
+from tools.links import linkmap  # noqa: E402
+
+DEF_ALIGNED = os.path.join(HERE, "tmp", "aligned.tsv")
+
+PLACEHOLDER_RE = re.compile(r"%[A-Za-z]+")
+MARKUP = {
+    "<BR>": re.compile(r"<BR\s*/?>", re.I),
+    "<DIV>": re.compile(r"<DIV\b[^>]*>", re.I),
+    "<FONT>": re.compile(r"<FONT\b[^>]*>", re.I),
+    "</FONT>": re.compile(r"</FONT\s*>", re.I),
+    "<IMG>": re.compile(r"<IMG\b[^>]*>", re.I),
+    "\\r\\n": re.compile(r"\r\n|\\r\\n"),
+}
+MARKUP_SLACK = 2  # tag-count difference still reported as a warning
+
+FIELD_RE = re.compile(r"^([A-Za-z_]+)(?:\[(\d+)\])?$")
+
+# Fields whose value is an identifier the engine matches on: a rename has to
+# go through rename_topic.py / rename_cell.py, never through a batch.
+ID_FIELDS = {"id"}
+
+FieldIdentity: TypeAlias = tuple[str, str, str, str]
+DialogueIdentity: TypeAlias = tuple[str, str]
+EnglishIndex: TypeAlias = dict[FieldIdentity, str]
+TwinGroups: TypeAlias = dict[str, list[DialogueIdentity]]
+
+
+class Twin(TypedDict):
+    id: str
+    topic: str
+    es: str
+
+
+# --- src ------------------------------------------------------------------
+
+def load_src(dirs):
+    """Yield (path, topic, record) over src/, in align.py's reading order.
+
+    `topic` is the id of the Dialogue record the file opened with, so a
+    DialogueInfo can be addressed by (type, id, topic). Its id alone does
+    not name one record: Bethesda reused a few vanilla INFO ids in two
+    topics, and tes3conv keys an INFO inside its DIAL group.
+    """
+    for d in dirs:
+        for entry in sorted(os.listdir(d)):
+            p = os.path.join(d, entry)
+            if os.path.isdir(p):
+                for name in sorted(os.listdir(p)):
+                    if name.endswith(".json"):
+                        yield from read_records(os.path.join(p, name))
+            elif entry.endswith(".json"):
+                yield from read_records(p)
+
+
+def read_records(path):
+    """(path, topic, record) for one file, tracking the Dialogue it opens."""
+    topic = None
+    with open(path, encoding="utf-8") as f:
+        for rec in json.load(f):
+            if rec.get("type") == "Dialogue":
+                topic = rec.get("id")
+            yield path, topic, rec
+
+
+def rec_key(rec):
+    """(type, lowercased id) the way spell.location names a record."""
+    loc = spell.location(rec)
+    rtype, _, rid = loc.partition(":")
+    return rtype, rid.lower()
+
+
+def full_key(rec, topic):
+    """(type, lowercased id, lowercased topic) -- the record's identity.
+
+    The topic is empty for everything but a DialogueInfo, whose id is only
+    unique inside its topic (see `load_src`).
+    """
+    rtype, rid = rec_key(rec)
+    return rtype, rid, str(topic or "").lower() if rtype == "DialogueInfo" else ""
+
+
+def base_field(field):
+    """The record field a report row names ("script_text:script" -> ...)."""
+    return field.split(":", 1)[0]
+
+
+def get_field(rec, field):
+    m = FIELD_RE.match(field)
+    if not m:
+        return None
+    name, idx = m.group(1), m.group(2)
+    v = rec.get(name)
+    if idx is not None:
+        i = int(idx)
+        if isinstance(v, list) and i < len(v) and isinstance(v[i], str):
+            return v[i]
+        return None
+    if name == "value":  # GameSetting
+        if isinstance(v, dict) and v.get("type") == "String":
+            return v["data"]
+        return None
+    return v if isinstance(v, str) else None
+
+
+def set_field(rec, field, text):
+    """Write `text` into the field; True when the record actually had it."""
+    m = FIELD_RE.match(field)
+    if not m:
+        return False
+    name, idx = m.group(1), m.group(2)
+    v = rec.get(name)
+    if idx is not None:
+        i = int(idx)
+        if isinstance(v, list) and i < len(v) and isinstance(v[i], str):
+            v[i] = text
+            return True
+        return False
+    if name == "value":
+        if isinstance(v, dict) and v.get("type") == "String":
+            v["data"] = text
+            return True
+        return False
+    if isinstance(v, str):
+        rec[name] = text
+        return True
+    return False
+
+
+def is_script(rtype, field):
+    """True for a field holding a script (Script.text, *.script_text)."""
+    return base_field(field) == "script_text" or (
+        rtype == "Script" and base_field(field) == "text")
+
+
+def scan_texts(rtype, field, text):
+    """The pieces of a field that variety.py actually scans.
+
+    A script field is only scanned inside its player-visible literals (the
+    MessageBox/Choice arguments and the Say subtitle), so a batch is not
+    failed by a variable name or a sound path that looks peninsular.
+    """
+    if is_script(rtype, field):
+        return spell.script_literals(text)
+    return [text]
+
+
+# --- aligned.tsv ----------------------------------------------------------
+
+def unesc(s):
+    """Undo align.esc: \\n, \\r, \\t and \\\\ back to their characters."""
+    out, i = [], 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\" and i + 1 < len(s):
+            out.append({"n": "\n", "r": "\r", "t": "\t",
+                        "\\": "\\"}.get(s[i + 1], "\\" + s[i + 1]))
+            i += 2
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def read_aligned(path: str | os.PathLike[str]) -> EnglishIndex:
+    """(type, id, field, topic) -> unambiguous core English text."""
+    if not os.path.exists(path):
+        sys.exit(f"batch: {path} is missing; run `just align` first")
+    out: EnglishIndex = {}
+    for row in aligned_rows(path, core_only=True):
+        key = (row["type"], row["id"].lower(), row["field"],
+               row["topic"].lower())
+        en = unesc(row["en"])
+        if key in out and out[key] != en:
+            raise ValueError(f"batch: conflicting English copies for {key}")
+        out[key] = en
+    return out
+
+
+def english(aligned: Mapping[FieldIdentity, str], rtype: str, rid: str,
+            field: str, topic: str | None) -> str:
+    """The English of one field, by topic where the table knows it."""
+    key = (rtype, rid.lower(), field, str(topic or "").lower())
+    if key in aligned:
+        return aligned[key]
+    candidates = {k: en for k, en in aligned.items() if k[:3] == key[:3]}
+    if topic:
+        # A legacy table with no topics can serve a single record; a table
+        # with explicit topics must never lend another topic's English.
+        return candidates.get((*key[:3], ""), "") if len(candidates) == 1 else ""
+    if len(candidates) > 1:
+        raise ValueError(f"batch: ambiguous English topic for {rtype}:{rid} {field}")
+    return next(iter(candidates.values()), "")
+
+
+def english_twins(aligned: Mapping[FieldIdentity, str]) -> TwinGroups:
+    """English dialogue line -> (id, topic) identities that share it."""
+    groups: TwinGroups = {}
+    for (rtype, rid, field, topic), en in aligned.items():
+        if rtype == "DialogueInfo" and field == "text" and topic and en.strip():
+            groups.setdefault(en, []).append((rid, topic))
+    return {k: v for k, v in groups.items() if len(v) > 1}
+
+
+def twins_of(rtype: str, rid: str, topic: str | None, en: str,
+             groups: Mapping[str, Sequence[DialogueIdentity]],
+             said: Mapping[DialogueIdentity, Sequence[str]]) -> list[Twin]:
+    """Other entries with the same English, keeping topic and copy identity."""
+    if rtype != "DialogueInfo" or not en.strip():
+        return []
+    out: list[Twin] = []
+    for other, other_topic in groups.get(en, ()):
+        if (other, other_topic) == (rid.lower(), str(topic or "").lower()):
+            continue
+        for es in said.get((other, other_topic), [""]):
+            out.append({"id": other, "topic": other_topic, "es": es})
+    return out
+
+
+def read_ids(path):
+    ids = set()
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.split("#", 1)[0].strip()
+            if line:
+                ids.add(line.lower())
+    return ids
+
+
+# --- extract --------------------------------------------------------------
+
+def read_report(path):
+    """(type, id, field) -> [(category, match)] in report order."""
+    groups = collections.OrderedDict()
+    with open(path, encoding="utf-8") as f:
+        header = next(f, "").rstrip("\n").split("\t")
+        if header[:3] != ["type", "id", "field"]:
+            sys.exit(f"batch: {path} is not a variety.py report")
+        for line in f:
+            row = line.rstrip("\n").split("\t")
+            if len(row) < 5:
+                continue
+            key = (row[0], row[1].lower(), base_field(row[2]))
+            groups.setdefault(key, []).append((row[3], row[4]))
+    return groups
+
+
+def order_flags(pairs, es, rtype, field, lexicon):
+    """"category:match" strings, deduped, in the order they occur in `es`."""
+    pos = {}
+    off = 0
+    for piece in scan_texts(rtype, field, es):
+        for a, _, word, cat in variety.hits(piece, lexicon):
+            pos.setdefault((cat, word), off + a)
+        off += len(piece)
+    seen, ordered = set(), []
+    for i, pair in enumerate(pairs):
+        if pair in seen:
+            continue
+        seen.add(pair)
+        # Pairs the rescan does not place keep their report order, after
+        # everything it did place.
+        ordered.append((pos.get(pair, len(es) + i), pair))
+    ordered.sort(key=lambda x: x[0])
+    return [f"{cat}:{match}" for _, (cat, match) in ordered]
+
+
+STRAY_CATEGORY = "stray:"
+
+
+def unprotected(pairs: Sequence[tuple[str, str]]) -> list[str]:
+    """The topic ids a "stray:<topic_es>" report row lets this item lose.
+
+    `topic_graph.py` reports a stray link -- a topic the Spanish line
+    hyperlinks and the English line never did -- and the rewrite exists to
+    remove it, so the link check has to be told which ids may go. On a
+    spoken line the ids come from linkmap/links.tsv and an unprotected id
+    removes the line's own `link` row (TOOLING 325); on any other text
+    every other id in the text stays protected as before.
+    """
+    seen: dict[str, None] = {}
+    for category, _match in pairs:
+        if category.startswith(STRAY_CATEGORY):
+            topic = category[len(STRAY_CATEGORY):].strip()
+            if topic:
+                seen.setdefault(topic, None)
+    return list(seen)
+
+
+def is_line(rtype: str, field: str, rec: Mapping[str, Any]) -> bool:
+    """True for the text of a spoken line, whose links links.tsv declares.
+
+    The record's own dialogue_type decides, as in `link_kind`.
+    """
+    return base_field(field) == "text" and linkmap.is_spoken(
+        rtype, (rec.get("data") or {}).get("dialogue_type"))
+
+
+def read_manifest(path: str) -> list[linkmap.Row]:
+    """links.tsv's rows. A spoken line is checked against them, so a
+    missing manifest refuses the batch instead of declaring nothing."""
+    if not os.path.exists(path):
+        raise ValueError(f"batch: {path} is missing; spoken lines are "
+                         "checked against the hyperlink manifest")
+    return linkmap.read_map(path)
+
+
+def meta_for(rec, topic, topic_type, copies):
+    meta = {}
+    if rec.get("type") == "DialogueInfo":
+        for key, src in (("speaker", "speaker_id"), ("race", "speaker_race"),
+                         ("class", "speaker_class"),
+                         ("faction", "speaker_faction"),
+                         ("cell", "speaker_cell")):
+            if rec.get(src):
+                meta[key] = rec[src]
+        if topic:
+            meta["topic"] = topic
+        dtype = topic_type or (rec.get("data") or {}).get("dialogue_type")
+        if dtype:
+            meta["dialogue_type"] = dtype
+        # A quest name is never hyperlinked, so `apply` has to know one.
+        if rec.get("quest_state"):
+            meta["quest_state"] = rec["quest_state"]
+    elif rec.get("type") == "Book":
+        if rec.get("name"):
+            meta["name"] = rec["name"]
+    if copies > 1:
+        meta["copies"] = copies
+    return meta
+
+
+def bundle(found: ctx.DialogueContext) -> dict[str, Any]:
+    """The part of ctx's dialogue sections an item does not already hold.
+
+    `meta` carries the topic and its dialogue_type, so ctx's `topic` line is
+    left out; everything else is kept as ctx computes it (TOOLING 327).
+    """
+    return {k: v for k, v in found.items() if k != "topic"}
+
+
+def extract(args: argparse.Namespace) -> int:
+    groups = read_report(args.report)
+    skip = variety.read_skip(args.skip if args.skip else variety.DEF_SKIP)
+    lexicon = variety.read_lexicon(args.lexicon)
+    aligned = read_aligned(args.aligned)
+    same_en = english_twins(aligned)
+    types = set(args.types.split(",")) if args.types else None
+    only = read_ids(args.ids) if args.ids else None
+
+    by_record: collections.OrderedDict[
+        tuple[str, str], list[tuple[str, list[tuple[str, str]]]]
+    ] = collections.OrderedDict()
+    for (t, i, field), pairs in groups.items():
+        by_record.setdefault((t, i), []).append((field, pairs))
+
+    # Keyed by (type, id, topic): a reused DialogueInfo id names one record
+    # per topic, and each gets its own group.
+    # Raw tes3conv record fields differ across record types.
+    found: collections.OrderedDict[
+        tuple[str, str, str], list[dict[str, Any]]
+    ] = collections.OrderedDict()
+    paths: dict[tuple[str, str, str], list[str]] = {}   # file of each copy
+    topics = {}                        # full key -> (topic id, topic type)
+    # ctx's view of src/, fed by this same pass: the protect vocabulary
+    # (what a rewrite must keep verbatim) and the dialogue tree `context`
+    # is read from.
+    tree = ctx.Src()
+    vocab = tree.vocab
+    said: dict[DialogueIdentity, list[str]] = {}
+    topic_type = None
+    for path, topic_id, rec in load_src(args.src_dirs):
+        tree.add(path, rec)
+        if rec.get("type") == "Dialogue":
+            topic_type = rec.get("dialogue_type")
+        elif rec.get("type") == "DialogueInfo":
+            said_key = (str(rec.get("id") or "").lower(),
+                        str(topic_id or "").lower())
+            texts = said.setdefault(said_key, [])
+            text = rec.get("text") or ""
+            if text not in texts:
+                texts.append(text)
+        key = full_key(rec, topic_id)
+        if key[:2] not in by_record or "DELETED" in str(rec.get("flags", "")):
+            continue
+        if key not in found:
+            found[key] = []
+            paths[key] = []
+            topics[key] = (topic_id, topic_type)
+        found[key].append(rec)
+        paths[key].append(path)
+
+    # Built on the first spoken line: the manifest and the Spanish lines'
+    # speaker-sex siblings, so the item shows the rows `apply` holds it to.
+    spoken: linkmap.Spoken | None = None
+    manifest: linkmap.Manifest | None = None
+    # ctx's English (every layer, by topic and file) for the neighbours and
+    # journals `context` shows, read only when an item needs it.
+    ctx_rows: tuple[ctx.EnglishLookup, str] | None = None
+
+    out, missing = [], []
+    for key, recs in found.items():
+        rtype, rid, _topic = key
+        loc = f"{rtype}:{rid}".lower()
+        if loc in skip:
+            continue
+        if types and rtype not in types:
+            continue
+        if only is not None and loc not in only:
+            continue
+        for field, pairs in by_record[key[:2]]:
+            texts = [get_field(rec, field) for rec in recs]
+            if all(t is None for t in texts):
+                missing.append(f"{rtype}:{rid} {field}")
+                continue
+            # The report scans every copy, so when the copies disagree the
+            # hits may sit in one of the others: take the copy that has them.
+            es = next((t for t in texts
+                       if t is not None
+                       and all(m in t for _, m in pairs)),
+                      next(t for t in texts if t is not None))
+            shown = texts.index(es)
+            rec = recs[shown]
+            meta = meta_for(rec, *topics[key], len(recs))
+            meta.update(layer="core", scope="core")
+            if len({t for t in texts if t is not None}) > 1:
+                meta["copies_disagree"] = True
+                meta["copy_texts"] = list(dict.fromkeys(t for t in texts if t is not None))
+            en = english(aligned, rtype, rid, field, topics[key][0])
+            unprotect = unprotected(pairs)
+            line = is_line(rtype, field, rec)
+            if not protect.links_text(rtype, meta.get("dialogue_type"),
+                                      meta.get("quest_state")):
+                guarded = []
+            else:
+                # A spoken line's topics are governed by `links` (links.tsv).
+                guarded = [name for name, _kind in vocab.guarded(es, line)]
+            item: dict[str, Any] = {
+                "type": rtype,
+                "id": rec.get("id", rid),
+                "field": field,
+                "en": en,
+                "es": es,
+                "flags": order_flags(pairs, es, rtype, field, lexicon),
+                "protect": guarded,
+                "twins": twins_of(rtype, rid, topics[key][0], en, same_en, said),
+                "meta": meta,
+            }
+            if line:
+                if spoken is None or manifest is None:
+                    spoken = linkmap.Spoken(args.src_dirs, args.aligned)
+                    manifest = linkmap.Manifest(read_manifest(args.map))
+                item["links"] = linkmap.links_object(spoken.rows(
+                    manifest, str(rec.get("id", rid)), str(topics[key][0] or "")))
+            if unprotect:
+                item["unprotect"] = unprotect
+            if args.context and rtype == "DialogueInfo":
+                if ctx_rows is None:
+                    rows, digest = ctx.read_snapshot(args.aligned)
+                    ctx_rows = (ctx.english_lookup(rows), digest)
+                item["context"] = bundle(ctx.dialogue_context(
+                    rec, str(rec.get("id", rid)), topics[key][0], en, tree,
+                    ctx_rows[0], args.aligned, ctx_rows[1],
+                    paths[key][shown]))
+            out.append(item)
+
+    for key in set(by_record) - {k[:2] for k in found}:
+        missing.append(f"{key[0]}:{key[1]} (no record in src)")
+
+    if args.limit is not None:
+        out = out[:args.limit]
+    write_batch(args.out, out)
+
+    chunks = 0
+    if args.chunk:
+        stem = args.out[:-5] if args.out.endswith(".json") else args.out
+        for i in range(0, len(out), args.chunk):
+            write_batch(f"{stem}.{chunks:03d}.json", out[i:i + args.chunk])
+            chunks += 1
+
+    by_type = collections.Counter(g["type"] for g in out)
+    with_en = sum(1 for g in out if g["en"])
+    print(f"batch extract: {len(out)} groups, "
+          f"{len({(g['type'], g['id']) for g in out})} records, "
+          f"{sum(len(g['flags']) for g in out)} flags -> {args.out}")
+    for t, n in by_type.most_common():
+        print(f"    {n:6d}  {t}")
+    print(f"  {with_en} groups with English text, "
+          f"{sum(1 for g in out if g['meta'])} with meta"
+          + (f", {chunks} chunks of {args.chunk}" if chunks else ""))
+    if missing:
+        print(f"  {len(missing)} report rows with no field in src:",
+              file=sys.stderr)
+        for m in missing[:10]:
+            print(f"    {m}", file=sys.stderr)
+    return 0
+
+
+def journals_path(path: str) -> str:
+    """The sidecar holding the journals a batch file's items name."""
+    stem = path[:-5] if path.endswith(".json") else path
+    return f"{stem}.journals.json"
+
+
+def write_batch(path: str, items: Sequence[Mapping[str, Any]]) -> None:
+    """Write a batch file, and its journals once in the sidecar beside it.
+
+    Lines of one quest name the same journals, so an item's
+    `context.journals` keeps only their names and `journals_path` holds
+    each journal once, by name (TOOLING 327). A stale sidecar from an
+    earlier extract to the same path is removed when no item names one.
+    """
+    journals: dict[str, dict[str, Any]] = {}
+    slim: list[Mapping[str, Any]] = []
+    for item in items:
+        found = item.get("context") or {}
+        if "journals" not in found:
+            slim.append(item)
+            continue
+        names: list[str] = []
+        for one in found["journals"]:
+            journals.setdefault(one["name"], {"in_src": one["in_src"],
+                                              "entries": one["entries"]})
+            if one["name"] not in names:
+                names.append(one["name"])
+        slim.append({**item, "context": {**found, "journals": names}})
+    write_json(path, slim)
+    side = journals_path(path)
+    if journals:
+        write_json(side, journals)
+    elif os.path.exists(side):
+        os.remove(side)
+
+
+def write_json(path, data):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+# --- apply ----------------------------------------------------------------
+
+def has_hits(rtype, field, text, lexicon):
+    """True when variety.py finds anything in this field's text."""
+    return any(True
+               for piece in scan_texts(rtype, field, text)
+               for _ in variety.hits(piece, lexicon))
+
+
+def counts(text, patterns):
+    return {k: len(rx.findall(text)) for k, rx in patterns.items()}
+
+
+def link_kind(item: Mapping[str, Any],
+              rec: Mapping[str, Any] | None = None) -> tuple[Any, Any]:
+    """(dialogue_type, quest_state) for protect.links_text.
+
+    The src record is the authority: a batch written by the rewrite
+    workflow carries only type, id, field, es_new and note, so `meta` is
+    missing there and a journal quest name would otherwise be checked as if
+    it were a hyperlinked entry body. `meta` is the fallback for a check
+    with no record in hand.
+    """
+    meta = item.get("meta") or {}
+    if rec is None:
+        return meta.get("dialogue_type"), meta.get("quest_state")
+    return (rec.get("data") or {}).get("dialogue_type"), rec.get("quest_state")
+
+
+def check_item(item, es, vocab, lexicon, rec=None):
+    """-> (failures, warnings, noop) for one batch item."""
+    fails, warns = [], []
+    es_new = item.get("es_new")
+    if not isinstance(es_new, str) or not es_new.strip():
+        return ["es_new is missing or empty"], [], False
+    if es_new == es:
+        return [], [], True
+
+    field = item.get("field", "")
+    if base_field(field) in ID_FIELDS:
+        fails.append("field 'id' is an engine identifier: use rename_topic.py")
+
+    old = collections.Counter(PLACEHOLDER_RE.findall(es))
+    new = collections.Counter(PLACEHOLDER_RE.findall(es_new))
+    if old != new:
+        lost = sorted((old - new).elements())
+        gained = sorted((new - old).elements())
+        fails.append("placeholders changed"
+                     + (f", lost {' '.join(lost)}" if lost else "")
+                     + (f", added {' '.join(gained)}" if gained else ""))
+
+    a, b = counts(es, MARKUP), counts(es_new, MARKUP)
+    diffs = [f"{k} {a[k]}->{b[k]}" for k in MARKUP if a[k] != b[k]]
+    if diffs:
+        msg = "markup changed: " + ", ".join(diffs)
+        if any(abs(a[k] - b[k]) > MARKUP_SLACK for k in MARKUP):
+            fails.append(msg)
+        else:
+            warns.append(msg)
+
+    # Books are never hyperlinked, and the pronoun "vos" matches the town
+    # Vos; a journal quest name reaches the quest list as a plain string.
+    # The topic-link check applies to the text the engine hyperlinks only.
+    dialogue_type, quest_state = link_kind(item, rec)
+    lost_topics = set()
+    # A spoken line's links are judged against links.tsv for the whole
+    # batch at once (`linkmap.check_rewrites` in `apply`); this whole-word
+    # rule is for the other hyperlinked texts, journal entry bodies above all.
+    spoken = linkmap.is_spoken(str(item.get("type", "")), dialogue_type) \
+        and base_field(field) == "text"
+    if not spoken and protect.links_text(item.get("type"), dialogue_type,
+                                         quest_state):
+        # Only a link the old text spells as a whole word is protected; the
+        # new text is credited with every link the engine would make in it.
+        lost_topics = (vocab.topics_in(es, whole_word=True)
+                       - vocab.topics_in(es_new))
+    # A topic-graph "stray" row says the engine hyperlinks a topic here that
+    # the English line never linked, and the rewrite's whole job is to take
+    # that link away. `unprotect` names the ids that item is allowed to
+    # lose, one per stray row; everything else stays protected. On a spoken
+    # line `unprotect` instead removes the line's `link` row (`rewrite_of`).
+    allowed = {str(t).lower() for t in (item.get("unprotect") or [])}
+    lost_topics -= allowed
+    if lost_topics:
+        fails.append("topic links dropped: " + ", ".join(sorted(lost_topics)))
+
+    if "keeps" not in (item.get("note") or "").lower():
+        left = []
+        for piece in scan_texts(str(item.get("type", "")), field, es_new):
+            for _, _, word, cat in variety.hits(piece, lexicon):
+                left.append(f"{cat}:{word}")
+        if left:
+            fails.append("variety hits remain: " + ", ".join(sorted(set(left))))
+
+    for open_c, close_c in (("\u00bf", "?"), ("\u00a1", "!")):  # inverted ? !
+        if es.count(open_c) == es.count(close_c) \
+                and es_new.count(open_c) != es_new.count(close_c):
+            warns.append(f"unbalanced {open_c}{close_c}: "
+                         f"{es_new.count(open_c)} vs {es_new.count(close_c)}")
+    return fails, warns, False
+
+
+LINKS_NEW_KEYS = ("link", "accident")
+
+
+def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
+               topic: str) -> tuple[linkmap.Rewrite | None, str]:
+    """(the spoken-line rewrite an item makes, or None; a failure message).
+
+    `links_new` is the item's declaration of links the new text makes that
+    links.tsv does not yet hold, in the shape of the `links` object extract
+    writes: {"link": [topic | [topic, note]], "accident": [[topic, word] |
+    [topic, word, note]]}. `unprotect` names `link` rows the item removes
+    (TOOLING 168). Both apply only to a spoken line; elsewhere `unprotect`
+    keeps its old meaning in `check_item`.
+    """
+    declared = item.get("links_new")
+    if not line:
+        if declared:
+            return None, ("links_new applies only to the text of a Topic, "
+                          "Greeting or Persuasion line")
+        return None, ""
+    rw = linkmap.Rewrite(str(rec.get("id") or item.get("id")), topic,
+                         str(item.get("es_new")))
+    names = item.get("unprotect") or []
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        return None, "unprotect must be a list of topic ids"
+    rw.unprotect = list(names)
+    if declared is None:
+        return rw, ""
+    shape = ('links_new must be {"link": [topic or [topic, note]], '
+             '"accident": [[topic, word] or [topic, word, note]]}')
+    if not isinstance(declared, dict) or set(declared) - set(LINKS_NEW_KEYS):
+        return None, shape
+    for entry in declared.get("link") or []:
+        if isinstance(entry, str):
+            entry = [entry]
+        if (not isinstance(entry, list) or not 1 <= len(entry) <= 2
+                or not all(isinstance(e, str) and e.strip() for e in entry)):
+            return None, shape
+        rw.link.append((entry[0].strip(), entry[1].strip() if len(entry) > 1 else ""))
+    for entry in declared.get("accident") or []:
+        if (not isinstance(entry, list) or not 2 <= len(entry) <= 3
+                or not all(isinstance(e, str) and e.strip() for e in entry)):
+            return None, shape
+        rw.accident.append((entry[0].strip(), entry[1].strip(),
+                            entry[2].strip() if len(entry) > 2 else ""))
+    return rw, ""
+
+
+def copies_of(index, rtype, rid, topic):
+    """([(path, record)], failure) for the record an item names.
+
+    With a topic the lookup is exact. Without one it falls back to the id,
+    which names a record only while the id sits in a single topic: a
+    DialogueInfo id Bethesda reused is ambiguous, and the item has to say
+    which topic it means (batch extract writes it as meta.topic).
+    """
+    if topic:
+        copies = index.get((rtype, rid.lower(), topic.lower()), [])
+        return copies, "" if copies else \
+            f"no {rtype} {rid} under the topic {topic!r} in src"
+    keys = [k for k in index if k[:2] == (rtype, rid.lower())]
+    if not keys:
+        return [], "no record with that type and id in src"
+    if len(keys) > 1:
+        return [], ("the id is in " + str(len(keys)) + " topics ("
+                    + ", ".join(sorted(k[2] for k in keys))
+                    + "); the item needs meta.topic to say which")
+    return index[keys[0]], ""
+
+
+def apply(args: argparse.Namespace) -> int:
+    with open(args.batch, encoding="utf-8") as f:
+        items = json.load(f)
+    if not isinstance(items, list):
+        sys.exit("batch: apply expects a JSON list of items")
+    lexicon = variety.read_lexicon(args.lexicon)
+
+    # One pass over src/: the topic ids for the link check, and the records
+    # the batch names (keeping every plugin copy of each). Records are
+    # indexed by (type, id, topic), because a DialogueInfo id is unique only
+    # inside its topic; `copies_of` falls back to the id when it is.
+    wanted = {(str(i.get("type", "")), str(i.get("id", "")).lower())
+              for i in items}
+    vocab, index = protect.Vocabulary(), collections.defaultdict(list)
+    topic_as_written: dict[tuple[str, str, str], str] = {}
+    for path, topic, rec in load_src(args.src_dirs):
+        vocab.add(rec)
+        if rec_key(rec) in wanted:
+            key = full_key(rec, topic)
+            index[key].append((path, rec))
+            topic_as_written.setdefault(key, str(topic or ""))
+
+    fails, warns, noops, plan = [], [], [], []
+    rewrites: list[linkmap.Rewrite] = []
+    identity_failed = False
+    for item in items:
+        rtype = str(item.get("type", ""))
+        rid = str(item.get("id", ""))
+        field = str(item.get("field", ""))
+        topic = str((item.get("meta") or {}).get("topic") or "")
+        where = f"{rtype}:{rid} {field}" + (f" [{topic}]" if topic else "")
+        meta = item.get("meta") or {}
+        if any(meta.get(key, "core") != "core" for key in ("layer", "scope")):
+            fails.append((where, "only core batches are supported; "
+                          "non-core layer or scope cannot identify safe targets"))
+            identity_failed = True
+            continue
+        copies, why = copies_of(index, rtype, rid, topic)
+        if why:
+            fails.append((where, why))
+            identity_failed = True
+            continue
+        held = [(rec, get_field(rec, field)) for _, rec in copies]
+        held = [(rec, t) for rec, t in held if t is not None]
+        texts = [t for _, t in held]
+        if not texts:
+            fails.append((where, f"no field {field!r} on the record"))
+            continue
+        # When the copies disagree, check against the one that still reads
+        # peninsular -- the copy `extract` showed the translator.
+        es = next((t for t in texts if has_hits(rtype, field, t, lexicon)),
+                  texts[0])
+        if es == item.get("es_new"):
+            # One copy already matching does not make the remaining copies
+            # a no-op. Validate against a copy that would actually change.
+            es = next((t for t in texts if t != es), es)
+        if len(set(texts)) > 1:
+            warns.append((where, f"the {len(copies)} plugin copies disagree; "
+                                 "all are overwritten"))
+        # The record carries the quest state and the dialogue kind the
+        # link check needs; the item's meta may be absent (see link_kind).
+        rec = next((r for r, t in held if t == es), held[0][0])
+        item_fails, item_warns, noop = check_item(item, es, vocab, lexicon,
+                                                  rec)
+        line = is_line(rtype, field, rec)
+        if not noop:
+            rewrite, why = rewrite_of(item, rec, line, topic_as_written[
+                next(key for key in index if index[key] is copies)])
+            if why:
+                item_fails.append(why)
+            elif rewrite is not None:
+                rewrites.append(rewrite)
+        fails.extend((where, m) for m in item_fails)
+        warns.extend((where, m) for m in item_warns)
+        if noop:
+            noops.append(where)
+        elif not item_fails or args.force:
+            plan.append((item, es, copies))
+
+    # The spoken lines' links, judged for the whole batch against links.tsv,
+    # and the rows the batch leaves behind (linkmap.check_rewrites).
+    links: linkmap.RewriteResult | None = None
+    if rewrites:
+        if not os.path.exists(args.aligned):
+            sys.exit(f"batch: {args.aligned} is missing; run `just align` first")
+        rows = read_manifest(args.map)
+        spoken = linkmap.Spoken(args.src_dirs, args.aligned,
+                                linkmap.registry_pairs(align.read_topics(args.topics)))
+        links = linkmap.check_rewrites(spoken, rows, rewrites)
+        fails.extend((f"DialogueInfo:{line} links", msg)
+                     for line, msg in links.failures)
+
+    for where, msg in warns:
+        print(f"warning: {where}: {msg}", file=sys.stderr)
+    for where in noops:
+        print(f"no-op: {where}: es_new equals the current text", file=sys.stderr)
+    if fails:
+        for where, msg in fails:
+            print(f"FAIL: {where}: {msg}", file=sys.stderr)
+        print(f"batch apply: {len(fails)} checks failed on "
+              f"{len({w for w, _ in fails})} items"
+              + ("; nothing written (identity errors cannot be forced)"
+                 if identity_failed else
+                 "" if args.force else "; nothing written (--force overrides)"),
+              file=sys.stderr)
+        if identity_failed or not args.force:
+            return 1
+
+    changes = (links.dropped, links.added) if links else ([], [])
+    for sign, rows_changed in zip("-+", changes):
+        for row in rows_changed:
+            print(f"links.tsv: {sign} {row.shown()}"
+                  + (f" -- {row.note}" if row.note else ""))
+
+    if args.dry_run:
+        for item, es, _ in plan:
+            where = f"{item.get('type')}:{item.get('id')} {item.get('field')}"
+            print(f"--- {where} (current)")
+            print(f"+++ {where} (es_new)")
+            for line in difflib.unified_diff(es.splitlines(),
+                                             item["es_new"].splitlines(),
+                                             lineterm="", n=1):
+                if not line.startswith(("---", "+++")):
+                    print(line)
+        print(f"batch apply: {len(plan)} items would change, "
+              f"{len(noops)} no-ops, {len(warns)} warnings, links.tsv "
+              f"-{len(changes[0])} +{len(changes[1])} rows (dry run)")
+        return 0
+
+    by_path = collections.defaultdict(list)  # path -> [(item, full record key)]
+    for item, _, copies in plan:
+        # Resolve an omitted topic before writing, while the index still
+        # establishes that the id has exactly one topic.
+        resolved = next(key for key in index
+                        if index[key] is copies)
+        for path in dict.fromkeys(path for path, _rec in copies):
+            by_path[path].append((item, resolved))
+    del index  # the records loaded above go stale as the files are rewritten
+    changed_records = changed_files = 0
+    for path in sorted(by_path):
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        dirty = False
+        for item, key in by_path[path]:
+            topic = None
+            for rec in data:
+                if rec.get("type") == "Dialogue":
+                    topic = rec.get("id")
+                if full_key(rec, topic) != key:
+                    continue
+                if get_field(rec, item["field"]) == item["es_new"]:
+                    continue
+                if set_field(rec, item["field"], item["es_new"]):
+                    dirty = True
+                    changed_records += 1
+        if dirty:
+            changed_files += 1
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+                f.write("\n")
+    # The line's rows change in the same write as its text, so a committed
+    # batch never leaves a stale or missing row behind.
+    if links is not None and (links.dropped or links.added):
+        linkmap.write_map(args.map, links.rows)
+    print(f"batch apply: {changed_records} records in {changed_files} files"
+          f", {len(noops)} no-ops, {len(warns)} warnings, links.tsv "
+          f"-{len(changes[0])} +{len(changes[1])} rows")
+    return 0
+
+
+# --- cli ------------------------------------------------------------------
+
+def main(argv: Sequence[str] | None = None) -> int:
+    p = argparse.ArgumentParser(
+        description=__doc__.split("\n\n")[0],
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="\n".join(__doc__.split("\n")[3:]))
+    sub = p.add_subparsers(dest="mode", required=True)
+
+    e = sub.add_parser("extract", help="variety report -> batch JSON")
+    e.add_argument("report")
+    e.add_argument("out")
+    e.add_argument("src_dirs", nargs="+")
+    e.add_argument("--types", help="comma separated record types to keep")
+    e.add_argument("--limit", type=int, help="cap the number of groups")
+    e.add_argument("--chunk", type=int, help="also write chunks of N groups")
+    e.add_argument("--no-context", dest="context", action="store_false",
+                   help="leave out each DialogueInfo item's `context`")
+    e.add_argument("--ids", help="file of Type:id lines to keep")
+    e.add_argument("--aligned", default=DEF_ALIGNED,
+                   help=f"English/Spanish table (default {DEF_ALIGNED})")
+    e.add_argument("--lexicon", default=variety.DEF_LEXICON)
+    e.add_argument("--map", default=linkmap.DEF_MAP,
+                   help=f"the hyperlink manifest (default {linkmap.DEF_MAP})")
+    e.add_argument("--skip", action="append", metavar="FILE",
+                   help="records to leave out; repeatable "
+                        "(default spell-nofix.txt and variety-keep.txt)")
+
+    a = sub.add_parser("apply", help="batch JSON -> src/")
+    a.add_argument("batch")
+    a.add_argument("src_dirs", nargs="+")
+    a.add_argument("--dry-run", action="store_true")
+    a.add_argument("--force", action="store_true",
+                   help="write even when checks fail")
+    a.add_argument("--lexicon", default=variety.DEF_LEXICON)
+    a.add_argument("--map", default=linkmap.DEF_MAP,
+                   help="the hyperlink manifest a spoken line is checked "
+                        f"against and rewritten in (default {linkmap.DEF_MAP})")
+    a.add_argument("--aligned", default=DEF_ALIGNED,
+                   help=f"for speaker-sex copies (default {DEF_ALIGNED})")
+    a.add_argument("--topics", default=align.DEF_TOPICS,
+                   help="the topic registry, to retire an en-* row a new link "
+                        f"carries (default {align.DEF_TOPICS})")
+
+    args = p.parse_args(argv)
+    try:
+        return extract(args) if args.mode == "extract" else apply(args)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

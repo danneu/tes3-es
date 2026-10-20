@@ -12,10 +12,10 @@ import tempfile
 import unittest
 from typing import Any
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import align
-import sentence_case
-from term_store import Store
+from tools.repo import ROOT
+from tools.tree import align
+from tools.edit import sentence_case
+from tools.terms.term_store import Store
 
 
 class TermIntegrationTest(unittest.TestCase):
@@ -64,7 +64,7 @@ class TermIntegrationTest(unittest.TestCase):
         before = self.spanish.read_bytes()
         with contextlib.redirect_stderr(io.StringIO()):
             align.main(["align", str(output), "--terms", str(self.terms)])
-        from aligned import read_aligned
+        from tools.tree.aligned import read_aligned
         rows = list(read_aligned(output))
         self.assertEqual([(row["en"], row["es"], row["scope"]) for row in rows],
                          [("Golden Sword", "Espada Dorada", "core")])
@@ -115,8 +115,8 @@ class TermIntegrationTest(unittest.TestCase):
         output = self.root / "aligned.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             align.main(["align", str(output), "--terms", str(self.terms)])
-        from aligned import read_aligned
-        import glossary
+        from tools.tree.aligned import read_aligned
+        from tools.terms import glossary
         report = glossary.analyze(Store.load(self.terms), read_aligned(output))
         choices = {(item.row["layer"], item.row["id"], item.row["field"]):
                    (item.row["scope"], item.expected) for item in report.findings}
@@ -156,8 +156,9 @@ class TermIntegrationTest(unittest.TestCase):
                 for identity in protected]
         self.spanish.write_text(json.dumps(data), encoding="utf-8")
         before = self.spanish.read_bytes()
-        result = subprocess.run([sys.executable, str(repo / "tools/sentence_case.py"),
-                                 "--apply", str(self.source)], text=True, capture_output=True)
+        result = subprocess.run([sys.executable, "-m", "tools.edit.sentence_case",
+                                 "--apply", str(self.source)], cwd=repo, text=True,
+                                capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(before, self.spanish.read_bytes())
 

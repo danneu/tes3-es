@@ -6,7 +6,7 @@
 # A docs-only commit (*.md other than the decision logs and DIGEST.md,
 # scratch/, docs/, voice/, data/) is not measured
 # by the checks, so it prints one line and exits 0. Everything else runs
-# `python3 tools/pass6/checks.py --staged`, plus the unit tests when tools/,
+# `python3 -m tools.checks.runner --staged`, plus the unit tests when tools/,
 # tests/ or the scripts/ alias are staged. `SKIP_CHECKS=1 git commit` bypasses the hook with a warning.
 #
 # The hook reads the staged tree against HEAD, so `git commit --amend` of a
@@ -50,5 +50,5 @@ if printf '%s\n' "$checked" | grep -qE '^(tools/|scripts/|tests/)'; then
     python3 -m unittest discover -s tests
 fi
 
-echo "pre-commit: python3 tools/pass6/checks.py --staged"
-python3 tools/pass6/checks.py --staged
+echo "pre-commit: python3 -m tools.checks.runner --staged"
+python3 -m tools.checks.runner --staged

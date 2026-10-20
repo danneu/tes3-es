@@ -4,4 +4,4 @@
 # (plan/261020-0900/FU1).
 set -eu
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
-exec python3 tools/pass6/checks.py "$@"
+exec python3 -m tools.checks.runner "$@"

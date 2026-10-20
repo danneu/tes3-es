@@ -11,10 +11,9 @@ import tempfile
 import unittest
 from typing import Any, cast
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 
-import term as cli
-from term_store import Collection, Replacement, Store, Term
+from tools.terms import term as cli
+from tools.terms.term_store import Collection, Replacement, Store, Term
 
 
 def definition(term_id: str = "outlander.person", english: str = "Outlander",

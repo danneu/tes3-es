@@ -5,9 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import fallback
-import ini_text
+from tools.build import fallback
+from tools.build import ini_text
 
 
 def sample_ini() -> bytes:

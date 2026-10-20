@@ -1,4 +1,4 @@
-"""tools/sentence_case.py keeps signs that name a cell (DECISIONS 215, 333)."""
+"""tools/edit/sentence_case.py keeps signs that name a cell (DECISIONS 215, 333)."""
 from __future__ import annotations
 
 import contextlib
@@ -9,8 +9,7 @@ import tempfile
 import unittest
 from typing import Any
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import sentence_case  # noqa: E402
+from tools.edit import sentence_case  # noqa: E402
 
 Record = dict[str, Any]
 

@@ -12,8 +12,8 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import checks
+from tools.repo import ROOT
+from tools.checks import runner as checks
 
 JsonObject: TypeAlias = dict[str, Any]
 
@@ -392,8 +392,10 @@ class ChecksTests(unittest.TestCase):
     def test_existing_build_recipe_stops_on_first_plugin_failure(self) -> None:
         repo = ROOT
         shutil.copy(repo / 'justfile', self.root / 'justfile')
-        (self.root / 'tools').mkdir()
-        shutil.copy(repo / 'tools/split.py', self.root / 'tools/split.py')
+        # The build recipe runs `python3 -m tools.tree.split` from the root.
+        for name in ('tools/__init__.py', 'tools/tree/__init__.py', 'tools/tree/split.py'):
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(repo / name, self.root / name)
         converter = self.root / 'failing-tes3conv'
         converter.write_text('#!/bin/sh\nexit 17\n')
         converter.chmod(0o755)

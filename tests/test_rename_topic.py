@@ -12,9 +12,9 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import rename_topic  # noqa: E402
-import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
+from tools.repo import ROOT
+from tools.edit import rename_topic  # noqa: E402
+from tools.links import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
 
 Record = dict[str, Any]
 
@@ -57,22 +57,22 @@ class RenameTopicTest(unittest.TestCase):
         self.tree = Tree(Path(temporary.name))
         rename_topic._en_master_records_cache.clear()
         self.addCleanup(rename_topic._en_master_records_cache.clear)
-        here_patch = patch('rename_topic.HERE', str(self.tree.root))
+        here_patch = patch('tools.edit.rename_topic.HERE', str(self.tree.root))
         here_patch.start()
         self.addCleanup(here_patch.stop)
         # Never touch the real project topics.tsv from a test.
-        registry_patch = patch('rename_topic.update_registry',
+        registry_patch = patch('tools.edit.rename_topic.update_registry',
                                lambda *a, **k: 0)
         registry_patch.start()
         self.addCleanup(registry_patch.stop)
         # No registry file: the master check has nothing to check against.
-        path_patch = patch('rename_topic.REGISTRY',
+        path_patch = patch('tools.edit.rename_topic.REGISTRY',
                            str(self.tree.root / 'no-registry.tsv'))
         path_patch.start()
         self.addCleanup(path_patch.stop)
         # Never touch the real linkmap/links.tsv either: no manifest here.
         self.manifest = self.tree.root / 'links.tsv'
-        map_patch = patch('rename_topic.LINKMAP', str(self.manifest))
+        map_patch = patch('tools.edit.rename_topic.LINKMAP', str(self.manifest))
         map_patch.start()
         self.addCleanup(map_patch.stop)
 
@@ -315,9 +315,9 @@ class RegistryMasterTests(unittest.TestCase):
                                  encoding='utf-8')
         rename_topic._en_master_records_cache.clear()
         self.addCleanup(rename_topic._en_master_records_cache.clear)
-        for target, value in (('rename_topic.HERE', str(self.root)),
-                              ('rename_topic.REGISTRY', str(self.registry)),
-                              ('rename_topic.LINKMAP',
+        for target, value in (('tools.edit.rename_topic.HERE', str(self.root)),
+                              ('tools.edit.rename_topic.REGISTRY', str(self.registry)),
+                              ('tools.edit.rename_topic.LINKMAP',
                                str(self.root / 'links.tsv'))):
             patcher = patch(target, value)
             patcher.start()

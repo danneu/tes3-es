@@ -10,12 +10,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import aligned
-import ctx
-import en
-import topic_collisions
-import typecheck
+from tools.repo import ROOT
+from tools.tree import aligned
+from tools.edit import ctx
+from tools.edit import en
+from tools.links import topic_collisions
+from tools.terms import typecheck
 
 
 class ConsumersTest(unittest.TestCase):

@@ -2,8 +2,7 @@
 
 import unittest
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import digest_check
+from tools.checks import digest_check
 
 DECISIONS = "# Decisions\n\n## 1. One (2026-09-03)\n\nText.\n\n## 3. Three (2026-09-03)\n\n## 84. Shared (2026-09-08)\n"
 TOOLING = "# Tooling\n\n## 2. Two (2026-09-03)\n\n## 84. Shared (2026-09-08)\n\n## Removed\n"

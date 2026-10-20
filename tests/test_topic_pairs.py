@@ -4,16 +4,15 @@ Stage 3 compares `align.info_sig`, which carries `speaker_cell`, and cell
 names are translated, so a topic whose entries are filtered per settlement
 never matches its English original. Stage 4 compares the same filters minus
 the cell name, in record order, inside one master and at equal entry count.
-Stage 0 is `topics.tsv` (tools/topics.py): what it names is never guessed.
+Stage 0 is `topics.tsv` (tools/links/topics.py): what it names is never guessed.
 """
 import io
 import unittest
 from contextlib import redirect_stderr
 from typing import Any
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import align  # noqa: E402
-import topics  # noqa: E402
+from tools.tree import align  # noqa: E402
+from tools.links import topics  # noqa: E402
 
 Record = dict[str, Any]
 

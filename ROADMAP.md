@@ -19,11 +19,11 @@ Mechanical, no style judgment. Shrinks noise for every later pass.
 - [x] Apply the fixes with `just replace` (3930 replacements), skipping the
       records with deliberate misspellings (`spell-nofix.txt`)
 - [x] Rename the 11 topic ids that carried a misspelling so hyperlinks in
-      the corrected text still resolve (`tools/rename_topic.py`)
+      the corrected text still resolve (`tools/edit/rename_topic.py`)
 - [x] Hand-check the nofix records for accidental typos among the
       deliberate ones
 - [x] Renamed Cell "Vivec, Sala del Alfafero de San Delyn" to "Alfarero"
-      with `tools/rename_cell.py`, which also fixed its door destination
+      with `tools/edit/rename_cell.py`, which also fixed its door destination
       and path grid
 - [x] Decided "yurt" -> "yurta": 54 Cell names renamed with
       `rename_cell.py --map` (doors, path grids and the cell literals in
@@ -125,7 +125,7 @@ The upstream is castellano; the target is neutral Latin American Spanish
 with Mexican tie-break (DECISIONS 39). Done before prose because
 naturalness is judged against the target variety.
 
-- [x] `tools/variety.py` / `just variety`: report vosotros forms, the
+- [x] `tools/checks/variety.py` / `just variety`: report vosotros forms, the
       "os" clitic, vuestro, second-person-plural verbs and the peninsular
       lexicon in `variety-lexicon.tsv`; inventory in
       `scratch/archive/20260904-variety-inventory.md`
@@ -171,7 +171,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       review workflow (subagent proposes, human approves): quest units for
       quest lines and journal text, topic units for the rest, one book per
       unit, about 1645 units (DECISIONS 48, `scratch/archive/20260904-batching.md`,
-      `tools/prose_report.py`); the workflow is `translate-batches.js`
+      `tools/edit/prose_report.py`); the workflow is `translate-batches.js`
       with the brief `scratch/20260904-prose-brief.md`
 - [x] Lowercase the demonym in the topic ids that still carry a capital
       ("cultura Imperial", "ruinas Dwemer") with `rename_topic.py`: 108

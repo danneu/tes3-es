@@ -10,8 +10,7 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
-from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
-import dupes  # noqa: E402
+from tools.checks import dupes  # noqa: E402
 
 Record = dict[str, Any]
 

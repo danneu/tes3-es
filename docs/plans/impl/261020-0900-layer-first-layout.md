@@ -576,7 +576,7 @@ each.
   (D5). Update the justfile, hook, runner commands, workflow, README,
   AGENTS, `run_loop`, and test imports to `tools/`. Moved files may need
   edits (PO6 allows any rename score).
-- [ ] C3. Package `tools/` by concern (`python3 -m tools....`); remove
+- [x] C3. Package `tools/` by concern (`python3 -m tools....`); remove
   the remaining `sys.path` inserts; tests import the package.
 - [ ] C4. Add `layers/core/layer.toml` (with the version) and the layout
   module, whose per-layer convention still resolves to today's paths.
@@ -642,3 +642,15 @@ each.
 - C2. Every moved file is a rename at git's default 50% threshold except
   `tools/pass6/apply_run.sh` (41%: three of its twelve lines name the
   moved paths). `git diff -M30%` and `git log --follow -M30%` pair it.
+- C3. The concern split: `tree`, `terms`, `links`, `checks`, `edit`,
+  `build`, `runs`, `voice`; module basenames are kept except the check
+  runner, `pass6/checks.py` -> `checks/runner.py` (`pass6` named a pass, not
+  a concern). Tools run as `python3 -m tools.<concern>.<module>` from the
+  root, which puts the root on the path; `python3 -m unittest` does the same
+  for the tests, so no `sys.path` insert is left. The `__init__.py` files
+  hold only a docstring, so a fixture tree with no `.git` can import them.
+- C3. Entry points that print their docstring instead of using argparse
+  still name themselves by basename (`rename_topic.py <old> <new> ...`); only
+  `python3 tools/...` invocations were rewritten.
+- C3. As in C2, every move is a rename at git's default threshold except
+  `tools/runs/apply_run.sh`, which `-M30%` pairs.
