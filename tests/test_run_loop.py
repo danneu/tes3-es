@@ -26,7 +26,7 @@ class FakeRunner:
 
     def __call__(self, cmd: list[str]) -> rl.Proc:
         self.calls.append(cmd)
-        if cmd[:2] == ['sh', 'scripts/pass6/checks.sh']:
+        if cmd[:2] == ['python3', 'tools/pass6/checks.py']:
             return rl.Proc(0, 'checks: all passed\n', '')
         if cmd[0] == 'sh':
             return self.units
@@ -38,7 +38,7 @@ class FakeRunner:
         return rl.Proc(self.apply_code.get(verified, 0), 'batch apply: 1 records in 1 files\n', 'boom\n')
 
     def applied(self) -> list[str]:
-        return [c[3] for c in self.calls if c[:3] == ['python3', 'scripts/batch.py', 'apply']
+        return [c[3] for c in self.calls if c[:3] == ['python3', 'tools/batch.py', 'apply']
                 and '--dry-run' not in c]
 
 
@@ -115,7 +115,7 @@ class RunLoopTests(unittest.TestCase):
             code = rl.main(['prepare', 'mw-mq', '4', '6', '--brief', 'scratch/b.md',
                             '--what', 'lines'], self.runner, self.root)
         self.assertEqual(code, 0)
-        self.assertEqual(self.runner.calls, [['sh', 'scripts/pass6/make_units.sh', 'mw-mq', '4', '6', '2']])
+        self.assertEqual(self.runner.calls, [['sh', 'tools/pass6/make_units.sh', 'mw-mq', '4', '6', '2']])
         data = json.loads((self.root / 'tmp/runs/mw-mq-4-6.args.json').read_text(encoding='utf-8'))
         self.assertEqual(data['writer'], 'opus')
         self.assertEqual(len(data['chunks']), 3)
@@ -128,7 +128,7 @@ class RunLoopTests(unittest.TestCase):
             code = rl.main(['prepare', 'book', '1', '24', '--brief', 'b', '--what', 'books'],
                            self.runner, self.root)
         self.assertEqual(code, 1)
-        self.assertEqual(self.runner.calls, [['sh', 'scripts/pass6/make_book_units.sh', '1', '24']])
+        self.assertEqual(self.runner.calls, [['sh', 'tools/pass6/make_book_units.sh', '1', '24']])
         self.assertFalse((self.root / 'tmp/runs/book-1-24.args.json').exists())
 
     # --- finish -----------------------------------------------------------
@@ -185,7 +185,7 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(len(self.runner.applied()), 2)
         self.assertIn('checks: all passed', out)
-        self.assertEqual(self.runner.calls[-1], ['sh', 'scripts/pass6/checks.sh', '--out', 'tmp/checks/mw-mq-4-5'])
+        self.assertEqual(self.runner.calls[-1], ['python3', 'tools/pass6/checks.py', '--out', 'tmp/checks/mw-mq-4-5'])
 
     def test_apply_stops_at_first_failure_and_names_written_files(self) -> None:
         self.ready()
@@ -194,7 +194,7 @@ class RunLoopTests(unittest.TestCase):
         code, _, err = self.finish('--apply')
         self.assertEqual(code, 1)
         self.assertIn('already written: tmp/batches/mw-mq-04.000.verified.json', err)
-        self.assertNotIn(['sh', 'scripts/pass6/checks.sh'], [c[:2] for c in self.runner.calls])
+        self.assertNotIn(['python3', 'tools/pass6/checks.py'], [c[:2] for c in self.runner.calls])
 
     def test_draft_row_from_journal_and_dry_runs(self) -> None:
         self.ready(disputed=1)

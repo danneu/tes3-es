@@ -156,7 +156,7 @@ class TermIntegrationTest(unittest.TestCase):
                 for identity in protected]
         self.spanish.write_text(json.dumps(data), encoding="utf-8")
         before = self.spanish.read_bytes()
-        result = subprocess.run([sys.executable, str(repo / "scripts/sentence_case.py"),
+        result = subprocess.run([sys.executable, str(repo / "tools/sentence_case.py"),
                                  "--apply", str(self.source)], text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(before, self.spanish.read_bytes())

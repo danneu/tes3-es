@@ -392,8 +392,8 @@ class ChecksTests(unittest.TestCase):
     def test_existing_build_recipe_stops_on_first_plugin_failure(self) -> None:
         repo = ROOT
         shutil.copy(repo / 'justfile', self.root / 'justfile')
-        (self.root / 'scripts').mkdir()
-        shutil.copy(repo / 'scripts/split.py', self.root / 'scripts/split.py')
+        (self.root / 'tools').mkdir()
+        shutil.copy(repo / 'tools/split.py', self.root / 'tools/split.py')
         converter = self.root / 'failing-tes3conv'
         converter.write_text('#!/bin/sh\nexit 17\n')
         converter.chmod(0o755)

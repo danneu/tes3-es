@@ -7,10 +7,10 @@ so this module is importable from each test file.
 import sys
 from pathlib import Path
 
-# The tools live in scripts/ and scripts/pass6/ until the tools package
+# The tools live in tools/ and tools/pass6/ until the tools package
 # replaces this insert (plan/261020-0900, C3).
-_SCRIPTS = Path(__file__).resolve().parent.parent / 'scripts'
-for _directory in (_SCRIPTS / 'pass6', _SCRIPTS):
+_TOOLS = Path(__file__).resolve().parent.parent / 'tools'
+for _directory in (_TOOLS / 'pass6', _TOOLS):
     if str(_directory) not in sys.path:
         sys.path.insert(0, str(_directory))
 

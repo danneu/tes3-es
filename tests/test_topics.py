@@ -1,7 +1,7 @@
 """The topic registry: its file format, the seed, and what `check` reports.
 
 `topics.tsv` is the committed pairing of English and Spanish dialogue topics
-(scripts/topics.py). The pairing itself is exercised in test_topic_pairs.py;
+(tools/topics.py). The pairing itself is exercised in test_topic_pairs.py;
 here the subject is the file and the checker that keeps it true.
 """
 import os
@@ -235,7 +235,7 @@ class CheckTest(unittest.TestCase):
 
 
 class RenameTest(unittest.TestCase):
-    """scripts/rename_topic.py keeps the registry row in step with a rename."""
+    """tools/rename_topic.py keeps the registry row in step with a rename."""
 
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()

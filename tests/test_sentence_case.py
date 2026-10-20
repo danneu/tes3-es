@@ -1,4 +1,4 @@
-"""scripts/sentence_case.py keeps signs that name a cell (DECISIONS 215, 333)."""
+"""tools/sentence_case.py keeps signs that name a cell (DECISIONS 215, 333)."""
 from __future__ import annotations
 
 import contextlib

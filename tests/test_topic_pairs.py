@@ -4,7 +4,7 @@ Stage 3 compares `align.info_sig`, which carries `speaker_cell`, and cell
 names are translated, so a topic whose entries are filtered per settlement
 never matches its English original. Stage 4 compares the same filters minus
 the cell name, in record order, inside one master and at equal entry count.
-Stage 0 is `topics.tsv` (scripts/topics.py): what it names is never guessed.
+Stage 0 is `topics.tsv` (tools/topics.py): what it names is never guessed.
 """
 import io
 import unittest

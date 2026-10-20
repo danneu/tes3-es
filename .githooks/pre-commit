@@ -6,8 +6,8 @@
 # A docs-only commit (*.md other than the decision logs and DIGEST.md,
 # scratch/, docs/, voice/, data/) is not measured
 # by the checks, so it prints one line and exits 0. Everything else runs
-# `sh scripts/pass6/checks.sh`, plus the unit tests when scripts/ or tests/
-# are staged. `SKIP_CHECKS=1 git commit` bypasses the hook with a warning.
+# `python3 tools/pass6/checks.py --staged`, plus the unit tests when tools/,
+# tests/ or the scripts/ alias are staged. `SKIP_CHECKS=1 git commit` bypasses the hook with a warning.
 #
 # The hook reads the staged tree against HEAD, so `git commit --amend` of a
 # docs-only change is a docs-only commit here too. It adds no requirement
@@ -33,22 +33,22 @@ else
         "$(git hash-object -t tree /dev/null)")
 fi
 
-# Everything the checks read: the source tree, the scripts and their tests,
-# the terminology store, the ini text, the root exception and ratchet files,
-# the hyperlink manifest and its code (linkmap/), the justfile that spells
+# Everything the checks read: the source tree, the tools (and the scripts/
+# alias) and their tests, the terminology store, the ini text, the root
+# exception and ratchet files, the hyperlink manifest, the justfile that spells
 # the commands, and the decision logs with their digest (`just digest`).
 checked=$(printf '%s\n' "$staged" | grep -E \
-    '^(src/|scripts/|terms/|ini/|tests/|linkmap/.*\.(py|tsv)$|justfile$|[^/]+\.(tsv|txt)$|(DECISIONS|TOOLING|DIGEST)\.md$)' || true)
+    '^(src/|tools/|scripts/|terms/|ini/|tests/|linkmap/.*\.tsv$|justfile$|[^/]+\.(tsv|txt)$|(DECISIONS|TOOLING|DIGEST)\.md$)' || true)
 
 if [ -z "$checked" ]; then
     echo "pre-commit: nothing the checks read is staged; skipping the check set"
     exit 0
 fi
 
-if printf '%s\n' "$checked" | grep -qE '^(scripts/|tests/|linkmap/.*\.py$)'; then
+if printf '%s\n' "$checked" | grep -qE '^(tools/|scripts/|tests/)'; then
     echo "pre-commit: python3 -m unittest discover -s tests"
     python3 -m unittest discover -s tests
 fi
 
-echo "pre-commit: sh scripts/pass6/checks.sh --staged"
-sh scripts/pass6/checks.sh --staged
+echo "pre-commit: python3 tools/pass6/checks.py --staged"
+python3 tools/pass6/checks.py --staged

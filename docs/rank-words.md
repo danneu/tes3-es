@@ -226,7 +226,7 @@ every item name and `rank_names` entry, so keeping prose capitals gives
 that hands them to you. (4) It contradicts the demonym rule (DECISIONS 30),
 decided on the same ground: common nouns are lower case.
 
-**Topic ids that would need renaming** (through `scripts/rename_topic.py`,
+**Topic ids that would need renaming** (through `tools/rename_topic.py`,
 which also fixes the `AddTopic` literals in Script records; the engine
 matches topic ids case-insensitively, so nothing breaks either way -- this is
 cosmetic consistency with the prose, like the 126 demonym topics DECISIONS 30

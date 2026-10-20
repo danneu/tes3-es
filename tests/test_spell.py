@@ -1,4 +1,4 @@
-"""Tokenizing of the text `scripts/spell.py` checks."""
+"""Tokenizing of the text `tools/spell.py` checks."""
 import unittest
 
 from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)

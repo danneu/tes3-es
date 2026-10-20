@@ -1,6 +1,6 @@
 # The counts the check set records that cannot be zero yet. None of them is
 # a gate, so nothing stopped them from rising; this file is the baseline
-# `scripts/pass6/checks.py` compares every run against.
+# `tools/pass6/checks.py` compares every run against.
 #
 # Columns: check<TAB>metric<TAB>value<TAB>note
 #   check   the check set command, as `just` names it
@@ -11,12 +11,12 @@
 # A run above a value fails (`ratchet: <check>.<metric> <now> > <baseline>`)
 # and a run below it fails too (`..., lower it`), so the file always states
 # the truth and an improvement is a visible diff: `python3
-# scripts/pass6/checks.py --ratchet` writes the last run's values back,
+# tools/pass6/checks.py --ratchet` writes the last run's values back,
 # keeping these notes. A row naming a metric the run did not produce is
 # stale and fails, on the terms of every other exception file of the tree;
 # a metric with no row here is simply not ratcheted.
 # check	metric	value	note
 variety	stale	14	Rows of variety-keep.txt with no peninsular usage left. The file is also the registry of records no script may rewrite, so a row is removed only by an owner call (TOOLING 181). 11 are 36 Lessons volumes (10 by owner call 2026-09-11; sermon 15 since DECISIONS 337, whose address to the Hortator became tú; sermon 8 went stale and came back when DECISIONS 337 gave Nerevar vos to Ayem); 3 are books run P01 reviewed by hand (DECISIONS 314); a fourth, bk_BookDawnAndDusk, came back when DECISIONS 338 raised its closing prayer to the vosotros "protegednos".
 topics	warnings	18	Topic pairings where the committed registry disagrees with the four heuristic stages. The registry is the answer (TOOLING 175); a warning goes when the stages are taught the case or the row is re-read.
-twins	groups	0	Groups of one speaker id and one English line with Spanish twins that differ (scripts/twin_drift.py; Voice-topic barks and o/a gender variants excluded, TOOLING 234). Swept to 0 (STATUS A123-A126, DECISIONS 258); the two groups that differ on purpose, Eno Hlaalu's "With this Belt" (327162818482521907) and Vedam Dren's advancement line (26003290602717310479, 26392230222764727173), are rows of twins-keep.tsv, so any new group fails.
-twins	speakerless	0	Groups of lines with no speaker id, one Spanish topic and one English line, said in a spoken topic (Topic, Greeting, Persuasion), whose Spanish copies differ (scripts/twin_drift.py, TOOLING 261; barks, o/a gender variants and the article before %Faction excluded). A guard or class population says them and a player who asks two of its members compares the answers. Each one is a line to unify, or a twins-keep.tsv row (kind topic) when the copies must differ. The Voice-topic groups are printed as `voice` and not ratcheted.
+twins	groups	0	Groups of one speaker id and one English line with Spanish twins that differ (tools/twin_drift.py; Voice-topic barks and o/a gender variants excluded, TOOLING 234). Swept to 0 (STATUS A123-A126, DECISIONS 258); the two groups that differ on purpose, Eno Hlaalu's "With this Belt" (327162818482521907) and Vedam Dren's advancement line (26003290602717310479, 26392230222764727173), are rows of twins-keep.tsv, so any new group fails.
+twins	speakerless	0	Groups of lines with no speaker id, one Spanish topic and one English line, said in a spoken topic (Topic, Greeting, Persuasion), whose Spanish copies differ (tools/twin_drift.py, TOOLING 261; barks, o/a gender variants and the article before %Faction excluded). A guard or class population says them and a player who asks two of its members compares the answers. Each one is a line to unify, or a twins-keep.tsv row (kind topic) when the copies must differ. The Voice-topic groups are printed as `voice` and not ratcheted.

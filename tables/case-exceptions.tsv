@@ -10,11 +10,11 @@
 #           name   -- this exact name string is left alone
 #           regex  -- names matching this Python regex are left alone
 #           record -- Type:id of one record no prose pass touches;
-#                     scripts/sentence_case.py ignores the row
+#                     tools/sentence_case.py ignores the row
 #           gmst   -- a Python regex over GameSetting ids; the record of
 #                     the DECISIONS 184 keeps, read by no script since
 #                     gmst_case.py was retired (2026-09-23)
-#           policy -- advisory only, scripts/sentence_case.py ignores the row;
+#           policy -- advisory only, tools/sentence_case.py ignores the row;
 #                     it records a recommendation for a class of names
 #   value   the type, name, regex, record or policy subject
 #   action  keep (do not convert) or convert (recommended to convert)
@@ -33,9 +33,9 @@ policy	Race names	convert	"Elfo oscuro", "Alto elfo" is what Bethesda's own Span
 policy	Creature names	convert	Mostly descriptive ("Rata gigante"); the named ones ("Dagoth Aladus", "Lobo Caenlorn") are all proper-noun words and are protected already.
 policy	Door and container names	convert	Purely descriptive ("Puerta de celda", "Cofre de madera").
 policy	GameSetting values	convert	DECIDED 2026-09-11 (DECISIONS 184): the interface labels are ordinary Spanish and take sentence case like every other name; the retired scripts/gmst_case.py ran them once, protecting the first word of each sentence, the two tables, and the `gmst` keeps below.
-policy	Cell names	keep	Ids the engine matches on; renamed only through scripts/rename_cell.py (GUIDELINES, "What never changes").
-policy	Shop and tavern signs	keep	An Activator whose name names a live cell is a sign and carries the cell's name verbatim, capitals included (DECISIONS 215, 333); scripts/sentence_case.py#sign_names derives the names from the cells, so no row per sign.
-policy	Dialogue topic ids	keepIds the engine matches on, accent- and case-sensitively; renamed only through scripts/rename_topic.py.
+policy	Cell names	keep	Ids the engine matches on; renamed only through tools/rename_cell.py (GUIDELINES, "What never changes").
+policy	Shop and tavern signs	keep	An Activator whose name names a live cell is a sign and carries the cell's name verbatim, capitals included (DECISIONS 215, 333); tools/sentence_case.py#sign_names derives the names from the cells, so no row per sign.
+policy	Dialogue topic ids	keepIds the engine matches on, accent- and case-sensitively; renamed only through tools/rename_topic.py.
 policy	Npc names	keep	Proper names of people; nothing in them is a common noun to lowercase.
 policy	Named artifacts	keep	A handful of unique objects whose English name is one coined word (Goldbrand, Trueflame, Wraithguard). The Spanish renders them as a multiword proper name, so the whole string is a name, not a description -- listed below.
 #
@@ -57,7 +57,7 @@ regex	_	keep	Any name with an underscore is an id leaked into the name field, no
 # keep their case, and the value is a Python regex over the GameSetting id.
 #
 gmst	^sKeyName_	keep	Keyboard key caps, not Spanish prose: the family mixes English hardware labels ("Web Fwd", "Num Lock", "Scroll Lock") with Spanish ones and each is the name printed on a key, so every word keeps the case the key carries.
-gmst	^sStartCell(Error)?$	keep	Both settings carry the interior cell name "Caverna del Encarnado" verbatim (sStartCell is the name, sStartCellError quotes it in a message); cell names are ids the engine matches on (GUIDELINES, "What never changes") and are renamed only through scripts/rename_cell.py.
+gmst	^sStartCell(Error)?$	keep	Both settings carry the interior cell name "Caverna del Encarnado" verbatim (sStartCell is the name, sStartCellError quotes it in a message); cell names are ids the engine matches on (GUIDELINES, "What never changes") and are renamed only through tools/rename_cell.py.
 name	Karstaag Resists1	keep	Scripted marker spell, not a player-visible name.
 name	Karstaag Resists2	keep	Scripted marker spell, not a player-visible name.
 name	Karstaag Resists3	keep	Scripted marker spell, not a player-visible name.

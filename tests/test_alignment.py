@@ -11,7 +11,7 @@ import unittest
 from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 
 
-ALIGN = ROOT / "scripts" / "align.py"
+ALIGN = ROOT / "tools" / "align.py"
 
 
 class AlignmentTests(unittest.TestCase):

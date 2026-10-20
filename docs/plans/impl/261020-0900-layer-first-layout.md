@@ -570,7 +570,7 @@ each.
   `tools/` from `.gitignore`; add the repo-root helper and replace
   depth-based root discovery and `sys.path` arithmetic with it (still
   under `scripts/`). No move.
-- [ ] C2. `git mv scripts/* tools/`, `linkmap/linkmap.py` -> `tools/`,
+- [x] C2. `git mv scripts/* tools/`, `linkmap/linkmap.py` -> `tools/`,
   `linkmap/tests/*` -> `tests/`; delete `tests/test_linkmap_suite.py`;
   leave `scripts/pass6/checks.sh` as a stub that runs the moved runner
   (D5). Update the justfile, hook, runner commands, workflow, README,
@@ -627,3 +627,18 @@ each.
   module, `tests/support.py`. The modules in `scripts/pass6/`,
   `scripts/voice_ui/` and `linkmap/` still need one `sys.path` insert
   to reach `scripts/`; C2 (linkmap) and C3 (the package) remove them.
+- C2. DIGEST.md keeps its three `scripts/` cites (D4, T181/T182, T137
+  lines). The orchestrator's brief for this run authorizes moving DIGEST.md
+  byte-identically and adding the C8 line, not rewriting its text, while
+  this plan rewrites its path cites (C2, C7). They are recorded here and
+  wait for an explicit go; until C8 adds the doc-path gate nothing fails.
+- C2. Cites of scripts retired long ago (`scripts/demonyms.py`,
+  `ranks.py`, `book_headings.py`, `keep_freeze.py` and the like) keep
+  their old path: rewriting them would name a `tools/` file that never
+  existed. `terms/core/collection.json` is left as it is: its
+  `scripts/` mentions quote the frozen legacy ledger and old rationales.
+- C2. The hook calls `python3 tools/pass6/checks.py --staged` directly and
+  counts `scripts/` (the alias) as checked code until FU1 removes it.
+- C2. Every moved file is a rename at git's default 50% threshold except
+  `tools/pass6/apply_run.sh` (41%: three of its twelve lines name the
+  moved paths). `git diff -M30%` and `git log --follow -M30%` pair it.

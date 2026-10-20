@@ -39,10 +39,10 @@ class PreCommitHook(unittest.TestCase):
         git(self.repo, 'init', '-q')
         git(self.repo, 'config', 'user.email', 'test@example.invalid')
         git(self.repo, 'config', 'user.name', 'test')
-        # The hook runs `sh scripts/pass6/checks.sh --staged` at the root.
-        stub = self.repo / 'scripts' / 'pass6' / 'checks.sh'
+        # The hook runs `python3 tools/pass6/checks.py --staged` at the root.
+        stub = self.repo / 'tools' / 'pass6' / 'checks.py'
         stub.parent.mkdir(parents=True)
-        stub.write_text(f'echo "{MARKER}"\n', encoding='utf-8')
+        stub.write_text(f'print("{MARKER}")\n', encoding='utf-8')
         (self.repo / 'README.md').write_text('x\n', encoding='utf-8')
         git(self.repo, 'add', 'README.md')
         git(self.repo, 'commit', '-q', '--no-verify', '-m', 'init')

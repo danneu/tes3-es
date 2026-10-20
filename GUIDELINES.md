@@ -125,7 +125,7 @@ respect the batch's scope.
   hierro"), as Bethesda's own Spanish localizations do. This covers item,
   container, door, creature, spell, class and faction rank names, and book
   titles. The upstream's Title Case was converted in one pass
-  (DECISIONS 26 and 30, `scripts/sentence_case.py`).
+  (DECISIONS 26 and 30, `tools/sentence_case.py`).
 - Faction, Region and Birthsign names keep their capitals: they are proper
   names of organizations, places and constellations. So do the five coined
   artifact names and any name carrying an `_`, both listed in
@@ -237,11 +237,11 @@ respect the batch's scope.
   verbatim (accent-sensitive, case-insensitive) in dialogue text, so a topic
   id and the text that mentions it must be spelled identically apart from
   case: a casing pass over prose does not break a link, a spelling or accent
-  fix does. Rename topics only with `scripts/rename_topic.py`, which also
+  fix does. Rename topics only with `tools/rename_topic.py`, which also
   updates every AddTopic reference.
 - Cell names are ids too: doors, path grids, AI packages, dialogue filters
   and scripts all name a cell as a string. Rename cells only with
-  `scripts/rename_cell.py`, which updates every reference, including the
+  `tools/rename_cell.py`, which updates every reference, including the
   cell literals in scripts.
 - Records listed in `spell-nofix.txt` contain deliberate misspellings
   (illiterate letters, drunk or hissing speech). Scripted passes skip them;
