@@ -46487,23 +46487,23 @@
         ]
       },
       "rationale": "Owner call 2026-10-20 in the targeted review (dispute on sMouse): keep \"Ratón\". Readers everywhere understand it, and the whole controls family and the l10n keys Interface:Mouse and OMWEngine:MouseAndKeyboard already use it; the Mexican \"mouse\" would have to move the family at once for no gain. Do not reopen.",
-      "provenance": "partial",
+      "provenance": "documented",
       "rejected": [
         {
           "form": "mouse",
           "reason": "Mexican software usage, but it would split the settled controls family"
         }
       ],
-      "decision_refs": [],
+      "decision_refs": [
+        361
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [],
       "legacy_notes": [],
-      "limitations": [
-        "Decision entry pending: draft scratch/20261019-review/entries/decisions-raton.md."
-      ]
+      "limitations": []
     }
   ]
 }

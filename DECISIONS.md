@@ -5835,3 +5835,23 @@ for this rule. spell-allow drops the 23 sound rows that only the
 replaced lines used (331(8)). The directions Hiss, Growl, Roar and
 Wheeze were not named by the owner; they follow (1) as "any other
 direction of that kind".
+
+## 361. "Ratón" for the mouse (2026-10-20)
+
+Context: in the targeted review (348(7), 359) the gmst verifier disputed sMouse
+"Ratón". It argued for "mouse", the Mexican and es-MX software word,
+under the brief's Mexican tie-break. The writer kept "Ratón" because
+sControlsMenu2 "Sensibilidad del ratón", sMouseWheelUpShort/DownShort and
+the l10n keys Interface:Mouse and OMWEngine:MouseAndKeyboard all use it.
+No term or entry settled the word.
+
+Decision: "ratón" is the word for the pointing device in every control
+label and its data/l10n copy (owner). Term mouse.ui records it, so the
+question is not reopened.
+
+Rejected: "mouse". Readers everywhere understand "ratón", and the switch
+would move the whole controls family and its YAML copies at once for no
+gain in meaning.
+
+Consequences: no text changed. terms/core/collection.json gains
+mouse.ui. Its decision_refs cite this entry.
