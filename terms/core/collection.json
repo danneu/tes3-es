@@ -46558,6 +46558,52 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "abilities.ui",
+      "english": {
+        "canonical": "Abilities",
+        "aliases": [
+          "Abilities:"
+        ],
+        "inflections": [],
+        "sense": "The header of the ability list (the Ability spell type) on the character, birthsign and tooltip screens: sTypeAbility and sBirthsignmenu1. Not the skills (Skill, \"Habilidad\"), and not \"abilities\" in prose."
+      },
+      "spanish": {
+        "preferred": "Rasgos",
+        "inflections": [
+          "Rasgos:"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Abilities:"
+        ],
+        "forward_spanish_forms": [
+          "Rasgos"
+        ]
+      },
+      "rationale": "Owner call 2026-10-20 after the targeted review: the ability list is \"Rasgos\". \"Habilidades\" sat on the same screens as the skills, which are \"Habilidad\" (sSkill). Only sBirthsignmenu1's \"Abilities:\" is matched: a bare \"Abilities\" would also catch the Spell names Gaenor's Abilities and Divine Abilities and the prose sense. Do not reopen.",
+      "provenance": "partial",
+      "rejected": [
+        {
+          "form": "Habilidades",
+          "reason": "the skills' word on the same screens (sSkill \"Habilidad\")"
+        }
+      ],
+      "decision_refs": [],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Decision entry pending: draft scratch/20261019-review/entries/decisions-names.md."
+      ]
     }
   ]
 }
