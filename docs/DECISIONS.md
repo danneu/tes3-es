@@ -6058,3 +6058,57 @@ items and the bear already use "de las nieves", the usual Spanish form for
 a snow animal.
 
 Status: done.
+
+## 373. The capitals 347 left: "el señor despertado", "un soñador" (2026-10-20)
+
+Context: entry 347 left four items for later: "el Lord Despertado", the
+topic ids "Durmientes" and "ataques de Durmientes", "Soñadores", and the
+book names of the prophecy verses. Two were already settled. 356(7)
+renamed "ataques de durmientes" and kept "Durmientes" on purpose, and 353
+put the verse titles, book names included, in sentence case. STATUS also
+asked for a frost-giant term row. The owner answered on 2026-10-20.
+
+Decision: (1) The rule of thumb for case. A word that names one unique
+thing, or a byname that stands for a name, is capitalized ("el Lord
+Loco", "Imsin la Soñadora", "el Falso Encarnado"). A member of a group, a
+rank or a description is lower case ("un soñador", "los durmientes", "el
+señor de la Sexta Casa"). A one-word topic id keeps the English capital
+(185, 356(7)).
+(2) Dagoth Gares's "Dagoth Ur is the Awakened Lord of the Sixth House"
+(14148643117627102) reads "el señor despertado de la Sexta Casa". It
+describes him, as "señor de la Sexta Casa" already does for "Lord of the
+Sixth House" (123815797508925651, 1692926208291287990), and 347(1) puts a
+bare Lord for Dagoth Ur in lower case. The line keeps its variety-keep row
+and its "compartisteis": the owner keeps the sermon voice.
+(3) "Dreamer" is a member noun of the Sixth House like "Sleeper" (46,
+347(2)): "soñador(es)" in prose, in bk_dagoth_urs_plans, 2580016962292434560,
+1849614430326495910 and 1946625247392230995, and "un soñador y un
+embustero" in the Ordinators' three twins (173263525702029756,
+2881816586228271887, 796831297140985878), where "un" marks both as common
+nouns beside the bynames "el Falso Encarnado" and "el Demonio de las
+Mentiras". "Imsin la Soñadora", the Class "Soñador" and a label's first
+word keep the capital. The term dreamer.legacy says so.
+(4) 1849614430326495910's "nuestro señor" and "del señor" for Dagoth Ur,
+which 347(1) covered and its commit missed.
+(5) Term rows: hard-labor.crime ("hard labor" and "punitive labor" ->
+"trabajo forzado", 163(2), 347(5); the English never says "forced
+labor"), with one exception for bookskill_medium armor3, where hard labor
+is workers at work; frost-giant.creature ("gigante de hielo", 347(6)).
+`just lint` now guards both.
+
+Rejected: (1) Keeping "el Lord Despertado" as an epithet like "el Lord
+Loco" (05991ea4's reading). "The Mad Lord" stands for Sheogorath's name
+and recurs; "Awakened Lord" appears once, as a description. (2) A
+capitalized "Soñador" as a proper noun, which left "durmientes y
+Soñadores" split within one phrase.
+
+Consequences: 1b245e62 (STATUS A272), 9 records. The fix also corrects
+Brynjolfr's BM_FurArmor journal (2087519112815410551), which 372 missed:
+"lobo de las nieves" and "oso de las nieves". No line has a Spanish clip,
+and `just voice-stale` lists the same 7 clips. links.tsv is unchanged.
+Left open: a snow-wolf term row (372). The editor test Npc
+bm_snowarmortest_2 keeps the English name "Snow Wolf armor test guy" by a
+spell-skip row, and a term exception cannot excuse a name field, so the
+row would fail `just lint`.
+
+Status: applied, except the snow-wolf row.
