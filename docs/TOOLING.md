@@ -2606,3 +2606,55 @@ inventory:
 | `scratch/` archive/20260911-prefix-link-triage.md | `docs/evidence/E06/` (same names) |
 | `scratch/` archive/20260911-killing-report.md | `docs/evidence/K01/` (same names) |
 | `scratch/` archive/20260909-l10n-brief.md | `docs/evidence/ui-l10n-tools/` (same names) |
+
+## 370. The Spanish plugins are named "<master> (es)" (2026-10-20)
+
+Context: the plugins were `Espanol - Morrowind.esp`, `Espanol - Tribunal.esp`
+and `Espanol - Bloodmoon.esp`, an unaccented "Español" that reads as a
+misspelling. A second layer (a mod translated on top of core) needs a name
+rule that works for any original, whatever its style. 0.0.1 testers'
+saves already name the old files, so a rename had to come before any
+public release.
+
+Decision (owner 2026-10-20): (1) Every Spanish plugin is the English
+plugin's stem plus " (es)", with a space before the parenthesis:
+`Morrowind (es).esp`, `Tribunal (es).esp`, `Bloodmoon (es).esp`. The suffix
+is fixed for every layer, so stripping " (es)" gives the master. (2) A
+`.cel`, `.top` or `.mrk` companion takes the same stem, because OpenMW
+loads each by its content file's stem
+(`components/translation/translation.cpp#Storage::loadTranslationData`,
+references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646). None is
+tracked yet, so this part is a rule, not a change. (3) The plugin
+directories under `layers/core/plugins/` carry the same names, and
+`layers/core/layer.toml` declares them; every tool derives the file name
+from that declaration. (4) The layer version goes to 0.0.2: the files in
+the release change name, so 0.0.1 is not reused.
+
+The engine reads the name verbatim. OpenMW declares `content` as a list of
+plain strings (`apps/openmw/options.cpp`), and its config parser takes the
+trimmed text after the first `=` as the value
+(`components/files/configfileparser.cpp#common_config_file_iterator::get`).
+The launcher reads `content` without the quote handling it gives path keys
+such as `data` (`components/config/gamesettings.cpp#Config::GameSettings::readFile`).
+So `content=Morrowind (es).esp` names that file, and the release must
+write it unquoted, as it does.
+
+Rejected: (1) "Español", accented. The name would depend on NFC or NFD
+and on legacy encodings in other tools. (2) Uppercase "ES". It is Spain's
+country code, and the translation is neutral Latin American Spanish. (3)
+Matching each mod's own style (spaces, underscores). The name could no
+longer be reversed to its master by one rule.
+
+Consequences: the built `.esp` files and `out/core/tes3-es.bsa` are
+byte-identical to the build before the rename. No Spanish plugin lists
+another as a master, and a TES3 header does not store its own file name.
+Besides the plugin file names, the release differs only in the three
+`content=` lines and the version stamp in `pegar-en-openmw.cfg`,
+`LEEME.txt` and `VERSION`.
+`tools/checks/doc_paths.py#clean` no longer strips a closing ")" from a
+code span, which had made a cited plugin folder read as untracked. The
+notes in `layers/core/links.tsv` keep their old `src/` paths as history,
+as TOOLING 369 left them. The Step 0 smoke test files in
+`docs/evidence/243/20261016-smoke/` keep the old names: run against this
+build, its `.top` must be copied as `Morrowind (es).top`, and its
+`content=` lines use the new names.

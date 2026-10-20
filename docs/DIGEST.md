@@ -247,6 +247,7 @@ only". `just digest` fails when an entry has no cite here.
 - `tools/build/fallback.py` writes `fallback=` lines for the ini text keys only; a missing key fails the build. (T137)
 - The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`. (T367, T369)
 - `out/core/tes3-es.bsa` (`just bsa`, tracked asset overrides) is only for the custom engine. (T210, T367)
+- A Spanish plugin is named after the English plugin it translates plus " (es)" (`Morrowind (es).esp`), its directory under `layers/<id>/plugins/` likewise, and a `.cel`, `.top` or `.mrk` companion takes the same stem. `content=` lines are written unquoted; OpenMW reads them verbatim. (T370)
 - The release ships `layers/core/assets/l10n`. The upstream art in `layers/core/assets/` stays, credited, in 0.0.1 and is replaced after it. (D147, D348)
 
 ## History only
