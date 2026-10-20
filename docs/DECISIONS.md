@@ -6014,3 +6014,25 @@ The Dispel description's "abilities" is the Ability spell type, so it
 says "rasgos" (3dfc62c5, STATUS A246). The ability Spell names
 "Habilidades de Gaenor", "Habilidades divinas" and "Habilidad
 fantasmal" stay: they are names, not the list header.
+
+## 371. The upstream art stays until a far-future replacement (2026-10-20, amends 348(6))
+
+Context: 348(6) kept the upstream art (`Bookart/` maps, `Textures/` menu
+and journal buttons, now in `layers/core/assets/`) in the private 0.0.1,
+credited, and replaced it "after" that build. The plugin rename (TOOLING
+370) made the next build 0.0.2 before 0.0.1 reached any tester, so the
+version named in 348(6) no longer marks anything. The owner was asked
+what the rule should say.
+
+Decision: the upstream art stays in the builds, credited. Replacing it is
+a far-future goal, tied to no version. The open item stays on the STATUS
+list as long-term.
+
+Rejected: keeping it through the 0.0.x test builds and replacing it
+before the first public release (the owner: a far-future goal, not tied
+to a release); replacing it now.
+
+Consequences: 348(6) is amended. Whether the art may ship in a public
+release is part of the licence item on the STATUS list.
+
+Status: in force.

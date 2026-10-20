@@ -50,6 +50,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A270 | Upstream art (owner 2026-10-20): it ships, credited, and replacing it is a far-future goal tied to no version (DECISIONS 371, amends 348(6)). The DIGEST line, this list's art item and README's status line follow; README also drops the plugin rename from the public-release gates, since TOOLING 370 did it. | 0 | 0 | 0 | 0 | this commit |
 | A269 | Plugin rename (owner 2026-10-20): the Spanish plugins become `Morrowind (es).esp`, `Tribunal (es).esp` and `Bloodmoon (es).esp`, the layer version 0.0.2 (c7e95d60); TOOLING 370 and its DIGEST line (886cf410). Built .esp files and BSA byte-identical; the release changes only names and version. | 0 | 0 | 0 | 0 | this commit |
 | A268 | One list of blocked or deferred work (owner 2026-10-20): "Deferred items", the open owner calls, "Open for the orchestrator", ROADMAP Deferred and TODO "Owner" merge under "Open owner calls", each item with its entry and who unblocks it. TODO and ROADMAP shrink to pointers in the next two commits. | 0 | 0 | 0 | 0 | this commit |
 | A267 | Docs trim (owner 2026-10-20): README becomes the front page (cc4e95ea); AGENTS (c2340bec), GUIDELINES (296f57cd), ROADMAP (70875a15), TODO (288f8164) and this file (86ec2e35) tightened. Dropped facts point to the code, the entries or git history. Follow-ups: README's "Workflow" heading and release gates (940a8a72); ROADMAP's Tribunal cite (a1e18297). Review fixes: README's rule-over-exceptions preference (6dd3f142); GUIDELINES' gendered forms in the term store (850a25cb); AGENTS' ctx line-type qualifier (2511ae77); TODO's preamble (21d54a78); ROADMAP's DECISIONS sub-ranges (87afd19a); in this commit, full log prefixes in Current position, sermon 8 closed by DECISIONS 337 (788bf0c3); the apply_run.sh retirement item, dropped there by mistake, restored in the next commit. | 0 | 0 | 0 | 0 | 86ec2e35 |
@@ -293,8 +294,8 @@ earlier owner call go to the owner.
   capitals beside "durmientes", and a frost-giant term ("gigante de hielo",
   347(6)).
 - **Replace the upstream art** in `layers/core/assets/` (`Bookart/` maps,
-  `Textures/` menu and journal buttons) with the project's own, after 0.0.1
-  (DECISIONS 348(6)).
+  `Textures/` menu and journal buttons) with the project's own. Long-term,
+  tied to no version (DECISIONS 348(6), 371).
 
 ### Resolved
 
