@@ -5503,3 +5503,44 @@ written, and on 'compasión' the reputation and disposition would be
 lost too.
 
 Consequences: 2 keep rows. The owner confirmed both (2026-10-19).
+
+## 351. The non-text drift is restored to the masters (2026-10-19)
+
+Context: 347(9) asked for the plugins' non-text drift to be reviewed and
+fixed before 0.0.1, and 348(3) set the rule: every non-text value equals
+the GOG masters, except renamed topics and cells with their stubs,
+speaker-sex splits and journal flags. The phase 1 analysis is
+scratch/20261019-eval/drift/plan.md. Nearly all of the drift came from
+the upstream import (58e569ca). Some of it broke play, and some of it was
+third-party fixes (owner call F1) or another mod's quest gates (F2).
+
+Decision: (1) This extends 200(1) to records that one master alone
+defines. Every record, cell, path grid, DialogueInfo field, info order
+and script outside the exceptions takes the last master's value. Text
+and literals are kept. (2) F1 and F2 are restored and removed, as 348
+Rejected(1) settles. (3) A Spanish clone of a renamed interior is
+compared as the union of every plugin's record of its name. A plugin
+that masters an expansion re-declares the clone with the references that
+expansion adds there. (4) Info order is fixed on the live record whose
+prev_id contradicts the English order, not wholesale
+(components/esm3/infoorder.hpp#InfoOrder::insertInfo). (5) Kept outside
+the rule, with their own entry (350): 'compasión' and 'falso encarnado'
+(journal slips; the owner confirmed both). The ten journal flags of
+202/208, and the ids of infos the upstream re-created in renamed
+topics, are 348(3) exceptions (the owner confirmed both). (6) A
+Tribunal.esm info that Bloodmoon.esm re-saves carries one id in both
+plugins: the Bloodmoon plugin's copy takes the Tribunal plugin's id and
+overrides it, as Bloodmoon.esm does. Neither expansion masters the
+other, so each plugin keeps its copy for an install without the other.
+'Botas del apóstol' was the one case.
+
+Rejected: keep rows for the third-party fixes (348 Rejected(1));
+resetting prev_id and next_id from the masters (it detaches the Female
+copies and points re-created infos at ids their topic lacks).
+
+Consequences: STATUS A211-A219. 7 A1_6 infos; 5674 stub references and
+4 new stubs; 271 record fields and 1 record; 462 cell changes; 127 infos;
+107 prev_id values; 4 F2 infos; 10 scripts; 2 'Botas del apóstol' ids
+(STATUS A222). linkmap drops three `link Elone` rows and the 7 rows of
+the retired id 484428438144599013. 'Tumbas de Skaalara' is removed by
+352. The extended esm-reverts check reports 0.
