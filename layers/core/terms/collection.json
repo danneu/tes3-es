@@ -4508,7 +4508,7 @@
         "canonical": "Dreamer",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Gendered by the NPC's sex."
+        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Gendered by the NPC's sex. Lower case in prose."
       },
       "spanish": {
         "preferred": "Soñador",
@@ -4532,10 +4532,13 @@
           "Soñadoras"
         ]
       },
-      "rationale": "Gendered by the NPC's sex.",
+      "rationale": "Gendered by the NPC's sex. Lower case in prose (\"los durmientes y los soñadores\"), a member noun of the Sixth House like \"durmiente\" (DECISIONS 46, 347(2)); a label keeps its first-word capital, and \"Imsin la Soñadora\" is a byname.",
       "provenance": "partial",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        46,
+        347
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -45498,6 +45501,116 @@
       "limitations": [
         "Not enforced by the matching policy: English \"bounty\" carries the reward sense too (a share, a gift, a bounty hunter, the Tribunal's bounty), which stays \"recompensa\". Sense is decided line by line."
       ]
+    },
+    {
+      "id": "hard-labor.crime",
+      "english": {
+        "canonical": "hard labor",
+        "aliases": [
+          "punitive labor"
+        ],
+        "inflections": [],
+        "sense": "The sentence a convict serves in place of a fine, under Imperial or House law."
+      },
+      "spanish": {
+        "preferred": "trabajo forzado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "hard labor",
+          "punitive labor"
+        ],
+        "forward_spanish_forms": [
+          "trabajo forzado"
+        ]
+      },
+      "rationale": "DECISIONS 163(2) chose \"trabajo forzado\" for the sentence, and 347(5) restored it in 55 records where \"labores forzadas\" had drifted back. Prose only: no record name carries it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "labores forzadas",
+          "reason": "DECISIONS 347(5): a drift from the chosen form."
+        },
+        {
+          "form": "trabajos forzados",
+          "reason": "DECISIONS 347(5): it links the topic \"trabajos\"."
+        }
+      ],
+      "decision_refs": [
+        163,
+        347
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "hard-labor.crime",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bookskill_medium armor3",
+          "field": "text",
+          "topic": "",
+          "reason": "\"no sound of hard labor in the courtyard\": workers at their work, not a sentence.",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "frost-giant.creature",
+      "english": {
+        "canonical": "frost giant",
+        "aliases": [],
+        "inflections": [
+          "frost giants"
+        ],
+        "sense": "The giant kind of Karstaag and of Guolog in the Thirsk history; the creature record itself is named Karstaag."
+      },
+      "spanish": {
+        "preferred": "gigante de hielo",
+        "inflections": [
+          "gigantes de hielo"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "frost giant",
+          "frost giants"
+        ],
+        "forward_spanish_forms": [
+          "gigante de hielo",
+          "gigantes de hielo"
+        ]
+      },
+      "rationale": "DECISIONS 347(6): \"de hielo\" as in the other Frost records (\"Atronach de hielo\"). Prose only: no record name carries it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "gigante de escarcha",
+          "reason": "DECISIONS 347(6): the other Frost records say \"de hielo\"."
+        }
+      ],
+      "decision_refs": [
+        347
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     },
     {
       "id": "magicka.attribute",
