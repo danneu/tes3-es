@@ -2282,3 +2282,41 @@ development setup already used plain `data=` lines and is unchanged. The
 STATUS locale note no longer assumes a chained folder. LEEME names OpenMW 0.51, the version
 references/openmw holds, as the minimum. Still not verified on a real
 OpenMW install.
+
+## 367. A root VERSION file; the release ships loose files, not the BSA (2026-10-20)
+
+Context: the 0.0.1 release check found two open points. The version lived
+nowhere: `just release` always wrote `release/tes3-es.zip`, and nothing in
+the folder said which build a tester had. And `just build` makes
+`out/tes3-es.bsa` (entry 210) while the release copies loose files, with
+nothing recording which one players get or why.
+
+Decision: (1) The owner chose the VERSION file on 2026-10-20. The version is the root file `VERSION`
+(`0.0.1`). The justfile reads it as
+`version := trim(read(justfile_directory() / "VERSION"))`. `just release`
+removes `release/tes3-es` and every `release/tes3-es*.zip`, stamps the
+version into `LEEME.txt` (the `@VERSION@` placeholder in `dist/LEEME.txt`)
+and the comment of `pegar-en-openmw.cfg`, copies `VERSION` into the
+folder, and writes `release/tes3-es-<version>.zip`. The folder inside the
+zip stays `tes3-es`, so the `data=` path a tester set survives an upgrade.
+README Workflow says where the version lives. (2) Settled by the engine's load order, not a taste call: The OpenMW release
+ships loose files. OpenMW registers every BSA first and every data
+directory after it, and the last one registered wins
+(`components/vfs/registerarchives.cpp#VFS::registerArchives`, references/openmw
+commit f4bec41444214a7903bebd178389ca22ca13f646). So any loose file in a
+data directory overrides the same path in any BSA, and a loose folder
+needs no `fallback-archive=` line for the player to add. The BSA stays
+for the custom engine of entry 210 and is not shipped.
+
+Rejected: (1) The version only in a git tag. A tester's folder would
+still not say what it is, and a build from a dirty tree would carry the
+last tag. (2) The version in the folder name (`tes3-es-0.0.1/`). Every
+upgrade would change the `data=` path the tester pasted. (3) Shipping the
+BSA to OpenMW players. It needs one more cfg line (`fallback-archive=`),
+and since loose files already override every BSA, the archive buys
+nothing in OpenMW.
+
+Consequences: a release starts with a `VERSION` bump. `release/` holds one
+zip at a time. `nix develop` now provides git, rsync and zip, which
+`just bsa` and `just release` call; `nix develop --ignore-environment -c
+just release` succeeds.
