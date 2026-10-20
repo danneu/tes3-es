@@ -64,6 +64,13 @@ A new id that itself equals a live English Topic id (of any master) is
 refused, unless --force: this is the same trap in reverse, and letting it
 through would just relocate the bug to the next rename of that topic.
 
+A case-only rename ("Huevo del Tiempo" -> "Huevo del tiempo") changes no id
+the engine sees, since topic ids compare without case: it never writes a
+stub (the stub would delete the renamed topic itself) and is never refused.
+Its file goes through a temporary name, and a file git tracks moves with
+`git mv`: with core.ignorecase, the macOS default, a plain rename leaves the
+index on the old spelling and the commit would keep it.
+
 Usage:
     rename_topic.py <old> <new> <src_dir>...
     rename_topic.py --dry-run <old> <new> <src_dir>...   report, write nothing
@@ -73,6 +80,7 @@ Usage:
 
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -202,6 +210,41 @@ def json_files(src_dir: str) -> list[str]:
     return sorted(out)
 
 
+def git_tracked(path: str) -> bool:
+    """Whether git tracks `path` (False outside a repository)."""
+    try:
+        done = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--", os.path.basename(path)],
+            cwd=os.path.dirname(path) or ".", capture_output=True)
+    except OSError:
+        return False
+    return done.returncode == 0
+
+
+def move_file(path: str, dst: str) -> None:
+    """Rename a topic file, through git when git tracks it.
+
+    A name that differs only by case goes through a temporary name: macOS
+    refuses a no-op case rename in one step. With core.ignorecase (the
+    macOS default) a plain rename leaves git's index on the old spelling,
+    and `git add` keeps it there, so a tracked file moves with `git mv`
+    and the commit carries the new name.
+    """
+    steps = [(path, dst)]
+    if os.path.basename(path).lower() == os.path.basename(dst).lower():
+        tmp = dst + ".tmp"
+        steps = [(path, tmp), (tmp, dst)]
+    use_git = git_tracked(path)
+    for src, to in steps:
+        if use_git:
+            subprocess.run(["git", "mv", "--", os.path.basename(src),
+                            os.path.basename(to)],
+                           cwd=os.path.dirname(src) or ".", check=True,
+                           capture_output=True)
+        else:
+            os.rename(src, to)
+
+
 def rename_in_dir(
     old: str, new: str, src_dir: str, dry_run: bool = False
 ) -> tuple[dict[str, int], list[str]]:
@@ -288,13 +331,7 @@ def rename_in_dir(
                     if os.path.exists(dst) and not same_file:
                         print(f"  warning: {dst} exists, not renaming {path}")
                     else:
-                        if same_file:
-                            # macOS refuses a no-op case rename in one step.
-                            tmp = dst + ".tmp"
-                            os.rename(path, tmp)
-                            os.rename(tmp, dst)
-                        else:
-                            os.rename(path, dst)
+                        move_file(path, dst)
                         print(f"  renamed file -> {want}")
 
     if skipped_types:
@@ -404,7 +441,10 @@ def main(argv: list[str]) -> None:
     if not old or not new:
         sys.exit("rename_topic: old and new ids must be non-empty")
 
-    if not force:
+    # A case-only rename keeps the id the engine sees (ids compare without
+    # case), so it neither moves into an English topic nor leaves one live.
+    case_only = old != new and old.lower() == new.lower()
+    if not force and not case_only:
         owner = any_live_english_topic(new.lower())
         if owner is not None:
             sys.exit(
@@ -460,6 +500,9 @@ def main(argv: list[str]) -> None:
               f"{manifest_rows}")
 
     for master in sorted(masters):
+        if case_only:
+            # A stub for the old id would delete the renamed topic itself.
+            break
         if not live_english_topic(master, low):
             continue
         if already_stubbed:

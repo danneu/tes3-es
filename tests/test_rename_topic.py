@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from typing import Any
@@ -236,6 +237,62 @@ class LinkmapTests(RenameTopicTest):
         self.assertEqual(out.read_bytes(), real.read_bytes())
 
 
+def git(root: Path, *args: str) -> str:
+    return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t',
+                           *args], cwd=root, check=True, capture_output=True,
+                          text=True).stdout
+
+
+class CaseOnlyTests(RenameTopicTest):
+    """A rename that changes only the case of the id (DECISIONS 185(1))."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        # The old id is also the live English id: the case-only rename must
+        # neither be refused as the reverse trap nor write the stub.
+        self.tree.en_master('Morrowind', [dial('plan')])
+        self.tree.es_file('0002_plan.json', [dial('plan')])
+        self.script = self.tree.root / 'src' / 'Espanol - Morrowind' / '08_Script.json'
+        self.script.write_text(json.dumps([
+            {'type': 'Script', 'id': 's', 'text': 'AddTopic "plan"\nAddTopic plan\n'},
+        ]), encoding='utf-8')
+        linkmap.write_map(str(self.manifest), [row('link', '1', 'plan')])
+
+    def rename(self) -> tuple[int | None, str]:
+        return self.run_main('plan', 'Plan', str(self.tree.dialogue_dir.parent))
+
+    def renamed_record(self) -> list[Record]:
+        return json.loads((self.tree.dialogue_dir / '0002_Plan.json')
+                          .read_text(encoding='utf-8'))
+
+    def test_renames_the_record_file_addtopic_and_manifest_without_a_stub(
+            self) -> None:
+        code, out = self.rename()
+        self.assertIsNone(code)
+        self.assertEqual(self.tree.stub_files(), ['0002_Plan.json'])
+        self.assertEqual(self.renamed_record(), [dial('Plan')])
+        script = json.loads(self.script.read_text(encoding='utf-8'))
+        self.assertEqual(script[0]['text'], 'AddTopic "Plan"\nAddTopic Plan\n')
+        self.assertEqual([r.topic for r in linkmap.read_map(str(self.manifest))],
+                         ['Plan'])
+        self.assertNotIn('stub', out)
+
+    def test_git_records_the_new_spelling(self) -> None:
+        git(self.tree.root, 'init', '-q')
+        # The macOS default, and the setting that hid the rename.
+        git(self.tree.root, 'config', 'core.ignorecase', 'true')
+        git(self.tree.root, 'add', '-A')
+        git(self.tree.root, 'commit', '-q', '-m', 'init')
+        code, _ = self.rename()
+        self.assertIsNone(code)
+        files = git(self.tree.root, 'ls-files', '--', 'src').splitlines()
+        self.assertIn('src/Espanol - Morrowind/31_Dialogue/0002_Plan.json', files)
+        self.assertNotIn('src/Espanol - Morrowind/31_Dialogue/0002_plan.json', files)
+        self.assertEqual(self.renamed_record(), [dial('Plan')])
+        status = git(self.tree.root, 'status', '--short', '--', 'src')
+        self.assertIn('R', status.split('0002_plan.json')[0])
+
+
 class RegistryMasterTests(unittest.TestCase):
     """The master comes from the plugin directory's own name, wherever the
     directory lives, and an unregistered one stops the rename."""
@@ -268,10 +325,10 @@ class RegistryMasterTests(unittest.TestCase):
             json.dumps([dial('plan')]), encoding='utf-8')
         return plugin
 
-    def run_main(self, plugin: Path) -> int | str | None:
+    def run_main(self, plugin: Path, new: str = 'mi plan') -> int | str | None:
         with patch('sys.stdout', new=io.StringIO()):
             try:
-                rename_topic.main(['rename_topic.py', 'plan', 'mi plan',
+                rename_topic.main(['rename_topic.py', 'plan', new,
                                    str(plugin)])
             except SystemExit as exit:
                 return exit.code
@@ -283,6 +340,12 @@ class RegistryMasterTests(unittest.TestCase):
         plugin = self.plugin('src', 'copy', 'Espanol - Tribunal')
         self.assertIsNone(self.run_main(plugin))
         self.assertIn('Tribunal\tTopic\tplan\tmi plan\t',
+                      self.registry.read_text(encoding='utf-8'))
+
+    def test_a_case_only_rename_updates_its_row(self) -> None:
+        plugin = self.plugin('src', 'Espanol - Tribunal')
+        self.assertIsNone(self.run_main(plugin, 'Plan'))
+        self.assertIn('Tribunal\tTopic\tplan\tPlan\t',
                       self.registry.read_text(encoding='utf-8'))
 
     def test_unregistered_master_stops_before_any_write(self) -> None:
