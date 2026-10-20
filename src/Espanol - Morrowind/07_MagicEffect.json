@@ -100,7 +100,7 @@
     "bolt_visual": "",
     "hit_visual": "VFX_ShieldHit",
     "area_visual": "",
-    "description": "Este efecto crea un escudo mágico alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto.",
+    "description": "Este efecto crea un escudo mágico alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a la clase de armadura del sujeto.",
     "data": {
       "school": "Alteration",
       "base_cost": 2.0,
@@ -129,7 +129,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_FireShield",
     "area_visual": "",
-    "description": "Este efecto crea un escudo de fuego elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce en gran medida el daño de los ataques de fuego.",
+    "description": "Este efecto crea un escudo de fuego elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a la clase de armadura del sujeto, y también reduce en gran medida el daño de los ataques de fuego.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -158,7 +158,7 @@
     "bolt_visual": "",
     "hit_visual": "VFX_LightningShield",
     "area_visual": "VFX_LightningArea",
-    "description": "Este efecto crea un escudo de electricidad elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce en gran medida el daño de los ataques eléctricos.",
+    "description": "Este efecto crea un escudo de electricidad elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a la clase de armadura del sujeto, y también reduce en gran medida el daño de los ataques eléctricos.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -187,7 +187,7 @@
     "bolt_visual": "VFX_FrostBolt",
     "hit_visual": "VFX_FrostShield",
     "area_visual": "VFX_FrostArea",
-    "description": "Este efecto crea un escudo de hielo elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce en gran medida el daño de los ataques de hielo.",
+    "description": "Este efecto crea un escudo de hielo elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a la clase de armadura del sujeto, y también reduce en gran medida el daño de los ataques de hielo.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -1869,7 +1869,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "El lanzador de este efecto puede detectar una entidad animada por un espíritu; aparecen en el mapa como símbolos. Este efecto incluye todos los tipos de monstruos. La magnitud del efecto es la distancia en pies desde el lanzador a la que se detectan los animales.\r\n",
+    "description": "El lanzador de este efecto puede detectar cualquier entidad animada por un espíritu; aparecen en el mapa como símbolos. Este efecto incluye a todos los personajes y a todas las clases de monstruos (criaturas, humanoides, elementales, daedra, no-muertos, artefactos, plantas, vampiros). La magnitud del efecto es la distancia en pies desde el lanzador a la que se detectan los animales.\r\n",
     "data": {
       "school": "Mysticism",
       "base_cost": 0.75,
