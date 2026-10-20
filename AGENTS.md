@@ -38,6 +38,7 @@ when using it as evidence.
     just typecheck                  # 0 mismatches
     just variety                    # peninsular usages left (pass 5)
     just digest                     # DIGEST.md cites every log entry; 0 missing, 0 unknown
+    just doc-paths                  # live docs cite only tracked paths; 0 problems
     just en <type> <id>             # the English of a record
     just ctx <type> <id>            # all the context for one record
     just batch-extract / batch-apply    # reviewed-batch round trip

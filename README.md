@@ -465,10 +465,13 @@ ignored `references/openmw/` checkout to the current upstream `stable` tag,
 printing the commit for citations; local edits block the update.
 
 `STATUS.md` is the working board: which units are done, what is queued.
-`GUIDELINES.md` holds the style conventions, `ROADMAP.md` the work passes in
-order, `DECISIONS.md` the append-only log of choices, `TOOLING.md` the same
-for the scripts. `DIGEST.md` states the live rules of both logs by topic, read
-before them; `just digest` fails when it misses an entry or cites a wrong one.
+In `docs/`, `GUIDELINES.md` holds the style conventions, `ROADMAP.md` the work
+passes in order, `DECISIONS.md` the append-only log of choices, `TOOLING.md`
+the same for the scripts. `DIGEST.md` states the live rules of both logs by
+topic, read before them; `just digest` fails when it misses an entry or cites
+a wrong one. `just doc-paths` fails when a live doc cites a repository path
+git does not track; the log entries up to TOOLING 369, the run-log archive,
+`docs/evidence/` and a finished plan keep the paths of their day.
 
 ## OpenMW setup
 

@@ -20,8 +20,8 @@ of it reads as if a Mexican-neutral author had written it in Spanish while
 saying exactly what the English says. A line you leave alone because
 "nothing was flagged" is a line you did not do.
 
-The inventories behind this brief are `scratch/20260904-calques-dialogue.md`,
-`scratch/20260904-calques-books.md` and `scratch/20260904-leismo.md`; their
+The inventories behind this brief are `docs/evidence/49/20260904-calques-dialogue.md`,
+`docs/evidence/49/20260904-calques-books.md` and `docs/evidence/47/20260904-leismo.md`; their
 regex tables (`*.tsv`) feed a lexicon file and are not for you to run.
 
 ## Target

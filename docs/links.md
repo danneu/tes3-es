@@ -455,7 +455,7 @@ pair, is reported by `check` at commit.
    gaps (1390 and 693 rows). `topic-graph` stays as a diagnostic
    (`just topic-graph`).
 4. Done (TOOLING 344, the owner's yes of 2026-10-16): the two keep files
-   are deleted, with `keep-freeze`, `scripts/keep_freeze.py`, their
+   are deleted, with `keep-freeze`, its script `keep_freeze.py` (TOOLING 344), their
    `tools/tree/keeps.py` rows, `topic_graph.py`'s `--ok`/`--keep`, `seed`'s
    keep-file inputs and `topic_collisions.py`'s `--ok`. `just topic-graph`
    now reports raw differences from the English. Done before it (TOOLING 322):

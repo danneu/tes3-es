@@ -1,6 +1,6 @@
 # Naturalness in prose, books: rewrite brief
 
-Supplement to `scratch/20260904-prose-brief.md` for the book units of pass 6
+Supplement to `docs/briefs/20260904-prose-brief.md` for the book units of pass 6
 (ROADMAP pass 6 "Books"; DECISIONS 42, 44, 49, 50, 51, 66). Read the prose
 brief in full first: everything in it applies to a book, above all "What to
 change" 1-12, "Register", "Fidelity", "What must survive untouched",
@@ -120,23 +120,23 @@ list covers most of these; the additions are marked.
   the dialogue cites (`Caída del Príncipe de las Nieves`).
 - **Interior headings** (parts, chapters, sections, volume lines, the
   lower-case part after a colon) take sentence case with the proper-noun
-  tables of GUIDELINES "Names" and `scratch/20260904-proper-nouns.tsv`
+  tables of GUIDELINES "Names" and `layers/core/tables/proper-nouns.tsv`
   (DECISIONS 44): `Los fantasmas caminan entre ellos`, `Recetas para
   aventureros`, `El santuario familiar`. Bylines, datelines, speaker
   attributions and ALL-CAPS heading lines stay as written. A heading that is
   an item name (`bk_artifacts_tamriel`, `bk_yagrum's_book`, `bk_custom_armor`)
   follows the item record's name verbatim (`just term`, or `rg` the name in
-  `src/*/`).
+  `layers/core/plugins/*/`).
 - **Another book cited inside prose** follows that book's `name` field
   verbatim, capitals included (`El receso del dragón`, `Los viejos caminos`,
   `La guerra del Primer Consejo`, `Las anticipaciones`). Find it with `rg
-  -i '"name": "<title>' src/*/*_Book.json`. A cited title with no Book record
+  -i '"name": "<title>' layers/core/plugins/*/*_Book.json`. A cited title with no Book record
   takes the same sentence case. A title cited in ALL-CAPS as a heading stays
   ALL-CAPS.
 - **Series consistency.** Volumes of a series run in adjacent units and
   often in the same run. A name, a term, an epithet or a form of address
   rendered one way in one volume is rendered the same way in the next; when
-  in doubt, `rg` the sibling volumes in `src/*/*_Book.json` and match them.
+  in doubt, `rg` the sibling volumes in `layers/core/plugins/*/*_Book.json` and match them.
   Inside one record the rule is absolute: the title's `La cinta dorada de
   valía` and the text's `cinta dorada del mérito` cannot both stand.
 - **Two books with identical English** (`bk_Yagrum's_Book` and
@@ -178,7 +178,7 @@ list covers most of these; the additions are marked.
 - Ranks, offices, member nouns, demonyms and race words are lower case in
   prose (DECISIONS 46, GUIDELINES "Names"): `el emperador Uriel`, `los
   ordenadores`, `una espada dwemer`. Organizations, gods, places, holy days
-  and the entries of `scratch/20260904-proper-nouns.tsv` keep their capitals.
+  and the entries of `layers/core/tables/proper-nouns.tsv` keep their capitals.
 - **Epithets** (`Ojo-Blanco`, `Melena-Helada`, `el Lobo Cruel`, `el Dios de
   los Gusanos`) are proper names and keep their capitals; a rank word inside
   one is still a rank (`el rey Harald`). One book, one spelling.
@@ -214,8 +214,8 @@ list covers most of these; the additions are marked.
 ## Carried over from the September 4 pass
 
 Open items the earlier book pass recorded and left for this one
-(`scratch/20260904-book-disputes.md`, `scratch/20260904-book-oneoffs.md`,
-triaged in `scratch/20260911-book-notes-triage.md`). Each names the record
+(`docs/evidence/42/20260904-book-disputes.md`, `docs/evidence/188/20260904-book-oneoffs.md`,
+triaged in `docs/evidence/188/20260911-book-notes-triage.md`). Each names the record
 that carries it; fix it when that record comes up in a run.
 
 - **Item lines in invoices, contracts, recipes and shopping lists** are not
@@ -225,11 +225,11 @@ that carries it; fix it when that record comes up in a run.
   `bk_notefrombildren`, `bk_notefromferele`, `bk_pillowinvoice`. They still
   carry the English Title Case (`Espada Centella de Acero`, `2 Partes de
   Sangre de Traidores`). Each line takes the item's own record name verbatim
-  where the item exists (`just term`, or `rg` the name in `src/*/`); the rest
+  where the item exists (`just term`, or `rg` the name in `layers/core/plugins/*/`); the rest
   of the line is ordinary sentence case (`2 partes de sangre de traidores`).
 - **`bk_Dagoth_Urs_Plans`** writes `seres del corazón` twice for
   "heartwights": both become `espectros del Corazón` (DECISIONS 66). The
-  record carries a deferred `terms/legacy/prose-ok.tsv` allowance that this
+  record carries a deferred `layers/core/terms/legacy/prose-ok.tsv` allowance that this
   closes.
 - **`bk_a1_1_packagedecoded`** is rank-pass residue: six lower-case
   `su Majestad` and `caballero-Errante de la Orden imperial` (DECISIONS 46
@@ -254,7 +254,7 @@ written with python3; `note` only for a non-obvious choice, something kept
 (start with "keeps"), a restored passage, or an upstream defect you could
 not fix. Then
 
-    python3 scripts/batch.py apply <file> src/*/ --dry-run
+    python3 tools/edit/batch.py apply <file> layers/core/plugins/*/ --dry-run
 
 must pass: placeholders, markup tags and `\r\n` count unchanged. Never write
-`src/`.
+`layers/core/plugins/`.

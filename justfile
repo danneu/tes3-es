@@ -277,6 +277,14 @@ digest:
 _digest *args:
     python3 -m tools.checks.digest_check "$@"
 
+# No live doc cites a repository path git does not track (plan I5):
+# `doc-paths: <file>:<line> <path>` per problem; must report 0
+doc-paths:
+    just _doc-paths
+
+_doc-paths:
+    python3 -m tools.checks.doc_paths
+
 # Remove every layer's scratch outputs and built plugins
 clean:
     #!/usr/bin/env bash

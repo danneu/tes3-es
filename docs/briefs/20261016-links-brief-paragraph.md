@@ -3,13 +3,13 @@
 Paste the section below into any rewrite brief whose batch holds dialogue
 lines (Topic, Greeting, Persuasion). It replaces the topic-id half of an
 older brief's `protect` wording; cell names in `protect` still stay
-verbatim. Tooling: TOOLING 325, `scripts/batch.py` (`apply`),
-`linkmap/linkmap.py#check_rewrites`.
+verbatim. Tooling: TOOLING 325, `tools/edit/batch.py` (`apply`),
+`tools/links/linkmap.py#check_rewrites`.
 
 ## Topic links
 
 Each dialogue item carries `links`, the line's declared hyperlinks from
-`linkmap/links.tsv`:
+`layers/core/links.tsv`:
 
     "links": {"link": ["contrabando"], "accident": [["guar", "guarda"]],
               "en": [["smuggling", "en-drop", "<note>"]]}

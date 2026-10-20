@@ -304,6 +304,12 @@ class ChecksTests(unittest.TestCase):
         self.assertFalse(checks.metrics('digest', '{"missing": 1, "unknown": 0}', '')[1])
         self.assertFalse(checks.metrics('digest', '{"missing": 0, "unknown": 2}', '')[1])
 
+    def test_doc_paths_metric_gates_problems(self) -> None:
+        self.assertEqual(checks.metrics('doc-paths', 'doc-paths: 0 problems\n', ''),
+                         ({'problems': 0}, True))
+        failing = 'doc-paths: README.md:3 scratch/x.md\ndoc-paths: 1 problems\n'
+        self.assertEqual(checks.metrics('doc-paths', failing, ''), ({'problems': 1}, False))
+
     def test_digest_inputs_are_in_the_receipt_basis(self) -> None:
         digest = self.tree.doc('digest')
         write(digest, '- (D1)\n')
@@ -427,15 +433,19 @@ class ChecksTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.select(path), (every, [], True))
 
-    def test_logs_select_only_the_doc_checks_and_other_paths_select_nothing(self) -> None:
+    def test_logs_and_docs_select_only_the_doc_checks_and_other_paths_select_nothing(self) -> None:
+        # plan/261020-0900/PO3: a log runs the digest and doc-path gates, any
+        # other live doc the doc-path gate alone, an asset nothing.
         for name in ('decisions', 'tooling', 'digest'):
             with self.subTest(doc=name):
                 selected, _skipped, tests = self.select(self.rel(self.tree.doc(name)))
-                self.assertEqual((selected, tests), (list(checks.DOC_CHECKS), False))
+                self.assertEqual((selected, tests), (list(checks.LOG_CHECKS), False))
         for path in ('README.md', 'scratch/notas-extraños.md',
-                     self.rel(self.tree.place('core', 'audio') / 'a' / 'b.mp3')):
+                     self.rel(self.tree.doc('guidelines'))):
             with self.subTest(path=path):
-                self.assertEqual(self.select(path)[0], [])
+                self.assertEqual(self.select(path)[0], list(checks.DOC_CHECKS))
+        audio = self.rel(self.tree.place('core', 'audio') / 'a' / 'b.mp3')
+        self.assertEqual(self.select(audio)[0], [])
         mixed = self.select(self.rel(self.tree.doc('tooling')), self.part('topics'))[0]
         self.assertIn('digest', mixed)
         self.assertIn('lint', mixed)

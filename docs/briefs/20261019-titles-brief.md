@@ -1,6 +1,6 @@
 # Titles and topic-id casing: apply brief (2026-10-19)
 
-Read AGENTS.md, scratch/20261019-titles/report.md, findings.tsv, and
+Read AGENTS.md, docs/evidence/356/20261019-titles/report.md, findings.tsv, and
 DECISIONS 157, 185, 264, 293, 296, 304, 347, 353 first.
 
 ## The rule (owner, 2026-10-19)
@@ -33,7 +33,7 @@ Use straight `"` only: curly quotes or « break topic links
 11. Gnisis pass and ledger names: follow the decided cell name exactly.
 - "la batalla de la Montaña Roja": generic noun lower case, everywhere.
   "las Herramientas de Kagrenac": capitalized, everywhere. Add rows to
-  tables/proper-nouns.tsv for both. If a term in terms/ or an earlier
+  layers/core/tables/proper-nouns.tsv for both. If a term in terms/ or an earlier
   DECISIONS entry already settles either differently, stop and report.
 - 'Diez-Lenguas' Weerhat in single quotes (1910120722584628677,
   244499154941416119): follow GUIDELINES "Text".
@@ -48,7 +48,7 @@ see it, what does Tribunal.esm have).
 
 ## Topic ids (owner: teach the script, then rename)
 
-Add case-only support to scripts/rename_topic.py: macOS has a
+Add case-only support to tools/edit/rename_topic.py: macOS has a
 case-insensitive disk, so the file rename goes through a temporary name
 (and git sees the rename). Add tests. Then rename, following 185(1)
 (sentence case, the English id's own first capital):
@@ -62,22 +62,22 @@ with a capital and 185(1) says otherwise; report what you chose.
 
 ## Rules
 
-- Voice gate: any line with a key in voice/provenance.json on its sound
-  path is listed in scratch/20261019-titles/voice-held.md, not changed.
+- Voice gate: any line with a key in layers/core/voice/provenance.json on its sound
+  path is listed in docs/evidence/356/20261019-titles/voice-held.md, not changed.
 - Records in spell-nofix.txt or variety-keep.txt: edit only by hand
   with the Edit tool.
 - Text edits go through batch-extract/batch-apply or a script with a
   per-record expected-before check; twins follow their group.
 - Never edit DECISIONS, TOOLING, README, ROADMAP, GUIDELINES or the
   justfile. Draft one unnumbered entry,
-  scratch/20261019-titles/decisions-titles.md, for the rule, its
+  docs/evidence/356/20261019-titles/decisions-titles.md, for the rule, its
   exceptions, the answers and the counts (it amends 353 only by
   generalizing it), and one TOOLING draft if rename_topic.py changes.
 - Commits: Conventional Commits, why-body, no attribution, STATUS run row
   in the same commit. One commit per kind: the quotes/case fixes; the
   names (batalla, Herramientas, Reina Loba, J'Zhirr); the script support
   with tests; the renames. Before each: `sh scripts/pass6/checks.sh`
-  passes, `python3 linkmap/linkmap.py check` 0 problems, learnable 2032
+  passes, `python3 tools/links/linkmap.py check` 0 problems, learnable 2032
   ok. Never --no-verify; 600000 ms timeout; one commit at a time; never
   push. One command per Bash call, plain git, rg. Prefix commands with
   env MW_DATA="/Users/dan/Documents/morrowind-goty/Data Files".

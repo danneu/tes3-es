@@ -114,7 +114,7 @@ superseded). Sizing in `docs/evidence/191/20260903-case-inventory.md`.
 - [x] Decide demonym capitalization across names and dialogue: lower
       case (DECISIONS 30), run over names with
       `sentence_case.py --demonyms` and over prose with the new
-      `scripts/demonyms.py` (8312 replacements in 4441 records)
+      `demonyms.py` (retired, TOOLING 213; 8312 replacements in 4441 records)
 - [x] Update GUIDELINES.md "Names"; add the DECISIONS entry (30)
 - [x] Done: `just lint` and `just typecheck` clean; no Title Case name
       left outside the proper-noun table
@@ -198,15 +198,15 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       Alteza" to a prince; that is a books-batch question, not a one-liner
 - [x] Leísmo: "matarle" 49x vs "matarlo" 25x; Latin American Spanish
       uses lo/la for a direct object. Decided: normalized (DECISIONS 47,
-      `scripts/leismo.py`); the unambiguous class is scripted, the rest
+      `leismo.py`, retired by TOOLING 213); the unambiguous class is scripted, the rest
       (`docs/evidence/47/20260904-leismo-check.tsv`) is finished inside the batches
 - [x] Rank words in prose (Ordenanza 308x, Maestro, Adalid, Apóstol) are
       still capitalized while names lowercase them: decided lower case
       (DECISIONS 46, brief in `docs/briefs/rank-words.md`), run with
-      `scripts/ranks.py`: 5912 occurrences in 3031 records plus 128 by
+      `ranks.py` (retired, TOOLING 213): 5912 occurrences in 3031 records plus 128 by
       hand, 48 topic ids (fe1600b, 48cb3a1, 56557ef), diff sample-verified
 - [x] Book title headings inside book text are still Title Case: 251 books
-      sentence-cased with `scripts/book_headings.py` (DECISIONS 44, 322238c);
+      sentence-cased with `book_headings.py` (retired, TOOLING 213; DECISIONS 44, 322238c);
       titles cited inside prose are left to the prose batches
 - [x] Inventory of calques and English word order: literal idioms,
       progressive tenses, over-frequent "Vale", English punctuation:

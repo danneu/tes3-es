@@ -609,7 +609,7 @@ each.
   paths at them. Move every tracked scratch file per section 5. Rewrite
   their citers and STATUS rows (DIGEST included); change AGENTS' brief
   rule; regenerate the term index (PO10); add I6 (PO5). PO11.
-- [ ] C8. Gates and record. Add the doc-path gate to the check set as a
+- [x] C8. Gates and record. Add the doc-path gate to the check set as a
   doc check (PO4) and confirm it reports 0 (C2, C5 and C7 already
   rewrote the citers). Append the TOOLING entry with the old -> new
   table (section 6). Close the plan.
@@ -618,6 +618,11 @@ each.
 
 - FU1. One release after C8, remove the `scripts/pass6/checks.sh` stub
   and `just run-checks`, and the I1 exemption for the stub.
+- FU2. The build-failure test of the check runner passes without
+  reaching its point (noted at C4b); make it fail when the build fails.
+- FU3. Decide the old root `tmp/` and `out/` caches and the
+  `.DS_Store`-only `src/` and `data/` folders left on disk (C5); the
+  orchestrator raises them with the owner.
 
 ## Implementation notes
 
@@ -763,3 +768,26 @@ each.
   stale paths inside them stay until C8. The term index is regenerated
   (PO10). STATUS rows cite the new paths. A cite of a scratch file that
   was never tracked becomes words plus the entry or run that replaced it.
+- C8. The doc-path gate is `tools/checks/doc_paths.py` (`just doc-paths`,
+  `doc-paths` in the check set). A staged log selects it with the digest
+  gate; any other Markdown file selects it alone. Every Markdown file of
+  the root and `docs/` joins the receipt basis. A claim is a Markdown link,
+  or a path whose first segment is a tracked top-level entry or a retired
+  one (`src`, `data`, `scripts`, `scratch`, `original`, `terms`, `tables`,
+  `voice`, `ini`, and also `linkmap` and `dist`, which have no tracked file
+  left). Output roots pass. A code span with spaces that names a tracked
+  path is one claim, for the plugin folders.
+- C8. Section 4's I5 lists the frozen docs. The orchestrator added one
+  case on 2026-10-20: a plan under `docs/plans/` whose "Commit progress"
+  has no open box is history and the gate skips it, and an open box makes
+  it live again. This plan is the first such plan. Without the rule, its
+  inventory of old paths fails the gate, and rewriting that inventory
+  would destroy it.
+- C8. The briefs, the two designs, ROADMAP, STATUS rows, rank-words and
+  links.md lose their last retired cites. A live path is cited where the
+  file lives on; otherwise words and the entry that retired it (TOOLING
+  213, 344, DECISIONS 202, run A257). DIGEST moves T190 and T191 to
+  "History only" and states the new rule as the T369 line. The comment
+  in `variety-keep.txt` was fixed by hand. TOOLING 369 carries the
+  old -> new table, with one row per moved scratch folder, and the moved
+  scratch files grouped by entry.

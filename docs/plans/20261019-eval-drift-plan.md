@@ -1,14 +1,14 @@
 # Non-text drift from the masters, the partial DELETED stubs, and the check (phase 1 plan)
 
-Owner call 9 (`scratch/20261019-eval/owner-calls.md`): review and fix the
+Owner call 9 (`docs/evidence/346/20261019-eval/owner-calls.md`): review and fix the
 non-text drift before 0.0.1, repair the partial DELETED stubs, and extend
 the esm-reverts check to catch both. This is the analysis and the plan.
-Nothing under `src/`, `scripts/` or `tests/` was changed.
+Nothing under `layers/core/plugins/`, `scripts/` or `tests/` was changed.
 
 Snapshot: the analysis reads `head/src/` (`git archive` of 1c672742, the
 commit after sMagicFabricantID was fixed). The upstream import is `init/src/`
 (58e569ca). 707c00c9, 8079b44b, 61b7d182, 0b5abc2c and 019779b4 landed after the
-snapshot. A field diff of every `src/` file present in both commits
+snapshot. A field diff of every `layers/core/plugins/` file present in both commits
 (1c672742..HEAD) shows only `name`, `description`, `text` and String
 `value.data` changed. The three topic files those commits renamed were not
 diffed, since `rename_topic.py` changes ids and text only. So no row below
@@ -22,7 +22,7 @@ and SummonBear and that the fix is to restore `VFX_Conjure*`. It is the other
 way round:
 
 - Bloodmoon.esm leaves `cast_visual`, `bolt_visual` and `area_visual` blank.
-- `src/Espanol - Bloodmoon/04_MagicEffect.json` sets `VFX_ConjureCast`,
+- `layers/core/plugins/Espanol - Bloodmoon/04_MagicEffect.json` sets `VFX_ConjureCast`,
   `VFX_ConjureBolt` and `VFX_ConjureArea`. That comes from the upstream
   import.
 
@@ -50,7 +50,7 @@ so the gate needs no keep row for it.
 
 No plugin carries LevelledItem, LevelledCreature, Static, Sound, SoundGen,
 Region-data or Birthsign-data drift: the only plugin types with non-text
-drift are the ones in the table. `src/*/` has no Levelled* file, so leveled
+drift are the ones in the table. `layers/core/plugins/*/` has no Levelled* file, so leveled
 lists cannot drift.
 
 Origin: every non-dialogue row comes from the upstream import (58e569ca). No
@@ -423,12 +423,12 @@ In the same commits:
   Manor clone (1.1).
 
 The repair is one script run (scratch, typed). It writes the Cell files
-under `src/*/NN_Cell/` and is checked by the new stub gate (3.2). It is
+under `layers/core/plugins/*/<NN>_Cell/` and is checked by the new stub gate (3.2). It is
 data only: no text changes. So no glossary, link or voice gate is affected.
 
 ## 4. Check design
 
-### 4.1 `scripts/check_esm_reverts.py` becomes a drift check
+### 4.1 `tools/checks/check_esm_reverts.py` becomes a drift check
 
 Keep the name and the `just esm-reverts` recipe, so the receipt line and
 TOOLING 212 still hold. The JSON gains keys:
@@ -490,7 +490,7 @@ TOOLING 212 still hold. The JSON gains keys:
        rename tables.
    - `--staged` then fires on `NN_Dialogue/` paths too (amends TOOLING
      212).
-7. **Excuses.** A new `esm-drift-keep.tsv` read through `scripts/keeps.py`:
+7. **Excuses.** A new `esm-drift-keep.tsv` read through `tools/tree/keeps.py`:
    - header `# type<TAB>id<TAB>field<TAB>note`;
    - `*` allowed in `field`;
    - the note cites the DECISIONS entry;
@@ -500,11 +500,11 @@ TOOLING 212 still hold. The JSON gains keys:
    holds one row per kept item. Add the file to the table in `keeps.py`'s
    docstring.
 8. **`checks.py` `--staged` trigger.** `affects_structure('esm-reverts', ...)`
-   today fires on `src/*/NN_Type.json` only. It must also fire on
-   `src/*/NN_Cell/*.json` (cells now count) and on `esm-drift-keep.tsv`.
+   today fires on `layers/core/plugins/*/<NN>_<Type>.json` only. It must also fire on
+   `layers/core/plugins/*/<NN>_Cell/*.json` (cells now count) and on `esm-drift-keep.tsv`.
    This is a TOOLING entry, since it amends 212.
 
-### 4.2 New gate `scripts/check_cell_stubs.py` (`just cell-stubs`)
+### 4.2 New gate `tools/checks/check_cell_stubs.py` (`just cell-stubs`)
 
 This is `stubs.py` made a gate.
 - For every interior name that any plugin DELETEs, the union of all plugins'
@@ -518,7 +518,7 @@ This is `stubs.py` made a gate.
 - It is a gate, so it has no ratchet row. `--json` prints
   `{"missing": N, "orphan": M}`.
 - In `checks.py`, add it to `STRUCTURAL_CHECKS`. It runs when a
-  `src/*/NN_Cell/*.json` or `00_Header.json` is staged.
+  `layers/core/plugins/*/<NN>_Cell/*.json` or `00_Header.json` is staged.
 
 ### 4.3 Tests
 

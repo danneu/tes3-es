@@ -1,6 +1,6 @@
 # Naturalness in prose, books: rewrite brief
 
-Supplement to `scratch/20260904-prose-brief.md` for the book units of pass 6
+Supplement to `docs/briefs/20260904-prose-brief.md` for the book units of pass 6
 (ROADMAP pass 6 "Books"; DECISIONS 42, 44, 49, 50, 51, 66). Read the prose
 brief in full first: everything in it applies to a book, above all "What to
 change" 1-12, "Register", "Fidelity", "What must survive untouched",
@@ -120,23 +120,23 @@ list covers most of these; the additions are marked.
   the dialogue cites (`Caída del Príncipe de las Nieves`).
 - **Interior headings** (parts, chapters, sections, volume lines, the
   lower-case part after a colon) take sentence case with the proper-noun
-  tables of GUIDELINES "Names" and `scratch/20260904-proper-nouns.tsv`
+  tables of GUIDELINES "Names" and `layers/core/tables/proper-nouns.tsv`
   (DECISIONS 44): `Los fantasmas caminan entre ellos`, `Recetas para
   aventureros`, `El santuario familiar`. Bylines, datelines, speaker
   attributions and ALL-CAPS heading lines stay as written. A heading that is
   an item name (`bk_artifacts_tamriel`, `bk_yagrum's_book`, `bk_custom_armor`)
   follows the item record's name verbatim (`just term`, or `rg` the name in
-  `src/*/`).
+  `layers/core/plugins/*/`).
 - **Another book cited inside prose** follows that book's `name` field
   verbatim, capitals included (`El receso del dragón`, `Los viejos caminos`,
   `La guerra del Primer Consejo`, `Las anticipaciones`). Find it with `rg
-  -i '"name": "<title>' src/*/*_Book.json`. A cited title with no Book record
+  -i '"name": "<title>' layers/core/plugins/*/*_Book.json`. A cited title with no Book record
   takes the same sentence case. A title cited in ALL-CAPS as a heading stays
   ALL-CAPS.
 - **Series consistency.** Volumes of a series run in adjacent units and
   often in the same run. A name, a term, an epithet or a form of address
   rendered one way in one volume is rendered the same way in the next; when
-  in doubt, `rg` the sibling volumes in `src/*/*_Book.json` and match them.
+  in doubt, `rg` the sibling volumes in `layers/core/plugins/*/*_Book.json` and match them.
   Inside one record the rule is absolute: the title's `La cinta dorada de
   valía` and the text's `cinta dorada del mérito` cannot both stand.
 - **Two books with identical English** (`bk_Yagrum's_Book` and
@@ -178,7 +178,7 @@ list covers most of these; the additions are marked.
 - Ranks, offices, member nouns, demonyms and race words are lower case in
   prose (DECISIONS 46, GUIDELINES "Names"): `el emperador Uriel`, `los
   ordenadores`, `una espada dwemer`. Organizations, gods, places, holy days
-  and the entries of `scratch/20260904-proper-nouns.tsv` keep their capitals.
+  and the entries of `layers/core/tables/proper-nouns.tsv` keep their capitals.
 - **Epithets** (`Ojo-Blanco`, `Melena-Helada`, `el Lobo Cruel`, `el Dios de
   los Gusanos`) are proper names and keep their capitals; a rank word inside
   one is still a rank (`el rey Harald`). One book, one spelling.
@@ -214,8 +214,8 @@ list covers most of these; the additions are marked.
 ## Carried over from the September 4 pass
 
 Open items the earlier book pass recorded and left for this one
-(`scratch/20260904-book-disputes.md`, `scratch/20260904-book-oneoffs.md`,
-triaged in `scratch/20260911-book-notes-triage.md`). Each names the record
+(`docs/evidence/42/20260904-book-disputes.md`, `docs/evidence/188/20260904-book-oneoffs.md`,
+triaged in `docs/evidence/188/20260911-book-notes-triage.md`). Each names the record
 that carries it; fix it when that record comes up in a run.
 
 - **Item lines in invoices, contracts, recipes and shopping lists** are not
@@ -225,11 +225,11 @@ that carries it; fix it when that record comes up in a run.
   `bk_notefrombildren`, `bk_notefromferele`, `bk_pillowinvoice`. They still
   carry the English Title Case (`Espada Centella de Acero`, `2 Partes de
   Sangre de Traidores`). Each line takes the item's own record name verbatim
-  where the item exists (`just term`, or `rg` the name in `src/*/`); the rest
+  where the item exists (`just term`, or `rg` the name in `layers/core/plugins/*/`); the rest
   of the line is ordinary sentence case (`2 partes de sangre de traidores`).
 - **`bk_Dagoth_Urs_Plans`** writes `seres del corazón` twice for
   "heartwights": both become `espectros del Corazón` (DECISIONS 66). The
-  record carries a deferred `terms/legacy/prose-ok.tsv` allowance that this
+  record carries a deferred `layers/core/terms/legacy/prose-ok.tsv` allowance that this
   closes.
 - **`bk_a1_1_packagedecoded`** is rank-pass residue: six lower-case
   `su Majestad` and `caballero-Errante de la Orden imperial` (DECISIONS 46
@@ -254,13 +254,13 @@ written with python3; `note` only for a non-obvious choice, something kept
 (start with "keeps"), a restored passage, or an upstream defect you could
 not fix. Then
 
-    python3 scripts/batch.py apply <file> src/*/ --dry-run
+    python3 tools/edit/batch.py apply <file> layers/core/plugins/*/ --dry-run
 
 must pass: placeholders, markup tags and `\r\n` count unchanged. Never write
-`src/`.
+`layers/core/plugins/`.
 # Books brief, addendum of 2026-09-24
 
-Supplement to `scratch/20260909-books-brief.md` for the resumed book pass
+Supplement to `docs/briefs/20260909-books-brief.md` for the resumed book pass
 (ROADMAP 6 "Books", DECISIONS 273: the book queue is folded into the runs).
 Everything below was decided after that brief was written. Where this file
 and the brief (or the prose brief) disagree, this file wins. GUIDELINES.md
@@ -279,8 +279,8 @@ unit is where the old wording survives.
 - **Magicka** (DECISIONS 164, replaces 143(6)'s "magicka is magia"): the
   pool/attribute is "magicka" (feminine, "la magicka", no plural) wherever
   the English says Magicka; "magia" only where the English says magic.
-- **Proper-noun table** is `tables/proper-nouns.tsv` (the brief's
-  `scratch/20260904-proper-nouns.tsv` no longer exists).
+- **Proper-noun table** is `layers/core/tables/proper-nouns.tsv` (the brief's
+  `layers/core/tables/proper-nouns.tsv` no longer exists).
 - **Ordinators** are "ordenanzas" (the brief's "los ordenadores" is a slip).
 - **Stale brief items, already done:** `bk_Dagoth_Urs_Plans` "espectros del
   Corazón" (DECISIONS 209, run W01); `sc_elementalburstfire` body restored
@@ -389,7 +389,7 @@ unit is where the old wording survives.
 
 ### Calques the 2026-09-23 audit counted in books (class 4)
 
-The Book rows of `scratch/20260923-audit-parts/work/calq.tsv`; the list by
+The Book rows of `docs/evidence/232/20260923-audit-parts/work/calq.tsv`; the list by
 book is in Part 2.
 
 - **English passive "ser + participio + por"** (94 books): active voice or
@@ -439,13 +439,13 @@ English changes.
 - **"the Hist"** is "los Hist" (plural agreement: "los Hist son",
   "de los Hist"; "el Hist" for one tree, "el árbol Hist" for "the
   Hist tree"), never "la Arboleda" or "los Arboleda". A real grove
-  stays "arboleda". terms/core `hist.lore`.
+  stays "arboleda". layers/core/terms `hist.lore`.
 - **"the Heartland"** (Cyrodiil's central region) is "las Tierras
   Centrales", with capitals and agreement: "en las Tierras Centrales",
   "de las Tierras Centrales", "las Tierras Centrales del Este" (Eastern
   Heartland). Never "el Área Central". A lower-case "heartland" of
   another land ("the heartland of Morrowind") is a plain noun.
-  terms/core `heartland.place`.
+  layers/core/terms `heartland.place`.
 - Both were swept through every record on 2026-09-24 (writer 27), so a
   unit's current Spanish already carries them.
 
@@ -609,7 +609,7 @@ English changes.
   pruebas del Encarnado".
 - **"Breve historia de Morrowind"** (no "Una") is the book's name, title
   line and how every citation names it, as "Breve historia del Imperio"
-  (terms/core short-history-of-morrowind.book).
+  (layers/core/terms short-history-of-morrowind.book).
 - **"Padre de las Conspiraciones"** for "Father of Plots"
   (bk_darkestdarkness, DECISIONS 288).
 
@@ -749,7 +749,7 @@ English changes.
 
 - **"la Sociedad Imperial"** (Rolard Nordssen's "the Imperial Society",
   "the Society") keeps its capitals: a named learned body
-  (tables/proper-nouns.tsv phrase row). The dialogue's "sociedad
+  (layers/core/tables/proper-nouns.tsv phrase row). The dialogue's "sociedad
   imperial" (1805, 3167) is a common noun and stays lower case.
 - **A book that quotes another reviewed book** takes its wording and
   capitals and changes only what its own English drops:
@@ -790,7 +790,7 @@ English changes.
 - **"the Mane"** (the Khajiit spiritual leader) is **"la Melena"**
   (owner, 2026-09-28): the feminine noun with its article whatever the
   holder's sex, feminine agreement ("la mismísima Melena" for "the Mane
-  itself"), capital as a title. Never "el Melenas" or "Mane". terms/core
+  itself"), capital as a title. Never "el Melenas" or "Mane". layers/core/terms
   `mane.title`.
 - **The catalogue of gods** (bk_varietiesoffaithintheempire): "God of X"
   parentheticals lower case ("dios dragón del tiempo", "el dios
@@ -852,7 +852,7 @@ English changes.
 
 ## Part 2. Queued fixes by book (STATUS since 2026-09-10)
 
-Plan row and run are for `sh scripts/pass6/make_book_units.sh` (24 plan
+Plan row and run are for `sh tools/runs/make_book_units.sh` (24 plan
 rows per run; run B03 is rows 49-72). "(calq)" marks the class-4 audit
 flag; the classes are in Part 1. The English settles every item below.
 
@@ -1110,7 +1110,7 @@ flag; the classes are in Part 1. The English settles every item below.
   done in B16): "El mismo Mane" -> "la mismísima Melena" (owner, DECISIONS 305
   draft), and "Two-Moons Dance" -> "Danza de las Dos Lunas" in every use
   (the temple in Torval, its masters, "the Two-Moons"); remove the
-  terms/core `mane.title` exception for this record in the same commit
+  layers/core/terms `mane.title` exception for this record in the same commit
   (lint reports it stale once fixed). **BookSkill_Athletics2**
   (spell-nofix, by hand, done in B16): "la cólera de Mane" -> "la cólera de la
   Melena", and remove its `mane.title` exception likewise.
@@ -1157,7 +1157,7 @@ flag; the classes are in Part 1. The English settles every item below.
   Nigromantes" too, by hand).
 - **Found in run B07** (series above): **bk_varietiesoffaithintheempire**
   (338, done in B15): "reyes-dioses" -> "dioses-reyes" (DECISIONS 70; its
-  god-king.legacy exception in terms/core goes when it is fixed).
+  god-king.legacy exception in layers/core/terms goes when it is fixed).
 - **Found in run B06** (series above): **bk_varietiesoffaithintheempire**
   (338, done in B15): "el Propósito Psijiic" -> "el Empeño Psijic" ("Psijic
   Endeavor", as bk_ChangedOnes).
@@ -1189,7 +1189,7 @@ flag; the classes are in Part 1. The English settles every item below.
   lógica", "Zenithar (dios del trabajo y el comercio, dios mercader)");
   "(Talos, el Hijo del Dragón)" -> "el Nacido de Dragón"; "Heredero del
   Trono de los Reyes Divididos" -> "Reyes Cercenados" ("Sundered Kings"),
-  and in the same commit remove the `tables/proper-nouns.tsv` row "Reyes
+  and in the same commit remove the `layers/core/tables/proper-nouns.tsv` row "Reyes
   Divididos" (orchestrator). Calq passive.
 - **bookskill_destruction1** (355, done in B15): "Es Destrucción." (Vides's line, a
   discipline) lower case. **bookskill_destruction2** (356, done in B15): magic

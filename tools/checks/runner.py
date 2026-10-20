@@ -82,14 +82,19 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # Every DECISIONS and TOOLING entry is cited in the digest, and every
         # cite names a real entry (tools/checks/digest_check.py).
         'digest': ['just', '_digest', '--json'],
+        # No live doc cites a repository path git does not track
+        # (tools/checks/doc_paths.py, plan/261020-0900/I5).
+        'doc-paths': ['just', '_doc-paths'],
     }
 
 
 STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts', 'cell-stubs',
                                        'linkmap', 'linkmap-learnable', 'digest')
 LINKMAP_CHECKS: tuple[str, ...] = ('linkmap', 'linkmap-learnable')
-# The checks that read only docs, for a commit that stages nothing else.
-DOC_CHECKS: tuple[str, ...] = ('digest',)
+# The checks a commit that stages only docs runs: a log runs both, any
+# other live doc only the doc-path gate.
+LOG_CHECKS: tuple[str, ...] = ('digest', 'doc-paths')
+DOC_CHECKS: tuple[str, ...] = ('doc-paths',)
 # The doc names (tools/layout.py) the digest gate reads.
 DIGEST_DOCS: tuple[str, ...] = ('decisions', 'tooling', 'digest')
 # Code: any change can change what every check reports, and runs the tests.
@@ -154,7 +159,8 @@ def dialogue_shape(blob: bytes | None, check: str) -> Any | None:
 
 def kind(layout: Tree, path: str) -> str:
     """What a staged path is to the checks: 'code', 'data' (a part a check
-    reads, or a layer declaration), 'log' (a doc the digest gate reads) or
+    reads, or a layer declaration), 'log' (a doc the digest gate reads),
+    'doc' (any other Markdown file, which the doc-path gate reads) or
     'none'."""
     if path == 'justfile' or path.startswith(CODE_PREFIXES):
         return 'code'
@@ -164,6 +170,8 @@ def kind(layout: Tree, path: str) -> str:
     owner = layout.owner(path)
     if owner is not None and owner[1] not in UNCHECKED_PARTS:
         return 'data'
+    if path.endswith('.md'):
+        return 'doc'
     return 'none'
 
 
@@ -226,7 +234,8 @@ def select(layout: Tree, layer: str, paths: list[str], read_blob: BlobReader
     The one place that decides what a commit runs (plan/261020-0900/I4):
     code or data runs every check (structural checks only when the paths
     can affect them) and code or tests run the unit tests; a commit that
-    stages only logs runs the doc checks; anything else runs nothing.
+    stages only docs runs the doc-path gate, and the digest gate too when
+    a log is among them; anything else runs nothing.
     """
     kinds = {kind(layout, path) for path in paths}
     every = commands_for(layer)
@@ -234,6 +243,8 @@ def select(layout: Tree, layer: str, paths: list[str], read_blob: BlobReader
         skipped = [name for name in STRUCTURAL_CHECKS
                    if not affects_structure(name, paths, read_blob, layout)]
     elif 'log' in kinds:
+        skipped = [name for name in every if name not in LOG_CHECKS]
+    elif 'doc' in kinds:
         skipped = [name for name in every if name not in DOC_CHECKS]
     else:
         skipped = list(every)
@@ -258,6 +269,9 @@ def basis(layout: Tree, layer: str) -> dict[str, str]:
     paths.update(root.glob('flake.*'))
     paths.add(root / 'justfile')
     paths.update(layout.doc(name) for name in DIGEST_DOCS)
+    # The doc-path gate reads every Markdown file.
+    paths.update(root.glob('*.md'))
+    paths.update(layout.doc('docs').rglob('*.md'))
     return {str(p.relative_to(root)): sha(p) for p in sorted(paths) if p.is_file()}
 
 
@@ -416,6 +430,9 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if not all(isinstance(value, int) for value in counts.values()):
             raise ValueError('invalid digest counts')
         return counts, not any(counts.values())
+    if name == 'doc-paths':
+        count = one_count(r'^doc-paths: (\d+) problems$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
     if name in ('align', 'build'):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.
     patterns = {

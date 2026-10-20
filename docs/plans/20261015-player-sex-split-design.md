@@ -2,7 +2,7 @@
 
 Read-only research, 2026-10-15, for the ROADMAP Deferred item "Split lines
 that gender the player by player sex" (DECISIONS 243). It builds on the T58
-research (`scratch/20260923-t58-gender-research.md`), rechecks its engine facts,
+research (`docs/evidence/243/20260923-t58-gender-research.md`), rechecks its engine facts,
 and adds one finding that removes 243's blocker.
 
 All OpenMW evidence is from `references/openmw` at
@@ -26,7 +26,7 @@ T58 used). Line numbers refer to that commit.
 - No text macro can produce a gendered word. The engine has no sex macro
   and no string globals.
 - Recommendation (section 6): split, using explicit links plus a `.top`
-  file for the lost-link lines; store F in `src/`, gated against M; generalize
+  file for the lost-link lines; store F in `layers/core/plugins/`, gated against M; generalize
   the DECISIONS 274 tooling. Owner calls are marked **[OWNER]**.
 
 ## 1. The problem
@@ -91,8 +91,8 @@ break: "forastera" does not contain "forastero", and the same goes for
 - `next_id` is read but nothing uses it (`components/esm3/loadinfo.cpp`). The
   OpenMW tests pin this down (`apps/openmw_tests/mwworld/teststore.cpp:689`
   `shouldIgnoreNextWhenLoadingDialogueInfos`). Only `prev_id` and file order
-  matter. The build does not recompute either: `scripts/split.py join` ships
-  what `src/` holds.
+  matter. The build does not recompute either: `tools/tree/split.py join` ships
+  what `layers/core/plugins/` holds.
 - There are two placement patterns:
   - **(P1) vanilla:** female F with PcSex=1 placed *before* an unfiltered
     male M. 18 vanilla pairs do this (e.g. `join the Temple`
@@ -108,7 +108,7 @@ break: "forastera" does not contain "forastero", and the same goes for
       file order and expansion inserts don't matter. No replay is needed.
     - It degrades badly: if F is lost, women fall through to whatever comes
       after M.
-    - It mirrors how `scripts/align.py#sex_copy_of` already recognizes the
+    - It mirrors how `tools/tree/align.py#sex_copy_of` already recognizes the
       speaker-sex copies (copy right after its sibling, opposite sex filters,
       everything else identical).
 - Filter slots: OpenMW reads any number of SCVRs (`components/esm3/loadinfo.cpp:66-72`),
@@ -156,9 +156,9 @@ break: "forastera" does not contain "forastero", and the same goes for
   of the word (the match length is the keyword length,
   `keywordsearch.cpp:62`). It is not useful here.
 - Side finding: the Bloodmoon topic id `Imperial @ley#` (topics.tsv row for
-  "Imperial law"; `src/Espanol - Bloodmoon/24_Dialogue/0746_Imperial_ley.json`)
+  "Imperial law"; `layers/core/plugins/Espanol - Bloodmoon/24_Dialogue/0746_Imperial_ley.json`)
   contains the markers itself. No text can link it: any `@ley#` in a line is
-  cut out as an explicit link to "ley". The id appears in nothing in `src/`
+  cut out as an explicit link to "ley". The id appears in nothing in `layers/core/plugins/`
   except its own record. This deserves a separate look; it does not block
   this design.
 
@@ -178,10 +178,10 @@ macro-based solution does not exist without an engine change.
 
 ## 3. Size
 
-The T58 candidate script (`scratch/20260923-t58-candidates.py`), rerun
+The T58 candidate script (`docs/evidence/243/20260923-t58-candidates.py`), rerun
 read-only today on the current tree. Its outputs are kept as
-`scratch/20261015-player-sex-candidates.tsv` (the candidate lines) and
-`scratch/20261015-player-sex-unsplit.tsv` (the lines that cannot be split):
+the candidate lines and the lines that cannot be split, two working
+lists deleted as uncited in run A257:
 
 | | count |
 |---|---|
@@ -238,7 +238,7 @@ F says `@forastera#`. A generated `Espanol - <plugin>.top` holds
 - Costs and risks:
   - Every text tool reads raw text, so each one must strip or understand the
     markers:
-    - `protect.trie_matches` with `topic_graph.py` and `linkmap/linkmap.py`
+    - `protect.trie_matches` with `topic_graph.py` and `tools/links/linkmap.py`
       (an explicit link is a link, to the `.top` target);
     - spell, variety, glossary/lint, `ctx`, `en`, `batch`, `twin_drift`;
     - the translate-batches brief, since writers and verifiers must keep the
@@ -247,7 +247,7 @@ F says `@forastera#`. A generated `Espanol - <plugin>.top` holds
     Voice, journal, script or book); x has a `.top` row in that plugin's
     file; the row's target is a live topic; and no `.top` row goes unused.
   - Build and release: generate `out/<plugin>.top` from a tracked table (for
-    example `tables/phrase-forms.tsv`) in Windows-1252, and copy it in
+    example a new `phrase-forms.tsv` in the layer's tables folder) in Windows-1252, and copy it in
     `just release` (today the recipe copies `out/*.esp` only; justfile
     `release`).
   - A player who installs the ESPs without the `.top` gets 243's original
@@ -323,7 +323,7 @@ recommended.
 - P2 against today's gates. P2 adds a filter to about 2000 records that keep
   their English ids. I checked whether any gate compares a Spanish info's
   filter list with its English sibling's:
-  - `scripts/dupes.py` compares a Spanish info only with *surviving* English
+  - `tools/checks/dupes.py` compares a Spanish info only with *surviving* English
     infos, the ones no Spanish record overrode (`classify`, `check`). M
     overrides its English id, so M is never compared. F's signature includes
     PcSex 1, which no English info has.
@@ -362,7 +362,7 @@ recommended.
   (`ESM::RefId`). Before the first batch, still run one suffixed id through
   `just build` and `just ctx`.
 - **Stored F with a gate (T58 section 4):**
-  - Table: `tables/gender-split.tsv` with columns plugin, topic, male_id,
+  - Table: a new `gender-split.tsv` in the layer's tables folder, with columns plugin, topic, male_id,
     subst (`masc => fem` phrase rules), note.
   - The `check` gate:
     - F's text equals M's text with the subst rules applied;
@@ -370,12 +370,12 @@ recommended.
     - F's script equals M's apart from its Choice labels;
     - every rule matches at least once;
     - no row is stale.
-  - `sync` regenerates F after M is edited on purpose. All `src/` tools see
+  - `sync` regenerates F after M is edited on purpose. All `layers/core/plugins/` tools see
     F's words.
 - **Build-time generation**, the more by-construction choice:
-  - `src/` holds only M and the table, and `just build` makes F, so F cannot
+  - `layers/core/plugins/` holds only M and the table, and `just build` makes F, so F cannot
     drift at all.
-  - What's wrong with it: F's feminine text never exists in `src/`. spell,
+  - What's wrong with it: F's feminine text never exists in `layers/core/plugins/`. spell,
     variety, glossary, linkmap, topic-graph and `ctx` would each need to run
     on a generated tree, or they would miss F's words. A misspelled
     "bienvenda" would ship unchecked.

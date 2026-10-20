@@ -93,6 +93,8 @@ DOCS: dict[str, str] = {
     'briefs': 'docs/briefs',
     'run-log-archive': 'docs/run-log-archive.md',
     'evidence': 'docs/evidence',
+    'plans': 'docs/plans',
+    'docs': 'docs',
 }
 
 # Parts no check reads: the assets, the voice records and the player notes
