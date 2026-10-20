@@ -2729,3 +2729,37 @@ chose to keep the text.
 Status: the font, the gate and the release line are in (A274, 02bc8a9d);
 the 0.0.2 zip rebuilt with them holds `Fonts/` and the line. Pending the
 owner's in-game check that "637ª", "¿", "¡", "Ñ" and "Á" display (STATUS).
+
+## 376. The `typography` gate (2026-10-20)
+
+Context: the release sweep of 2026-10-20 found written rules that no check
+enforced, after 15 item names had used "d" for "de" against DECISIONS 25 and
+225. Among them were inverted marks with no partner, double spaces, invisible
+characters, curly quotes, the English "--", and capitals that DECISIONS 164,
+299 and 303 lower. `lint` folds case and accents, so none of these could
+live there.
+
+Decision: `tools/checks/typography.py` (`just typography`) joins the check
+set in `tools/checks/runner.py#commands_for` and fails on:
+(1) marks: a "¿" or "¡" not closed in the same sentence (DECISIONS 49, 74,
+194); (2) spaces: a double space the field's English lacks; (3) invisible:
+soft hyphens, no-break and zero-width spaces; (4) quotes: curly or angle
+quotes (DECISIONS 144, 313); (5) dashes: "--", except runs of three or more
+hyphens (DECISIONS 375); (6) magicka: "Magicka" capitalized mid-sentence
+(DECISIONS 164); (7) honorific: "muthsera", and "serjo" or "kena" with no
+name after, capitalized mid-sentence (DECISIONS 299, 303).
+`layers/core/keep/typography-keep.tsv` excuses a record from one rule with
+a reason; a row that excuses nothing is stale and fails, as in the other
+keep files. A second guard went into `lint` in the same sweep: a lone "d"
+in a name field is a name issue (DECISIONS 25, 225).
+
+Rejected: (1) A capital after a comma: 138 hits, nearly all lists and
+bynames. (2) The sentence-case fixer as a gate: its proper-noun table is
+out of date and would lower 47 names. (3) The books' extra double spaces:
+their English puts two spaces after every sentence, and the Spanish splits
+more sentences, so the rule compares against the field's English instead of
+banning double spaces.
+
+Consequences: l10n files sit in `tools/layout.py#UNCHECKED`, so a commit
+that stages only l10n skips this gate and `glyphs` in the hook; `just
+check` still runs both.
