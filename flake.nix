@@ -54,6 +54,9 @@
             packages = with pkgs; [
               just
               jq
+              git
+              rsync
+              zip
               (python3.withPackages (ps: [ ps.pyyaml ]))
               hunspell
               hunspellDicts.es-es
