@@ -42,6 +42,7 @@ Older rows (every run before A200) are in docs/run-log-archive.md; nothing there
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A230 | 'Diez-Lenguas' Weerhat: 1910120722584628677 and 244499154941416119 (TR09_Journalist journal) go back to the Npc's single-quoted name, as DECISIONS 333 has it. The quotes are part of the Npc's name, which is a label, not a quotation. A224 had put them in double quotes under the brief, which was wrong. The open owner call is removed. None voiced. | 2 | 2 | 0 | 0 | this commit |
 | A229 | Titles follow-up (coordinator, 2026-10-19). J'Zhirr takes the Npc record's spelling (304(4)) in MiscItem key_j'zhirr ("Llave de J'Zhirr") and in 3 dialogue lines (19521152372291710481, 274292533383316844, 29246122175967962), through scratch/20261019-titles/apply.py jzhirr. Ids, owners, speakers and filters keep "J'zhirr". The proper-nouns row "J'zhirr" is removed. The Gnisis names stay as they are (owner). The 3 'Diez-Lenguas' journals and the Npc name are unchanged, because DECISIONS 333 settles their single quotes; the conflict with A224's two lines is now an open owner call. None voiced. | 4 | 4 | 0 | 0 | this commit |
 | A228 | tests/test_rename_topic.py: CaseOnlyTests clears every GIT_* variable before it builds its temporary repository. Inside the pre-commit hook, git exports GIT_INDEX_FILE, so the test's `git add` and rename_topic's `git mv` could write the outer repository's index. That path is relative in the main checkout and absolute in a linked worktree. Shown by running the tests with GIT_INDEX_FILE pointed at a scratch path: the file appeared before the fix and does not after it. The items held from A224-A227 move to Open owner calls. | 0 | 0 | 0 | 0 | this commit |
 | A227 | Topic ids in sentence case (owner 2026-10-19; DECISIONS 185(1): the case follows the English word's own, so a mid-id English capital is lowered as in "pergaminos de intervención divina"), 12 case-only renames through scripts/rename_topic.py (A226): La lengua común, El progreso de la verdad, Metafísica divina (AddTopic in 08_Script and a tareas result script follow), Huevo del tiempo, Secretos de cocina Redoran, Thirsk, una historia, Antecedentes de la ley dwemer, Jardines colgantes, La profecía perdida, Las siete maldiciones, el extraño, ataques de durmientes (member noun, 347(2)). "Durmientes" stays: one word, and English "Sleepers" starts with a capital. 12 Dialogue records and file names (git records each as a rename), 6 AddTopic calls (3 in result scripts, 3 in Script records), 12 topics.tsv rows, 76 links.tsv rows. Links ignore case, so no line links differently. The deferred item on these ids is closed. tables/prose-plan.tsv keeps the old spellings: its selectors compare without case. | 12 | 12 | 0 | 0 | this commit |
@@ -153,13 +154,6 @@ the editor calls below. Still open:
   not blocking: sermon 8's Nerevar addresses Ayem in tú, a mortal to a
   goddess, where 158(1) gives vos; sermon 30's City-Face addresses Vivec
   in tú (kept, the pair is consistent).
-- 'Diez-Lenguas' Weerhat, left from the titles rule (A224, draft
-  scratch/20261019-titles/decisions-titles.md). DECISIONS 333 gives the
-  five journals the Npc's single-quoted name, but A224 put two of them
-  (1910120722584628677, 244499154941416119) in double quotes under the
-  brief. Two options: revert those two to 333, or amend 333 and convert
-  the other three journals (25459225061713729395, 22527328258781776,
-  47892571940117908) and the Npc name with them.
 - Voice clips: `just voice-stale` lists 7 clips (the 6 from earlier
   passes and n/m/Hlo_NM019.mp3 since A202), to regenerate together when
   the owner next runs voice.
