@@ -1,16 +1,16 @@
 # Translation guidelines
 
 These are the conventions of this translation. The upstream Spanish text
-was one person's forum work and is only where the project was forced to
-start: it carries no authority of its own, and no pass is anchored to it.
-Every term and every line is open to a better ideal, judged against the
-English and against what a Mexican reader would say, and settled in
-DECISIONS.md and `layers/core/terms/`. Use `just term <English or Spanish form>` before
-disputing a settled rendering; it shows qualifications and missing provenance
-as well as the preferred form. Majority usage in `layers/core/plugins/` settles nothing
-by itself; it only shows what a change has to sweep. Consistency is owed
-to the project's own decisions, not to the inherited text. `just align`
-and `grep` on `tmp/core/aligned.tsv` show how a term is used elsewhere.
+was one person's forum work and only where the project started: it carries
+no authority, and no pass is anchored to it. Every term and line is open to
+a better ideal, judged against the English and against what a Mexican
+reader would say, and settled in DECISIONS.md and `layers/core/terms/`. Run
+`just term <English or Spanish form>` before disputing a settled rendering;
+it shows qualifications and missing provenance as well as the preferred
+form. Majority usage in `layers/core/plugins/` settles nothing; it only
+shows what a change has to sweep. Consistency is owed to the project's own
+decisions, not to the inherited text. `rg` on `tmp/core/aligned.tsv` (from
+`just align`) shows how a term is used elsewhere.
 
 ## No calques
 
@@ -73,9 +73,8 @@ respect the batch's scope.
 - Neutral Latin American Spanish ("español latino neutro"), with Mexican
   usage as the tie-breaker when varieties disagree. Not Mexican slang:
   prefer the word every dialect knows; when none exists, the Mexican one.
-  The upstream is castellano and is being migrated (DECISIONS 39, ROADMAP
-  pass 5); until that pass is done, text still carries vosotros and
-  peninsular words, and `just variety` lists them.
+  The upstream was castellano (DECISIONS 39); `just variety` lists any
+  vosotros or peninsular word left.
 - Ustedes, not vosotros, with the verb in third person plural ("marchaos"
   -> "márchense", "vuestro" -> "su"). "Coger" -> tomar, agarrar; "vale" ->
   está bien, de acuerdo; the rest of the list is `variety-lexicon.tsv`.
@@ -86,8 +85,7 @@ respect the batch's scope.
   Verbs that admit both (ayudar, seguir, creer, escuchar, obedecer) take
   lo/la unless the English shows an indirect object (DECISIONS 47).
 - NPCs address the player with tú. "Usted" appears only a handful of times;
-  do not introduce it as a default. Usted for a particular formal speaker
-  is a flavor choice for pass 7. A rank vocative ("mi señor", "mi
+  do not introduce it as a default. A rank vocative ("mi señor", "mi
   señoría", "sera") does not switch the grammar to usted: "mi señoría,
   ¿quieres...?" is the pattern.
 - A word that addresses or describes the player is masculine, the Spanish
@@ -113,10 +111,9 @@ respect the batch's scope.
   speech, prophecies, ancient books. Never for foreigners or Imperials. A
   record that keeps them is listed in `variety-keep.txt` with a reason;
   scripted passes skip it. A vosotros outside that list is a bug.
-- The player is addressed by placeholders that must survive untouched:
-  `%PCName`, `%PCRace`, `%PCClass`, `%PCRank`, `%Name`, `%Race`, `%Class`,
-  `%Faction`, `%Rank`, `%Cell`, `%NextPCRank`, and the like. They are
-  replaced by the engine at run time.
+- Placeholders must survive untouched: `%PCName`, `%PCRace`, `%PCClass`,
+  `%PCRank`, `%Name`, `%Race`, `%Class`, `%Faction`, `%Rank`, `%Cell`,
+  `%NextPCRank` and the like. The engine replaces them at run time.
 
 ## Names
 
@@ -201,7 +198,7 @@ respect the batch's scope.
   English: about a third of names are identical in both languages on
   purpose.
 - Gendered NPC names follow the NPC's sex: "Vampiro" / "Vampiresa",
-  "Devoto" / "Devota". Both forms are listed in the glossary as variants.
+  "Devoto" / "Devota".
 
 ## Text
 
@@ -246,12 +243,11 @@ respect the batch's scope.
 - Records listed in `spell-nofix.txt` contain deliberate misspellings
   (illiterate letters, drunk or hissing speech). Scripted passes skip them;
   edit them by hand only.
-- Anything inside a dialogue result script (the `script_text` field), other
+- Anything inside a dialogue result script (the `script_text` field) other
   than string literals shown to the player via MessageBox. The same holds
-  for `Script.text`, which OpenMW compiles from the source text at load
-  time, ignoring the compiled bytecode tes3conv preserves -- so a `text`
-  edit is authoritative here (only the vanilla engine would need a
-  construction set recompile).
+  for `Script.text`. OpenMW compiles it from source at load time and ignores
+  the bytecode tes3conv keeps, so a `text` edit is authoritative (only the
+  vanilla engine would need a Construction Set recompile).
 
 ## Workflow for a fix
 
