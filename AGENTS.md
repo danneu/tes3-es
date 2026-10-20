@@ -66,8 +66,8 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   `just ctx <type> <id>`. It prints the English and Spanish, the speaker,
   topic, decoded filters, the journal of any quest they name, the
   neighbouring lines, the identical-English twins, the cell names to keep
-  verbatim, and the line's declared links in `layers/core/links.tsv` (other
-  texts list topic ids to keep). A `just batch-extract` item already carries
+  verbatim, and, for a Topic, Greeting or Persuasion line, its declared
+  links in `layers/core/links.tsv` (other texts list topic ids to keep). A `just batch-extract` item already carries
   this: a DialogueInfo item's `context`, plus the whole journals in the
   `.journals.json` file beside the batch (TOOLING 327). Run `just ctx` on a
   batch item only for what that leaves out.
