@@ -1,0 +1,57 @@
+[
+  {
+    "type": "DialogueInfo",
+    "id": "238503076378412623",
+    "field": "text",
+    "en": "Go to Hlaalu Council Manor for House Hlaalu services. Temple faithful go to the Balmora Temple. Outlanders go to Fort Moonmoth for the Imperial Legion and the Imperial cult southeast of town. Try Balmora Fighters Guild or Balmora Mages Guild. Morag Tong offers services. Better shops are in High Town on the hill. Plenty of merchants in the Commercial District, east of the river. And a few traders in Labor Town, west of the river.",
+    "es": "Ve al Feudo del Consejo Hlaalu para los servicios de la Casa Hlaalu. Los fieles del Templo van al Templo de Balmora. Los forasteros van al Fuerte Moonmoth, al sureste de la ciudad, por la Legión Imperial y el culto imperial. Ve al Gremio de Luchadores de Balmora o al Gremio de Magos de Balmora. La Morag Tong ofrece servicios. Las mejores tiendas están en la Ciudad Alta, en la colina. El Distrito Comercial, al este del río, está lleno de comerciantes. Y hay unos cuantos mercaderes más en la Ciudad Obrera, al oeste del río.",
+    "flags": [
+      "owner:El Distrito Comercial, al este del río, está lleno de comerciantes. Y hay unos cuantos mercaderes más en la Ciudad Obrera, al oeste del río."
+    ],
+    "protect": [],
+    "twins": [],
+    "meta": {
+      "cell": "Balmora",
+      "topic": "Servicios",
+      "dialogue_type": "Topic",
+      "layer": "core",
+      "scope": "core"
+    },
+    "links": {
+      "link": [
+        "Casa Hlaalu",
+        "culto imperial",
+        "forastero",
+        "Fuerte Moonmoth",
+        "Gremio de Luchadores de Balmora",
+        "Gremio de Magos de Balmora",
+        "Legión Imperial",
+        "mercader",
+        "Morag Tong",
+        "Templo",
+        "Templo de Balmora"
+      ],
+      "accident": [],
+      "en": []
+    },
+    "context": {
+      "speaker": "(anyone)  cell='Balmora' disposition>=30",
+      "filters": [
+        "speaker's class is not 'Guard'",
+        "speaker's cell is not 'Balmora, Club del Consejo'",
+        "local variable 'NoLore' == 0"
+      ],
+      "script": ";Balmora",
+      "neighbours": {
+        "prev": {
+          "id": "315271751263117992",
+          "speaker": "anyone",
+          "en": "The only services offered here are over at the Ald Velothi Outpost. They have a publican, Trivura Arenim, and Orero Omot...",
+          "es": "Los únicos servicios de por aquí están en el Puesto Avanzado de Ald Velothi. Allí están Trivura Arenim, la cantinera; Or..."
+        }
+      }
+    },
+    "es_new": "Ve al Feudo del Consejo Hlaalu para los servicios de la Casa Hlaalu. Los fieles del Templo van al Templo de Balmora. Los forasteros van al Fuerte Moonmoth, al sureste de la ciudad, por la Legión Imperial y el culto imperial. Ve al Gremio de Luchadores de Balmora o al Gremio de Magos de Balmora. La Morag Tong ofrece servicios. Las mejores tiendas están en la Ciudad Alta, en la colina. El Distrito Comercial, al oeste del río, está lleno de comerciantes. Y hay unos cuantos mercaderes más en la Ciudad Obrera, al este del río.",
+    "note": "owner call 8 (2026-10-19): the Commercial District is west of the river and Labor Town east, as bk_guide_to_balmora and the lugar específico lines say; amends DECISIONS 314(3)"
+  }
+]

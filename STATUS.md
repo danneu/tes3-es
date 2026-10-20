@@ -33,8 +33,9 @@ brief `scratch/20260924-books-brief-combined.md` (the books brief
     # dispute review: an Opus agent decides each dispute and patches the verified files
     just run finish tmp/runs/book-<from>-<to>.args.json --apply --decided   # apply, then the check set
 
-Pass 7 set names with `tmp/pass7/apply_names.py`, a local-only helper that
-was never tracked; DECISIONS 152-159 record what it did.
+Pass 7 set names with `scratch/20260911-pass7/apply_names.py` (DECISIONS
+152-159 name it by its old path, tmp/pass7/apply_names.py); those entries
+record what it did.
 
 ## Run log
 
@@ -42,6 +43,7 @@ Older rows (every run before A200) are in docs/run-log-archive.md; nothing there
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A256 | Declutter, owner call 2026-10-20 (scratch/20261020-cleanup/delete-brief.md). Deleted from tmp/ and scratch/ (both ignored): the regenerated caches, every tmp/checks receipt but the newest, the ones TOOLING and README cite and checks/spanish-filenames, the finished batches, runs, logs and release clones, scratch/20261019-eval/drift/head and drift/init. This commit force-adds the 48 untracked scratch files that STATUS, DECISIONS or docs/run-log-archive.md cite (by path or by name in a cited directory), with the local modules the drift scripts import; tmp/pass7/apply_names.py is copied to scratch/20260911-pass7/. The lists are in scratch/20261020-cleanup/ (deleted-*.txt, committed-3a.txt). | 0 | 0 | 0 | 0 | this commit |
 | A255 | Pointers to DIGEST.md: AGENTS.md reads STATUS, ROADMAP, GUIDELINES, DIGEST, README in that order, opens DECISIONS and TOOLING only for the why, lists `just digest`, and states the upkeep rule (a new entry adds or updates its digest line in the same commit; a superseding entry moves the old one to "History only"). README names DIGEST.md and `just digest`. Draft entry scratch/20261020-cleanup/entries/tooling-digest.md. | 0 | 0 | 0 | 0 | this commit |
 | A254 | The digest gate: scripts/digest_check.py (`just digest`) fails when a DECISIONS.md or TOOLING.md entry (a `## N.` heading) has no `D<N>`/`T<N>` cite in DIGEST.md, or a cite names no entry; `--json` {"missing", "unknown"}, 0/0 now. In checks.py as `digest`, a staged-subset check that runs when DECISIONS.md, TOOLING.md or DIGEST.md (or scripts/, tests/, justfile) is staged; the three files join the receipt basis. Not yet reached on a docs-only commit: .githooks/pre-commit exits before checks.py when only *.md is staged (owner call). tests/test_digest_check.py (7), tests/test_checks.py +3. | 0 | 0 | 0 | 0 | this commit |
 | A253 | DIGEST.md (owner 2026-10-20): a short digest of the live rules of DECISIONS.md and TOOLING.md, by topic, each line citing its entries (D/T), merged from the eight part digests in scratch/20261020-cleanup/parts/; superseded and finished entries listed under "History only". The two logs are unchanged. Conflicts resolved by the later entry: magicka (164 over 143), thousands (217 over 76/77), player gender (243/265 over 74, 75, 77, 135, 139, 143), arch- titles (233 over 71, 224), Lady Barenziah (317 over 76), sweetroll (140 over 139), the release cfg (366 over 137). | 0 | 0 | 0 | 0 | this commit |

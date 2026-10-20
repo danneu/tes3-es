@@ -1,0 +1,455 @@
+### English 'morrowind lore' merged: 211
+    0 Trib 2677921808100214765    id=holmar | Wha?
+    1 Trib 3057423691217619016    id=denegor | Oh yeah, sure. Heard ya the f-f-first time.
+    2 Trib 17394162503023116865   id=Salas Valor | Do I look like a poor scholar, grubbing for tips? Go away.
+    3 Trib 440036312672719594     id=Vedam Dren JournalType:B8_All_HortatorGreaterEqual50 | We have grown too complacent about the threat of Dagoth Ur and Red Mou
+    4 Morr 245241511606228428     id=Vedam Dren JournalType:A2_6_IncarnateGreaterEqual50 | We have grown too complacent about the threat of Dagoth Ur and Red Mou
+    5 Morr 2454723999293124932    id=Vedam Dren | We have grown too complacent about the threat of Dagoth Ur and Red Mou
+    6 Morr 2009321524546510645    id=din JournalType:MV_MonsterDiseaseLess49 | I don't know anything about that! I never even met Morrowind! Nosy fis
+    7 Morr 930290442770817841     class=Miner cell=Abaelun Mine | There are not many diamond mines here on Vvardenfell. I don't know of 
+    8 Morr 20063150712664721349   class=Miner cell=Dunirai Caverns | The raw glass deposits here on Vvardenfell are the richest in the worl
+    9 Morr 7281817728620140       class=Miner cell=Dissapla Mine | The raw glass deposits here on Vvardenfell are the richest in the worl
+   10 Morr 83452285243918699      class=Miner cell=Halit Mine | The raw glass deposits here on Vvardenfell are the richest in the worl
+   11 Morr 182182870626229908     class=Miner cell=Yassu Mine | The raw glass deposits here on Vvardenfell are the richest in the worl
+   12 Morr 219581527119828243     class=Miner cell=Yanemus Mine | The raw ebony deposits here are the richest in the world. And they are
+   13 Morr 77374915955711940      class=Miner cell=Caldera Mine | The raw ebony deposits here on Vvardenfell are the richest in the worl
+   14 Morr 21395936813931721      class=Miner cell=Elith-Pal Mine | The raw ebony deposits here on Vvardenfell are the richest in the worl
+   15 Morr 29136249142840622041   class=Miner cell=Sudanit Mine | The raw ebony deposits here on Vvardenfell are the richest in the worl
+   16 Trib 3105320014233258053    faction=Camonna Tong VariableCompare:NoLoreEqual0 | Read a book or something. You can read, can't you?
+   17 Trib 25061283801556219317   cell=Mournhold VariableCompare:NoLoreEqual0 | Mournhold is built on the site on a much older city. You won't find an
+   18 Trib 862322798312026753     class=Bard VariableCompare:Random100LessEqual10 VariableCompare:NoLoreEqual0 | Let me tell you about current events. The Great Houses are always figh
+   19 Morr 3118224991628713477    class=Savant VariableCompare:Random100Less2 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Let me tell you about the Mages Guild in Morrowind. The Mages Guild is
+   20 Morr 10875196402581832525   VariableCompare:Random100Less3 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Though some Dunmer are Imperial cult initiates, most of them are also 
+   21 Morr 24041197452237330593   class=Savant VariableCompare:Random100Less4 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Let me tell you about Dunmer who join the Imperial cult. Though some D
+   22 Morr 3257335961778312336    class=Savant VariableCompare:Random100Less5 NotFaction:TelvanniEqual1 VariableCompare:NoLoreEqual0 | Let me tell you about rogue Telvanni. No Great House may build new set
+   23 Morr 2262332245268119904    class=Savant VariableCompare:Random100Less6 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Let me tell you about current events. The Great Houses are always figh
+   24 Morr 997241371403727396     class=Savant VariableCompare:Random100Less8 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Three Great Houses dominate Vvardenfell's politics. Aristocratic, warl
+   25 Morr 2796331215720730867    class=Savant VariableCompare:Random100Less10 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Let me tell you about Morrowind's economy. Morrowind used to be an agr
+   26 Morr 1326912340310026627    class=Savant VariableCompare:Random100Less12 NotFaction:TempleEqual1 NotFaction:RedoranEqual1 VariableCompare: | Let me tell you about the Dissident priests. A group called the Dissid
+   27 Morr 22450289146511806      class=Savant VariableCompare:Random100Less14 VariableCompare:NoLoreEqual0 | Let me tell you the basics about weapon wear. Weapons become less effe
+   28 Morr 223528202255862310     class=Savant VariableCompare:Random100Less15 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Of Morrowind's five Great Houses, three are represented on Vvardenfell
+   29 Morr 29023165523057524484   class=Savant VariableCompare:Random100Less16 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Let me tell you about the Imperial cult. The Imperial cult brings divi
+   30 Morr 2697290293021019238    class=Savant VariableCompare:Random100Less18 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Let me tell you a little about Morrowind history. The prophet Veloth l
+   31 Morr 27271176520645803      class=Savant VariableCompare:NoLoreEqual0 VariableCompare:Random100Less20 NotFaction:Morag TongEqual1 | The Morag Tong are executioners and assassins who operate within the l
+   32 Morr 3089918371126449578    class=Savant VariableCompare:Random100Less22 NotFaction:TelvanniEqual1 VariableCompare:NoLoreEqual0 | Let me tell you about rogue Telvanni. No house may build new settlemen
+   33 Morr 236202833947865281     race=Dark Elf class=Savant VariableCompare:Random100Less24 VariableCompare:NoLoreEqual0 | We don't like foreigners or outlanders much in Morrowind. We Dunmer ar
+   34 Morr 1872220297749915139    class=Savant faction=Temple VariableCompare:Random100Less26 VariableCompare:NoLoreEqual0 | Let me tell you about the Camonna Tong. The Camonna Tong is Morrowind'
+   35 Morr 22765610190975987      class=Savant faction=Temple VariableCompare:Random100Less28 VariableCompare:NoLoreEqual0 | You should know how the Temple feels about killing. Killing is justifi
+   36 Morr 24169286522560818316   class=Savant faction=Temple VariableCompare:Random100Less30 VariableCompare:NoLoreEqual0 | Let me say a little about Daedra here in Morrowind. Here we believe th
+   37 Morr 2542920809299505619    class=Savant faction=Temple VariableCompare:Random100Less34 VariableCompare:NoLoreEqual0 | Let me tell you about Red Mountain. Red Mountain is the great volcano 
+   38 Morr 10588308688977643      class=Savant faction=Imperial Cult VariableCompare:Random100Less36 VariableCompare:NoLoreEqual0 | Let me tell you about Dagoth Ur. Dagoth Ur is the evil immortal enemy 
+   39 Morr 1637025462468516093    class=Savant faction=Temple VariableCompare:Random100Less38 VariableCompare:NoLoreEqual0 | Let me tell you about the Tribunal Temple. Most Dunmer worship the Tri
+   40 Morr 6920183989618671       class=Savant faction=Imperial Cult VariableCompare:Random100Less40 VariableCompare:NoLoreEqual0 | Let me tell you about ancestor worship in Morrowind. Ancestor worship 
+   41 Morr 2803529760326468338    class=Savant faction=Temple VariableCompare:Random100Less42 VariableCompare:NoLoreEqual0 | Let me tell you about the Morag Tong in Morrowind. The Morag Tong is a
+   42 Morr 316332177611364594     class=Savant VariableCompare:Random100Less44 VariableCompare:NoLoreEqual0 | In Morrowind, whether you're a professional mercenary, or a pilgrim or
+   43 Morr 18234306622913716764   class=Savant VariableCompare:Random100Less46 VariableCompare:NoLoreEqual0 | You should know the Empire's attitudes about killing. According to Imp
+   44 Morr 18411192701745523741   class=Savant VariableCompare:Random100Less48 VariableCompare:NoLoreEqual0 | An adventurer should know the basics of Imperial law concerning life a
+   45 Morr 52909462394013098      class=Savant VariableCompare:Random100Less50 VariableCompare:NoLoreEqual0 | Let me tell you about the Imperial Legions in Morrowind. The legions h
+   46 Morr 932214521621410626     class=Savant VariableCompare:Random100Less52 VariableCompare:NoLoreEqual0 | Let me tell you how the Morag Tong feels about killing. According to t
+   47 Morr 15236254362172627242   class=Savant VariableCompare:Random100Less54 VariableCompare:NoLoreEqual0 | Let me tell you about the Fighters Guild in Morrowind. The Fighters Gu
+   48 Morr 13054588182179727      class=Savant VariableCompare:Random100Less56 VariableCompare:NoLoreEqual0 | Let me tell you about the armor styles most common in Morrowind. The h
+   49 Morr 545445642133130101     class=Savant VariableCompare:Random100Less58 VariableCompare:NoLoreEqual0 | Let me tell you about the weapon types most common in Morrowind. Short
+   50 Morr 276973156525593854     class=Savant VariableCompare:Random100Less60 VariableCompare:NoLoreEqual0 | Let me tell you how House Hlaalu feels about killing. By House Hlaalu 
+   51 Morr 29682269491192314160   class=Savant VariableCompare:Random100Less62 VariableCompare:NoLoreEqual0 | Let me tell you about affairs of honor. Native Dunmer and Imperials al
+   52 Morr 563366543055725027     class=Savant VariableCompare:Random100Less64 VariableCompare:NoLoreEqual0 | You should know how the Telvanni feel about killing. According to Telv
+   53 Morr 231581106318757919     class=Savant VariableCompare:Random100Less66 VariableCompare:NoLoreEqual0 | Let me tell you about the Thieves Guild in Morrowind. The Thieves Guil
+   54 Morr 2410214403122728044    class=Savant VariableCompare:Random100Less68 VariableCompare:NoLoreEqual0 | Let me tell you how the Thieves Guild feels about killing. According t
+   55 Morr 1862289441199224143    class=Savant VariableCompare:Random100Less70 VariableCompare:NoLoreEqual0 | Let me tell you about smuggling here. Smuggling is the most profitable
+   56 Morr 1267533281033813326    class=Savant VariableCompare:Random100Less72 VariableCompare:NoLoreEqual0 | Let me tell you the basics of Imperial law concerning life and propert
+   57 Morr 22260176291013610833   class=Savant VariableCompare:Random100Less74 VariableCompare:NoLoreEqual0 | Want to join a Great House? Study all three Great Houses, and think ca
+   58 Morr 499186002528513897     class=Savant VariableCompare:Random100Less76 VariableCompare:NoLoreEqual0 | If you are thinking of joining a Great House, let me give you some adv
+   59 Morr 27371247251811420932   class=Savant VariableCompare:Random100Less78 VariableCompare:NoLoreEqual0 | Let me tell you a little about the Blight. The Blight is a weather phe
+   60 Morr 13515282022102628297   class=Savant VariableCompare:Random100Less80 VariableCompare:NoLoreEqual0 | Let me tell you about the Ashlanders. Ashlanders are the nomadic Dunme
+   61 Morr 19763303646731313      class=Savant VariableCompare:Random100Less82 VariableCompare:NoLoreEqual0 | Let me tell you how House Redoran feels about killing. According to Ho
+   62 Morr 136746802177818509     class=Savant VariableCompare:Random100Less84 VariableCompare:NoLoreEqual0 | Let me tell you about settlements in Morrowind. Ashlander nomadic camp
+   63 Morr 4468187796820687       class=Savant VariableCompare:Random100Less86 VariableCompare:NoLoreEqual0 | Let me tell you about the three major cultural groups of Morrowind. As
+   64 Morr 129485843246921419     class=Savant VariableCompare:NoLoreEqual0 VariableCompare:Random100Less88 | There are three cultures on Vvardenfel: the nomadic Ashlanders: the se
+   65 Morr 30229305721924712283   class=Savant VariableCompare:NoLoreEqual0 VariableCompare:Random100Less90 | The three armor styles common here are light, medium, and heavy. Light
+   66 Morr 316620366293225399     class=Savant VariableCompare:Random100Less92 VariableCompare:NoLoreEqual0 | Let me tell you about the ten races most commonly encountered in Morro
+   67 Morr 103458813007929075     class=Savant VariableCompare:NoLoreEqual0 VariableCompare:Random100Less94 | In Morrowind, whether you're a professional mercenary, or a pilgrim or
+   68 Morr 31535186231337132410   class=Savant VariableCompare:Random100Less96 VariableCompare:NoLoreEqual0 | Verbal assault and pickpocketing are minor crimes, punishable by fines
+   69 Morr 11743269982325728353   class=Savant VariableCompare:Random100Less98 VariableCompare:NoLoreEqual0 | Let me tell you the basics of Imperial law concerning life and propert
+   70 Morr 2677632472322949047    class=Savant VariableCompare:NoLoreEqual0 | Let me tell you the basics about armor wear. As it wears out, armor be
+   71 Morr 2000312422216396611    faction=Redoran VariableCompare:NoLoreEqual0 VariableCompare:Random100Less2 | Three Dunmer Great Houses dominate Vvardenfell politics. Only House Re
+   72 Morr 2428276092813615516    faction=Morag Tong VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | According to the Morag Tong, killing civilians is wrong, and grounds f
+   73 Morr 25542222582866522193   faction=Morag Tong VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | Morag Tong will only accept legally approved contracts called 'writs.'
+   74 Morr 139087729187305848     faction=Morag Tong VariableCompare:Random100Less6 VariableCompare:NoLoreEqual0 | Constrained by ancient traditions and rigid codes of conduct, the Mora
+   75 Morr 29800122882732621844   faction=Morag Tong VariableCompare:Random100Less8 VariableCompare:NoLoreEqual0 | The Morag Tong is an assassins guild sanctioned by the Empire to provi
+   76 Morr 5284501933053078       faction=Imperial Cult VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | The Daedra and the Saints are worshipped as ancestors by the Temple, a
+   77 Morr 213433271370314666     faction=Imperial Cult VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | Ancestor worship is the religion of the Ashlanders. The Tribunal Templ
+   78 Morr 2329222061989721693    faction=Fighters Guild VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | When choosing body armor, balance protection against weight. You can't
+   79 Morr 97491760517649967      faction=Fighters Guild VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | When choosing body armor, get a cuirass first for the chest, then grea
+   80 Morr 103812235184709891     faction=Fighters Guild VariableCompare:Random100Less6 VariableCompare:NoLoreEqual0 | Shields and tower shields give good protection, but you can only use o
+   81 Morr 2858113971626128135    faction=Temple VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | The Tribunal are named Almalexia, Sotha Sil, and Vivec. When you refer
+   82 Morr 14930197503042211957   faction=Temple VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | The Dunmer are a serious people, and very serious about their gods and
+   83 Morr 1732124287788524398    faction=Temple VariableCompare:Random100Less6 VariableCompare:NoLoreEqual0 | Most Dunmer worship the Tribunal, three mortals who became gods in the
+   84 Morr 11143163171371826305   faction=Temple VariableCompare:Random100Less8 VariableCompare:NoLoreEqual0 | The legions hire qualified recruits of proven skill and character, and
+   85 Morr 14821575671261085      faction=Temple VariableCompare:Random100Less10 VariableCompare:NoLoreEqual0 | The Imperial legions have garrisons in the major settlements, but they
+   86 Morr 19583242062861216964   faction=Temple VariableCompare:Random100Less12 VariableCompare:NoLoreEqual0 | Dagoth Ur dwells in fiery caverns beneath Red Mountain, served by his 
+   87 Morr 29837205781051720111   faction=Temple VariableCompare:Random100Less14 VariableCompare:NoLoreEqual0 | Dagoth Ur is the evil immortal enemy of the Tribunal Temple cult. Dago
+   88 Morr 3090418162924016086    faction=Temple VariableCompare:Random100Less16 VariableCompare:NoLoreEqual0 | The Tribunal built the Ghostfence around Red Mountain to imprison Dago
+   89 Morr 249148402995415819     faction=Temple VariableCompare:Random100Less18 VariableCompare:NoLoreEqual0 | Red Mountain is the great volcano in the center of Vvardenfell island.
+   90 Morr 2039928561363013764    faction=Temple VariableCompare:Random100Less20 VariableCompare:NoLoreEqual0 | When they became gods, the Tribunal became High Ancestor Spirits of th
+   91 Morr 3750107022309631208    faction=Temple VariableCompare:Random100Less22 VariableCompare:NoLoreEqual0 | In the olden times, the Daedra were worshipped as gods by the Dunmer, 
+   92 Morr 2512062571531210555    faction=Temple VariableCompare:Random100Less24 VariableCompare:NoLoreEqual0 | In Morrowind we believe the Daedra are powerful ancestor spirits, simi
+   93 Morr 400423893965217187     faction=Temple VariableCompare:Random100Less26 VariableCompare:NoLoreEqual0 | In the Temple, the justice of killing heretics is a subject of bitter 
+   94 Morr 2583755448362726       faction=Temple VariableCompare:Random100Less28 VariableCompare:NoLoreEqual0 | According to the Temple, killing is fair in war, self-defense, defense
+   95 Morr 10724286061503313627   faction=Hlaalu VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | The Fighters Guild controls hiring and training of mercenaries. Traini
+   96 Morr 6201551663359557       faction=Hlaalu VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | The medium armor styles, called 'Imperial guard' in the West and 'Grea
+   97 Morr 10335564105633186      faction=Hlaalu VariableCompare:Random100Less6 VariableCompare:NoLoreEqual0 | The light armor styles, called 'militia' in the West and 'Ashlander' i
+   98 Morr 24416113742696912996   faction=Hlaalu VariableCompare:Random100Less8 VariableCompare:NoLoreEqual0 | The heavy armor styles, called 'Legion' or 'knight' style in the West 
+   99 Morr 289436103609820893     faction=Hlaalu VariableCompare:Random100Less10 VariableCompare:NoLoreEqual0 | Marksman weapons include short bow, long bow, crossbow, throwing star,
+  100 Morr 17261129271367616327   faction=Hlaalu VariableCompare:Random100Less12 VariableCompare:NoLoreEqual0 | Spears include spears and halberds.
+  101 Morr 69122452512311918      faction=Hlaalu VariableCompare:Random100Less14 VariableCompare:NoLoreEqual0 | Axes include the war axe and battle axe.
+  102 Morr 797530569249491945     faction=Hlaalu VariableCompare:Random100Less16 VariableCompare:NoLoreEqual0 | Blunt weapons include the club, staff, mace, morningstar, and warhamme
+  103 Morr 24165310601214915195   faction=Hlaalu VariableCompare:Random100Less18 VariableCompare:NoLoreEqual0 | Long blades include the broadsword, saber, longsword, katana, claymore
+  104 Morr 2361116661037332738    faction=Hlaalu VariableCompare:Random100Less20 VariableCompare:NoLoreEqual0 | Short blades include the dagger, tanto, shortsword, and wakizashi.
+  105 Morr 5463221982705016077    faction=Hlaalu VariableCompare:Random100Less22 VariableCompare:NoLoreEqual0 | Weapons are less effective as they wear out. Eventually they break, an
+  106 Morr 247821911810517192     faction=Hlaalu VariableCompare:Random100Less24 VariableCompare:NoLoreEqual0 | As it wears out, armor becomes less effective. Broken armor is useless
+  107 Morr 26896137852500128632   faction=Hlaalu VariableCompare:Random100Less26 VariableCompare:NoLoreEqual0 | The Camonna Tong are in direct competition with the Thieves Guild for 
+  108 Morr 22022258102612018831   faction=Hlaalu VariableCompare:Random100Less28 VariableCompare:NoLoreEqual0 | The Camonna Tong is Morrowind's local crime gang. They're powerful and
+  109 Morr 752234942290031240     faction=Hlaalu VariableCompare:Random100Less30 VariableCompare:NoLoreEqual0 | You should know how the Camonna Tong feels about killing. According to
+  110 Morr 25740269661152115916   faction=Hlaalu VariableCompare:Random100Less32 VariableCompare:NoLoreEqual0 | By House Hlaalu custom, killing is fair in war, self-defense, defense 
+  111 Morr 10965225322343616949   faction=Hlaalu VariableCompare:Random100Less34 VariableCompare:NoLoreEqual0 | Native Dunmer and Imperials alike know a noble has to answer a challen
+  112 Morr 2128017005279262996    faction=Hlaalu VariableCompare:Random100Less36 VariableCompare:NoLoreEqual0 | The Mages Guild is a guild for students of the arcane arts. Go there t
+  113 Morr 28334211921097915859   faction=Hlaalu VariableCompare:Random100Less38 VariableCompare:NoLoreEqual0 | By Telvanni custom, killing is okay -- IF you can get away with it, an
+  114 Morr 85101738429751305      faction=Hlaalu VariableCompare:Random100Less40 VariableCompare:NoLoreEqual0 | The Thieves Guild is like any trade guild, really. In the Empire, the 
+  115 Morr 2114227362112634076    faction=Hlaalu VariableCompare:Random100Less42 VariableCompare:NoLoreEqual0 | According to the Unwritten Code of the Thieves Guild, killing is alway
+  116 Morr 110336138409813229     faction=Hlaalu VariableCompare:Random100Less44 VariableCompare:NoLoreEqual0 | Though some Dunmer are Imperial cult initiates, most of them are also 
+  117 Morr 2333613808456510963    faction=Hlaalu VariableCompare:Random100Less48 VariableCompare:NoLoreEqual0 | Smuggling is the most profitable criminal enterprise here. They smuggl
+  118 Morr 14734105921353028268   faction=Hlaalu VariableCompare:Random100Less50 VariableCompare:NoLoreEqual0 | Volunteer expeditions and mercenary raids against rogue Telvanni settl
+  119 Morr 24233141441957118264   faction=Hlaalu VariableCompare:Random100Less52 VariableCompare:NoLoreEqual0 | Rogue Telvanni occupy many sites on Vvardenfell in defiance of the Duk
+  120 Morr 3018728410143298214    faction=Hlaalu VariableCompare:Random100Less54 VariableCompare:NoLoreEqual0 | No Great House may build new settlements on Vvardenfell without Duke D
+  121 Morr 113826609524410092     faction=Hlaalu VariableCompare:Random100Less56 VariableCompare:NoLoreEqual0 | Theft and foul murder are serious crimes. Theft is punishable by fines
+  122 Morr 23332298272906524814   faction=Hlaalu VariableCompare:Random100Less58 VariableCompare:NoLoreEqual0 | Verbal assault, pickpocketing, and trespassing are minor crimes, punis
+  123 Morr 8557784417179278       faction=Hlaalu VariableCompare:Random100Less60 VariableCompare:NoLoreEqual0 | Loyalty is very important in the Great Houses. When you join, you beco
+  124 Morr 12976710242719610      faction=Hlaalu VariableCompare:Random100Less62 VariableCompare:NoLoreEqual0 | Want to join a Great House? Study all three Great Houses, and think ca
+  125 Morr 66530047466922670      VariableCompare:Random100Less1 NotCell:Cavern of the IncarnateEqual1 VariableCompare:noloreEqual0 NotFaction:A | Outlaws have no rights, and may be killed without scandal or sanction.
+  126 Morr 102626321175966373     VariableCompare:Random100Less2 VariableCompare:noloreEqual0 NotFaction:AshlandersEqual1 | By Imperial law and custom, killing is fair in war, self-defense, defe
+  127 Morr 2573128702994632175    VariableCompare:Random100Less3 VariableCompare:noloreEqual0 NotFaction:AshlandersEqual1 | Theft and foul murder are serious crimes. Theft is punished by fines r
+  128 Morr 1216320012276019002    VariableCompare:Random100Less4 VariableCompare:noloreEqual0 NotFaction:AshlandersEqual1 | Verbal assault, pickpocketing, and trespassing are minor crimes, punis
+  129 Morr 30087114932095127259   VariableCompare:Random100Less5 VariableCompare:noloreEqual0 | Misshapen monsters and diseases called 'blight disease' are spreading 
+  130 Morr 14240181313230314282   VariableCompare:Random100Less6 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | A secret cult called the Sixth House is killing Imperial citizens.
+  131 Morr 2726913985292257337    VariableCompare:Random100Less7 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | The Tribunal Temple is at war with a rebellious faction called the Dis
+  132 Morr 216031121705115849     VariableCompare:Random100Less8 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | There's always trouble in Morrowind between outlanders -- non-Dunmer I
+  133 Morr 54182042634510706      VariableCompare:Random100Less9 VariableCompare:noloreEqual0 | The Great Houses are always fighting each other in the Great House War
+  134 Morr 2951813563235179461    VariableCompare:Random100Less10 VariableCompare:noloreEqual0 | The Blight is a health-threatening volcanic cloud full of ash. Plants 
+  135 Morr 6833953016118840       VariableCompare:Random100Less11 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Let me tell you a little about the Blight. The Blight is a weather phe
+  136 Morr 12002245001309531450   VariableCompare:Random100Less12 VariableCompare:noloreEqual0 | Within the Ghostfence, on Red Mountain's slopes, and in its crater, th
+  137 Morr 24435130011461122383   VariableCompare:Random100Less13 VariableCompare:noloreEqual0 | The Blight is weather caused by the big volcano, Red Mountain.
+  138 Morr 1077413105148145055    VariableCompare:Random100Less14 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Morrowind used to be free farmers and herders and fishermen ruled by g
+  139 Morr 5106166163114618710    faction=Ashlanders VariableCompare:Random100Less14 | Morrowind used to be free hunters and herders -- the proud tribes of t
+  140 Morr 84321042754420411      VariableCompare:Random100Less15 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | The Dissident priests challenge certain traditional doctrines of the T
+  141 Morr 27808235931407711981   VariableCompare:Random100Less16 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Ordinators arrest and imprison Dissident priests and other heretics. B
+  142 Morr 38214509332127387      VariableCompare:Random100Less17 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | A group called the Dissident priests rebelled against Temple authority
+  143 Morr 3682936256317782       faction=Ashlanders VariableCompare:Random100Less17 | We hear the Temple is at war with itself. These Dissident priests rebe
+  144 Morr 199431324132720114     VariableCompare:Random100Less18 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | House Telvanni is an independent association of wizard-lords, equally 
+  145 Morr 21248119862975411338   faction=Ashlanders VariableCompare:Random100Less18 | House Telvanni is ruled by old, evil wizards -- Daedra worshippers and
+  146 Morr 25995174252118425200   VariableCompare:Random100Less19 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | House Hlaalu is an ambitious house of traders and merchant princes. Th
+  147 Morr 2352947542922514800    faction=Ashlanders VariableCompare:Random100Less19 | House Hlaalu is a pack of lying thieves. They send their traders to tr
+  148 Morr 2085626757276163712    VariableCompare:Random100Less20 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | House Redoran is an aristocratic house of noble warriors. They are str
+  149 Morr 26785248203096711103   faction=Ashlanders VariableCompare:Random100Less20 | House Redoran is a house of warriors. There are good ones and bad ones
+  150 Morr 20436219646645811      VariableCompare:Random100Less21 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | House Indoril and House Dres are the two of Morrowind's Great Houses t
+  151 Morr 138762478019303616     VariableCompare:Random100Less22 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Of Morrowind's five Great Houses, three are represented on Vvardenfell
+  152 Morr 12117131981634515579   VariableCompare:Random100Less23 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | The Ashlanders worship their ancestors. Ashlander tribes are led by th
+  153 Morr 1255885421571530488    faction=Ashlanders VariableCompare:Random100Less23 | We worship our ancestors. Our tribes are led by our war chiefs, the as
+  154 Morr 313182654791884226     VariableCompare:Random100Less24 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | By tradition, Ashlanders claim the right to raid other Ashlander tribe
+  155 Morr 11652186231070926099   faction=Ashlanders VariableCompare:Random100Less24 | We claim the right to raid other Ashlander tribes -- and non-Ashlander
+  156 Morr 1514728982755424682    VariableCompare:Random100Less25 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Ashlanders are the nomadic Dunmer barbarians of the Morrowind wastelan
+  157 Morr 2274476722069215715    faction=Ashlanders VariableCompare:Random100Less25 | We are the nomadic Dunmer barbarians of the Morrowind wastelands. We l
+  158 Morr 24944299081073916960   VariableCompare:Random100Less26 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Foul murder is punished by compensation, hard labor, or sometimes by w
+  159 Morr 17566240201973322338   VariableCompare:Random100Less27 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | By Redoran customs, killing is justified in war, self-defense, defense
+  160 Morr 281392961647417943     race=Dark Elf VariableCompare:Random100Less28 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Some Dunmer get used to outlanders. We even like some outlanders, and 
+  161 Morr 3360527130842149       faction=Ashlanders VariableCompare:Random100Less28 | Some Ashlanders get used to outlanders. We even like some outlanders, 
+  162 Morr 1325113218202711288    race=Dark Elf VariableCompare:Random100Less29 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Many Dunmer in Morrowind don't like outlander Dunmer. Dark Elves born 
+  163 Morr 1943513620196028269    race=Dark Elf VariableCompare:Random100Less30 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | We don't like foreigners or outlanders much in Morrowind. We are a pro
+  164 Morr 879279732388113851     race=Dark Elf VariableCompare:Random100Less30 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | you know why we don't like outlanders? We are a proud people, and we d
+  165 Morr 566074208032058        VariableCompare:Random100Less31 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | In Telvanni District, the few Telvanni tower towns are just big villag
+  166 Morr 26854191792565816469   VariableCompare:Random100Less32 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Town and city Dunmer live either in the metropolitan style of Vivec Ci
+  167 Morr 3758320352593311551    VariableCompare:Random100Less33 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Rural Dunmer live in villages, groups of small huts centered around Te
+  168 Morr 45053005991712851      VariableCompare:Random100Less34 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Ashlander nomadic camps are groups of small portable huts.
+  169 Morr 117079043120010886     faction=Ashlanders VariableCompare:Random100Less34 | Our camps are groups of small portable huts we call 'yurts'.
+  170 Morr 97813416208347762      VariableCompare:Random100Less35 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | The native Dunmer cultures are the civilized Great House societies of 
+  171 Morr 21939314992558616258   VariableCompare:Random100Less36 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Recent Imperial colonies like Pelagiad look like the same homes and ca
+  172 Morr 2346417070224447769    VariableCompare:Random100Less37 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Ashlanders are nomadic barbarians, living in camps of small portable h
+  173 Morr 8161610017157289       faction=Ashlanders VariableCompare:Random100Less37 | We are nomads, living in camps of small portable huts. We travel from 
+  174 Morr 273192317800227593     VariableCompare:Random100Less38 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | The Imperial cult brings Imperial religion to the Empire's remote prov
+  175 Morr 306611374920585152     VariableCompare:Random100Less39 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | Morrowind is an Imperial province, though the Treaty of the Armistice 
+  176 Morr 1347231590213183818    VariableCompare:Random100Less40 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | The first Dunmer nation, Resdayn, was ruled by the First Council and t
+  177 Morr 24430117692405726091   VariableCompare:Random100Less41 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | The First Age Dunmer tribes that settled Morrowind became the modern G
+  178 Morr 10114227751655223783   faction=Ashlanders VariableCompare:Random100Less41 | A few of the Dunmer tribes that settled Morrowind became the Great Hou
+  179 Morr 65055971136618662      VariableCompare:Random100Less42 NotFaction:AshlandersEqual1 VariableCompare:noloreEqual0 | In the First Age, the prophet Veloth led the ancestors of the Dunmer f
+  180 Morr 183959000392721276     faction=Ashlanders VariableCompare:Random100Less43 | In the First Age, the prophet Veloth led the ancestors of our people f
+  181 Morr 58531399831513114      race=Dark Elf VariableCompare:noloreEqual0 VariableCompare:Random100Less43 NotFaction:AshlandersEqual1 | When you've joined one Great House, you can never join any other Great
+  182 Morr 656711346660523715     race=Dark Elf VariableCompare:noloreEqual0 VariableCompare:Random100Less44 | Red Mountain is a terrible place. Dagoth Ur, the ash vampires and his 
+  183 Morr 27450220592297721202   race=Dark Elf VariableCompare:noloreEqual0 VariableCompare:Random100Less45 NotFaction:AshlandersEqual1 | Morrowind was a great nation before the Western men were even civilize
+  184 Morr 4553840139047856       VariableCompare:noloreEqual0 VariableCompare:Random100Less46 | The Blight is a sickness you get from being outside during ash storms.
+  185 Morr 25352138733212232462   VariableCompare:noloreEqual0 VariableCompare:Random100Less47 NotFaction:AshlandersEqual1 | Western Imperial colonists of various races live mostly in the towns a
+  186 Morr 25857322791287610358   VariableCompare:noloreEqual0 VariableCompare:Random100Less48 NotFaction:AshlandersEqual1 | House Dunmer are the common Dark Elves of Morrowind. They live everywh
+  187 Morr 1971321018197223853    VariableCompare:NoLoreEqual0 VariableCompare:Random100Less49 NotFaction:AshlandersEqual1 | Ashlanders are primitive native nomads living in the wilderness. There
+  188 Morr 2264913829558011180    VariableCompare:noloreEqual0 VariableCompare:Random100Less50 NotFaction:AshlandersEqual1 | Three cultures live on Vvardenfel: the nomadic Ashlanders: the settled
+  189 Morr 171116658593514634     VariableCompare:noloreEqual0 VariableCompare:Random100Less52 NotFaction:AshlandersEqual1 | The Morag Tong are honorable, law-abiding executioners and assassins. 
+  190 Morr 2022014383342625376    VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less55 NotFaction:AshlandersEqual | Dunmer say they hate necromancers, vampires, and all undead. But they 
+  191 Morr 662824637661713808     VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less56 NotFaction:AshlandersEqual | The Dunmer are a serious people, and very serious about their gods and
+  192 Morr 4260299941594727660    VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less57 NotFaction:AshlandersEqual | Most Dunmer worship the Tribunal, three mortals who became gods in the
+  193 Morr 5577225761156621115    VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less58 NotFaction:AshlandersEqual | The Imperial legions are the greatest fighting force Tamriel has ever 
+  194 Morr 1415519459289694434    faction=Ashlanders VariableCompare:Random100Less58 | The Imperial legions are mighty warriors. No one can defeat them when 
+  195 Morr 12173300901755031800   VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less59 NotFaction:AshlandersEqual | Three Dunmer Great Houses dominate Vvardenfell politics. The Hlaalu ar
+  196 Morr 1734188513187019186    VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less60 NotFaction:AshlandersEqual | The Dunmer don't like outlanders. After four centuries, they still are
+  197 Morr 43752613647404954      VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less61 NotFaction:AshlandersEqual | The Imperial cult worships the Nine Divines, Akatosh, Dibella, Arkay, 
+  198 Morr 250417798244615144     race=Dark Elf VariableCompare:noloreEqual0 VariableCompare:Random100Less62 NotFaction:Imperial CultEqual1 NotF | Imperials worship powerful spirits -- but are they the RIGHT spirits? 
+  199 Morr 1326274282323529987    race=Dark Elf VariableCompare:noloreEqual0 VariableCompare:Random100Less63 NotFaction:AshlandersEqual1 NotFact | The two criminal guilds here are the Camonna Tong, the native criminal
+  200 Morr 28341236081776914332   VariableCompare:noloreEqual0 VariableCompare:Random100Less64 NotFaction:AshlandersEqual1 | The two criminal guilds here are the Camonna Tong, the native criminal
+  201 Morr 13178317622917329291   race=Dark Elf VariableCompare:noloreEqual0 VariableCompare:Random100Less65 NotFaction:AshlandersEqual1 | Ashlanders live with their herds in camps in the wilderness. They are 
+  202 Morr 2207919334526321820    race=Dark Elf faction=Ashlanders VariableCompare:Random100Less66 NotCell:Tel VosEqual1 | We don't like outlanders. Morrowind belongs to the Dunmer. We only wan
+  203 Morr 3255311681860417367    race=Dark Elf faction=Telvanni VariableCompare:NoLoreEqual0 VariableCompare:Random100Less66 NotCell:Tel VosEqu | We don't like outlanders. Morrowind belongs to the Dunmer. We only wan
+  204 Morr 218317025157419911     race=Dark Elf VariableCompare:noloreEqual0 VariableCompare:Random100Less70 | Light armor is weak but less tiring, good for running. Heavy armor is 
+  205 Morr 3021613648919731009    VariableCompare:noloreEqual0 VariableCompare:Random100Less70 NotRace:Dark ElfEqual1 | Slavery is protected by law in Morrowind. Slavery is illegal throughou
+  206 Morr 7872300952106818731    VariableCompare:noloreEqual0 VariableCompare:Random100Less80 NotFaction:AshlandersEqual1 | About 50% of Vvardenfell's inhabitants are Dunmer. The other half are 
+  207 Morr 2392418814229156699    faction=Ashlanders VariableCompare:Random100Less80 | The Imperial legions are mighty warriors. No one can defeat them when 
+  208 Morr 3010513587107817306    VariableCompare:noloreEqual0 VariableCompare:Random100Less90 | In case you didn't know, weapons and armor are less effective when the
+  209 Morr 2705844682954521120    faction=Ashlanders | We are nomads, living in camps of small portable huts. We travel from 
+  210 Morr 1876222912775829177    VariableCompare:noloreEqual0 | Worn-out weapons and armor work poorly. Repair them yourself, if you h
+### Spanish 'tradiciones de morrowind' merged: 207
+    0 Morr 440036312672719594     id=Vedam Dren JournalType:B8_All_HortatorGreaterEqual50 | Nos hemos despreocupado demasiado de la amenaza de Dagoth Ur y la Mont
+    1 Morr 245241511606228428     id=Vedam Dren JournalType:A2_6_IncarnateGreaterEqual50 | Nos hemos vuelto demasiado despreocupados ante la amenaza de Dagoth Ur
+    2 Morr 2454723999293124932    id=Vedam Dren | Nos hemos vuelto demasiado confiados ante la amenaza de Dagoth Ur y la
+    3 Morr 2009321524546510645    id=din JournalType:MV_MonsterDiseaseLess49 | ¡No sé nada de eso! ¡Si ni siquiera conozco a Morrowind! Pez fisgón, e
+    4 Morr 930290442770817841     class=Miner cell=Mina de Abaelun | Aquí en Vvardenfell no hay muchas minas de diamantes. No conozco ningu
+    5 Morr 20063150712664721349   class=Miner cell=Cavernas Dunirai | Los depósitos de vidrio en bruto de Vvardenfell son los más ricos del 
+    6 Morr 7281817728620140       class=Miner cell=Mina de Dissapla | Los depósitos de vidrio en bruto de Vvardenfell son los más ricos del 
+    7 Morr 83452285243918699      class=Miner cell=Mina Halit | Los depósitos de vidrio en bruto de Vvardenfell son los más ricos del 
+    8 Morr 182182870626229908     class=Miner cell=Mina de Yassu | Los depósitos de vidrio en bruto de Vvardenfell son los más ricos del 
+    9 Morr 219581527119828243     class=Miner cell=Mina de Yanemus | Los depósitos de ébano en bruto de aquí son los más ricos del mundo. Y
+   10 Morr 77374915955711940      class=Miner cell=Caldera, Mina | Los depósitos de ébano en bruto de Vvardenfell son los más ricos del m
+   11 Morr 21395936813931721      class=Miner cell=Mina de Elith-Pal | Los depósitos de ébano en bruto de Vvardenfell son los más ricos del m
+   12 Morr 29136249142840622041   class=Miner cell=Mina Sudanit | Los depósitos de ébano en bruto de Vvardenfell son los más ricos del m
+   13 Morr 3105320014233258053    faction=Camonna Tong VariableCompare:NoLoreEqual0 | Lee un libro o algo así. Sabes leer, ¿no?
+   14 Morr 862322798312026753     class=Bard VariableCompare:Random100LessEqual10 VariableCompare:NoLoreEqual0 | Te hablaré de los últimos acontecimientos. Las Grandes Casas se pelean
+   15 Morr 3118224991628713477    class=Savant VariableCompare:Random100Less2 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Déjame hablarte del Gremio de Magos en Morrowind. El Gremio de Magos e
+   16 Morr 10875196402581832525   VariableCompare:Random100Less3 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Aunque algunos dunmer son iniciados del culto imperial, la mayoría es 
+   17 Morr 24041197452237330593   class=Savant VariableCompare:Random100Less4 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Déjame hablarte de los dunmer que se unen al culto imperial. Aunque al
+   18 Morr 3257335961778312336    class=Savant VariableCompare:Random100Less5 NotFaction:TelvanniEqual1 VariableCompare:NoLoreEqual0 | Te hablaré de los Telvanni renegados. Ninguna Gran Casa puede fundar n
+   19 Morr 2262332245268119904    class=Savant VariableCompare:Random100Less6 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Te hablaré de los últimos acontecimientos. Las Grandes Casas se pelean
+   20 Morr 997241371403727396     class=Savant VariableCompare:Random100Less8 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Tres Grandes Casas dominan la política de Vvardenfell. La Casa Redoran
+   21 Morr 2796331215720730867    class=Savant VariableCompare:Random100Less10 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Déjame hablarte de la economía de Morrowind. Morrowind era antes una a
+   22 Morr 1326912340310026627    class=Savant VariableCompare:Random100Less12 NotFaction:TempleEqual1 NotFaction:RedoranEqual1 VariableCompare: | Te hablaré de los sacerdotes disidentes. Un grupo llamado los sacerdot
+   23 Morr 22450289146511806      class=Savant VariableCompare:Random100Less14 VariableCompare:NoLoreEqual0 | Te hablaré de lo básico sobre el desgaste de un arma. Las armas pierde
+   24 Morr 223528202255862310     class=Savant VariableCompare:Random100Less15 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | De las cinco Grandes Casas de Morrowind, tres están representadas en V
+   25 Morr 29023165523057524484   class=Savant VariableCompare:Random100Less16 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Te hablaré del culto imperial. El culto imperial lleva inspiración y c
+   26 Morr 2697290293021019238    class=Savant VariableCompare:Random100Less18 NotRace:Dark ElfEqual1 VariableCompare:NoLoreEqual0 | Te contaré algo de la historia de Morrowind. El profeta Veloth condujo
+   27 Morr 27271176520645803      class=Savant VariableCompare:NoLoreEqual0 VariableCompare:Random100Less20 NotFaction:Morag TongEqual1 | La Morag Tong la forman ejecutores y asesinos que actúan dentro de la 
+   28 Morr 3089918371126449578    class=Savant VariableCompare:Random100Less22 NotFaction:TelvanniEqual1 VariableCompare:NoLoreEqual0 | Te hablaré de los Telvanni renegados. Ninguna Gran Casa puede fundar n
+   29 Morr 236202833947865281     race=Dark Elf class=Savant VariableCompare:Random100Less24 VariableCompare:NoLoreEqual0 | En Morrowind no nos gustan mucho los extranjeros ni los forasteros. Lo
+   30 Morr 1872220297749915139    class=Savant faction=Temple VariableCompare:Random100Less26 VariableCompare:NoLoreEqual0 | Te hablaré de la Camonna Tong. La Camonna Tong es el sindicato crimina
+   31 Morr 22765610190975987      class=Savant faction=Temple VariableCompare:Random100Less28 VariableCompare:NoLoreEqual0 | Deberías saber qué piensa el Templo sobre matar. Matar está justificad
+   32 Morr 24169286522560818316   class=Savant faction=Temple VariableCompare:Random100Less30 VariableCompare:NoLoreEqual0 | Te diré algo sobre los daedra de aquí, de Morrowind. Nosotros creemos 
+   33 Morr 2542920809299505619    class=Savant faction=Temple VariableCompare:Random100Less34 VariableCompare:NoLoreEqual0 | Te hablaré de la Montaña Roja. La Montaña Roja es el gran volcán del c
+   34 Morr 10588308688977643      class=Savant faction=Imperial Cult VariableCompare:Random100Less36 VariableCompare:NoLoreEqual0 | Permíteme que te hable de Dagoth Ur. Dagoth Ur es el enemigo inmortal 
+   35 Morr 1637025462468516093    class=Savant faction=Temple VariableCompare:Random100Less38 VariableCompare:NoLoreEqual0 | Te hablaré del Templo del Tribunal. La mayoría de los dunmer veneran a
+   36 Morr 6920183989618671       class=Savant faction=Imperial Cult VariableCompare:Random100Less40 VariableCompare:NoLoreEqual0 | Te hablaré del culto a los antepasados en Morrowind. Es la forma de cu
+   37 Morr 2803529760326468338    class=Savant faction=Temple VariableCompare:Random100Less42 VariableCompare:NoLoreEqual0 | Te hablaré de la Morag Tong en Morrowind. La Morag Tong es un gremio d
+   38 Morr 316332177611364594     class=Savant VariableCompare:Random100Less44 VariableCompare:NoLoreEqual0 | En Morrowind, seas mercenario profesional, peregrino o viajero, vas a 
+   39 Morr 18234306622913716764   class=Savant VariableCompare:Random100Less46 VariableCompare:NoLoreEqual0 | Deberías conocer la postura del Imperio ante el hecho de matar. Según 
+   40 Morr 18411192701745523741   class=Savant VariableCompare:Random100Less48 VariableCompare:NoLoreEqual0 | Un aventurero debe conocer lo básico de la ley imperial en lo que toca
+   41 Morr 52909462394013098      class=Savant VariableCompare:Random100Less50 VariableCompare:NoLoreEqual0 | Te hablaré de la Legión Imperial en Morrowind. Las legiones tienen gua
+   42 Morr 932214521621410626     class=Savant VariableCompare:Random100Less52 VariableCompare:NoLoreEqual0 | Deja que te diga qué opina la Morag Tong de matar. Según los códigos y
+   43 Morr 15236254362172627242   class=Savant VariableCompare:Random100Less54 VariableCompare:NoLoreEqual0 | Deja que te cuente del Gremio de Luchadores en Morrowind. El Gremio de
+   44 Morr 13054588182179727      class=Savant VariableCompare:Random100Less56 VariableCompare:NoLoreEqual0 | Te hablaré de los estilos de armadura más comunes en Morrowind. Los es
+   45 Morr 545445642133130101     class=Savant VariableCompare:Random100Less58 VariableCompare:NoLoreEqual0 | Te hablaré de los tipos de armas más comunes en Morrowind. Entre las e
+   46 Morr 276973156525593854     class=Savant VariableCompare:Random100Less60 VariableCompare:NoLoreEqual0 | Deja que te diga qué opina la Casa Hlaalu de matar. Según sus costumbr
+   47 Morr 29682269491192314160   class=Savant VariableCompare:Random100Less62 VariableCompare:NoLoreEqual0 | Déjame contarte de los asuntos de honor. Tanto los dunmer nativos como
+   48 Morr 563366543055725027     class=Savant VariableCompare:Random100Less64 VariableCompare:NoLoreEqual0 | Deberías saber qué opinan los Telvanni de matar. Según la costumbre Te
+   49 Morr 231581106318757919     class=Savant VariableCompare:Random100Less66 VariableCompare:NoLoreEqual0 | Te hablaré del Gremio de Ladrones en Morrowind. El Gremio de Ladrones 
+   50 Morr 2410214403122728044    class=Savant VariableCompare:Random100Less68 VariableCompare:NoLoreEqual0 | Deja que te cuente qué opina el Gremio de Ladrones de matar. Según el 
+   51 Morr 1862289441199224143    class=Savant VariableCompare:Random100Less70 VariableCompare:NoLoreEqual0 | Te hablaré del contrabando de por aquí. El contrabando es la actividad
+   52 Morr 1267533281033813326    class=Savant VariableCompare:Random100Less72 VariableCompare:NoLoreEqual0 | Deja que te hable de lo básico de la ley imperial en lo que toca a la 
+   53 Morr 22260176291013610833   class=Savant VariableCompare:Random100Less74 VariableCompare:NoLoreEqual0 | ¿Quieres unirte a una Gran Casa? Estudia las tres Grandes Casas y pién
+   54 Morr 499186002528513897     class=Savant VariableCompare:Random100Less76 VariableCompare:NoLoreEqual0 | Si estás pensando en unirte a una Gran Casa, permite que te dé algún c
+   55 Morr 27371247251811420932   class=Savant VariableCompare:Random100Less78 VariableCompare:NoLoreEqual0 | Te hablaré un poco de la plaga. La plaga es un fenómeno meteorológico 
+   56 Morr 13515282022102628297   class=Savant VariableCompare:Random100Less80 VariableCompare:NoLoreEqual0 | Te hablaré de los ashlanders. Los ashlanders son los bárbaros dunmer n
+   57 Morr 19763303646731313      class=Savant VariableCompare:Random100Less82 VariableCompare:NoLoreEqual0 | Deja que te diga qué opina la Casa Redoran de matar. Según las costumb
+   58 Morr 136746802177818509     class=Savant VariableCompare:Random100Less84 VariableCompare:NoLoreEqual0 | Te hablaré de los asentamientos en Morrowind. Los campamentos nómadas 
+   59 Morr 4468187796820687       class=Savant VariableCompare:Random100Less86 VariableCompare:NoLoreEqual0 | Te hablaré de los tres grandes grupos culturales de Morrowind. Los ash
+   60 Morr 129485843246921419     class=Savant VariableCompare:NoLoreEqual0 VariableCompare:Random100Less88 | Hay tres culturas en Vvardenfell: los ashlanders nómadas, la Casa dunm
+   61 Morr 30229305721924712283   class=Savant VariableCompare:NoLoreEqual0 VariableCompare:Random100Less90 | Los tres estilos de armadura de aquí son ligera, media y pesada. La ar
+   62 Morr 316620366293225399     class=Savant VariableCompare:Random100Less92 VariableCompare:NoLoreEqual0 | Te hablaré de las diez razas que más se ven en Morrowind: guardia rojo
+   63 Morr 103458813007929075     class=Savant VariableCompare:NoLoreEqual0 VariableCompare:Random100Less94 | En Morrowind, seas mercenario profesional, peregrino o viajero, vas a 
+   64 Morr 31535186231337132410   class=Savant VariableCompare:Random100Less96 VariableCompare:NoLoreEqual0 | La agresión verbal y el carterismo son crímenes menores, y se castigan
+   65 Morr 11743269982325728353   class=Savant VariableCompare:Random100Less98 VariableCompare:NoLoreEqual0 | Deja que te hable de lo básico de la ley imperial en lo que toca a la 
+   66 Morr 2677632472322949047    class=Savant VariableCompare:NoLoreEqual0 | Déjame contarte lo básico sobre el desgaste de la armadura. Conforme s
+   67 Morr 2000312422216396611    faction=Redoran VariableCompare:NoLoreEqual0 VariableCompare:Random100Less2 | Tres Grandes Casas dunmer dominan la política de Vvardenfell. Solo la 
+   68 Morr 2428276092813615516    faction=Morag Tong VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | Según la Morag Tong, matar civiles está mal y es motivo de expulsión. 
+   69 Morr 25542222582866522193   faction=Morag Tong VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | La Morag Tong solo acepta contratos aprobados legalmente, los llamados
+   70 Morr 139087729187305848     faction=Morag Tong VariableCompare:Random100Less6 VariableCompare:NoLoreEqual0 | Sujeta a tradiciones antiguas y a códigos de conducta rígidos, la Mora
+   71 Morr 29800122882732621844   faction=Morag Tong VariableCompare:Random100Less8 VariableCompare:NoLoreEqual0 | La Morag Tong es un gremio de asesinos autorizado por el Imperio para 
+   72 Morr 5284501933053078       faction=Imperial Cult VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | El Templo venera a los daedra y a los santos como antepasados, y cada 
+   73 Morr 213433271370314666     faction=Imperial Cult VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | La veneración de los antepasados es la religión de los ashlanders. El 
+   74 Morr 2329222061989721693    faction=Fighters Guild VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | Cuando elijas armadura corporal, equilibra la protección con el peso. 
+   75 Morr 97491760517649967      faction=Fighters Guild VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | Cuando elijas armadura corporal, consigue primero una coraza para el p
+   76 Morr 103812235184709891     faction=Fighters Guild VariableCompare:Random100Less6 VariableCompare:NoLoreEqual0 | Los escudos y los escudos torre dan buena protección, pero con ellos s
+   77 Morr 2858113971626128135    faction=Temple VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | El Tribunal lo forman Almalexia, Sotha Sil y Vivec. Cuando se habla de
+   78 Morr 14930197503042211957   faction=Temple VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | Los dunmer son un pueblo serio, y muy serio en lo que toca a sus diose
+   79 Morr 1732124287788524398    faction=Temple VariableCompare:Random100Less6 VariableCompare:NoLoreEqual0 | La mayoría de los dunmer veneran al Tribunal: tres mortales que se vol
+   80 Morr 11143163171371826305   faction=Temple VariableCompare:Random100Less8 VariableCompare:NoLoreEqual0 | Las legiones contratan reclutas calificados, de habilidad y carácter p
+   81 Morr 14821575671261085      faction=Temple VariableCompare:Random100Less10 VariableCompare:NoLoreEqual0 | La Legión Imperial tiene guarniciones en los asentamientos grandes, au
+   82 Morr 19583242062861216964   faction=Temple VariableCompare:Random100Less12 VariableCompare:NoLoreEqual0 | Dagoth Ur mora en cavernas ardientes bajo la Montaña Roja, servido por
+   83 Morr 29837205781051720111   faction=Temple VariableCompare:Random100Less14 VariableCompare:NoLoreEqual0 | Dagoth Ur es el enemigo inmortal y malvado del culto del Templo del Tr
+   84 Morr 3090418162924016086    faction=Temple VariableCompare:Random100Less16 VariableCompare:NoLoreEqual0 | El Tribunal levantó el Vallado Espiritual alrededor de la Montaña Roja
+   85 Morr 249148402995415819     faction=Temple VariableCompare:Random100Less18 VariableCompare:NoLoreEqual0 | La Montaña Roja es el gran volcán del centro de la isla de Vvardenfell
+   86 Morr 2039928561363013764    faction=Temple VariableCompare:Random100Less20 VariableCompare:NoLoreEqual0 | Cuando se volvieron dioses, el Tribunal se convirtió en los Grandes Es
+   87 Morr 3750107022309631208    faction=Temple VariableCompare:Random100Less22 VariableCompare:NoLoreEqual0 | En los tiempos antiguos, los dunmer adoraban a los daedra como dioses,
+   88 Morr 2512062571531210555    faction=Temple VariableCompare:Random100Less24 VariableCompare:NoLoreEqual0 | En Morrowind creemos que los daedra son poderosos espíritus antepasado
+   89 Morr 400423893965217187     faction=Temple VariableCompare:Random100Less26 VariableCompare:NoLoreEqual0 | En el Templo, la justicia de matar herejes es motivo de amarga controv
+   90 Morr 2583755448362726       faction=Temple VariableCompare:Random100Less28 VariableCompare:NoLoreEqual0 | Según el Templo, matar es lícito en la guerra, en la defensa propia o 
+   91 Morr 10724286061503313627   faction=Hlaalu VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 | El Gremio de Luchadores controla la contratación y el entrenamiento de
+   92 Morr 6201551663359557       faction=Hlaalu VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 | Los estilos de armadura media, llamados "guardia imperial" en el Oeste
+   93 Morr 10335564105633186      faction=Hlaalu VariableCompare:Random100Less6 VariableCompare:NoLoreEqual0 | Los estilos de armadura ligera, llamados "milicia" en el Oeste y "ashl
+   94 Morr 24416113742696912996   faction=Hlaalu VariableCompare:Random100Less8 VariableCompare:NoLoreEqual0 | Los estilos de armadura pesada, llamados estilo "Legión" o "caballero"
+   95 Morr 289436103609820893     faction=Hlaalu VariableCompare:Random100Less10 VariableCompare:NoLoreEqual0 | Las armas de tirador incluyen el arco corto, el arco largo, la ballest
+   96 Morr 17261129271367616327   faction=Hlaalu VariableCompare:Random100Less12 VariableCompare:NoLoreEqual0 | Las lanzas incluyen las lanzas y las alabardas.
+   97 Morr 69122452512311918      faction=Hlaalu VariableCompare:Random100Less14 VariableCompare:NoLoreEqual0 | Las hachas incluyen el hacha de guerra y el hacha de batalla.
+   98 Morr 797530569249491945     faction=Hlaalu VariableCompare:Random100Less16 VariableCompare:NoLoreEqual0 | Las armas contundentes incluyen el garrote, el bastón, la maza, el luc
+   99 Morr 24165310601214915195   faction=Hlaalu VariableCompare:Random100Less18 VariableCompare:NoLoreEqual0 | Las espadas largas incluyen la espada ancha, el sable, la espada larga
+  100 Morr 2361116661037332738    faction=Hlaalu VariableCompare:Random100Less20 VariableCompare:NoLoreEqual0 | Las espadas cortas incluyen la daga, el tanto akaviriano, la espada co
+  101 Morr 5463221982705016077    faction=Hlaalu VariableCompare:Random100Less22 VariableCompare:NoLoreEqual0 | Las armas pierden efectividad a medida que se desgastan. Con el tiempo
+  102 Morr 247821911810517192     faction=Hlaalu VariableCompare:Random100Less24 VariableCompare:NoLoreEqual0 | La armadura pierde efectividad conforme se desgasta. La armadura rota 
+  103 Morr 26896137852500128632   faction=Hlaalu VariableCompare:Random100Less26 VariableCompare:NoLoreEqual0 | La Camonna Tong está en competencia directa con el Gremio de Ladrones 
+  104 Morr 22022258102612018831   faction=Hlaalu VariableCompare:Random100Less28 VariableCompare:NoLoreEqual0 | La Camonna Tong es la banda criminal local de Morrowind. Son poderosos
+  105 Morr 752234942290031240     faction=Hlaalu VariableCompare:Random100Less30 VariableCompare:NoLoreEqual0 | Deberías saber qué piensa la Camonna Tong sobre matar. Según las costu
+  106 Morr 25740269661152115916   faction=Hlaalu VariableCompare:Random100Less32 VariableCompare:NoLoreEqual0 | Según la costumbre de la Casa Hlaalu, matar es lícito en la guerra, en
+  107 Morr 10965225322343616949   faction=Hlaalu VariableCompare:Random100Less34 VariableCompare:NoLoreEqual0 | Tanto los dunmer nativos como los imperiales saben que un noble tiene 
+  108 Morr 2128017005279262996    faction=Hlaalu VariableCompare:Random100Less36 VariableCompare:NoLoreEqual0 | El Gremio de Magos es un gremio para estudiantes de las artes arcanas.
+  109 Morr 28334211921097915859   faction=Hlaalu VariableCompare:Random100Less38 VariableCompare:NoLoreEqual0 | Según la costumbre Telvanni, matar está bien: SI puedes salirte con la
+  110 Morr 85101738429751305      faction=Hlaalu VariableCompare:Random100Less40 VariableCompare:NoLoreEqual0 | El Gremio de Ladrones es un gremio de oficios como cualquier otro, la 
+  111 Morr 2114227362112634076    faction=Hlaalu VariableCompare:Random100Less42 VariableCompare:NoLoreEqual0 | Según el Código no escrito del Gremio de Ladrones, matar siempre es ma
+  112 Morr 110336138409813229     faction=Hlaalu VariableCompare:Random100Less44 VariableCompare:NoLoreEqual0 | Aunque algunos dunmer son iniciados del culto imperial, la mayoría tam
+  113 Morr 2333613808456510963    faction=Hlaalu VariableCompare:Random100Less48 VariableCompare:NoLoreEqual0 | Aquí el contrabando es la actividad criminal más rentable. Trafican co
+  114 Morr 14734105921353028268   faction=Hlaalu VariableCompare:Random100Less50 VariableCompare:NoLoreEqual0 | El duque avala en silencio las expediciones de voluntarios y las incur
+  115 Morr 24233141441957118264   faction=Hlaalu VariableCompare:Random100Less52 VariableCompare:NoLoreEqual0 | Los Telvanni renegados ocupan muchos sitios de Vvardenfell en abierto 
+  116 Morr 3018728410143298214    faction=Hlaalu VariableCompare:Random100Less54 VariableCompare:NoLoreEqual0 | Ninguna Gran Casa puede levantar asentamientos nuevos en Vvardenfell s
+  117 Morr 113826609524410092     faction=Hlaalu VariableCompare:Random100Less56 VariableCompare:NoLoreEqual0 | El robo y el asesinato vil son delitos graves. El robo se castiga con 
+  118 Morr 23332298272906524814   faction=Hlaalu VariableCompare:Random100Less58 VariableCompare:NoLoreEqual0 | La agresión verbal, el carterismo y el allanamiento son delitos menore
+  119 Morr 8557784417179278       faction=Hlaalu VariableCompare:Random100Less60 VariableCompare:NoLoreEqual0 | La lealtad pesa mucho en las Grandes Casas. Al entrar te vuelves parte
+  120 Morr 12976710242719610      faction=Hlaalu VariableCompare:Random100Less62 VariableCompare:NoLoreEqual0 | ¿Quieres unirte a una Gran Casa? Estudia las tres Grandes Casas y pién
+  121 Morr 66530047466922670      VariableCompare:Random100Less1 NotCell:Caverna del EncarnadoEqual1 VariableCompare:NoLoreEqual0 NotFaction:Ash | Los forajidos no tienen derechos: se los puede matar sin escándalo ni 
+  122 Morr 102626321175966373     VariableCompare:Random100Less2 VariableCompare:NoLoreEqual0 NotFaction:AshlandersEqual1 | Según la costumbre y la ley imperial, matar es legítimo en la guerra, 
+  123 Morr 2573128702994632175    VariableCompare:Random100Less3 VariableCompare:NoLoreEqual0 NotFaction:AshlandersEqual1 | El robo y el asesinato vil son delitos graves. El robo se castiga con 
+  124 Morr 1216320012276019002    VariableCompare:Random100Less4 VariableCompare:NoLoreEqual0 NotFaction:AshlandersEqual1 | La agresión verbal, el carterismo y el allanamiento son delitos menore
+  125 Morr 30087114932095127259   VariableCompare:Random100Less5 VariableCompare:NoLoreEqual0 | Monstruos deformes y enfermedades llamadas "enfermedad de plaga" se ex
+  126 Morr 14240181313230314282   VariableCompare:Random100Less6 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Un culto secreto llamado la Sexta Casa mata a ciudadanos imperiales.
+  127 Morr 2726913985292257337    VariableCompare:Random100Less7 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | El Templo del Tribunal está en guerra con una facción rebelde: los Sac
+  128 Morr 216031121705115849     VariableCompare:Random100Less8 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | En Morrowind siempre hay problemas entre los forasteros, los colonos i
+  129 Morr 54182042634510706      VariableCompare:Random100Less9 VariableCompare:NoLoreEqual0 | Las Grandes Casas siempre pelean entre sí en las Guerras entre Casas.
+  130 Morr 2951813563235179461    VariableCompare:Random100Less10 VariableCompare:NoLoreEqual0 | La plaga es una nube volcánica cargada de ceniza que amenaza la salud.
+  131 Morr 6833953016118840       VariableCompare:Random100Less11 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Te hablaré un poco de la plaga. La plaga es un fenómeno meteorológico 
+  132 Morr 12002245001309531450   VariableCompare:Random100Less12 VariableCompare:NoLoreEqual0 | Dentro del Vallado Espiritual, en las laderas de la Montaña Roja y en 
+  133 Morr 24435130011461122383   VariableCompare:Random100Less13 VariableCompare:NoLoreEqual0 | La plaga es el clima que provoca el gran volcán, la Montaña Roja.
+  134 Morr 1077413105148145055    VariableCompare:Random100Less14 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Antes, Morrowind era tierra de granjeros, pastores y pescadores libres
+  135 Morr 5106166163114618710    faction=Ashlanders VariableCompare:Random100Less14 | Antes, Morrowind era tierra de cazadores y pastores libres, las orgull
+  136 Morr 84321042754420411      VariableCompare:Random100Less15 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Los sacerdotes disidentes cuestionan ciertas doctrinas tradicionales d
+  137 Morr 27808235931407711981   VariableCompare:Random100Less16 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Los ordenanzas arrestan y encarcelan a los sacerdotes disidentes y a o
+  138 Morr 38214509332127387      VariableCompare:Random100Less17 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Un grupo llamado los sacerdotes disidentes se rebeló contra la autorid
+  139 Morr 3682936256317782       faction=Ashlanders VariableCompare:Random100Less17 | Hemos oído que el Templo está en guerra consigo mismo. Esos sacerdotes
+  140 Morr 199431324132720114     VariableCompare:Random100Less18 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | La Casa Telvanni es una asociación independiente de lord-magos, hostil
+  141 Morr 21248119862975411338   faction=Ashlanders VariableCompare:Random100Less18 | A la Casa Telvanni la gobiernan magos viejos y malvados: miembros del 
+  142 Morr 25995174252118425200   VariableCompare:Random100Less19 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | La Casa Hlaalu es una casa ambiciosa de comerciantes y príncipes merca
+  143 Morr 2352947542922514800    faction=Ashlanders VariableCompare:Random100Less19 | La Casa Hlaalu es una banda de ladrones mentirosos. Mandan a sus merca
+  144 Morr 2085626757276163712    VariableCompare:Random100Less20 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | La Casa Redoran es una casa aristocrática de guerreros nobles. Son fir
+  145 Morr 26785248203096711103   faction=Ashlanders VariableCompare:Random100Less20 | La Casa Redoran es una casa de guerreros. Los hay buenos y los hay mal
+  146 Morr 20436219646645811      VariableCompare:Random100Less21 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | La Casa Indoril y la Casa Dres son las dos Grandes Casas de Morrowind 
+  147 Morr 138762478019303616     VariableCompare:Random100Less22 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | De las cinco Grandes Casas de Morrowind, tres tienen presencia en Vvar
+  148 Morr 12117131981634515579   VariableCompare:Random100Less23 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Los ashlanders veneran a sus antepasados. A las tribus ashlander las e
+  149 Morr 1255885421571530488    faction=Ashlanders VariableCompare:Random100Less23 | Veneramos a nuestros antepasados. A nuestras tribus las dirigen los je
+  150 Morr 313182654791884226     VariableCompare:Random100Less24 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Por tradición, los ashlanders reclaman el derecho de asaltar otras tri
+  151 Morr 11652186231070926099   faction=Ashlanders VariableCompare:Random100Less24 | Reclamamos el derecho de asaltar otras tribus ashlander, y también ase
+  152 Morr 1514728982755424682    VariableCompare:Random100Less25 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Los ashlanders son los bárbaros dunmer nómadas de los yermos de Morrow
+  153 Morr 2274476722069215715    faction=Ashlanders VariableCompare:Random100Less25 | Somos los bárbaros dunmer nómadas de los yermos de Morrowind. Vivimos 
+  154 Morr 24944299081073916960   VariableCompare:Random100Less26 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | El asesinato vil se castiga con una compensación, con labores forzadas
+  155 Morr 17566240201973322338   VariableCompare:Random100Less27 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Según las costumbres Redoran, matar está justificado en la guerra, en 
+  156 Morr 281392961647417943     race=Dark Elf VariableCompare:Random100Less28 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Algunos dunmer se acostumbran a los forasteros. Incluso hay forasteros
+  157 Morr 3360527130842149       faction=Ashlanders VariableCompare:Random100Less28 | Algunos ashlanders se acostumbran a los forasteros. Incluso hay forast
+  158 Morr 1325113218202711288    race=Dark Elf VariableCompare:Random100Less29 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | A muchos dunmer de Morrowind no les gustan los dunmer forasteros. Un e
+  159 Morr 1943513620196028269    race=Dark Elf VariableCompare:Random100Less30 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | En Morrowind no nos gustan mucho los extranjeros ni los forasteros. So
+  160 Morr 879279732388113851     race=Dark Elf VariableCompare:Random100Less30 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | ¿Sabes por qué no nos gustan los forasteros? Somos un pueblo orgulloso
+  161 Morr 566074208032058        VariableCompare:Random100Less31 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | En el Distrito Telvanni, las pocas ciudades torre Telvanni no son más 
+  162 Morr 26854191792565816469   VariableCompare:Random100Less32 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Los dunmer de pueblos y ciudades viven al estilo metropolitano de la C
+  163 Morr 3758320352593311551    VariableCompare:Random100Less33 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Los dunmer del campo viven en aldeas, grupos de pequeñas cabañas en to
+  164 Morr 45053005991712851      VariableCompare:Random100Less34 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Los campamentos nómadas ashlander son grupos de pequeñas cabañas portá
+  165 Morr 117079043120010886     faction=Ashlanders VariableCompare:Random100Less34 | Nuestros campamentos son grupos de pequeñas cabañas portátiles que lla
+  166 Morr 97813416208347762      VariableCompare:Random100Less35 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | La cultura dunmer nativa la forman las sociedades civilizadas de las G
+  167 Morr 21939314992558616258   VariableCompare:Random100Less36 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Las colonias imperiales recientes, como Pelagiad, tienen las mismas ca
+  168 Morr 2346417070224447769    VariableCompare:Random100Less37 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Los ashlanders son bárbaros nómadas que viven en campamentos de pequeñ
+  169 Morr 8161610017157289       faction=Ashlanders VariableCompare:Random100Less37 | Somos nómadas: vivimos en campamentos de pequeñas cabañas portátiles. 
+  170 Morr 273192317800227593     VariableCompare:Random100Less38 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | El culto imperial lleva la religión imperial a las provincias remotas 
+  171 Morr 306611374920585152     VariableCompare:Random100Less39 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Morrowind es una provincia imperial, aunque el Tratado del Armisticio 
+  172 Morr 1347231590213183818    VariableCompare:Random100Less40 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | A la primera nación dunmer, Resdayn, la gobernaban el Primer Consejo y
+  173 Morr 24430117692405726091   VariableCompare:Random100Less41 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | Las tribus dunmer de la Primera Era que poblaron Morrowind se convirti
+  174 Morr 10114227751655223783   faction=Ashlanders VariableCompare:Random100Less41 | Unas cuantas de las tribus dunmer que poblaron Morrowind se convirtier
+  175 Morr 65055971136618662      VariableCompare:Random100Less42 NotFaction:AshlandersEqual1 VariableCompare:NoLoreEqual0 | En la Primera Era, el profeta Veloth condujo a los antepasados de los 
+  176 Morr 183959000392721276     faction=Ashlanders VariableCompare:Random100Less43 | En la Primera Era, el profeta Veloth condujo a los antepasados de nues
+  177 Morr 58531399831513114      race=Dark Elf VariableCompare:NoLoreEqual0 VariableCompare:Random100Less43 NotFaction:AshlandersEqual1 | Una vez que te unes a una Gran Casa, ya no puedes unirte a ninguna otr
+  178 Morr 656711346660523715     race=Dark Elf VariableCompare:NoLoreEqual0 VariableCompare:Random100Less44 | La Montaña Roja es un lugar terrible. Allí viven Dagoth Ur, los vampir
+  179 Morr 27450220592297721202   race=Dark Elf VariableCompare:NoLoreEqual0 VariableCompare:Random100Less45 NotFaction:AshlandersEqual1 | Morrowind ya era una gran nación cuando los hombres occidentales ni si
+  180 Morr 4553840139047856       VariableCompare:NoLoreEqual0 VariableCompare:Random100Less46 | La plaga es una enfermedad que se contrae por estar a la intemperie du
+  181 Morr 25352138733212232462   VariableCompare:NoLoreEqual0 VariableCompare:Random100Less47 NotFaction:AshlandersEqual1 | Los colonos imperiales occidentales de diversas razas viven sobre todo
+  182 Morr 25857322791287610358   VariableCompare:NoLoreEqual0 VariableCompare:Random100Less48 NotFaction:AshlandersEqual1 | La Casa dunmer la forman los elfos oscuros comunes de Morrowind. Viven
+  183 Morr 1971321018197223853    VariableCompare:NoLoreEqual0 VariableCompare:Random100Less49 NotFaction:AshlandersEqual1 | Los ashlanders son nómadas nativos primitivos que viven en las tierras
+  184 Morr 2264913829558011180    VariableCompare:NoLoreEqual0 VariableCompare:Random100Less50 NotFaction:AshlandersEqual1 | Hay tres culturas en Vvardenfell: los ashlanders nómadas, la Casa dunm
+  185 Morr 171116658593514634     VariableCompare:NoLoreEqual0 VariableCompare:Random100Less52 NotFaction:AshlandersEqual1 | Los de la Morag Tong son verdugos y asesinos honorables que respetan l
+  186 Morr 2022014383342625376    VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less55 NotFaction:AshlandersEqual | Los dunmer dicen que odian a los nigromantes, a los vampiros y a todos
+  187 Morr 662824637661713808     VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less56 NotFaction:AshlandersEqual | Los dunmer son un pueblo serio, y se toman muy en serio a sus dioses y
+  188 Morr 4260299941594727660    VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less57 NotFaction:AshlandersEqual | La mayoría de los dunmer veneran al Tribunal, tres mortales que se vol
+  189 Morr 5577225761156621115    VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less58 NotFaction:AshlandersEqual | La legión imperial es el mayor ejército que Tamriel haya conocido. En 
+  190 Morr 1415519459289694434    faction=Ashlanders VariableCompare:Random100Less58 | La legión imperial la forman guerreros poderosos. Nadie puede derrotar
+  191 Morr 12173300901755031800   VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less59 NotFaction:AshlandersEqual | Tres Grandes Casas dunmer dominan la política de Vvardenfell. Los Hlaa
+  192 Morr 1734188513187019186    VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less60 NotFaction:AshlandersEqual | A los dunmer no les gustan los forasteros. Después de cuatro siglos, s
+  193 Morr 43752613647404954      VariableCompare:NoLoreEqual0 NotRace:Dark ElfEqual1 VariableCompare:Random100Less61 NotFaction:AshlandersEqual | El culto imperial venera a los Nueve Divinos: Akatosh, Dibella, Arkay,
+  194 Morr 250417798244615144     race=Dark Elf VariableCompare:NoLoreEqual0 VariableCompare:Random100Less62 NotFaction:Imperial CultEqual1 NotF | Los imperiales adoran a espíritus poderosos, pero ¿son los espíritus C
+  195 Morr 1326274282323529987    race=Dark Elf VariableCompare:NoLoreEqual0 VariableCompare:Random100Less63 NotFaction:AshlandersEqual1 NotFact | Los dos gremios criminales de aquí son la Camonna Tong, el sindicato c
+  196 Morr 28341236081776914332   VariableCompare:NoLoreEqual0 VariableCompare:Random100Less64 NotFaction:AshlandersEqual1 | Los dos gremios criminales de aquí son la Camonna Tong, el sindicato c
+  197 Morr 13178317622917329291   race=Dark Elf VariableCompare:NoLoreEqual0 VariableCompare:Random100Less65 NotFaction:AshlandersEqual1 | Los ashlanders viven con sus rebaños en campamentos, en las tierras sa
+  198 Morr 2207919334526321820    race=Dark Elf faction=Ashlanders VariableCompare:Random100Less66 NotCell:Tel VosEqual1 | No nos gustan los forasteros. Morrowind pertenece a los dunmer. Solo q
+  199 Morr 3255311681860417367    race=Dark Elf faction=Telvanni VariableCompare:NoLoreEqual0 VariableCompare:Random100Less66 NotCell:Tel VosEqu | No nos gustan los forasteros. Morrowind pertenece a los dunmer. Solo q
+  200 Morr 218317025157419911     race=Dark Elf VariableCompare:NoLoreEqual0 VariableCompare:Random100Less70 | La armadura ligera es endeble, pero cansa menos y sirve para correr. L
+  201 Morr 3021613648919731009    VariableCompare:NoLoreEqual0 VariableCompare:Random100Less70 NotRace:Dark ElfEqual1 | La ley en Morrowind protege la esclavitud. En todo el resto del Imperi
+  202 Morr 7872300952106818731    VariableCompare:NoLoreEqual0 VariableCompare:Random100Less80 NotFaction:AshlandersEqual1 | Cerca del 50% de los habitantes de Vvardenfell son dunmer. La otra mit
+  203 Morr 2392418814229156699    faction=Ashlanders VariableCompare:Random100Less80 | La legión imperial la forman guerreros poderosos. Nadie puede derrotar
+  204 Morr 3010513587107817306    VariableCompare:NoLoreEqual0 VariableCompare:Random100Less90 | Por si no lo sabías, las armas y las armaduras pierden eficacia cuando
+  205 Morr 2705844682954521120    faction=Ashlanders | Somos nómadas: vivimos en campamentos de pequeñas cabañas portátiles. 
+  206 Morr 1876222912775829177    VariableCompare:NoLoreEqual0 | Las armas y las armaduras desgastadas funcionan mal. Repáralas tú mism
+### Spanish 'conocimiento de morrowind' merged: 4
+    0 Trib 14470175312528711173   id=holmar | ¿Qué?
+    1 Trib 28050149841869913253   id=denegor | Sí, sí, claro. Ya te oí la p-p-primera vez.
+    2 Trib 884334011597630258     id=Salas Valor | ¿Acaso parezco un erudito muerto de hambre, mendigando propinas? Vete.
+    3 Trib 23515122881734531451   cell=Mournhold VariableCompare:NoLoreEqual0 | Mournhold se levanta sobre una ciudad mucho más antigua. En la superfi
+LINE 'tradiciones de morrowind' Morr Greeting 5 202158121067110739 [id=vala catraso TalkedToPc:Equal0] | Hola, %PCName. Me llamo Vala Catraso y doy una pequeña clase para los forasteros recién ll
+LINE 'tradiciones de morrowind' Morr Greeting 5 34505075113387837 [id=vala catraso TalkedToPc:Equal0] | Hola, %PCName. ¿Te gustaría estudiar un poco de las tradiciones de Morrowind con el resto 
+LINE 'tradiciones de morrowind' Morr Greeting 7 289451319721329870 [id=sjorvar horse-mouth SameFaction:Equal1 TalkedToPc:Equal0] | Bienvenido, %PCRank %PCName. %Name es mi nombre, %Class es mi oficio. Con gusto comparto u
+LINE 'tradiciones de morrowind' Morr Greeting 7 2647830024823227260 [id=sjorvar horse-mouth SameFaction:Equal1] | Hola de nuevo, %PCRank %PCName. ¿Se trata de mi oficio? ¿O vienes por un pequeño consejo? 
+LINE 'tradiciones de morrowind' Morr Greeting 7 19725136393170829521 [id=gildan SameFaction:Equal1 TalkedToPc:Equal0] | Bienvenido, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un p
+LINE 'tradiciones de morrowind' Morr Greeting 7 93911819622916161 [id=gildan SameFaction:Equal1 TalkedToPc:Equal1] | Hola de nuevo, %PCRank %PCName. ¿Se trata de mi oficio? ¿O vienes por un pequeño consejo? 
+LINE 'tradiciones de morrowind' Morr Greeting 7 1965551382166116918 [id=surane leoriane SameFaction:Equal1 TalkedToPc:Equal0] | Bienvenido, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un p
+LINE 'tradiciones de morrowind' Morr Greeting 7 8849190131515611309 [id=surane leoriane SameFaction:Equal1] | Hola de nuevo, %PCRank %PCName. ¿Se trata de mi oficio? ¿O vienes por un pequeño consejo? 
+LINE 'tradiciones de morrowind' Morr Greeting 7 223762283268926844 [id=nine_toes SameFaction:Equal1 TalkedToPc:Equal0] | Bienvenido, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un p
+LINE 'tradiciones de morrowind' Morr Greeting 7 1337032320136417008 [id=nine_toes SameFaction:Equal1] | Hola de nuevo, %PCRank %PCName. ¿Se trata de mi oficio? ¿O vienes por un pequeño consejo? 
+LINE 'tradiciones de morrowind' Morr Greeting 7 346831545293641012 [id=tyermaillin SameFaction:Equal1 TalkedToPc:Equal0] | Bienvenido, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un p
+LINE 'tradiciones de morrowind' Morr Greeting 7 440925581111718415 [id=tyermaillin SameFaction:Equal1] | Hola de nuevo, %PCRank %PCName. ¿Se trata de mi oficio? ¿O vienes por un pequeño consejo? 
+LINE 'tradiciones de morrowind' Morr Greeting 7 202916396438628896 [id=rithleen SameFaction:Equal1 TalkedToPc:Equal0] | Bienvenido, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un p
+LINE 'tradiciones de morrowind' Morr Greeting 7 2638925987740827613 [id=rithleen SameFaction:Equal1] | Hola de nuevo, %PCRank %PCName. ¿Se trata de mi oficio? ¿O vienes por un pequeño consejo? 
+LINE 'tradiciones de morrowind' Morr Greeting 7 417616056169485215 [id=elone SameFaction:Equal1 TalkedToPc:Equal0] | Bienvenido, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un p
+LINE 'tradiciones de morrowind' Morr Greeting 7 709011187276459990 [id=elone SameFaction:Equal1] | Hola de nuevo, %PCRank %PCName. ¿Se trata de mi oficio? ¿O vienes por un pequeño consejo? 
+LINE 'tradiciones de morrowind' Morr Greeting 9 32141315623193614970 [cell=Hla Oad VariableCompare:Random100Less10] | En Hla Oad no hay mucho más que hacer, aparte de quedarse por ahí parado e hilar largas hi
+LINE 'tradiciones de morrowind' Morr Greeting 9 533532491226627473 [cell=Gnisis TalkedToPc:Equal0 VariableCompare:Random100Less40] | Soy %Name y estás en el pueblo de Gnisis. Si buscas algún lugar específico, seguramente pu
+LINE 'tradiciones de morrowind' Morr Greeting 9 1052118651138681734 [cell=Gnisis VariableCompare:Random100Less10] | No, no es ninguna molestia, %PCName. Ahora mismo no estoy ocupado. Con gusto comparto un p
+LINE 'tradiciones de morrowind' Morr Greeting 9 1040212191262942388 [cell=Ebonheart VariableCompare:Random100Less20] | Que los Nueve te bendigan, ciudadano %PCName. Tengo unos minutos para hablar, sí. ¿Por qué
+LINE 'tradiciones de morrowind' Morr Greeting 9 3014915226272654529 [cell=Balmora TalkedToPc:Equal0 VariableCompare:Random100Less30] | ¿Así que te llamas %PCName? ¿Y eres nuevo aquí en Balmora? Bueno, yo me llamo %name. Y no 
+LINE 'tradiciones de morrowind' Morr Greeting 9 20024245791815429101 [cell=Balmora VariableCompare:Random100Less20] | Mmm. ¿Buscabas los últimos rumores, %PCName? Si no, con gusto te cuento lo que sepa sobre 
+LINE 'tradiciones de morrowind' Morr Greeting 9 134528111401515920 [cell=Balmora VariableCompare:Random100Less30] | Vaya, vaya, %PCName. Ya estás de vuelta. ¿Y en qué puedo servirte esta vez? ¿Puedo tentar 
+LINE 'tradiciones de morrowind' Morr Greeting 9 2101930122317927511 [cell=Ald-ruhn VariableCompare:Random100Less40] | Pásate por aquí siempre que estés en Ald'ruhn, %PCName. ¿En qué puedo servirte esta vez? ¿
+LINE 'tradiciones de morrowind' Morr Greeting 9 14116221382001722810 [PcLevel:Less3 VariableCompare:Random100Less10] | Claro. Me gusta conversar. No hay mejor forma de pasar el rato con un amigo. ¿De qué habla
+LINE 'tradiciones de morrowind' Morr Greeting 9 4535116683217130277 [VariableCompare:Random100Less25 PcLevel:Less4] | Hola otra vez, %PCName. Tengo tiempo de sobra para hablar. ¿Te interesa oír un poco de las
+LINE 'tradiciones de morrowind' Morr Greeting 9 1944177882198031501 [VariableCompare:Random100Less25 PcLevel:Less3] | No llevas mucho en Morrowind, ¿verdad? Se nota. Un poco de las tradiciones de Morrowind te
+LINE 'tradiciones de morrowind' Morr mi oficio 20176256091647614653 [class=Publican VariableCompare:NoLoreEqual0] | Soy un cantinero. Tengo comida a la venta y camas para los huéspedes. Conozco bien la zona
+LINE 'tradiciones de morrowind' Morr mi oficio 2429314052843725690 [race=Dark Elf class=Pauper VariableCompare:NoLoreEqual0] | Soy un pobre, uno del humilde pueblo llano. Me abro camino en el mundo lo mejor que puedo,
+LINE 'tradiciones de morrowind' Morr mi oficio 145077227435929467 [class=Bookseller VariableCompare:NoLoreEqual0] | Soy vendedor de libros. Compro y vendo libros. También los leo, así que conozco la clase d
