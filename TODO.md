@@ -1,6 +1,6 @@
 # TODO
 
-Infrastructure to build before Tamriel Rebuilt, in order. Each open item
+Tooling to build for later layers such as Tamriel Rebuilt, in order. Each open item
 names the pain point it removes.
 
 - [x] **Structured term store with scopes.** Done: `layers/core/terms/`,
@@ -26,24 +26,7 @@ names the pain point it removes.
 
 ## Owner
 
-- [ ] **Female-form smoke test** (player-sex split, DECISIONS 243, ROADMAP
-      Deferred). Only the owner can run it, in game: follow
-      `docs/evidence/243/20261016-smoke/STEPS.md`. A throwaway test plugin
-      gives Ra'Virr in Balmora one greeting for a female player. Its three
-      links show whether OpenMW reads `Espanol - Morrowind.top`, maps
-      `@forastera#` to the topic `forastero`, and handles an accented row.
-      Nothing in `layers/core/plugins/` or the build changes. The result
-      unblocks the design's four questions
-      (`docs/plans/20261015-player-sex-split-design.md`, listed in
-      STATUS.md#open-owner-calls).
-- [ ] **Licence and redistribution note.** Settle a licence and write a
-      redistribution note before any public release; 0.0.1 is private, for
-      testers. It must cover the upstream Spanish plugins that
-      `layers/core/plugins/` derives from (DECISIONS 348(5)), the upstream
-      art in `layers/core/assets/Bookart` and `layers/core/assets/Textures`,
-      the ElevenLabs clips in `layers/core/assets/Sound/Vo` (some with
-      voices cloned from the English lines), and the Bethesda record data
-      the plugins carry.
+Owner and other blocked items live in STATUS.md#open-owner-calls.
 
 Not planned: an Obsidian-style wiki (the knowledge is structured and
 should be queryable by scripts; generate a browsable view from the store
