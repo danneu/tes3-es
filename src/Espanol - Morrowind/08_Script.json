@@ -1962,7 +1962,7 @@
     },
     "variables": "KLUv/QBYWQAABwAAAGRvT25jZQA=",
     "bytecode": "KLUv/QBYIQIAQAAAAAYBAQkgcwEAID09IDEkAQkBBgEDCSBYGBAgPT0gMSIQEU1ldGFm7XNpY2EgRGl2aW5hBQFzAQACIDEXEAkBAQE=",
-    "text": "Begin dmamiScript\r\n\r\nshort doOnce\r\n\r\nif ( doOnce == 1 ) \r\n\tReturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tAddTopic \"Metafísica Divina\"\r\n\tSet doOnce to 1\r\n\tActivate\r\nendif\r\n\r\nEnd"
+    "text": "Begin dmamiScript\r\n\r\nshort doOnce\r\n\r\nif ( doOnce == 1 ) \r\n\tReturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tAddTopic \"Metafísica divina\"\r\n\tSet doOnce to 1\r\n\tActivate\r\nendif\r\n\r\nEnd"
   },
   {
     "type": "Script",
@@ -2007,7 +2007,7 @@
     },
     "variables": "KLUv/QBYWQAABwAAAGRvT25jZQA=",
     "bytecode": "KLUv/QBYGQIAPwAAAAYBAQkgcwEAID09IDEkAQkBBgEDCSBYGBAgPT0gMSIQEEh1ZXZvIGRlbCBUaWVtcG8FAXMBAAIgMRcQCQEBAQ==",
-    "text": "Begin eotScript\r\n\r\nshort doOnce\r\n\r\nif ( doOnce == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tAddTopic \"Huevo del Tiempo\"\r\n\tSet doOnce to 1\r\n\tActivate\r\nendif\r\n\r\nEnd\r\n"
+    "text": "Begin eotScript\r\n\r\nshort doOnce\r\n\r\nif ( doOnce == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tAddTopic \"Huevo del tiempo\"\r\n\tSet doOnce to 1\r\n\tActivate\r\nendif\r\n\r\nEnd\r\n"
   },
   {
     "type": "Script",
@@ -2142,7 +2142,7 @@
     },
     "variables": "KLUv/QBYWQAABwAAAGRvT25jZQA=",
     "bytecode": "KLUv/QBYrQQAJAjDAAAABgEBCSBzAQAgPT0gMSQBCQEGAQYJIFgYECIQEkphcmRpbmVzIENvbGdhbnRlcwYBARkgWM0QIGQNTUdfRXhjYXZhdGlvbiA8IDQwzBAoAP//CQEFAXMBAAIgMRcQCQEGAQEaPj0gNDABEyBYARAgcgZQbGF5ZXIgPCAyMAEBBQC8qMxgmCaErxFOCSNhOgE=",
-    "text": "Begin hgwcScript\r\n\r\n;script on bk_hanginggardenswasten\r\n\r\nshort doOnce\r\n\r\nif ( doOnce == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tAddTopic \"Jardines Colgantes\"\r\n\tif ( GetJournalIndex MG_Excavation < 40 )\r\n\t\tJournal MG_Excavation 40\r\n\tendif\r\n\tSet doOnce to 1\r\n\tActivate\r\nendif\r\n\r\nif ( GetJournalIndex MG_Excavation >= 40 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetDistance Player < 200 )\r\n\tJournal MG_Excavation 40\r\nendif\r\n\r\nEnd"
+    "text": "Begin hgwcScript\r\n\r\n;script on bk_hanginggardenswasten\r\n\r\nshort doOnce\r\n\r\nif ( doOnce == 1 )\r\n\tReturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tAddTopic \"Jardines colgantes\"\r\n\tif ( GetJournalIndex MG_Excavation < 40 )\r\n\t\tJournal MG_Excavation 40\r\n\tendif\r\n\tSet doOnce to 1\r\n\tActivate\r\nendif\r\n\r\nif ( GetJournalIndex MG_Excavation >= 40 )\r\n\tReturn\r\nendif\r\n\r\nif ( GetDistance Player < 200 )\r\n\tJournal MG_Excavation 40\r\nendif\r\n\r\nEnd"
   },
   {
     "type": "Script",
