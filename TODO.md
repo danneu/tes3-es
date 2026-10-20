@@ -7,8 +7,8 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Spanish form, inflections, match rule, rationale, rejected alternatives,
       scope (core Morrowind or a mod layer), link to the decision. Removes the
       former TSV authorities and the guesswork about which layer owns a term.
-      Status: done -- `terms/` with `just term` lookup, `terms/decisions.md` as
-      the generated index and `terms/migration-report.md` (DECISIONS 80).
+      Status: done -- `layers/core/terms/` with `just term` lookup, `layers/core/terms/decisions.md` as
+      the generated index and `layers/core/terms/legacy/migration-report.md` (DECISIONS 80).
 - [x] **Explicit matching rules in the glossary checker.** Per term: whole
       word, case sensitivity, plurals via the inflection list, and an optional
       context regex for "this English sense only". Removes the remaining sense
@@ -38,7 +38,7 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       links into hard failures with a reason. Needed before TR, whose topics
       overlap Morrowind's ids; it can wait until TR's topic list is in hand.
       Status: partly. For a spoken line, `batch-apply` refuses a batch whose
-      links disagree with `linkmap/links.tsv`, judged with the engine model
+      links disagree with `layers/core/links.tsv`, judged with the engine model
       `linkmap check` uses (TOOLING 325). What TR needs beyond that is not
       assessed. The earlier advisory diagnostic (`just missing-topic-links`,
       TOOLING 113 to 124) was removed.
@@ -59,14 +59,14 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       Ra'Virr in Balmora one greeting for a female player. Its three links
       show whether OpenMW reads `Espanol - Morrowind.top` and maps
       `@forastera#` to the topic `forastero`, and an accented row too.
-      Nothing in `src/` or the build changes. The result unblocks the
+      Nothing in `layers/core/plugins/` or the build changes. The result unblocks the
       design's four questions (`scratch/20261015-player-sex-split-design.md`,
       listed in STATUS.md#open-owner-calls).
 - [ ] **Licence and redistribution note.** Settle a licence and write a
       redistribution note before any public release; 0.0.1 is private, for
-      testers. It must cover the upstream Spanish plugins that `src/`
-      derives from (retired from the tree, DECISIONS 348(5)), the upstream art in `data/Bookart`
-      and `data/Textures`, the ElevenLabs clips in `data/Sound/Vo` (some
+      testers. It must cover the upstream Spanish plugins that `layers/core/plugins/`
+      derives from (retired from the tree, DECISIONS 348(5)), the upstream art in `layers/core/assets/Bookart`
+      and `layers/core/assets/Textures`, the ElevenLabs clips in `layers/core/assets/Sound/Vo` (some
       with voices cloned from the English lines), and the Bethesda record
       data the plugins carry.
 

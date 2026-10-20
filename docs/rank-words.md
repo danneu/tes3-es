@@ -12,7 +12,7 @@ and the words named in the pass item with their gender/number forms (190).
 
 Buckets per capitalized occurrence: `init` first word of a sentence
 (untouchable), `phr` inside a phrase protected by
-`tables/proper-nouns.tsv`, `+Nm` before a personal name or
+`layers/core/tables/proper-nouns.tsv`, `+Nm` before a personal name or
 `%PCName`, `det` after an article/preposition/copula ("el Adalid"), `voc`
 vocative, `oth` the rest. `voc` is a floor: the detector only fires on
 comma-plus-punctuation, so many vocatives land in `oth`. `recs` = records.
@@ -124,7 +124,7 @@ sentence case leaves capitalized for free. No Npc name has to change.
   literal in `Script:MoonAndStar` move with it.
 - **Nerevarine** (991 hits, 648 records). Not a Spanish common noun, no
   Spanish reading, already a Faction name and already protected in
-  `tables/proper-nouns.tsv`. **Recommend keep the capital.**
+  `layers/core/tables/proper-nouns.tsv`. **Recommend keep the capital.**
 - **Encarnado** (155 hits, 119 records). English "the Incarnate" is
   capitalized 127 times, and lowercase "encarnado" is a live adjective (red,
   flesh-coloured), so "el encarnado" reads as "the red one". **Recommend
@@ -168,7 +168,7 @@ Paste into GUIDELINES.md, under "Names", after the demonym bullet:
 > señora). The capital survives in four places only: the first word of a
 > sentence; a word kept in English (Lord, Lady, Armiger); a fixed treatment
 > formula (Su Majestad, Su Alteza, Su Excelencia, Su Señoría); and a phrase
-> in `tables/proper-nouns.tsv`, which protects organization names
+> in `layers/core/tables/proper-nouns.tsv`, which protects organization names
 > ("Gremio de Magos", "Guardia Real", "Boyante Armiger"), god names and
 > epithets ("Señora de la Misericordia", "Príncipe Daedra"), the office
 > phrase "Mujer Sabia", and the epithets Nerevarine and Encarnado. San and
@@ -200,7 +200,7 @@ harmless to include for completeness.
 **Exceptions (untouched):** the first word of any sentence; Nerevarine;
 Encarnado/Encarnada; San/Santa/Santo; Lord/Lady/Lords; Armiger/Armigers;
 Su Majestad / Su Alteza / Su Excelencia / Su Señoría; anything inside a phrase
-in `tables/proper-nouns.tsv`, adding these rows before the run: "Boyante(s)
+in `layers/core/tables/proper-nouns.tsv`, adding these rows before the run: "Boyante(s)
 Armiger", "Mujer(es) Sabia(s)", "Señora de la Misericordia", "Príncipe(s)
 Daedra", "Señor(es)/Señora Daedra", "Guardia Imperial" ("Guardia Real" is
 already there), plus Encarnado and Nerevarine as words. Any `%` token, and

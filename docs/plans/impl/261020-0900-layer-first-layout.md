@@ -595,7 +595,7 @@ each.
   - [x] C4b. Route every other consumer of 3.2 (`--layer`, recipes, the
     runner's commands, basis and classification, the hook, `just check`,
     the workflow, docstrings); PO1, PO3, PO9.
-- [ ] C5. The move. `git mv` every layer path of 3.1 into
+- [x] C5. The move. `git mv` every layer path of 3.1 into
   `layers/core/` (R100); `out/` becomes `out/core/`. Edit only the
   layout module's convention, the docs that cite the moved paths, and
   the dev `openmw.cfg` lines in README. Force a re-align; new receipt;
@@ -707,3 +707,31 @@ each.
   part's place (both conventions), the keep files' names and the quoted
   names of the real tree's masters and plugin directories, and tests/ for
   the places only (a fixture may reuse a keep file's name for its own file).
+- C5. `git mv` of 9004 tracked files into `layers/core/`, every one R100.
+  `tools/layout.py` drops the `LEGACY` table and the root layer's special
+  case, so every layer, the root included, keeps its parts under
+  `layers/<id>/`, its reports under `tmp/<id>/` and its build under
+  `out/<id>/`. PO1 now looks for those places only.
+- C5. The root layer's old outputs in `tmp/` (`aligned*.tsv`,
+  `ctx-twins.json`, `linkmap/`, the reports) and `out/` are no longer read
+  or written. They stay on disk (OOS4); `just clean` removes the layers'
+  folders only. Untracked `.DS_Store` files keep the old `src/` and
+  `data/` folders on disk.
+- C5. The forced re-align gives the old `aligned.tsv` with the source path
+  column rewritten, except three Dialogue files (`1864_Viejo_Aleta_Azul`,
+  `3434_Alcaide`, `0768_Espada_BiPolar`). Before the move the disk still
+  had them in lower case, from case-only renames that the case-insensitive
+  disk never followed. `git mv` wrote git's spelling. The candidates
+  sidecar differs only in its hash column of the table. Every other report
+  and every gate count is unchanged.
+- C5. The term index `layers/core/terms/decisions.md` moves with its blob
+  (I7), so its `../DECISIONS.md` links point one level too high until C7
+  regenerates it (PO10). Notes inside moved data files keep their old
+  paths for the same reason.
+- C5. Live docs cite the new places. STATUS rows keep `tmp/` paths that
+  describe an earlier run; `tmp/` is an output location (I5).
+  `linkmap/ORCHESTRATOR-todo.md` also loses the `linkmap/linkmap.py` and
+  `scripts/rename_topic.py` cites that C2 missed. `tables/README.md`,
+  `linkmap/README.md` and `linkmap/ORCHESTRATOR-todo.md` stay where they
+  are until C7. DIGEST.md gets path-only edits for the moved paths and the
+  three `scripts/` cites from C2 (orchestrator's go for this task).

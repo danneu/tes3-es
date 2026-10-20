@@ -51,7 +51,7 @@ Rank, disposition and the script filters are ignored. A line with no speaker
 filters is compatible with everything, which is the case that matters: a
 generic Greeting the named NPC can also say links just the same.
 
-Output (TSV, --out, default tmp/topic-collisions.tsv):
+Output (TSV, --out, default topic-collisions.tsv in the layer's tmp folder):
     topic_es, topic_en, type, id, field, speaker, snippet
 `speaker` is the non-empty filter values of the line joined by ";", and
 `snippet` 120 characters of the Spanish around the match. `type` and `id`

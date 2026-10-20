@@ -13,7 +13,7 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
-from fixture_layers import Declared, build
+from fixture_layers import Declared, build, write
 from tools import layout
 from tools.repo import ROOT
 from tools.checks import runner as checks
@@ -199,7 +199,7 @@ class ChecksTests(unittest.TestCase):
         self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
         self.source.write_text('[]')
         self.assertTrue(checks.inspect(self.tree, self.out, commands)['passed'])
-        self.tree.place('core', 'spell-allow').write_text('new-word')
+        write(self.tree.place('core', 'spell-allow'), 'new-word')
         self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
 
     def test_changed_or_missing_logs_invalidate_saved_pass(self) -> None:
@@ -461,7 +461,7 @@ class ChecksTests(unittest.TestCase):
     def test_a_keep_file_or_a_log_edit_invalidates_a_saved_receipt(self) -> None:
         # plan/261020-0900/PO9: the basis follows the layout module.
         keep = self.tree.place('core', 'dupes-keep')
-        keep.write_text('# kind\ttopic\tid\tnote\n')
+        write(keep, '# kind\ttopic\tid\tnote\n')
         log = self.tree.doc('tooling')
         log.write_text('# Tooling\n')
         self.run_checks()

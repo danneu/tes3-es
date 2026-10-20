@@ -24,7 +24,7 @@ Usage:
         retains each distinct value. The copy carrying
         the reported hits is the one shown, and `apply` overwrites them all
         (DECISIONS 11). "en" is the English of the same field from
-        tmp/aligned.tsv (`just align` writes it), empty when the aligner
+        the layer's aligned table (`just align` writes it), empty when the aligner
         does not cover the field, which it does not for a record whose id
         differs between the English and Spanish plugins. "flags"
         lists the distinct "category:match" pairs the report holds for the

@@ -82,45 +82,6 @@ PARTS: dict[str, Part] = {
     'book-sections': Part('tables/book-sections.tsv'),
 }
 
-# Until the move (plan/261020-0900, C5) the root layer's parts still sit
-# where they always have, relative to the repository root.
-LEGACY: dict[str, str] = {
-    'plugins': 'src',
-    'ini': 'ini',
-    'ini-source': 'ini/Morrowind.json',
-    'assets': 'data',
-    'ini-built': 'data/Morrowind.ini',
-    'audio': 'data/Sound/Vo',
-    'l10n': 'data/l10n',
-    'terms': 'terms/{id}/collection.json',
-    'term-index': 'terms/decisions.md',
-    'term-ledger': 'terms/legacy',
-    'migration-report': 'terms/migration-report.json',
-    'topics': 'topics.tsv',
-    'links': 'linkmap/links.tsv',
-    'voices': 'voice/voices.json',
-    'voice-provenance': 'voice/provenance.json',
-    'voice-progress': 'docs/voice-progress.svg',
-    'leeme': 'dist/LEEME.txt',
-    'coverage-keep': 'coverage-keep.tsv',
-    'dupes-keep': 'dupes-keep.tsv',
-    'link-keep': 'link-keep.tsv',
-    'cell-refs-keep': 'cell-refs-keep.tsv',
-    'cell-parity-keep': 'cell-parity-keep.tsv',
-    'esm-drift-keep': 'esm-drift-keep.tsv',
-    'twins-keep': 'twins-keep.tsv',
-    'ratchet': 'ratchet.tsv',
-    'variety-keep': 'variety-keep.txt',
-    'spell-nofix': 'spell-nofix.txt',
-    'spell-allow': 'spell-allow.txt',
-    'variety-lexicon': 'variety-lexicon.tsv',
-    'twins-sex-words': 'twins-sex-words.tsv',
-    'proper-nouns': 'tables/proper-nouns.tsv',
-    'case-exceptions': 'tables/case-exceptions.tsv',
-    'prose-plan': 'tables/prose-plan.tsv',
-    'book-sections': 'tables/book-sections.tsv',
-}
-
 # The docs a tool reads or writes, relative to the repository root.
 DOCS: dict[str, str] = {
     'decisions': 'DECISIONS.md',
@@ -304,8 +265,6 @@ class Tree:
         layer = self.layer(name)
         if part not in PARTS:
             raise LayoutError(f'unknown part {part!r}')
-        if layer.id == self.root_id:
-            return self.root / LEGACY[part].format(id=layer.id)
         return layer.home / PARTS[part].path
 
     def has(self, name: str | None, part: str) -> bool:
@@ -424,13 +383,11 @@ class Tree:
 
     def tmp(self, name: str | None = None) -> Path:
         """A layer's scratch outputs (aligned table, reports, receipts)."""
-        layer = self.layer(name)
-        return self.root / TMP if layer.id == self.root_id else self.root / TMP / layer.id
+        return self.root / TMP / self.layer(name).id
 
     def out(self, name: str | None = None) -> Path:
         """A layer's built plugins and archive."""
-        layer = self.layer(name)
-        return self.root / OUT if layer.id == self.root_id else self.root / OUT / layer.id
+        return self.root / OUT / self.layer(name).id
 
     def doc(self, name: str) -> Path:
         if name not in DOCS:

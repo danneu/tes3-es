@@ -6,7 +6,7 @@ is meant to make, and checks the tree against that declaration.
 **Status: live and the link gate** (TOOLING 301, 323). `tools/checks/runner.py`
 runs `linkmap` (`check`) and `linkmap-learnable` (`learnable`), and both
 must pass. The pre-commit hook runs them whenever a Dialogue file, a Script
-file, `topics.tsv` or `linkmap/` is staged. `topic-graph` is no longer in
+file, `topics.tsv` or `links.tsv` is staged. `topic-graph` is no longer in
 the check set (TOOLING 323); `just topic-graph` still runs as a diagnostic.
 Its two keep files were deleted with the owner's yes (TOOLING 344; the
 integration plan is at the end), so `links.tsv` is the one list of link
@@ -18,14 +18,14 @@ in an extracted batch and holds `apply` to them (TOOLING 325).
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
 | path | what |
 |---|---|
 | `tools/links/linkmap.py` | the commands: `seed`, `check`, `learnable` |
-| `linkmap/links.tsv` | the manifest (sidecar data, never under `src/`) |
+| `layers/core/links.tsv` | the manifest (sidecar data, never under `layers/core/plugins/`) |
 | `tests/test_linkmap.py` | behavioral fixture tests |
 | `tests/test_batch_links.py` | the batch round trip against the manifest (`tools/edit/batch.py` extract and apply) and the `links` section of `tools/edit/ctx.py` |
 | `linkmap/ORCHESTRATOR-todo.md` | the orchestrator's to-do for wiring linkmap in; all done, kept because TOOLING cites it |
@@ -61,7 +61,7 @@ chosen over JSON for four reasons:
 
 - One row per declared link gives line-oriented diffs, so a reviewer sees
   exactly which link a commit declared, dropped or reclassified.
-- `rg <info id> linkmap/links.tsv` answers "what does this line link" with
+- `rg <info id> layers/core/links.tsv` answers "what does this line link" with
   no tooling.
 - Several agents write batches at once. Sorted rows keep merge conflicts to
   the rows two branches both touched.
@@ -139,14 +139,14 @@ accidents of one topic sit together (all `guar` rows, all `lanza` rows).
 ## Commands
 
 The script needs no nix environment. Run it from the repo root after
-`just align` has written `tmp/aligned.tsv` and `tmp/en/*.json`:
+`just align` has written `tmp/core/aligned.tsv` and `tmp/en/*.json`:
 
-    python3 -m tools.links.linkmap seed        # write linkmap/links.tsv
+    python3 -m tools.links.linkmap seed        # write layers/core/links.tsv
     python3 -m tools.links.linkmap check       # 0 problems or exit 1
     python3 -m tools.links.linkmap learnable   # per-topic learnability, exit 1 on a loss
 
 Options, all defaulting to the repository's own inputs: `--map`,
-`--aligned`, `--src` (default `src/*/`), `--en` (the three master dumps),
+`--aligned`, `--src` (default `layers/core/plugins/*/`), `--en` (the three master dumps),
 and `--out`. The topic pairing is the
 committed `topics.tsv`, read as `topic_graph.py` reads it. Warm runtimes:
 `seed` about 4.7 s, `check` about 4.4 s, `learnable` about 10 s. `learnable`
@@ -181,7 +181,7 @@ note became an `en-accident` or `en-drop` row. Every such row is now in
 reseeding the committed manifest without them is a byte-identical no-op.
 
 Notes already written are always kept, whatever else changes. Reseeding a
-current file is a byte-identical no-op. Reseeding after edits to `src/`
+current file is a byte-identical no-op. Reseeding after edits to `layers/core/plugins/`
 accepts the new state: rows for vanished links are dropped and new links
 are classified. So review the diff of a reseed the way you would review a
 keep-file edit. It is a bless command, not a check.
@@ -236,9 +236,9 @@ id):
 
 Summary on stderr, so a JSON stdout stays possible later:
 
-    linkmap: N unreachable, N undeclared, N new-accident, N not-carried, N unnoted, N stale (R rows) -> tmp/linkmap/check.tsv
+    linkmap: N unreachable, N undeclared, N new-accident, N not-carried, N unnoted, N stale (R rows) -> tmp/core/linkmap/check.tsv
 
-The report `tmp/linkmap/check.tsv` has the columns `problem, id, dialogue,
+The report `tmp/core/linkmap/check.tsv` has the columns `problem, id, dialogue,
 topic, word, detail, speaker, en, es`, with `en` and `es` escaped like
 `aligned.tsv`. For a stale row, `detail` holds the file line, kind and
 note. Exit 1 on any problem, 0 otherwise. A malformed manifest raises
@@ -274,7 +274,7 @@ a topic the plugin deletes is dead. So an English script or info whose
 `AddTopic` still names a renamed English id counts for nothing, and is
 reported.
 
-Statuses (report `tmp/linkmap/learnable.tsv`, columns `status, topic_en,
+Statuses (report `tmp/core/linkmap/learnable.tsv`, columns `status, topic_en,
 topic_es, en_lines, en_addtopic, es_lines, es_declared, es_addtopic`):
 
 | status | meaning | fails |
@@ -292,7 +292,7 @@ Message formats (stdout, one per non-ok row):
 
 Summary on stderr:
 
-    linkmap-learnable: N ok, N accident-only, N unpaired, N lost, N dead-addtopic (T English-learnable topics) -> tmp/linkmap/learnable.tsv
+    linkmap-learnable: N ok, N accident-only, N unpaired, N lost, N dead-addtopic (T English-learnable topics) -> tmp/core/linkmap/learnable.tsv
 
 ## The engine model and its limits
 
@@ -436,8 +436,8 @@ pair, is reported by `check` at commit.
 1. Done: `linkmap` and `linkmap-learnable` in `tools/checks/runner.py`
    beside `topic-graph`, both required until step 3 retired `topic-graph`
    from the check set. They are skippable in `--staged`
-   mode only when no Dialogue file, Script file, `topics.tsv`, `linkmap/`
-   path, `tools/`, `tests/` or `justfile` is staged.
+   mode only when no Dialogue file, Script file, `topics.tsv`,
+   `links.tsv`, `tools/`, `tests/` or `justfile` is staged.
 2. Done (TOOLING 321): `topic-graph-keep.tsv` and
    `topic-collisions-ok.tsv` were frozen. New exceptions went only into
    `links.tsv`. A `keep-freeze` check failed on a row added to either file

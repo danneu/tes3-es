@@ -16,15 +16,15 @@ it follows the same `_leaf` pattern so the check runner could call the leaf
 later:
 
 ```just
-# The declared hyperlink manifest (linkmap/links.tsv, TOOLING 301): every link
+# The declared hyperlink manifest (layers/core/links.tsv, TOOLING 301): every link
 # of every spoken line declared, every English-learnable topic still learnable.
 # Must report 0 problems and 0 lost/unpaired/dead-addtopic
 linkmap: align
     just _linkmap
 
 _linkmap:
-    python3 linkmap/linkmap.py check
-    python3 linkmap/linkmap.py learnable
+    python3 -m tools.links.linkmap check
+    python3 -m tools.links.linkmap learnable
 ```
 
 In the dependency list of `lint`, replace `topic-graph` with `linkmap`
@@ -42,16 +42,16 @@ The two edits were:
   (which becomes a diagnostic):
 
 ```
-    just linkmap              # declared links (linkmap/links.tsv) and topic learnability -> tmp/linkmap/
+    just linkmap              # declared links (layers/core/links.tsv) and topic learnability -> tmp/core/linkmap/
 ```
 
 - A paragraph after the `topic-graph` paragraph:
 
 ```markdown
-`linkmap` (`linkmap/linkmap.py`, TOOLING 301) is the declared form of the
+`linkmap` (`tools/links/linkmap.py`, TOOLING 301) is the declared form of the
 same graph and the link gate of the check set (TOOLING 323;
 `topic-graph` is a diagnostic now). For every
-spoken line, `linkmap/links.tsv` lists each Spanish link as `link`
+spoken line, `layers/core/links.tsv` lists each Spanish link as `link`
 (intended, any wording) or `accident` (keyed by the word that makes it),
 and each English link the Spanish does not carry as `en-accident` or
 `en-drop` with a note. `check` reports unreachable, undeclared,
@@ -68,7 +68,7 @@ row it carried, were deleted (TOOLING 344).
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic. It is the same text as in `linkmap/README.md`:
 
-> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 linkmap/linkmap.py check` (after `just align`) and resolve every line it prints by editing `linkmap/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `scripts/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 linkmap/linkmap.py learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> A batch written with `just batch-apply` keeps links.tsv itself (TOOLING 325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 ## 4. Drafts to append
 

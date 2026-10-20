@@ -6,6 +6,7 @@ import contextlib
 import copy
 import io
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -223,7 +224,11 @@ class StoreTests(unittest.TestCase):
         self.assertIn("Awaiting sense separation", store.lookup(term["id"])[0].definition["limitations"][0])
         index = store.decision_index()
         self.assertIn("current none recorded", index)
-        self.assertIn("[1](../DECISIONS.md#1-original-choice)", index)
+        # Each link resolves from the index's own folder (plan/261020-0900/PO10).
+        target = re.search(r"\[1\]\(([^)#]+)#1-original-choice\)", index)
+        assert target is not None
+        resolved = (store.term_index_path.parent / target.group(1)).resolve()
+        self.assertEqual(resolved, store.decisions_path)
         self.assertIn("provenance missing", index)
         self.assertEqual(self.decisions.read_bytes(), before)
 

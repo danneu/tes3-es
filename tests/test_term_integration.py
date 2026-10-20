@@ -153,8 +153,8 @@ class TermIntegrationTest(unittest.TestCase):
         protected = ["BookSkill_Athletics2", "bk_36lessons1"]
         # Use an actual identity from each list, independent of display text.
         repo = ROOT
-        for index, filename in enumerate(("spell-nofix.txt", "variety-keep.txt")):
-            for line in (repo / filename).read_text().splitlines():
+        for index, part in enumerate(("spell-nofix", "variety-keep")):
+            for line in layout.checkout().path(None, part).read_text().splitlines():
                 identity = line.split("#", 1)[0].strip()
                 if identity.startswith("Book:"):
                     protected[index] = identity.split(":", 1)[1]

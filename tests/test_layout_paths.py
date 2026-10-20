@@ -33,12 +33,11 @@ def tokens(tree: layout.Tree, real_names: bool) -> set[str]:
     for its own files."""
     found: set[str] = {layout.LAYERS_DIR + '/', layout.ENGLISH + '/'}
     for part, spec in layout.PARTS.items():
-        legacy = layout.LEGACY[part].format(id=tree.root_id)
         if layout.is_directory(part):
-            found.add(legacy + '/')
+            found.add(spec.path + '/')
             found.add(spec.path.split('/')[0] + '/')
-        elif '/' in legacy:
-            found.add(legacy)
+        elif '/' in spec.path:
+            found.add(spec.path)
         if spec.path.startswith('keep/'):
             found.add(spec.path.split('/')[0] + '/')
             if real_names:
@@ -81,7 +80,7 @@ class LayoutPathsTest(unittest.TestCase):
         spellings = tokens(tree, real_names=True)
         pattern = re.compile(r'(?<![\w./-])(' + '|'.join(
             re.escape(token) for token in sorted(spellings, key=len, reverse=True)) + ')')
-        dupes_keep = layout.LEGACY['dupes-keep']
+        dupes_keep = layout.PARTS['dupes-keep'].path
         for planted in (f'open("{dupes_keep}")', "x = 'tmp/en/a.json'",
                         f'"{tree.layer().masters[0]}"', 'see layers/core'):
             with self.subTest(planted=planted):

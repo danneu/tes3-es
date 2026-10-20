@@ -27,10 +27,10 @@ reported: a topic also linked elsewhere in the same line; a prefix match
 link; and a Topic response that echoes its own topic ("¿Contrabando? No
 sé nada de eso"), since the player already holds the topic they clicked.
 
-Output (TSV, --out, default tmp/link-marks.tsv):
+Output (TSV, --out, default link-marks.tsv in the layer's tmp folder):
     type, id, topic, dialogue_type, speaker, es, en
 `es` and `en` are escaped like aligned.tsv (\\n, \\r, \\t); `en` comes from
-tmp/aligned.tsv when it is given and has the line; `just ctx DialogueInfo
+the layer's aligned table when it is given and has the line; `just ctx DialogueInfo
 <id>` opens the rest.
 
 Exceptions are read by `tools/tree/keeps.py`, on the terms every exception file

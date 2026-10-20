@@ -24,7 +24,7 @@ def reference_lexicon_hits(text: str, lexicon: variety.Lexicon) -> list[tuple[in
 class LexiconPrefilterTests(unittest.TestCase):
     def test_prefilter_preserves_every_lexicon_family(self) -> None:
         root = ROOT
-        lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
+        lexicon = variety.read_lexicon(variety.default_lexicon())
         text = """Cojo una patata. Vale. Venga, chaval. Estoy enfadado y me apetece.
 Te echo de menos, gilipollas. Hostia, joder, capullo, esto mola y es guay.
 Un majo chulo curra, pilla algo y flipa con un coche cutre y un ordenador.
@@ -40,7 +40,7 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
 
     def test_ir_de_and_exclamative_menudo_are_peninsular(self) -> None:
         root = ROOT
-        lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
+        lexicon = variety.read_lexicon(variety.default_lexicon())
         for text, word in (("¿De qué va esto, orco?", "va"),
                            ("No sé de qué iba todo aquello.", "iba"),
                            ("Oh, menuda infección tienes.", "menuda"),
@@ -63,7 +63,7 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
 
     def test_pinta_for_appearance_is_peninsular(self) -> None:
         root = ROOT
-        lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
+        lexicon = variety.read_lexicon(variety.default_lexicon())
         for text in ("No tienes buena pinta. Deberías ver a un sanador.",
                      "Tienes pinta de aventurero.",
                      "Habla por ahí; si les gusta tu pinta, soltarán la lengua.",
@@ -93,7 +93,7 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
 
     def test_non_candidate_field_skips_the_exact_rules(self) -> None:
         root = ROOT
-        lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
+        lexicon = variety.read_lexicon(variety.default_lexicon())
         text = "Una espada antigua descansa sobre la mesa."
         self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
         self.assertEqual(reference_lexicon_hits(text, lexicon), [])

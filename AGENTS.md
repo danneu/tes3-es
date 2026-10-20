@@ -11,7 +11,7 @@
 
 ## What this is
 
-A Morrowind English->Spanish translation kept as tes3conv JSON under `src/`,
+A Morrowind English->Spanish translation kept as tes3conv JSON under `layers/core/plugins/`,
 rebuilt with `just build` for OpenMW. Read, in this order, before touching
 anything: `STATUS.md` (the working board: position, run log, queue,
 deferred items), `ROADMAP.md` (the current pass and its done test), `GUIDELINES.md`
@@ -55,7 +55,7 @@ are never edited by a script.
   well-specified rewriting). Keep the orchestrator's own token use low.
 - Batch rewriting of prose runs through the saved workflow
   `.claude/workflows/translate-batches.js`: Sonnet writes against a brief,
-  Opus verifies and reports disputes, nothing inside it writes `src/`. Use
+  Opus verifies and reports disputes, nothing inside it writes `layers/core/plugins/`. Use
   it for any pass that edits many records against a written spec; write
   the pass's brief in `scratch/` first (`scratch/20260904-variety-brief.md`
   is the model; its topic-id wording for `protect` predates TOOLING 325, so
@@ -67,7 +67,7 @@ are never edited by a script.
   the topic, the decoded filters, the journal of any quest they name, the
   neighbouring lines, the entries with identical English, the cell names the
   Spanish must keep verbatim, and, for a Topic, Greeting or Persuasion line,
-  its declared links in `linkmap/links.tsv` (other texts list their topic
+  its declared links in `layers/core/links.tsv` (other texts list their topic
   ids to keep instead). A batch item from `just batch-extract` already
   carries all of it: a DialogueInfo item's `context` holds the speaker,
   filters, script, neighbours and journal names, and the journals sit
@@ -85,7 +85,7 @@ are never edited by a script.
   entry. A new DECISIONS or TOOLING entry adds or updates its DIGEST.md
   line in the same commit, and an entry that supersedes another moves the
   old one to DIGEST.md's "History only" (`just digest` checks the cites);
-  terms go in `terms/` (use `just term` before disputing a settled
+  terms go in `layers/core/terms/` (use `just term` before disputing a settled
   rendering); the ROADMAP item is checked off with
   the commit.
 - `STATUS.md` is updated in the same commit as the work: run log row,

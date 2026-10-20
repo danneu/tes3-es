@@ -5,12 +5,12 @@ was one person's forum work and is only where the project was forced to
 start: it carries no authority of its own, and no pass is anchored to it.
 Every term and every line is open to a better ideal, judged against the
 English and against what a Mexican reader would say, and settled in
-DECISIONS.md and `terms/`. Use `just term <English or Spanish form>` before
+DECISIONS.md and `layers/core/terms/`. Use `just term <English or Spanish form>` before
 disputing a settled rendering; it shows qualifications and missing provenance
-as well as the preferred form. Majority usage in `src/` settles nothing
+as well as the preferred form. Majority usage in `layers/core/plugins/` settles nothing
 by itself; it only shows what a change has to sweep. Consistency is owed
 to the project's own decisions, not to the inherited text. `just align`
-and `grep` on `tmp/aligned.tsv` show how a term is used elsewhere.
+and `grep` on `tmp/core/aligned.tsv` show how a term is used elsewhere.
 
 ## No calques
 
@@ -129,8 +129,8 @@ respect the batch's scope.
 - Faction, Region and Birthsign names keep their capitals: they are proper
   names of organizations, places and constellations. So do the five coined
   artifact names and any name carrying an `_`, both listed in
-  `tables/case-exceptions.tsv`, and every word and phrase in
-  `tables/proper-nouns.tsv` ("Sexta Casa", "Legión Imperial",
+  `layers/core/tables/case-exceptions.tsv`, and every word and phrase in
+  `layers/core/tables/proper-nouns.tsv` ("Sexta Casa", "Legión Imperial",
   "Ciudad Imperial"). A proper noun the tables do not know is added there,
   never special-cased in a script.
 - Demonyms and race adjectives are lower case, in names and in prose:
@@ -151,7 +151,7 @@ respect the batch's scope.
   señora). The capital survives in four places only: the first word of a
   sentence; a word kept in English (Lord, Lady, Armiger); a fixed treatment
   formula (Su Majestad, Su Alteza, Su Excelencia, Su Señoría); and a phrase
-  in `tables/proper-nouns.tsv`, which protects organization names
+  in `layers/core/tables/proper-nouns.tsv`, which protects organization names
   ("Gremio de Magos", "Guardia Real", "Boyante Armiger"), god names and
   bynames ("Señora de la Misericordia", "Príncipe Daedra", "Rey Sombrío"),
   the office phrase "Mujer Sabia", and the epithets Nerevarine and Encarnado.
@@ -178,7 +178,7 @@ respect the batch's scope.
   Enano-Orco" (DECISIONS 155, 315). The seven graces are proper names: "la
   Gracia del Valor" (DECISIONS 318).
 - One English name gets one Spanish name within its terminology scope.
-  `terms/` is the authoritative store of decided concepts; `just term`
+  `layers/core/terms/` is the authoritative store of decided concepts; `just term`
   retrieves them and `just lint` reports fields that disagree. Different
   senses can share an English spelling; unresolved senses are labeled, not
   silently combined into one new rule.
@@ -197,7 +197,7 @@ respect the batch's scope.
   (DECISIONS 38).
 - Proper nouns of people and places are kept as in English unless the
   upstream already translated them (for example "Sexta Casa" for Sixth
-  House). Check `tmp/aligned.tsv` before translating a name that looks
+  House). Check `tmp/core/aligned.tsv` before translating a name that looks
   English: about a third of names are identical in both languages on
   purpose.
 - Gendered NPC names follow the NPC's sex: "Vampiro" / "Vampiresa",
@@ -257,11 +257,11 @@ respect the batch's scope.
 
 1. `just find "phrase seen in game"` to locate the record.
 2. `just en <type> <id>` to read the English before changing a line.
-3. Edit the Spanish field in `src/`. Leave a `"_note"` on the record when the
+3. Edit the Spanish field in `layers/core/plugins/`. Leave a `"_note"` on the record when the
    choice is not obvious from the text; `just build` strips it. If the choice
    affects more than one record or will come up again, add an entry to
    `DECISIONS.md` instead.
-4. If the change is a term choice, update its stable concept in `terms/`,
+4. If the change is a term choice, update its stable concept in `layers/core/terms/`,
    append the supporting decision, and run `just lint` to find the other
    records that use the old form. Keep contextual qualifications distinct
    from the forms the current matching policy actually enforces. Mod term

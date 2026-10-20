@@ -1,7 +1,8 @@
 # tables
 
 Load-bearing data tables read by scripts (moved out of `scratch/`, which is
-throwaway notes only).
+throwaway notes only). The tables live in a layer's `tables/` folder,
+`layers/core/tables/` for the root layer.
 
 - `proper-nouns.tsv` -- words and phrases that keep their capital; read by
   `tools/edit/sentence_case.py`.

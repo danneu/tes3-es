@@ -28,12 +28,12 @@ only". `just digest` fails when an entry has no cite here.
 - A sweep keyed on an English word checks the speaker and sense of every hit. (D55)
 - A fix routed to a twin outside its batch goes in the batch's commit, by a script with an expected-before check that refuses any line with a Spanish clip. (D359)
 - Restore a dropped placeholder such as %PCName by a separately checked direct edit, never by forcing the placeholder guard. (D86)
-- Files a script or check reads never live in `scratch/`: tables go in `tables/` (listed in `tables/README.md`), cited notes in `docs/`. `scratch/` top level holds only briefs a workflow still runs against and this week's reports; finished notes go flat to `scratch/archive/`. Untracked files in `scratch/` belong to other sessions. (T190, T191)
-- Book sampling looks up lower-cased Book ids, as `tmp/aligned.tsv` stores them. (D346)
+- Files a script or check reads never live in `scratch/`: tables go in `layers/core/tables/` (listed in `tables/README.md`), cited notes in `docs/`. `scratch/` top level holds only briefs a workflow still runs against and this week's reports; finished notes go flat to `scratch/archive/`. Untracked files in `scratch/` belong to other sessions. (T190, T191)
+- Book sampling looks up lower-cased Book ids, as `tmp/core/aligned.tsv` stores them. (D346)
 
 ## Terms
 
-- `terms/<layer>/collection.json` is the term store, with stable concept ids. A child addition needs a rationale; an override replaces the whole definition with a reason and a decision ref. Lookup, lint, name fixes and casing read the same definitions. Run `just term` before disputing a rendering; `just term-index` refreshes the decision links. (T80, T328)
+- `layers/<layer>/terms/collection.json` is the term store, with stable concept ids. A child addition needs a rationale; an override replaces the whole definition with a reason and a decision ref. Lookup, lint, name fixes and casing read the same definitions. Run `just term` before disputing a rendering; `just term-index` refreshes the decision links. (T80, T328)
 - The English settles a term; a corpus count only breaks a tie between two defensible renderings. Other Spanish translations (ESO, Skyrim, Legends, wiki) are informative only; a rejected one goes in the term's rationale. (D28, D38)
 - Every name change gets a term with its decision ref, except a common word lint would match inside other names (Star, Herd, Reflect, Wither, Woe, Tower Key, Duke's Guard), recorded in DECISIONS only. Two terms never own one English form. A line quoting a renamed name is swept to the new form, a topic named after it is renamed, and the retired form goes in `rejected`. (D159, T160, D161)
 - The legacy migration ledger is provenance, not a freeze: a `.legacy` term changes like any other; `tests/test_legacy_ledger.py` checks only the archive. (T160, D161, T213)
@@ -87,7 +87,7 @@ only". `just digest` fails when an entry has no cite here.
 
 ## Names
 
-- Record names use standard sentence case. Demonyms and race adjectives are lower case in names and prose ("espada dwemer", "los dunmer"), except inside an organization's name ("Legión Imperial", "Ciudad Imperial"). `tables/proper-nouns.tsv` carries the protected phrases. (D26, D30)
+- Record names use standard sentence case. Demonyms and race adjectives are lower case in names and prose ("espada dwemer", "los dunmer"), except inside an organization's name ("Legión Imperial", "Ciudad Imperial"). `layers/core/tables/proper-nouns.tsv` carries the protected phrases. (D26, D30)
 - Ranks, classes, titles and member nouns are lower case in prose, before a name and in the vocative ("el maestro Aryon", "el emperador", "Sí, capitán"), and in running prose ("el archicanónigo Saryoni", never "señor"). Capitals stay at a sentence start, on Lord/Lady/Armiger, treatment formulas, San/Santa before a name, Nerevarine, Encarnado, and every proper-noun row. A hyphen is no sentence boundary ("Lord-mago"). (D46, D224, D233)
 - A rank greeting names the Faction record's rank, lower case after a comma; the Morag Tong is feminine; Redoran's ranks are "Padre/Hermano/Primo de la Casa de Redoran". (D219)
 - An NPC label that begins with a title keeps it capitalized ("Duque Vedam Dren"), while prose lowers it. Generic labels are sentence case and follow the record's female flag ("Aventurera muerta"). (D46, D155, D161)
@@ -111,8 +111,8 @@ only". `just digest` fails when an entry has no cite here.
 
 ## Topics and links
 
-- Rename a topic id only through `scripts/rename_topic.py`; filters naming a class, race or faction stay. (D4)
-- Spanish dialogue links exactly the topics its English links. Exceptions (an English accident, an inflection no Spanish can carry, a link to the line's own concept) are declared per line in `linkmap/links.tsv`, never by wildcard. (D173, T344)
+- Rename a topic id only through `tools/edit/rename_topic.py`; filters naming a class, race or faction stay. (D4)
+- Spanish dialogue links exactly the topics its English links. Exceptions (an English accident, an inflection no Spanish can carry, a link to the line's own concept) are declared per line in `layers/core/links.tsv`, never by wildcard. (D173, T344)
 - Every topic the English makes learnable stays learnable, restored through the spoken line the English uses, never by an AddTopic or a keep row. A topic with no English counterpart that fits no D348 exception is removed. (D300, D352)
 - OpenMW links a topic id wherever it starts a word, with nothing checked after it; a topic paints only in the window of an NPC who answers it, and painting teaches it. So an id inside a longer word links half of it, and a prefix id loses its link inside a longer id ("el mineral de ébano"). (D75, D136, D206, D235)
 - A topic id that is an ordinary word links by accident: a place or item takes a qualified id ("ruinas de Vas"); a verb, participle, broken passive or homonym takes a noun phrase its responders say ("deberes", "listo para partir", "fondos malversados"); an id linking its own concept stays, and inflections of that concept are accepted. A misspelled id is renamed. The id must be sayable in the line that teaches it, and a journal uses the same phrase. A topic id fixes the term even over a better word. (D53, D54, D64, D75, D153, D163, D206, D248)
@@ -149,7 +149,7 @@ only". `just digest` fails when an entry has no cite here.
 
 ## Voice
 
-- Never change the text of a line with a generated Spanish clip (a key on its sound path in `voice/provenance.json`); list it instead. Lines with no clip are fixed like any text. Say branches that play one recording carry the one wording it says. (D338, D339, D341)
+- Never change the text of a line with a generated Spanish clip (a key on its sound path in `layers/core/voice/provenance.json`); list it instead. Lines with no clip are fixed like any text. Say branches that play one recording carry the one wording it says. (D338, D339, D341)
 - The game opening is plain and curt ("Levántate. Eso es. Estabas soñando. ¿Cómo te llamas?") and is the reference for the Spanish audio. A Say subtitle keeps one sentence per English sentence. (D135)
 - Voice lines aim at the ideal line, not the least change; peninsular forms go. (D195)
 - A subtitle that writes a sound keeps a Spanish onomatopoeia (laughter "¡Ja!", contempt "¡Bah!", pain "¡Ay!", the sneeze "ACHÍS"); carried-over grunts and an interjection the voice keeps ("¡Hah!") stay. Stage directions stay directions, one Spanish form per English form (Groan "Gemido.", Sigh "Suspiro.", Clears throat "Se aclara la garganta."). On a line with no clip, English interjections take Spanish forms ("em"). (D194, D331, D360, D365)
@@ -179,8 +179,8 @@ only". `just digest` fails when an entry has no cite here.
 
 ## UI and l10n
 
-- Engine UI strings in `data/l10n/` take the forms common in Spanish software menus and are exempt from the LatAm target; everything in `src/` is not. The line is drawn by file location. (D145)
-- Engine UI strings ship as `data/l10n/<Context>/es.yaml`. `just l10n` checks key parity, order, YAML and ICU placeholders against the pinned en.yaml; a malformed file silently drops its context to English. (T146)
+- Engine UI strings in `layers/core/assets/l10n/` take the forms common in Spanish software menus and are exempt from the LatAm target; everything in `layers/core/plugins/` is not. The line is drawn by file location. (D145)
+- Engine UI strings ship as `layers/core/assets/l10n/<Context>/es.yaml`. `just l10n` checks key parity, order, YAML and ICU placeholders against the pinned en.yaml; a malformed file silently drops its context to English. (T146)
 - A GMST-covered l10n key copies its GameSetting's Spanish; other keys are sentence case. OMWControls take Morrowind's key-binding words; the calendar uses the month names and the Tamrielic weekdays; "HUD", "Shaders", "N/D" and the unit abbreviations stay; Windowed Fullscreen is "Ventana sin bordes". The renderings live in `scratch/20260909-l10n-term-table.md`. (D145, D147, D148)
 - `sDifficulty`, `sEasy` and `sHard` exist in the GameSettings, or OpenMW invents English values. (D148)
 - GameSetting strings take sentence case; `sKeyName_*` and the start-cell settings are kept; `sDefaultCellname` is "Tierra salvaje". (D184)
@@ -205,19 +205,19 @@ only". `just digest` fails when an entry has no cite here.
 ## Build and tooling
 
 - OpenMW compiles scripts from source, so editing `Script.text` literals and names is enough; a script edit changes only `text`. (D5, D316)
-- `src/` is the only source. `original/`, `just unpack` and `just check` are retired; git history (fc08b69d) is the way back to the upstream plugins; parity is against the GOG masters. tes3cmd is optional. (D348, T358)
+- `layers/core/plugins/` is the only source. `original/`, `just unpack` and `just check` are retired; git history (fc08b69d) is the way back to the upstream plugins; parity is against the GOG masters. tes3cmd is optional. (D348, T358)
 - Every overridden record starts from the last master's version and changes only translatable text; bytecode is never touched. A base-game record is overridden only by the Morrowind plugin. Byte-identical records stay until coverage is settled. (D200, D204, T212)
 - A live journal or info id never changes; journal titles live on the vanilla Name record in both expansion plugins. (D202)
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids under a second topic. (D45)
 - Layers: the four Spanish plugins are the core layer; a child layer declares one parent; a changed field takes the child's term scope. (T79)
 - Source filenames keep Spanish letters, NFC, up to 60 characters. (T94)
 - `align.py` publishes atomically and `ctx` reads one snapshot; rerun alignment after an interruption. It pairs topics by shape last and pairs a speaker-sex copy with its sibling's English. (T100, T167, T275)
-- The Morrowind.ini text is `Ini` records in `ini/Morrowind.json`, packed back by the build. (T138)
+- The Morrowind.ini text is `Ini` records in `layers/core/ini/Morrowind.json`, packed back by the build. (T138)
 - `glossary.py` indexes English forms by first word; form matching must keep that anchor valid. (T165)
 - Spellchecking asks `hunspell -l`, never `-a`, with canaries in every batch. (T166)
-- Voice tooling: `just voice-ui` makes and promotes clips per voice group (`voice/voices.json`, provenance in `voice/provenance.json`); "no speech" files count as done; candidate ids are UUIDv7; a group's voice is cloned from its own lines and each file records the voice; `just voice-stale` lists clips whose text moved, to run after any pass touching voiced records. (T169, T170, T171, T172, T193)
+- Voice tooling: `just voice-ui` makes and promotes clips per voice group (`layers/core/voice/voices.json`, provenance in `layers/core/voice/provenance.json`); "no speech" files count as done; candidate ids are UUIDv7; a group's voice is cloned from its own lines and each file records the voice; `just voice-stale` lists clips whose text moved, to run after any pass touching voiced records. (T169, T170, T171, T172, T193)
 - `rename_topic.py` writes the DELETED stub, refuses a live English id without `--force`, takes the master from the directory name, rewrites `topics.tsv` and the `links.tsv` rows (a stale accident row is deleted by hand), and handles case-only renames with `git mv`. (T207, T255, T301, T320, T357)
-- `linkmap/links.tsv` (`kind, id, dialogue, topic, word, note`) is the declared link manifest and the one list of link exceptions, edited by hand from `check` output, never cleared by a reseed. (T301, T344)
+- `layers/core/links.tsv` (`kind, id, dialogue, topic, word, note`) is the declared link manifest and the one list of link exceptions, edited by hand from `check` output, never cleared by a reseed. (T301, T344)
 - Batch round trip: a spoken line is governed by links.tsv (`links`, `links_new`, `unprotect`); other text keeps whole-word `protect`; `apply` checks with `linkmap.check_rewrites` and writes links.tsv. Each DialogueInfo item carries a `context` from `ctx.py`, journals in a sidecar. `just ctx` prints a line's links rows and glosses FactionRankDifference as player rank minus speaker rank. (T168, T325, T326, T327, T362)
 - `protect` matches topic ids as OpenMW's KeywordSearch does (start of text or after a separator, longest match wins); the old text is protected only for whole-word links. (T142)
 - `topic_collisions.py` models the engine match, takes every topic id, compares speaker_cell by prefix, and skips what links.tsv declares; `topic_graph.py` computes both views in one trie walk. Both are diagnostics. (T199, T201, T231, T322)
@@ -225,15 +225,15 @@ only". `just digest` fails when an entry has no cite here.
 - Nix pins the Rust CLIs; `nix develop` is the only setup step. (T211)
 - `variety.py` prefilters with a hashed candidate regex; any lexicon edit updates `LEXICON_CANDIDATE` and its hash, or the tests fail. "achís" is on the vosotros stop list. (D194, T197, T263, T272, T278)
 - `checks.py` aligns once, then runs each private recipe once. (T196)
-- `sentence_case.py` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `tables/case-exceptions.tsv`. (D333, T334)
+- `sentence_case.py` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`. (D333, T334)
 
 ## Checks
 
 - The runner keeps each command's log and exit code and enforces its threshold; a missing summary fails, and a later success does not erase an earlier failure. Spell, typecheck, variety hits and lint must be 0. (T87, T228)
 - Gates at 0: `lint` (names, prose, stale), `linkmap` and `linkmap-learnable`, `topics` (the committed pairing registry `topics.tsv`), `coverage` (every live field paired, `coverage-keep.tsv`), `dupes`, `cell-refs`, `cell-parity`, `cell-stubs`, `esm-reverts`, twins. `topic-graph`, `topic-collisions` and `links` are diagnostics. (T175, T177, T179, T223, T228, T241, T301, T323, T344, T354, T355)
-- `scripts/keeps.py` reads every TSV exception file; a stale row fails, except in `variety-keep.txt`. `ratchet.tsv` pins counts that cannot be zero yet, failing above or below; `just ratchet` writes them back. (T181, T182)
+- `tools/tree/keeps.py` reads every TSV exception file; a stale row fails, except in `variety-keep.txt`. `ratchet.tsv` pins counts that cannot be zero yet, failing above or below; `just ratchet` writes them back. (T181, T182)
 - The pre-commit hook runs `checks.py --staged` when a checked path is staged, reading paths unquoted; structural checks are skipped only when the staged JSON cannot affect them; a docs-only commit exits; `SKIP_CHECKS=1` bypasses. (T182, T198, T256)
-- `checks.py#basis` hashes `linkmap/`, so a links.tsv edit stales a receipt. (T324)
+- `tools/checks/runner.py#basis` hashes `layers/core/links.tsv`, so a links.tsv edit stales a receipt. (T324)
 - `just digest` fails when an entry of DECISIONS.md or TOOLING.md has no cite of its prefix here, or a cite names no entry; the hook runs it whenever a log or this file is staged. (T368)
 - Spelling: run `just spell-batch` before applying; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives only while used, with a reason that describes its hits. `just spell` splits at a literal `\n`. (D105, T106, D107, D331, T332)
 - `coverage` reads a missing record as untranslated; it gates every live field of either language. (T177, D178, D202)
@@ -244,10 +244,10 @@ only". `just digest` fails when an entry has no cite here.
 ## Release
 
 - `just release` ships loose files, no BSA and no `openmw.cfg`: `pegar-en-openmw.cfg` (a marked block with `data=`, the `content=` lines and the `fallback=` lines) and `LEEME.txt`, which names OpenMW 0.51 as the minimum. Players paste the block at the end of their openmw.cfg; no `config=` chaining. (T137, T366, T367)
-- `scripts/fallback.py` writes `fallback=` lines for the ini text keys only; a missing key fails the build. (T137)
+- `tools/build/fallback.py` writes `fallback=` lines for the ini text keys only; a missing key fails the build. (T137)
 - The version lives in the root `VERSION` file; a release starts with a bump and writes `release/tes3-es-<version>.zip`. (T367)
-- `out/tes3-es.bsa` (`just bsa`, tracked asset overrides) is only for the custom engine. (T210, T367)
-- The release ships `data/l10n`. The upstream art in `data/` stays, credited, in 0.0.1 and is replaced after it. (D147, D348)
+- `out/core/tes3-es.bsa` (`just bsa`, tracked asset overrides) is only for the custom engine. (T210, T367)
+- The release ships `layers/core/assets/l10n`. The upstream art in `layers/core/assets/` stays, credited, in 0.0.1 and is replaced after it. (D147, D348)
 
 ## History only
 

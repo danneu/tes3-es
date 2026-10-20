@@ -69,7 +69,7 @@ Only the dialogue kinds the engine draws in the dialogue window are walked
 is only ever a subtitle message box, TOOLING 238), and only lines that have
 both an English and a Spanish text.
 
-Output (TSV, --out, default tmp/topic-graph.tsv):
+Output (TSV, --out, default topic-graph.tsv in the layer's tmp folder):
     kind, topic_en, topic_es, type, id, dialogue_type, speaker, en, es
 `kind` is "missing" or "stray"; for a missing row `topic_es` names the
 Spanish id(s) that carry that English topic (empty when the pairing found

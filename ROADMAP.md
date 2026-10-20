@@ -12,7 +12,7 @@ Background and findings: `scratch/archive/20260903-project-status.md`.
 
 Mechanical, no style judgment. Shrinks noise for every later pass.
 
-- [x] `just spell`: hunspell es_ES over every text field in `src/`, with an
+- [x] `just spell`: hunspell es_ES over every text field in `layers/core/plugins/`, with an
       allowlist seeded from the English masters (`spell-allow.txt`)
 - [x] Triage the report (3598 words): 1105 fixes, 1877 allowed, 389
       untranslated English (left for pass 2), 220 noise
@@ -103,7 +103,7 @@ superseded). Sizing in `scratch/archive/20260903-case-inventory.md`.
 
 - [x] Build the proper-noun table (people, places, gods, factions,
       artifacts that keep their capital) and the phrase exception list
-      (now `tables/proper-nouns.tsv` and `tables/case-exceptions.tsv`,
+      (now `layers/core/tables/proper-nouns.tsv` and `layers/core/tables/case-exceptions.tsv`,
       sizing in `scratch/archive/20260904-case-dryrun.md`)
 - [x] Convert every name field and `glossary.tsv` from Title Case to
       sentence case ("Zapato común", "Espada de hierro"); commit as one
@@ -270,7 +270,7 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       the quoted blessing and incantation in The Real Barenziah 1 and 4
       (7 volumes changed under the written convention, 8 already
       conformed; Barenziah 4 raised, Barenziah 1 already was; DECISIONS 158)
-- [x] Each change recorded in `terms/` with decision references; `just lint` clean after
+- [x] Each change recorded in `layers/core/terms/` with decision references; `just lint` clean after
       (13 terms added for the hand-applied and skipped names, entries 153 and 158
       included; 7 common-word names recorded in the entry, 5 frozen behind
       their `.legacy` terms; DECISIONS 159)
@@ -293,6 +293,6 @@ Names where 1:1 is flat and a bolder rendering fits the world.
       design: `scratch/20261015-player-sex-split-design.md`; it waits on
       the owner's in-game smoke test, `scratch/20261016-smoke/STEPS.md`
       (TODO.md "Owner").
-- [ ] After 0.0.1, replace the upstream art in `data/` (the book maps in
-      `data/Bookart/`, the menu and journal textures in `data/Textures/`)
+- [ ] After 0.0.1, replace the upstream art in `layers/core/assets/` (the book maps in
+      `layers/core/assets/Bookart/`, the menu and journal textures in `layers/core/assets/Textures/`)
       with the project's own (DECISIONS 348(6)).
