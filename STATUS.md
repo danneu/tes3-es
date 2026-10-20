@@ -10,7 +10,9 @@ same commit as the work. Plain ASCII except Spanish text.
 
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
 (`layers/core/assets/l10n`, DECISIONS 145, 147, 148; TOOLING 146).
-Release 0.0.1 is built (`tes3-es-0.0.1.zip`), a private build for testers.
+Release 0.0.2 is built (`tes3-es-0.0.2.zip`), a private build for testers.
+It renames the plugins to `Morrowind (es).esp` and so on (TOOLING 370);
+0.0.1 is not reused.
 
 Settled on 2026-10-20: the targeted review of the never-reviewed text
 (DECISIONS 359) and its follow-ups (DECISIONS 364); stage directions stay
@@ -20,7 +22,7 @@ directions (DECISIONS 360, amends DECISIONS 194(1)); "ratón" for the mouse
 "¡Ja!" (DECISIONS 365); the paste-block install (TOOLING 366); the
 per-layer version and the loose-file release (TOOLING 367, its version part
 now in `layer.toml`); DIGEST.md and its gate (TOOLING 368); the layer-first
-layout (TOOLING 369).
+layout (TOOLING 369); the "<master> (es)" plugin names (TOOLING 370).
 
 Open: everything blocked or deferred is in "Open owner calls"; read it
 first.
@@ -48,6 +50,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A269 | Plugin rename (owner 2026-10-20): the Spanish plugins become `Morrowind (es).esp`, `Tribunal (es).esp` and `Bloodmoon (es).esp`, the layer version 0.0.2 (c7e95d60); TOOLING 370 and its DIGEST line (886cf410). Built .esp files and BSA byte-identical; the release changes only names and version. | 0 | 0 | 0 | 0 | this commit |
 | A268 | One list of blocked or deferred work (owner 2026-10-20): "Deferred items", the open owner calls, "Open for the orchestrator", ROADMAP Deferred and TODO "Owner" merge under "Open owner calls", each item with its entry and who unblocks it. TODO and ROADMAP shrink to pointers in the next two commits. | 0 | 0 | 0 | 0 | this commit |
 | A267 | Docs trim (owner 2026-10-20): README becomes the front page (cc4e95ea); AGENTS (c2340bec), GUIDELINES (296f57cd), ROADMAP (70875a15), TODO (288f8164) and this file (86ec2e35) tightened. Dropped facts point to the code, the entries or git history. Follow-ups: README's "Workflow" heading and release gates (940a8a72); ROADMAP's Tribunal cite (a1e18297). Review fixes: README's rule-over-exceptions preference (6dd3f142); GUIDELINES' gendered forms in the term store (850a25cb); AGENTS' ctx line-type qualifier (2511ae77); TODO's preamble (21d54a78); ROADMAP's DECISIONS sub-ranges (87afd19a); in this commit, full log prefixes in Current position, sermon 8 closed by DECISIONS 337 (788bf0c3); the apply_run.sh retirement item, dropped there by mistake, restored in the next commit. | 0 | 0 | 0 | 0 | 86ec2e35 |
 | A266 | Layout C8: the `just doc-paths` gate; the plan is closed (TOOLING 369). | 0 | 0 | 0 | 0 | c463a3f0 |
@@ -153,7 +156,8 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **In-game install test of the 0.0.1 zip** (TOOLING 366, 367; owner).
+- **In-game install test of the 0.0.2 zip** (TOOLING 366, 367, 370; owner).
+  0.0.2 replaces 0.0.1, whose plugin names are retired; test 0.0.2.
   Follow LEEME.txt on a real OpenMW install. The paste-block install was
   checked against references/openmw only.
 - **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
@@ -169,9 +173,11 @@ earlier owner call go to the owner.
   - Step 0, the female-form smoke test, only the owner can run in game:
     follow `docs/evidence/243/20261016-smoke/STEPS.md`. A throwaway test
     plugin gives Ra'Virr in Balmora one greeting for a female player. Its
-    three links show whether OpenMW reads `Espanol - Morrowind.top`, maps
+    three links show whether OpenMW reads `Morrowind (es).top`, maps
     `@forastera#` to the topic `forastero`, and handles an accented row.
-    Nothing in `layers/core/plugins/` or the build changes.
+    Nothing in `layers/core/plugins/` or the build changes. The smoke
+    files predate TOOLING 370: copy its `Espanol - Morrowind.top` as
+    `Morrowind (es).top` and use the new names on the `content=` lines.
   - After it, the design's four questions, each with a recommendation:
     1. Lost links: `@word#` with a `.top` file (recommended) or a silent
        AddTopic. The first supersedes 243(2) with a new entry.
@@ -183,7 +189,7 @@ earlier owner call go to the owner.
        a substitution table (recommended), or a copy generated at build
        time.
 - **Licence and redistribution note** (no entry yet; owner). Settle a
-  licence and write a redistribution note before any public release; 0.0.1
+  licence and write a redistribution note before any public release; 0.0.2
   is private, for testers. It must cover the upstream Spanish plugins that
   `layers/core/plugins/` derives from (DECISIONS 348(5)), the upstream art
   in `layers/core/assets/Bookart` and `layers/core/assets/Textures`, the
@@ -274,8 +280,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Rename the plugins** to "{orig} (es)" with their .cel/.top/.mrk
-  companions (no entry yet; owner-approved; before the public release).
 - **The PfP pilot layer plan** (no entry yet).
 - **Snow wolf**: "lobo de las nieves" or "lobo de la nieve" (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
@@ -298,7 +302,8 @@ earlier owner call go to the owner.
   (DECISIONS 359), stage directions (360), sMouse (361), the Witchhunter
   class (363), the shield and DetectAnimal descriptions (364), sTypeAbility,
   sEffectFeather, sEffectLock and the "¡Ha!" twins (365); and the install
-  method, release version, digest and layout calls (TOOLING 366-369).
+  method, release version, digest and layout calls (TOOLING 366-369); the
+  plugin names, "<master> (es)" (TOOLING 370).
 - 36 Lessons address, left from the meaning review (DECISIONS 336): closed
   by DECISIONS 337. Sermon 8's Nerevar keeps vos to Ayem, a mortal to a
   goddess, as DECISIONS 158(1) gives; sermon 30's City-Face keeps tú to
