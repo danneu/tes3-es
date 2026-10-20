@@ -125,6 +125,28 @@ class TermsCheckerTest(unittest.TestCase):
             with self.subTest(english=english):
                 self.assertEqual(self.report([self.row(english, "incorrecto")]).findings, [])
 
+    def test_a_name_never_writes_d_for_de(self) -> None:
+        # DECISIONS 25 and 225: a long name drops a preposition or article,
+        # never elides "de" to "d". Prose and a proper name's "d'" are free.
+        self.collection("core", [])
+        for spanish, field, issues in (
+                ("Llave d esclavo de Addamasartus", "name", 1),
+                ("Bastón d acero d juicio divino", "name", 1),
+                ("Puertas d hierro", "rank_names[0]", 1),
+                ("Llave esclavo de Addamasartus", "name", 0),
+                ("Espada d'Arcy", "name", 0),
+                ("Espada de d’Arcy", "name", 0),
+                ("Grado D", "name", 0),
+                ("Daga dwemer", "name", 0),
+                ("la letra d sola", "text", 0)):
+            with self.subTest(spanish=spanish, field=field):
+                row = self.row("Slave Key", spanish, kind="MiscItem", field=field)
+                report = self.report([row])
+                self.assertEqual(report.count("divergence", "shape"), issues)
+                self.assertEqual(report.count("divergence", "forward"), 0)
+                self.assertEqual([hit.term_id for hit in report.findings],
+                                 [glossary.ELIDED_DE_ID] * issues)
+
     def test_enabled_alias_enforces_the_same_definition(self) -> None:
         helmet = term("helmet", "Helm", "Casco")
         helmet["english"]["aliases"] = ["Helmet"]

@@ -36,6 +36,11 @@ from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
 NAME_LIMIT = 31
+# A lone "d" standing for "de" in a name: the 31-character rule shortens a
+# name by dropping a preposition or article, never by eliding "de"
+# (DECISIONS 25, 225). An apostrophe on either side is a proper name's "d'".
+ELIDED_DE = re.compile(r"(?<![\w'’])d(?![\w'’])")
+ELIDED_DE_ID = "name-shape.elided-de"
 UNESCAPE = re.compile(r"\\[nrt]")
 ExceptionKey = tuple[str, str, str, str, str, str, str]
 # A sense rule: (defining layer, term id, rule kind, pattern or "").
@@ -371,6 +376,15 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
                         emit(row, term, "reverse", reservation["spanish_forms"][0],
                              reservation["required_english_forms"][0],
                              reservation["required_english_forms"], ambiguous)
+    for row in rows:
+        if is_name(row["field"]) and ELIDED_DE.search(unescape(row["es"])):
+            # A shape rule, not a term: its own direction keeps it out of the
+            # term divergences `fix` rewrites, while `runner.py#metrics`
+            # still counts it among the name issues.
+            report.findings.append(Diagnostic(
+                "divergence", "shape", ELIDED_DE_ID, "d", "de", row, "",
+                'A name shortened past 31 characters drops a preposition or '
+                'article; it never writes "d" for "de".', [25, 225]))
     report.used_exceptions = len(used)
     report.stale_exceptions = [allowed[key] for key in sorted(allowed.keys() - used)]
     report.stale_rules = [rules[key] for key in sorted(rules.keys() - used_rules)]
@@ -408,6 +422,8 @@ def check(aligned: str, explain: bool = False,
           f"{report.rule_allowances} allowed by sense rules, "
           f"{report.stale()} stale, "
           f"{report.count('non-enforcement')} non-enforcement", file=sys.stderr)
+    print(f'check: {report.count("divergence", "shape")} names with "d" for "de"',
+          file=sys.stderr)
     return report
 
 

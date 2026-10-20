@@ -51,6 +51,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A276 | Names with "d" for "de" (DECISIONS 25, 225): 15 item, key and door names drop a preposition or article the way their siblings do, or regain the full "de" where it fits ("Anillo de saber rojo sanguíneo"); `just lint` now counts a lone "d" in a name field as a name issue (`tools/terms/glossary.py#ELIDED_DE`), and the case-exceptions row follows the Ministry cell key. | 15 | 15 | 0 | 0 | this commit |
 | A275 | Version 0.0.3 (owner 2026-10-20): the build with the project font gets its own number, as TOOLING 367 asks; the owner's installed 0.0.2 lacks the font. DIGEST's gate list names `glyphs`. | 0 | 0 | 0 | 0 | this commit |
 | A274 | The project font (owner 2026-10-20): `tools/build/font.py` derives TES3ES Cards from OpenMW's MysticCards with "ª" and "º"; the release ships it in `Fonts/` with its OFL licence and ends the paste block with `fallback=Fonts_Font_0,TES3ES_Cards`; LEEME explains it; `glyphs` joins the check set (TOOLING 374). | 0 | 0 | 0 | 0 | this commit |
 | A273 | Snow-wolf term row (owner 2026-10-20): the editor test Npcs BM_snowarmortest and BM_snowarmortest_2 become "Prueba: oso de las nieves" and "Prueba: lobo de las nieves" (31-character limit), their two spell-skip rows are removed, and term snow-wolf.creature joins the store (DECISIONS 372, 373). | 2 | 2 | 0 | 0 | this commit |
