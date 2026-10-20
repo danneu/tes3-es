@@ -50,6 +50,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A271 | Snow wolf (owner 2026-10-20): the topic "lobos de la nieve" becomes "lobos de las nieves" (rename_topic: topics.tsv, 7 links.tsv rows) and 12 Bloodmoon lines take "de las nieves", matching the creature, the armor and "oso de las nieves" (DECISIONS 372). No keep record, no clip touched. | 0 | 0 | 0 | 0 | this commit |
 | A270 | Upstream art (owner 2026-10-20): it ships, credited, and replacing it is a far-future goal tied to no version (DECISIONS 371, amends 348(6)). The DIGEST line, this list's art item and README's status line follow; README also drops the plugin rename from the public-release gates, since TOOLING 370 did it. | 0 | 0 | 0 | 0 | this commit |
 | A269 | Plugin rename (owner 2026-10-20): the Spanish plugins become `Morrowind (es).esp`, `Tribunal (es).esp` and `Bloodmoon (es).esp`, the layer version 0.0.2 (c7e95d60); TOOLING 370 and its DIGEST line (886cf410). Built .esp files and BSA byte-identical; the release changes only names and version. | 0 | 0 | 0 | 0 | this commit |
 | A268 | One list of blocked or deferred work (owner 2026-10-20): "Deferred items", the open owner calls, "Open for the orchestrator", ROADMAP Deferred and TODO "Owner" merge under "Open owner calls", each item with its entry and who unblocks it. TODO and ROADMAP shrink to pointers in the next two commits. | 0 | 0 | 0 | 0 | this commit |
@@ -282,7 +283,6 @@ earlier owner call go to the owner.
 ### Open for the orchestrator
 
 - **The PfP pilot layer plan** (no entry yet).
-- **Snow wolf**: "lobo de las nieves" or "lobo de la nieve" (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;
   `docs/plans/impl/261020-0900-layer-first-layout.md`).
@@ -299,6 +299,8 @@ earlier owner call go to the owner.
 
 ### Resolved
 
+- 2026-10-20, the snow wolf: "lobo(s) de las nieves" everywhere, the
+  topic renamed (DECISIONS 372).
 - 2026-10-20, the calls left by the targeted review: its disputes
   (DECISIONS 359), stage directions (360), sMouse (361), the Witchhunter
   class (363), the shield and DetectAnimal descriptions (364), sTypeAbility,
