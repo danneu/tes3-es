@@ -2233,3 +2233,52 @@ Consequences: commit 20bfd80f, STATUS A237. tests/test_ctx_filters.py
 pins the printed line; 607 tests. Batch items built before the fix carry
 the old gloss in `context.filters`. This matters only to batches
 extracted before 2026-10-20.
+
+## 366. Players paste the release's cfg lines; the folder is a data directory (2026-10-20)
+
+Amends 137.
+
+Context: entry 137 shipped `release/tes3-es/openmw.cfg` and had players
+chain it with one line, `config="/ruta/a/tes3-es"`. The 0.0.1 release
+check found the cost. OpenMW makes the last config directory in the chain
+the user config directory
+(`components/files/configurationmanager.cpp#ConfigurationManager::getUserConfigPath`
+returns `mActiveConfigPaths.back()`; references/openmw commit
+f4bec41444214a7903bebd178389ca22ca13f646). So settings.cfg, input_v3.xml
+(keybindings), the launcher's saved state, Lua storage and the logs would
+all be written into our folder. Replacing the folder on upgrade would
+delete them.
+
+Decision (owner 2026-10-20): `just release` ships no file named
+`openmw.cfg`. It ships `pegar-en-openmw.cfg`, a block between the marker
+comments `# --- tes3-es: inicio ---` and `# --- tes3-es: fin ---`: `data=`
+with a placeholder path, the three `content=` lines in load order, and the
+`fallback=` lines from `scripts/fallback.py`. It also ships `LEEME.txt`,
+kept in `dist/LEEME.txt`: what the release is, the steps (unzip, open
+openmw.cfg, paste at the end, set the full path in `data=`, keep the
+`content=` order after the masters), the language option for the l10n
+strings, upgrade and uninstall. Pasting at the end puts the block after
+the game's `data=` and master `content=` lines. It also overrides any
+English `fallback=` line already in the file: `Fallback::validate`
+(`components/fallback/validate.cpp`) writes each token into the map in
+order, so a repeated key keeps the last value. The release folder is now a
+plain data directory, so `data="."` became an absolute placeholder; a
+relative path would resolve against the player's own config directory.
+
+Rejected: (1) Keeping `config=` and telling players to move their settings.
+It loses their data on every upgrade unless they remember. (2) `replace=`
+or a `user-data=` line in the shipped cfg. Both change where OpenMW keeps
+the player's files, which is not a translation's business. (3) Shipping a
+complete openmw.cfg to copy over the player's own. It clobbers their other
+data dirs and mods.
+
+Consequences: installing takes a paste and a path edit instead of one
+line, and the `fallback=` text now lives in the player's own openmw.cfg.
+Replacing the folder therefore updates the plugins and assets but not that
+text; when `pegar-en-openmw.cfg` changes, the player must replace the
+pasted block (LEEME says so). Nothing in the folder is written by OpenMW,
+so an upgrade is safe. README "OpenMW setup" Players rewritten; the
+development setup already used plain `data=` lines and is unchanged. The
+STATUS locale note no longer assumes a chained folder. LEEME names OpenMW 0.51, the version
+references/openmw holds, as the minimum. Still not verified on a real
+OpenMW install.
