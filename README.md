@@ -70,7 +70,11 @@ mark counts as done in the progress bar.
                          (tools/tree/split.py splits a tes3conv JSON dump into
                          src/ and joins it back)
     tests/               the unit tests: python3 -m unittest discover -s tests
-    terms/<layer>/      versioned JSON terminology collections and source inputs
+    layers/<id>/layer.toml  each layer's only declaration: parent, version,
+                         release name, English masters, plugins (directory and
+                         master) in load order; tools/layout.py reads it and
+                         owns every path of the tree
+    terms/<layer>/      versioned JSON terminology collections
     terms/legacy/       frozen migration inputs, not editable terminology
     justfile             the workflow
 
@@ -99,9 +103,11 @@ is free-form text for people, not something the scripts read. Notes live only in
 `experimental-features = nix-command flakes` to `nix.conf` (or pass
 `--extra-experimental-features 'nix-command flakes'`).
 
-The release version lives in the root file `VERSION`. Bump it before
-`just release`; the recipe stamps it into the folder's `LEEME.txt`, its
-`pegar-en-openmw.cfg` comment and the zip name.
+The release version is the `version` of the layer's `layer.toml`
+(`layers/core/layer.toml` for the core translation). Bump it before
+`just release`; the recipe writes it to the folder's `VERSION` file and
+stamps it into its `LEEME.txt`, its `pegar-en-openmw.cfg` comment and the
+zip name.
 
 With direnv installed, copy `use flake` from `.envrc.example` into the local
 ignored `.envrc`, keep any private environment variables there, then run
@@ -200,8 +206,11 @@ filter signature instead (`tools/tree/align.py` documents the fallback), and wha
 stays unmatched goes to `tmp/aligned.candidates.tsv`, which `ctx` offers as
 candidates. The table also carries `layer` (the plugin copy's owner), `scope`
 (the field's terminology scope) and `en_sources` / `es_sources`, and keeps
-conflicting Spanish copies as separate rows; `--terms <dir>` and `--layers
-<manifest.json>` serve a mixed corpus (TOOLING 79, 100).
+conflicting Spanish copies as separate rows. `--layer <id>` aligns a layer
+with its ancestry for a mixed corpus (TOOLING 79, 100); every layer, its
+parent, its English masters and its plugins (each with the master it
+translates) are declared in `layers/<id>/layer.toml`, which only
+`tools/layout.py` reads.
 
 `coverage` gates the other side of the table. `aligned.tsv` only ever holds
 pairs, so a live English field the Spanish never translates and a live Spanish

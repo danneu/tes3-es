@@ -8,7 +8,8 @@ import json
 import sys
 from typing import Any
 
-from tools.terms.term_store import REPO, Store
+from tools.layout import Tree
+from tools.terms.term_store import Store
 
 
 def human(results: list[dict[str, Any]]) -> str:
@@ -38,21 +39,24 @@ def human(results: list[dict[str, Any]]) -> str:
     return "\n\n".join("\n".join(render(result)) for result in results)
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, layout: Tree | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="?")
-    parser.add_argument("--layer", default="core")
-    parser.add_argument("--terms", default=str(REPO / "terms"))
-    parser.add_argument("--decisions", default=str(REPO / "DECISIONS.md"))
+    parser.add_argument("--layer", help="layer to resolve (default: the root layer)")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--index", action="store_true", help="print generated Markdown decision index")
+    parser.add_argument("--write-index", action="store_true",
+                        help="write the decision index where the layout places it")
     args = parser.parse_args(argv)
-    if not args.index and args.query is None:
-        parser.error("supply a term query or --index")
+    if not (args.index or args.write_index) and args.query is None:
+        parser.error("supply a term query, --index or --write-index")
     try:
-        store = Store.load(args.terms, decisions_path=args.decisions)
+        store = Store.load(layout)
         if args.index:
             print(store.decision_index(), end="")
+            return 0
+        if args.write_index:
+            store.term_index_path.write_text(store.decision_index(), encoding="utf-8")
             return 0
         ambiguities = store.ambiguities(args.layer)
         results = []
@@ -75,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
         elif results:
             print(human(results))
         else:
-            print(f"No term matches {args.query!r} in {args.layer}.")
+            print(f"No term matches {args.query!r} in {args.layer or store.root_layer}.")
         return 0 if results else 1
     except (ValueError, OSError) as exc:
         print(f"term: {exc}", file=sys.stderr)

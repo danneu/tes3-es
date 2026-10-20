@@ -8,6 +8,7 @@ import tempfile
 from typing import Any
 import unittest
 
+from tools import layout
 from tools.tree.aligned import AlignedRow
 from tools.terms import glossary
 from tools.terms.term_store import Collection, ExceptionRule, Store, Term
@@ -32,23 +33,27 @@ class TermsCheckerTest(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
-        self.terms = self.root / "terms"
         self.tsv = self.root / "aligned.tsv"
+        # Each layer is declared by its first collection: one master named
+        # after it and one plugin directory translating that master.
         self.sources: dict[str, Path] = {}
-        for layer in ("core", "mod", "sibling"):
-            path = self.root / layer
-            path.mkdir()
-            self.sources[layer] = path
         self.documents: dict[str, Collection] = {}
 
+    def tree(self) -> layout.Tree:
+        return layout.Tree(self.root)
+
     def collection(self, layer: str, terms: list[Term], parent: str | None = None) -> None:
-        document: Collection = {
-            "version": 1, "id": layer, "parent": parent,
-            "en": [str(self.root / (layer + "-en.json"))],
-            "es": [str(self.sources[layer])], "terms": terms, "legacy_notes": [],
-        }
+        if layer not in self.sources:
+            layout.write_layer(self.root, layer, parent, [layer], [(f"{layer}-es", layer)])
+            self.sources[layer] = self.tree().plugin_dirs(layer)[0]
+            self.sources[layer].mkdir(parents=True)
+            decisions = self.tree().doc("decisions")
+            if not decisions.exists():
+                decisions.write_text("# Decisions\n\n## 18. A fixture decision\n",
+                                     encoding="utf-8")
+        document: Collection = {"version": 1, "terms": terms, "legacy_notes": []}
         self.documents[layer] = document
-        path = self.terms / layer / "collection.json"
+        path = self.tree().place(layer, "terms")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(document), encoding="utf-8")
 
@@ -60,12 +65,12 @@ class TermsCheckerTest(unittest.TestCase):
             "type": kind, "id": identifier, "field": field,
             "en": english, "es": spanish, "match": "id", "topic": topic if kind == "DialogueInfo" else "",
             "layer": layer, "scope": scope or layer,
-            "en_sources": [str(self.root / (layer + "-en.json"))],
+            "en_sources": [str(self.tree().english(layer))],
             "es_sources": [str(source or self.sources[layer] / "records.json")],
         }
 
     def report(self, rows: list[AlignedRow]) -> glossary.CheckReport:
-        return glossary.analyze(Store.load(self.terms), rows)
+        return glossary.analyze(Store.load(self.tree()), rows)
 
     def table(self, rows: list[AlignedRow]) -> None:
         keys = list(AlignedRow.__annotations__)
@@ -83,8 +88,9 @@ class TermsCheckerTest(unittest.TestCase):
         return path
 
     def fix(self, *, dry: bool = False, protected: list[Path] | None = None) -> None:
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            glossary.fix(str(self.terms), str(self.tsv), [str(path) for path in self.sources.values()],
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), \
+                layout.override(self.tree()):
+            glossary.fix(str(self.tsv), [str(path) for path in self.sources.values()],
                          dry=dry, protected_paths=protected or [])
 
     def test_whole_words_case_accents_and_escaped_whitespace(self) -> None:
@@ -209,9 +215,8 @@ class TermsCheckerTest(unittest.TestCase):
         self.table([self.row(spanish="Anillo")])
         errors = io.StringIO()
         with contextlib.redirect_stdout(io.StringIO()), \
-                contextlib.redirect_stderr(errors):
-            code = glossary.main(["glossary.py", "check", str(self.terms),
-                                  str(self.tsv)])
+                contextlib.redirect_stderr(errors), layout.override(self.tree()):
+            code = glossary.main(["glossary.py", "check", str(self.tsv)])
         self.assertEqual(code, 1)
         self.assertIn("lint: stale", errors.getvalue())
         self.assertIn('"id": "gone"', errors.getvalue())
@@ -271,8 +276,9 @@ class TermsCheckerTest(unittest.TestCase):
         # it excused no finding, so it is still stale.
         self.table([self.row("ring the bell", "Anillo"), self.row("Ring", "Anillo")])
         errors = io.StringIO()
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errors):
-            code = glossary.main(["glossary.py", "check", str(self.terms), str(self.tsv)])
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(errors), \
+                layout.override(self.tree()):
+            code = glossary.main(["glossary.py", "check", str(self.tsv)])
         self.assertEqual(code, 1)
         self.assertEqual(errors.getvalue().count("lint: stale"), 2)
         self.assertIn('"rule": "excluded_english"', errors.getvalue())
@@ -315,7 +321,7 @@ class TermsCheckerTest(unittest.TestCase):
             ring["matching"].update(matching)  # type: ignore[typeddict-item]
             self.collection("core", [ring])
             with self.subTest(matching=matching), self.assertRaisesRegex(ValueError, message):
-                Store.load(self.terms)
+                Store.load(self.tree())
 
     def test_missing_or_forged_provenance_fails_closed(self) -> None:
         self.collection("core", [term()])
@@ -331,7 +337,7 @@ class TermsCheckerTest(unittest.TestCase):
         core_without_provenance["en_sources"] = []
         invalid.append(core_without_provenance)
         wrong_english = self.row(layer="mod")
-        wrong_english["en_sources"] = [str(self.root / "sibling-en.json")]
+        wrong_english["en_sources"] = [str(self.tree().english("sibling"))]
         invalid.append(wrong_english)
         for row in invalid:
             with self.subTest(row=row), self.assertRaises(ValueError):
@@ -345,15 +351,16 @@ class TermsCheckerTest(unittest.TestCase):
                                    "field": field_name, "topic": "", "reason": "Not a valid allowance."}]
             self.collection("core", [ring])
             with self.subTest(field=field_name), self.assertRaisesRegex(ValueError, "names"):
-                Store.load(self.terms)
+                Store.load(self.tree())
 
     def test_machine_report_contains_exact_identity_and_explanation(self) -> None:
         self.collection("core", [term()])
         row = self.row()
         self.table([row])
         output = io.StringIO()
-        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
-            glossary.check(str(self.terms), str(self.tsv), machine=True)
+        with contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()), \
+                layout.override(self.tree()):
+            glossary.check(str(self.tsv), machine=True)
         finding = json.loads(output.getvalue())["findings"][0]
         self.assertEqual(finding["row"], row)
         self.assertEqual(finding["term_id"], "ring")
@@ -396,14 +403,14 @@ class TermsCheckerTest(unittest.TestCase):
         child = term(spanish="Sortija")
         child["override"] = {"reason": "A local choice.", "decision_refs": [18]}
         self.collection("mod", [child], "core")
-        store = Store.load(self.terms)
+        store = Store.load(self.tree())
         self.assertEqual(store.lookup("Ring", "mod")[0].definition["spanish"]["preferred"], "Sortija")
         row = self.row(kind="Clothing", field="name", layer="mod")
         self.assertEqual(glossary.analyze(store, [row]).findings[0].expected, "Sortija")
         child["spanish"]["preferred"] = "Aro"
         child["matching"]["forward_spanish_forms"] = ["Aro"]
         self.collection("mod", [child], "core")
-        changed = Store.load(self.terms)
+        changed = Store.load(self.tree())
         self.assertEqual(changed.lookup("Ring", "mod")[0].definition["spanish"]["preferred"], "Aro")
         self.assertEqual(changed.lookup("Ring")[0].definition["spanish"]["preferred"], "Anillo")
         self.assertEqual(glossary.analyze(changed, [row]).findings[0].expected, "Aro")

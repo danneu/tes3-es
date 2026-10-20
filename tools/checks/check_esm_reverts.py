@@ -33,8 +33,10 @@ What is compared:
              that is not a Female copy; a Journal index a script writes
              that no journal defines.
 
-Usage: python3 -m tools.checks.check_esm_reverts [--json] [--en DIR] [--keep FILE] [src-layer ...]
---json prints {"reverts": N, "drift": M, "stale": K}. Exit status 1 if any
+Usage: python3 -m tools.checks.check_esm_reverts [--json] [--layer ID] [--keep FILE] [plugin-dir ...]
+The layer (default: the root layer, tools/layout.py) names the English
+masters, their dumps, the plugin directories (its ancestry's, in load order),
+the topic registry and the keep file. --json prints {"reverts": N, "drift": M, "stale": K}. Exit status 1 if any
 finding is left or any keep row is stale.
 """
 from __future__ import annotations
@@ -49,14 +51,6 @@ import sys
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
-EN_DIR = "tmp/en"
-MASTERS: list[str] = ["Morrowind", "Tribunal", "Bloodmoon"]
-DEFAULT_ROOTS: list[str] = [
-    "src/Espanol - Morrowind",
-    "src/Espanol - Tribunal",
-    "src/Espanol - Bloodmoon",
-]
-KEEP = "esm-drift-keep.tsv"
 KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
 
 Record = dict[str, Any]
@@ -661,10 +655,11 @@ def header_masters(recs: list[Record]) -> list[str]:
     return []
 
 
-def load_masters(en_dir: str) -> list[Layer]:
+def load_masters(dumps: list[tuple[str, str]]) -> list[Layer]:
+    """The English masters in load order, from (master, dump path) pairs."""
     out: list[Layer] = []
-    for m in MASTERS:
-        recs = load(os.path.join(en_dir, m + ".json"))
+    for m, path in dumps:
+        recs = load(path)
         out.append(Layer(m + ".esm", header_masters(recs), [r for r in recs if r.get("type") not in ("Header", "TES3")]))
     return out
 
@@ -684,13 +679,14 @@ def load_plugin(root: str) -> Layer:
     return Layer(os.path.basename(os.path.normpath(root)) + ".esp", masters, recs, paths)
 
 
-def refit_pairs(en_dir: str, plugins: list[Layer], roots: list[str]) -> dict[int, tuple[str, str, str]]:
-    from tools.tree import align  # noqa: E402  (tools/)
+def refit_pairs(dumps: list[tuple[str, str]], plugins: list[Layer], roots: list[str],
+                registry: str) -> dict[int, tuple[str, str, str]]:
     from tools.checks import cell_parity  # noqa: E402
+    from tools.layout import tree  # noqa: E402
     from tools.links import topics  # noqa: E402
-    masters = {m + ".json": cell_parity.load_json(os.path.join(en_dir, m + ".json")) for m in MASTERS}
+    masters = {m + ".json": cell_parity.load_json(path) for m, path in dumps}
     corpus: dict[str, list[Record]] = {}
-    file_master: dict[str, str] = {}
+    file_master: dict[str, str] = {m + ".json": m for m, _path in dumps}
     for layer, root in zip(plugins, roots):
         by_path: dict[str, list[Record]] = collections.defaultdict(list)
         for path, rec in zip(layer.paths, layer.records):
@@ -698,15 +694,15 @@ def refit_pairs(en_dir: str, plugins: list[Layer], roots: list[str]) -> dict[int
         # refit_keys keys on id(record), so it must see these very objects
         for path, recs in by_path.items():
             corpus[path] = recs
-            file_master[path] = align.master_of_dir(root)
-    return cell_parity.refit_keys(masters, corpus, topics.read_registry(topics.DEF_REGISTRY), file_master)
+            file_master[path] = tree().plugin_master(root)
+    return cell_parity.refit_keys(masters, corpus, topics.read_registry(registry), file_master)
 
 
-def registry_map(path: str | None = None) -> dict[str, set[str]]:
+def registry_map(path: str) -> dict[str, set[str]]:
     """Spanish topic id -> the English topic ids topics.tsv pairs it with (folded)."""
     from tools.links import topics  # noqa: E402
     out: dict[str, set[str]] = collections.defaultdict(set)
-    for row in topics.read_registry(path or topics.DEF_REGISTRY).rows:
+    for row in topics.read_registry(path).rows:
         if row.topic_es and row.topic_en:
             out[row.topic_es.lower()].add(row.topic_en.lower())
     return out
@@ -720,17 +716,26 @@ def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str
 
 
 def main(argv: list[str]) -> int:
+    from tools.layout import tree  # noqa: E402
     from tools.tree import keeps  # noqa: E402
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--json", action="store_true", help='print {"reverts": N, "drift": M, "stale": K}')
-    ap.add_argument("--en", default=EN_DIR)
-    ap.add_argument("--keep", default=KEEP)
-    ap.add_argument("roots", nargs="*", default=DEFAULT_ROOTS)
+    ap.add_argument("--layer", help="the layer (default: the root layer)")
+    ap.add_argument("--keep")
+    ap.add_argument("roots", nargs="*")
     args = ap.parse_args(argv[1:])
-    masters = load_masters(args.en)
-    plugins = [load_plugin(r) for r in args.roots]
-    findings = check(masters, plugins, refit_pairs(args.en, plugins, args.roots), registry_map())
-    kept = keeps.read(args.keep, KEEP_COLUMNS, wildcard=("field",))
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    dumps = [(m, str(layout.english(m))) for m in layout.masters(layer)]
+    roots = args.roots or [str(d) for item in layout.ancestry(layer)
+                           for d in layout.plugin_dirs(item.id)]
+    keep = args.keep or str(layout.path(layer, "esm-drift-keep"))
+    registry = str(layout.place(layer, "topics"))
+    masters = load_masters(dumps)
+    plugins = [load_plugin(r) for r in roots]
+    findings = check(masters, plugins, refit_pairs(dumps, plugins, roots, registry),
+                     registry_map(registry))
+    kept = keeps.read(keep, KEEP_COLUMNS, wildcard=("field",))
     used: set[keeps.Key] = set()
     left: list[Finding] = []
     for f in findings:

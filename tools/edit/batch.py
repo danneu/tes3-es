@@ -1079,9 +1079,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                         f"against and rewritten in (default {linkmap.DEF_MAP})")
     a.add_argument("--aligned", default=DEF_ALIGNED,
                    help=f"for speaker-sex copies (default {DEF_ALIGNED})")
-    a.add_argument("--topics", default=align.DEF_TOPICS,
+    a.add_argument("--topics",
                    help="the topic registry, to retire an en-* row a new link "
-                        f"carries (default {align.DEF_TOPICS})")
+                        "carries (default: the root layer's)")
 
     args = p.parse_args(argv)
     try:

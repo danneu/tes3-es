@@ -16,8 +16,9 @@ and a deleted reference must name a live vanilla RefNum of the same object
 (orphan). Only a plugin that masters the owner can name a RefNum, so an
 expansion's reference needs a stub in that expansion's plugin.
 
-Usage: python3 -m tools.checks.check_cell_stubs [--json] [--en DIR] [src-layer ...]
-Exit status 1 if anything is missing or orphaned.
+Usage: python3 -m tools.checks.check_cell_stubs [--json] [--layer ID] [plugin-dir ...]
+The layer (default: the root layer, tools/layout.py) names the English
+masters, their dumps and the plugin directories (its ancestry's). Exit status 1 if anything is missing or orphaned.
 """
 from __future__ import annotations
 
@@ -26,14 +27,6 @@ import json
 import os
 import sys
 from typing import Any
-
-EN_DIR = "tmp/en"
-MASTERS: list[str] = ["Morrowind", "Tribunal", "Bloodmoon"]
-DEFAULT_ROOTS: list[str] = [
-    "src/Espanol - Morrowind",
-    "src/Espanol - Tribunal",
-    "src/Espanol - Bloodmoon",
-]
 
 Record = dict[str, Any]
 RefNum = tuple[str, int]
@@ -113,10 +106,11 @@ def header_masters(recs: list[Record]) -> list[str]:
     return []
 
 
-def load_masters(en_dir: str) -> list[tuple[str, list[str], list[Record]]]:
+def load_masters(dumps: list[tuple[str, str]]) -> list[tuple[str, list[str], list[Record]]]:
+    """The English masters in load order, from (master, dump path) pairs."""
     out: list[tuple[str, list[str], list[Record]]] = []
-    for m in MASTERS:
-        recs = load(os.path.join(en_dir, m + ".json"))
+    for m, path in dumps:
+        recs = load(path)
         out.append((m + ".esm", header_masters(recs), recs))
     return out
 
@@ -134,10 +128,16 @@ def load_plugin(root: str) -> tuple[str, list[str], list[Record]]:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--json", action="store_true", help='print {"missing": N, "orphan": M}')
-    ap.add_argument("--en", default=EN_DIR)
-    ap.add_argument("roots", nargs="*", default=DEFAULT_ROOTS)
+    ap.add_argument("--layer", help="the layer (default: the root layer)")
+    ap.add_argument("roots", nargs="*")
     args = ap.parse_args(argv[1:])
-    missing, orphan = check(load_masters(args.en), [load_plugin(r) for r in args.roots])
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    dumps = [(m, str(layout.english(m))) for m in layout.masters(layer)]
+    roots = args.roots or [str(d) for item in layout.ancestry(layer)
+                           for d in layout.plugin_dirs(item.id)]
+    missing, orphan = check(load_masters(dumps), [load_plugin(r) for r in roots])
     if args.json:
         print(json.dumps({"missing": len(missing), "orphan": len(orphan)}))
     else:

@@ -15,7 +15,7 @@ Usage:
     --demonyms          also lowercase the `demonym` rows of the proper-noun
                         table ("espada dwemer", "casco nordico"). Off by
                         default: GUIDELINES leaves that to its own decision.
-    --terms <directory> also convert current Spanish forms in the term store,
+    --terms             also convert current Spanish forms in the term store,
                         validating the complete result before writing
     --limit <n>         stop after n changed names (for sampling)
 
@@ -212,19 +212,22 @@ def load_records(paths):
             yield path, json.load(f)
 
 
-def fix_terms(path: str | Path, words: set[str], demonyms: set[str],
+def fix_terms(words: set[str], demonyms: set[str],
               phrases: list[str], lower_demonyms: bool, apply: bool) -> int:
     """Case current forms together; leave history and rejected words intact."""
     from tools.terms.term_store import Store
 
-    original = Store.load(path)
+    original = Store.load()
     documents = copy.deepcopy(original.documents)
+    layout = original.layout
+    layer_of = {layout.place(layer.id, "terms").resolve(): layer.id
+                for layer in layout.ordered()}
     changed = 0
 
     def case(value: str) -> str:
         return convert(value, words, demonyms, phrases, lower_demonyms)[0]
 
-    for document in documents.values():
+    for filename, document in documents.items():
         for term in document["terms"]:
             before = copy.deepcopy(term)
             spanish = term["spanish"]
@@ -241,11 +244,11 @@ def fix_terms(path: str | Path, words: set[str], demonyms: set[str],
                 replacement["new"] = case(replacement["new"])
             if term != before:
                 changed += 1
-                print("\t".join(["term", term["id"], document["id"],
+                print("\t".join(["term", term["id"], layer_of[Path(filename).resolve()],
                                  before["spanish"]["preferred"], spanish["preferred"], ""]))
     # A casing transformation is never permission to weaken validation or to
     # update only one of the store's linked matching/replacement fields.
-    Store.from_documents(documents)
+    Store.from_documents(documents, layout=layout)
     if apply:
         for filename, document in documents.items():
             if document != original.documents[filename]:
@@ -271,8 +274,9 @@ def main(argv):
     proper_path = opt("--proper", DEF_PROPER)
     except_path = opt("--exceptions", DEF_EXCEPT)
     if "--glossary" in argv:
-        sys.exit("--glossary is retired; use --terms <directory>")
-    terms_path = opt("--terms")
+        sys.exit("--glossary is retired; use --terms")
+    terms = "--terms" in argv
+    argv = [a for a in argv if a != "--terms"]
     limit = int(opt("--limit", "0"))
     src_dirs = [a for a in argv if not a.startswith("-")]
     if not src_dirs:
@@ -284,9 +288,9 @@ def main(argv):
     protected_records = read_skip([os.path.join(HERE, "spell-nofix.txt"),
                                    os.path.join(HERE, "variety-keep.txt")])
     # Reject an invalid store before any source-file writes in a combined run.
-    if terms_path:
+    if terms:
         from tools.terms.term_store import Store
-        Store.load(terms_path)
+        Store.load()
 
     files = list(json_files(src_dirs))
     loaded = list(load_records(files))
@@ -347,15 +351,15 @@ def main(argv):
                 json.dump(data, f, indent=2, ensure_ascii=False)
                 f.write("\n")
 
-    if terms_path:
+    if terms:
         stats["terms changed"] = fix_terms(
-            terms_path, words, demonyms, phrases, lower_demonyms, apply)
+            words, demonyms, phrases, lower_demonyms, apply)
 
     print(f"sentence_case: {stats['changed']} names changed, "
           f"{stats['untouched']} untouched, {stats['exempt']} exempt, "
           f"{stats['with unknown word']} with a word the table does not know"
           + (f", {stats['terms changed']} terms"
-             if terms_path else "")
+             if terms else "")
           + ("" if apply else " (dry run)"), file=sys.stderr)
     if unknown_words:
         print("sentence_case: unknown words, most frequent first:",

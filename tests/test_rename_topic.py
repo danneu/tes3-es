@@ -12,7 +12,7 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
-from tools.repo import ROOT
+from tools import layout
 from tools.edit import rename_topic  # noqa: E402
 from tools.links import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
 
@@ -24,21 +24,24 @@ def dial(topic: str, deleted: bool = False, kind: str = 'Topic') -> Record:
             'id': topic, 'dialogue_type': kind}
 
 
-class Tree:
-    """A throwaway repository: an English master and one Spanish plugin."""
+class Repo:
+    """A throwaway repository: one layer with an English master and one
+    Spanish plugin translating it."""
 
     def __init__(self, root: Path) -> None:
         self.root = root
-        self.dialogue_dir = (root / 'src' / 'Espanol - Morrowind'
-                             / '31_Dialogue')
+        layout.write_layer(root, 'core', None, ['Morrowind'],
+                           [('Espanol - Morrowind', 'Morrowind')])
+        self.layout = layout.Tree(root)
+        self.dialogue_dir = self.layout.plugin_dirs('core')[0] / '31_Dialogue'
         self.dialogue_dir.mkdir(parents=True, exist_ok=True)
-        (root / 'tmp' / 'en').mkdir(parents=True, exist_ok=True)
         self.registry = root / 'topics.tsv'
         self.registry.write_text('master\tkind\ttopic_en\ttopic_es\tnote\n',
                                  encoding='utf-8')
 
     def en_master(self, master: str, records: list[Record]) -> None:
-        path = self.root / 'tmp' / 'en' / f'{master}.json'
+        path = self.layout.english(master)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(records), encoding='utf-8')
 
     def es_file(self, name: str, records: list[Record]) -> Path:
@@ -54,12 +57,12 @@ class RenameTopicTest(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.tree = Tree(Path(temporary.name))
+        self.tree = Repo(Path(temporary.name))
         rename_topic._en_master_records_cache.clear()
         self.addCleanup(rename_topic._en_master_records_cache.clear)
-        here_patch = patch('tools.edit.rename_topic.HERE', str(self.tree.root))
-        here_patch.start()
-        self.addCleanup(here_patch.stop)
+        fixture = layout.override(self.tree.layout)
+        fixture.__enter__()
+        self.addCleanup(fixture.__exit__, None, None, None)
         # Never touch the real project topics.tsv from a test.
         registry_patch = patch('tools.edit.rename_topic.update_registry',
                                lambda *a, **k: 0)
@@ -230,7 +233,7 @@ class LinkmapTests(RenameTopicTest):
     def test_the_committed_manifest_is_in_write_map_order(self) -> None:
         # rename_topic rewrites the whole file through write_map, so a file
         # out of that order would make every rename reorder unrelated rows.
-        real = ROOT / 'linkmap' / 'links.tsv'
+        real = layout.checkout().path(None, 'links')
         out = self.tree.root / 'roundtrip.tsv'
         linkmap.write_map(str(out), linkmap.read_map(str(real)))
         self.assertEqual(out.read_bytes(), real.read_bytes())
@@ -258,7 +261,7 @@ class CaseOnlyTests(RenameTopicTest):
         # neither be refused as the reverse trap nor write the stub.
         self.tree.en_master('Morrowind', [dial('plan')])
         self.tree.es_file('0002_plan.json', [dial('plan')])
-        self.script = self.tree.root / 'src' / 'Espanol - Morrowind' / '08_Script.json'
+        self.script = self.tree.dialogue_dir.parent / '08_Script.json'
         self.script.write_text(json.dumps([
             {'type': 'Script', 'id': 's', 'text': 'AddTopic "plan"\nAddTopic plan\n'},
         ]), encoding='utf-8')
@@ -291,40 +294,49 @@ class CaseOnlyTests(RenameTopicTest):
         git(self.tree.root, 'commit', '-q', '-m', 'init')
         code, _ = self.rename()
         self.assertIsNone(code)
-        files = git(self.tree.root, 'ls-files', '--', 'src').splitlines()
-        self.assertIn('src/Espanol - Morrowind/31_Dialogue/0002_Plan.json', files)
-        self.assertNotIn('src/Espanol - Morrowind/31_Dialogue/0002_plan.json', files)
+        where = self.tree.dialogue_dir.relative_to(self.tree.root)
+        files = git(self.tree.root, 'ls-files', '--', str(where)).splitlines()
+        self.assertIn(str(where / '0002_Plan.json'), files)
+        self.assertNotIn(str(where / '0002_plan.json'), files)
         self.assertEqual(self.renamed_record(), [dial('Plan')])
-        status = git(self.tree.root, 'status', '--short', '--', 'src')
+        status = git(self.tree.root, 'status', '--short', '--', str(where))
         self.assertIn('R', status.split('0002_plan.json')[0])
 
 
 class RegistryMasterTests(unittest.TestCase):
-    """The master comes from the plugin directory's own name, wherever the
-    directory lives, and an unregistered one stops the rename."""
+    """The master is the one the layer declares for the plugin directory,
+    whatever the directory is called, and an unregistered one stops the
+    rename (plan/261020-0900/I3)."""
 
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        (self.root / 'tmp' / 'en').mkdir(parents=True)
-        (self.root / 'tmp' / 'en' / 'Tribunal.json').write_text(
-            json.dumps([dial('plan', deleted=True)]), encoding='utf-8')
+        layout.write_layer(self.root, 'core', None, ['Tribunal', 'Copia'],
+                           [('copia de tribunal', 'Tribunal'),
+                            ('Espanol - Tribunal', 'Tribunal'),
+                            ('Espanol - Copia', 'Copia')])
+        self.layout = layout.Tree(self.root)
+        english = self.layout.english('Tribunal')
+        english.parent.mkdir(parents=True)
+        english.write_text(json.dumps([dial('plan', deleted=True)]), encoding='utf-8')
         self.registry = self.root / 'topics.tsv'
         self.registry.write_text('Tribunal\tTopic\tplan\tplan\t\n',
                                  encoding='utf-8')
         rename_topic._en_master_records_cache.clear()
         self.addCleanup(rename_topic._en_master_records_cache.clear)
-        for target, value in (('tools.edit.rename_topic.HERE', str(self.root)),
-                              ('tools.edit.rename_topic.REGISTRY', str(self.registry)),
+        for target, value in (('tools.edit.rename_topic.REGISTRY', str(self.registry)),
                               ('tools.edit.rename_topic.LINKMAP',
                                str(self.root / 'links.tsv'))):
             patcher = patch(target, value)
             patcher.start()
             self.addCleanup(patcher.stop)
+        fixture = layout.override(self.layout)
+        fixture.__enter__()
+        self.addCleanup(fixture.__exit__, None, None, None)
 
-    def plugin(self, *parts: str) -> Path:
-        plugin = self.root.joinpath(*parts)
+    def plugin(self, name: str) -> Path:
+        plugin = next(p for p in self.layout.plugin_dirs('core') if p.name == name)
         dialogue = plugin / '22_Dialogue'
         dialogue.mkdir(parents=True)
         (dialogue / '0001_plan.json').write_text(
@@ -340,16 +352,16 @@ class RegistryMasterTests(unittest.TestCase):
                 return exit.code
         return None
 
-    def test_plugin_dir_under_a_foreign_src_updates_its_row(self) -> None:
-        # align.master_of took the first "src" component: this path gave
-        # "copy", and a plugin dir with no "src" above it gave "_".
-        plugin = self.plugin('src', 'copy', 'Espanol - Tribunal')
+    def test_a_plugin_dir_of_any_name_updates_its_declared_masters_row(self) -> None:
+        # align.master_of read the master from the path, so this directory
+        # name gave the wrong master (TOOLING 254).
+        plugin = self.plugin('copia de tribunal')
         self.assertIsNone(self.run_main(plugin))
         self.assertIn('Tribunal\tTopic\tplan\tmi plan\t',
                       self.registry.read_text(encoding='utf-8'))
 
     def test_a_case_only_rename_updates_its_row(self) -> None:
-        plugin = self.plugin('src', 'Espanol - Tribunal')
+        plugin = self.plugin('Espanol - Tribunal')
         self.assertIsNone(self.run_main(plugin, 'Plan'))
         self.assertIn('Tribunal\tTopic\tplan\tPlan\t',
                       self.registry.read_text(encoding='utf-8'))

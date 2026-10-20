@@ -12,11 +12,8 @@ import json
 from typing import Any
 import unittest
 
-from tools.repo import ROOT
-
+from tools.layout import tree
 from tools.terms.term_store import Store
-
-REPO = ROOT
 
 # Mirrors migrate_terms.FILES: the legacy source files the migration
 # consumed, each mapped to its column count.
@@ -34,11 +31,13 @@ class LegacyLedgerTests(unittest.TestCase):
         replacements of a migrated term are current terminology and change
         under the normal rule, a decision reference per change.
         """
-        report: dict[str, Any] = json.loads((REPO / "terms/migration-report.json").read_text())
-        store = Store.load(REPO / "terms")
+        layout = tree()
+        report: dict[str, Any] = json.loads(
+            layout.path(layout.root_id, "migration-report").read_text())
+        store = Store.load(layout)
         resolved = store.resolve()
         for filename in FILES:
-            archive = REPO / "terms/legacy" / filename
+            archive = layout.path(layout.root_id, "term-ledger") / filename
             self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), report["sources"][filename]["sha256"])
             original = archive.read_text().splitlines()
             entries = [row for row in report["ledger"] if row["source"] == filename]

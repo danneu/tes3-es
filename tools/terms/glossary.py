@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Check and safely fix names using the resolved structured terminology store.
 
-Usage: glossary.py check <terms-dir> <aligned.tsv> [--explain] [--json]
-       glossary.py fix <terms-dir> <aligned.tsv> <src-dir>... [--dry-run]
+Usage: glossary.py check <aligned.tsv> [--explain] [--json]
+       glossary.py fix <aligned.tsv> <src-dir>... [--dry-run]
        glossary.py candidates <aligned.tsv> [min-count]
 
 Only explicit legacy-v1 form lists enforce terms; linguistic knowledge is
 not an implicit matching rule. Ambiguous senses are reported, never combined.
 
-The term exceptions live in the `exceptions` array of each term of
-`terms/<layer>/collection.json`, not in a TSV, but they keep the policy
+The term exceptions live in the `exceptions` array of each term of a
+layer's term collection, not in a TSV, but they keep the policy
 every other exception file of the tree keeps (see `tools/tree/keeps.py`): a row
 names what it excuses, and a row that excuses nothing is stale. `check`
 prints one line per stale row and exits 1.
@@ -83,16 +83,17 @@ def validate_provenance(store: Store, row: AlignedRow) -> None:
         raise ValueError(f"missing topic for DialogueInfo:{row['id']}")
     if len(store.collections) > 1 and (not row["es_sources"] or not row["en_sources"]):
         raise ValueError(f"missing source provenance for mixed-layer input ({row['layer']!r})")
+    layout = store.layout
     for source in row["es_sources"]:
         path = Path(source).resolve()
-        owners = {layer for layer, collection in store.collections.items()
-                  if any(path.is_relative_to(Path(root)) for root in collection["es"])}
+        owners = {layer.id for layer in layout.ordered()
+                  if any(path.is_relative_to(d.resolve()) for d in layout.plugin_dirs(layer.id))}
         if owners != {row["layer"]}:
             raise ValueError(f"Spanish source {source!r} has ambiguous or wrong layer ownership")
     for source in row["en_sources"]:
         path = Path(source).resolve()
-        owners = {layer for layer, collection in store.collections.items()
-                  if any(path == Path(root) for root in collection["en"])}
+        owners = {layer.id for layer in layout.ordered()
+                  if any(path == layout.english(m).resolve() for m in layer.masters)}
         if len(owners) != 1 or not owners.issubset(lineage):
             raise ValueError(f"English source {source!r} has ambiguous or wrong layer ownership")
 
@@ -116,13 +117,11 @@ class Diagnostic:
 
 def collection_path(store: Store, scope: str) -> str:
     """Where the exceptions of one layer are written, relative to the tree."""
-    for path, document in store.documents.items():
-        if document["id"] == scope:
-            try:
-                return str(Path(path).resolve().relative_to(HERE))
-            except ValueError:
-                return str(path)
-    return f"terms/{scope}/collection.json"
+    path = store.layout.place(scope, "terms").resolve()
+    try:
+        return str(path.relative_to(store.layout.root.resolve()))
+    except ValueError:
+        return str(path)
 
 
 def stale_line(store: Store, exception: ExceptionRule) -> str:
@@ -380,9 +379,9 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
     return report
 
 
-def check(terms: str, aligned: str, explain: bool = False,
+def check(aligned: str, explain: bool = False,
           machine: bool = False) -> CheckReport:
-    store = Store.load(terms)
+    store = Store.load()
     report = analyze(store, read_aligned(aligned))
     if machine:
         print(json.dumps(asdict(report), ensure_ascii=False, indent=2))
@@ -492,9 +491,9 @@ def json_files(dirs: Iterable[str]) -> Iterator[Path]:
     yield from sorted(paths)
 
 
-def fix(terms: str, aligned: str, src_dirs: list[str], dry: bool = False,
+def fix(aligned: str, src_dirs: list[str], dry: bool = False,
         protected_paths: Iterable[Path] | None = None) -> None:
-    store = Store.load(terms)
+    store = Store.load()
     rows = list(read_aligned(aligned))
     report = analyze(store, rows)
     names = require_unique(row for row in rows if row["field"] == "name")
@@ -579,7 +578,6 @@ def main(argv: list[str]) -> int:
     checker = commands.add_parser("check")
     fixer = commands.add_parser("fix")
     for command in (checker, fixer):
-        command.add_argument("terms")
         command.add_argument("aligned")
     checker.add_argument("--explain", action="store_true")
     checker.add_argument("--json", action="store_true", dest="machine")
@@ -590,11 +588,11 @@ def main(argv: list[str]) -> int:
         if args.command == "candidates":
             candidates(args.aligned, args.min_count)
         elif args.command == "check":
-            report = check(args.terms, args.aligned, args.explain, args.machine)
+            report = check(args.aligned, args.explain, args.machine)
             if report.stale():
                 return 1
         else:
-            fix(args.terms, args.aligned, args.src_dirs, args.dry_run)
+            fix(args.aligned, args.src_dirs, args.dry_run)
     except (ValueError, OSError) as error:
         parser.exit(1, f"glossary: {error}\n")
     return 0

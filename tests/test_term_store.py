@@ -12,8 +12,11 @@ import unittest
 from typing import Any, cast
 
 
+from fixture_layers import Declared, build, write
 from tools.terms import term as cli
 from tools.terms.term_store import Collection, Replacement, Store, Term
+
+Layered = tuple[Declared, Collection]
 
 
 def definition(term_id: str = "outlander.person", english: str = "Outlander",
@@ -34,9 +37,9 @@ def definition(term_id: str = "outlander.person", english: str = "Outlander",
     }
 
 
-def collection(layer: str, parent: str | None, terms: list[Term]) -> Collection:
-    return {"version": 1, "id": layer, "parent": parent, "en": [], "es": [],
-            "terms": terms, "legacy_notes": []}
+def collection(layer: str, parent: str | None, terms: list[Term]) -> Layered:
+    """A layer's declaration and its term collection."""
+    return Declared(layer, parent), {"version": 1, "terms": terms, "legacy_notes": []}
 
 
 class StoreTests(unittest.TestCase):
@@ -46,14 +49,21 @@ class StoreTests(unittest.TestCase):
         self.decisions = self.root / "DECISIONS.md"
         self.decisions.write_text("# Decisions\n\n## 1. Original choice\nOriginal reason.\n\n"
                                   "## 2. Mod choice\nA later choice.\n")
+        self.trees = 0
 
     def tearDown(self) -> None:
         self.temp.cleanup()
 
-    def load(self, *collections: Collection) -> Store:
-        documents = {self.root / "terms" / c["id"] / "collection.json": c
-                     for c in collections}
-        return Store.from_documents(documents, decisions_path=self.decisions)
+    def tree(self, *declared: Declared):  # -> layout.Tree
+        """A fresh fixture tree declaring `declared`, with the decision log."""
+        self.trees += 1
+        return build(self.root / f"tree{self.trees}", *declared,
+                     decisions=self.decisions.read_text())
+
+    def load(self, *collections: Layered) -> Store:
+        tree = self.tree(*(declared for declared, _ in collections))
+        documents = {tree.place(declared.id, "terms"): c for declared, c in collections}
+        return Store.from_documents(documents, layout=tree)
 
     def test_same_spelling_concepts_and_changed_rendering_keep_identity(self) -> None:
         one = definition("staff.object", "Staff", "Bastón")
@@ -97,7 +107,7 @@ class StoreTests(unittest.TestCase):
         cases = [
             ([core, collection("mod", "missing", [])], "missing parent"),
             ([core, collection("a", "b", []), collection("b", "a", [])], "cycle"),
-            ([core, collection("mod", None, [])], "only core"),
+            ([core, collection("mod", None, [])], "exactly one layer"),
             ([collection("core", None, [definition(), definition()])], "duplicate term"),
             ([core, collection("mod", "core", [definition()])], "requires override"),
         ]
@@ -187,20 +197,18 @@ class StoreTests(unittest.TestCase):
         cast(dict[str, Any], term)["exceptions"] = [valid]
         self.assertEqual(self.load(collection("core", None, [term])).resolve()[term["id"]].definition["exceptions"][0]["status"], "deferred")
 
-    def test_source_declarations_are_resolved_without_requiring_game_installation(self) -> None:
+    def test_layers_come_from_their_declarations(self) -> None:
+        # A layer with no collection inherits everything; a collection no
+        # layer places is refused; the root layer must have one.
         core = collection("core", None, [definition()])
-        core["en"] = ["../../tmp/en/core.json"]
-        core["es"] = ["../../src/core"]
-        store = self.load(core)
-        self.assertEqual(store.layers["core"]["en"], [str(self.root / "tmp/en/core.json")])
-        self.assertEqual(store.source_manifest()["layers"][0]["es"], [str(self.root / "src/core")])
-        mod = collection("mod", "core", [])
-        mod["es"] = ["../../src/core/nested"]
-        with self.assertRaisesRegex(ValueError, "overlapping Spanish sources"):
-            self.load(core, mod)
-        mod["es"] = ["../../src/core"]
-        with self.assertRaisesRegex(ValueError, "ambiguous source"):
-            self.load(core, mod)
+        tree = self.tree(Declared("core"), Declared("mod", "core"))
+        store = Store.from_documents({tree.place("core", "terms"): core[1]}, layout=tree)
+        self.assertEqual(store.lineage("mod"), ("core", "mod"))
+        self.assertIn("outlander.person", store.resolve("mod"))
+        with self.assertRaisesRegex(ValueError, "no layer places its terms here"):
+            Store.from_documents({tree.root / "elsewhere.json": core[1]}, layout=tree)
+        with self.assertRaisesRegex(ValueError, "root layer core has no term collection"):
+            Store.from_documents({}, layout=tree)
 
     def test_lookup_and_index_expose_missing_and_historical_provenance(self) -> None:
         term = definition()
@@ -220,17 +228,16 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(self.decisions.read_bytes(), before)
 
     def test_human_and_json_lookup_show_same_facts_and_explicit_non_enforcement(self) -> None:
-        core = collection("core", None, [definition("staff.object", "Staff", "Bastón"),
-                                         definition("staff.people", "Staff", "Personal")])
-        path = self.root / "terms/core/collection.json"
-        path.parent.mkdir(parents=True)
-        path.write_text(json.dumps(core))
-        args = ["Staff", "--terms", str(path.parent.parent), "--decisions", str(self.decisions)]
+        declared, core = collection("core", None, [definition("staff.object", "Staff", "Bastón"),
+                                                   definition("staff.people", "Staff", "Personal")])
+        tree = self.tree(declared)
+        write(tree.place("core", "terms"), json.dumps(core))
+        args = ["Staff"]
         machine, human = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(machine):
-            self.assertEqual(cli.main([*args, "--json"]), 0)
+            self.assertEqual(cli.main([*args, "--json"], tree), 0)
         with contextlib.redirect_stdout(human):
-            self.assertEqual(cli.main(args), 0)
+            self.assertEqual(cli.main(args, tree), 0)
         payload = json.loads(machine.getvalue())
         self.assertEqual(len(payload), 2)
         for row in payload:
@@ -242,17 +249,17 @@ class StoreTests(unittest.TestCase):
         self.assertIn("non_enforcement", human.getvalue())
 
     def test_duplicate_json_keys_rejected_and_prospective_edit_is_read_only(self) -> None:
-        path = self.root / "collection.json"
-        path.write_text('{"version": 1, "version": 1}')
+        broken = self.tree(Declared("core"))
+        write(broken.place("core", "terms"), '{"version": 1, "version": 1}')
         with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
-            Store.load(path, decisions_path=self.decisions)
+            Store.load(broken)
         store = self.load(collection("core", None, [definition()]))
         prospective = copy.deepcopy(store.documents)
         next(iter(prospective.values()))["terms"][0]["spanish"]["preferred"] = "NEW UNACCEPTED"
         with self.assertRaisesRegex(ValueError, "Spanish.*accepted"):
-            Store.from_documents(prospective, decisions_path=self.decisions)
+            Store.from_documents(prospective, layout=store.layout)
         self.assertEqual(store.lookup("Forastero")[0].definition["spanish"]["preferred"], "Forastero")
-        self.assertFalse((self.root / "terms").exists())
+        self.assertFalse(store.layout.place("core", "terms").exists())
 
     def test_mod_addition_requires_rationale_even_when_provenance_is_missing(self) -> None:
         term = definition("mod.new")

@@ -1,0 +1,131 @@
+"""The layout module: one parse of every layer.toml, one owner of layer paths.
+
+Fixture trees only (plan/261020-0900/PO2): a two-layer tree loads parents
+first and shares what D4 says is shared, every malformed ancestry is
+refused, and nothing is guessed.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+from pathlib import Path
+import tempfile
+import unittest
+
+from fixture_layers import Declared, build, write
+from tools import layout
+
+
+class LayoutTest(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.trees = 0
+
+    def tree(self, *declared: Declared) -> layout.Tree:
+        self.trees += 1
+        return build(self.root / f'tree{self.trees}', *declared)
+
+    def two_layers(self) -> layout.Tree:
+        return self.tree(Declared('child', 'core', masters=['Expansion'],
+                                  plugins=[('Mi expansión', 'Expansion')]),
+                         Declared('core', masters=['Base'], plugins=[('base-es', 'Base')]))
+
+    def test_a_child_loads_after_its_parent_and_sees_its_masters(self) -> None:
+        tree = self.two_layers()
+        self.assertEqual([layer.id for layer in tree.ordered()], ['core', 'child'])
+        self.assertEqual([layer.id for layer in tree.ancestry('child')], ['core', 'child'])
+        self.assertEqual(tree.masters('child'), ['Base', 'Expansion'])
+        self.assertEqual(tree.masters('core'), ['Base'])
+        self.assertEqual(tree.layer().id, 'core')
+
+    def test_an_inherited_part_is_the_union_and_an_own_part_is_the_layers_alone(self) -> None:
+        tree = self.two_layers()
+        core_words = write(tree.place('core', 'spell-allow'), 'palabra\n')
+        child_words = write(tree.place('child', 'spell-allow'), 'vocablo\n')
+        write(tree.place('core', 'dupes-keep'), '# kind\ttopic\tid\tnote\n')
+        self.assertEqual(tree.chain('child', 'spell-allow'), [core_words, child_words])
+        self.assertEqual(tree.chain('core', 'spell-allow'), [core_words])
+        self.assertTrue(tree.has('core', 'dupes-keep'))
+        self.assertFalse(tree.has('child', 'dupes-keep'))
+        with self.assertRaisesRegex(layout.LayoutError, 'has no dupes-keep'):
+            tree.path('child', 'dupes-keep')
+        with self.assertRaisesRegex(layout.LayoutError, 'not an inherited part'):
+            tree.chain('child', 'dupes-keep')
+
+    def test_a_plugin_has_its_declared_master_whatever_its_directory_is_called(self) -> None:
+        tree = self.two_layers()
+        plugin = tree.plugin_dirs('child')[0]
+        self.assertEqual(plugin.name, 'Mi expansión')
+        self.assertEqual(tree.plugin_master(plugin / 'records.json'), 'Expansion')
+        self.assertEqual(tree.plugin_layer(plugin), 'child')
+        self.assertEqual(tree.file_master(tree.english('Base')), 'Base')
+        with self.assertRaisesRegex(layout.LayoutError, 'no declared plugin directory'):
+            tree.plugin_master(self.root / 'Espanol - Base')
+        with self.assertRaisesRegex(layout.LayoutError, 'not the English dump'):
+            tree.english_master(self.root / 'Base.json')
+
+    def test_every_malformed_ancestry_is_refused(self) -> None:
+        core = Declared('core', masters=['Base'], plugins=[('base-es', 'Base')])
+        cases = [
+            ([core, Declared('mod', 'missing')], 'missing parent layer'),
+            ([core, Declared('a', 'b'), Declared('b', 'a')], 'layer cycle'),
+            ([core, Declared('mod')], 'exactly one layer must have no parent'),
+            ([Declared('a', 'b'), Declared('b', 'a')], 'exactly one layer must have no parent'),
+            ([core, Declared('mod', 'core', plugins=[('base-es', 'Base')])],
+             "claimed by core and mod"),
+            ([core, Declared('mod', 'core', masters=['Base'])], 'repeat a master'),
+            ([core, Declared('mod', 'core', plugins=[('mod-es', 'Absent')])],
+             'no master of its ancestry'),
+        ]
+        for declared, message in cases:
+            with self.subTest(message=message), \
+                    self.assertRaisesRegex(layout.LayoutError, message):
+                self.tree(*declared)
+
+    def test_no_declaration_and_unknown_names_are_errors(self) -> None:
+        with self.assertRaisesRegex(layout.LayoutError, 'no layer declaration'):
+            layout.Tree(self.root / 'empty')
+        tree = self.two_layers()
+        with self.assertRaisesRegex(layout.LayoutError, "unknown layer 'other'"):
+            tree.layer('other')
+        with self.assertRaisesRegex(layout.LayoutError, "unknown part 'nowhere'"):
+            tree.place('core', 'nowhere')
+        with self.assertRaisesRegex(layout.LayoutError, "unknown doc 'nowhere'"):
+            tree.doc('nowhere')
+
+    def test_a_declaration_names_its_directory_and_every_key(self) -> None:
+        path = layout.write_layer(self.root / 'odd', 'core', None, [], [])
+        path.write_text(path.read_text().replace('version = "0.0.0"\n', ''))
+        with self.assertRaisesRegex(layout.LayoutError, 'keys must be exactly'):
+            layout.Tree(self.root / 'odd')
+        path.write_text(path.read_text().replace('id = "core"', 'id = "other"')
+                        + 'version = "1"\n')
+        with self.assertRaisesRegex(layout.LayoutError, 'must match its directory'):
+            layout.Tree(self.root / 'odd')
+
+    def test_the_command_line_answers_for_the_root_layer_by_default(self) -> None:
+        tree = self.two_layers()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), layout.override(tree):
+            self.assertEqual(layout.main(['masters', 'child']), 0)
+            self.assertEqual(layout.main(['content']), 0)
+        self.assertEqual(out.getvalue().splitlines(),
+                         ['Base', 'Expansion', 'base-es.esp'])
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors), layout.override(tree):
+            self.assertEqual(layout.main(['version', 'other']), 1)
+        self.assertIn("unknown layer 'other'", errors.getvalue())
+
+    def test_the_checkout_declares_one_root_layer_with_its_plugins(self) -> None:
+        tree = layout.checkout()
+        root = tree.layer()
+        self.assertEqual(root.parent, None)
+        self.assertTrue(root.plugins)
+        for directory in tree.plugin_dirs(root.id):
+            self.assertTrue(directory.is_dir(), directory)
+
+
+if __name__ == '__main__':
+    unittest.main()

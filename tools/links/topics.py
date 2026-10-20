@@ -2,11 +2,11 @@
 """The topic registry: which English dialogue topic each Spanish one translates.
 
 Usage:
-    topics.py seed  [--terms terms] [--registry topics.tsv]
-    topics.py check [--terms terms] [--registry topics.tsv]
-                    [--out tmp/topics.tsv] [--no-heuristics]
+    python3 -m tools.links.topics seed  [--layer <id>] [--registry <tsv>]
+    python3 -m tools.links.topics check [--layer <id>] [--registry <tsv>]
+                                        [--out <tsv>] [--no-heuristics]
 
-`topics.tsv` at the repo root is the committed answer to "which English topic
+A layer's `topics.tsv` (tools/layout.py places it) is the committed answer to "which English topic
 is this Spanish topic". Before it, `align.pair_topics` guessed the pairing on
 every run through four heuristic stages, and a rename, a lost entry or a
 changed filter could re-pair a topic without anything failing. Now the
@@ -58,8 +58,8 @@ import collections
 import os
 import sys
 from dataclasses import dataclass
-from collections.abc import Iterable, Iterator
-from typing import TYPE_CHECKING, Any
+from collections.abc import Callable, Iterable
+from typing import TYPE_CHECKING
 
 from tools.tree import align  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
@@ -67,17 +67,11 @@ from tools.tree.atomic import atomic_text  # noqa: E402
 if TYPE_CHECKING:
     from tools.tree.provenance import SourceFile
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
-DEF_REGISTRY = os.path.join(HERE, "topics.tsv")
-DEF_OUT = os.path.join(HERE, "tmp", "topics.tsv")
+from tools.layout import Tree, tree  # noqa: E402
 
 COLUMNS = ("master", "kind", "topic_en", "topic_es", "note")
 TOPIC = "Topic"
 
-# The masters in load order; anything else is a plugin that patches them and
-# sorts last. `master_of` names a Spanish plugin directory after its master.
-MASTERS = ("Morrowind", "Tribunal", "Bloodmoon")
 
 HEADER = """\
 # The topic registry: which English dialogue topic each Spanish one
@@ -129,7 +123,9 @@ class Record:
 
 
 def master_key(master: str) -> tuple[int, str]:
-    return (MASTERS.index(master) if master in MASTERS else len(MASTERS),
+    """Sort by the declared load order of the masters; others sort last."""
+    masters = tree().masters_everywhere()
+    return (masters.index(master) if master in masters else len(masters),
             master.lower())
 
 
@@ -141,7 +137,7 @@ def sort_key(row: Row) -> tuple[tuple[int, str], str, str, str]:
 class Registry:
     """The rows of `topics.tsv`, indexed the way the pairing needs them."""
 
-    def __init__(self, rows: Iterable[Row], path: str = DEF_REGISTRY) -> None:
+    def __init__(self, rows: Iterable[Row], path: str = "") -> None:
         self.rows: list[Row] = sorted(rows, key=sort_key)
         self.path = path
         self.by_es: dict[tuple[str, str, str], list[Row]] = {}
@@ -166,8 +162,11 @@ class Registry:
         return {row.key: row.note for row in self.rows}
 
 
-def read_registry(path: str | os.PathLike[str] = DEF_REGISTRY) -> Registry:
-    """Parse `topics.tsv`. A missing file is an empty registry, not an error."""
+def read_registry(path: str | os.PathLike[str] | None = None) -> Registry:
+    """Parse a topic registry (default: the root layer's). A missing file is
+    an empty registry, not an error: a layer that renames no topic has none."""
+    if path is None:
+        path = tree().place(None, "topics")
     rows: list[Row] = []
     if not path or not os.path.exists(path):
         return Registry(rows, str(path))
@@ -219,11 +218,11 @@ def deleted_topics(files: Iterable[SourceFile]) -> list[bool]:
     return live
 
 
-def side(files: list[SourceFile]) -> tuple[list[align.Topic],
-                                           list[align.TopicMeta], list[Record]]:
+def side(files: list[SourceFile], master: Callable[[str], str]
+         ) -> tuple[list[align.Topic], list[align.TopicMeta], list[Record]]:
     """(topics, meta, records) for one language, all three in the same order."""
     _index, topics, _in_topic = align.scan(items for _, items in files)
-    meta = align.topic_meta(files)
+    meta = align.topic_meta(files, master)
     live = deleted_topics(files)
     records = [Record(master=meta[n][0], kind=topics[n][1] or "",
                       topic=topics[n][0], live=live[n])
@@ -231,22 +230,16 @@ def side(files: list[SourceFile]) -> tuple[list[align.Topic],
     return topics, meta, records
 
 
-def layers(terms: str) -> list[dict[str, Any]]:
+def sides(layout: Tree, layer: str | None) -> tuple[list[SourceFile], list[SourceFile]]:
+    """(English files, Spanish files) of one layer, as `align.align_tree`
+    reads them: the ancestry's English masters and the layer's own plugins."""
     from tools.tree import provenance
-    from tools.terms.term_store import Store
-    return provenance.ordered_layers(list(Store.load(terms).layers.values()))
-
-
-def sides(terms: str) -> Iterator[tuple[list[SourceFile], list[SourceFile]]]:
-    """(English files, Spanish files) per source layer, as align.main builds them."""
-    from tools.tree import provenance
-    english: dict[str, list[SourceFile]] = {}
-    for layer in layers(terms):
-        name, parent = layer["id"], layer["parent"]
-        en_files = list(english[parent] if parent else []) + [
-            (os.path.realpath(p), align.read_json(p)) for p in layer["en"]]
-        english[name] = en_files
-        yield en_files, list(provenance.source_files(layer["es"]))
+    en_files: list[SourceFile] = []
+    for item in layout.ancestry(layer):
+        en_files += [(os.path.realpath(p), align.read_json(p))
+                     for p in (layout.english(m) for m in item.masters)]
+    es_files = list(provenance.source_files(str(d) for d in layout.plugin_dirs(layer)))
+    return en_files, es_files
 
 
 def counted(records: Iterable[Record], live_only: bool
@@ -265,10 +258,12 @@ def as_written(records: Iterable[Record]) -> dict[tuple[str, str, str], str]:
 # --- seed -----------------------------------------------------------------
 
 def seed_rows(en_files: list[SourceFile], es_files: list[SourceFile],
-              registry: Registry) -> list[Row]:
-    """The registry the current pairing implies, keeping the notes already written."""
-    en_topics, en_meta, en_records = side(en_files)
-    es_topics, es_meta, es_records = side(es_files)
+              registry: Registry, master: Callable[[str], str]) -> list[Row]:
+    """The registry the current pairing implies, keeping the notes already written.
+
+    `master` names each file's declared master (`layout.Tree.file_master`)."""
+    en_topics, en_meta, en_records = side(en_files, master)
+    es_topics, es_meta, es_records = side(es_files, master)
     pairs = dict(align.pair_topics(en_topics, es_topics, None,
                                    en_meta, es_meta, registry))
     notes = registry.notes()
@@ -297,7 +292,8 @@ def seed_rows(en_files: list[SourceFile], es_files: list[SourceFile],
                                           "reading both topics")))
             continue
         # Another kind: a row only where the Spanish id is in no English master.
-        if any((m, record.kind, record.topic.lower()) in en_ids for m in MASTERS):
+        if any((m, record.kind, record.topic.lower()) in en_ids
+               for m in {key[0] for key in en_ids}):
             continue
         row = Row(record.master, record.kind, "", record.topic, "")
         rows.append(Row(row.master, row.kind, row.topic_en, row.topic_es,
@@ -309,7 +305,7 @@ def seed_rows(en_files: list[SourceFile], es_files: list[SourceFile],
     for j, record in enumerate(en_records):
         if record.kind != TOPIC or not record.topic.strip() or j in claimed:
             continue
-        elsewhere = sorted(m for m in MASTERS if m != record.master
+        elsewhere = sorted(m for m in {key[0] for key in es_ids} if m != record.master
                            and (m, TOPIC, record.topic.lower()) in es_ids)
         row = Row(record.master, TOPIC, record.topic, "", "")
         rows.append(Row(row.master, row.kind, row.topic_en, row.topic_es,
@@ -319,11 +315,10 @@ def seed_rows(en_files: list[SourceFile], es_files: list[SourceFile],
     return rows
 
 
-def seed(terms: str, path: str) -> int:
+def seed(layout: Tree, layer: str | None, path: str) -> int:
     registry = read_registry(path)
-    rows: list[Row] = []
-    for en_files, es_files in sides(terms):
-        rows.extend(seed_rows(en_files, es_files, registry))
+    en_files, es_files = sides(layout, layer)
+    rows = seed_rows(en_files, es_files, registry, layout.file_master)
     written = write_registry(path, rows)
     by_kind = collections.Counter(r.kind for r in rows)
     print(f"topics: {written} rows -> {path} "
@@ -383,11 +378,12 @@ def check_side(index: dict[tuple[str, str, str], list[Row]],
 
 
 def check_files(registry: Registry, en_files: list[SourceFile],
-                es_files: list[SourceFile], heuristics: bool
-                ) -> tuple[list[Problem], list[str]]:
-    """(problems, warnings) for one source layer."""
-    en_topics, en_meta, en_records = side(en_files)
-    es_topics, es_meta, es_records = side(es_files)
+                es_files: list[SourceFile], heuristics: bool,
+                master: Callable[[str], str]) -> tuple[list[Problem], list[str]]:
+    """(problems, warnings) for one source layer; `master` names each
+    file's declared master."""
+    en_topics, en_meta, en_records = side(en_files, master)
+    es_topics, es_meta, es_records = side(es_files, master)
     en_ids = counted(en_records, live_only=True)
     es_ids = counted(es_records, live_only=True)
     spelt = as_written(es_records) | as_written(en_records)
@@ -407,7 +403,7 @@ def check_files(registry: Registry, en_files: list[SourceFile],
                     spelt[(master, kind, topic)],
                     f"{count} live Spanish record(s), {rows} row(s)"))
             continue
-        if any((m, kind, topic) in en_ids for m in MASTERS):
+        if any((m, kind, topic) in en_ids for m in {key[0] for key in en_ids}):
             continue
         if not registry.by_es.get((master, kind, topic)):
             problems.append(Problem(
@@ -468,14 +464,11 @@ def heuristic_warnings(registry: Registry, en_topics: list[align.Topic],
     return out
 
 
-def check(terms: str, path: str, out: str, heuristics: bool) -> int:
+def check(layout: Tree, layer: str | None, path: str, out: str, heuristics: bool) -> int:
     registry = read_registry(path)
-    problems: list[Problem] = []
-    warnings: list[str] = []
-    for en_files, es_files in sides(terms):
-        found, warned = check_files(registry, en_files, es_files, heuristics)
-        problems.extend(found)
-        warnings.extend(warned)
+    en_files, es_files = sides(layout, layer)
+    problems, warnings = check_files(registry, en_files, es_files, heuristics,
+                                     layout.file_master)
     for warning in warnings:
         print(warning, file=sys.stderr)
     for problem in sorted(problems, key=lambda p: (p.kind, master_key(p.master),
@@ -502,17 +495,20 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("seed", "check"))
-    parser.add_argument("--terms", default=os.path.join(HERE, "terms"))
-    parser.add_argument("--registry", default=DEF_REGISTRY)
-    parser.add_argument("--out", default=DEF_OUT)
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
+    parser.add_argument("--registry", help="default: the layer's topic registry")
+    parser.add_argument("--out", help="default: topics.tsv in the layer's tmp folder")
     parser.add_argument("--no-heuristics", dest="heuristics",
                         action="store_false",
                         help="skip the diagnostic second pairing run")
     args = parser.parse_args(argv[1:])
     try:
+        layout = tree()
+        registry = args.registry or str(layout.place(args.layer, "topics"))
         if args.command == "seed":
-            return seed(args.terms, args.registry)
-        return check(args.terms, args.registry, args.out, args.heuristics)
+            return seed(layout, args.layer, registry)
+        out = args.out or str(layout.tmp(args.layer) / "topics.tsv")
+        return check(layout, args.layer, registry, out, args.heuristics)
     except (OSError, ValueError, KeyError) as error:
         print(f"topics: {error}", file=sys.stderr)
         return 2

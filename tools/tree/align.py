@@ -2,10 +2,12 @@
 """Build a table of English vs Spanish text, one row per translatable field.
 
 Usage:
-    align.py <out.tsv> --en <english.json>... --es <src_dir>...
+    python3 -m tools.tree.align <out.tsv> [--layer <id>]
 
-<english.json> are tes3conv dumps of the Bethesda masters. <src_dir> are the
-unpacked plugin directories under src/. Records are matched by type and id.
+The layer (default: the root layer) and its ancestry come from their
+layer.toml (tools/layout.py): each layer's English masters, as tes3conv
+dumps, and its unpacked Spanish plugin directories, each with the master it
+translates. Records are matched by type and id.
 
 Output columns: type, id, field, en, es, match, topic, layer, scope,
 en_sources, es_sources. Source columns are JSON path lists. Newlines and tabs inside
@@ -85,6 +87,7 @@ from tools.tree.aligned import AlignedRow
 from tools.tree.atomic import atomic_text
 
 if TYPE_CHECKING:
+    from tools.layout import Tree
     from tools.tree.provenance import FieldView, RecordIdentity, SourceFile
     from tools.links.topics import Registry
 
@@ -373,14 +376,6 @@ def index(records):
 
 # --- stage 4 evidence -----------------------------------------------------
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
-DEF_TOPICS = os.path.join(HERE, "topics.tsv")
-
-# The Bethesda masters, in load order. Every Spanish plugin translates one
-# of them, so a registry row is always resolved inside a named master.
-MASTERS = ("Morrowind", "Tribunal", "Bloodmoon")
-
 # The dialogue kinds the registry steers the pairing for. Greeting, Voice,
 # Persuasion and Journal ids are identical in both languages -- stage 2
 # pairs them by id -- so a row of one of those kinds records a divergence
@@ -441,39 +436,18 @@ def hard_tokens(text: str) -> collections.Counter[str]:
                                if t not in HARD_STOP)
 
 
-def master_of(path: str) -> str:
-    """The plugin a file belongs to: Morrowind, Tribunal, Bloodmoon, ...
-
-    A Spanish plugin directory is named after the master it translates
-    ("Espanol - Bloodmoon"); an English master is the file's own stem.
-    """
-    parts = os.path.normpath(path).split(os.sep)
-    for i, part in enumerate(parts[:-1]):
-        if part == "src":
-            name = parts[i + 1]
-            return name.split(" - ", 1)[1] if " - " in name else name
-    return os.path.splitext(os.path.basename(path))[0]
-
-
-def master_of_dir(src_dir: str) -> str:
-    """The master a Spanish plugin directory translates, from the directory's
-    own name ("Espanol - Bloodmoon" -> "Bloodmoon"), wherever it lives;
-    `master_of` needs a `src` path component to see it."""
-    name = os.path.basename(os.path.normpath(src_dir))
-    return name.split(" - ", 1)[1] if " - " in name else name
-
-
 def topic_meta(files: Iterable[SourceFile],
-               master: Callable[[str], str] | None = None) -> list[TopicMeta]:
+               master: Callable[[str], str]) -> list[TopicMeta]:
     """One `TopicMeta` per topic `scan` would produce, in the same order.
 
     Walks the same in-memory record lists, so it costs no extra parsing.
-    `master` names a file's master (default `master_of`).
+    `master` names a file's master as its layer declares it
+    (`layout.Tree.file_master`); no file name is read for it
+    (plan/261020-0900/I3).
     """
-    name_master = master or master_of
     out: list[TopicMeta] = []
     for path, records in files:
-        master_name = name_master(path)
+        master_name = master(path)
         shapes: list[str] | None = None
         tokens: collections.Counter[str] | None = None
         for rec in records:
@@ -487,8 +461,9 @@ def topic_meta(files: Iterable[SourceFile],
     return [(master, tuple(shapes), tokens) for master, shapes, tokens in out]
 
 
-def read_topics(path: str | os.PathLike[str] = DEF_TOPICS) -> Registry:
-    """The committed topic registry (`topics.tsv`); see tools/links/topics.py.
+def read_topics(path: str | os.PathLike[str] | None = None) -> Registry:
+    """A committed topic registry; see tools/links/topics.py. The default is
+    the root layer's.
 
     Imported lazily so that `topics.py`, which builds on this module, can
     own the file format without a circular import at module level.
@@ -963,12 +938,15 @@ def reused_rows(en, en_in, es_in, es_topics, paired, fallback):
 
 
 def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFile],
-                parent_fields: FieldView, coverage: Coverage | None = None
+                parent_fields: FieldView, coverage: Coverage | None = None, *,
+                master: Callable[[str], str], registry: Registry
                 ) -> tuple[list[AlignedRow], FieldView, list[CandidateRow]]:
     """Align one content layer without collapsing Spanish plugin copies.
 
-    `coverage`, when given, also collects the fields that end up on neither
-    side of a pair; see `Coverage`. It does not change a single aligned row.
+    `master` names each file's declared master and `registry` is the layer's
+    topic registry. `coverage`, when given, also collects the fields that
+    end up on neither side of a pair; see `Coverage`. It does not change a
+    single aligned row.
     """
     from tools.tree import provenance
 
@@ -976,8 +954,8 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
     _es, es_topics, _es_in = scan(items for _, items in es_files)
     fallback, spare, paired = dialogue_fallback(
         en_topics, es_topics, scoped=True,
-        en_meta=topic_meta(en_files), es_meta=topic_meta(es_files),
-        registry=read_topics())
+        en_meta=topic_meta(en_files, master), es_meta=topic_meta(es_files, master),
+        registry=registry)
     copies = list(provenance.records(es_files))
     fields, effective = provenance.resolve_fields(copies, layer, parent_fields)
     # Spanish entries by (topic index, id), to find a sex copy's sibling.
@@ -1100,51 +1078,55 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
     return [rows[k] for k in sorted(rows)], effective, candidates
 
 
-def main(argv: list[str]) -> None:
+def align_tree(layout: Tree, name: str | None
+               ) -> tuple[list[AlignedRow], list[CandidateRow], Coverage]:
+    """Align a layer with its ancestry, parents first (plan/261020-0900/D4).
+
+    Each layer reads its parent's English masters plus its own and its own
+    Spanish plugin directories; a field it leaves unchanged keeps its
+    parent's scope. Every master comes from a layer.toml.
+    """
     from tools.tree import provenance
+
+    views: dict[str, FieldView] = {}
+    english_files: dict[str, list[SourceFile]] = {}
+    rows: list[AlignedRow] = []
+    candidates: list[CandidateRow] = []
+    coverage = Coverage()
+    for layer in layout.ancestry(name):
+        parent = layer.parent
+        en_paths = [layout.english(master) for master in layer.masters]
+        for path in en_paths:
+            if not path.is_file():
+                raise ValueError(f"layer {layer.id}: missing en input {path}")
+        dirs = layout.plugin_dirs(layer.id)
+        for directory in dirs:
+            if not directory.is_dir():
+                raise ValueError(f"layer {layer.id}: missing es input {directory}")
+        en_files = list(english_files[parent] if parent else []) + [
+            (os.path.realpath(p), read_json(p)) for p in en_paths]
+        es_files = list(provenance.source_files(str(d) for d in dirs))
+        aligned, effective, spare = align_layer(
+            layer.id, en_files, es_files, views[parent] if parent else {}, coverage,
+            master=layout.file_master,
+            registry=read_topics(layout.place(layer.id, "topics")))
+        views[layer.id], english_files[layer.id] = effective, en_files
+        rows.extend(aligned)
+        candidates.extend(spare)
+    return rows, candidates, coverage
+
+
+def main(argv: list[str], layout: Tree | None = None) -> None:
+    from tools.layout import LayoutError, tree
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out")
-    parser.add_argument("--en", nargs="+")
-    parser.add_argument("--es", nargs="+")
-    parser.add_argument("--layers", help="version 1 source-layer manifest")
-    parser.add_argument("--terms", help="term-store directory with source-layer declarations")
+    parser.add_argument("--layer", help="the layer to align with its ancestry "
+                        "(default: the root layer)")
     args = parser.parse_args(argv[1:])
-    if args.layers and args.terms:
-        parser.error("choose --layers or --terms")
-    if (args.layers or args.terms) and (args.en or args.es):
-        parser.error("--layers/--terms cannot be combined with --en or --es")
-    if not (args.layers or args.terms) and not (args.en and args.es):
-        parser.error("provide --terms, --layers or both --en and --es (core inputs)")
     try:
-        if args.terms:
-            from tools.terms.term_store import Store
-            layers = provenance.ordered_layers(list(Store.load(args.terms).layers.values()))
-        else:
-            layers = (provenance.layers_from_manifest(args.layers) if args.layers else
-                      provenance.ordered_layers([dict(id="core", parent=None,
-                                                      en=args.en, es=args.es)]))
-        views: dict[str, FieldView] = {}
-        english_files: dict[str, list[SourceFile]] = {}
-        rows: list[AlignedRow] = []
-        candidates: list[CandidateRow] = []
-        owned_sources: dict[str, str] = {}
-        coverage = Coverage()
-        for layer in layers:
-            name, parent = layer["id"], layer["parent"]
-            en_files = list(english_files[parent] if parent else []) + [
-                (os.path.realpath(p), read_json(p)) for p in layer["en"]]
-            es_files = list(provenance.source_files(layer["es"]))
-            for path, _ in es_files:
-                if path in owned_sources:
-                    raise ValueError(f"ambiguous source {path}: {owned_sources[path]} and {name}")
-                owned_sources[path] = name
-            aligned, effective, spare = align_layer(
-                name, en_files, es_files, views[parent] if parent else {}, coverage)
-            views[name], english_files[name] = effective, en_files
-            rows.extend(aligned)
-            candidates.extend(spare)
-    except (ValueError, OSError, KeyError) as exc:
+        rows, candidates, coverage = align_tree(layout or tree(), args.layer)
+    except (ValueError, OSError, KeyError, LayoutError) as exc:
         parser.error(str(exc))
 
     # Stage both files before publishing either. The main table commits last;

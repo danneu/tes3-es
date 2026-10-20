@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import re
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, NotRequired, TypedDict, cast
 
-from tools.repo import ROOT as REPO
+from tools.layout import LayoutError, Tree, tree as layout_tree
 
 
 class English(TypedDict):
@@ -111,20 +112,11 @@ class Term(TypedDict):
 
 
 class Collection(TypedDict):
+    """One layer's terminology. The layer itself (id, parent, sources) is
+    declared in its layer.toml (plan/261020-0900/D2)."""
     version: int
-    id: str
-    parent: str | None
-    en: list[str]
-    es: list[str]
     terms: list[Term]
     legacy_notes: list[str]
-
-
-class SourceLayer(TypedDict):
-    id: str
-    parent: str | None
-    en: list[str]
-    es: list[str]
 
 
 @dataclass(frozen=True)
@@ -335,89 +327,83 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 class Store:
-    def __init__(self, root: Path, collections: dict[str, Collection],
-                 decisions_path: Path, decision_titles: dict[int, str]) -> None:
-        self.root = root
+    def __init__(self, collections: dict[str, Collection], parents: dict[str, str | None],
+                 decisions_path: Path, decision_titles: dict[int, str],
+                 layout: Tree) -> None:
+        self.layout = layout
         self.collections = collections
-        self.layers: dict[str, SourceLayer] = {
-            name: {"id": c["id"], "parent": c["parent"], "en": c["en"], "es": c["es"]}
-            for name, c in collections.items()}
+        self.parents = parents
+        self.root_layer = next(name for name, parent in parents.items() if parent is None)
         self.documents: dict[Path, Collection] = {}
+        self.term_index_path = layout.place(self.root_layer, "term-index")
         self.decisions_path = decisions_path
         self.decision_titles = decision_titles
         self._resolved: dict[str, dict[str, ResolvedTerm]] = {}
         for layer in sorted(collections):
             self._resolve(layer, set())
-        for collection in collections.values():
+        for name, collection in collections.items():
             for term in collection["terms"]:
                 for exception in term["exceptions"]:
                     if exception["scope"] not in collections:
                         raise ValueError(f"term {term['id']}: unknown exception scope {exception['scope']}")
-                    if collection["id"] not in self.lineage(exception["scope"]):
+                    if name not in self.lineage(exception["scope"]):
                         raise ValueError(f"term {term['id']}: exception scope is outside definition ancestry")
 
     @classmethod
-    def load(cls, root: str | Path = REPO / "terms", *,
-             decisions_path: str | Path = REPO / "DECISIONS.md") -> Store:
-        root = Path(root).resolve()
-        paths = sorted(root.glob("*/collection.json")) if root.is_dir() else [root]
+    def load(cls, layout: Tree | None = None, *,
+             decisions_path: str | Path | None = None) -> Store:
+        """Every layer's collection, as the layout places them."""
+        layout = layout or layout_tree()
         documents: dict[Path, Collection] = {}
-        for path in paths:
+        for layer in layout.ordered():
+            if not layout.has(layer.id, "terms"):
+                continue
+            path = layout.place(layer.id, "terms")
             try:
                 documents[path] = json.loads(path.read_text(), object_pairs_hook=_unique_object)
             except (ValueError, OSError) as exc:
                 raise ValueError(f"{path}: {exc}") from exc
-        store = cls.from_documents(documents, decisions_path=decisions_path)
-        store.root = root
-        return store
+        return cls.from_documents(documents, layout=layout, decisions_path=decisions_path)
 
     @classmethod
     def from_documents(cls, documents: dict[Path, Collection], *,
-                       decisions_path: str | Path = REPO / "DECISIONS.md") -> Store:
-        """Validate a complete prospective edit without touching disk or sources."""
-        decisions_path = Path(decisions_path).resolve()
+                       layout: Tree | None = None,
+                       decisions_path: str | Path | None = None) -> Store:
+        """Validate a complete prospective edit without touching disk or sources.
+
+        Each document belongs to the layer whose terms part the layout places
+        at its path; a layer with no document has an empty collection."""
+        layout = layout or layout_tree()
+        decisions_path = Path(decisions_path or layout.doc("decisions")).resolve()
         titles = {int(number): title for number, title in re.findall(
             r"^## (\d+)\. (.+)$", decisions_path.read_text(), re.MULTILINE)}
+        owner_of = {layout.place(layer.id, "terms").resolve(): layer.id
+                    for layer in layout.ordered()}
+        parents = {layer.id: layer.parent for layer in layout.ordered()}
         collections: dict[str, Collection] = {}
-        owners: dict[str, str] = {}
-        es_paths: list[tuple[Path, str]] = []
         for path, document in sorted(documents.items()):
             path = path.resolve()
             try:
+                if path not in owner_of:
+                    raise ValueError("no layer places its terms here")
+                name = owner_of[path]
                 data = copy.deepcopy(document)
                 obj = _object(data, set(Collection.__required_keys__), set(), str(path))
                 if type(obj["version"]) is not int or obj["version"] != 1:
                     raise ValueError("expected collection version 1")
-                name = _string(obj["id"], str(path))
-                if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", name):
-                    raise ValueError(f"invalid layer id {name!r}")
-                if obj["parent"] is not None:
-                    _string(obj["parent"], str(path))
-                if name in collections:
-                    raise ValueError(f"duplicate layer id {name}")
                 _strings(obj["legacy_notes"], str(path))
-                for side in ("en", "es"):
-                    inputs = _strings(obj[side], f"{path}.{side}")
-                    obj[side] = [str((path.parent / p).resolve()) for p in inputs]
-                    for source in obj[side]:
-                        if source in owners:
-                            raise ValueError(f"ambiguous source {source}: {owners[source]} and {name}")
-                        owners[source] = name
-                        if side == "es":
-                            current = Path(source)
-                            for prior, owner in es_paths:
-                                if current.is_relative_to(prior) or prior.is_relative_to(current):
-                                    raise ValueError(f"overlapping Spanish sources: {prior} ({owner}) and {current} ({name})")
-                            es_paths.append((current, name))
                 obj["terms"] = [_term(t, str(path), set(titles))
                                 for t in _list(obj["terms"], str(path))]
                 collections[name] = cast(Collection, obj)
-            except (ValueError, OSError) as exc:
+            except (ValueError, OSError, LayoutError) as exc:
                 raise ValueError(f"{path}: {exc}") from exc
-        if "core" not in collections or collections["core"]["parent"] is not None:
-            raise ValueError("core must exist and explicitly have no parent")
-        root = next(iter(documents)).resolve().parent.parent if documents else REPO / "terms"
-        store = cls(root, collections, decisions_path, titles)
+        root = layout.root_id
+        if root not in collections:
+            raise ValueError(f"the root layer {root} has no term collection")
+        for name in parents:
+            collections.setdefault(name, cast(Collection, {"version": 1, "terms": [],
+                                                           "legacy_notes": []}))
+        store = cls(collections, parents, decisions_path, titles, layout)
         store.documents = copy.deepcopy(documents)
         return store
 
@@ -430,9 +416,7 @@ class Store:
             raise ValueError(f"unknown or missing parent layer {layer}")
         visiting.add(layer)
         collection = self.collections[layer]
-        parent = collection["parent"]
-        if parent is None and layer != "core":
-            raise ValueError(f"layer {layer}: only core may have no parent")
+        parent = self.parents[layer]
         inherited = self._resolve(parent, visiting) if parent is not None else {}
         result = {key: ResolvedTerm(value.definition, layer, value.origin, value.ancestry)
                   for key, value in inherited.items()}
@@ -446,7 +430,7 @@ class Store:
                 raise ValueError(f"layer {layer}: undeclared inherited collision {key}; requires override")
             if "override" in term and key not in inherited:
                 raise ValueError(f"layer {layer}: unknown override target {key}")
-            if key not in inherited and not term["rationale"].strip() and layer != "core":
+            if key not in inherited and not term["rationale"].strip() and layer != self.root_layer:
                 raise ValueError(f"layer {layer}: addition {key} requires rationale")
             ancestry = inherited[key].ancestry if key in inherited else ()
             result[key] = ResolvedTerm(term, layer, layer, (*ancestry, TermVersion(layer, term)))
@@ -454,7 +438,8 @@ class Store:
         self._resolved[layer] = result
         return result
 
-    def resolve(self, layer: str = "core") -> dict[str, ResolvedTerm]:
+    def resolve(self, layer: str | None = None) -> dict[str, ResolvedTerm]:
+        layer = layer or self.root_layer
         if layer not in self._resolved:
             raise ValueError(f"unknown layer {layer}")
         return copy.deepcopy(self._resolved[layer])
@@ -462,28 +447,23 @@ class Store:
     def lineage(self, layer: str) -> tuple[str, ...]:
         if layer not in self.collections:
             raise ValueError(f"unknown layer {layer}")
-        parent = self.collections[layer]["parent"]
+        parent = self.parents[layer]
         return (*self.lineage(parent), layer) if parent is not None else (layer,)
 
-    def source_manifest(self) -> dict[str, Any]:
-        return {"version": 1, "layers": [
-            {"id": collection["id"], "parent": collection["parent"],
-             "en": list(collection["en"]), "es": list(collection["es"])}
-            for collection in sorted(self.collections.values(), key=lambda c: (len(self.lineage(c["id"])), c["id"]))]}
-
-    def ambiguities(self, layer: str = "core") -> dict[str, list[str]]:
+    def ambiguities(self, layer: str | None = None) -> dict[str, list[str]]:
         owners: dict[str, set[str]] = {}
         for term_id, term in self._resolved_for(layer).items():
             for form in term.definition["matching"]["forward_english_forms"]:
                 owners.setdefault(normalize(form), set()).add(term_id)
         return {form: sorted(ids) for form, ids in sorted(owners.items()) if len(ids) > 1}
 
-    def _resolved_for(self, layer: str) -> dict[str, ResolvedTerm]:
+    def _resolved_for(self, layer: str | None) -> dict[str, ResolvedTerm]:
+        layer = layer or self.root_layer
         if layer not in self._resolved:
             raise ValueError(f"unknown layer {layer}")
         return self._resolved[layer]
 
-    def lookup(self, query: str, layer: str = "core") -> list[ResolvedTerm]:
+    def lookup(self, query: str, layer: str | None = None) -> list[ResolvedTerm]:
         needle = normalize(query).strip()
         results: list[ResolvedTerm] = []
         for key, resolved in sorted(self._resolved_for(layer).items()):
@@ -503,13 +483,15 @@ class Store:
 
     def decision_index(self) -> str:
         lines = ["# Term-to-decision index", "", "Generated by `just term-index`; edit the collections, not this file.", ""]
+        # Each link resolves from the index's own folder (plan/261020-0900/PO10).
+        target = os.path.relpath(self.decisions_path, self.term_index_path.resolve().parent)
         for layer in sorted(self.collections):
             lines.extend([f"## {layer}", ""])
             for term_id, resolved in sorted(self._resolved[layer].items()):
                 term = resolved.definition
-                current = ", ".join(f"[{n}](../DECISIONS.md#{self._decision_anchor(n)})"
+                current = ", ".join(f"[{n}]({target}#{self._decision_anchor(n)})"
                                     for n in term["decision_refs"]) or "none recorded"
-                historical = ", ".join(f"[{n}](../DECISIONS.md#{self._decision_anchor(n)})"
+                historical = ", ".join(f"[{n}]({target}#{self._decision_anchor(n)})"
                                        for n in term["historical_decision_refs"]) or "none"
                 chain = " -> ".join(item.layer for item in resolved.ancestry)
                 lines.append(f"- `{term_id}`: {term['english']['canonical']} -> {term['spanish']['preferred']}; "

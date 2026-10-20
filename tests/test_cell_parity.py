@@ -10,7 +10,15 @@ import tempfile
 from typing import Any
 import unittest
 
+from fixture_layers import Declared, build, write
+from tools import layout
 from tools.checks import cell_parity  # noqa: E402
+
+# The master each fixture plugin directory translates, as its layer.toml
+# declares it (plan/261020-0900/I3).
+DECLARED: dict[str, str] = {'Espanol - Morrowind': 'Morrowind',
+                            'Espanol - Tribunal': 'Tribunal',
+                            'Espanol - Bloodmoon': 'Bloodmoon'}
 
 Record = dict[str, Any]
 
@@ -98,59 +106,51 @@ class CellParityTest(unittest.TestCase):
                  keep: str = '', registry: str = '') -> tuple[int, str]:
         """`registry` holds topics.tsv rows, English -> Spanish, of the
         Morrowind master, which the Spanish plugin directory translates."""
+        return self.run_dirs({'Morrowind': en}, {'Espanol - Morrowind': es}, registry, keep)
+
+    def run_dirs(self, en: dict[str, list[Record]], es: dict[str, list[Record]],
+                 registry: str, keep: str = '',
+                 declared: dict[str, str] | None = None) -> tuple[int, str]:
+        """English masters by name, Spanish plugins by directory name, in
+        the order given, declared in one layer; `declared` names the master
+        each plugin directory translates (default `DECLARED`)."""
+        masters = declared or DECLARED
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / 'en.json').write_text(json.dumps(en))
-            plugin = root / 'src' / 'Espanol - Morrowind'
-            plugin.mkdir(parents=True)
-            (plugin / 'records.json').write_text(json.dumps(es))
+            plugins = [(name, masters[name]) for name in es]
+            names = list(en) + [m for _, m in plugins if m not in en]
+            tree = build(root, Declared('core', masters=names, plugins=plugins))
+            argv = ['cell_parity', '--en']
+            for master, records in en.items():
+                argv.append(str(write(tree.english(master), json.dumps(records))))
+            argv.append('--src')
+            for plugin in tree.plugin_dirs('core'):
+                write(plugin / 'records.json', json.dumps(es[plugin.name]))
+                argv.append(str(plugin))
             if keep:
                 (root / 'keep.tsv').write_text('# kind\tvalue\tnote\n' + keep)
             (root / 'topics.tsv').write_text(registry)
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                code = cell_parity.main(['cell_parity', '--en', str(root / 'en.json'),
-                                         '--src', str(plugin),
-                                         '--keep', str(root / 'keep.tsv'),
-                                         '--registry', str(root / 'topics.tsv')])
-        return code, out.getvalue()
-
-    def run_dirs(self, en: dict[str, list[Record]], es: dict[str, list[Record]],
-                 registry: str, parent: str = 'src') -> tuple[int, str]:
-        """English masters by file name, Spanish plugins by directory name,
-        the plugins under `parent`, in the order given."""
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            argv = ['cell_parity', '--en']
-            for name, records in en.items():
-                (root / name).write_text(json.dumps(records))
-                argv.append(str(root / name))
-            argv.append('--src')
-            for name, records in es.items():
-                plugin = root / parent / name
-                plugin.mkdir(parents=True)
-                (plugin / 'records.json').write_text(json.dumps(records))
-                argv.append(str(plugin))
-            (root / 'topics.tsv').write_text(registry)
             argv += ['--keep', str(root / 'keep.tsv'), '--registry', str(root / 'topics.tsv')]
             out = io.StringIO()
-            with contextlib.redirect_stdout(out):
+            with contextlib.redirect_stdout(out), layout.override(tree):
                 code = cell_parity.main(argv)
         return code, out.getvalue()
 
-    def test_the_master_comes_from_the_plugin_directory_name(self) -> None:
-        # Outside a `src` directory the renamed topic still pairs by its
-        # master, so the sibling filter is found; an unknown master stops.
+    def test_the_master_comes_from_the_layer_declaration(self) -> None:
+        # Whatever the directory is called, the renamed topic pairs by its
+        # declared master, so the sibling filter is found; a master in no
+        # registry row stops.
         en = english() + [topic('door'), info('30', cell='Raven Rock, Mine Entrance')]
         es = spanish(FIXED, OVERRIDE + [topic('raíces'), info('10', cell='Roca del Cuervo, Mina, Entrada'),
                                         topic('door'), info('30', cell='Roca del Cuervo, Mina, Entrada')])
         row = 'Morrowind\tTopic\troots\traíces\t\n'
-        code, out = self.run_dirs({'Morrowind.json': en}, {'Espanol - Morrowind': es}, row,
-                                  parent='elsewhere')
+        code, out = self.run_dirs({'Morrowind': en}, {'Traducción': es}, row,
+                                  declared={'Traducción': 'Morrowind'})
         self.assertEqual(code, 1)
         self.assertIn("cell-parity: record 'DialogueInfo 10'", out)
         with self.assertRaises(SystemExit) as stop:
-            self.run_dirs({'Morrowind.json': en}, {'Traducción': es}, row, parent='elsewhere')
+            self.run_dirs({'Morrowind': en}, {'Traducción': es}, row,
+                          declared={'Traducción': 'Traducción'})
         self.assertIn("master 'Traducción' is in no row of the topic registry", str(stop.exception))
 
     def test_the_same_english_topic_pairs_per_master(self) -> None:
@@ -159,8 +159,8 @@ class CellParityTest(unittest.TestCase):
         # master, so a sibling filter in either copy is found.
         rows = ('Morrowind\tTopic\tmy trade\tmi oficio\t\n'
                 'Tribunal\tTopic\tmy trade\tmi ocupación\t\n')
-        en = {'Morrowind.json': english() + [topic('my trade'), info('50', cell='Raven Rock, Mine')],
-              'Tribunal.json': [topic('my trade'), info('51', cell='Raven Rock, Mine')]}
+        en = {'Morrowind': english() + [topic('my trade'), info('50', cell='Raven Rock, Mine')],
+              'Tribunal': [topic('my trade'), info('51', cell='Raven Rock, Mine')]}
         for swapped in ('', 'Espanol - Morrowind', 'Espanol - Tribunal'):
             cell = {d: ('Roca del Cuervo, Mina, Entrada' if d == swapped else 'Roca del Cuervo, Mina')
                     for d in ('Espanol - Morrowind', 'Espanol - Tribunal')}
@@ -252,7 +252,7 @@ class CellParityTest(unittest.TestCase):
         code, out = self.run_gate(en, spanish(FIXED, OVERRIDE))
         self.assertEqual(code, 1)
         self.assertIn("cell-parity: running 'Holamayan': English record left running "
-                      "(1 records, e.g. en.json: Script Pilgrim)", out)
+                      "(1 records, e.g. Morrowind.json: Script Pilgrim)", out)
         self.assertIn('  LOST   Monasterio Holamayan', out)
         # A literal that now covers no cell at all is cell_refs.py's to report.
         code, out = self.run_gate(english(), spanish(FIXED))
@@ -502,9 +502,9 @@ class CellParityTest(unittest.TestCase):
         # last copy left the first to the value pass, where Gnaar Mok is
         # some English value's cover, so the swap passed.
         places = [exterior('Ald Velothi', 5), exterior('Gnaar Mok', 6)]
-        en = {'Morrowind.json': english() + places + [
+        en = {'Morrowind': english() + places + [
                   topic('rumors'), info('60', cell='Ald Velothi'), info('61', cell='Gnaar Mok')],
-              'Bloodmoon.json': [topic('rumors'), info('60', cell='Ald Velothi')]}
+              'Bloodmoon': [topic('rumors'), info('60', cell='Ald Velothi')]}
         rows = ('Morrowind\tTopic\troots\traíces\t\n'
                 'Bloodmoon\tTopic\trumors\trumors\t\n')
         for swap in (False, True):

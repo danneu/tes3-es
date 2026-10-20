@@ -1,65 +1,113 @@
 """Behavioral coverage for source provenance and field scope in alignment."""
 
+import contextlib
 import csv
+import io
 import json
+from dataclasses import dataclass, field
 from pathlib import Path
-import subprocess
-import sys
 import tempfile
 from typing import Any
 import unittest
-from tools.repo import ROOT
+
+from tools import layout
+from tools.tree import align
 
 
-ALIGN = "tools.tree.align"
+@dataclass
+class Spec:
+    """One fixture layer: its declaration and the records it carries."""
+    name: str
+    parent: str | None
+    spanish: list[dict[str, Any]]
+    english: list[dict[str, Any]] | None
+    # Further plugin directories of the layer: directory name -> file -> records.
+    extra: dict[str, dict[str, list[dict[str, Any]]]] = field(default_factory=dict)
+    masters: list[str] | None = None
+    plugin_master: str | None = None
 
 
 class AlignmentTests(unittest.TestCase):
     def setUp(self) -> None:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name).resolve()
-        self.output = self.root / "aligned.tsv"
-        self.candidates = self.root / "aligned.candidates.tsv"
-        self.manifest = self.root / "layers.json"
-        self.layers: list[dict[str, Any]] = []
+        self.temp = Path(temporary.name).resolve()
+        self.runs = 0
+        self.root = self.temp
+        self.output = self.temp / "aligned.tsv"
+        self.candidates = self.temp / "aligned.candidates.tsv"
+        self.specs: list[Spec] = []
         self.sources: list[Path] = []
+        self.files: dict[tuple[str, str, str], Path] = {}
 
-    def write_json(self, relative: str, records: list[dict[str, Any]]) -> Path:
-        path = self.root / relative
+    def layer(self, name: str, parent: str | None, spanish: list[dict[str, Any]],
+              english: list[dict[str, Any]] | None = None) -> Spec:
+        """Declare a layer whose one plugin (named after it) holds `spanish`
+        and, when `english` is given, whose own master (named after it) is it."""
+        spec = Spec(name, parent, spanish, english)
+        self.specs.append(spec)
+        return spec
+
+    def build(self) -> layout.Tree:
+        """A fresh tree for the specs; each plugin translates the nearest
+        master of its ancestry."""
+        self.runs += 1
+        self.root = self.temp / f"tree{self.runs}"
+        self.sources, self.files = [], {}
+        by_name = {spec.name: spec for spec in self.specs}
+
+        def master_for(spec: Spec) -> str:
+            if spec.plugin_master:
+                return spec.plugin_master
+            if spec.english is not None:
+                return spec.name
+            assert spec.parent is not None and spec.parent in by_name
+            return master_for(by_name[spec.parent])
+
+        for spec in self.specs:
+            masters = spec.masters if spec.masters is not None else (
+                [spec.name] if spec.english is not None else [])
+            plugins = [(spec.name, master_for(spec))]
+            plugins += [(directory, master_for(spec)) for directory in spec.extra]
+            layout.write_layer(self.root, spec.name, spec.parent, masters, plugins)
+        tree = layout.Tree(self.root)
+        for spec in self.specs:
+            dirs = {path.name: path for path in tree.plugin_dirs(spec.name)}
+            self.write(dirs[spec.name] / "records.json", spec.spanish, (spec.name, spec.name, "records.json"))
+            for directory, files in spec.extra.items():
+                for name, records in files.items():
+                    self.write(dirs[directory] / name, records, (spec.name, directory, name))
+            if spec.english is not None:
+                self.write(tree.english(spec.name), spec.english, (spec.name, "en", ""))
+        return tree
+
+    def write(self, path: Path, records: list[dict[str, Any]], key: tuple[str, str, str]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
         self.sources.append(path)
-        return path
+        self.files[key] = path
 
-    def layer(self, name: str, parent: str | None, spanish: list[dict[str, Any]],
-              english: list[dict[str, Any]] | None = None) -> Path:
-        source = self.write_json(f"{name}/records.json", spanish)
-        masters = []
-        if english is not None:
-            master = self.write_json(f"{name}.json", english)
-            masters.append(master.name)
-        layer = {"id": name, "parent": parent, "en": masters, "es": [name]}
-        self.layers.append(layer)
-        return source
-
-    def run_alignment(self, legacy: bool = False) -> subprocess.CompletedProcess[str]:
-        self.manifest.write_text(json.dumps({"version": 1, "layers": self.layers}),
-                                 encoding="utf-8")
+    def run_alignment(self, layer: str | None = None) -> tuple[int, str]:
+        """(exit status, stderr) of `align` over a fresh tree."""
+        errors = io.StringIO()
+        try:
+            tree = self.build()
+        except layout.LayoutError as error:
+            return 1, str(error)
         before = {path: path.read_bytes() for path in self.sources}
-        if legacy:
-            arguments = ["--en", str(self.root / self.layers[0]["en"][0]),
-                         "--es", str(self.root / self.layers[0]["es"][0])]
-        else:
-            arguments = ["--layers", str(self.manifest)]
-        result = subprocess.run([sys.executable, "-m", ALIGN, str(self.output), *arguments],
-                                cwd=ROOT, capture_output=True, text=True)
+        argv = ["align", str(self.output)] + (["--layer", layer] if layer else [])
+        code = 0
+        with contextlib.redirect_stderr(errors):
+            try:
+                align.main(argv, tree)
+            except SystemExit as exit:
+                code = int(exit.code or 0)
         self.assertEqual({path: path.read_bytes() for path in self.sources}, before)
-        return result
+        return code, errors.getvalue()
 
-    def rows(self, legacy: bool = False) -> list[dict[str, Any]]:
-        result = self.run_alignment(legacy)
-        self.assertEqual(result.returncode, 0, result.stderr)
+    def rows(self, layer: str | None = None) -> list[dict[str, Any]]:
+        code, errors = self.run_alignment(layer)
+        self.assertEqual(code, 0, errors)
         with self.output.open(encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream, delimiter="\t")
             self.assertIsNotNone(reader.fieldnames)
@@ -71,12 +119,12 @@ class AlignmentTests(unittest.TestCase):
             row["es_sources"] = json.loads(row["es_sources"])
         return rows
 
-    def assert_rejected(self, diagnostic: str) -> None:
+    def assert_rejected(self, diagnostic: str, layer: str | None = None) -> None:
         self.output.write_text("existing aligned data\n", encoding="utf-8")
         self.candidates.write_text("existing candidates\n", encoding="utf-8")
-        result = self.run_alignment()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn(diagnostic, result.stderr)
+        code, errors = self.run_alignment(layer)
+        self.assertNotEqual(code, 0)
+        self.assertIn(diagnostic, errors)
         self.assertEqual(self.output.read_text(), "existing aligned data\n")
         self.assertEqual(self.candidates.read_text(), "existing candidates\n")
 
@@ -91,17 +139,17 @@ class AlignmentTests(unittest.TestCase):
                 {"type": "DialogueInfo", "id": entry, "text": text,
                  "speaker_id": speaker}]
 
-    def test_legacy_core_defaults_preserve_text_and_exact_source_paths(self) -> None:
+    def test_core_preserves_text_and_exact_source_paths(self) -> None:
         spanish = self.book(text="Line one\nLine two\t\\literal", _note="Keep me")
-        source = self.layer("core", None, [spanish], [self.book("Book", "Text")])
-        rows = self.rows(legacy=True)
+        self.layer("core", None, [spanish], [self.book("Book", "Text")])
+        rows = self.rows()
         self.assertEqual(len(rows), 2)
         by_field = {r["field"]: r for r in rows}
         self.assertEqual(by_field["text"]["es"], "Line one\\nLine two\\t\\\\literal")
         for row in rows:
             self.assertEqual((row["layer"], row["scope"]), ("core", "core"))
-            self.assertEqual(row["es_sources"], [str(source)])
-            self.assertEqual(row["en_sources"], [str(self.root / "core.json")])
+            self.assertEqual(row["es_sources"], [str(self.files[("core", "core", "records.json")])])
+            self.assertEqual(row["en_sources"], [str(self.files[("core", "en", "")])])
 
     def test_each_field_inherits_independently_and_unrelated_fields_do_not_change_scope(self) -> None:
         self.layer("core", None, [self.book(), {"type": "Book", "id": "partial", "name": "Titulo"}],
@@ -112,7 +160,7 @@ class AlignmentTests(unittest.TestCase):
                                      "text": "Campo nuevo"},
                                     {"type": "Book", "id": "new", "name": "Nuevo"}],
                    [{"type": "Book", "id": "new", "name": "New"}])
-        scopes = {(r["id"], r["field"]): r["scope"] for r in self.rows()
+        scopes = {(r["id"], r["field"]): r["scope"] for r in self.rows("child")
                   if r["layer"] == "child"}
         self.assertEqual(scopes, {("book", "name"): "core", ("book", "text"): "child",
                                   ("partial", "name"): "core", ("partial", "text"): "child",
@@ -123,8 +171,9 @@ class AlignmentTests(unittest.TestCase):
         self.layer("child", "core", [self.book(text="Otro texto")])
         self.layer("grandchild", "child", [self.book(text="Otro texto", weight=30)])
         self.layer("sibling", "core", [self.book(text="Otro texto")])
-        self.layers.reverse()  # Declaration order is not ancestry.
-        scopes = {(r["layer"], r["field"]): r["scope"] for r in self.rows()}
+        self.specs.reverse()  # Declaration order is not ancestry.
+        scopes = {(r["layer"], r["field"]): r["scope"] for r in self.rows("grandchild")}
+        scopes.update({(r["layer"], r["field"]): r["scope"] for r in self.rows("sibling")})
         self.assertEqual(scopes[("grandchild", "name")], "core")
         self.assertEqual(scopes[("grandchild", "text")], "child")
         self.assertEqual(scopes[("sibling", "text")], "sibling")
@@ -134,7 +183,7 @@ class AlignmentTests(unittest.TestCase):
         self.layer("core", None, [self.book()], [self.book("Book", "Text")])
         self.layer("child", "core", [])
         self.layer("grandchild", "child", [self.book()])
-        rows = [r for r in self.rows() if r["layer"] == "grandchild"]
+        rows = [r for r in self.rows("grandchild") if r["layer"] == "grandchild"]
         self.assertEqual(len(rows), 2)
         self.assertEqual({r["scope"] for r in rows}, {"core"})
 
@@ -146,7 +195,7 @@ class AlignmentTests(unittest.TestCase):
         self.layer("core", None, spanish, english)
         self.layer("child", "core", self.dialogue("First", "Primero", speaker="one")
                    + self.dialogue("Second", "Cambiado", speaker="two"))
-        rows = {(r["layer"], r["topic"]): r for r in self.rows()}
+        rows = {(r["layer"], r["topic"]): r for r in self.rows("child")}
         self.assertEqual(len(rows), 4)
         self.assertEqual(rows[("child", "First")]["en"], "First English")
         self.assertEqual(rows[("child", "Second")]["en"], "Second English")
@@ -170,10 +219,10 @@ class AlignmentTests(unittest.TestCase):
                    self.dialogue("First", "First English"))
         self.layer("child", "core", self.dialogue("First", "Cambiado"),
                    self.dialogue("First", "Updated English"))
-        rows = {r["layer"]: r for r in self.rows()}
+        rows = {r["layer"]: r for r in self.rows("child")}
         self.assertEqual(rows["core"]["en"], "First English")
         self.assertEqual(rows["child"]["en"], "Updated English")
-        self.assertEqual(rows["child"]["en_sources"], [str(self.root / "child.json")])
+        self.assertEqual(rows["child"]["en_sources"], [str(self.files[("child", "en", "")])])
 
     def test_unclaimed_candidates_keep_english_from_their_own_topic(self) -> None:
         english = self.dialogue("First", "First anchor", entry="anchor-one")
@@ -210,7 +259,7 @@ class AlignmentTests(unittest.TestCase):
         self.layer("core", None, spanish, english)
 
     def coverage_ids(self) -> set[str]:
-        path = self.root / "aligned.coverage.tsv"
+        path = self.temp / "aligned.coverage.tsv"
         with path.open(encoding="utf-8", newline="") as stream:
             return {r["id"] for r in csv.DictReader(stream, delimiter="\t")}
 
@@ -236,18 +285,20 @@ class AlignmentTests(unittest.TestCase):
         }
         for name, female in cases.items():
             with self.subTest(name):
-                self.layers, self.sources = [], []
+                self.specs = []
                 self.sex_copy_layer(female)
                 ids = {r["id"] for r in self.rows()}
                 self.assertNotIn("copy", ids)
                 self.assertEqual(self.coverage_ids(), {"copy"})
 
     def test_conflicting_copies_survive_with_all_exact_source_locations(self) -> None:
-        first = self.layer("core", None, [self.book()], [self.book("Book", "Text")])
-        same = self.write_json("copy/same.json", [self.book()])
-        other = self.write_json("copy/other.json", [self.book(name="Otro libro")])
-        self.layers[0]["es"].append("copy")
+        core = self.layer("core", None, [self.book()], [self.book("Book", "Text")])
+        core.extra["copy"] = {"same.json": [self.book()],
+                              "other.json": [self.book(name="Otro libro")]}
         rows = self.rows()
+        first = self.files[("core", "core", "records.json")]
+        same = self.files[("core", "copy", "same.json")]
+        other = self.files[("core", "copy", "other.json")]
         names = {r["es"]: r for r in rows if r["field"] == "name"}
         self.assertEqual(set(names), {"Libro", "Otro libro"})
         self.assertEqual(set(names["Libro"]["es_sources"]), {str(first), str(same)})
@@ -256,51 +307,44 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(set(text_row["es_sources"]), {str(first), str(same), str(other)})
 
     def test_ambiguous_parent_field_fails_even_when_child_matches_one_copy(self) -> None:
-        self.layer("core", None, [self.book()], [self.book("Book", "Text")])
-        self.write_json("core/conflict.json", [self.book(name="Otro libro")])
+        core = self.layer("core", None, [self.book()], [self.book("Book", "Text")])
+        core.extra["conflict"] = {"conflict.json": [self.book(name="Otro libro")]}
         self.layer("child", "core", [self.book()])
-        self.assert_rejected("ambiguous parent field")
+        self.assert_rejected("ambiguous parent field", "child")
 
     def test_identical_parent_copies_are_unambiguous(self) -> None:
-        self.layer("core", None, [self.book()], [self.book("Book", "Text")])
-        self.write_json("core/copy.json", [self.book()])
+        core = self.layer("core", None, [self.book()], [self.book("Book", "Text")])
+        core.extra["copy"] = {"copy.json": [self.book()]}
         self.layer("child", "core", [self.book()])
-        rows = [r for r in self.rows() if r["layer"] == "child"]
+        rows = [r for r in self.rows("child") if r["layer"] == "child"]
         self.assertEqual(len(rows), 2)
         self.assertEqual({r["scope"] for r in rows}, {"core"})
 
     def test_invalid_parent_declarations_fail_without_replacing_outputs(self) -> None:
         self.layer("core", None, [self.book()], [self.book("Book", "Text")])
-        self.layer("child", "core", [])
-        self.layer("grandchild", "child", [])
-        original = json.loads(json.dumps(self.layers))
+        child = self.layer("child", "core", [])
+        grandchild = self.layer("grandchild", "child", [])
+        child.plugin_master = grandchild.plugin_master = "core"
         for invalid, expected in [("missing", "missing parent"),
-                                  (None, "only core"),
+                                  (None, "exactly one layer"),
                                   ("grandchild", "cycle")]:
             with self.subTest(parent=invalid):
-                self.layers = json.loads(json.dumps(original))
-                self.layers[1]["parent"] = invalid
-                self.assert_rejected(expected)
-        self.layers = original
-        del self.layers[1]["parent"]
-        self.assert_rejected("parent explicitly")
+                child.parent = invalid
+                self.assert_rejected(expected, "grandchild")
 
-    def test_missing_and_ambiguously_owned_inputs_are_rejected(self) -> None:
+    def test_missing_and_doubly_claimed_inputs_are_rejected(self) -> None:
         self.layer("core", None, [self.book()], [self.book("Book", "Text")])
-        self.layer("child", "core", [])
-        original = json.loads(json.dumps(self.layers))
-        for side, paths, diagnostic in [("en", ["missing.json"], "missing en input"),
-                                        ("es", ["missing"], "missing es input"),
-                                        ("en", ["core.json"], "ambiguous source"),
-                                        ("es", ["core"], "ambiguous source")]:
-            with self.subTest(side=side, paths=paths):
-                self.layers = json.loads(json.dumps(original))
-                self.layers[1][side] = paths
-                self.assert_rejected(diagnostic)
-        self.layers = original
-        nested = self.write_json("core/nested/other.json", [self.book()])
-        self.layers[1]["es"] = [str(nested.parent)]
-        self.assert_rejected("ambiguous source")
+        child = self.layer("child", "core", [])
+        child.masters = ["absent"]
+        child.plugin_master = "core"
+        code, errors = self.run_alignment("child")
+        self.assertNotEqual(code, 0)
+        self.assertIn("missing en input", errors)
+        child.masters = ["core"]
+        self.assert_rejected("repeat a master", "child")
+        child.masters = None
+        child.extra["core"] = {"records.json": [self.book()]}
+        self.assert_rejected("claimed by core and child", "child")
 
 
 if __name__ == "__main__":

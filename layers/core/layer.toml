@@ -1,0 +1,28 @@
+# The core layer: vanilla Morrowind GOTY (Morrowind, Tribunal, Bloodmoon)
+# translated end to end. This file is the layer's only declaration
+# (plan/261020-0900/D2); tools/layout.py reads it and owns every path.
+#
+# parent   the layer this one builds on; "" only for the root layer.
+# version  the release version (just release).
+# release  the name of the release folder and zip.
+# masters  the English masters this layer adds, in load order.
+# plugins  the Spanish plugins in load order: each one's directory and the
+#          master it translates.
+
+id = "core"
+parent = ""
+version = "0.0.1"
+release = "tes3-es"
+masters = ["Morrowind", "Tribunal", "Bloodmoon"]
+
+[[plugins]]
+directory = "Espanol - Morrowind"
+master = "Morrowind"
+
+[[plugins]]
+directory = "Espanol - Tribunal"
+master = "Tribunal"
+
+[[plugins]]
+directory = "Espanol - Bloodmoon"
+master = "Bloodmoon"

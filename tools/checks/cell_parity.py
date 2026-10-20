@@ -98,7 +98,6 @@ RefKey = tuple[str, int, int, int]
 Value = tuple[bool, str]
 Cells = frozenset[str]
 
-KEEP = "cell-parity-keep.tsv"
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "value", "note")
 KINDS: tuple[str, ...] = ("record", "spanish", "running", "english")
 
@@ -293,9 +292,12 @@ TopicMap = dict[tuple[str, str], str]   # (master, Spanish topic) -> English top
 
 
 def master_of(path: str, file_master: dict[str, str] | None) -> str:
-    """The master a Spanish file translates: its --src directory's, else
-    what align.master_of reads from a `src/Espanol - X` path."""
-    return (file_master or {}).get(path) or align.master_of(path)
+    """The master of a content file as its layer declares it (`file_master`,
+    built from tools/layout.py); an undeclared file is an error
+    (plan/261020-0900/I3)."""
+    if not file_master or path not in file_master:
+        raise ValueError(f"{path}: no declared master")
+    return file_master[path]
 
 
 def check_masters(corpus: dict[str, list[Record]], file_master: dict[str, str] | None,
@@ -309,8 +311,7 @@ def check_masters(corpus: dict[str, list[Record]], file_master: dict[str, str] |
         master = master_of(path, file_master)
         if master not in known:
             sys.exit(f"cell-parity: {path}: master {master!r} is in no row of the "
-                     f"topic registry (known: {', '.join(sorted(known))}); name the "
-                     f"plugin directory 'Espanol - <master>'")
+                     f"topic registry (known: {', '.join(sorted(known))})")
 
 
 def topic_map(registry: topics.Registry) -> TopicMap:
@@ -361,7 +362,7 @@ def refit_keys(masters: dict[str, list[Record]], corpus: dict[str, list[Record]]
     _es, es_topics, _es_in = align.scan(recs for _p, recs in es_files)
     fallback, _spare, paired = align.dialogue_fallback(
         en_topics, es_topics, scoped=True,
-        en_meta=align.topic_meta(en_files),
+        en_meta=align.topic_meta(en_files, lambda p: master_of(p, file_master)),
         es_meta=align.topic_meta(es_files, lambda p: master_of(p, file_master)),
         registry=registry, shape_only=True)
     en_ids = {str(rec.get("id", "")).lower() for recs in masters.values() for rec in recs
@@ -392,7 +393,7 @@ def keyed_all(corpus: dict[str, list[Record]],
               ) -> dict[RecKey, list[tuple[str, Record]]]:
     """Every record of each key in load order, with its path. An info
     under a Topic that `renamed` (topic_map) names for the file's master
-    (`file_master`, from the --src directory name; else align.master_of)
+    (`file_master`, from the layer declarations)
     is keyed by the English topic; an info `refit` (refit_keys) names, by
     the English info it translates. Two Spanish records can share a key: a
     later plugin's copy of an info (same id, or a re-created one that
@@ -464,7 +465,7 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
           file_master: dict[str, str] | None = None) -> list[str]:
     """Every problem, one block of lines each; `used` collects keep rows.
     `registry` (topics.tsv) pairs the infos of renamed topics; `file_master`
-    names the master of each Spanish file (see master_of)."""
+    names the master of each content file, English and Spanish (see master_of)."""
     check_masters(corpus, file_master, registry)
     en, es = World(), World()
     for records in masters.values():
@@ -636,24 +637,36 @@ def load_json(path: str) -> list[Record]:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    ap.add_argument("--en", nargs="+", required=True,
-                    help="English masters as tes3conv JSON, in load order")
-    ap.add_argument("--src", nargs="+", required=True, help="Spanish plugin trees, in load order")
-    ap.add_argument("--keep", default=KEEP)
-    ap.add_argument("--registry", default=topics.DEF_REGISTRY,
-                    help="the topic registry that pairs renamed topics (topics.tsv)")
+    ap.add_argument("--layer", help="the layer (default: the root layer)")
+    ap.add_argument("--en", nargs="+",
+                    help="English masters as tes3conv JSON, in load order "
+                         "(default: the layer's masters)")
+    ap.add_argument("--src", nargs="+",
+                    help="Spanish plugin trees, in load order (default: the layer's "
+                         "ancestry's plugin directories)")
+    ap.add_argument("--keep")
+    ap.add_argument("--registry", help="the topic registry that pairs renamed topics")
     args = ap.parse_args(argv[1:])
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    en = args.en or [str(layout.english(m)) for m in layout.masters(layer)]
+    src = args.src or [str(d) for item in layout.ancestry(layer)
+                       for d in layout.plugin_dirs(item.id)]
+    keep = args.keep or str(layout.path(layer, "cell-parity-keep"))
+    registry = args.registry or str(layout.place(layer, "topics"))
 
-    masters = {os.path.basename(p): load_json(p) for p in args.en}
+    masters = {os.path.basename(p): load_json(p) for p in en}
+    # Every content file's master, as the layers declare it (I3).
+    file_master: dict[str, str] = {os.path.basename(p): layout.english_master(p) for p in en}
     corpus: dict[str, list[Record]] = {}
-    file_master: dict[str, str] = {}
-    for src in args.src:   # the master from each plugin directory's own name
-        part = rename_cell.load_corpus([src])
+    for directory in src:
+        part = rename_cell.load_corpus([directory])
         corpus.update(part)
-        file_master.update(dict.fromkeys(part, align.master_of_dir(src)))
-    kept = keeps.read(args.keep, KEEP_COLUMNS, choices={"kind": KINDS})
+        file_master.update(dict.fromkeys(part, layout.plugin_master(directory)))
+    kept = keeps.read(keep, KEEP_COLUMNS, choices={"kind": KINDS})
     used: set[keeps.Key] = set()
-    lines = check(masters, corpus, kept, used, topics.read_registry(args.registry),
+    lines = check(masters, corpus, kept, used, topics.read_registry(registry),
                   file_master)
     for line in lines:
         print(line)

@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from typing import Any
 
+from tools.layout import tree
 from tools.tree import align  # noqa: E402
 from tools.links import topics  # noqa: E402
 
@@ -32,13 +33,25 @@ def dialogue(name: str, *infos: Record, kind: str = "Topic",
             *infos]
 
 
+# The master each fixture file translates, as a layer.toml would declare it
+# (plan/261020-0900/I3); `english` and `spanish` record it.
+DECLARED: dict[str, str] = {}
+
+
+def declared(path: str) -> str:
+    return DECLARED[path]
+
+
 def english(*groups: list[Record], master: str = "Bloodmoon") -> list[SourceFile]:
-    return [(f"/tree/tmp/en/{master}.json", [r for g in groups for r in g])]
+    path = f"/tree/en/{master}.json"
+    DECLARED[path] = master
+    return [(path, [r for g in groups for r in g])]
 
 
 def spanish(*groups: list[Record], master: str = "Bloodmoon") -> list[SourceFile]:
-    return [(f"/tree/src/Espanol - {master}/24_Dialogue/t.json",
-             [r for g in groups for r in g])]
+    path = f"/tree/es/{master}/24_Dialogue/t.json"
+    DECLARED[path] = master
+    return [(path, [r for g in groups for r in g])]
 
 
 def rows(*values: tuple[str, str, str, str, str]) -> topics.Registry:
@@ -47,13 +60,13 @@ def rows(*values: tuple[str, str, str, str, str]) -> topics.Registry:
 
 def problems(registry: topics.Registry, en_files: list[SourceFile],
              es_files: list[SourceFile]) -> list[str]:
-    found, _warnings = topics.check_files(registry, en_files, es_files, False)
+    found, _warnings = topics.check_files(registry, en_files, es_files, False, declared)
     return [f"{p.kind}: {p.detail}" for p in found]
 
 
 def kinds(registry: topics.Registry, en_files: list[SourceFile],
           es_files: list[SourceFile]) -> list[str]:
-    found, _warnings = topics.check_files(registry, en_files, es_files, False)
+    found, _warnings = topics.check_files(registry, en_files, es_files, False, declared)
     return sorted(p.kind for p in found)
 
 
@@ -107,7 +120,7 @@ class FileFormatTest(unittest.TestCase):
         self.assertEqual(back.rows[0].topic_es, "vocales Telvanni")
 
     def test_the_repository_registry_parses_and_is_sorted(self) -> None:
-        registry = topics.read_registry(topics.DEF_REGISTRY)
+        registry = topics.read_registry(tree().path(None, "topics"))
         self.assertTrue(len(registry) > 0)
         self.assertEqual([r.key for r in registry.rows],
                          [r.key for r in sorted(registry.rows,
@@ -124,7 +137,7 @@ class SeedTest(unittest.TestCase):
         en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")),
                      dialogue("duties", info("s2", "Sweep.", speaker="npc")))
         es = spanish(dialogue("nieve", info("s1", "Nieve.", speaker="npc")))
-        seeded = topics.Registry(topics.seed_rows(en, es, topics.Registry([])))
+        seeded = topics.Registry(topics.seed_rows(en, es, topics.Registry([]), declared))
         self.assertEqual({(r.topic_en, r.topic_es) for r in seeded.rows},
                          {("snow", "nieve"), ("duties", "")})
         self.assertEqual(problems(seeded, en, es), [])
@@ -134,7 +147,7 @@ class SeedTest(unittest.TestCase):
         es = spanish(dialogue("nieve", info("s1", "Nieve.", speaker="npc")),
                      dialogue("Tumbas", info("x9", "Solo en espanol.")))
         old = rows(("Bloodmoon", "Topic", "", "Tumbas", "a Spanish-only addition"))
-        seeded = topics.seed_rows(en, es, old)
+        seeded = topics.seed_rows(en, es, old, declared)
         note = next(r.note for r in seeded if r.topic_es == "Tumbas")
         self.assertEqual(note, "a Spanish-only addition")
 
@@ -143,7 +156,7 @@ class SeedTest(unittest.TestCase):
         en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")))
         es = spanish(dialogue("snow", deleted=True),
                      dialogue("nieve", info("s1", "Nieve.", speaker="npc")))
-        seeded = topics.seed_rows(en, es, topics.Registry([]))
+        seeded = topics.seed_rows(en, es, topics.Registry([]), declared)
         self.assertEqual([(r.topic_en, r.topic_es) for r in seeded],
                          [("snow", "nieve")])
 
@@ -227,7 +240,7 @@ class CheckTest(unittest.TestCase):
         es = spanish(dialogue("nieve", info("x1", "Nieve.", speaker="npc")))
         registry = rows(("Bloodmoon", "Topic", "snow", "nieve", "read both"),
                         ("Bloodmoon", "Topic", "nieve", "", "dropped"))
-        found, warnings = topics.check_files(registry, en, es, True)
+        found, warnings = topics.check_files(registry, en, es, True, declared)
         self.assertEqual(found, [])
         self.assertEqual(len(warnings), 1)
         self.assertIn("the stages say 'nieve'", warnings[0])
@@ -263,7 +276,7 @@ class RenameTest(unittest.TestCase):
         back = topics.read_registry(self.path)
         self.assertEqual({r.topic_es for r in back.rows}, {"nieve"})
 
-    def test_the_plugin_directory_names_its_master(self) -> None:
+    def test_a_plugin_directory_has_its_declared_master(self) -> None:
         from tools.edit import rename_topic
         self.assertEqual(rename_topic.master_of_dir("src/Espanol - Bloodmoon"),
                          "Bloodmoon")

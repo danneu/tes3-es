@@ -371,22 +371,11 @@ class ChecksTests(unittest.TestCase):
         self.assertTrue(checks.affects_structure('dupes', ['topics.tsv'], empty))
         self.assertFalse(checks.affects_structure('topics', ['dupes-keep.tsv'], empty))
         self.assertTrue(checks.affects_structure('dupes', ['dupes-keep.tsv'], empty))
-        path = 'terms/core/collection.json'
-        before = json.dumps({'version': 1, 'id': 'core', 'parent': None,
-                             'en': ['en'], 'es': ['es'], 'terms': []}).encode()
-        term_only = json.dumps({'version': 1, 'id': 'core', 'parent': None,
-                                'en': ['en'], 'es': ['es'],
-                                'terms': [{'id': 'new'}]}).encode()
-        source = json.dumps({'version': 1, 'id': 'core', 'parent': None,
-                             'en': ['different'], 'es': ['es'], 'terms': []}).encode()
-
-        def reader(after: bytes) -> checks.BlobReader:
-            blobs = {('head', path): before, ('index', path): after}
-            return lambda side, name: blobs.get((side, name))
-
+        # A term collection holds terminology only; the layer declaration
+        # chooses the masters and plugins, so any change to it is structural.
         for name in checks.STRUCTURAL_CHECKS:
-            self.assertFalse(checks.affects_structure(name, [path], reader(term_only)))
-            self.assertTrue(checks.affects_structure(name, [path], reader(source)))
+            self.assertFalse(checks.affects_structure(name, ['terms/core/collection.json'], empty))
+            self.assertTrue(checks.affects_structure(name, ['layers/core/layer.toml'], empty))
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for build failure fixture')
     def test_existing_build_recipe_stops_on_first_plugin_failure(self) -> None:

@@ -66,7 +66,6 @@ from tools.edit import rename_cell  # noqa: E402
 
 Record = dict[str, Any]
 
-KEEP = "cell-refs-keep.tsv"
 KEEP_COLUMNS: tuple[str, ...] = ("record", "value", "note")
 
 # Functions whose cell argument is tested as a prefix of the cell name.
@@ -346,10 +345,20 @@ def load_json(path: str) -> list[Record]:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--en", nargs="+", required=True, help="English masters as tes3conv JSON, in load order")
-    ap.add_argument("--src", nargs="+", required=True, help="Spanish plugin trees, in load order")
-    ap.add_argument("--keep", default=KEEP)
+    ap.add_argument("--layer", help="the layer (default: the root layer)")
+    ap.add_argument("--en", nargs="+", help="English masters as tes3conv JSON, in load "
+                    "order (default: the layer's masters)")
+    ap.add_argument("--src", nargs="+", help="Spanish plugin trees, in load order "
+                    "(default: the layer's ancestry's plugin directories)")
+    ap.add_argument("--keep")
     args = ap.parse_args(argv[1:])
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    args.en = args.en or [str(layout.english(m)) for m in layout.masters(layer)]
+    args.src = args.src or [str(d) for item in layout.ancestry(layer)
+                            for d in layout.plugin_dirs(item.id)]
+    args.keep = args.keep or str(layout.path(layer, "cell-refs-keep"))
 
     names = Names()
     en_names = Names()

@@ -1,0 +1,490 @@
+"""The one owner of repository paths: layers, their parts, outputs and docs.
+
+A layer exists if and only if `layers/<id>/layer.toml` exists
+(plan/261020-0900/I2). This module parses every declaration once, checks
+the ancestry, and says where each part of a layer lives, where the shared
+English dumps and the per-layer outputs go, and where the docs a tool reads
+are. No other tool spells those paths (plan/261020-0900/I1, D3); a tool
+asks here, or is handed a layer id and asks here. An unknown layer, a
+missing declaration or a part a layer lacks is an error, never a guess.
+
+Run as `python3 -m tools.layout <query> [layer]` for the justfile and the
+shell tools; `python3 -m tools.layout --help` lists the queries.
+"""
+from __future__ import annotations
+
+import argparse
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from functools import cache
+import json
+from pathlib import Path
+import re
+import sys
+import tomllib
+
+from tools.repo import ROOT
+
+LAYERS_DIR = 'layers'
+DECLARATION = 'layer.toml'
+LAYER_ID = re.compile(r'[a-z0-9][a-z0-9._-]*')
+
+# How a part is shared down the ancestry (plan/261020-0900/D4): an own part
+# is read for its layer alone; an inherited part is read as the union of
+# every layer of the ancestry that has it, parents first.
+OWN = 'own'
+INHERITED = 'inherited'
+
+
+@dataclass(frozen=True)
+class Part:
+    """Where one part of a layer lives, relative to the layer's home."""
+    path: str
+    scope: str = OWN
+
+
+# The per-layer convention: every part a layer can have.
+PARTS: dict[str, Part] = {
+    'plugins': Part('plugins'),
+    'ini': Part('ini'),
+    'ini-source': Part('ini/Morrowind.json'),
+    'assets': Part('assets'),
+    'ini-built': Part('assets/Morrowind.ini'),
+    'audio': Part('assets/Sound/Vo'),
+    'l10n': Part('assets/l10n'),
+    'terms': Part('terms/collection.json'),
+    'term-index': Part('terms/decisions.md'),
+    'term-ledger': Part('terms/legacy'),
+    'migration-report': Part('terms/legacy/migration-report.json'),
+    'topics': Part('topics.tsv'),
+    'links': Part('links.tsv'),
+    'voices': Part('voice/voices.json'),
+    'voice-provenance': Part('voice/provenance.json'),
+    'voice-progress': Part('voice/progress.svg'),
+    'leeme': Part('dist/LEEME.txt'),
+    'coverage-keep': Part('keep/coverage-keep.tsv'),
+    'dupes-keep': Part('keep/dupes-keep.tsv'),
+    'link-keep': Part('keep/link-keep.tsv'),
+    'cell-refs-keep': Part('keep/cell-refs-keep.tsv'),
+    'cell-parity-keep': Part('keep/cell-parity-keep.tsv'),
+    'esm-drift-keep': Part('keep/esm-drift-keep.tsv'),
+    'twins-keep': Part('keep/twins-keep.tsv'),
+    'ratchet': Part('keep/ratchet.tsv'),
+    'variety-keep': Part('keep/variety-keep.txt'),
+    'spell-nofix': Part('keep/spell-nofix.txt'),
+    'spell-allow': Part('keep/spell-allow.txt', INHERITED),
+    'variety-lexicon': Part('keep/variety-lexicon.tsv', INHERITED),
+    'twins-sex-words': Part('keep/twins-sex-words.tsv', INHERITED),
+    'proper-nouns': Part('tables/proper-nouns.tsv', INHERITED),
+    'case-exceptions': Part('tables/case-exceptions.tsv'),
+    'prose-plan': Part('tables/prose-plan.tsv'),
+    'book-sections': Part('tables/book-sections.tsv'),
+}
+
+# Until the move (plan/261020-0900, C5) the root layer's parts still sit
+# where they always have, relative to the repository root.
+LEGACY: dict[str, str] = {
+    'plugins': 'src',
+    'ini': 'ini',
+    'ini-source': 'ini/Morrowind.json',
+    'assets': 'data',
+    'ini-built': 'data/Morrowind.ini',
+    'audio': 'data/Sound/Vo',
+    'l10n': 'data/l10n',
+    'terms': 'terms/{id}/collection.json',
+    'term-index': 'terms/decisions.md',
+    'term-ledger': 'terms/legacy',
+    'migration-report': 'terms/migration-report.json',
+    'topics': 'topics.tsv',
+    'links': 'linkmap/links.tsv',
+    'voices': 'voice/voices.json',
+    'voice-provenance': 'voice/provenance.json',
+    'voice-progress': 'docs/voice-progress.svg',
+    'leeme': 'dist/LEEME.txt',
+    'coverage-keep': 'coverage-keep.tsv',
+    'dupes-keep': 'dupes-keep.tsv',
+    'link-keep': 'link-keep.tsv',
+    'cell-refs-keep': 'cell-refs-keep.tsv',
+    'cell-parity-keep': 'cell-parity-keep.tsv',
+    'esm-drift-keep': 'esm-drift-keep.tsv',
+    'twins-keep': 'twins-keep.tsv',
+    'ratchet': 'ratchet.tsv',
+    'variety-keep': 'variety-keep.txt',
+    'spell-nofix': 'spell-nofix.txt',
+    'spell-allow': 'spell-allow.txt',
+    'variety-lexicon': 'variety-lexicon.tsv',
+    'twins-sex-words': 'twins-sex-words.tsv',
+    'proper-nouns': 'tables/proper-nouns.tsv',
+    'case-exceptions': 'tables/case-exceptions.tsv',
+    'prose-plan': 'tables/prose-plan.tsv',
+    'book-sections': 'tables/book-sections.tsv',
+}
+
+# The docs a tool reads or writes, relative to the repository root.
+DOCS: dict[str, str] = {
+    'decisions': 'DECISIONS.md',
+    'tooling': 'TOOLING.md',
+    'digest': 'DIGEST.md',
+    'guidelines': 'GUIDELINES.md',
+}
+
+TMP = 'tmp'
+OUT = 'out'
+ENGLISH = 'tmp/en'
+
+
+class LayoutError(ValueError):
+    """A layer declaration or a path query the layout cannot answer."""
+
+
+@dataclass(frozen=True)
+class Plugin:
+    """One Spanish plugin: its directory name and the master it translates."""
+    directory: str
+    master: str
+
+
+@dataclass(frozen=True)
+class Layer:
+    """One parsed `layer.toml`."""
+    id: str
+    parent: str | None
+    version: str
+    release: str
+    masters: tuple[str, ...]
+    plugins: tuple[Plugin, ...]
+    home: Path = field(compare=False)
+
+
+def _strings(value: object, where: str) -> list[str]:
+    if not isinstance(value, list) or not all(isinstance(v, str) and v for v in value):
+        raise LayoutError(f'{where}: expected a list of nonempty strings')
+    return list(value)
+
+
+def parse(path: Path) -> Layer:
+    """Read one declaration; the directory name must be its id."""
+    try:
+        data = tomllib.loads(path.read_text(encoding='utf-8'))
+    except (OSError, tomllib.TOMLDecodeError) as error:
+        raise LayoutError(f'{path}: {error}') from error
+    keys = {'id', 'parent', 'version', 'release', 'masters', 'plugins'}
+    if set(data) != keys:
+        raise LayoutError(f'{path}: keys must be exactly {sorted(keys)}, '
+                          f'not {sorted(data)}')
+    for key in ('id', 'parent', 'version', 'release'):
+        if not isinstance(data[key], str):
+            raise LayoutError(f'{path}: {key} must be a string')
+    name: str = data['id']
+    if not LAYER_ID.fullmatch(name) or name != path.parent.name:
+        raise LayoutError(f'{path}: id {name!r} must match its directory name')
+    for key in ('version', 'release'):
+        if not data[key]:
+            raise LayoutError(f'{path}: {key} must not be empty')
+    masters = _strings(data['masters'], f'{path}: masters')
+    plugins: list[Plugin] = []
+    if not isinstance(data['plugins'], list):
+        raise LayoutError(f'{path}: plugins must be a list of tables')
+    for item in data['plugins']:
+        if not isinstance(item, dict) or set(item) != {'directory', 'master'} or not all(
+                isinstance(item[k], str) and item[k] for k in ('directory', 'master')):
+            raise LayoutError(f'{path}: each plugin needs exactly a directory and a master')
+        if '/' in item['directory'] or item['directory'] in ('.', '..'):
+            raise LayoutError(f'{path}: plugin directory {item["directory"]!r} is not a name')
+        plugins.append(Plugin(item['directory'], item['master']))
+    return Layer(id=name, parent=data['parent'] or None, version=data['version'],
+                 release=data['release'], masters=tuple(masters), plugins=tuple(plugins),
+                 home=path.parent)
+
+
+class Tree:
+    """Every layer of one checkout, validated as one ancestry."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+        self._plugin_owners: dict[Path, tuple[str, Plugin]] | None = None
+        self._english_masters: dict[Path, str] | None = None
+        base = root / LAYERS_DIR
+        declarations = sorted(base.glob(f'*/{DECLARATION}')) if base.is_dir() else []
+        if not declarations:
+            raise LayoutError(f'no layer declaration under {base}')
+        self.layers: dict[str, Layer] = {}
+        for path in declarations:
+            layer = parse(path)
+            self.layers[layer.id] = layer
+        roots = [layer.id for layer in self.layers.values() if layer.parent is None]
+        if len(roots) != 1:
+            raise LayoutError(f'exactly one layer must have no parent, not {roots}')
+        self.root_id: str = roots[0]
+        self.order: list[str] = []
+        visiting: set[str] = set()
+
+        def visit(name: str) -> None:
+            if name in self.order:
+                return
+            if name in visiting:
+                raise LayoutError(f'layer cycle at {name}')
+            if name not in self.layers:
+                raise LayoutError(f'missing parent layer: {name}')
+            visiting.add(name)
+            parent = self.layers[name].parent
+            if parent is not None:
+                visit(parent)
+            visiting.remove(name)
+            self.order.append(name)
+
+        for name in sorted(self.layers):
+            visit(name)
+        owners: dict[str, str] = {}
+        for name in self.order:
+            layer = self.layers[name]
+            inherited = self.masters(layer.parent) if layer.parent else []
+            again = [m for m in layer.masters if m in inherited]
+            if again or len(set(layer.masters)) != len(layer.masters):
+                raise LayoutError(f'layer {name}: masters {layer.masters} repeat '
+                                  f'a master of the layer or its ancestry')
+            known = set(self.masters(name))
+            for plugin in self.layers[name].plugins:
+                if plugin.master not in known:
+                    raise LayoutError(f'layer {name}: plugin {plugin.directory!r} '
+                                      f'translates {plugin.master!r}, no master of its ancestry')
+                if plugin.directory in owners:
+                    raise LayoutError(f'plugin directory {plugin.directory!r} claimed by '
+                                      f'{owners[plugin.directory]} and {name}')
+                owners[plugin.directory] = name
+
+    # --- layers ------------------------------------------------------------
+
+    def layer(self, name: str | None = None) -> Layer:
+        """The named layer; None or "" is the root layer."""
+        if not name:
+            return self.layers[self.root_id]
+        if name not in self.layers:
+            raise LayoutError(f'unknown layer {name!r}; layers: {", ".join(self.order)}')
+        return self.layers[name]
+
+    def ancestry(self, name: str | None = None) -> list[Layer]:
+        """The layer and its ancestors, the root first."""
+        chain: list[Layer] = []
+        layer: Layer | None = self.layer(name)
+        while layer is not None:
+            chain.append(layer)
+            layer = self.layers[layer.parent] if layer.parent else None
+        return chain[::-1]
+
+    def ordered(self) -> list[Layer]:
+        """Every layer, each parent before its children."""
+        return [self.layers[name] for name in self.order]
+
+    def masters(self, name: str | None = None) -> list[str]:
+        """The English masters a layer sees: its ancestors' and its own, in load order."""
+        out: list[str] = []
+        for layer in self.ancestry(name):
+            out.extend(m for m in layer.masters if m not in out)
+        return out
+
+    # --- parts -------------------------------------------------------------
+
+    def place(self, name: str | None, part: str) -> Path:
+        """Where a part of a layer lives, whether or not it exists yet."""
+        layer = self.layer(name)
+        if part not in PARTS:
+            raise LayoutError(f'unknown part {part!r}')
+        if layer.id == self.root_id:
+            return self.root / LEGACY[part].format(id=layer.id)
+        return layer.home / PARTS[part].path
+
+    def has(self, name: str | None, part: str) -> bool:
+        return self.place(name, part).exists()
+
+    def path(self, name: str | None, part: str) -> Path:
+        """An existing part of a layer; a part the layer lacks is an error."""
+        found = self.place(name, part)
+        if not found.exists():
+            raise LayoutError(f'layer {self.layer(name).id} has no {part} ({found})')
+        return found
+
+    def chain(self, name: str | None, part: str) -> list[Path]:
+        """An inherited part along the ancestry, parents first; none at all is an error."""
+        if PARTS.get(part, Part('')).scope != INHERITED:
+            raise LayoutError(f'{part!r} is not an inherited part')
+        found = [self.place(layer.id, part) for layer in self.ancestry(name)
+                 if self.has(layer.id, part)]
+        if not found:
+            raise LayoutError(f'no layer of {self.layer(name).id}\'s ancestry has {part}')
+        return found
+
+    def plugin_dirs(self, name: str | None = None) -> list[Path]:
+        """A layer's own Spanish plugin directories, in load order."""
+        base = self.place(name, 'plugins')
+        return [base / plugin.directory for plugin in self.layer(name).plugins]
+
+    def _plugin_owner(self, path: str | Path) -> tuple[str, Plugin]:
+        if self._plugin_owners is None:
+            self._plugin_owners = {
+                directory.resolve(): (layer.id, plugin)
+                for layer in self.ordered()
+                for directory, plugin in zip(self.plugin_dirs(layer.id), layer.plugins)}
+        target = Path(path).resolve()
+        for candidate in (target, *target.parents):
+            if candidate in self._plugin_owners:
+                return self._plugin_owners[candidate]
+        raise LayoutError(f'{path} is in no declared plugin directory')
+
+    def plugin_master(self, path: str | Path) -> str:
+        """The declared master of the plugin directory that holds `path`."""
+        return self._plugin_owner(path)[1].master
+
+    def plugin_layer(self, path: str | Path) -> str:
+        """The layer that declares the plugin directory holding `path`."""
+        return self._plugin_owner(path)[0]
+
+    # --- shared and per-layer outputs ---------------------------------------
+
+    def english(self, master: str) -> Path:
+        """The tes3conv dump of one English master, shared by every layer."""
+        return self.root / ENGLISH / f'{master}.json'
+
+    def english_master(self, path: str | Path) -> str:
+        """The master whose dump `path` is; any other file is an error."""
+        if self._english_masters is None:
+            self._english_masters = {self.english(name).resolve(): name
+                                     for name in self.masters_everywhere()}
+        target = Path(path).resolve()
+        if target not in self._english_masters:
+            raise LayoutError(f'{path} is not the English dump of a declared master')
+        return self._english_masters[target]
+
+    def masters_everywhere(self) -> list[str]:
+        out: list[str] = []
+        for layer in self.ordered():
+            out.extend(m for m in layer.masters if m not in out)
+        return out
+
+    def file_master(self, path: str | Path) -> str:
+        """The master of an English dump or of a file in a plugin directory."""
+        try:
+            return self.english_master(path)
+        except LayoutError:
+            return self.plugin_master(path)
+
+    def tmp(self, name: str | None = None) -> Path:
+        """A layer's scratch outputs (aligned table, reports, receipts)."""
+        layer = self.layer(name)
+        return self.root / TMP if layer.id == self.root_id else self.root / TMP / layer.id
+
+    def out(self, name: str | None = None) -> Path:
+        """A layer's built plugins and archive."""
+        layer = self.layer(name)
+        return self.root / OUT if layer.id == self.root_id else self.root / OUT / layer.id
+
+    def doc(self, name: str) -> Path:
+        if name not in DOCS:
+            raise LayoutError(f'unknown doc {name!r}')
+        return self.root / DOCS[name]
+
+
+@cache
+def checkout() -> Tree:
+    """The checkout's own layers, whatever fixture a test put in place."""
+    return Tree(ROOT)
+
+
+_override: list[Tree] = []
+
+
+def tree() -> Tree:
+    """The checkout's own layers, or the fixture tree a test put in place."""
+    return _override[-1] if _override else checkout()
+
+
+@contextmanager
+def override(fixture: Tree) -> Iterator[Tree]:
+    """Make `tree()` answer for a fixture tree inside the block (tests only)."""
+    _override.append(fixture)
+    try:
+        yield fixture
+    finally:
+        _override.pop()
+
+
+def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
+                plugins: list[tuple[str, str]], version: str = '0.0.0',
+                release: str | None = None) -> Path:
+    """Declare a layer under `root` (a fixture tree); returns the declaration path.
+
+    `plugins` is (directory, master) in load order. Nothing else is created:
+    a fixture writes the parts it needs where `Tree.place` says.
+    """
+    path = root / LAYERS_DIR / name / DECLARATION
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [f'id = {json.dumps(name)}',
+             f'parent = {json.dumps(parent or "")}',
+             f'version = {json.dumps(version)}',
+             f'release = {json.dumps(release or name)}',
+             f'masters = {json.dumps(masters, ensure_ascii=False)}']
+    if not plugins:
+        lines.append('plugins = []')
+    for directory, master in plugins:
+        lines += ['', '[[plugins]]', f'directory = {json.dumps(directory, ensure_ascii=False)}',
+                  f'master = {json.dumps(master, ensure_ascii=False)}']
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    return path
+
+
+def _relative(path: Path, root: Path) -> str:
+    try:
+        return str(path.relative_to(root))
+    except ValueError:
+        return str(path)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description='Answer a layout query for the justfile and the shell tools; '
+                    'paths print relative to the repository root, one per line.')
+    parser.add_argument('query', choices=[
+        'layer', 'layers', 'ancestry', 'version', 'release', 'masters', 'english',
+        'plugins', 'content', 'path', 'chain', 'tmp', 'out', 'doc'])
+    parser.add_argument('layer', nargs='?', default='',
+                        help='layer id (default: the root layer); the doc name for `doc`')
+    parser.add_argument('part', nargs='?', help='the part, for `path` and `chain`')
+    args = parser.parse_args(argv)
+    try:
+        layout = tree()
+        root = layout.root
+        lines: list[str]
+        if args.query == 'doc':
+            lines = [_relative(layout.doc(args.layer), root)]
+        elif args.query == 'layers':
+            lines = [layer.id for layer in layout.ordered()]
+        else:
+            layer = layout.layer(args.layer)
+            if args.query in ('path', 'chain') and not args.part:
+                parser.error(f'{args.query} needs a part')
+            lines = {
+                'layer': lambda: [layer.id],
+                'ancestry': lambda: [item.id for item in layout.ancestry(layer.id)],
+                'version': lambda: [layer.version],
+                'release': lambda: [layer.release],
+                'masters': lambda: layout.masters(layer.id),
+                'english': lambda: [_relative(layout.english(m), root)
+                                    for m in layout.masters(layer.id)],
+                'plugins': lambda: [_relative(p, root) for p in layout.plugin_dirs(layer.id)],
+                'content': lambda: [f'{p.directory}.esp' for p in layer.plugins],
+                'path': lambda: [_relative(layout.path(layer.id, args.part), root)],
+                'chain': lambda: [_relative(p, root) for p in layout.chain(layer.id, args.part)],
+                'tmp': lambda: [_relative(layout.tmp(layer.id), root)],
+                'out': lambda: [_relative(layout.out(layer.id), root)],
+            }[args.query]()
+    except LayoutError as error:
+        print(f'layout: {error}', file=sys.stderr)
+        return 1
+    for line in lines:
+        print(line)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -13,6 +13,7 @@ from typing import Any, TextIO
 import unittest
 from unittest.mock import patch
 
+from fixture_layers import Declared, build
 from tools.tree import align
 from tools.tree import aligned
 from tools.tree import atomic
@@ -26,9 +27,12 @@ class AtomicAlignmentTests(unittest.TestCase):
         self.root = Path(temporary.name)
         self.table = self.root / 'aligned.tsv'
         self.sidecar = self.root / 'aligned.candidates.tsv'
-        self.master = self.root / 'master.json'
-        self.spanish = self.root / 'es'
-        self.spanish.mkdir()
+        self.tree = build(self.root / 'tree', Declared('core', masters=['master'],
+                                                       plugins=[('es', 'master')]))
+        self.master = self.tree.english('master')
+        self.master.parent.mkdir(parents=True)
+        self.spanish = self.tree.plugin_dirs('core')[0]
+        self.spanish.mkdir(parents=True)
         self.inputs('old')
         self.run_align()
         self.old_table = self.table.read_bytes()
@@ -53,8 +57,7 @@ class AtomicAlignmentTests(unittest.TestCase):
 
     def run_align(self) -> None:
         with patch('sys.stderr', new=io.StringIO()):
-            align.main(['align.py', str(self.table), '--en', str(self.master),
-                        '--es', str(self.spanish)])
+            align.main(['align.py', str(self.table)], self.tree)
 
     def assert_old(self) -> None:
         self.assertEqual(self.table.read_bytes(), self.old_table)

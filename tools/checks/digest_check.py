@@ -17,12 +17,12 @@ from pathlib import Path
 import re
 import sys
 
-from tools.repo import ROOT
+from tools.layout import tree
 
 ENTRY = re.compile(r'^## (\d+)\. ', re.MULTILINE)
 CITE = re.compile(r'\b([DT])(\d+)\b')
-LOGS: dict[str, str] = {'D': 'DECISIONS.md', 'T': 'TOOLING.md'}
-DIGEST = 'DIGEST.md'
+# Each log's cite prefix and its doc name in tools/layout.py.
+LOGS: dict[str, str] = {'D': 'decisions', 'T': 'tooling'}
 
 Ref = tuple[str, int]
 
@@ -55,13 +55,13 @@ def check(logs: dict[str, str], digest: str) -> dict[str, list[str]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
-    root: Path = args.root
-    logs = {prefix: (root / name).read_text(encoding='utf-8')
+    layout = tree()
+    logs = {prefix: layout.doc(name).read_text(encoding='utf-8')
             for prefix, name in LOGS.items()}
-    result = check(logs, (root / DIGEST).read_text(encoding='utf-8'))
+    digest: Path = layout.doc('digest')
+    result = check(logs, digest.read_text(encoding='utf-8'))
     if args.json:
         print(json.dumps({'missing': len(result['missing']),
                           'unknown': len(result['unknown']),
@@ -70,7 +70,7 @@ def main() -> int:
     else:
         print(f"digest: {len(result['missing'])} missing, {len(result['unknown'])} unknown")
         for ref in result['missing']:
-            print(f'  missing: {ref} has no cite in {DIGEST}')
+            print(f'  missing: {ref} has no cite in {digest.name}')
         for ref in result['unknown']:
             print(f'  unknown: {ref} names no entry')
     return 0 if not result['missing'] and not result['unknown'] else 1

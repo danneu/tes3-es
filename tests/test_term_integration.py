@@ -12,6 +12,8 @@ import tempfile
 import unittest
 from typing import Any
 
+from fixture_layers import Declared, build
+from tools import layout
 from tools.repo import ROOT
 from tools.tree import align
 from tools.edit import sentence_case
@@ -23,13 +25,16 @@ class TermIntegrationTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
-        self.terms = self.root / "terms"
-        self.collection = self.terms / "core" / "collection.json"
+        self.tree = build(self.root, Declared("core", masters=["Main"],
+                                              plugins=[("spanish", "Main")]),
+                          decisions="# Decisions\n\n## 18. A fixture decision\n")
+        self.collection = self.tree.place("core", "terms")
         self.collection.parent.mkdir(parents=True)
-        self.source = self.root / "spanish"
-        self.source.mkdir()
+        self.source = self.tree.plugin_dirs("core")[0]
+        self.source.mkdir(parents=True)
         self.spanish = self.source / "items.json"
-        self.english = self.root / "english.json"
+        self.english = self.tree.english("Main")
+        self.english.parent.mkdir(parents=True)
         self.spanish.write_text(json.dumps([
             {"type": "Weapon", "id": "same", "name": "Espada Dorada", "_note": "keep"}
         ]), encoding="utf-8")
@@ -51,19 +56,17 @@ class TermIntegrationTest(unittest.TestCase):
             "retired_replacements": [], "exceptions": [], "legacy_notes": ["Historical Casing"],
             "limitations": ["Fixture has no supporting historical decision."],
         }
-        self.document: dict[str, Any] = {"version": 1, "id": "core", "parent": None,
-            "en": [str(self.english)], "es": [str(self.source)], "terms": [term],
-            "legacy_notes": []}
+        self.document: dict[str, Any] = {"version": 1, "terms": [term], "legacy_notes": []}
         self.write_store()
 
     def write_store(self) -> None:
         self.collection.write_text(json.dumps(self.document, ensure_ascii=False), encoding="utf-8")
 
-    def test_alignment_reads_the_collection_source_declarations(self) -> None:
+    def test_alignment_reads_the_layer_declarations(self) -> None:
         output = self.root / "aligned.tsv"
         before = self.spanish.read_bytes()
         with contextlib.redirect_stderr(io.StringIO()):
-            align.main(["align", str(output), "--terms", str(self.terms)])
+            align.main(["align", str(output)], self.tree)
         from tools.tree.aligned import read_aligned
         rows = list(read_aligned(output))
         self.assertEqual([(row["en"], row["es"], row["scope"]) for row in rows],
@@ -73,12 +76,12 @@ class TermIntegrationTest(unittest.TestCase):
 
     def test_casing_updates_current_forms_without_rewriting_history(self) -> None:
         before = self.collection.read_bytes()
-        with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(sentence_case.fix_terms(self.terms, set(), set(), [], False, False), 1)
+        with contextlib.redirect_stdout(io.StringIO()), layout.override(self.tree):
+            self.assertEqual(sentence_case.fix_terms(set(), set(), [], False, False), 1)
         self.assertEqual(before, self.collection.read_bytes())
-        with contextlib.redirect_stdout(io.StringIO()):
-            sentence_case.fix_terms(self.terms, set(), set(), [], False, True)
-        result = Store.load(self.terms).resolve()["golden-sword"].definition
+        with contextlib.redirect_stdout(io.StringIO()), layout.override(self.tree):
+            sentence_case.fix_terms(set(), set(), [], False, True)
+        result = Store.load(self.tree).resolve()["golden-sword"].definition
         self.assertEqual(result["spanish"]["preferred"], "Espada dorada")
         self.assertEqual(result["matching"]["forward_spanish_forms"], ["Espada dorada"])
         self.assertEqual(result["replacements"][0]["new"], "Espada dorada")
@@ -94,30 +97,31 @@ class TermIntegrationTest(unittest.TestCase):
             {"type": "Book", "id": "same", "name": "Golden Sword", "text": "Golden Sword"},
             {"type": "Book", "id": "new", "name": "Golden Sword"}
         ]), encoding="utf-8")
-        child_sources = self.root / "child-spanish"
-        child_sources.mkdir()
+        layout.write_layer(self.root, "mod", "core", [], [("child-spanish", "Main")])
+        self.tree = layout.Tree(self.root)
+        child_sources = self.tree.plugin_dirs("mod")[0]
+        child_sources.mkdir(parents=True)
         child_source = child_sources / "books.json"
         child_source.write_text(json.dumps([
             {"type": "Book", "id": "same", "name": "Wrong", "text": "Different", "weight": 20},
             {"type": "Book", "id": "new", "name": "Different"}
         ]), encoding="utf-8")
         child = copy.deepcopy(self.document)
-        child.update(id="mod", parent="core", en=[], es=[str(child_sources)])
         definition = child["terms"][0]
         definition["spanish"]["preferred"] = "Hoja"
         definition["matching"]["forward_spanish_forms"] = ["Hoja"]
         definition["replacements"] = []
         definition["override"] = {"reason": "Fixture local choice.", "decision_refs": [18]}
-        path = self.terms / "mod" / "collection.json"
-        path.parent.mkdir()
+        path = self.tree.place("mod", "terms")
+        path.parent.mkdir(parents=True)
         path.write_text(json.dumps(child), encoding="utf-8")
         before = (self.spanish.read_bytes(), child_source.read_bytes())
         output = self.root / "aligned.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
-            align.main(["align", str(output), "--terms", str(self.terms)])
+            align.main(["align", str(output), "--layer", "mod"], self.tree)
         from tools.tree.aligned import read_aligned
         from tools.terms import glossary
-        report = glossary.analyze(Store.load(self.terms), read_aligned(output))
+        report = glossary.analyze(Store.load(self.tree), read_aligned(output))
         choices = {(item.row["layer"], item.row["id"], item.row["field"]):
                    (item.row["scope"], item.expected) for item in report.findings}
         self.assertEqual(choices, {
@@ -129,17 +133,20 @@ class TermIntegrationTest(unittest.TestCase):
         })
         self.assertEqual(before, (self.spanish.read_bytes(), child_source.read_bytes()))
 
-    def test_invalid_store_does_not_write_casing_or_alignment(self) -> None:
+    def test_invalid_store_does_not_write_casing(self) -> None:
         self.document["terms"][0]["matching"]["policy"] = "context-regex"
         self.write_store()
         before = self.collection.read_bytes()
-        with self.assertRaises(ValueError):
-            sentence_case.fix_terms(self.terms, set(), set(), [], False, True)
+        with self.assertRaises(ValueError), layout.override(self.tree):
+            sentence_case.fix_terms(set(), set(), [], False, True)
         self.assertEqual(before, self.collection.read_bytes())
+
+    def test_an_invalid_layer_declaration_does_not_write_alignment(self) -> None:
+        layout.write_layer(self.root, "mod", "missing", [], [])
         output = self.root / "aligned.tsv"
         output.write_text("keep previous output", encoding="utf-8")
-        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
-            align.main(["align", str(output), "--terms", str(self.terms)])
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(ValueError):
+            align.main(["align", str(output)], layout.Tree(self.root))
         self.assertEqual(output.read_text(), "keep previous output")
 
     def test_casing_cli_respects_both_protected_record_lists(self) -> None:

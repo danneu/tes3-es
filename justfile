@@ -14,8 +14,9 @@ tes3conv := "tes3conv"
 archive_tool := "dream_archivetool"
 split    := "python3 -m tools.tree.split"
 tmp      := justfile_directory() / "tmp"
-# The release version, stamped into the player folder and the zip name.
-version  := trim(read(justfile_directory() / "VERSION"))
+# The release version, stamped into the player folder and the zip name; it
+# lives in the root layer's layer.toml (tools/layout.py).
+version  := `python3 -m tools.layout version`
 
 # OpenMW data directory to install built plugins into. Leave unset to only
 # write out/. Example: OPENMW_DATA="$HOME/Games/Morrowind/Data Files"
@@ -93,12 +94,12 @@ voice-ui:
 
 # Build tmp/aligned.tsv: English vs Spanish text, one row per field
 align: _need-mw-data
-    mkdir -p "{{tmp}}/en"
-    for esm in Morrowind Tribunal Bloodmoon; do \
-        "{{tes3conv}}" --overwrite "$MW_DATA/$esm.esm" "{{tmp}}/en/$esm.json"; \
-    done
-    python3 -m tools.tree.align "{{tmp}}/aligned.tsv" \
-        --terms terms
+    paste <(python3 -m tools.layout masters) <(python3 -m tools.layout english) \
+        | while IFS=$'\t' read -r master dump; do \
+            mkdir -p "$(dirname "$dump")"; \
+            "{{tes3conv}}" --overwrite "$MW_DATA/$master.esm" "$dump"; \
+        done
+    python3 -m tools.tree.align "{{tmp}}/aligned.tsv"
 
 # Show the English and Spanish text of one record: `just en [<type>] <id>`.
 # Builds tmp/aligned.tsv first if it is not there yet.
@@ -136,7 +137,7 @@ term *args:
 
 # Refresh the disposable term-to-decision index; DECISIONS.md remains append-only
 term-index:
-    @python3 -m tools.terms.term --index > terms/decisions.md
+    @python3 -m tools.terms.term --write-index
 
 # Report Spanish text that diverges from its field's term scope; a stale term exception fails it
 [positional-arguments]
@@ -145,7 +146,7 @@ lint *args: align linkmap topics coverage dupes
 
 [positional-arguments]
 _lint *args:
-    python3 -m tools.terms.glossary check terms "{{tmp}}/aligned.tsv" "$@"
+    python3 -m tools.terms.glossary check "{{tmp}}/aligned.tsv" "$@"
 
 # Exceptions: link-keep.tsv (id, topic, note). Report dialogue lines where "¿"
 # or "¡" hides a topic link (the engine's separators do not include them).
@@ -172,7 +173,7 @@ cell-parity: align
 # Rewrite the name fields `lint` reports to the glossary form (pass --dry-run first)
 [positional-arguments]
 lint-fix *args: align
-    python3 -m tools.terms.glossary fix terms "{{tmp}}/aligned.tsv" src/*/ "$@"
+    python3 -m tools.terms.glossary fix "{{tmp}}/aligned.tsv" src/*/ "$@"
 
 # Report dialogue lines that accidentally hyperlink a Spanish topic id
 # (every topic id; speaker and cell filters), skipping what
@@ -344,7 +345,7 @@ release: build
     (cd data && git ls-files -z Bookart Sound Textures l10n) \
         | rsync -a --from0 --files-from=- data/ release/tes3-es/
     sed 's/@VERSION@/{{version}}/' dist/LEEME.txt > release/tes3-es/LEEME.txt
-    cp VERSION release/tes3-es/VERSION
+    printf '%s\n' '{{version}}' > release/tes3-es/VERSION
     { \
         echo '# --- tes3-es: inicio ---'; \
         echo '# tes3-es {{version}}: Morrowind en español para OpenMW. Instrucciones en LEEME.txt.'; \

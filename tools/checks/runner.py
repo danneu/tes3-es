@@ -89,7 +89,6 @@ SCRIPT_PATH = re.compile(r'^src/[^/]+/\d+_Script\.json$')
 SRC_TYPE_PATH = re.compile(r'^src/[^/]+/\d+_[^/]+\.json$')
 CELL_PATH = re.compile(r'^src/[^/]+/\d+_Cell/.*\.json$')
 HEADER_PATH = re.compile(r'^src/[^/]+/00_Header\.json$')
-SOURCE_KEYS: tuple[str, ...] = ('version', 'id', 'parent', 'en', 'es')
 
 
 def git_blob(root: Path, side: str, path: str) -> bytes | None:
@@ -137,14 +136,6 @@ def dialogue_shape(blob: bytes | None, check: str) -> Any | None:
     return shaped
 
 
-def source_shape(blob: bytes | None) -> tuple[Any, ...] | None:
-    """The collection fields that choose the English and Spanish sources."""
-    value = json_value(blob)
-    if not isinstance(value, dict):
-        return None
-    return tuple(value.get(key) for key in SOURCE_KEYS)
-
-
 def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bool:
     """Whether staged paths can change the invariant guarded by `check`."""
     for path in paths:
@@ -170,11 +161,9 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bo
             return True
         if check == 'digest' and path in DIGEST_INPUTS:
             return True
-        if path.startswith('terms/') and path.endswith('/collection.json'):
-            before = source_shape(read_blob('head', path))
-            after = source_shape(read_blob('index', path))
-            if before is None or after is None or before != after:
-                return True
+        # A layer declaration chooses the masters and plugins every check reads.
+        if path.startswith('layers/') and path.endswith('/layer.toml'):
+            return True
         if check in ('topics', 'dupes', 'esm-reverts') and DIALOGUE_PATH.match(path):
             shape = 'topics' if check == 'esm-reverts' else check
             before = dialogue_shape(read_blob('head', path), shape)
@@ -204,6 +193,7 @@ def sha(path: Path) -> str:
 def basis(root: Path) -> dict[str, str]:
     paths: set[Path] = set()
     for directory, pattern in [('src', '*.json'), ('terms', '*.json'),
+                               ('layers', '*.toml'),
                                ('tools', '*.py'), ('tools', '*.sh'),
                                ('scripts', '*.sh')]:
         paths.update((root / directory).rglob(pattern))

@@ -85,11 +85,10 @@ import sys
 
 from tools.tree import align
 from tools.edit import rename_cell
-from tools.repo import ROOT
+from tools.layout import tree
 from tools.tree import split
 from tools.links import topics
 
-HERE = str(ROOT)
 from tools.links import linkmap  # noqa: E402
 
 # Word characters for the purposes of a topic id: letters (including accented
@@ -103,8 +102,8 @@ def en_master_records(master: str) -> list[dict[str, object]]:
     """The English Dialogue tree of one master, cached across lookups."""
     cached = _en_master_records_cache.get(master)
     if cached is None:
-        path = os.path.join(HERE, "tmp", "en", f"{master}.json")
-        cached = align.read_json(path) if os.path.exists(path) else []
+        path = tree().english(master)
+        cached = align.read_json(str(path)) if path.exists() else []
         _en_master_records_cache[master] = cached
     return cached
 
@@ -126,7 +125,7 @@ def live_english_topic(master: str, topic_id_low: str) -> bool:
 
 def any_live_english_topic(topic_id_low: str) -> str | None:
     """The first master (of all of them) whose English tree owns this id."""
-    for master in align.MASTERS:
+    for master in tree().masters_everywhere():
         if live_english_topic(master, topic_id_low):
             return master
     return None
@@ -340,18 +339,15 @@ def rename_in_dir(
     return counts, dialogue_dirs
 
 
-# The topic registry this script keeps in step; a test points it elsewhere.
-REGISTRY = topics.DEF_REGISTRY
+# The topic registry this script keeps in step (default: the root layer's);
+# a test points it elsewhere.
+REGISTRY: str | None = None
 
 
 def master_of_dir(src_dir: str) -> str:
-    """The master a plugin directory translates, from the directory's own name
-    ("Espanol - Bloodmoon" -> "Bloodmoon") wherever it lives.
-
-    `align.master_of` needs a `src` path component and takes the first one
-    anywhere in the path, so a plugin directory outside src/ came out "_"
-    and one under /x/src/copy/ came out "copy" (TOOLING 254)."""
-    return align.master_of_dir(src_dir)
+    """The master a plugin directory translates, as its layer.toml declares
+    it (plan/261020-0900/I3); a directory no layer declares is an error."""
+    return tree().plugin_master(src_dir)
 
 
 def check_masters(dirs: list[str], path: str) -> None:
@@ -366,12 +362,10 @@ def check_masters(dirs: list[str], path: str) -> None:
         master = master_of_dir(d)
         if master not in known:
             sys.exit(f"rename_topic: {d}: master {master!r} is in no row of "
-                     f"the topic registry (known: {', '.join(sorted(known))}); "
-                     f"name the plugin directory 'Espanol - <master>'")
+                     f"the topic registry (known: {', '.join(sorted(known))})")
 
 
-def update_registry(old: str, new: str, masters: set[str],
-                    path: str = topics.DEF_REGISTRY,
+def update_registry(old: str, new: str, masters: set[str], path: str,
                     dry_run: bool = False) -> int:
     """Point the registry rows of `masters` at the new Spanish topic id."""
     registry = topics.read_registry(path)
@@ -388,8 +382,9 @@ def update_registry(old: str, new: str, masters: set[str],
     return changed
 
 
-# The hyperlink manifest this script keeps in step; a test points it elsewhere.
-LINKMAP = linkmap.DEF_MAP
+# The hyperlink manifest this script keeps in step (default: the root
+# layer's); a test points it elsewhere.
+LINKMAP: str | None = None
 
 # The manifest kinds whose `topic` column is a Spanish topic id.
 SPANISH_KINDS = (linkmap.LINK, linkmap.ACCIDENT)
@@ -470,8 +465,16 @@ def main(argv: list[str]) -> None:
     for d in dirs:
         if not os.path.isdir(d):
             sys.exit(f"rename_topic: not a directory: {d}")
-    check_masters(dirs, REGISTRY)
-    manifest, manifest_rows = renamed_manifest(old, new, LINKMAP)
+    layout = tree()
+    owners = {layout.plugin_layer(d) for d in dirs}
+    if len(owners) != 1:
+        sys.exit(f"rename_topic: the directories belong to layers {sorted(owners)}; "
+                 f"rename in one layer at a time")
+    layer = owners.pop()
+    registry_path = REGISTRY or str(layout.place(layer, "topics"))
+    manifest_path = LINKMAP or str(layout.place(layer, "links"))
+    check_masters(dirs, registry_path)
+    manifest, manifest_rows = renamed_manifest(old, new, manifest_path)
     masters: set[str] = set()
     master_dialogue_dirs: dict[str, list[str]] = {}
     for d in dirs:
@@ -484,7 +487,7 @@ def main(argv: list[str]) -> None:
             total[k] += v
 
     if masters:
-        rows = update_registry(old, new, masters, path=REGISTRY,
+        rows = update_registry(old, new, masters, path=registry_path,
                                dry_run=dry_run)
         print(f"  topics.tsv rows {'to update' if dry_run else 'updated'}: "
               f"{rows} ({', '.join(sorted(masters))})")
@@ -492,7 +495,7 @@ def main(argv: list[str]) -> None:
             print("  warning: no registry row named that topic; "
                   "run `python3 -m tools.links.topics check`")
         if manifest_rows and not dry_run:
-            linkmap.write_map(LINKMAP, manifest)
+            linkmap.write_map(manifest_path, manifest)
         print(f"  links.tsv rows {'to update' if dry_run else 'updated'}: "
               f"{manifest_rows}")
 

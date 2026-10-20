@@ -2,10 +2,13 @@
 """Duplicate dialogue: a Spanish line the player also gets in English.
 
 Usage:
-    dupes.py check  [--en tmp/en/*.json] [--es src/<plugin>...]
-                    [--registry topics.tsv] [--keep dupes-keep.tsv]
-                    [--out tmp/dupes.tsv]
-    dupes.py report [--en ...] [--es ...]
+    python3 -m tools.checks.dupes check  [--layer <id>] [--en <json>...] [--es <dir>...]
+                    [--registry <tsv>] [--keep <tsv>] [--out <tsv>]
+    python3 -m tools.checks.dupes report [--layer <id>] [--en ...] [--es ...]
+
+The defaults come from the layer (tools/layout.py): the English dumps of its
+masters, its ancestry's Spanish plugin directories in load order, its topic
+registry and its dupes keep file.
 
 A Spanish plugin translates a master by overriding its records. Where it
 adds a record instead of overriding one, the master's record is still there
@@ -86,16 +89,9 @@ from tools.tree import keeps  # noqa: E402
 from tools.tree import provenance  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
 
+from tools.layout import tree  # noqa: E402
 from tools.repo import ROOT  # noqa: E402
 HERE = str(ROOT)
-DEF_EN = [os.path.join(HERE, "tmp", "en", f"{name}.json")
-          for name in align.MASTERS]
-# Load order, as the release's pegar-en-openmw.cfg lists them.
-DEF_ES = [os.path.join(HERE, "src", name) for name in (
-    "Espanol - Morrowind", "Espanol - Tribunal", "Espanol - Bloodmoon")]
-DEF_REGISTRY = os.path.join(HERE, "topics.tsv")
-DEF_KEEP = os.path.join(HERE, "dupes-keep.tsv")
-DEF_OUT = os.path.join(HERE, "tmp", "dupes.tsv")
 
 COLUMNS = ("problem", "topic", "id", "plugin", "source", "detail", "text")
 KEEP_COLUMNS = ("kind", "topic", "id", "note")
@@ -177,7 +173,9 @@ def content_files(en_paths: list[str], es_dirs: list[str]) -> list[ContentFile]:
     """Every content file in load order: the masters, then the plugins."""
     out: list[ContentFile] = []
     for path in en_paths:
-        out.append(("en", align.master_of(path), path, align.read_json(path)))
+        # The file's own name labels it, as a directory's name labels a plugin.
+        out.append(("en", os.path.splitext(os.path.basename(path))[0], path,
+                    align.read_json(path)))
     for directory in es_dirs:
         plugin = os.path.basename(os.path.normpath(directory))
         for path, records in provenance.source_files([directory]):
@@ -449,17 +447,24 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("check", "report"))
-    parser.add_argument("--en", nargs="+", default=DEF_EN,
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
+    parser.add_argument("--en", nargs="+",
                         help="tes3conv dumps of the English masters, in load order")
-    parser.add_argument("--es", nargs="+", default=DEF_ES,
+    parser.add_argument("--es", nargs="+",
                         help="Spanish plugin directories, in load order")
-    parser.add_argument("--registry", default=DEF_REGISTRY,
-                        help="the committed topic pairing (topics.tsv)")
-    parser.add_argument("--keep", default=DEF_KEEP,
-                        help="accepted findings (kind, topic, id, note)")
-    parser.add_argument("--out", default=DEF_OUT, help="TSV report to write")
+    parser.add_argument("--registry", help="the committed topic pairing")
+    parser.add_argument("--keep", help="accepted findings (kind, topic, id, note)")
+    parser.add_argument("--out", help="TSV report to write")
     args = parser.parse_args(argv[1:])
     try:
+        layout = tree()
+        layer = layout.layer(args.layer).id
+        args.en = args.en or [str(layout.english(m)) for m in layout.masters(layer)]
+        args.es = args.es or [str(d) for item in layout.ancestry(layer)
+                              for d in layout.plugin_dirs(item.id)]
+        args.registry = args.registry or str(layout.place(layer, "topics"))
+        args.keep = args.keep or str(layout.path(layer, "dupes-keep"))
+        args.out = args.out or str(layout.tmp(layer) / "dupes.tsv")
         if args.command == "report":
             return report(args.en, args.es)
         return check(args.en, args.es, args.registry, args.keep, args.out)

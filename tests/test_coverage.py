@@ -11,6 +11,7 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
+from fixture_layers import Declared, build
 from tools.tree import align  # noqa: E402
 from tools.checks import coverage  # noqa: E402
 
@@ -137,17 +138,19 @@ class SidecarTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.table = self.root / 'aligned.tsv'
-        self.master = self.root / 'master.json'
-        self.spanish = self.root / 'es'
-        self.spanish.mkdir()
+        self.tree = build(self.root / 'tree', Declared('core', masters=['master'],
+                                                       plugins=[('es', 'master')]))
+        self.master = self.tree.english('master')
+        self.master.parent.mkdir(parents=True)
+        self.spanish = self.tree.plugin_dirs('core')[0]
+        self.spanish.mkdir(parents=True)
 
     def align(self, english: list[dict[str, Any]],
               spanish: list[dict[str, Any]]) -> list[dict[str, str]]:
         self.master.write_text(json.dumps(english), encoding='utf-8')
         (self.spanish / 'topic.json').write_text(json.dumps(spanish), encoding='utf-8')
         with patch('sys.stderr', new=io.StringIO()):
-            align.main(['align.py', str(self.table), '--en', str(self.master),
-                        '--es', str(self.spanish)])
+            align.main(['align.py', str(self.table)], self.tree)
         path = align.coverage_path(str(self.table))
         lines = Path(path).read_text(encoding='utf-8').splitlines()
         self.assertEqual(lines[0].split('\t'), list(align.COVERAGE_COLUMNS))

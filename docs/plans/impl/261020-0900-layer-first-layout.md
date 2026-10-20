@@ -588,6 +588,13 @@ each.
   log paths of the digest gate and term store, the workflow. Add `just
   check [layer]` and point the aliases at it. Add PO1, PO2, PO3 and PO9.
   Paths still old. Split into C4a/C4b if review needs it.
+  - [x] C4a. `layers/core/layer.toml` and `tools/layout.py`; the term
+    store, `align`, `topics` and the digest gate read layers, masters and
+    log paths from the module; the JSON manifest path and root `VERSION`
+    are gone; masters are declared (I3); PO2.
+  - [ ] C4b. Route every other consumer of 3.2 (`--layer`, recipes, the
+    runner's commands, basis and classification, the hook, `just check`,
+    the workflow, docstrings); PO1, PO3, PO9.
 - [ ] C5. The move. `git mv` every layer path of 3.1 into
   `layers/core/` (R100); `out/` becomes `out/core/`. Edit only the
   layout module's convention, the docs that cite the moved paths, and
@@ -654,3 +661,20 @@ each.
   `python3 tools/...` invocations were rewritten.
 - C3. As in C2, every move is a rename at git's default threshold except
   `tools/runs/apply_run.sh`, which `-M30%` pairs.
+- C4. Split into C4a and C4b (the plan allows it): C4a moves the layer
+  declaration and the masters, C4b routes the remaining consumers, so each
+  commit is reviewable on its own. C4 is ticked with C4b.
+- C4a. `layer.toml` writes "no parent" as `parent = ""`. The plugins list
+  is in load order (Morrowind, Tribunal, Bloodmoon), where the collection
+  listed the Spanish directories by name; `aligned.tsv` and its coverage
+  sidecar come out byte-identical, and the candidates sidecar holds the same
+  rows in load order.
+- C4a. Until C5 the root layer's parts resolve to their old root paths
+  (`layout.LEGACY`); any other layer already uses `layers/<id>/<part>`, so
+  fixture trees with a child layer work now and C5 only drops the table.
+- C4a. `align` no longer reads the term store, so an invalid collection no
+  longer stops it; `test_term_integration` tests that an invalid layer
+  declaration does instead. `align` aligns one layer with its ancestry
+  (default: the root layer) instead of every collection at once.
+- C4a. A test points tools at a fixture tree with `layout.override`;
+  `layout.checkout()` is always the real tree.

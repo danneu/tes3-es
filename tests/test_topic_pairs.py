@@ -32,6 +32,22 @@ def dialogue(name: str, *infos: Record) -> list[Record]:
              "dialogue_type": "Topic"}, *infos]
 
 
+# The master each fixture file translates, as a layer.toml would declare it
+# (plan/261020-0900/I3); every path a test builds is listed here.
+DECLARED: dict[str, str] = {
+    "/tree/tmp/en/Morrowind.json": "Morrowind",
+    "/tree/tmp/en/Tribunal.json": "Tribunal",
+    "/tree/tmp/en/Bloodmoon.json": "Bloodmoon",
+    "/tree/src/Espanol - Morrowind/31_Dialogue/a.json": "Morrowind",
+    "/tree/src/Espanol - Tribunal/22_Dialogue/b.json": "Tribunal",
+    "/tree/src/Espanol - Bloodmoon/24_Dialogue/topics.json": "Bloodmoon",
+}
+
+
+def declared(path: str) -> str:
+    return DECLARED[path]
+
+
 def plugins(english: list[list[Record]], spanish: list[list[Record]],
             master: str = "Bloodmoon") -> tuple[list[Any], list[Any]]:
     """One English master file and one Spanish plugin translating it."""
@@ -55,8 +71,8 @@ def pair(english: list[list[Record]], spanish: list[list[Record]],
     _i, en_topics, _t = align.scan(items for _, items in en_files)
     _j, es_topics, _u = align.scan(items for _, items in es_files)
     pairs = align.pair_topics(en_topics, es_topics, failures,
-                              align.topic_meta(en_files),
-                              align.topic_meta(es_files), rows)
+                              align.topic_meta(en_files, declared),
+                              align.topic_meta(es_files, declared), rows)
     return {es_topics[n][0]: en_topics[j][0] for n, j in pairs}
 
 
@@ -67,8 +83,8 @@ def entries(english: list[list[Record]], spanish: list[list[Record]],
     _i, en_topics, _t = align.scan(items for _, items in en_files)
     _j, es_topics, _u = align.scan(items for _, items in es_files)
     out, _spare, _paired = align.dialogue_fallback(
-        en_topics, es_topics, False, align.topic_meta(en_files),
-        align.topic_meta(es_files), rows)
+        en_topics, es_topics, False, align.topic_meta(en_files, declared),
+        align.topic_meta(es_files, declared), rows)
     return out
 
 
@@ -134,8 +150,8 @@ class StageFourTest(unittest.TestCase):
         _i, en_topics, _t = align.scan(items for _, items in en_files)
         _j, es_topics, _u = align.scan(items for _, items in es_files)
         pairs = align.pair_topics(en_topics, es_topics, None,
-                                  align.topic_meta(en_files),
-                                  align.topic_meta(es_files))
+                                  align.topic_meta(en_files, declared),
+                                  align.topic_meta(es_files, declared))
         named = {es_topics[n][0]: en_topics[j][0] for n, j in pairs}
         self.assertEqual(named, {"Advancement": "Advancement", "Avance": "Advancement"})
         self.assertEqual(len({j for _n, j in pairs}), 2)  # two records, not one
@@ -221,11 +237,11 @@ class RegistryStageTest(unittest.TestCase):
         _i, en_topics, _t = align.scan(items for _, items in en_files)
         _j, es_topics, _u = align.scan(items for _, items in es_files)
         pairs = align.pair_topics(en_topics, es_topics, None,
-                                  align.topic_meta(en_files),
-                                  align.topic_meta(es_files),
+                                  align.topic_meta(en_files, declared),
+                                  align.topic_meta(es_files, declared),
                                   registry(("Advancement", "Avance", "read"),
                                            master="Tribunal"))
-        named = {(es_topics[n][0], align.topic_meta(en_files)[j][0])
+        named = {(es_topics[n][0], align.topic_meta(en_files, declared)[j][0])
                  for n, j in pairs}
         self.assertIn(("Avance", "Tribunal"), named)
         self.assertIn(("Ascenso", "Morrowind"), named)
@@ -240,8 +256,8 @@ class RegistryStageTest(unittest.TestCase):
         stderr = io.StringIO()
         with redirect_stderr(stderr):
             pairs = align.pair_topics(en_topics, es_topics, None,
-                                      align.topic_meta(en_files),
-                                      align.topic_meta(es_files),
+                                      align.topic_meta(en_files, declared),
+                                      align.topic_meta(es_files, declared),
                                       registry(("Advancement", "Avance", "read"),
                                                master="Tribunal"))
         self.assertEqual(pairs, [])
@@ -279,8 +295,8 @@ class RegistryStageTest(unittest.TestCase):
         _i, en_topics, _t = align.scan(items for _, items in en_files)
         _j, es_topics, _u = align.scan(items for _, items in es_files)
         pairs = align.pair_topics(en_topics, es_topics, None,
-                                  align.topic_meta(en_files),
-                                  align.topic_meta(es_files), rows)
+                                  align.topic_meta(en_files, declared),
+                                  align.topic_meta(es_files, declared), rows)
         self.assertEqual({(es_topics[n][0], en_topics[j][0]) for n, j in pairs},
                          {("Imperio", "Empire"), ("Imperio", "the Empire")})
 

@@ -1,0 +1,44 @@
+"""Fixture layer trees: tests declare throwaway layers through tools.layout.
+
+A test that needs layers builds them the way the real tree does, with a
+layer.toml each (plan/261020-0900/PO2), and writes every part where
+`Tree.place` says, so a change of the layout's convention moves the
+fixtures with it.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from tools import layout
+
+
+@dataclass
+class Declared:
+    """One layer of a fixture tree."""
+    id: str
+    parent: str | None = None
+    masters: list[str] = field(default_factory=list)
+    plugins: list[tuple[str, str]] = field(default_factory=list)
+    version: str = '0.0.0'
+
+
+def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout.Tree:
+    """Declare `layers` under `root` and parse them; `decisions` is written
+    where the layout places the decision log."""
+    for layer in layers:
+        layout.write_layer(root, layer.id, layer.parent, layer.masters, layer.plugins,
+                           version=layer.version)
+    tree = layout.Tree(root)
+    if decisions is not None:
+        path = tree.doc('decisions')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(decisions, encoding='utf-8')
+    return tree
+
+
+def write(path: Path, text: str) -> Path:
+    """Write a fixture file, making its folders."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf-8')
+    return path
