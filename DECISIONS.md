@@ -5470,3 +5470,36 @@ a master it does not list).
 
 Consequences: 5674 deleted references appended to 43 stubs, 4 new
 stubs, 3 clone re-declarations; 0 stubs short of vanilla. Extends 203.
+
+## 350. Two Bethesda journal slips stay fixed: 'compasión' and 'falso encarnado' (2026-10-19)
+
+Context: 348(3) restores every non-text value to the masters. Two
+DialogueInfo scripts in the upstream import differ from Morrowind.esm
+because the master writes a journal index that does not exist. OpenMW
+throws "unknown journal index" for such a write
+(apps/openmw/mwdialogue/journalentry.cpp#idFromIndex), so the entry is
+never written and the rest of the script does not run.
+- 'compasión' 613064632292223605 (Tuls Valen, "compassion"). The master
+  writes `Journal TT_Compassion 110`. TT_Compassion has 10, 50, 100 and
+  200. Ours writes 100, "Tuls Valen thanked me for curing Bulfim
+  gra-Shugharz". The same script grants the Temple reputation, which a
+  throw skips.
+- 'falso encarnado' 98417052332465 (Elvil Vidron, "false incarnate",
+  Choice 3 "Show him the Moon-and-Star ring"). The master writes
+  `Journal TT_Compassion 55`, which does not exist. Ours writes
+  `Journal TT_FalseIncarnate 55`, which exists in Morrowind.esm
+  (208813206730401638, "I showed Elvil Vidron the Moon-and-Star ring. He
+  recognized me as the true incarnate."). That is the event this line
+  closes. Phase 1 said that neither index exists. It looked only at the
+  last master, which re-saves TT_FalseIncarnate with 0, 10 and 100 only;
+  Morrowind.esm's 50, 55 and 60 stay live under it.
+
+Decision: both scripts keep the existing index, as an exception to
+348(3) for a journal write that the masters make to a missing index.
+Each has a row in `esm-drift-keep.tsv` that cites this entry.
+
+Rejected: restoring the master's value. The journal entry would never be
+written, and on 'compasión' the reputation and disposition would be
+lost too.
+
+Consequences: 2 keep rows. The owner confirmed both (2026-10-19).
