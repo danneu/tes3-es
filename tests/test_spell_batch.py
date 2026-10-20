@@ -13,7 +13,7 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/pass6'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import spell_batch as sb
 
 

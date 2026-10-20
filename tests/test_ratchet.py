@@ -2,12 +2,11 @@
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from typing import Any, TypeAlias
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/pass6'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import checks
 
 JsonObject: TypeAlias = dict[str, Any]

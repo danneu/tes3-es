@@ -8,8 +8,9 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 
-HOOK = Path(__file__).resolve().parents[1] / '.githooks' / 'pre-commit'
+HOOK = ROOT / '.githooks' / 'pre-commit'
 MARKER = 'stub checks ran'
 
 

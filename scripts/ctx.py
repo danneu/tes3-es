@@ -65,13 +65,13 @@ import os
 import sys
 from typing import Any, NamedTuple, Protocol, TypedDict
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import protect  # noqa: E402
 from aligned import parse_aligned  # noqa: E402
 from atomic import atomic_text  # noqa: E402
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 sys.path.insert(0, os.path.join(HERE, "linkmap"))
 import linkmap  # noqa: E402
 

@@ -148,7 +148,6 @@ import sys
 from collections.abc import Mapping, Sequence
 from typing import Any, TypeAlias, TypedDict
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import ctx  # noqa: E402
 import protect  # noqa: E402
@@ -156,7 +155,8 @@ import spell  # noqa: E402
 import variety  # noqa: E402
 from aligned import read_aligned as aligned_rows  # noqa: E402
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 sys.path.insert(0, os.path.join(HERE, "linkmap"))
 import linkmap  # noqa: E402
 

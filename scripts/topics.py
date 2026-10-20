@@ -61,15 +61,14 @@ from dataclasses import dataclass
 from collections.abc import Iterable, Iterator
 from typing import TYPE_CHECKING, Any
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 import align  # noqa: E402
 from atomic import atomic_text  # noqa: E402
 
 if TYPE_CHECKING:
     from provenance import SourceFile
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 DEF_REGISTRY = os.path.join(HERE, "topics.tsv")
 DEF_OUT = os.path.join(HERE, "tmp", "topics.tsv")
 

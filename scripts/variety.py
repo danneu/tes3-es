@@ -54,10 +54,10 @@ import re
 import sys
 from typing import Pattern
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spell  # noqa: E402
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 DEF_LEXICON = os.path.join(HERE, "variety-lexicon.tsv")
 DEF_SKIP = [os.path.join(HERE, "spell-nofix.txt"),
             os.path.join(HERE, "variety-keep.txt")]

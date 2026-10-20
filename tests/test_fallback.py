@@ -1,10 +1,8 @@
 """Behavioral coverage for the Morrowind.ini -> fallback= exporter."""
 
-from pathlib import Path
-import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import fallback
 
 

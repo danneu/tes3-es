@@ -86,7 +86,6 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import cell_refs  # noqa: E402
 import keeps  # noqa: E402

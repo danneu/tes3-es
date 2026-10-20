@@ -7,8 +7,9 @@ load_tests hook adds them to the same run.
 
 import unittest
 from pathlib import Path
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 
-LINKMAP_TESTS = Path(__file__).resolve().parents[1] / 'linkmap' / 'tests'
+LINKMAP_TESTS = ROOT / 'linkmap' / 'tests'
 
 
 def load_tests(loader: unittest.TestLoader, standard_tests: unittest.TestSuite,

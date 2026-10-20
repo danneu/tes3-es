@@ -83,22 +83,20 @@ import re
 import subprocess
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 import align
 import rename_cell
+from repo import ROOT
 import split
 import topics
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))), "linkmap"))
+HERE = str(ROOT)
+sys.path.insert(0, os.path.join(HERE, "linkmap"))
 import linkmap  # noqa: E402
 
 # Word characters for the purposes of a topic id: letters (including accented
 # ones), digits and the apostrophe that Morrowind ids use.
 _WORD = r"[0-9A-Za-zÀ-ɏ']"
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _DIALOGUE_DIR = re.compile(r"^(\d+)([A-Za-z]*)_")
 
 

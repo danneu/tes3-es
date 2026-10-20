@@ -81,14 +81,13 @@ import os
 import sys
 from dataclasses import dataclass, field
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 import align  # noqa: E402
 import keeps  # noqa: E402
 import provenance  # noqa: E402
 from atomic import atomic_text  # noqa: E402
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 DEF_EN = [os.path.join(HERE, "tmp", "en", f"{name}.json")
           for name in align.MASTERS]
 # Load order, as the release's pegar-en-openmw.cfg lists them.

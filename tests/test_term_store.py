@@ -7,12 +7,11 @@ import copy
 import io
 import json
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from typing import Any, cast
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 
 import term as cli
 from term_store import Collection, Replacement, Store, Term

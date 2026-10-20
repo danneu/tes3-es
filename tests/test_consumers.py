@@ -6,12 +6,11 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import aligned
 import ctx
 import en
@@ -70,7 +69,7 @@ class ConsumersTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for the ctx recipe fixture')
     def test_ctx_recipe_preserves_quoted_ids_and_source_paths(self) -> None:
-        repo = Path(__file__).resolve().parents[1]
+        repo = ROOT
         plugin = self.root / 'plugin with spaces'
         plugin.mkdir()
         identifiers: list[str] = ['a spaced id', "reader's copy"]

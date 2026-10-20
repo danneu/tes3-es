@@ -11,10 +11,12 @@ from pathlib import Path
 import subprocess
 from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# The shared modules sit one level up until the tools package removes this
+# insert (plan/261020-0900, C3).
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from repo import ROOT
 import spell
 
-ROOT = Path(__file__).resolve().parents[2]
 JsonObject = dict[str, Any]
 
 

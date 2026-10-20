@@ -8,9 +8,10 @@ import sys
 import tempfile
 from typing import Any
 import unittest
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 
 
-ALIGN = Path(__file__).resolve().parents[1] / "scripts" / "align.py"
+ALIGN = ROOT / "scripts" / "align.py"
 
 
 class AlignmentTests(unittest.TestCase):

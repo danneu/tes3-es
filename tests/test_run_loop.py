@@ -4,12 +4,11 @@ import io
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
 from typing import Any
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/pass6'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import run_loop as rl
 
 DRY = 'batch apply: {} items would change, {} no-ops, 0 warnings, links.tsv -0 +0 rows (dry run)\n'

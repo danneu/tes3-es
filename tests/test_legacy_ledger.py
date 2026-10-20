@@ -9,16 +9,14 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sys
-from pathlib import Path
 from typing import Any
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 
 from term_store import Store
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = ROOT
 
 # Mirrors migrate_terms.FILES: the legacy source files the migration
 # consumed, each mapped to its column count.

@@ -49,8 +49,6 @@ import sys
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 EN_DIR = "tmp/en"
 MASTERS: list[str] = ["Morrowind", "Tribunal", "Bloodmoon"]
 DEFAULT_ROOTS: list[str] = [

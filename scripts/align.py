@@ -373,7 +373,8 @@ def index(records):
 
 # --- stage 4 evidence -----------------------------------------------------
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 DEF_TOPICS = os.path.join(HERE, "topics.tsv")
 
 # The Bethesda masters, in load order. Every Spanish plugin translates one

@@ -5,12 +5,11 @@
 here the subject is the file and the checker that keeps it true.
 """
 import os
-import sys
 import tempfile
 import unittest
 from typing import Any
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import align  # noqa: E402
 import topics  # noqa: E402
 

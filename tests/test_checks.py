@@ -12,7 +12,7 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/pass6'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import checks
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -390,7 +390,7 @@ class ChecksTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for build failure fixture')
     def test_existing_build_recipe_stops_on_first_plugin_failure(self) -> None:
-        repo = Path(__file__).resolve().parents[1]
+        repo = ROOT
         shutil.copy(repo / 'justfile', self.root / 'justfile')
         (self.root / 'scripts').mkdir()
         shutil.copy(repo / 'scripts/split.py', self.root / 'scripts/split.py')

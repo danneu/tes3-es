@@ -1,10 +1,8 @@
 """DIGEST.md must cite every DECISIONS and TOOLING entry, and only real ones."""
 
-from pathlib import Path
-import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import digest_check
 
 DECISIONS = "# Decisions\n\n## 1. One (2026-09-03)\n\nText.\n\n## 3. Three (2026-09-03)\n\n## 84. Shared (2026-09-08)\n"

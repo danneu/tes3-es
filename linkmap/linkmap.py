@@ -41,8 +41,12 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(HERE, "scripts"))
+# The shared modules sit in scripts/ until this file joins them there
+# (plan/261020-0900, C2).
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "scripts"))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 import align  # noqa: E402
 import keeps  # noqa: E402
 import protect  # noqa: E402

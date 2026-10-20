@@ -61,7 +61,6 @@ import sys
 from dataclasses import dataclass, replace
 from typing import Any, Iterable, Iterator
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import keeps  # noqa: E402
 import rename_cell  # noqa: E402
 

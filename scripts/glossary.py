@@ -32,11 +32,12 @@ from typing import Any
 import unicodedata
 
 from aligned import AlignedRow, read_aligned, require_unique
+from repo import ROOT
 from term_store import Store, ResolvedTerm, ExceptionRule, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
 NAME_LIMIT = 31
-HERE = Path(__file__).resolve().parents[1]
+HERE = ROOT
 UNESCAPE = re.compile(r"\\[nrt]")
 ExceptionKey = tuple[str, str, str, str, str, str, str]
 # A sense rule: (defining layer, term id, rule kind, pattern or "").

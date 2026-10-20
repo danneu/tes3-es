@@ -48,7 +48,8 @@ from typing import Iterable, NamedTuple, Optional
 
 import yaml
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 DEF_REFERENCE = os.path.join(HERE, "references/openmw/files/data/l10n")
 DEF_GMST = os.path.join(HERE, "references/openmw/files/data-mw/l10n")
 DEF_L10N = os.path.join(HERE, "data/l10n")

@@ -73,7 +73,6 @@ import sys
 from collections import Counter
 from typing import TYPE_CHECKING, Any
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import protect  # noqa: E402
 from aligned import read_aligned  # noqa: E402
@@ -81,7 +80,8 @@ from aligned import read_aligned  # noqa: E402
 if TYPE_CHECKING:
     from topics import Registry
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 
 # Dialogue kinds whose entries are spoken lines the engine hyperlinks. Not
 # Voice (Hello, Idle, Attack, Hit, Flee, Thief...): `DialogueManager::say`

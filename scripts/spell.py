@@ -43,7 +43,6 @@ import subprocess
 import sys
 import unicodedata
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 
 TAG_RE = re.compile(r"<[^>]*>")

@@ -27,9 +27,11 @@ from typing import Any, TypeAlias
 JsonObject: TypeAlias = dict[str, Any]
 BlobReader: TypeAlias = Callable[[str, str], bytes | None]
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'scripts'))
+# The shared modules sit one level up until the tools package removes this
+# insert (plan/261020-0900, C3).
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import keeps  # noqa: E402  (the one reader for the tree's TSV files, TOOLING 181)
+from repo import ROOT  # noqa: E402
 COMMANDS: dict[str, list[str]] = {
     # Alignment is shared by every table-backed checker. Keep it in the
     # receipt as an ordinary check, then call dependency-free leaf recipes;

@@ -7,14 +7,12 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 from typing import Any
 import unittest
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'scripts'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import rename_topic  # noqa: E402
 import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
 

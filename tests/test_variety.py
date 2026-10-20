@@ -1,10 +1,9 @@
 """Behavioral tests for the variety matcher."""
 from pathlib import Path
 import tempfile
-import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import variety
 
 
@@ -24,7 +23,7 @@ def reference_lexicon_hits(text: str, lexicon: variety.Lexicon) -> list[tuple[in
 
 class LexiconPrefilterTests(unittest.TestCase):
     def test_prefilter_preserves_every_lexicon_family(self) -> None:
-        root = Path(__file__).resolve().parents[1]
+        root = ROOT
         lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
         text = """Cojo una patata. Vale. Venga, chaval. Estoy enfadado y me apetece.
 Te echo de menos, gilipollas. Hostia, joder, capullo, esto mola y es guay.
@@ -40,7 +39,7 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
                          reference_lexicon_hits(text, lexicon))
 
     def test_ir_de_and_exclamative_menudo_are_peninsular(self) -> None:
-        root = Path(__file__).resolve().parents[1]
+        root = ROOT
         lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
         for text, word in (("¿De qué va esto, orco?", "va"),
                            ("No sé de qué iba todo aquello.", "iba"),
@@ -63,7 +62,7 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
                 self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
 
     def test_pinta_for_appearance_is_peninsular(self) -> None:
-        root = Path(__file__).resolve().parents[1]
+        root = ROOT
         lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
         for text in ("No tienes buena pinta. Deberías ver a un sanador.",
                      "Tienes pinta de aventurero.",
@@ -93,7 +92,7 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
                 self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
 
     def test_non_candidate_field_skips_the_exact_rules(self) -> None:
-        root = Path(__file__).resolve().parents[1]
+        root = ROOT
         lexicon = variety.read_lexicon(str(root / "variety-lexicon.tsv"))
         text = "Una espada antigua descansa sobre la mesa."
         self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])

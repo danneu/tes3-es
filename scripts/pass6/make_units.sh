@@ -2,7 +2,7 @@
 # Re-extract a range of plan units right before a run, so twins are fresh.
 # Usage: sh scripts/pass6/make_units.sh mw-mq 29 42 [width, default 2; mw-quest uses 3]
 set -e
-cd "$(dirname "$0")/../.."
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 prefix=$1; from=$2; to=$3; width=${4:-2}
 head -1 tables/prose-plan.tsv > tmp/prose-plan-run.tsv
 i=$from

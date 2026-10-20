@@ -30,7 +30,11 @@ import sys
 from collections.abc import Callable, Sequence
 from typing import Any, TypeAlias
 
-ROOT = Path(__file__).resolve().parents[2]
+# The shared modules sit one level up until the tools package removes this
+# insert (plan/261020-0900, C3).
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from repo import ROOT  # noqa: E402
+
 JsonObject: TypeAlias = dict[str, Any]
 
 

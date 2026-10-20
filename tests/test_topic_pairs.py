@@ -7,13 +7,11 @@ the cell name, in record order, inside one master and at equal entry count.
 Stage 0 is `topics.tsv` (scripts/topics.py): what it names is never guessed.
 """
 import io
-import os
-import sys
 import unittest
 from contextlib import redirect_stderr
 from typing import Any
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import align  # noqa: E402
 import topics  # noqa: E402
 

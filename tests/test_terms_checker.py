@@ -4,12 +4,11 @@ import contextlib
 import io
 import json
 from pathlib import Path
-import sys
 import tempfile
 from typing import Any
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 from aligned import AlignedRow
 import glossary
 from term_store import Collection, ExceptionRule, Store, Term

@@ -23,11 +23,8 @@ Used by batch.py (the topic-link check in `apply`, the `protect` list in
 """
 
 from collections.abc import Iterable
-import os
 import re
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import variety  # noqa: E402
 
 # Dialogue kinds whose id the engine looks for in running text.

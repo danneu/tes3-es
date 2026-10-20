@@ -8,7 +8,7 @@ import unittest
 from unittest import mock
 import uuid
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import voice_progress
 from voice_ui import audio, catalog, eleven, server, store
 

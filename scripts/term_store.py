@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, NotRequired, TypedDict, cast
 
-REPO = Path(__file__).resolve().parent.parent
+from repo import ROOT as REPO
 
 
 class English(TypedDict):

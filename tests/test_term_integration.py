@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import align
 import sentence_case
 from term_store import Store
@@ -145,7 +145,7 @@ class TermIntegrationTest(unittest.TestCase):
     def test_casing_cli_respects_both_protected_record_lists(self) -> None:
         protected = ["BookSkill_Athletics2", "bk_36lessons1"]
         # Use an actual identity from each list, independent of display text.
-        repo = Path(__file__).resolve().parents[1]
+        repo = ROOT
         for index, filename in enumerate(("spell-nofix.txt", "variety-keep.txt")):
             for line in (repo / filename).read_text().splitlines():
                 identity = line.split("#", 1)[0].strip()
@@ -163,7 +163,7 @@ class TermIntegrationTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("just"), "just is required for the recipe integration test")
     def test_just_term_preserves_multiword_and_literal_shell_characters(self) -> None:
-        repo = Path(__file__).resolve().parents[1]
+        repo = ROOT
         for query, expected_status in (("Dwemer table set", 0), ("literal; false", 1)):
             result = subprocess.run(["just", "term", query, "--json"], cwd=repo,
                                     text=True, capture_output=True)

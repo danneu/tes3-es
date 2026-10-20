@@ -63,7 +63,8 @@ SMALL = {"de", "del", "la", "las", "el", "los", "y", "e", "en", "con", "a",
 
 WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*", re.UNICODE)
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 DEF_PROPER = os.path.join(HERE, "tables", "proper-nouns.tsv")
 DEF_EXCEPT = os.path.join(HERE, "tables", "case-exceptions.tsv")
 

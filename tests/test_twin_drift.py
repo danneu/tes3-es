@@ -3,12 +3,11 @@ import contextlib
 import io
 import json
 import os
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import twin_drift  # noqa: E402
 
 HEADER = "type\tid\tfield\ten\tes\tmatch\ttopic\tlayer\tscope\ten_sources\tes_sources\n"

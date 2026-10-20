@@ -2,7 +2,7 @@
 # Keep third-party source checkouts outside the translation's tracked tree.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 url=https://github.com/OpenMW/openmw.git
 destination=references/openmw
 

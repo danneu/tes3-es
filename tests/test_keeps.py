@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import keeps  # noqa: E402
 
 COLUMNS = ('side', 'id', 'field', 'note')

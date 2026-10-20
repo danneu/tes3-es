@@ -1,11 +1,10 @@
 """The drift check: every non-text value of the plugins equals the masters."""
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import check_esm_reverts as drift  # noqa: E402
 import keeps  # noqa: E402
 

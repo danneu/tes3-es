@@ -19,10 +19,13 @@ import urllib.parse
 import uuid
 
 if __package__ in (None, ""):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    # The shared modules sit one level up until the tools package removes
+    # this insert (plan/261020-0900, C3).
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from voice_ui import audio, catalog, eleven, store
 else:
     from . import audio, catalog, eleven, store
+from repo import ROOT
 
 HOST: str = "127.0.0.1"
 PORT: int = 8765
@@ -30,7 +33,7 @@ JOB_WORKERS: int = 3
 MAX_SAMPLE_FILES: int = 25
 MAX_SAMPLE_SECONDS: float = 600.0
 
-REPO_ROOT: Path = Path(__file__).resolve().parents[2]
+REPO_ROOT: Path = ROOT
 UI_FILE: Path = Path(__file__).resolve().parent / "ui.html"
 
 

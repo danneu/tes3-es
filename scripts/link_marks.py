@@ -49,13 +49,13 @@ import os
 import sys
 from typing import Any
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import align  # noqa: E402
 import keeps  # noqa: E402
 import protect  # noqa: E402
 from aligned import read_aligned  # noqa: E402
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 DEF_KEEP = os.path.join(HERE, "link-keep.tsv")
 KEEP_COLUMNS = ("id", "topic", "note")
 DEF_OUT = os.path.join(HERE, "tmp", "link-marks.tsv")

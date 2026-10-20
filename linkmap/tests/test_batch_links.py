@@ -18,7 +18,7 @@ from collections.abc import Mapping, Sequence
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import batch  # noqa: E402
 import ctx  # noqa: E402
 from test_linkmap import L, Fixture, info, topic  # noqa: E402

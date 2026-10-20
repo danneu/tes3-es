@@ -7,14 +7,13 @@ import json
 import os
 from pathlib import Path
 import stat
-import sys
 import tempfile
 from collections.abc import Iterator
 from typing import Any, TextIO
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import align
 import aligned
 import atomic

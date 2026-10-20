@@ -17,7 +17,8 @@ from pathlib import Path
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+from repo import ROOT
+
 ENTRY = re.compile(r'^## (\d+)\. ', re.MULTILINE)
 CITE = re.compile(r'\b([DT])(\d+)\b')
 LOGS: dict[str, str] = {'D': 'DECISIONS.md', 'T': 'TOOLING.md'}

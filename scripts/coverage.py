@@ -52,13 +52,12 @@ import os
 import sys
 from dataclasses import dataclass
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 import align  # noqa: E402
 import keeps  # noqa: E402
 from atomic import atomic_text  # noqa: E402
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from repo import ROOT  # noqa: E402
+HERE = str(ROOT)
 DEF_GAPS = align.coverage_path(os.path.join(HERE, "tmp", "aligned.tsv"))
 DEF_KEEP = os.path.join(HERE, "coverage-keep.tsv")
 DEF_OUT = os.path.join(HERE, "tmp", "coverage.tsv")

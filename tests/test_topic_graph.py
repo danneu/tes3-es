@@ -1,10 +1,9 @@
 import json
 import os
-import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import topic_collisions  # noqa: E402
 import topic_graph  # noqa: E402
 import topics as topic_registry  # noqa: E402

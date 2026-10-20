@@ -14,8 +14,8 @@ import tempfile
 import unittest
 from collections.abc import Callable, Sequence
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+from support import ROOT  # noqa: E402  (puts the tools on sys.path)
+sys.path.insert(0, str(ROOT / "linkmap"))
 import linkmap as L  # noqa: E402
 import topic_collisions  # noqa: E402  (on sys.path through linkmap)
 import topic_graph  # noqa: E402  (on sys.path through linkmap)

@@ -1,10 +1,8 @@
 """The DELETED-stub gate: every vanilla RefNum of a renamed interior is deleted."""
-from pathlib import Path
-import sys
 import unittest
 from typing import Any
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from support import ROOT  # noqa: E402,F401  (puts the tools on sys.path)
 import check_cell_stubs as stubs  # noqa: E402
 
 Record = dict[str, Any]
