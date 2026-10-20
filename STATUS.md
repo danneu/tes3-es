@@ -22,8 +22,8 @@ per-layer version and the loose-file release (TOOLING 367, its version part
 now in `layer.toml`); DIGEST.md and its gate (TOOLING 368); the layer-first
 layout (TOOLING 369).
 
-Open: the calls under "Open owner calls" (read them first), the Deferred
-items, ROADMAP's Deferred section and the optional voice units.
+Open: everything blocked or deferred is in "Open owner calls"; read it
+first.
 
 A run goes through `just run` (TOOLING 345). For books, use the combined
 brief `docs/briefs/20260924-books-brief-combined.md` (the books brief
@@ -48,6 +48,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A268 | One list of blocked or deferred work (owner 2026-10-20): "Deferred items", the open owner calls, "Open for the orchestrator", ROADMAP Deferred and TODO "Owner" merge under "Open owner calls", each item with its entry and who unblocks it. TODO and ROADMAP shrink to pointers in the next two commits. | 0 | 0 | 0 | 0 | this commit |
 | A267 | Docs trim (owner 2026-10-20): README becomes the front page (cc4e95ea); AGENTS (c2340bec), GUIDELINES (296f57cd), ROADMAP (70875a15), TODO (288f8164) and this file (86ec2e35) tightened. Dropped facts point to the code, the entries or git history. Follow-ups: README's "Workflow" heading and release gates (940a8a72); ROADMAP's Tribunal cite (a1e18297). Review fixes: README's rule-over-exceptions preference (6dd3f142); GUIDELINES' gendered forms in the term store (850a25cb); AGENTS' ctx line-type qualifier (2511ae77); TODO's preamble (21d54a78); ROADMAP's DECISIONS sub-ranges (87afd19a); in this commit, full log prefixes in Current position, sermon 8 closed by DECISIONS 337 (788bf0c3); the apply_run.sh retirement item, dropped there by mistake, restored in the next commit. | 0 | 0 | 0 | 0 | 86ec2e35 |
 | A266 | Layout C8: the `just doc-paths` gate; the plan is closed (TOOLING 369). | 0 | 0 | 0 | 0 | c463a3f0 |
 | A265 | Layout C7: the logs and docs move to docs/, every tracked scratch file to docs/briefs/, docs/plans/ or docs/evidence/; `just run prepare` refuses an untracked brief. | 0 | 0 | 0 | 0 | 7a3e535c |
@@ -138,135 +139,158 @@ Optional units remaining: 189. The per-book notes are all done.
 | tr-voice | 21 | tr-voice-01 | optional |
 | bm-voice | 25 | bm-voice-01 | optional |
 
-## Deferred items
-
-Each has an owning DECISIONS entry. Close one by doing the work, recording
-the status in a new entry (never edit an old one) and removing the row.
-
-- No-op records (DECISIONS 204): 4574 records byte-identical to their last
-  English master stay in the plugins until the coverage pass is closed.
-  Deleting them fails `just coverage` (2727 en-only), and a gate that
-  accepts absence would hide untranslated names. Owner, 2026-09-11.
-- Voice units: optional, not planned, outside pass 6's done test
-  (DECISIONS 311). Run them with the same workflow and brief if a later pass
-  reaches them.
-
 ## Open owner calls
+
+The one list of blocked or deferred work. ROADMAP.md "Deferred" and
+TODO.md "Owner" point here. Each item names its owning entry and who can
+unblock it. Close an item by doing the work, recording the status in a new
+entry (never edit an old one) and moving it to "Resolved".
+
+Ask the owner one call at a time, with a recommendation and the option
+rejected (AGENTS.md). Wording and register calls are the editor's;
+destructive steps, rows of the two protected lists and reversals of an
+earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-Ask one call at a time, with a recommendation and the option rejected
-(AGENTS.md). Wording and register calls are the editor's; destructive
-steps, rows of the two protected lists and reversals of an earlier owner
-call go to the owner.
-
-- In-game install test of the 0.0.1 zip: follow LEEME.txt on a real OpenMW
-  install. The paste-block install (TOOLING 366, 367) was checked against
-  references/openmw only.
-- Player-sex split (ROADMAP Deferred, DECISIONS 243). Design:
-  `docs/plans/20261015-player-sex-split-design.md`. Step 0 is the
-  female-form smoke test only the owner can run, prepared in
-  `docs/evidence/243/20261016-smoke/STEPS.md` (TODO.md "Owner"). After it,
-  the design's four questions, each with a recommendation:
-  1. Lost links: `@word#` with a `.top` file (recommended) or a silent
-     AddTopic. The first supersedes 243(2) with a new entry.
-  2. Scope: split the Voice lines too (recommended) or leave their 562
-     masculine.
-  3. Prophecy titles for a female player: "la Encarnada" / "la Elegida"
-     (recommended) or a fixed masculine title.
-  4. Storage: a stored female copy gated against the masculine line plus a
-     substitution table (recommended), or a copy generated at build time.
-- Licence and redistribution note before any public release (TODO.md
-  "Owner").
-- No-op records deletion (Deferred items, DECISIONS 204): the owner said
-  keep waiting (2026-10-16). Revisit at the end of the project.
-- Voice clips: `just voice-stale` lists 7 clips (6 from earlier passes and
-  n/m/Hlo_NM019.mp3 since A202), to regenerate together when the owner
-  next runs voice.
-
-Editor calls made while the owner was away (to 2026-10-16), open to veto
-(each reversible with a new entry):
-
-- DECISIONS 337, the largest edit to protected text: the 36 Lessons were
-  read again sentence by sentence and about 300 meaning errors were fixed
-  by hand in 41 keep-listed records, with one word per image across the
-  series ("Rostro de Agua", "el simulacro", "tablilla"). Evidence:
-  docs/evidence/337/20261016-lessons-review-01-12.md,
-  docs/evidence/A189/20261016-lessons-review-13-24.md,
-  docs/evidence/A190/20261016-lessons-review-25-36.md,
-  docs/evidence/337/20261016-lessons-rulings.md,
-  docs/evidence/337/20261016-d337-notes.md. Sermon 15's Vivec now gives the
-  Hortator tú (158(1)); its variety-keep row goes stale, and the owner kept
-  the row (2026-10-16).
-- DECISIONS 338: the other protected records got the same meaning read (13
-  fixes). 158(1)'s tú/vos/vosotros rule governs the 36 Lessons; elsewhere a
-  keep-listed record's archaic vos stays as written (bk_LegendaryScourge;
-  the mother and son of BookSkill_Athletics1; Nerevar and Dumac in
-  bk_vivec_murders; the frost atronach). The alternative is 158(1) on every
-  keep-listed record (spans in
-  docs/evidence/338/20261016-protected-review-b.md).
-- DECISIONS 342 reverses one item of 339: Mehrunes Dagon's Say line says
-  "digno portador de la Navaja de Mehrunes". 339 had frozen "del Navaja"
-  believing the line had a clip; provenance.json has none, so 341's rule
-  applies. The other 99 dropped minor items and their reasons are in
-  docs/evidence/342/20261016-minor-sweep.md.
-- A201 reverses 338's rejection of D7 for the same reason: the Temple guard
-  bark has no clip. It says "Someteos a los Tres, los Espíritus y vuestros
-  Señores." The alternative is review B's tú ("Sométete ... y tus
-  Señores"), which would leave the record's variety-keep row stale.
-- DECISIONS 317 supersedes 76(3): "Lady Barenziah" and "Lady Almalexia"
-  replace "la señora X". 76(3) had declined entry 46's "Lady" licence on
-  purpose, so this reverses a considered ruling, not a slip.
-- DECISIONS 316, Pride grace: "y los haré valer, a ellos y a mis antiguos
-  derechos" (the researcher's option a) over "y me afirmaré en ellos".
-- DECISIONS 319(1): the witches' "the Lord Hircine" is "Lord Hircine", not
-  a devotional "el señor Hircine".
-- DECISIONS 318: the quest names "Templo: La gracia del valor/de la
-  audacia" lose their article, like the English and the other five.
-- DECISIONS 329: "master of security" (Hecerinde, the South Wall quest) is
-  "maestro de la seguridad" everywhere, as the quest title and journal
-  already had it, not "jefe de seguridad".
-- DECISIONS 331: the five Tribunal "Hand X" NPC names are "Mano X";
-  "golem" is "gólem" by the DLE spelling; English interjections become
-  Spanish only on unvoiced lines, so 11 voiced barks (Hiss, Hah, Oomph,
-  Humph) keep their English with their clips.
-- DECISIONS 333, banners: entry 215 is read as covering every shop banner,
-  so 55 Activator banners went back to their cells' Title Case, reversing
-  the DECISIONS 26/30 sentence case on those records, and
-  `sentence_case.py` keeps them. The likeliest veto; the alternative is
-  sentence-case banners that differ from their cell only in case.
-- DECISIONS 333, cells: "Balmora, Gremio de la Morag Tong", "Tel Branora,
-  Mazmorras de la Torre", "Tel Vos, Mazmorra", "Ebonheart, Misión
-  argoniana", and the feminine "Milie Hastien: Ropera Exquisita" for a
-  female shopkeeper.
-- DECISIONS 333, "Jon Buhonero": the Choice follows the NPC record and its
-  journals; the alternative is the English surname "Hawker" everywhere.
-- DECISIONS 335: "Alfhedil Taja-Elfos", "Livia la Roja", "Arroyo-Turbio"
-  (Breech-Star kept in English, as 155(9)); the ship "Bella Helas"; "Brea
-  de tumba" for Gravetar, a coinage; the engine strings "Preferencias" (the
-  widest tab label; unseen in game) and "Habilitar control", LatAm
-  "control" over peninsular "mando".
-- DECISIONS 336: meaning fixes in seven keep-listed books (sermons 3, 10,
-  17, 19, 26 and 32, and bk_manyfacesmissinggod), by hand after the length
-  and negation screens; the sermons keep the register of entry 158.
-- DECISIONS 330: the Imperial greetings' "Drake" is "Draque" ("Draque y
-  Dragón", "Salve bajo el Draque"), the coin's word, itself the dragon; and
-  Ennbjof's "old reaver" is "viejo asolador", the reaver.npc word, not
-  raider's "saqueador".
+- **In-game install test of the 0.0.1 zip** (TOOLING 366, 367; owner).
+  Follow LEEME.txt on a real OpenMW install. The paste-block install was
+  checked against references/openmw only.
+- **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
+  lines that gender the player: a female DialogueInfo with the PcSex filter
+  right before each masculine line, a pair list, and a lint so one half of a
+  pair cannot change without the other. First solve the lost topic link:
+  the feminine word often no longer contains the topic id ("forastera" vs
+  the topic "forastero"). Journals, script MessageBoxes and game settings
+  cannot be split and need another answer. The female version says
+  "señora"/"hermana" where the English says "sir"/"brother" to either sex.
+  Research: `docs/evidence/243/20260923-t58-gender-research.md`. Design:
+  `docs/plans/20261015-player-sex-split-design.md`.
+  - Step 0, the female-form smoke test, only the owner can run in game:
+    follow `docs/evidence/243/20261016-smoke/STEPS.md`. A throwaway test
+    plugin gives Ra'Virr in Balmora one greeting for a female player. Its
+    three links show whether OpenMW reads `Espanol - Morrowind.top`, maps
+    `@forastera#` to the topic `forastero`, and handles an accented row.
+    Nothing in `layers/core/plugins/` or the build changes.
+  - After it, the design's four questions, each with a recommendation:
+    1. Lost links: `@word#` with a `.top` file (recommended) or a silent
+       AddTopic. The first supersedes 243(2) with a new entry.
+    2. Scope: split the Voice lines too (recommended) or leave their 562
+       masculine.
+    3. Prophecy titles for a female player: "la Encarnada" / "la Elegida"
+       (recommended) or a fixed masculine title.
+    4. Storage: a stored female copy gated against the masculine line plus
+       a substitution table (recommended), or a copy generated at build
+       time.
+- **Licence and redistribution note** (no entry yet; owner). Settle a
+  licence and write a redistribution note before any public release; 0.0.1
+  is private, for testers. It must cover the upstream Spanish plugins that
+  `layers/core/plugins/` derives from (DECISIONS 348(5)), the upstream art
+  in `layers/core/assets/Bookart` and `layers/core/assets/Textures`, the
+  ElevenLabs clips in `layers/core/assets/Sound/Vo` (some with voices cloned
+  from the English lines), and the Bethesda record data the plugins carry.
+- **No-op records** (DECISIONS 204; owner). 4574 records byte-identical to
+  their last English master stay in the plugins. Deleting them fails `just
+  coverage` (2727 en-only), and a gate that accepts absence would hide
+  untranslated names. Owner, 2026-09-11; on 2026-10-16 the owner said keep
+  waiting. Revisit at the end of the project.
+- **Voice units** (DECISIONS 311; owner). Optional, not planned, outside
+  pass 6's done test; the owner declined them on 2026-10-16. Run them with
+  the same workflow and brief if a later pass reaches them; "Remaining
+  units" counts them.
+- **Voice clips** (DECISIONS 341; owner). `just voice-stale` lists 7 clips
+  (6 from earlier passes and n/m/Hlo_NM019.mp3 since A202), to regenerate
+  together when the owner next runs voice.
+- **Editor calls open to veto** (owner). Made while the owner was away (to
+  2026-10-16); each is reversible with a new entry:
+  - DECISIONS 337, the largest edit to protected text: the 36 Lessons were
+    read again sentence by sentence and about 300 meaning errors were fixed
+    by hand in 41 keep-listed records, with one word per image across the
+    series ("Rostro de Agua", "el simulacro", "tablilla"). Evidence:
+    docs/evidence/337/20261016-lessons-review-01-12.md,
+    docs/evidence/A189/20261016-lessons-review-13-24.md,
+    docs/evidence/A190/20261016-lessons-review-25-36.md,
+    docs/evidence/337/20261016-lessons-rulings.md,
+    docs/evidence/337/20261016-d337-notes.md. Sermon 15's Vivec now gives
+    the Hortator tú (158(1)); its variety-keep row goes stale, and the owner
+    kept the row (2026-10-16).
+  - DECISIONS 338: the other protected records got the same meaning read
+    (13 fixes). 158(1)'s tú/vos/vosotros rule governs the 36 Lessons;
+    elsewhere a keep-listed record's archaic vos stays as written
+    (bk_LegendaryScourge; the mother and son of BookSkill_Athletics1;
+    Nerevar and Dumac in bk_vivec_murders; the frost atronach). The
+    alternative is 158(1) on every keep-listed record (spans in
+    docs/evidence/338/20261016-protected-review-b.md).
+  - DECISIONS 342 reverses one item of 339: Mehrunes Dagon's Say line says
+    "digno portador de la Navaja de Mehrunes". 339 had frozen "del Navaja"
+    believing the line had a clip; provenance.json has none, so 341's rule
+    applies. The other 99 dropped minor items and their reasons are in
+    docs/evidence/342/20261016-minor-sweep.md.
+  - A201 reverses 338's rejection of D7 for the same reason: the Temple
+    guard bark has no clip. It says "Someteos a los Tres, los Espíritus y
+    vuestros Señores." The alternative is review B's tú ("Sométete ... y tus
+    Señores"), which would leave the record's variety-keep row stale.
+  - DECISIONS 317 supersedes 76(3): "Lady Barenziah" and "Lady Almalexia"
+    replace "la señora X". 76(3) had declined entry 46's "Lady" licence on
+    purpose, so this reverses a considered ruling, not a slip.
+  - DECISIONS 316, Pride grace: "y los haré valer, a ellos y a mis antiguos
+    derechos" (the researcher's option a) over "y me afirmaré en ellos".
+  - DECISIONS 319(1): the witches' "the Lord Hircine" is "Lord Hircine",
+    not a devotional "el señor Hircine".
+  - DECISIONS 318: the quest names "Templo: La gracia del valor/de la
+    audacia" lose their article, like the English and the other five.
+  - DECISIONS 329: "master of security" (Hecerinde, the South Wall quest)
+    is "maestro de la seguridad" everywhere, as the quest title and journal
+    already had it, not "jefe de seguridad".
+  - DECISIONS 331: the five Tribunal "Hand X" NPC names are "Mano X";
+    "golem" is "gólem" by the DLE spelling; English interjections become
+    Spanish only on unvoiced lines, so 11 voiced barks (Hiss, Hah, Oomph,
+    Humph) keep their English with their clips.
+  - DECISIONS 333, banners: entry 215 is read as covering every shop
+    banner, so 55 Activator banners went back to their cells' Title Case,
+    reversing the DECISIONS 26/30 sentence case on those records, and
+    `sentence_case.py` keeps them. The likeliest veto; the alternative is
+    sentence-case banners that differ from their cell only in case.
+  - DECISIONS 333, cells: "Balmora, Gremio de la Morag Tong", "Tel Branora,
+    Mazmorras de la Torre", "Tel Vos, Mazmorra", "Ebonheart, Misión
+    argoniana", and the feminine "Milie Hastien: Ropera Exquisita" for a
+    female shopkeeper.
+  - DECISIONS 333, "Jon Buhonero": the Choice follows the NPC record and
+    its journals; the alternative is the English surname "Hawker"
+    everywhere.
+  - DECISIONS 335: "Alfhedil Taja-Elfos", "Livia la Roja", "Arroyo-Turbio"
+    (Breech-Star kept in English, as 155(9)); the ship "Bella Helas"; "Brea
+    de tumba" for Gravetar, a coinage; the engine strings "Preferencias"
+    (the widest tab label; unseen in game) and "Habilitar control", LatAm
+    "control" over peninsular "mando".
+  - DECISIONS 336: meaning fixes in seven keep-listed books (sermons 3, 10,
+    17, 19, 26 and 32, and bk_manyfacesmissinggod), by hand after the
+    length and negation screens; the sermons keep the register of entry
+    158.
+  - DECISIONS 330: the Imperial greetings' "Drake" is "Draque" ("Draque y
+    Dragón", "Salve bajo el Draque"), the coin's word, itself the dragon;
+    and Ennbjof's "old reaver" is "viejo asolador", the reaver.npc word, not
+    raider's "saqueador".
 
 ### Open for the orchestrator
 
-- Rename the plugins to "{orig} (es)" with their .cel/.top/.mrk companions
-  (owner-approved, before the public release).
-- The PfP pilot layer plan.
-- Snow wolf: "lobo de las nieves" or "lobo de la nieve".
-- FU1: remove the scripts/pass6/checks.sh stub and `just run-checks` after
-  one release.
-- FU2: the build-failure test that passes vacuously.
-- Retire `tools/runs/apply_run.sh` once a real `just run` has gone through
-  (A205).
-- Left by DECISIONS 347: "el Lord Despertado", the "Soñador(es)" capitals
-  beside "durmientes", and a frost-giant term ("gigante de hielo", 347(6)).
+- **Rename the plugins** to "{orig} (es)" with their .cel/.top/.mrk
+  companions (no entry yet; owner-approved; before the public release).
+- **The PfP pilot layer plan** (no entry yet).
+- **Snow wolf**: "lobo de las nieves" or "lobo de la nieve" (no entry yet).
+- **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
+  after one release (TOOLING 369;
+  `docs/plans/impl/261020-0900-layer-first-layout.md`).
+- **FU2**: the build-failure test that passes vacuously (TOOLING 369; the
+  same plan).
+- **Retire `tools/runs/apply_run.sh`** once a real `just run` has gone
+  through (TOOLING 345; A205).
+- **Left by DECISIONS 347**: "el Lord Despertado", the "Soñador(es)"
+  capitals beside "durmientes", and a frost-giant term ("gigante de hielo",
+  347(6)).
+- **Replace the upstream art** in `layers/core/assets/` (`Bookart/` maps,
+  `Textures/` menu and journal buttons) with the project's own, after 0.0.1
+  (DECISIONS 348(6)).
 
 ### Resolved
 
