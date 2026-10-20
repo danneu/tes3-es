@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -248,6 +249,13 @@ class CaseOnlyTests(RenameTopicTest):
 
     def setUp(self) -> None:
         super().setUp()
+        # Run inside a pre-commit hook, git exports GIT_INDEX_FILE (and
+        # sometimes GIT_DIR) to its children: the temporary repository, and
+        # rename_topic's own git calls, would then write the outer index.
+        env = patch.dict(os.environ, {k: v for k, v in os.environ.items()
+                                      if not k.startswith('GIT_')}, clear=True)
+        env.start()
+        self.addCleanup(env.stop)
         # The old id is also the live English id: the case-only rename must
         # neither be refused as the reverse trap nor write the stub.
         self.tree.en_master('Morrowind', [dial('plan')])
