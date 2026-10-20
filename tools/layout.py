@@ -53,6 +53,9 @@ PARTS: dict[str, Part] = {
     'ini-built': Part('assets/Morrowind.ini'),
     'audio': Part('assets/Sound/Vo'),
     'l10n': Part('assets/l10n'),
+    # The default font's MyGUI resource; its stem is the Fonts_Font_0 value,
+    # and the .ttf and the licence sit beside it (tools/build/font.py).
+    'font': Part('assets/Fonts/TES3ES_Cards.omwfont'),
     'terms': Part('terms/collection.json'),
     'term-index': Part('terms/decisions.md'),
     'term-ledger': Part('terms/legacy'),
@@ -81,6 +84,7 @@ PARTS: dict[str, Part] = {
     'case-exceptions': Part('tables/case-exceptions.tsv'),
     'prose-plan': Part('tables/prose-plan.tsv'),
     'book-sections': Part('tables/book-sections.tsv'),
+    'font-coverage': Part('tables/font-coverage.txt'),
 }
 
 # The docs a tool reads or writes, relative to the repository root, and the

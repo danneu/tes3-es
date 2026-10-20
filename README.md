@@ -25,8 +25,11 @@ folder inside is an OpenMW data directory: the plugins, the assets,
 `LEEME.txt` (the install steps in Spanish, with the minimum OpenMW version and
 where openmw.cfg lives) and `pegar-en-openmw.cfg`. That file is a block
 between two marker comments: a `data=` line with a placeholder path, one
-`content=` line per plugin and the `fallback=` lines for the
-character-creation questions and level-up messages.
+`content=` line per plugin, the `fallback=` lines for the
+character-creation questions and level-up messages, and last
+`fallback=Fonts_Font_0,TES3ES_Cards`. That line makes the layer's own
+TrueType font, in `Fonts/`, the default font: the game's bitmap fonts cannot
+draw "¿", "¡", "Ñ" or accented capitals (TOOLING 374).
 
 The player pastes the block at the end of their own openmw.cfg and puts the
 folder's full path in its `data=` line. At the end it comes after the game's
@@ -89,8 +92,9 @@ the rules for agents and commits.
                         English masters, plugins in load order
       plugins/<plugin>/ the unpacked JSON (edit these): NN_<Type>.json per
                         record type, NN_Dialogue/SSSS_<id>.json per topic
-      assets/           art, Spanish voice audio, l10n/ engine UI and the
-                        translated Morrowind.ini; an OpenMW data directory
+      assets/           art, Spanish voice audio, l10n/ engine UI, Fonts/
+                        (the default font, `just font`) and the translated
+                        Morrowind.ini; an OpenMW data directory
       ini/              the Morrowind.ini text as `Ini` records
       terms/            the term store (collection.json) and its generated index
       topics.tsv        the topic registry
@@ -127,9 +131,10 @@ For development, point openmw.cfg at the repository after the game's own
 data directory: `data="/path/to/tes3-es/layers/core/assets"`,
 `data="/path/to/tes3-es/out/core"`, then one `content=` line per name that
 `python3 -m tools.layout content core` prints. After that, `just build` is
-all a change needs; restart OpenMW or reload the save. For the ini text,
-paste the output of `python3 -m tools.build.fallback
-layers/core/assets/Morrowind.ini` into openmw.cfg.
+all a change needs; restart OpenMW or reload the save. For the ini text
+and the font, paste the output of `python3 -m tools.build.fallback
+layers/core/assets/Morrowind.ini --font
+layers/core/assets/Fonts/TES3ES_Cards.omwfont` into openmw.cfg.
 
 ### Workflow
 
@@ -201,6 +206,7 @@ cites a path git does not track.
   Windows-1252 encoding, so the JSON is UTF-8.
 - python3, just, jq, and hunspell with es_ES (only `just spell` needs it).
 - tes3cmd, optional, for inspecting built plugins.
+- fontTools, only for `just font`, which rebuilds the default font.
 
 `nix develop` provides all but tes3cmd (flake.nix).
 

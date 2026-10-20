@@ -1,0 +1,172 @@
+"""Every character the default font draws is in the shipped font.
+
+The release sets Fonts_Font_0 to the layer's own TrueType font (TOOLING
+374). MyGUI draws a character only when the font's cmap maps it and the
+.omwfont's Codes ranges list it; anything else shows as the SubstituteCode
+glyph or nothing. This check reads the text the default font shows and
+reports every character outside both sets, with the record that holds it:
+
+- every string of the layer's plugin and ini JSON, except translator notes
+  (keys starting with "_", which `just build` strips). Book text after
+  `<FONT FACE="Daedric">` and up to the next `<FONT` tag is skipped: OpenMW
+  draws that face with the scroll font, Fonts_Font_2
+  (references/openmw components/fontloader/fontloader.cpp#FontLoader::getFontForFace).
+  Other strings that never reach the screen (ids, script source) are read
+  too; that only makes the check stricter.
+- every non-comment line of the layer's l10n files.
+
+The cmap comes from the layer's `font-coverage` table, which
+`tools/build/font.py` writes with the .ttf's sha256, so the check needs
+neither fontTools nor references/. A .ttf that no longer matches that hash
+is a problem: the table is stale. The Codes are read from the shipped
+.omwfont itself. Space, tab, carriage return and line feed are exempt:
+MyGUI lays them out itself, and Codes start at 33.
+
+Usage: python3 -m tools.checks.glyphs [--layer ID]
+Prints `glyphs: <where> U+XXXX <char>` per problem (first record per
+character and file), then `glyphs: N problems`.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+from tools.layout import tree
+
+EXEMPT: frozenset[str] = frozenset(' \t\r\n')
+FONT_TAG = re.compile(r'<font\b[^>]*>', re.IGNORECASE)
+DAEDRIC = re.compile(r'\bface\s*=\s*"?daedric\b', re.IGNORECASE)
+FONT_LINE = re.compile(r'^# font: (\S+) sha256 ([0-9a-f]{64})$')
+RUN = re.compile(r'^([0-9A-F]{4,6})(?:-([0-9A-F]{4,6}))?$')
+
+
+def default_face(text: str) -> str:
+    """The text with every Daedric-face span removed."""
+    out: list[str] = []
+    daedric = False
+    at = 0
+    for tag in FONT_TAG.finditer(text):
+        if not daedric:
+            out.append(text[at:tag.start()])
+        out.append(tag.group(0))
+        daedric = bool(DAEDRIC.search(tag.group(0)))
+        at = tag.end()
+    if not daedric:
+        out.append(text[at:])
+    return ''.join(out)
+
+
+def strings(value: Any) -> Iterator[str]:
+    """Every string inside a JSON value, skipping keys that start with "_"."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if not str(key).startswith('_'):
+                yield from strings(item)
+
+
+def record_name(record: Any, path: Path, root: Path) -> str:
+    where = path.relative_to(root).as_posix()
+    if isinstance(record, dict):
+        return f"{where} {record.get('type', '?')} {record.get('id', '?')}"
+    return where
+
+
+def texts(layer: str) -> Iterator[tuple[str, str]]:
+    """(where, text) for everything the default font may draw."""
+    layout = tree()
+    root = layout.root
+    files: list[Path] = []
+    for directory in layout.plugin_dirs(layer):
+        files += sorted(directory.rglob('*.json'))
+    if layout.has(layer, 'ini-source'):
+        files.append(layout.path(layer, 'ini-source'))
+    for path in files:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        for record in data if isinstance(data, list) else [data]:
+            name = record_name(record, path, root)
+            for text in strings(record):
+                yield name, default_face(text)
+    if layout.has(layer, 'l10n'):
+        for path in sorted(p for p in layout.path(layer, 'l10n').rglob('*') if p.is_file()):
+            for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                if not line.lstrip().startswith('#'):
+                    yield f'{path.relative_to(root).as_posix()}:{number}', line
+
+
+def read_coverage(table: Path, font_dir: Path) -> tuple[set[int], list[str]]:
+    """The cmap's code points, and problems when the .ttf no longer matches."""
+    points: set[int] = set()
+    problems: list[str] = []
+    named = False
+    for line in table.read_text(encoding='utf-8').splitlines():
+        if found := FONT_LINE.match(line):
+            named = True
+            ttf = font_dir / found.group(1)
+            if not ttf.is_file():
+                problems.append(f'glyphs: {found.group(1)} is missing')
+            elif hashlib.sha256(ttf.read_bytes()).hexdigest() != found.group(2):
+                problems.append(f'glyphs: {table.name} is stale for {found.group(1)}; '
+                                'run `nix develop -c python3 -m tools.build.font`')
+            continue
+        if not line or line.startswith('#'):
+            continue
+        run = RUN.match(line)
+        if run is None:
+            raise ValueError(f'{table}: bad row {line!r}')
+        low = int(run.group(1), 16)
+        points.update(range(low, int(run.group(2) or run.group(1), 16) + 1))
+    if not named:
+        raise ValueError(f'{table}: no "# font:" line')
+    return points, problems
+
+
+def read_codes(omwfont: Path) -> set[int]:
+    """The code points the .omwfont's Codes ranges list."""
+    points: set[int] = set()
+    for code in ET.parse(omwfont).getroot().iter('Code'):
+        bounds = [int(x) for x in code.attrib['range'].split()]
+        points.update(range(bounds[0], bounds[-1] + 1))
+    return points
+
+
+def check(layer: str) -> list[str]:
+    layout = tree()
+    omwfont = layout.path(layer, 'font')
+    cmap, problems = read_coverage(layout.path(layer, 'font-coverage'), omwfont.parent)
+    covered = cmap & read_codes(omwfont)
+    seen: set[tuple[str, str]] = set()
+    for where, text in texts(layer):
+        source = where.split(' ', 1)[0].split(':', 1)[0]
+        for char in set(text) - EXEMPT:
+            if ord(char) in covered or (source, char) in seen:
+                continue
+            seen.add((source, char))
+            problems.append(f'glyphs: {where} U+{ord(char):04X} {char!r}')
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    args = parser.parse_args(argv)
+    problems = check(tree().layer(args.layer).id)
+    for line in sorted(problems):
+        print(line)
+    print(f'glyphs: {len(problems)} problems')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -8,9 +8,18 @@ them from Morrowind.ini by turning "Section:Key" into "Section_Key"
 script does the same for the text-bearing keys only, so a release can ship
 them as lines a player pastes into openmw.cfg, without the importer.
 
-Usage: python3 -m tools.build.fallback <Morrowind.ini> [--encoding cp1252]
+With `--font <omwfont>`, a last line sets Fonts_Font_0, the default font,
+to that file's stem: OpenMW loads fonts/<stem>.fnt or, failing that,
+fonts/<stem>.omwfont (components/fontloader/fontloader.cpp#FontLoader::loadFont).
+The layer ships its own TrueType font because the game's bitmap fonts
+cannot draw "¿", "¡", "Ñ" or accented capitals (TOOLING 374). Fonts_Font_2,
+the Daedric scroll font, is left alone.
 
-(`just release` passes the layer's built ini text, tools/layout.py.)
+Usage: python3 -m tools.build.fallback <Morrowind.ini> [--encoding cp1252]
+       [--font <omwfont>]
+
+(`just release` passes the layer's built ini text and its `font` part,
+tools/layout.py.)
 """
 
 from __future__ import annotations
@@ -72,19 +81,32 @@ def fallback_lines(values: dict[tuple[str, str], str]) -> list[str]:
     return lines
 
 
+def font_line(omwfont: Path) -> str:
+    """The fallback= line that makes `omwfont` the default font."""
+    return f"fallback=Fonts_Font_0,{omwfont.stem}"
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("ini", type=Path, help="Morrowind.ini to read")
     parser.add_argument(
         "--encoding", default="cp1252", help="encoding of the ini (default: cp1252)"
     )
+    parser.add_argument(
+        "--font", type=Path, help="the default font's .omwfont; adds Fonts_Font_0 last"
+    )
     args = parser.parse_args(argv)
+    if args.font is not None and not args.font.is_file():
+        print(f"{args.font}: no such font", file=sys.stderr)
+        return 1
     text = args.ini.read_bytes().decode(args.encoding)
     try:
         lines = fallback_lines(parse_ini(text))
     except KeyError as missing:
         print(f"{args.ini}: missing {missing.args[0]}", file=sys.stderr)
         return 1
+    if args.font is not None:
+        lines.append(font_line(args.font))
     sys.stdout.write("\n".join(lines) + "\n")
     return 0
 

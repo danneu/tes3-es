@@ -310,6 +310,14 @@ class ChecksTests(unittest.TestCase):
         failing = 'doc-paths: README.md:3 scratch/x.md\ndoc-paths: 1 problems\n'
         self.assertEqual(checks.metrics('doc-paths', failing, ''), ({'problems': 1}, False))
 
+    def test_glyphs_is_a_gate_in_the_check_set(self) -> None:
+        self.assertEqual(checks.commands_for('core')['glyphs'],
+                         ['python3', '-m', 'tools.checks.glyphs', '--layer', 'core'])
+        self.assertEqual(checks.metrics('glyphs', 'glyphs: 0 problems\n', ''),
+                         ({'problems': 0}, True))
+        failing = "glyphs: x.json Book b U+00AA 'ª'\nglyphs: 1 problems\n"
+        self.assertEqual(checks.metrics('glyphs', failing, ''), ({'problems': 1}, False))
+
     def test_digest_inputs_are_in_the_receipt_basis(self) -> None:
         digest = self.tree.doc('digest')
         write(digest, '- (D1)\n')

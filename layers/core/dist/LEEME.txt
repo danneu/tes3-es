@@ -35,6 +35,19 @@ INSTALACIÓN
    Opciones, pestaña "Language", y en "Primary Language" elige "Spanish"
    (aparece en inglés hasta que lo cambias).
 
+LA FUENTE
+
+El bloque también cambia la fuente del juego por la del proyecto,
+TES3ES Cards (carpeta Fonts), para que se vean "¿", "¡", "Ñ" y las
+mayúsculas con tilde, que las fuentes originales del juego no tienen. Se
+distribuye bajo la SIL Open Font License 1.1; ver
+Fonts/TES3ES_CardsFontLicense.txt.
+
+Si vuelves a ejecutar el asistente de importación de OpenMW, borra las
+líneas fallback= de tu openmw.cfg. Después, borra lo que quede de
+"tes3-es: inicio" a "tes3-es: fin", pega de nuevo el bloque y vuelve a
+corregir la ruta de data=.
+
 ACTUALIZAR
 
 El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,

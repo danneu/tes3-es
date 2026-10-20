@@ -59,6 +59,9 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'build': ['just', 'build', layer],
         'spell': ['nix', 'develop', '-c', 'just', 'spell', layer],
         'variety': ['just', 'variety', layer],
+        # Every character the default font draws is in the shipped font's
+        # cmap and .omwfont Codes (tools/checks/glyphs.py, TOOLING 374).
+        'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],
         # The declared hyperlink manifest (docs: docs/links.md, TOOLING
         # 301): every link of every spoken line declared, and every topic the
         # English makes learnable still learnable in Spanish. It is the link
@@ -432,6 +435,9 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return counts, not any(counts.values())
     if name == 'doc-paths':
         count = one_count(r'^doc-paths: (\d+) problems$', stdout + '\n' + stderr)
+        return {'problems': count}, count == 0
+    if name == 'glyphs':
+        count = one_count(r'^glyphs: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
     if name in ('align', 'build'):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.

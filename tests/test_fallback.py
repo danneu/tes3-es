@@ -1,8 +1,13 @@
 """Behavioral coverage for the Morrowind.ini -> fallback= exporter."""
 
+from contextlib import redirect_stdout
+import io
+from pathlib import Path
+import tempfile
 import unittest
 
 from tools.build import fallback
+from tools.repo import ROOT
 
 
 def full_ini(**overrides: str) -> dict[tuple[str, str], str]:
@@ -50,6 +55,36 @@ class FallbackLinesTests(unittest.TestCase):
         with self.assertRaises(KeyError) as ctx:
             fallback.fallback_lines(values)
         self.assertEqual(ctx.exception.args[0], "[Question 7] AnswerThree")
+
+
+class FontLineTests(unittest.TestCase):
+    def test_the_font_line_names_the_omwfont_stem(self) -> None:
+        self.assertEqual(
+            fallback.font_line(Path("x/Fonts/TES3ES_Cards.omwfont")),
+            "fallback=Fonts_Font_0,TES3ES_Cards",
+        )
+
+    def test_the_font_line_comes_last_and_daedric_is_untouched(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            ini = Path(temp) / "Morrowind.ini"
+            body = "".join(
+                f"[{section}]\n{key}={section}/{key}\n"
+                for section, key in fallback.TEXT_KEYS
+            )
+            ini.write_bytes(body.encode("cp1252"))
+            font = Path(temp) / "Cards.omwfont"
+            font.write_text("<MyGUI/>")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(fallback.main([str(ini), "--font", str(font)]), 0)
+        lines = out.getvalue().splitlines()
+        self.assertEqual(lines[-1], "fallback=Fonts_Font_0,Cards")
+        self.assertEqual(len(lines), len(fallback.TEXT_KEYS) + 1)
+        self.assertFalse(any(line.startswith("fallback=Fonts_Font_2") for line in lines))
+
+    def test_the_release_passes_the_layer_font(self) -> None:
+        justfile = (ROOT / "justfile").read_text(encoding="utf-8")
+        self.assertIn('--font "$({{layout}} path "$L" font)"', justfile)
 
 
 if __name__ == "__main__":

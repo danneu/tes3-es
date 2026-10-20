@@ -57,7 +57,11 @@
               git
               rsync
               zip
-              (python3.withPackages (ps: [ ps.pyyaml ]))
+              # fonttools: tools/build/font.py derives the shipped font
+              (python3.withPackages (ps: [
+                ps.pyyaml
+                ps.fonttools
+              ]))
               hunspell
               hunspellDicts.es-es
               hunspellDicts.en-us

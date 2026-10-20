@@ -285,6 +285,16 @@ doc-paths:
 _doc-paths:
     python3 -m tools.checks.doc_paths
 
+# Rewrite the layer's default font, its licence and its coverage table from
+# the pinned MysticCards in references/openmw (tools/build/font.py, TOOLING 374)
+font layer="":
+    nix develop -c python3 -m tools.build.font --layer "{{layer}}"
+
+# Every character the default font draws is in the shipped font; must report
+# 0 problems (tools/checks/glyphs.py)
+glyphs layer="":
+    python3 -m tools.checks.glyphs --layer "{{layer}}"
+
 # Remove every layer's scratch outputs and built plugins
 clean:
     #!/usr/bin/env bash
@@ -382,8 +392,8 @@ replace fixes *args:
 # The release folder is a plain OpenMW data directory: the layer's built
 # plugins, its tracked assets, LEEME.txt (from its player notes) and
 # pegar-en-openmw.cfg, the lines a player pastes at the end of their own
-# openmw.cfg (data= with a placeholder path, content= in load order, and the
-# Morrowind.ini text as fallback= lines). It is not chained with config=:
+# openmw.cfg (data= with a placeholder path, content= in load order, the
+# Morrowind.ini text as fallback= lines, and last the default font). It is not chained with config=:
 # OpenMW makes the last config directory the user one, so settings,
 # keybindings and logs would land in it.
 # Assemble the player folder and zip it
@@ -401,7 +411,7 @@ release layer="": (build layer)
     while IFS= read -r plugin; do
         cp "$out/$plugin" "$folder/"
     done < <({{layout}} content "$L")
-    (cd "$art" && git ls-files -z Bookart Sound Textures l10n) \
+    (cd "$art" && git ls-files -z Bookart Fonts Sound Textures l10n) \
         | rsync -a --from0 --files-from=- "$art/" "$folder/"
     sed "s/@VERSION@/$version/" "$({{layout}} path "$L" leeme)" > "$folder/LEEME.txt"
     printf '%s\n' "$version" > "$folder/VERSION"
@@ -414,7 +424,8 @@ release layer="": (build layer)
         while IFS= read -r plugin; do
             echo "content=$plugin"
         done < <({{layout}} content "$L")
-        python3 -m tools.build.fallback "$({{layout}} path "$L" ini-built)"
+        python3 -m tools.build.fallback "$({{layout}} path "$L" ini-built)" \
+            --font "$({{layout}} path "$L" font)"
         echo "# --- $name: fin ---"
     } > "$folder/pegar-en-openmw.cfg"
     (cd release && zip -qr "$name-$version.zip" "$name")

@@ -22,7 +22,8 @@ directions (DECISIONS 360, amends DECISIONS 194(1)); "ratón" for the mouse
 "¡Ja!" (DECISIONS 365); the paste-block install (TOOLING 366); the
 per-layer version and the loose-file release (TOOLING 367, its version part
 now in `layer.toml`); DIGEST.md and its gate (TOOLING 368); the layer-first
-layout (TOOLING 369); the "<master> (es)" plugin names (TOOLING 370).
+layout (TOOLING 369); the "<master> (es)" plugin names (TOOLING 370); the
+project font, so "¿", "¡" and "Ñ" show in game (TOOLING 374).
 
 Open: everything blocked or deferred is in "Open owner calls"; read it
 first.
@@ -50,6 +51,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A274 | The project font (owner 2026-10-20): `tools/build/font.py` derives TES3ES Cards from OpenMW's MysticCards with "ª" and "º"; the release ships it in `Fonts/` with its OFL licence and ends the paste block with `fallback=Fonts_Font_0,TES3ES_Cards`; LEEME explains it; `glyphs` joins the check set (TOOLING 374). | 0 | 0 | 0 | 0 | this commit |
 | A273 | Snow-wolf term row (owner 2026-10-20): the editor test Npcs BM_snowarmortest and BM_snowarmortest_2 become "Prueba: oso de las nieves" and "Prueba: lobo de las nieves" (31-character limit), their two spell-skip rows are removed, and term snow-wolf.creature joins the store (DECISIONS 372, 373). | 2 | 2 | 0 | 0 | this commit |
 | A272 | The items left by DECISIONS 347 (owner 2026-10-20): Dagoth Ur is "el señor despertado de la Sexta Casa" (by hand, variety-keep row; "compartisteis" stays); "soñador(es)" lower case in 7 records ("un soñador y un embustero" in the three twins); Dagoth Gares's "nuestro señor" and "del señor" (a 347(1) miss); Brynjolfr's journal says "lobo de las nieves" and "oso de las nieves" (a 372 miss); term rows hard-labor.crime and frost-giant.creature, and the dreamer row says lower case in prose (DECISIONS 373). No clip touched. | 9 | 9 | 0 | 0 | this commit |
 | A271 | Snow wolf (owner 2026-10-20): the topic "lobos de la nieve" becomes "lobos de las nieves" (rename_topic: topics.tsv, 7 links.tsv rows) and 12 Bloodmoon lines take "de las nieves", matching the creature, the armor and "oso de las nieves" (DECISIONS 372). No keep record, no clip touched. | 0 | 0 | 0 | 0 | this commit |
@@ -160,6 +162,11 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
+- **In-game check of the project font** (TOOLING 374; owner). With a zip
+  built after A274, paste the new block (its last line is
+  `fallback=Fonts_Font_0,TES3ES_Cards`) and check that "¿", "¡", "Ñ" and
+  "Á" display, and that a Divayth key shows "637ª": in the console,
+  `player->additem key_divayth00 1`, then read its name in the inventory.
 - **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
   lines that gender the player: a female DialogueInfo with the PcSex filter
   right before each masculine line, a pair list, and a lint so one half of a
@@ -281,14 +288,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **"¿" and "¡" do not show in game** (found in the smoke test, 2026-10-20;
-  no entry yet). The greeting showed "Quieres una pequeña sugerencia?".
-  The game's bitmap fonts have no glyph for "¿", "¡" or "Ñ", and OpenMW
-  draws nothing for them; it also drops the accent from capital "Á", "Í",
-  "Ó" and "Ú" (`components/fontloader/fontloader.cpp#FontLoader::loadBitmapFont`).
-  The plugins hold about 11,000 "¿", 5,100 "¡" and 20 "Ñ". Research the
-  ways out (a font the layer ships, OpenMW's TrueType support, what the
-  official Spanish release did) before asking the owner.
 - **The PfP pilot layer plan** (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;
@@ -303,6 +302,11 @@ earlier owner call go to the owner.
 
 ### Resolved
 
+- 2026-10-20, "¿" and "¡" do not show in game (TOOLING 374): the release
+  makes the project's own TrueType font, TES3ES Cards (OpenMW's
+  MysticCards renamed, with "ª" and "º" added), the default font, and
+  `just glyphs` gates every character of the text against it. Pending the
+  owner's in-game check of "ª" and "º" above.
 - 2026-10-20, the in-game install test of 0.0.2 (TOOLING 366, 367, 370):
   the owner installed the rebuilt zip with the paste block on OpenMW for
   macOS, and it works. The zip was rebuilt after A273, so it holds every
