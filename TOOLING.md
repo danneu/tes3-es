@@ -2208,3 +2208,28 @@ the only way back to the upstream plugins (`git show
 fc08b69d:"original/Espanol - Morrowind.esp"`). tes3cmd is an optional
 tool for ad hoc inspection only. DECISIONS 348's status line can mark
 (5) done.
+
+## 362. `just ctx` glosses FactionRankDifference in the engine's order (2026-10-20)
+
+Context: `scripts/ctx.py#GLOSS` printed FactionRankDifference as
+"speaker rank minus player rank". In the voice review (348(7), 359) the
+verifier checked Hello 3375291193212815445 ("Your bidding, sir?",
+FactionRankDifference > 1) against OpenMW. There
+(references/openmw f4bec414,
+apps/openmw/mwdialogue/filter.cpp#Function_FactionRankDifference) the
+function returns the player's rank in the speaker's faction minus the
+speaker's rank. The gloss had it backwards, so "> 1" read as a speaker
+who outranks the player, when the player outranks the speaker. A writer
+choosing between an order and a request ("¿Qué ordenas?") would be
+misled.
+
+Decision: the gloss reads "player rank minus speaker rank". A comment
+points at the engine function and does not restate it.
+
+Rejected: printing the raw function name with no gloss. The name hides
+the order, which is the whole question.
+
+Consequences: commit 20bfd80f, STATUS A237. tests/test_ctx_filters.py
+pins the printed line; 607 tests. Batch items built before the fix carry
+the old gloss in `context.filters`. This matters only to batches
+extracted before 2026-10-20.
