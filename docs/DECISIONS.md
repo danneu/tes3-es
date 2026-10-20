@@ -6112,3 +6112,27 @@ spell-skip row, and a term exception cannot excuse a name field, so the
 row would fail `just lint`.
 
 Status: applied, except the snow-wolf row.
+
+## 375. An unpaired " -- " break is "..." (2026-10-20)
+
+Context: the release sweep of 2026-10-20 found the English double hyphen
+copied into Spanish as " -- " in six level-up texts (`Level_Up_Level4`, 6,
+12, 15, 17 and 20, shown at every level-up) and in denegorScript. For
+example: "Toda la energía y el tiempo que desperdiciaste -- es un pecado."
+Spanish does not write a double hyphen. DECISIONS 313 covers only the
+signature "-- Name", which is "—Name".
+
+Decision (owner 2026-10-20): an English " -- " that breaks a sentence with
+nothing to pair it becomes "..." in Spanish, written the way the project
+writes "..." elsewhere: "...que desperdiciaste... es un pecado." The seven
+texts are changed (STATUS A277). A paired English dash around an aside is
+not covered here; it keeps the raya pair of Spanish typography.
+
+Rejected: (1) A lone raya "—". In Spanish a raya opens and closes an aside;
+one with no partner reads as English. (2) A colon or comma chosen by sense
+for each line. More idiomatic in places, but it loses the pause the level-up
+texts are written around.
+
+Kept: the English stutter "E-e--e-excuse me" ("D-d--d-disculpa"), developer
+separator lines, and the rules list of bk_bm_aevar; `layers/core/keep/typography-keep.tsv`
+lists each. The `typography` gate fails on any other "--" (TOOLING 376).

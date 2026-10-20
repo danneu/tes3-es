@@ -168,7 +168,7 @@ only". `just digest` fails when an entry has no cite here.
 - 2920 datelines read "10 de Caída de la Escarcha, 2920". (D283)
 - Formula families: the deed formula ("Por la gracia de los ALMSIVI ..."), the stronghold deeds, the guild charters, the city-guide headings, the Dwemer manual frame and the yearbook layout are fixed in their entries; a document of one family repeats the others' Spanish. (D296, D298, D299, D304, D306, D309)
 - `bk_Yagrum's_Book` and `bk_Artifacts_Tamriel` share one text from the artifact list on. The Saryoni grace texts and the shrine MessageBoxes are edited together. A riddle shared with the topic "acertijo" reads the same. (D50, D188, D314, D316)
-- Typography: a signature "-- Name" is "—Name"; quoted thoughts take straight double quotes with the period outside. (D313, D314)
+- Typography: a signature "-- Name" is "—Name"; an unpaired " -- " break is "..."; quoted thoughts take straight double quotes with the period outside. (D313, D314, D375)
 - The Stranger prophecy reads the same in books and dialogue, with the subjunctive after a future "cuando". "pesado" for tedious; "la Morag Tong" is feminine. (D143, D144, D296)
 
 ## Journal
