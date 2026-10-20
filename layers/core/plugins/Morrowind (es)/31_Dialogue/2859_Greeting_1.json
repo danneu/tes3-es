@@ -3219,7 +3219,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Y quién eres tú? ¿Eres de la Legión Imperial? Los ordenanzas me andan buscando. Hice algo terrible. ¿Puedes... ¡Cuidado! ¡Detrás de ti!",
+    "text": "¿Y quién eres tú? ¿Eres de la Legión Imperial? Los ordenanzas me andan buscando. Hice algo terrible. ¿Puedes...? ¡Cuidado! ¡Detrás de ti!",
     "filters": [],
     "script_text": "Journal IL_ProtectEntius 40\r\n\"Ordinator Wander_ILPE_1\"->enable\r\n\"Ordinator Wander_ILPE_2\"->enable\r\nStartCombat \"Ordinator Wander_ILPE_1\"\r\nGoodbye"
   },
