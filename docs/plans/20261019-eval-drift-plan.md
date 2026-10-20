@@ -22,7 +22,7 @@ and SummonBear and that the fix is to restore `VFX_Conjure*`. It is the other
 way round:
 
 - Bloodmoon.esm leaves `cast_visual`, `bolt_visual` and `area_visual` blank.
-- `layers/core/plugins/Espanol - Bloodmoon/04_MagicEffect.json` sets `VFX_ConjureCast`,
+- `layers/core/plugins/Bloodmoon (es)/04_MagicEffect.json` sets `VFX_ConjureCast`,
   `VFX_ConjureBolt` and `VFX_ConjureArea`. That comes from the upstream
   import.
 

@@ -31,7 +31,7 @@ class Repo:
     def __init__(self, root: Path) -> None:
         self.root = root
         layout.write_layer(root, 'core', None, ['Morrowind'],
-                           [('Espanol - Morrowind', 'Morrowind')])
+                           [('Morrowind (es)', 'Morrowind')])
         self.layout = layout.Tree(root)
         self.dialogue_dir = self.layout.plugin_dirs('core')[0] / '31_Dialogue'
         self.dialogue_dir.mkdir(parents=True, exist_ok=True)
@@ -314,8 +314,8 @@ class RegistryMasterTests(unittest.TestCase):
         self.root = Path(temporary.name)
         layout.write_layer(self.root, 'core', None, ['Tribunal', 'Copia'],
                            [('copia de tribunal', 'Tribunal'),
-                            ('Espanol - Tribunal', 'Tribunal'),
-                            ('Espanol - Copia', 'Copia')])
+                            ('Tribunal (es)', 'Tribunal'),
+                            ('Copia (es)', 'Copia')])
         self.layout = layout.Tree(self.root)
         english = self.layout.english('Tribunal')
         english.parent.mkdir(parents=True)
@@ -361,13 +361,13 @@ class RegistryMasterTests(unittest.TestCase):
                       self.registry.read_text(encoding='utf-8'))
 
     def test_a_case_only_rename_updates_its_row(self) -> None:
-        plugin = self.plugin('Espanol - Tribunal')
+        plugin = self.plugin('Tribunal (es)')
         self.assertIsNone(self.run_main(plugin, 'Plan'))
         self.assertIn('Tribunal\tTopic\tplan\tPlan\t',
                       self.registry.read_text(encoding='utf-8'))
 
     def test_unregistered_master_stops_before_any_write(self) -> None:
-        plugin = self.plugin('Espanol - Copia')
+        plugin = self.plugin('Copia (es)')
         code = self.run_main(plugin)
         self.assertIsInstance(code, str)
         self.assertIn("'Copia'", str(code))

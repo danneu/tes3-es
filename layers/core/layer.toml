@@ -11,18 +11,18 @@
 
 id = "core"
 parent = ""
-version = "0.0.1"
+version = "0.0.2"
 release = "tes3-es"
 masters = ["Morrowind", "Tribunal", "Bloodmoon"]
 
 [[plugins]]
-directory = "Espanol - Morrowind"
+directory = "Morrowind (es)"
 master = "Morrowind"
 
 [[plugins]]
-directory = "Espanol - Tribunal"
+directory = "Tribunal (es)"
 master = "Tribunal"
 
 [[plugins]]
-directory = "Espanol - Bloodmoon"
+directory = "Bloodmoon (es)"
 master = "Bloodmoon"

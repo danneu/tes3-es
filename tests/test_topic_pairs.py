@@ -38,9 +38,9 @@ DECLARED: dict[str, str] = {
     "/tree/tmp/en/Morrowind.json": "Morrowind",
     "/tree/tmp/en/Tribunal.json": "Tribunal",
     "/tree/tmp/en/Bloodmoon.json": "Bloodmoon",
-    "/tree/src/Espanol - Morrowind/31_Dialogue/a.json": "Morrowind",
-    "/tree/src/Espanol - Tribunal/22_Dialogue/b.json": "Tribunal",
-    "/tree/src/Espanol - Bloodmoon/24_Dialogue/topics.json": "Bloodmoon",
+    "/tree/src/Morrowind (es)/31_Dialogue/a.json": "Morrowind",
+    "/tree/src/Tribunal (es)/22_Dialogue/b.json": "Tribunal",
+    "/tree/src/Bloodmoon (es)/24_Dialogue/topics.json": "Bloodmoon",
 }
 
 
@@ -52,7 +52,7 @@ def plugins(english: list[list[Record]], spanish: list[list[Record]],
             master: str = "Bloodmoon") -> tuple[list[Any], list[Any]]:
     """One English master file and one Spanish plugin translating it."""
     return ([(f"/tree/tmp/en/{master}.json", [r for recs in english for r in recs])],
-            [(f"/tree/src/Espanol - {master}/24_Dialogue/topics.json",
+            [(f"/tree/src/{master} (es)/24_Dialogue/topics.json",
               [r for recs in spanish for r in recs])])
 
 
@@ -143,9 +143,9 @@ class StageFourTest(unittest.TestCase):
                      dialogue("Advancement", info("a1", "You have advanced.", speaker="npc"))),
                     ("/tree/tmp/en/Tribunal.json",
                      dialogue("Advancement", info("a2", "Rank earned.", speaker="Vedam Dren")))]
-        es_files = [("/tree/src/Espanol - Morrowind/31_Dialogue/a.json",
+        es_files = [("/tree/src/Morrowind (es)/31_Dialogue/a.json",
                      dialogue("Advancement", info("a1", "Has ascendido.", speaker="npc"))),
-                    ("/tree/src/Espanol - Tribunal/22_Dialogue/b.json",
+                    ("/tree/src/Tribunal (es)/22_Dialogue/b.json",
                      dialogue("Avance", info("z1", "Rango ganado.", speaker="Vedam Dren")))]
         _i, en_topics, _t = align.scan(items for _, items in en_files)
         _j, es_topics, _u = align.scan(items for _, items in es_files)
@@ -229,10 +229,10 @@ class RegistryStageTest(unittest.TestCase):
                               info("m2", "Second line.", speaker="npc"))),
                     ("/tree/tmp/en/Tribunal.json",
                      dialogue("Advancement", info("t1", "Rank earned.", speaker="Vedam Dren")))]
-        es_files = [("/tree/src/Espanol - Morrowind/31_Dialogue/a.json",
+        es_files = [("/tree/src/Morrowind (es)/31_Dialogue/a.json",
                      dialogue("Ascenso", info("z1", "Tema grande.", speaker="npc"),
                               info("z2", "Segunda linea.", speaker="npc"))),
-                    ("/tree/src/Espanol - Tribunal/22_Dialogue/b.json",
+                    ("/tree/src/Tribunal (es)/22_Dialogue/b.json",
                      dialogue("Avance", info("y1", "Rango ganado.", speaker="Vedam Dren")))]
         _i, en_topics, _t = align.scan(items for _, items in en_files)
         _j, es_topics, _u = align.scan(items for _, items in es_files)
@@ -249,7 +249,7 @@ class RegistryStageTest(unittest.TestCase):
     def test_a_row_whose_english_lives_in_another_master_is_stale(self) -> None:
         en_files = [("/tree/tmp/en/Morrowind.json",
                      dialogue("Advancement", info("m1", "Big topic.", speaker="npc")))]
-        es_files = [("/tree/src/Espanol - Tribunal/22_Dialogue/b.json",
+        es_files = [("/tree/src/Tribunal (es)/22_Dialogue/b.json",
                      dialogue("Avance", info("y1", "Rango ganado.", speaker="otro")))]
         _i, en_topics, _t = align.scan(items for _, items in en_files)
         _j, es_topics, _u = align.scan(items for _, items in es_files)

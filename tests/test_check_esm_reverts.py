@@ -16,7 +16,7 @@ def master(name: str, recs: list[Record], masters: list[str] | None = None) -> L
 
 
 def plugin(recs: list[Record], masters: list[str] | None = None) -> Layer:
-    return Layer('Espanol.esp', masters or ['Morrowind.esm'], recs)
+    return Layer('Morrowind (es).esp', masters or ['Morrowind.esm'], recs)
 
 
 def fields(findings: list[drift.Finding]) -> list[tuple[str, str, str]]:

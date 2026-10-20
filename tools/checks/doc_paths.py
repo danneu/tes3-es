@@ -102,10 +102,13 @@ def live_docs(layout: Tree, index: Index) -> list[str]:
                            and finished((root / f).read_text(encoding='utf-8'))))
 
 
-def clean(token: str) -> str:
+def clean(token: str, closers: str = '.,;:)') -> str:
+    """`token` without its anchor, line number, trailing slash and the
+    `closers` that end the prose around it. A code span passes no closers:
+    its text is the whole path, and a plugin folder ends in ")"."""
     token = token.split('#', 1)[0]
     token = re.sub(r':\d[\d-]*$', '', token)
-    return token.rstrip('.,;:)').rstrip('/')
+    return token.rstrip(closers).rstrip('/')
 
 
 def claims(line: str, doc: str, index: Index) -> list[tuple[str, str]]:
@@ -126,7 +129,7 @@ def claims(line: str, doc: str, index: Index) -> list[tuple[str, str]]:
     # A code span that names a tracked path with spaces in it (a plugin
     # folder) is one claim, and a true one; its pieces are not claims.
     for m in CODE.finditer(line):
-        span = clean(m.group(1))
+        span = clean(m.group(1), '')
         if ' ' in span and index.has(PLACEHOLDER.sub('*', span)):
             line = line.replace(m.group(0), '')
     for m in PATH.finditer(line):

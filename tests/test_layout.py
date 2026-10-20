@@ -62,7 +62,7 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual(tree.plugin_layer(plugin), 'child')
         self.assertEqual(tree.file_master(tree.english('Base')), 'Base')
         with self.assertRaisesRegex(layout.LayoutError, 'no declared plugin directory'):
-            tree.plugin_master(self.root / 'Espanol - Base')
+            tree.plugin_master(self.root / 'Base (es)')
         with self.assertRaisesRegex(layout.LayoutError, 'not the English dump'):
             tree.english_master(self.root / 'Base.json')
 

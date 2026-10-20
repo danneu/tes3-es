@@ -16,9 +16,9 @@ from tools.checks import cell_parity  # noqa: E402
 
 # The master each fixture plugin directory translates, as its layer.toml
 # declares it (plan/261020-0900/I3).
-DECLARED: dict[str, str] = {'Espanol - Morrowind': 'Morrowind',
-                            'Espanol - Tribunal': 'Tribunal',
-                            'Espanol - Bloodmoon': 'Bloodmoon'}
+DECLARED: dict[str, str] = {'Morrowind (es)': 'Morrowind',
+                            'Tribunal (es)': 'Tribunal',
+                            'Bloodmoon (es)': 'Bloodmoon'}
 
 Record = dict[str, Any]
 
@@ -106,7 +106,7 @@ class CellParityTest(unittest.TestCase):
                  keep: str = '', registry: str = '') -> tuple[int, str]:
         """`registry` holds topics.tsv rows, English -> Spanish, of the
         Morrowind master, which the Spanish plugin directory translates."""
-        return self.run_dirs({'Morrowind': en}, {'Espanol - Morrowind': es}, registry, keep)
+        return self.run_dirs({'Morrowind': en}, {'Morrowind (es)': es}, registry, keep)
 
     def run_dirs(self, en: dict[str, list[Record]], es: dict[str, list[Record]],
                  registry: str, keep: str = '',
@@ -161,20 +161,20 @@ class CellParityTest(unittest.TestCase):
                 'Tribunal\tTopic\tmy trade\tmi ocupación\t\n')
         en = {'Morrowind': english() + [topic('my trade'), info('50', cell='Raven Rock, Mine')],
               'Tribunal': [topic('my trade'), info('51', cell='Raven Rock, Mine')]}
-        for swapped in ('', 'Espanol - Morrowind', 'Espanol - Tribunal'):
+        for swapped in ('', 'Morrowind (es)', 'Tribunal (es)'):
             cell = {d: ('Roca del Cuervo, Mina, Entrada' if d == swapped else 'Roca del Cuervo, Mina')
-                    for d in ('Espanol - Morrowind', 'Espanol - Tribunal')}
+                    for d in ('Morrowind (es)', 'Tribunal (es)')}
             stub: Record = {'type': 'Dialogue', 'flags': 'DELETED', 'id': 'my trade'}
-            es = {'Espanol - Morrowind': spanish(FIXED, OVERRIDE + [
-                      stub, topic('mi oficio'), info('50', cell=cell['Espanol - Morrowind'])]),
-                  'Espanol - Tribunal': [
-                      stub, topic('mi ocupación'), info('51', cell=cell['Espanol - Tribunal'])]}
+            es = {'Morrowind (es)': spanish(FIXED, OVERRIDE + [
+                      stub, topic('mi oficio'), info('50', cell=cell['Morrowind (es)'])]),
+                  'Tribunal (es)': [
+                      stub, topic('mi ocupación'), info('51', cell=cell['Tribunal (es)'])]}
             code, out = self.run_dirs(en, es, rows)
             if not swapped:
                 self.assertEqual(code, 0, out)
                 continue
             self.assertEqual(code, 1, swapped)
-            rid = '50' if swapped == 'Espanol - Morrowind' else '51'
+            rid = '50' if swapped == 'Morrowind (es)' else '51'
             self.assertIn(f"cell-parity: record 'DialogueInfo {rid}': covers other cells than "
                           "its English record", out)
             self.assertIn('cell-parity: 1 problems', out)
@@ -508,10 +508,10 @@ class CellParityTest(unittest.TestCase):
         rows = ('Morrowind\tTopic\troots\traíces\t\n'
                 'Bloodmoon\tTopic\trumors\trumors\t\n')
         for swap in (False, True):
-            es = {'Espanol - Morrowind': spanish(FIXED, OVERRIDE + places + [
+            es = {'Morrowind (es)': spanish(FIXED, OVERRIDE + places + [
                       topic('rumors'), info('60', cell='Gnaar Mok' if swap else 'Ald Velothi'),
                       info('61', cell='Gnaar Mok')]),
-                  'Espanol - Bloodmoon': [topic('rumors'), info('60', cell='Ald Velothi')]}
+                  'Bloodmoon (es)': [topic('rumors'), info('60', cell='Ald Velothi')]}
             code, out = self.run_dirs(en, es, rows)
             if not swap:
                 self.assertEqual(code, 0, out)
@@ -519,7 +519,7 @@ class CellParityTest(unittest.TestCase):
             self.assertEqual(code, 1, out)
             self.assertIn("cell-parity: record 'DialogueInfo 60': covers other cells than "
                           "its English record", out)
-            self.assertIn('Espanol - Morrowind', out)
+            self.assertIn('Morrowind (es)', out)
             self.assertIn("  english 'Ald Velothi' is spanish 'Gnaar Mok'", out)
             self.assertIn('cell-parity: 1 problems', out)
 

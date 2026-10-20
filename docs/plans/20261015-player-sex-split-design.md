@@ -15,7 +15,7 @@ T58 used). Line numbers refer to that commit.
   OpenMW supports explicit hyperlinks, written `@word#` in the response text.
   It maps the shown word to a topic through a per-plugin `<plugin>.top` file.
   So a female line can say `@forastera#`, and a row `forastera<TAB>forastero`
-  in `Espanol - Morrowind.top` makes it show "forastera", link the topic
+  in `Morrowind (es).top` makes it show "forastera", link the topic
   "forastero", and teach it. 243 rejected three options (a silent AddTopic,
   keeping the masculine word, rewording around the id). This fourth one was
   never on the table. Section 2 gives the evidence.
@@ -131,7 +131,7 @@ break: "forastera" does not contain "forastero", and the same goes for
   `topicLinks` holds its id).
 - `mPhraseForms` is loaded from `<content file stem>.top` for **every**
   content file (`apps/openmw/engine.cpp:857-859`; `translation.cpp:14-21`).
-  So `Espanol - Morrowind.top` belongs to our plugin.
+  So `Morrowind (es).top` belongs to our plugin.
   - The file is found by extension in the `data=` directories, not inside a
     BSA (`components/files/multidircollection.cpp:11-41`, `collections.cpp:50-65`).
   - Each line is `phrase<TAB>topic`. It is read through the game's encoder
@@ -156,7 +156,7 @@ break: "forastera" does not contain "forastero", and the same goes for
   of the word (the match length is the keyword length,
   `keywordsearch.cpp:62`). It is not useful here.
 - Side finding: the Bloodmoon topic id `Imperial @ley#` (topics.tsv row for
-  "Imperial law"; `layers/core/plugins/Espanol - Bloodmoon/24_Dialogue/0746_Imperial_ley.json`)
+  "Imperial law"; `layers/core/plugins/Bloodmoon (es)/24_Dialogue/0746_Imperial_ley.json`)
   contains the markers itself. No text can link it: any `@ley#` in a line is
   cut out as an explicit link to "ley". The id appears in nothing in `layers/core/plugins/`
   except its own record. This deserves a separate look; it does not block
@@ -225,7 +225,7 @@ Not splittable by filter (`unsplittable.tsv` of the rerun):
 
 ### A. Split, and carry lost links with `@word#` plus a `.top` file (new)
 
-F says `@forastera#`. A generated `Espanol - <plugin>.top` holds
+F says `@forastera#`. A generated `<master> (es).top` holds
 `forastera<TAB>forastero` (and `Forastera`, `mi amiga<TAB>mi amigo`,
 `eres la Elegida<TAB>eres el elegido`, ...).
 
@@ -257,8 +257,8 @@ F says `@forastera#`. A generated `Espanol - <plugin>.top` holds
     correctly. This is worse than option B, which still teaches the topic,
     though silently.
   - Proven and unproven. The OpenMW unit tests prove the parse and the
-    phrase-form lookup. Nothing yet proves the file name with spaces and a
-    hyphen ("Espanol - Morrowind.top"), or an accented Windows-1252 key
+    phrase-form lookup. Nothing yet proves the file name with a space and
+    parentheses ("Morrowind (es).top"), or an accented Windows-1252 key
     going through the encoder. Step 0 of the recommendation is a throwaway
     in-game smoke test of exactly that.
   - The mechanism only works where the engine parses hypertext. That covers
@@ -430,7 +430,7 @@ links exactly what the male line links, and only A reaches that. B is the
 fallback if the owner rejects a second shipped file. Concretely:
 
 0. A throwaway smoke test before any ruling is acted on: one F line with
-   `@forastera#`, and a one-row `out/Espanol - Morrowind.top` in
+   `@forastera#`, and a one-row `out/core/Morrowind (es).top` in
    Windows-1252, checked in game. It should show the link, open the topic,
    and teach it on a fresh character.
 1. P2 placement: M gets PcSex 0, and F follows with id `<M>F`.

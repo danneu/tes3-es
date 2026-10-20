@@ -61,6 +61,12 @@ class DocPathsTest(unittest.TestCase):
         self.doc('README.md', '`tools/Mi plugin/01_Npc.json` and `tools/Mi plugin/02_Gone.json`\n')
         self.assertEqual(self.problems(), ['doc-paths: README.md:1 tools/Mi'])
 
+    def test_a_code_span_naming_a_folder_that_ends_in_a_parenthesis_passes(self) -> None:
+        self.doc('tools/Mi plugin (es)/01_Npc.json', '')
+        self.doc('README.md', '`tools/Mi plugin (es)` and `tools/Mi plugin (es)/` and '
+                              '`tools/Mi plugin (es)/01_Npc.json`.\n')
+        self.assertEqual(self.problems(), [])
+
     def test_a_markdown_link_resolves_from_its_docs_folder(self) -> None:
         self.doc('docs/a.md', '[ok](guide.md) and [bad](tools/tool.py) and [up](../README.md)\n')
         self.assertEqual(self.problems(), ['doc-paths: docs/a.md:1 tools/tool.py'])

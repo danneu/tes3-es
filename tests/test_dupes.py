@@ -57,12 +57,12 @@ class Tree:
 
     def plugin(self, name: str, files: dict[str, list[Record]]) -> None:
         """One plugin directory; `files` is basename -> records, name-sorted."""
-        directory = self.root / f'Espanol - {name}' / '01_Dialogue'
+        directory = self.root / f'{name} (es)' / '01_Dialogue'
         directory.mkdir(parents=True, exist_ok=True)
         for basename, records in files.items():
             (directory / basename).write_text(json.dumps(records),
                                               encoding='utf-8')
-        plugin = str(self.root / f'Espanol - {name}')
+        plugin = str(self.root / f'{name} (es)')
         if plugin not in self.es:
             self.es.append(plugin)
 
@@ -197,7 +197,7 @@ class LineTests(TreeTest):
 
     def test_deleting_the_english_twin_settles_it(self) -> None:
         self.duplicate_tree('900')
-        directory = self.tree.root / 'Espanol - Morrowind' / '01_Dialogue'
+        directory = self.tree.root / 'Morrowind (es)' / '01_Dialogue'
         (directory / '0000_berserkers.json').write_text(json.dumps([
             dial('berserkers'), info('900', 'Nordicos enloquecidos.'),
             info('1', deleted=True)]), encoding='utf-8')
@@ -236,7 +236,7 @@ class TopicTests(TreeTest):
 
     def test_deleting_the_english_topic_settles_it(self) -> None:
         self.renamed_tree()
-        directory = self.tree.root / 'Espanol - Tribunal' / '01_Dialogue'
+        directory = self.tree.root / 'Tribunal (es)' / '01_Dialogue'
         (directory / '0001_rumors_delete.json').write_text(
             json.dumps([dial('rumors', deleted=True)]), encoding='utf-8')
         code, errors = self.tree.check()
@@ -338,9 +338,9 @@ class ReportTests(TreeTest):
             code = dupes.report(self.tree.en, self.tree.es)
         self.assertEqual(code, 0)
         table = out.getvalue()
-        self.assertIn('Espanol - Morrowind              a=    0 b=    1 '
+        self.assertIn('Morrowind (es)                   a=    0 b=    1 '
                       'c=    1 d=    0 total=2', table)
-        self.assertIn('Espanol - Bloodmoon              a=    1 b=    0 '
+        self.assertIn('Bloodmoon (es)                   a=    1 b=    0 '
                       'c=    0 d=    1 total=2', table)
         self.assertIn('all                              a=    1 b=    1 '
                       'c=    1 d=    1', table)
