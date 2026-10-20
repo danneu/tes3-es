@@ -234,6 +234,7 @@ only". `just digest` fails when an entry has no cite here.
 - `scripts/keeps.py` reads every TSV exception file; a stale row fails, except in `variety-keep.txt`. `ratchet.tsv` pins counts that cannot be zero yet, failing above or below; `just ratchet` writes them back. (T181, T182)
 - The pre-commit hook runs `checks.py --staged` when a checked path is staged, reading paths unquoted; structural checks are skipped only when the staged JSON cannot affect them; a docs-only commit exits; `SKIP_CHECKS=1` bypasses. (T182, T198, T256)
 - `checks.py#basis` hashes `linkmap/`, so a links.tsv edit stales a receipt. (T324)
+- `just digest` fails when an entry of DECISIONS.md or TOOLING.md has no cite of its prefix here, or a cite names no entry; the hook runs it whenever a log or this file is staged. (T368)
 - Spelling: run `just spell-batch` before applying; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives only while used, with a reason that describes its hits. `just spell` splits at a literal `\n`. (D105, T106, D107, D331, T332)
 - `coverage` reads a missing record as untranslated; it gates every live field of either language. (T177, D178, D202)
 - `esm-reverts` checks every non-text value against the masters (drift and stale 0, rows in `esm-drift-keep.tsv`); `cell-stubs` requires 0 missing and 0 orphan deleted RefNums. (T212, T354, T355)

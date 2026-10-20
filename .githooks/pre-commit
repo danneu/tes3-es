@@ -3,7 +3,8 @@
 #
 # Install: git config core.hooksPath .githooks   (or `just hooks`)
 #
-# A docs-only commit (*.md, scratch/, docs/, voice/, data/) is not measured
+# A docs-only commit (*.md other than the decision logs and DIGEST.md,
+# scratch/, docs/, voice/, data/) is not measured
 # by the checks, so it prints one line and exits 0. Everything else runs
 # `sh scripts/pass6/checks.sh`, plus the unit tests when scripts/ or tests/
 # are staged. `SKIP_CHECKS=1 git commit` bypasses the hook with a warning.
@@ -34,10 +35,10 @@ fi
 
 # Everything the checks read: the source tree, the scripts and their tests,
 # the terminology store, the ini text, the root exception and ratchet files,
-# the hyperlink manifest and its code (linkmap/), and the justfile that
-# spells the commands.
+# the hyperlink manifest and its code (linkmap/), the justfile that spells
+# the commands, and the decision logs with their digest (`just digest`).
 checked=$(printf '%s\n' "$staged" | grep -E \
-    '^(src/|scripts/|terms/|ini/|tests/|linkmap/.*\.(py|tsv)$|justfile$|[^/]+\.(tsv|txt)$)' || true)
+    '^(src/|scripts/|terms/|ini/|tests/|linkmap/.*\.(py|tsv)$|justfile$|[^/]+\.(tsv|txt)$|(DECISIONS|TOOLING|DIGEST)\.md$)' || true)
 
 if [ -z "$checked" ]; then
     echo "pre-commit: nothing the checks read is staged; skipping the check set"

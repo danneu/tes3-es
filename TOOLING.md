@@ -2320,3 +2320,49 @@ Consequences: a release starts with a `VERSION` bump. `release/` holds one
 zip at a time. `nix develop` now provides git, rsync and zip, which
 `just bsa` and `just release` call; `nix develop --ignore-environment -c
 just release` succeeds.
+
+## 368. DIGEST.md states the live rules, and `just digest` keeps it whole (2026-10-20)
+
+Context: DECISIONS.md and TOOLING.md hold 367 entries in one numbering
+sequence, append-only, newest last. A rule's current form is often spread
+over several entries (an amendment, a correction, a later ruling that
+supersedes part of an earlier one), so an agent had to read both logs to
+learn which rules still stand. The owner asked for a short, current digest
+that agents read before the logs.
+
+Decision: (1) The owner chose a digest on 2026-10-20. `DIGEST.md` states
+the live rules by topic (scope, process, terms, register, names,
+topics-links, dialogue, voice, books, journal, ui-l10n, cells,
+build-tooling, checks, release), one or two plain sentences per line, each
+ending with the entries it comes from: `D<N>` for DECISIONS, `T<N>` for
+TOOLING, one number per cite, no ranges. Duplicates are merged into one
+line citing all their entries; where two entries conflict, the later one
+wins. Forms already in `terms/` are cited by term id or left to `just
+term`. Entries with no live rule (superseded, finished runs, removed
+tools) are listed under "History only". The logs stay as they are and are
+opened only for the why. (2) Upkeep: a new entry adds or updates its
+digest line in the same commit, and an entry that supersedes another
+moves the old one to "History only" (AGENTS.md). (3)
+`scripts/digest_check.py` (`just digest`) reads every `## N.` heading of
+both logs and every `D<N>`/`T<N>` token of DIGEST.md, and reports
+`missing` (an entry with no cite of its prefix; a number that heads an
+entry in both logs needs both) and `unknown` (a cite that names no entry).
+Both must be 0. It is `digest` in `scripts/pass6/checks.py#COMMANDS`,
+selected in `--staged` mode when DECISIONS.md, TOOLING.md or DIGEST.md is
+staged, and the three files are part of the receipt basis.
+
+Rejected: (1) Rewriting GUIDELINES.md or the logs into a current form. The
+logs are append-only by rule, and GUIDELINES.md holds style conventions
+written for writers, not the tooling rules. (2) Ranges in cites ("D91-D99").
+Both logs share one sequence, so a range spans numbers of the other file
+and would hide a missing entry; one cite per entry fails closed. (3) A
+check of each line's wording against its entries. No script can judge it;
+the merge was spot-checked by hand (20 sampled lines read against their
+entries).
+
+Consequences: AGENTS.md reads STATUS, ROADMAP, GUIDELINES, DIGEST, README
+in that order; README names DIGEST.md and `just digest`.
+`tests/test_digest_check.py` and three tests in `tests/test_checks.py`.
+`.githooks/pre-commit` counts DECISIONS.md, TOOLING.md and DIGEST.md as
+checked paths, so a commit that touches only the logs or the digest runs
+`digest` too; other `*.md` commits still skip the check set.
