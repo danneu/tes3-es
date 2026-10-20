@@ -48,7 +48,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| A267 | Docs trim (owner 2026-10-20): README becomes the front page (cc4e95ea); AGENTS (c2340bec), GUIDELINES (296f57cd), ROADMAP (70875a15), TODO (288f8164) and this file (86ec2e35) tightened. Dropped facts point to the code, the entries or git history. Follow-ups: README's "Workflow" heading and release gates (940a8a72); ROADMAP's Tribunal cite (a1e18297). Review fixes: README's rule-over-exceptions preference (6dd3f142); GUIDELINES' gendered forms in the term store (850a25cb); AGENTS' ctx line-type qualifier (2511ae77); TODO's preamble (21d54a78); ROADMAP's DECISIONS sub-ranges (87afd19a); in this commit, full log prefixes in Current position, sermon 8 closed by DECISIONS 337, and the apply_run.sh item dropped (pass 6 is closed). | 0 | 0 | 0 | 0 | 86ec2e35 |
+| A267 | Docs trim (owner 2026-10-20): README becomes the front page (cc4e95ea); AGENTS (c2340bec), GUIDELINES (296f57cd), ROADMAP (70875a15), TODO (288f8164) and this file (86ec2e35) tightened. Dropped facts point to the code, the entries or git history. Follow-ups: README's "Workflow" heading and release gates (940a8a72); ROADMAP's Tribunal cite (a1e18297). Review fixes: README's rule-over-exceptions preference (6dd3f142); GUIDELINES' gendered forms in the term store (850a25cb); AGENTS' ctx line-type qualifier (2511ae77); TODO's preamble (21d54a78); ROADMAP's DECISIONS sub-ranges (87afd19a); in this commit, full log prefixes in Current position, sermon 8 closed by DECISIONS 337 (788bf0c3); the apply_run.sh retirement item, dropped there by mistake, restored in the next commit. | 0 | 0 | 0 | 0 | 86ec2e35 |
 | A266 | Layout C8: the `just doc-paths` gate; the plan is closed (TOOLING 369). | 0 | 0 | 0 | 0 | c463a3f0 |
 | A265 | Layout C7: the logs and docs move to docs/, every tracked scratch file to docs/briefs/, docs/plans/ or docs/evidence/; `just run prepare` refuses an untracked brief. | 0 | 0 | 0 | 0 | 7a3e535c |
 | A264 | Layout C6: the record rows of spell-allow.txt move to spell-skip.txt; word lists hold words only. | 0 | 0 | 0 | 0 | 80651439 |
@@ -263,6 +263,8 @@ Editor calls made while the owner was away (to 2026-10-16), open to veto
 - FU1: remove the scripts/pass6/checks.sh stub and `just run-checks` after
   one release.
 - FU2: the build-failure test that passes vacuously.
+- Retire `tools/runs/apply_run.sh` once a real `just run` has gone through
+  (A205).
 - Left by DECISIONS 347: "el Lord Despertado", the "Soñador(es)" capitals
   beside "durmientes", and a frost-giant term ("gigante de hielo", 347(6)).
 
