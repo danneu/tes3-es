@@ -15,10 +15,12 @@ A Morrowind English->Spanish translation kept as tes3conv JSON under `src/`,
 rebuilt with `just build` for OpenMW. Read, in this order, before touching
 anything: `STATUS.md` (the working board: position, run log, queue,
 deferred items), `ROADMAP.md` (the current pass and its done test), `GUIDELINES.md`
-(standing rules; "No calques" and "Variety" first), `DECISIONS.md` (why;
-append-only, never edit an old entry), `README.md` (tools). Tooling
-decisions live in `TOOLING.md`, not in DECISIONS.md; the two share one
-numbering sequence.
+(standing rules; "No calques" and "Variety" first), `DIGEST.md` (the live
+rules of both logs by topic, each line citing its entries), `README.md`
+(tools). Open `DECISIONS.md` and `TOOLING.md` only for the why behind a
+rule: they are append-only logs (never edit an old entry) sharing one
+numbering sequence, DECISIONS for the translation and TOOLING for the
+scripts.
 
 The stable OpenMW source is available locally in
 [references/openmw/](references/openmw/) for researching engine behavior.
@@ -34,6 +36,7 @@ when using it as evidence.
     just links                      # optional diagnostic for inverted-mark topic links
     just typecheck                  # 0 mismatches
     just variety                    # peninsular usages left (pass 5)
+    just digest                     # DIGEST.md cites every log entry; 0 missing, 0 unknown
     just en <type> <id>             # the English of a record
     just ctx <type> <id>            # all the context for one record
     just batch-extract / batch-apply    # reviewed-batch round trip
@@ -79,7 +82,10 @@ are never edited by a script.
   the option rejected. When the English settles a question, fix it; do not
   defer to the upstream majority or to a later pass.
 - Every decision that affects more than one record gets a DECISIONS.md
-  entry; terms go in `terms/` (use `just term` before disputing a settled
+  entry. A new DECISIONS or TOOLING entry adds or updates its DIGEST.md
+  line in the same commit, and an entry that supersedes another moves the
+  old one to DIGEST.md's "History only" (`just digest` checks the cites);
+  terms go in `terms/` (use `just term` before disputing a settled
   rendering); the ROADMAP item is checked off with
   the commit.
 - `STATUS.md` is updated in the same commit as the work: run log row,

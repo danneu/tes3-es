@@ -426,7 +426,8 @@ printing the commit for citations; local edits block the update.
 `STATUS.md` is the working board: which units are done, what is queued.
 `GUIDELINES.md` holds the style conventions, `ROADMAP.md` the work passes in
 order, `DECISIONS.md` the append-only log of choices, `TOOLING.md` the same
-for the scripts.
+for the scripts. `DIGEST.md` states the live rules of both logs by topic, read
+before them; `just digest` fails when it misses an entry or cites a wrong one.
 
 ## OpenMW setup
 
