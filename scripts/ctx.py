@@ -117,7 +117,10 @@ GLOSS = {
     "SameRace": "same race as the player",
     "SameSex": "same sex as the player",
     "RankRequirement": "meets the next rank's requirements",
-    "FactionRankDifference": "speaker rank minus player rank",
+    # The engine returns the player's rank in the speaker's faction minus
+    # the speaker's own rank (references/openmw
+    # apps/openmw/mwdialogue/filter.cpp#Function_FactionRankDifference).
+    "FactionRankDifference": "player rank minus speaker rank",
     "PcClothingModifier": "worth of what the player wears",
     "PcCrimeLevel": "bounty",
     "Reputation": "speaker reputation",
