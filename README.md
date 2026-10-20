@@ -12,7 +12,8 @@ old strings and cell names.
 ## Status
 
 Every translation pass is done, and 0.0.1 is a private build for testers.
-Public release waits on a licence. The working board is
+A public release waits on a licence, an in-game install test and the plugin
+rename listed in STATUS.md. The working board is
 [STATUS.md](STATUS.md); the passes are in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## OpenMW setup
@@ -130,7 +131,7 @@ all a change needs; restart OpenMW or reload the save. For the ini text,
 paste the output of `python3 -m tools.build.fallback
 layers/core/assets/Morrowind.ini` into openmw.cfg.
 
-### Commands
+### Workflow
 
 `just` lists every recipe. A recipe that reads a layer takes it as its first
 argument, or `--layer <id>` where it passes arguments on; the default is
