@@ -4,7 +4,7 @@
 #   just build     src/<plugin>/  -> out/*.esp (openmw.cfg reads out/ and data/
 #                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
 #   just release   out/ + data/ + dist/LEEME.txt + pegar-en-openmw.cfg
-#                  -> release/tes3-es/ and .zip
+#                  -> release/tes3-es/ and release/tes3-es-<VERSION>.zip
 #   ini/Morrowind.json holds the Morrowind.ini text (questions, level-up
 #                  messages); build packs it into data/Morrowind.ini
 
@@ -14,6 +14,8 @@ tes3conv := "tes3conv"
 archive_tool := "dream_archivetool"
 split    := "python3 " + justfile_directory() / "scripts/split.py"
 tmp      := justfile_directory() / "tmp"
+# The release version, stamped into the player folder and the zip name.
+version  := trim(read(justfile_directory() / "VERSION"))
 
 # OpenMW data directory to install built plugins into. Leave unset to only
 # write out/. Example: OPENMW_DATA="$HOME/Games/Morrowind/Data Files"
@@ -327,15 +329,16 @@ replace fixes *args:
 # user one, so settings, keybindings and logs would land in it.
 # Assemble the player folder and zip it
 release: build
-    rm -rf release/tes3-es release/tes3-es.zip
+    rm -rf release/tes3-es release/tes3-es*.zip
     mkdir -p release/tes3-es
     cp out/*.esp release/tes3-es/
     (cd data && git ls-files -z Bookart Sound Textures l10n) \
         | rsync -a --from0 --files-from=- data/ release/tes3-es/
-    cp dist/LEEME.txt release/tes3-es/LEEME.txt
+    sed 's/@VERSION@/{{version}}/' dist/LEEME.txt > release/tes3-es/LEEME.txt
+    cp VERSION release/tes3-es/VERSION
     { \
         echo '# --- tes3-es: inicio ---'; \
-        echo '# tes3-es: Morrowind en español para OpenMW. Instrucciones en LEEME.txt.'; \
+        echo '# tes3-es {{version}}: Morrowind en español para OpenMW. Instrucciones en LEEME.txt.'; \
         echo '# Pega todo este bloque al final de tu openmw.cfg y cambia la ruta de'; \
         echo '# data= por la ruta completa de la carpeta tes3-es.'; \
         echo 'data="/ruta/completa/a/tes3-es"'; \
@@ -345,5 +348,5 @@ release: build
         python3 scripts/fallback.py data/Morrowind.ini; \
         echo '# --- tes3-es: fin ---'; \
     } > release/tes3-es/pegar-en-openmw.cfg
-    (cd release && rm -f tes3-es.zip && zip -qr tes3-es.zip tes3-es)
-    ls -la release/tes3-es.zip
+    (cd release && zip -qr "tes3-es-{{version}}.zip" tes3-es)
+    ls -la "release/tes3-es-{{version}}.zip"

@@ -88,7 +88,11 @@ is free-form text for people, not something the scripts read. Notes live only in
     # edit the JSON "text"/"name" fields in src/
     just build       # src/ + tracked assets -> out/*.esp + out/tes3-es.bsa
     just bsa         # tracked Bookart/, Sound/, Textures/ -> out/tes3-es.bsa
-    just release     # release/tes3-es/ and release/tes3-es.zip for players
+    just release     # release/tes3-es/ and release/tes3-es-<version>.zip for players
+
+The release version lives in the root file `VERSION`. Bump it before
+`just release`; the recipe stamps it into the folder's `LEEME.txt`, its
+`pegar-en-openmw.cfg` comment and the zip name.
 
 With direnv installed, copy `use flake` from `.envrc.example` into the local
 ignored `.envrc`, keep any private environment variables there, then run
@@ -424,7 +428,7 @@ for the scripts.
 
 ### Players
 
-Unzip `tes3-es.zip` (from `just release`) anywhere. The folder `tes3-es/`
+Unzip `tes3-es-<version>.zip` (from `just release`) anywhere. The folder `tes3-es/`
 is an OpenMW data directory: the plugins, the assets, `LEEME.txt` (the
 install steps in Spanish) and `pegar-en-openmw.cfg`. A player pastes that
 file's lines at the end of their own openmw.cfg (on macOS
