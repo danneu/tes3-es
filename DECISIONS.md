@@ -5714,3 +5714,71 @@ reports 0 problems, and learnable is 2032 ok.
 
 Left open:
 - Periodicals other than the Red Book, and scripture, have no case yet.
+
+## 359. The targeted review of the never-reviewed text: three sets applied (2026-10-20)
+
+Context: DECISIONS 348(7) asked for a review of the text that no earlier
+pass had read and that was still byte-identical to the upstream
+translation. Three sets were built (scratch/20261019-review/plan.md),
+written by Opus and verified by Opus through
+`.claude/workflows/translate-batches.js` under
+scratch/20261019-review/brief.md. Lines with a Spanish clip were held out
+(341). The brief told the writer that a line returned unchanged with a
+"keeps" note counts as done, so correct barks were not rewritten for
+show.
+
+Decision: (1) The three sets are applied:
+
+| set | items | changed | corrected | disputed | change rate |
+|---|--:|--:|--:|--:|--:|
+| outside (Topic and Greeting lines) | 78 | 33 | 1 | 0 | 42% |
+| gmst (GameSettings and descriptions) | 524 | 137 | 7 | 4 | 26% |
+| voice (Voice lines) | 2,857 | 783 | 34 | 6 | 27% |
+
+The verifiers corrected about 1.2% of items. Their corrections were
+calques the writer had kept in a sentence it rewrote ("Has sido
+expulsado", "Cualquier atributo derivado es recalculado"), "pulsa" for
+the input verb (135(4)), a lost subject ("Ella se ve como si..."),
+missing opening marks, a filter-gender slip and twin alignment.
+
+(2) The owner settled the disputes:
+- sMouse keeps "Ratón" (361; term mouse.ui).
+- The Restore descriptions take the active "Si un ataque mágico ha
+  reducido ..."; the family is swept, RestoreAttribute and
+  RestoreMagicka included.
+- 31363293692332619486 "¡Tu sufrimiento será grande!" and
+  9782187182290312729 "Oigámoslo." keep the writer's text.
+- A Voice line whose filter fixes the player's sex follows the filter,
+  as in 195(1): 11541843770315869 keeps "señor" (SameSex == 1 with a
+  male speaker), and 480311581823216025 is "¿Sí, señora?" (PcSex == 1).
+- 80861185667517266 and its twin 1561987462632625156 take "Si tienes
+  fuerzas para caminar, deberías ir a que te curen."
+- The "Gemido." dispute went to the stage-direction rule (360).
+
+(3) A fix that a verifier or writer routed to a twin or sibling outside
+its batch is applied in the same commit as its set, so twins stay
+identical. A script did this with an expected-before check and refuses
+any line with a Spanish clip. 31 Voice lines and 11 gmst records
+changed this way. None had a clip.
+
+(4) A description family reads as one wording. "Se recalculan los
+atributos derivados" is now the sentence in all twelve Drain, Damage and
+Fortify descriptions. DetectAnimal takes DetectEnchantment's range
+sentence. Trollkin takes the birthsign pattern "Constelación del X,
+cuya faceta principal es Y".
+
+Rejected: holding the Restore family on the passive for consistency. The
+passive with an agent is a calque ("No calques"), and the sweep costs
+two records. Also rejected: changing only the batch items and leaving
+their out-of-batch twins. The twins gate would catch the same-speaker
+cases, and the rest would split identical English.
+
+Consequences: commits d6aec44 (outside), 7677c3f2 (gmst) and 1d88f2af
+(voice). STATUS rows A232-A234. The YAML copies of sLocal, sTopics and
+sControlsMenu3 follow their GameSettings (147(1)). Left open for the
+owner: the Witchhunter class name, sEffectLock "Cerradura",
+sTypeAbility "Habilidades" beside the skill "Habilidad", sEffectFeather
+"Emplumar", the shield descriptions' "puntos de armadura" beside
+sArmorRating "Clase de armadura", the twelve "Ha!" Attack twins split
+between "¡Ha!" and "¡Ja!", the "Oh"/"Ah" twin 282526135538415897, and
+817021084126393453, whose wav says "Tidings, citizen.".
