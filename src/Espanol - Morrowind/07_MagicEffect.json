@@ -42,7 +42,7 @@
     "bolt_visual": "VFX_AlterationBolt",
     "hit_visual": "VFX_AlterationHit",
     "area_visual": "VFX_AlterationArea",
-    "description": "Este efecto aumenta temporalmente la velocidad al nadar del sujeto.",
+    "description": "Este efecto aumenta temporalmente la velocidad de nado del sujeto.",
     "data": {
       "school": "Alteration",
       "base_cost": 2.0,
@@ -129,7 +129,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_FireShield",
     "area_visual": "",
-    "description": "Este efecto crea un escudo de fuego elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce en gran medida el daño proveniente de ataques de fuego.",
+    "description": "Este efecto crea un escudo de fuego elemental alrededor de todo el cuerpo del sujeto. El hechizo añade su magnitud a los puntos de armadura del sujeto, y también reduce en gran medida el daño de los ataques de fuego.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -216,7 +216,7 @@
     "bolt_visual": "VFX_AlterationBolt",
     "hit_visual": "VFX_AlterationHit",
     "area_visual": "VFX_AlterationArea",
-    "description": "Este efecto aumenta temporalmente el peso llevado por la víctima, provocando una pérdida más rápida de fatiga. La magnitud del efecto es el peso añadido. Cuando el efecto acaba, el peso añadido desaparece.",
+    "description": "Este efecto aumenta temporalmente el peso que carga la víctima, lo que le hace perder fatiga más rápido. La magnitud del efecto es el peso añadido. Cuando el efecto acaba, el peso añadido desaparece.",
     "data": {
       "school": "Alteration",
       "base_cost": 1.0,
@@ -245,7 +245,7 @@
     "bolt_visual": "VFX_AlterationBolt",
     "hit_visual": "VFX_AlterationHit",
     "area_visual": "VFX_AlterationArea",
-    "description": "Este efecto reduce temporalmente la carga de su objetivo, resultando en una pérdida de fatiga más lenta. La magnitud es la cantidad de peso quitado de su carga.",
+    "description": "Este efecto reduce temporalmente la carga del objetivo, que así pierde fatiga más despacio. La magnitud es la cantidad de peso que se resta de su carga.",
     "data": {
       "school": "Alteration",
       "base_cost": 1.0,
@@ -303,7 +303,7 @@
     "bolt_visual": "VFX_AlterationBolt",
     "hit_visual": "VFX_LevitateHit",
     "area_visual": "VFX_AlterationArea",
-    "description": "Este efecto capacita temporalmente al objetivo para levitar en el aire. La magnitud es la velocidad con la que el sujeto puede moverse por el aire.",
+    "description": "Este efecto permite temporalmente al objetivo levitar. La magnitud es la velocidad a la que el objetivo puede moverse por el aire.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -332,7 +332,7 @@
     "bolt_visual": "VFX_AlterationBolt",
     "hit_visual": "VFX_AlterationHit",
     "area_visual": "VFX_AlterationArea",
-    "description": "Los efectos frenan la velocidad de caída del objetivo, reduciendo el daño recibido al aterrizar.",
+    "description": "Este efecto reduce la velocidad de caída del objetivo, que así recibe menos daño al aterrizar.",
     "data": {
       "school": "Alteration",
       "base_cost": 3.0,
@@ -361,7 +361,7 @@
     "bolt_visual": "VFX_AlterationBolt",
     "hit_visual": "VFX_AlterationHit",
     "area_visual": "VFX_AlterationArea",
-    "description": "Este efecto cierra un recipiente o una puerta. La magnitud del efecto es el nivel de la cerradura del recipiente o la puerta. El efecto no tiene duración; el recipiente o la puerta permanecen cerrados hasta que sean abiertos con una llave, ganzúa o hechizo.",
+    "description": "Este efecto cierra un recipiente o una puerta. La magnitud del efecto es el nivel de la cerradura resultante. El efecto no tiene duración: el recipiente o la puerta siguen cerrados hasta que alguien los abra con una llave, una ganzúa o un hechizo.",
     "data": {
       "school": "Alteration",
       "base_cost": 2.0,
@@ -419,7 +419,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto de hechizo produce una manifestación de fuego elemental. Al ponerse en contacto con un objeto, esta manifestación explota, provocando daño.",
+    "description": "Este efecto de hechizo produce una manifestación de fuego elemental. Al entrar en contacto con un objeto, esta manifestación explota y provoca daño.",
     "data": {
       "school": "Destruction",
       "base_cost": 5.0,
@@ -448,7 +448,7 @@
     "bolt_visual": "",
     "hit_visual": "VFX_LightningHit",
     "area_visual": "VFX_LightningArea",
-    "description": "Este efecto de hechizo produce rayos de electricidad elemental. La magnitud es el daño recibido por la primera víctima en el camino del rayo.",
+    "description": "Este efecto de hechizo produce rayos de electricidad elemental. La magnitud es el daño que recibe la primera víctima en la trayectoria del rayo.",
     "data": {
       "school": "Destruction",
       "base_cost": 7.0,
@@ -477,7 +477,7 @@
     "bolt_visual": "VFX_FrostBolt",
     "hit_visual": "VFX_FrostHit",
     "area_visual": "VFX_FrostArea",
-    "description": "Este efecto de hechizo produce una manifestación de hielo elemental. Al ponerse en contacto con un objeto, esta manifestación provoca daño de hielo en el área del hechizo.",
+    "description": "Este efecto de hechizo produce una manifestación de hielo elemental. Al entrar en contacto con un objeto, esta manifestación provoca daño de hielo en el área del hechizo.",
     "data": {
       "school": "Destruction",
       "base_cost": 5.0,
@@ -506,7 +506,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_Drain",
-    "description": "Este efecto baja temporalmente el valor de uno de los atributos de una víctima. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud son los puntos de atributo reducidos cada segundo de duración.\r\n",
+    "description": "Este efecto baja temporalmente el valor de uno de los atributos de una víctima. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Se recalculan los atributos derivados. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud son los puntos de atributo reducidos cada segundo de duración.\r\n",
     "data": {
       "school": "Destruction",
       "base_cost": 1.0,
@@ -535,7 +535,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_Drain",
-    "description": "Este efecto baja temporalmente el valor de salud de una víctima. Cualquier atributo derivado es recalculado. La salud recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de salud reducidos cada segundo de duración.",
+    "description": "Este efecto baja temporalmente el valor de salud de una víctima. Se recalculan los atributos derivados. La salud recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de salud reducidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 4.0,
@@ -564,7 +564,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_Drain",
-    "description": "Este efecto baja temporalmente el valor de magicka de una víctima. Cualquier atributo derivado es recalculado. La magicka recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de magicka reducidos cada segundo de duración.",
+    "description": "Este efecto baja temporalmente el valor de magicka de una víctima. Se recalculan los atributos derivados. La magicka recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de magicka reducidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 4.0,
@@ -593,7 +593,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_Drain",
-    "description": "Este efecto temporalmente baja el valor de fatiga de una víctima. Cualquier atributo derivado es recalculado. La fatiga recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de fatiga reducidos cada segundo de duración.",
+    "description": "Este efecto baja temporalmente el valor de fatiga de una víctima. Se recalculan los atributos derivados. La fatiga recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de fatiga reducidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 2.0,
@@ -622,7 +622,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_Drain",
-    "description": "Este efecto temporalmente baja el valor de una de las habilidades de una víctima. La habilidad recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de habilidad reducidos cada segundo de duración.",
+    "description": "Este efecto baja temporalmente el valor de una habilidad de la víctima. La habilidad recupera su valor original cuando el hechizo acaba. La magnitud son los puntos de habilidad reducidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 1.0,
@@ -651,7 +651,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de uno de los atributos de una víctima. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos no vuelven a sus valores originales al final de la duración del hechizo; solo pueden ser restaurados con el hechizo o poción adecuada de restaurar atributo. La magnitud son los puntos de atributo perdidos cada segundo de duración.",
+    "description": "Este efecto baja el valor de uno de los atributos de una víctima. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Se recalculan los atributos derivados. Los atributos no vuelven a sus valores originales al final de la duración del hechizo; solo pueden ser restaurados con el hechizo o poción adecuada de restaurar atributo. La magnitud son los puntos de atributo perdidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 8.0,
@@ -680,7 +680,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de salud de una víctima. Cualquier atributo derivado es recalculado. La salud no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar salud. La magnitud son los puntos de salud perdidos cada segundo de duración.\r\n",
+    "description": "Este efecto baja el valor de salud de una víctima. Se recalculan los atributos derivados. La salud no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar salud. La magnitud son los puntos de salud perdidos cada segundo de duración.\r\n",
     "data": {
       "school": "Destruction",
       "base_cost": 8.0,
@@ -709,7 +709,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de magicka de una víctima. Cualquier atributo derivado es recalculado. La magicka no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar magicka. La magnitud son los puntos de magicka perdidos cada segundo de duración.",
+    "description": "Este efecto baja el valor de magicka de una víctima. Se recalculan los atributos derivados. La magicka no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar magicka. La magnitud son los puntos de magicka perdidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 8.0,
@@ -738,7 +738,7 @@
     "bolt_visual": "VFX_DestructBolt",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto baja el valor de fatiga de una víctima. Cualquier atributo derivado es recalculado. La fatiga no vuelve a su valor original al final de la duración del hechizo; se restablece normalmente, o puede ser restaurada con un hechizo o poción de restaurar fatiga. La magnitud son los puntos de fatiga perdidos cada segundo de duración.",
+    "description": "Este efecto baja el valor de fatiga de una víctima. Se recalculan los atributos derivados. La fatiga no vuelve a su valor original al final de la duración del hechizo; se recupera de forma natural o con un hechizo o una poción de restaurar fatiga. La magnitud son los puntos de fatiga perdidos cada segundo de duración.",
     "data": {
       "school": "Destruction",
       "base_cost": 4.0,
@@ -1086,7 +1086,7 @@
     "bolt_visual": "",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto daña la puntuación de salud de un arma equipada en una víctima tocada o a cierta distancia.",
+    "description": "Este efecto reduce los puntos de salud del arma que lleva equipada una víctima, por contacto o a distancia.",
     "data": {
       "school": "Destruction",
       "base_cost": 6.0,
@@ -1115,7 +1115,7 @@
     "bolt_visual": "",
     "hit_visual": "VFX_DestructHit",
     "area_visual": "VFX_DestructArea",
-    "description": "Este efecto daña la puntuación de salud de una pieza de armadura equipada en una víctima tocada o a cierta distancia.",
+    "description": "Este efecto reduce los puntos de salud de una pieza de armadura que lleva equipada una víctima, por contacto o a distancia.",
     "data": {
       "school": "Destruction",
       "base_cost": 6.0,
@@ -1231,7 +1231,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto provoca que el objetivo sea más difícil de golpear. La magnitud es el valor que se añade a la posibilidad del objetivo de esquivar ataques.",
+    "description": "Este efecto hace que el objetivo sea más difícil de golpear. La magnitud es el valor que se añade a la probabilidad de que el objetivo esquive los ataques.",
     "data": {
       "school": "Illusion",
       "base_cost": 1.0,
@@ -1260,7 +1260,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este hechizo dota temporalmente al sujeto con infravisión, o la habilidad para ver en la oscuridad. La magnitud del efecto se mide con el nivel de luz aumentado.",
+    "description": "Este hechizo dota temporalmente al sujeto de infravisión, es decir, la capacidad de ver en la oscuridad. La magnitud del efecto es cuánto aumenta el nivel de luz ambiental.",
     "data": {
       "school": "Illusion",
       "base_cost": 0.2,
@@ -1289,7 +1289,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto temporalmente aumenta la predisposición del objetivo hacia el lanzador. Cuando el efecto acaba, la predisposición del objetivo vuelve a su valor original.",
+    "description": "Este efecto aumenta temporalmente la disposición del objetivo hacia el lanzador. Cuando el efecto acaba, la disposición del objetivo vuelve a su valor original.",
     "data": {
       "school": "Illusion",
       "base_cost": 5.0,
@@ -1347,7 +1347,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "El efecto hace temporalmente incapaz a una víctima de lanzar hechizos.",
+    "description": "Este efecto impide temporalmente que la víctima lance hechizos.",
     "data": {
       "school": "Illusion",
       "base_cost": 40.0,
@@ -1376,7 +1376,7 @@
     "bolt_visual": "VFX_IllusionBolt",
     "hit_visual": "VFX_IllusionHit",
     "area_visual": "VFX_IllusionArea",
-    "description": "Este efecto enturbia la visión de la víctima, reduciendo sus posibilidades de golpear a un oponente con armas o ataques cuerpo a cuerpo.",
+    "description": "Este efecto nubla la vista de la víctima y reduce sus posibilidades de golpear a un oponente, ya sea con armas o cuerpo a cuerpo.",
     "data": {
       "school": "Illusion",
       "base_cost": 1.0,
@@ -1753,7 +1753,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto establece una localización para el hechizo de retorno. La localización es establecida directamente en la posición del lanzador cuando el hechizo es lanzado.",
+    "description": "Este efecto fija un punto de destino para el hechizo de Retorno. El punto queda fijado en la posición exacta del lanzador en el momento en que lanza el hechizo.",
     "data": {
       "school": "Mysticism",
       "base_cost": 350.0,
@@ -1782,7 +1782,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "El sujeto de este hechizo es instantáneamente transportado al marcador de retorno fijado por el efecto de hechizo Marca.",
+    "description": "El sujeto de este hechizo es transportado instantáneamente al punto de retorno fijado con el efecto Marca.",
     "data": {
       "school": "Mysticism",
       "base_cost": 350.0,
@@ -1840,7 +1840,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "El objetivo de este efecto es transportado instantáneamente al altar del santuario o templo del Templo del Tribunal más cercano.",
+    "description": "El sujeto de este efecto es transportado instantáneamente al altar del santuario o templo más cercano del Templo del Tribunal.",
     "data": {
       "school": "Mysticism",
       "base_cost": 150.0,
@@ -1869,7 +1869,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "El lanzador de este efecto puede detectar una entidad animada por un espíritu; aparecen en el mapa como símbolos. Este efecto incluye todos los tipos de monstruos. La magnitud del efecto es la distancia en pies al lanzador en la cual son detectados los animales.\r\n",
+    "description": "El lanzador de este efecto puede detectar una entidad animada por un espíritu; aparecen en el mapa como símbolos. Este efecto incluye todos los tipos de monstruos. La magnitud del efecto es la distancia en pies desde el lanzador a la que se detectan los animales.\r\n",
     "data": {
       "school": "Mysticism",
       "base_cost": 0.75,
@@ -1898,7 +1898,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "El lanzador de este efecto puede detectar objetos encantados; aparecen en el mapa como símbolos. La magnitud del efecto es la distancia en pies al lanzador en la cual son detectados los objetos encantados.",
+    "description": "El lanzador de este efecto puede detectar objetos encantados; aparecen en el mapa como símbolos. La magnitud del efecto es la distancia en pies desde el lanzador a la que se detectan los objetos encantados.",
     "data": {
       "school": "Mysticism",
       "base_cost": 1.0,
@@ -1927,7 +1927,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "El lanzador de este efecto puede detectar llaves; los lugares donde se encuentran aparecen en el mapa como símbolos. La magnitud del efecto es la distancia en pies al lanzador en la cual son detectadas las llaves.",
+    "description": "El lanzador de este efecto puede detectar llaves; los lugares donde se encuentran aparecen en el mapa como símbolos. La magnitud del efecto es la distancia en pies desde el lanzador a la que se detectan las llaves.",
     "data": {
       "school": "Mysticism",
       "base_cost": 1.0,
@@ -1985,7 +1985,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto permite al sujeto reflejar los efectos de hechizo hacia un lanzador atacante.  La magnitud del efecto es el porcentaje de posibilidades de que el efecto de hechizo sea reflejado.  Si la reflexión del hechizo tiene éxito, los hechizos se reflejan hacia el lanzador atacante. Si la reflexión de hechizo falla, los hechizos tienen efecto normalmente.",
+    "description": "Este efecto permite al sujeto reflejar los efectos de hechizo contra el lanzador que lo ataca.  La magnitud del efecto es el porcentaje de posibilidades de que un efecto de hechizo se refleje.  Si el reflejo tiene éxito, los hechizos enemigos se vuelven contra el atacante. Si falla, los hechizos enemigos tienen efecto normalmente.",
     "data": {
       "school": "Mysticism",
       "base_cost": 10.0,
@@ -2014,7 +2014,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_CureHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto cura al sujeto de cualquiera de las enfermedades comunes.",
+    "description": "Este efecto cura al sujeto de todas las enfermedades comunes.",
     "data": {
       "school": "Restoration",
       "base_cost": 300.0,
@@ -2043,7 +2043,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_CureHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto cura al sujeto de cualquiera de las enfermedades de plaga.",
+    "description": "Este efecto cura al sujeto de todas las enfermedades de plaga.",
     "data": {
       "school": "Restoration",
       "base_cost": 2000.0,
@@ -2101,7 +2101,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_CureHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto cura al sujeto de cualquier veneno que le afecte. El efecto no restablece la salud perdida debido a los venenos.",
+    "description": "Este efecto cura al sujeto de cualquier veneno que lo afecte. El efecto no restablece la salud perdida por los venenos.",
     "data": {
       "school": "Restoration",
       "base_cost": 100.0,
@@ -2159,7 +2159,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Si uno de los atributos de un objetivo ha sido reducido por ataques mágicos, el efecto puede restaurar el atributo a su valor original. Solo afecta a Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. La magnitud son los puntos de atributo restaurados por cada segundo de duración.",
+    "description": "Si un ataque mágico ha reducido uno de los atributos de un sujeto, el efecto puede restaurarlo a su valor original. Solo afecta a Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. La magnitud son los puntos de atributo restaurados por cada segundo de duración.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2188,7 +2188,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Si la salud de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar la salud a su valor original. La magnitud son los puntos de salud restaurados por cada segundo de duración.",
+    "description": "Si un ataque mágico ha reducido la salud de un sujeto, el efecto puede restaurarla a su valor original. La magnitud son los puntos de salud restaurados por cada segundo de duración.",
     "data": {
       "school": "Restoration",
       "base_cost": 5.0,
@@ -2217,7 +2217,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Si la magicka de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar la magicka a su valor original. La magnitud son los puntos de magicka restaurados por cada segundo de duración.",
+    "description": "Si un ataque mágico ha reducido la magicka de un sujeto, el efecto puede restaurarla a su valor original. La magnitud son los puntos de magicka restaurados por cada segundo de duración.",
     "data": {
       "school": "Restoration",
       "base_cost": 5.0,
@@ -2246,7 +2246,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Si la fatiga de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar la fatiga a su valor original. La magnitud son los puntos de fatiga restaurados por cada segundo de duración.",
+    "description": "Si un ataque mágico ha reducido la fatiga de un sujeto, el efecto puede restaurarla a su valor original. La magnitud son los puntos de fatiga restaurados por cada segundo de duración.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2275,7 +2275,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Si una de las habilidades de un sujeto ha sido reducida por ataques mágicos, el efecto puede restaurar esa habilidad a su valor original. La magnitud son los puntos de habilidad restaurados por cada segundo de duración.",
+    "description": "Si un ataque mágico ha reducido una de las habilidades de un sujeto, el efecto puede restaurarla a su valor original. La magnitud son los puntos de habilidad restaurados por cada segundo de duración.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2304,7 +2304,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta temporalmente el valor de uno de los atributos de un sujeto. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Cualquier atributo derivado es recalculado. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud es el valor del incremento del atributo.",
+    "description": "Este efecto aumenta temporalmente el valor de uno de los atributos de un sujeto. Solo afecta a la Fuerza, Inteligencia, Fuerza de Voluntad, Agilidad, Velocidad, Resistencia, Personalidad y Suerte. Se recalculan los atributos derivados. Los atributos recuperan sus valores originales cuando el hechizo acaba. La magnitud es el valor del incremento del atributo.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2333,7 +2333,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta temporalmente el valor de salud de un sujeto. Cualquier atributo derivado es recalculado. La salud recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de salud.",
+    "description": "Este efecto aumenta temporalmente el valor de salud de un sujeto. Se recalculan los atributos derivados. La salud recupera su valor original cuando acaba el hechizo. La magnitud es el valor del incremento de salud.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2362,7 +2362,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta temporalmente el valor de magicka de un sujeto. Cualquier atributo derivado es recalculado. La magicka recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de magicka.",
+    "description": "Este efecto aumenta temporalmente el valor de magicka de un sujeto. Se recalculan los atributos derivados. La magicka recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de magicka.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,
@@ -2391,7 +2391,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta temporalmente el valor de fatiga de un sujeto. Cualquier atributo derivado es recalculado. La fatiga recupera sus valores originales cuando acaba el hechizo. La magnitud es el valor del incremento de fatiga.",
+    "description": "Este efecto aumenta temporalmente el valor de fatiga de un sujeto. Se recalculan los atributos derivados. La fatiga recupera su valor original cuando acaba el hechizo. La magnitud es el valor del incremento de fatiga.",
     "data": {
       "school": "Restoration",
       "base_cost": 0.5,
@@ -2594,7 +2594,7 @@
     "bolt_visual": "VFX_MysticismBolt",
     "hit_visual": "VFX_MysticismHit",
     "area_visual": "VFX_MysticismArea",
-    "description": "Este efecto temporalmente reduce la habilidad de la víctima y aumenta la del lanzador. Cuando el efecto acaba, el lanzador pierde la habilidad tomada, y la víctima recupera la habilidad perdida.",
+    "description": "Este efecto reduce temporalmente la habilidad de la víctima y aumenta la del lanzador. Cuando el efecto acaba, el lanzador pierde la habilidad tomada y la víctima recupera la habilidad perdida.",
     "data": {
       "school": "Mysticism",
       "base_cost": 2.0,
@@ -2681,7 +2681,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta la resistencia del objetivo al daño por electricidad elemental. La magnitud es el porcentaje de reducción del daño causado por los efectos del daño eléctrico elemental.",
+    "description": "Este efecto aumenta la resistencia del objetivo al daño por electricidad elemental. La magnitud es el porcentaje de reducción del daño causado por los efectos de la electricidad elemental.",
     "data": {
       "school": "Restoration",
       "base_cost": 2.0,
@@ -2884,7 +2884,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto aumenta la resistencia a la parálisis del objetivo. La magnitud es el porcentaje añadido a la resistencia estándar del sujeto.",
+    "description": "Este efecto aumenta la resistencia del objetivo a la parálisis. La magnitud es el porcentaje añadido a la resistencia estándar del sujeto.",
     "data": {
       "school": "Restoration",
       "base_cost": 0.2,
@@ -2913,7 +2913,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto quitará los efectos de una maldición del objetivo.",
+    "description": "Este efecto elimina del objetivo los efectos de una maldición.",
     "data": {
       "school": "Restoration",
       "base_cost": 15.0,
@@ -3406,7 +3406,7 @@
     "bolt_visual": "VFX_RestoreBolt",
     "hit_visual": "VFX_RestorationHit",
     "area_visual": "VFX_RestorationArea",
-    "description": "Este efecto eleva las posibilidades de un sujeto de realizar un ataque con éxito con un arma o ataque cuerpo a cuerpo.",
+    "description": "Este efecto aumenta las posibilidades del sujeto de acertar un ataque, ya sea con un arma o cuerpo a cuerpo.",
     "data": {
       "school": "Restoration",
       "base_cost": 1.0,

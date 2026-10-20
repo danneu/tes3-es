@@ -46462,6 +46462,48 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "mouse.ui",
+      "english": {
+        "canonical": "Mouse",
+        "aliases": [],
+        "inflections": [],
+        "sense": "the computer pointing device, in the controls menus (sMouse, sControlsMenu2, sMouseWheelUpShort/DownShort) and their data/l10n copies"
+      },
+      "spanish": {
+        "preferred": "ratón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mouse"
+        ],
+        "forward_spanish_forms": [
+          "ratón"
+        ]
+      },
+      "rationale": "Owner call 2026-10-20 in the targeted review (dispute on sMouse): keep \"Ratón\". Readers everywhere understand it, and the whole controls family and the l10n keys Interface:Mouse and OMWEngine:MouseAndKeyboard already use it; the Mexican \"mouse\" would have to move the family at once for no gain. Do not reopen.",
+      "provenance": "partial",
+      "rejected": [
+        {
+          "form": "mouse",
+          "reason": "Mexican software usage, but it would split the settled controls family"
+        }
+      ],
+      "decision_refs": [],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Decision entry pending: draft scratch/20261019-review/entries/decisions-raton.md."
+      ]
     }
   ]
 }
