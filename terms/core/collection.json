@@ -46661,6 +46661,57 @@
       "limitations": [
         "Decision entry pending: draft scratch/20261019-review/entries/decisions-names.md."
       ]
+    },
+    {
+      "id": "lock.effect",
+      "english": {
+        "canonical": "Lock",
+        "aliases": [
+          "Lock Level"
+        ],
+        "inflections": [],
+        "sense": "The Alteration effect Lock (sEffectLock, Spell lock) and the lock level it sets (sLockLevel)."
+      },
+      "spanish": {
+        "preferred": "Cerradura",
+        "inflections": [
+          "cerradura"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lock Level"
+        ],
+        "forward_spanish_forms": [
+          "Cerradura",
+          "cerradura"
+        ]
+      },
+      "rationale": "Owner call 2026-10-20 after the targeted review: keep \"Cerradura\". The effect is plainly about locks: its magnitude is the lock level (\"Nivel de cerradura\"), and object nouns already name effects, as \"Escudo\" does. Only \"Lock Level\" is matched: a bare \"Lock\" would catch the kept name \"Perg. rompecerrojos de Ekash\", the key names Num Lock and Scroll Lock, and the verb in prose. Do not reopen.",
+      "provenance": "partial",
+      "rejected": [
+        {
+          "form": "Cierre",
+          "reason": "reads as closing, and as the Mexican word for a zipper"
+        },
+        {
+          "form": "Cerrojo",
+          "reason": "a bolt, not the lock the effect sets"
+        }
+      ],
+      "decision_refs": [],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Decision entry pending: draft scratch/20261019-review/entries/decisions-names.md."
+      ]
     }
   ]
 }
