@@ -50,9 +50,9 @@ MissingContentFilesList: |-
   }
 MissingContentFilesListCopy: |-
   {files, plural,
-    one{\n\nPulsa Copiar para poner su nombre en el portapapeles.}
-    few{\n\nPulsa Copiar para poner sus nombres en el portapapeles.}
-    other{\n\nPulsa Copiar para poner sus nombres en el portapapeles.}
+    one{\n\nHaz clic en Copiar para poner su nombre en el portapapeles.}
+    few{\n\nHaz clic en Copiar para poner sus nombres en el portapapeles.}
+    other{\n\nHaz clic en Copiar para poner sus nombres en el portapapeles.}
   }
 OverwriteGameConfirmation: "¿Estás seguro de querer sobrescribir esta partida guardada?"
 SelectCharacter: "Elegir personaje..."
@@ -118,7 +118,7 @@ ForcePerPixelLightingTooltip: |-
     Activarla produce diferencias visuales respecto al motor original, porque en Morrowind ciertas luces dependen de la iluminación por vértice para verse como se pretendía.
 
     Ten en cuenta que los shaders de vegetación del suelo y los efectos de partículas ignoran esta opción.
-FrameRateHint: "Consejo: pulsa F3 para ver\nlos fotogramas por segundo."
+FrameRateHint: "Consejo: presiona F3 para ver\nlos fotogramas por segundo."
 GammaCorrection: "Corrección de gamma"
 GammaCorrectionValue: "Corrección de gamma ({value, number, ::.00})"
 GammaDark: "Oscuro"

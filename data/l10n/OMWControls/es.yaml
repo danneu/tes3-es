@@ -6,11 +6,11 @@ MovementSettings: "Movimiento"
 alwaysRun: "Correr siempre"
 alwaysRunDescription: |
     Si se activa, el personaje corre por defecto; si no, camina por defecto.
-    La tecla Mayús invierte esta opción mientras la mantienes pulsada, y la tecla Bloq Mayús la invierte mientras está "bloqueada".
+    La tecla Mayús invierte esta opción mientras la mantienes presionada, y la tecla Bloq Mayús la invierte mientras está "bloqueada".
 
 toggleSneak: "Alternar sigilo"
 toggleSneakDescription: |
-    Esta opción hace que la tecla de sigilo (Ctrl por defecto) active y desactive el sigilo, en vez de tener que mantenerla pulsada para moverte con sigilo.
+    Esta opción hace que la tecla de sigilo (Ctrl por defecto) active y desactive el sigilo, en vez de tener que mantenerla presionada para moverte con sigilo.
     Quien pase mucho tiempo en sigilo encontrará el personaje más fácil de controlar con esta opción activada.
 
 smoothControllerMovement: "Movimiento suave con el mando"
@@ -18,7 +18,7 @@ smoothControllerMovementDescription: |
    Activa el movimiento suave de la palanca del mando. Hace que la transición de andar a correr sea menos brusca.
 
 TogglePOV_name: "Cambiar vista"
-TogglePOV_description: "Alterna entre la primera y la tercera persona. Mantén pulsado para entrar en el modo de vista previa."
+TogglePOV_description: "Alterna entre la primera y la tercera persona. Mantén presionado para entrar en el modo de vista previa."
 
 Zoom3rdPerson_name: "Acercar/alejar"
 Zoom3rdPerson_description: "Acerca o aleja la cámara en la vista en tercera persona."
@@ -39,7 +39,7 @@ Use_name: "Usar"
 Use_description: "Ataca con un arma o lanza una magia, según la postura actual."
 
 Run_name: "Correr"
-Run_description: "Mantén pulsado para correr o andar, según la opción Correr siempre."
+Run_description: "Mantén presionado para correr o andar, según la opción Correr siempre."
 
 AlwaysRun_name: "Correr siempre"
 AlwaysRun_description: "Activa y desactiva la opción Correr siempre."
@@ -51,7 +51,7 @@ AutoMove_name: "Avance automático"
 AutoMove_description: "Activa y desactiva el avance continuo."
 
 Sneak_name: "Sigilo"
-Sneak_description: "Mantén pulsado para moverte con sigilo si la opción Alternar sigilo está desactivada."
+Sneak_description: "Mantén presionado para moverte con sigilo si la opción Alternar sigilo está desactivada."
 
 ToggleSneak_name: "Alternar sigilo"
 ToggleSneak_description: "Activa y desactiva el sigilo si la opción Alternar sigilo está activada."
