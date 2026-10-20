@@ -10,9 +10,9 @@ same commit as the work. Plain ASCII except Spanish text.
 
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
 (`layers/core/assets/l10n`, DECISIONS 145, 147, 148; TOOLING 146).
-Release 0.0.2 is built (`tes3-es-0.0.2.zip`), a private build for testers.
-It renames the plugins to `Morrowind (es).esp` and so on (TOOLING 370);
-0.0.1 is not reused.
+Release 0.0.3 is built (`tes3-es-0.0.3.zip`), a private build for testers.
+It adds the project's own font (TOOLING 374); 0.0.2 renamed the plugins to
+`Morrowind (es).esp` and so on (TOOLING 370).
 
 Settled on 2026-10-20: the targeted review of the never-reviewed text
 (DECISIONS 359) and its follow-ups (DECISIONS 364); stage directions stay
@@ -51,6 +51,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A275 | Version 0.0.3 (owner 2026-10-20): the build with the project font gets its own number, as TOOLING 367 asks; the owner's installed 0.0.2 lacks the font. DIGEST's gate list names `glyphs`. | 0 | 0 | 0 | 0 | this commit |
 | A274 | The project font (owner 2026-10-20): `tools/build/font.py` derives TES3ES Cards from OpenMW's MysticCards with "ª" and "º"; the release ships it in `Fonts/` with its OFL licence and ends the paste block with `fallback=Fonts_Font_0,TES3ES_Cards`; LEEME explains it; `glyphs` joins the check set (TOOLING 374). | 0 | 0 | 0 | 0 | this commit |
 | A273 | Snow-wolf term row (owner 2026-10-20): the editor test Npcs BM_snowarmortest and BM_snowarmortest_2 become "Prueba: oso de las nieves" and "Prueba: lobo de las nieves" (31-character limit), their two spell-skip rows are removed, and term snow-wolf.creature joins the store (DECISIONS 372, 373). | 2 | 2 | 0 | 0 | this commit |
 | A272 | The items left by DECISIONS 347 (owner 2026-10-20): Dagoth Ur is "el señor despertado de la Sexta Casa" (by hand, variety-keep row; "compartisteis" stays); "soñador(es)" lower case in 7 records ("un soñador y un embustero" in the three twins); Dagoth Gares's "nuestro señor" and "del señor" (a 347(1) miss); Brynjolfr's journal says "lobo de las nieves" and "oso de las nieves" (a 372 miss); term rows hard-labor.crime and frost-giant.creature, and the dreamer row says lower case in prose (DECISIONS 373). No clip touched. | 9 | 9 | 0 | 0 | this commit |
@@ -197,7 +198,7 @@ earlier owner call go to the owner.
        a substitution table (recommended), or a copy generated at build
        time.
 - **Licence and redistribution note** (no entry yet; owner). Settle a
-  licence and write a redistribution note before any public release; 0.0.2
+  licence and write a redistribution note before any public release; 0.0.3
   is private, for testers. It must cover the upstream Spanish plugins that
   `layers/core/plugins/` derives from (DECISIONS 348(5)), the upstream art
   in `layers/core/assets/Bookart` and `layers/core/assets/Textures`, the
