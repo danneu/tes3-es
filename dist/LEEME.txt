@@ -1,0 +1,50 @@
+tes3-es: Morrowind en español para OpenMW
+
+QUÉ ES
+
+Una traducción al español de Morrowind, Tribunal y Bloodmoon. Funciona solo
+con OpenMW 0.48 o posterior, no con el motor original de Morrowind.
+Necesitas el juego en inglés con las dos expansiones ya instalado en OpenMW.
+
+INSTALACIÓN
+
+1. Descomprime el zip en cualquier lugar. Se crea la carpeta tes3-es.
+
+2. Abre tu openmw.cfg con un editor de texto. Está en:
+     Windows: Documentos\My Games\OpenMW\openmw.cfg
+     macOS:   tu carpeta de usuario, Library/Preferences/openmw/openmw.cfg
+     Linux:   ~/.config/openmw/openmw.cfg
+
+3. Abre pegar-en-openmw.cfg (está dentro de la carpeta tes3-es), copia
+   todo su contenido y pégalo al final de tu openmw.cfg.
+
+4. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
+   ruta completa de la carpeta tes3-es, entre comillas. Por ejemplo:
+     data="C:\Juegos\tes3-es"
+     data="/Users/tu_usuario/Juegos/tes3-es"
+   No uses ~ ni rutas relativas.
+
+5. No cambies el orden de las tres líneas content=. Deben quedar después
+   de las de Morrowind.esm, Tribunal.esm y Bloodmoon.esm; al pegarlas al
+   final del archivo ya quedan así.
+
+6. Guarda openmw.cfg e inicia OpenMW.
+
+7. Para ver en español también los menús propios de OpenMW, ve a
+   Opciones, pestaña "Language", y en "Primary Language" elige "Spanish"
+   (aparece en inglés hasta que lo cambias).
+
+ACTUALIZAR
+
+Borra la carpeta tes3-es y descomprime la nueva versión en el mismo lugar.
+Tus ajustes, controles y partidas guardadas no se tocan: OpenMW los guarda
+en su propia carpeta, no en tes3-es.
+
+Luego compara el nuevo pegar-en-openmw.cfg con lo que pegaste antes. Si
+algo cambió, borra de tu openmw.cfg todo lo que va de "tes3-es: inicio" a
+"tes3-es: fin", pega el bloque nuevo y vuelve a corregir la ruta de data=.
+
+DESINSTALAR
+
+Borra de tu openmw.cfg todo lo que va de "tes3-es: inicio" a
+"tes3-es: fin" y después borra la carpeta tes3-es.

@@ -60,8 +60,9 @@ mark counts as done in the progress bar.
     ini/Morrowind.json   the Morrowind.ini text (class quiz, level-up messages)
                          as `Ini` records; `just build` packs it into data/Morrowind.ini
     out/                 built .esp files and tes3-es.bsa (ignored by git)
-    release/             `just release` output: a config directory players
-                         point openmw.cfg at, plus its zip (ignored by git)
+    release/             `just release` output: the player folder (a data
+                         directory) and its zip (ignored by git)
+    dist/LEEME.txt       the Spanish install notes `just release` ships
     flake.nix            reproducible shell with tes3conv and archive tooling
     scripts/split.py     splits a tes3conv JSON dump into src/ and joins it back
     terms/<layer>/      versioned JSON terminology collections and source inputs
@@ -423,18 +424,30 @@ for the scripts.
 
 ### Players
 
-Unzip `tes3-es.zip` (from `just release`) anywhere and add one line at the
-end of openmw.cfg (on macOS `~/Library/Preferences/openmw/openmw.cfg`, on
-Linux `~/.config/openmw/openmw.cfg`, on Windows `Documents\My Games\OpenMW\openmw.cfg`):
+Unzip `tes3-es.zip` (from `just release`) anywhere. The folder `tes3-es/`
+is an OpenMW data directory: the plugins, the assets, `LEEME.txt` (the
+install steps in Spanish) and `pegar-en-openmw.cfg`. A player pastes that
+file's lines at the end of their own openmw.cfg (on macOS
+`~/Library/Preferences/openmw/openmw.cfg`, on Linux
+`~/.config/openmw/openmw.cfg`, on Windows
+`Documents\My Games\OpenMW\openmw.cfg`) and replaces the placeholder in
+its `data=` line with the folder's full path. The block carries that
+`data=`, the three `content=` lines and the character-creation questions
+and level-up messages as `fallback=` lines, between two marker comments.
+At the end of the file it comes after the game's own `data=` and master
+`content=` lines, so the Spanish plugins load over the English masters,
+and a repeated `fallback=` key takes the last value
+(`components/fallback/validate.cpp#Fallback::validate`). Removing the
+block uninstalls the translation.
 
-    config="/ruta/a/tes3-es"
-
-Then restart OpenMW. The folder's own `openmw.cfg` carries its `data=`,
-the three `content=` lines and the character-creation questions and level-up
-messages as `fallback=` lines, and OpenMW composes all of them with the
-user's config (OpenMW 0.48 or later). The line must come after the user's
-game `data=` so the Spanish plugins load over the English masters; the end
-of the file guarantees that. Removing the line uninstalls the translation.
+The release does not ship an `openmw.cfg` for a `config=` line. OpenMW
+makes the last config directory the user config directory
+(`components/files/configurationmanager.cpp#ConfigurationManager::getUserConfigPath`,
+references/openmw f4bec414), so a chained release folder would collect the
+player's settings.cfg, keybindings, launcher state, Lua storage and logs,
+and lose them on the next upgrade. To upgrade, a player replaces the
+folder; their settings live elsewhere. If the new `pegar-en-openmw.cfg`
+differs, they replace the pasted block too.
 
 ### Development
 

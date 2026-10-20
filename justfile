@@ -3,7 +3,8 @@
 #   nix develop    enter the shell with tes3conv and dream_archivetool
 #   just build     src/<plugin>/  -> out/*.esp (openmw.cfg reads out/ and data/
 #                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
-#   just release   out/ + data/ + openmw.cfg -> release/tes3-es/ and .zip
+#   just release   out/ + data/ + dist/LEEME.txt + pegar-en-openmw.cfg
+#                  -> release/tes3-es/ and .zip
 #   ini/Morrowind.json holds the Morrowind.ini text (questions, level-up
 #                  messages); build packs it into data/Morrowind.ini
 
@@ -318,25 +319,31 @@ batch-apply batch *args:
 replace fixes *args:
     python3 scripts/replace.py "{{fixes}}" src/*/ --exclude spell-nofix.txt {{args}}
 
-# release/tes3-es/ holds the built plugins, the tracked data/ assets and an
-# openmw.cfg with data=, content= and the Morrowind.ini text as fallback= lines;
-# a player adds one line, config="/path/to/tes3-es", to their own openmw.cfg.
-# Assemble a self-contained OpenMW config directory for players and zip it
+# release/tes3-es/ is a plain OpenMW data directory: the built plugins, the
+# tracked data/ assets, LEEME.txt (from dist/) and pegar-en-openmw.cfg, the
+# lines a player pastes at the end of their own openmw.cfg (data= with a
+# placeholder path, content=, and the Morrowind.ini text as fallback= lines).
+# It is not chained with config=: OpenMW makes the last config directory the
+# user one, so settings, keybindings and logs would land in it.
+# Assemble the player folder and zip it
 release: build
     rm -rf release/tes3-es release/tes3-es.zip
     mkdir -p release/tes3-es
     cp out/*.esp release/tes3-es/
     (cd data && git ls-files -z Bookart Sound Textures l10n) \
         | rsync -a --from0 --files-from=- data/ release/tes3-es/
+    cp dist/LEEME.txt release/tes3-es/LEEME.txt
     { \
-        echo '# tes3-es: Morrowind en español para OpenMW.'; \
-        echo '# Agrega esta línea al final de tu openmw.cfg y reinicia OpenMW:'; \
-        echo '#   config="/ruta/a/tes3-es"'; \
-        echo 'data="."'; \
+        echo '# --- tes3-es: inicio ---'; \
+        echo '# tes3-es: Morrowind en español para OpenMW. Instrucciones en LEEME.txt.'; \
+        echo '# Pega todo este bloque al final de tu openmw.cfg y cambia la ruta de'; \
+        echo '# data= por la ruta completa de la carpeta tes3-es.'; \
+        echo 'data="/ruta/completa/a/tes3-es"'; \
         echo 'content=Espanol - Morrowind.esp'; \
         echo 'content=Espanol - Tribunal.esp'; \
         echo 'content=Espanol - Bloodmoon.esp'; \
         python3 scripts/fallback.py data/Morrowind.ini; \
-    } > release/tes3-es/openmw.cfg
+        echo '# --- tes3-es: fin ---'; \
+    } > release/tes3-es/pegar-en-openmw.cfg
     (cd release && rm -f tes3-es.zip && zip -qr tes3-es.zip tes3-es)
     ls -la release/tes3-es.zip

@@ -6,7 +6,7 @@ them from Morrowind.ini by turning "Section:Key" into "Section_Key"
 (spaces and colons become underscores) and appending ",value" verbatim
 (references/openmw/apps/mwiniimporter/importer.cpp, mergeFallback). This
 script does the same for the text-bearing keys only, so a release can ship
-them in its own openmw.cfg without the importer.
+them as lines a player pastes into openmw.cfg, without the importer.
 
 Usage: python3 scripts/fallback.py data/Morrowind.ini [--encoding cp1252]
 """

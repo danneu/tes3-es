@@ -42,6 +42,7 @@ Older rows (every run before A200) are in docs/run-log-archive.md; nothing there
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A247 | Release install method (owner 2026-10-20): the release folder no longer ships an `openmw.cfg` for a `config=` line, because OpenMW makes the last config directory the user one (references/openmw f4bec414, components/files/configurationmanager.cpp#ConfigurationManager::getUserConfigPath), so settings.cfg, keybindings, launcher state, Lua storage and logs would land in the folder and be lost on upgrade. `just release` now ships `pegar-en-openmw.cfg` (a marked block: data= with a placeholder path, the three content= lines, the fallback= lines) and `LEEME.txt` from the new `dist/LEEME.txt` (install, language option, upgrade, uninstall). A repeated fallback= key takes the last value (components/fallback/validate.cpp#Fallback::validate), so pasting at the end overrides the English. README Layout and Players, the justfile comments, the dupes.py and fallback.py comments and the locale note under Open owner calls updated. The development setup uses data= lines only and needs no change. Draft entry scratch/20261020-release/entries/tooling-install.md. | 0 | 0 | 0 | 0 | this commit |
 | A245 | sEffectLock keeps "Cerradura" (owner 2026-10-20, left open by DECISIONS 359): the effect is plainly about locks (its magnitude is the lock level, sLockLevel "Nivel de cerradura"), and object nouns already name effects ("Escudo"). No text changed. New term lock.effect so it is not reopened, rejecting "Cierre" (reads as closing, and as the Mexican zipper) and "Cerrojo" (provenance partial; matches only "Lock Level", since a bare "Lock" would catch the kept name "Perg. rompecerrojos de Ekash" and the Num/Scroll Lock keys); `just term-index`. | 0 | 0 | 0 | 0 | this commit |
 | A246 | Dispel description "No afecta a habilidades, enfermedad" now "No afecta a rasgos, enfermedades": the English "abilities" there is the Ability spell type, which sTypeAbility now calls "Rasgos" (A242). | 1 | 1 | 0 | 0 | this commit |
 | A244 | The "Ha!" Attack twins (left open by DECISIONS 359): laughter is "ja" (194(2)), so the four that still said "¡Ha!", 1100350952746527226, 53783046152005794, 2056722926397718930 and 25898138414280219, now say "¡Ja!" like their eight siblings. By script with an expected-before check and the clip gate (no Spanish clip). The High Elf "Hah!" 28931117591670927209 keeps "¡Hah!" (owner). | 4 | 4 | 0 | 0 | this commit |
@@ -266,10 +267,11 @@ row can stop excusing a hit and still be earning its place:
 
 Noted, not a call: nothing in the release sets `preferred locales`, so a
 player installing it picks "español" once from the Language dropdown, which
-now lists it. A `settings.cfg` in `release/tes3-es/` would preset it, but that
-directory is last in the config chain, which makes it OpenMW's *user* settings
-file -- it would be rewritten on exit and would collide with a player's own
-settings. Worth raising only if the dropdown proves too obscure.
+now lists it (LEEME.txt says where). The release folder is a plain data
+directory, not a config directory, so a `settings.cfg` in it would not be
+read; presetting the locale would mean one more line for the player to paste
+into their own settings.cfg. Worth raising only if the dropdown proves too
+obscure.
 
 ## Conventions worth remembering
 

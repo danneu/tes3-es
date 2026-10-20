@@ -91,7 +91,7 @@ from atomic import atomic_text  # noqa: E402
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEF_EN = [os.path.join(HERE, "tmp", "en", f"{name}.json")
           for name in align.MASTERS]
-# Load order, as release/openmw.cfg lists them.
+# Load order, as the release's pegar-en-openmw.cfg lists them.
 DEF_ES = [os.path.join(HERE, "src", name) for name in (
     "Espanol - Morrowind", "Espanol - Tribunal", "Espanol - Bloodmoon")]
 DEF_REGISTRY = os.path.join(HERE, "topics.tsv")
