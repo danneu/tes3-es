@@ -90,6 +90,10 @@ is free-form text for people, not something the scripts read. Notes live only in
     just bsa         # tracked Bookart/, Sound/, Textures/ -> out/tes3-es.bsa
     just release     # release/tes3-es/ and release/tes3-es-<version>.zip for players
 
+`nix develop` needs flakes enabled: add
+`experimental-features = nix-command flakes` to `nix.conf` (or pass
+`--extra-experimental-features 'nix-command flakes'`).
+
 The release version lives in the root file `VERSION`. Bump it before
 `just release`; the recipe stamps it into the folder's `LEEME.txt`, its
 `pegar-en-openmw.cfg` comment and the zip name.
@@ -453,6 +457,13 @@ and lose them on the next upgrade. To upgrade, a player replaces the
 folder; their settings live elsewhere. If the new `pegar-en-openmw.cfg`
 differs, they replace the pasted block too.
 
+The release ships loose files, not `out/tes3-es.bsa`. That is the release
+format for OpenMW: it registers every BSA first and every data directory
+after, so any loose file in a data directory overrides the same path in
+any BSA (`components/vfs/registerarchives.cpp#VFS::registerArchives`), and
+a loose folder needs no `fallback-archive=` line. `just bsa` still builds
+the archive for the custom engine of TOOLING 210.
+
 ### Development
 
 openmw.cfg points at this repo directly, after the game's own data directory:
@@ -500,3 +511,8 @@ output is a fixed point. The changes are cosmetic to the game engine:
 - the cell reference counter NAM0 is recomputed
 - a record carrying a DELE subrecord also gets the Deleted header flag
 - already-deleted dialogue entries gain an empty DATA block
+- cell references are written in tes3conv's own order, so they may come
+  back reordered
+- the header's `num_objects` is recomputed from the records written
+- `scripts/split.py split` of a built plugin need not number its `NN_`
+  files as `src/` does; compare records, not filenames
