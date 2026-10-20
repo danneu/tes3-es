@@ -42,6 +42,7 @@ Older rows (every run before A200) are in docs/run-log-archive.md; nothing there
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A219 | Drift phase 2, commit 7 (first half): the stub gate, plan 4.2. scripts/check_cell_stubs.py (`just cell-stubs`): for every interior a plugin DELETEs, the union of the plugins' deleted RefNums (owner file through each file's own masters list, refr_index) covers every live vanilla RefNum (missing) and names no reference vanilla lacks or holds as another object (orphan); `--json` {"missing": N, "orphan": M}. In checks.py after esm-reverts, structural (runs when an NN_Cell file or 00_Header.json is staged), no ratchet row. 0/0 now; 5674 missing on the tree before A212. tests/test_check_cell_stubs.py (8) and 3 tests in tests/test_checks.py; 575 tests. The extended esm-reverts check (plan 4.1) is written and tested in scratch/20261019-eval/drift/phase2/ (check_drift.py, test_check_esm_reverts.py, esm-drift-keep.tsv) but not landed: it reports 5 findings (with the compasión row, 4) that wait on the owner. Draft entry scratch/20261019-eval/drift/entries/tooling-cell-stubs-gate.md. | 0 | 0 | 0 | 0 | this commit |
 | A218 | Drift phase 2, commit 6, owner call F1 (DECISIONS 348 Rejected(1)): Script logic equals the masters, through scratch/20261019-eval/drift/phase2/scriptfix.py (line merge on logic; our literals kept; variable counts and list from the master; bytecode untouched, 200(4)). 10 scripts, as the plan counted: PfP_umbraScript and BAR_packrat_scr removed (unreferenced since A213); sealedTreasuryOrders, yellowBookScript, AzuraEnd (EnableTeleporting; the teleport_enabler is back since A212), bloodmoonScript, dbFixScript, plant2Script, MirisaTeleport and dariusScript (LtM_MaduraQuest) as vanilla. No literal changed. | 10 | 10 | 0 | 0 | this commit |
 | A217 | Drift phase 2, commit 5c, owner call F2 (DECISIONS 348 Rejected(1)): the foreign quest content goes. Darius's 'Órdenes' 26152322701389323290 no longer sets LtM_MaduraQuest and checks MaduraRescued == 0 again; 'Órdenes' 1557214595312296170 and Greeting 5 2552425192600632346 no longer require it; Kaye's IC16_Haunting greeting 26309109213216639 no longer gives 200 gold. Filters and scripts equal Morrowind.esm; the only literal dropped is the id gold_001. dariusScript still declares the variable until the next commit. | 4 | 4 | 0 | 0 | this commit |
 | A216 | Drift phase 2, commit 5b: dialogue order equals the masters' (DECISIONS 348(3)). scratch/20261019-eval/drift/phase2/orderfix.py gives each live info in the 49 flagged topics the prev_id of its nearest English predecessor (same id or refit partner; Female copies never count, and a prev_id naming a Female copy of the wanted info counts as right); ordermin.py then put back every change the order did not need. 107 prev_id changes (Morrowind 59, Tribunal 43, Bloodmoon 5); no reset, no next_id touched. The longest-run test of order.py flags the infos outside the longest English-ordered run, which is not always the wrong record: in 'anillo del brujo' the flagged Morrowind infos were right and the Tribunal plugin's first re-created info, with an empty prev_id, had jumped above them. So 53 of the changes are on flagged infos and 54 on others. order.py: 133 rows -> 2; every Female copy still follows its original. The 2 left are 'botas del apóstol': the Tribunal plugin (2453316687458629356, 9517257952310121711) and the Bloodmoon plugin (931617458253864008, 484428438144599013) re-created the same two Bloodmoon.esm infos under different ids, so both copies are live in a full install where English has one; no order edit fixes that. Effects restored include Volmyni Dral's confession, Nerile Andaren's "healer of Mournhold", Carnius Magius's own Fort Frostmoth line, Karrod's combat barks and the TR08 Hlaalu greetings. No text changed. | 107 | 107 | 0 | 0 | this commit |
@@ -145,6 +146,23 @@ the editor calls below. Still open:
 - Voice clips: `just voice-stale` lists 7 clips (the 6 from earlier
   passes and n/m/Hlo_NM019.mp3 since A202), to regenerate together when
   the owner next runs voice.
+- Drift phase 2 (A211-A219), what blocks the extended esm-reverts check
+  (written and tested in scratch/20261019-eval/drift/phase2/check_drift.py;
+  `--json` reports 5, or 4 with the drafted compasión keep row):
+  1. 'Tumbas de Skaalara' (DECISIONS 185(3)): an upstream Spanish-only
+     topic with one Korst Wind-Eye info (1287921638283156835). It has no
+     English counterpart and fits none of 348(3)'s exceptions, and removing
+     it removes Spanish text.
+  2. 'botas del apóstol': the Tribunal plugin (2453316687458629356,
+     9517257952310121711) and the Bloodmoon plugin (931617458253864008,
+     484428438144599013) re-created the same two Bloodmoon.esm infos under
+     different ids, so a full install has both copies.
+  3. 'falso encarnado' 98417052332465 writes TT_FalseIncarnate 55, which
+     exists ("I showed Elvil Vidron the Moon-and-Star ring"); Morrowind.esm
+     writes TT_Compassion 55, which does not. Recommended: keep, as
+     'compasión' (draft scratch/20261019-eval/drift/entries/decisions-journal-slips.md).
+  4. The ten journal flags that 202/208 kept are read as 348(3)'s
+     "journal flags" and left alone.
 
 Editor calls made while the owner was away (to 2026-10-16), open to veto
 (each reversible with a new entry):

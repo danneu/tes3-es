@@ -254,6 +254,15 @@ esm-reverts: align
 _esm-reverts *args:
     python3 scripts/check_esm_reverts.py "$@"
 
+# Every DELETED interior deletes each vanilla reference of its cell, matched
+# by RefNum (DECISIONS 203); must report 0 missing, 0 orphan. Needs tmp/en.
+cell-stubs: align
+    just _cell-stubs
+
+[positional-arguments]
+_cell-stubs *args:
+    python3 scripts/check_cell_stubs.py "$@"
+
 # Exceptions: dupes-keep.tsv. A Spanish line the English still says beside it,
 # and a renamed topic whose English original is still live; replays the load
 # order as OpenMW does. Must report 0 line, 0 topic, 0 stale (TOOLING 179)

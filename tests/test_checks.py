@@ -250,6 +250,25 @@ class ChecksTests(unittest.TestCase):
         empty: checks.BlobReader = lambda side, name: b'{}'
         self.assertTrue(checks.affects_structure('esm-reverts', [path], empty))
 
+    def test_cell_stubs_runs_for_staged_cell_file(self) -> None:
+        empty: checks.BlobReader = lambda side, name: b'[]'
+        for path in ('src/core/30_Cell/0001_Hall.json', 'src/core/00_Header.json'):
+            self.assertTrue(checks.affects_structure('cell-stubs', [path], empty), path)
+        for path in ('src/core/13_MiscItem.json', 'src/core/31_Dialogue/0001_topic.json'):
+            self.assertFalse(checks.affects_structure('cell-stubs', [path], empty), path)
+
+    def test_cell_stubs_metric_parses_json_receipt(self) -> None:
+        self.assertEqual(checks.metrics('cell-stubs', '{"missing": 0, "orphan": 0}', ''),
+                         ({'missing': 0, 'orphan': 0}, True))
+        self.assertEqual(checks.metrics('cell-stubs', '{"missing": 3, "orphan": 0}', ''),
+                         ({'missing': 3, 'orphan': 0}, False))
+        self.assertEqual(checks.metrics('cell-stubs', '{"missing": 0, "orphan": 1}', ''),
+                         ({'missing': 0, 'orphan': 1}, False))
+
+    def test_cell_stubs_is_a_structural_gate(self) -> None:
+        self.assertIn('cell-stubs', checks.STRUCTURAL_CHECKS)
+        self.assertEqual(checks.COMMANDS['cell-stubs'], ['just', '_cell-stubs', '--json'])
+
     def test_dialogue_prose_does_not_run_structural_checks(self) -> None:
         path = 'src/core/31_Dialogue/0001_topic.json'
         before = json.dumps([{'type': 'Dialogue', 'id': 'topic'},

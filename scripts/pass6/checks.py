@@ -67,6 +67,9 @@ COMMANDS: dict[str, list[str]] = {
     'topics': ['just', '_topics'],
     'coverage': ['just', '_coverage'],
     'esm-reverts': ['just', '_esm-reverts', '--json'],
+    # Every DELETED interior deletes each vanilla reference of its cell, by
+    # RefNum (DECISIONS 203); a gate, no ratchet row.
+    'cell-stubs': ['just', '_cell-stubs', '--json'],
     'dupes': ['just', '_dupes'],
     # One speaker saying one English line two ways (scripts/twin_drift.py);
     # ratcheted in ratchet.tsv at 0, deliberate groups in twins-keep.tsv.
@@ -75,12 +78,14 @@ COMMANDS: dict[str, list[str]] = {
               'src/Espanol - Bloodmoon'],
 }
 
-STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts',
+STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts', 'cell-stubs',
                                        'linkmap', 'linkmap-learnable')
 LINKMAP_CHECKS: tuple[str, ...] = ('linkmap', 'linkmap-learnable')
 DIALOGUE_PATH = re.compile(r'^src/[^/]+/\d+_Dialogue/.*\.json$')
 SCRIPT_PATH = re.compile(r'^src/[^/]+/\d+_Script\.json$')
 SRC_TYPE_PATH = re.compile(r'^src/[^/]+/\d+_[^/]+\.json$')
+CELL_PATH = re.compile(r'^src/[^/]+/\d+_Cell/.*\.json$')
+HEADER_PATH = re.compile(r'^src/[^/]+/00_Header\.json$')
 SOURCE_KEYS: tuple[str, ...] = ('version', 'id', 'parent', 'en', 'es')
 
 
@@ -154,6 +159,8 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bo
             return True
         if check == 'esm-reverts' and SRC_TYPE_PATH.match(path) \
                 and not DIALOGUE_PATH.match(path):
+            return True
+        if check == 'cell-stubs' and (CELL_PATH.match(path) or HEADER_PATH.match(path)):
             return True
         if path.startswith('terms/') and path.endswith('/collection.json'):
             before = source_shape(read_blob('head', path))
@@ -342,6 +349,12 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if not isinstance(reverts, int):
             raise ValueError('invalid esm-reverts count')
         return {'reverts': reverts}, reverts == 0
+    if name == 'cell-stubs':
+        report = json.loads(stdout)
+        counts = {key: report[key] for key in ('missing', 'orphan')}
+        if not all(isinstance(value, int) for value in counts.values()):
+            raise ValueError('invalid cell-stubs counts')
+        return counts, not any(counts.values())
     if name in ('align', 'build'):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.
     patterns = {
