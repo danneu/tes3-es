@@ -170,15 +170,16 @@ earlier owner call go to the owner.
   "señora"/"hermana" where the English says "sir"/"brother" to either sex.
   Research: `docs/evidence/243/20260923-t58-gender-research.md`. Design:
   `docs/plans/20261015-player-sex-split-design.md`.
-  - Step 0, the female-form smoke test, only the owner can run in game:
-    follow `docs/evidence/243/20261016-smoke/STEPS.md`. A throwaway test
-    plugin gives Ra'Virr in Balmora one greeting for a female player. Its
-    three links show whether OpenMW reads `Morrowind (es).top`, maps
-    `@forastera#` to the topic `forastero`, and handles an accented row.
-    Nothing in `layers/core/plugins/` or the build changes. The smoke
-    files predate TOOLING 370: copy its `Espanol - Morrowind.top` as
-    `Morrowind (es).top` and use the new names on the `content=` lines.
-  - After it, the design's four questions, each with a recommendation:
+  - Step 0, the female-form smoke test, passed on 2026-10-20 (owner, OpenMW
+    on macOS, a female Khajiit, the kit in
+    `docs/evidence/243/20261016-smoke/` with its `.top` copied as
+    `Morrowind (es).top`). Ra'Virr's greeting showed no `@` or `#`;
+    `forastera` and `pequeña sugerencia` were links and `forasterx` plain
+    text; clicking `forastera` opened `forastero`; `forastero` and
+    `pequeño consejo` joined his topic list. So OpenMW reads a `.top`
+    named after a plugin with spaces and parentheses, maps a form to its
+    topic, keeps an accented row intact, and teaches the topic.
+  - Next, the design's four questions, each with a recommendation:
     1. Lost links: `@word#` with a `.top` file (recommended) or a silent
        AddTopic. The first supersedes 243(2) with a new entry.
     2. Scope: split the Voice lines too (recommended) or leave their 562
@@ -280,6 +281,14 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
+- **"¿" and "¡" do not show in game** (found in the smoke test, 2026-10-20;
+  no entry yet). The greeting showed "Quieres una pequeña sugerencia?".
+  The game's bitmap fonts have no glyph for "¿", "¡" or "Ñ", and OpenMW
+  draws nothing for them; it also drops the accent from capital "Á", "Í",
+  "Ó" and "Ú" (`components/fontloader/fontloader.cpp#FontLoader::loadBitmapFont`).
+  The plugins hold about 11,000 "¿", 5,100 "¡" and 20 "Ñ". Research the
+  ways out (a font the layer ships, OpenMW's TrueType support, what the
+  official Spanish release did) before asking the owner.
 - **The PfP pilot layer plan** (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;
