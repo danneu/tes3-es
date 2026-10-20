@@ -5886,3 +5886,51 @@ brujas"), sWitchhunter, and the dialogue lines 27418283354703857 and
 its own). sWitchhunter has no data/l10n copy. None of the lines is voiced.
 terms/core/collection.json gains witchhunter.class. Its decision_refs cite this entry. Commit c55ca5c8,
 STATUS A238.
+
+## 364. Follow-ups to the targeted review: buscar un sanador, clase de armadura, DetectAnimal, one twin (2026-10-20)
+
+Context: entry 359 left some items open, and the English settles four of
+them.
+- In the voice review, the "find a healer" lines split. Where the writers
+  rewrote the sentence (Argonian, Khajiit, Redguard and Dark Elf
+  greetings), they chose "buscar". Their Orc and Breton verifiers kept the
+  calque "Deberías encontrar un sanador". So identical English read two
+  ways even within one race: Breton 342413152212409201 said "buscar", and
+  4476259601365829465 said "encontrar".
+- The shield descriptions said "puntos de armadura" for "Armor Rating",
+  which sArmorRating renders "Clase de armadura".
+- DetectAnimal had dropped the English clause that lists what counts.
+- Greeting 9 282526135538415897 said "Ah... eres tú. ¿Te ayudo en algo?",
+  where its four Hello twins say "Oh... eres tú. ¿Puedo ayudarte?".
+
+Decision: (1) "Find a healer" is "buscar un sanador" in every line. This
+is settled per sentence, not by copying the verified files line by line,
+and it overrides 15 verified keeps: 112412351821125110,
+2207517519112845481, 5642167481976028211, 2678024696101274678,
+10813100682656728900, 142281836626533556, 1667978492228615500,
+169831073331280678, 23076263212403013430, 19736202825734272,
+21283201721506616014, 281612457733514864, 1160120209287024916,
+1944127328613410493 and 658320893317438137. "Find healing" follows the
+verified wording for the same English: "Deberías buscar a alguien que te
+cure", or "Deberías curarte" for the Redguard line. The Nord "Get to a
+healer" is "Ve con un sanador".
+(2) One English term gets one Spanish term. "Armor Rating" is "clase de
+armadura" in the four shield descriptions, as in sArmorRating, and lower
+case mid-sentence like the other stats in those descriptions.
+(3) DetectAnimal carries the English list again, in the list words of the
+Calm, Frenzy, Demoralize and Rally descriptions ("humanoides, no-muertos,
+daedra ... artefactos"), and "cualquier entidad" for "any entity".
+(4) A twin with the same English matches its siblings whole, not just in
+the word the review flagged.
+
+Rejected: copying the verified voice chunks as they stand. That would
+keep the calque the review meant to remove, in exactly the races whose
+verifiers missed it. Also rejected: changing only "Ah" in the Greeting
+twin, which would leave its second sentence split from the siblings.
+
+Consequences: commits 8c21f001 (5 MagicEffect descriptions, STATUS A239)
+and 3583cd3c (29 lines: 1 Greeting, 28 Hello; STATUS A240). All went
+through a script with an expected-before check and the clip gate. None has
+a Spanish clip. DetectAnimal says "todos los tipos de monstruos" for "all
+classes of monsters", because "clase" is the game's word for a
+character Class (commit 1a7744e1, STATUS A241).
