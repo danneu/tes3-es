@@ -73,6 +73,7 @@ PARTS: dict[str, Part] = {
     'cell-parity-keep': Part('keep/cell-parity-keep.tsv'),
     'esm-drift-keep': Part('keep/esm-drift-keep.tsv'),
     'twins-keep': Part('keep/twins-keep.tsv'),
+    'typography-keep': Part('keep/typography-keep.tsv'),
     'ratchet': Part('keep/ratchet.tsv'),
     'variety-keep': Part('keep/variety-keep.txt'),
     'spell-nofix': Part('keep/spell-nofix.txt'),

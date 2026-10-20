@@ -1,0 +1,139 @@
+"""The typography check: marks, spaces, invisible characters, quotes, dashes,
+"Magicka" and the Dunmer honorifics, with the cases the 2026-10-20 sweep
+fixed as fixtures."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from fixture_layers import Declared, build, write
+from tools import layout
+from tools.checks import typography
+from tools.checks.typography import Text, marks, problems_of
+
+
+def rules(es: str, en: str | None = None) -> list[str]:
+    return [p.rule for p in problems_of(Text('Book:b', 'text', es, en))]
+
+
+class MarksTest(unittest.TestCase):
+    def test_the_fixed_lines_pass(self) -> None:
+        for line in ('¿Y quién eres tú? Hice algo terrible. ¿Puedes...? ¡Cuidado! ¡Detrás de ti!',
+                     '¿Por qué estás...? Espera. ¡¿Eso es un ejemplar de "Secretos"?!',
+                     '*Hipo*... ¿Qué fue eso? ¿Quién...? *hipo* ¿Quién anda ahí?',
+                     '¡¡¡¡¡¡AAAAAAAUUUUUUGGGGHHHHHH!!!!!',
+                     'Buen tiempo, ¿verdad?'):
+            self.assertEqual(marks(line), [], line)
+
+    def test_the_old_lines_fail(self) -> None:
+        self.assertEqual([w for w, _ in marks('Hice algo terrible. ¿Puedes... ¡Cuidado! ¡Detrás de ti!')],
+                         ['¿ not closed'])
+        self.assertEqual([w for w, _ in marks('¿Por qué estás... Espera. ¡¿Eso es?!')],
+                         ['¿ not closed'])
+        self.assertEqual([w for w, _ in marks('¿Quién... *hipo* ¿Quién anda ahí?')],
+                         ['¿ not closed'])
+        self.assertEqual([w for w, _ in marks('AAAAAAARRRRRRGGGG!!!!!!')], ['! not opened'])
+
+    def test_a_line_break_does_not_end_a_sentence_but_a_blank_line_does(self) -> None:
+        verse = '¿Cuánto tiempo, bajo nubes rojas,<BR>\r\nDeben arder las hogueras?<BR>\r\n<BR>\r\n'
+        self.assertEqual(marks(verse), [])
+        self.assertEqual([w for w, _ in marks('¿Cuánto tiempo<BR>\r\n<BR>\r\nDeben arder?')],
+                         ['¿ not closed', '? not opened'])
+
+    def test_a_format_placeholder_is_no_sentence_end(self) -> None:
+        self.assertEqual(marks('¿Te gustaría donar %.0f y recibir una bendición?'), [])
+
+
+class SpacesTest(unittest.TestCase):
+    def test_a_double_space_the_english_lacks(self) -> None:
+        self.assertEqual(rules('Esta palanca no  puede ser usada.',
+                               'This lever cannot be used.'), ['spaces'])
+
+    def test_sentence_spacing_copied_from_the_english_passes(self) -> None:
+        self.assertEqual(rules('Fin.  Otra frase.  Y otra.', 'End.  Another.'), [])
+
+    def test_a_double_space_after_a_word_needs_one_in_the_english(self) -> None:
+        self.assertEqual(rules('Fin.  Una no  frase.', 'End.  Another.'), ['spaces'])
+        self.assertEqual(rules('Una no  frase.', None), ['spaces'])
+        self.assertEqual(rules('Fin.  Otra.', None), [])
+
+    def test_invisible_characters(self) -> None:
+        self.assertEqual(rules('Sym­machus'), ['invisible'])
+        self.assertEqual(rules('armero: —¿Y de quién era?'), ['invisible'])
+
+
+class MarkupTest(unittest.TestCase):
+    def test_curly_and_angle_quotes(self) -> None:
+        self.assertEqual(rules('dijo fue “castillo” y «Xen».'), ['quotes'] * 4)
+        self.assertEqual(rules("dijo fue 'castillo' y \"Xen\"."), [])
+
+    def test_double_hyphen_but_not_a_separator(self) -> None:
+        self.assertEqual(rules('que desperdiciaste -- es un pecado.'), ['dashes'])
+        self.assertEqual(rules('corazón.\r\n----------\r\nEn un tiempo'), [])
+
+    def test_magicka_mid_sentence(self) -> None:
+        self.assertEqual(rules('impide al objetivo regenerar Magicka al dormir.'), ['magicka'])
+        self.assertEqual(rules('Magicka al dormir. ¿Magicka? "Magicka"'), [])
+        self.assertEqual(rules('regenerar magicka al dormir.'), [])
+
+    def test_honorifics(self) -> None:
+        self.assertEqual(rules('¿Qué pasa, Muthsera?'), ['honorific'])
+        self.assertEqual(rules('que el Muthsera Rovone Arvel ha vendido'), ['honorific'])
+        self.assertEqual(rules('Sí, Serjo. Disculpe, Kena.'), ['honorific', 'honorific'])
+        self.assertEqual(rules('habla con Serjo Avon Oran, y con Kena Gafrisi.'), [])
+        self.assertEqual(rules('Muthsera Velanda firma. ¿Serjo?'), [])
+
+
+class LayerTest(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.tree = build(self.root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+        self.plugin = self.tree.plugin_dirs('core')[0]
+
+    def run_check(self) -> tuple[list[str], list[str]]:
+        with layout.override(self.tree):
+            left, stale, _ = typography.check('core')
+        return [p.line() for p in left], [r.shown() for r in stale]
+
+    def test_script_literals_pair_with_the_english_script(self) -> None:
+        write(self.tree.english('M'), json.dumps([
+            {'type': 'Script', 'id': 's', 'text': 'MessageBox "End.  Next."'}]))
+        write(self.plugin / '01_Script.json', json.dumps([
+            {'type': 'Script', 'id': 's', 'text': 'MessageBox "Fin.  Luego."\r\n'
+                                                  'MessageBox "AAARGH!!"'}]))
+        left, _ = self.run_check()
+        self.assertEqual(left, ["typography: marks Script:s text:script[1]: ! not opened 'AAARGH!!'"])
+
+    def test_aligned_english_explains_book_spacing(self) -> None:
+        write(self.tree.aligned('core'),
+              'type\tid\tfield\ten\tes\n' 'Book\tb\ttext\tEnd.  Next.\tFin.  Luego.\n'
+              'Book\tc\ttext\tEnd. Next.\tFin.  Luego.\n')
+        write(self.plugin / '01_Book.json', json.dumps([
+            {'type': 'Book', 'id': 'b', 'name': 'B', 'text': 'Fin.  Luego.'},
+            {'type': 'Book', 'id': 'c', 'name': 'C', 'text': 'Fin.  Luego.'}]))
+        left, _ = self.run_check()
+        self.assertEqual(left, ["typography: spaces Book:c text: 'Fin.  Luego.'"])
+
+    def test_l10n_values_are_read_strictly(self) -> None:
+        write(self.tree.place('core', 'l10n') / 'OMWEngine' / 'es.yaml',
+              'Confirm: "Esto cambiará.  ¿Quieres continuar?"\n# x:  "a  b"\n')
+        left, _ = self.run_check()
+        self.assertEqual(len(left), 1)
+        self.assertIn('spaces l10n:OMWEngine/Confirm value', left[0])
+
+    def test_a_keep_row_excuses_its_rule_and_a_stale_row_is_reported(self) -> None:
+        write(self.plugin / '01_Book.json', json.dumps([
+            {'type': 'Book', 'id': 'b', 'name': 'B', 'text': '“Sí”, dijo.'}]))
+        write(self.tree.place('core', 'typography-keep'),
+              '# rule\trecord\tnote\nquotes\tBook:b\tpending\nmarks\tBook:b\tnothing\n')
+        left, stale = self.run_check()
+        self.assertEqual(left, [])
+        self.assertEqual(stale, ['marks Book:b'])
+
+
+if __name__ == '__main__':
+    unittest.main()

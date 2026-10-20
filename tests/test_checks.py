@@ -318,6 +318,15 @@ class ChecksTests(unittest.TestCase):
         failing = "glyphs: x.json Book b U+00AA 'ª'\nglyphs: 1 problems\n"
         self.assertEqual(checks.metrics('glyphs', failing, ''), ({'problems': 1}, False))
 
+    def test_typography_is_a_gate_in_the_check_set(self) -> None:
+        self.assertEqual(checks.commands_for('core')['typography'],
+                         ['python3', '-m', 'tools.checks.typography', '--layer', 'core'])
+        self.assertEqual(checks.metrics('typography', 'typography: 0 problems, 0 stale (3 kept)\n', ''),
+                         ({'problems': 0, 'stale': 0}, True))
+        failing = 'typography: stale x.tsv:5 marks Book:b pending\ntypography: 0 problems, 1 stale (3 kept)\n'
+        self.assertEqual(checks.metrics('typography', failing, ''),
+                         ({'problems': 0, 'stale': 1}, False))
+
     def test_digest_inputs_are_in_the_receipt_basis(self) -> None:
         digest = self.tree.doc('digest')
         write(digest, '- (D1)\n')

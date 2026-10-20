@@ -62,6 +62,11 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # Every character the default font draws is in the shipped font's
         # cmap and .omwfont Codes (tools/checks/glyphs.py, TOOLING 374).
         'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],
+        # Inverted marks, double spaces, invisible characters, curly quotes,
+        # "--", mid-sentence "Magicka" and capitalized honorifics
+        # (tools/checks/typography.py); exceptions in the layer's
+        # typography-keep file. Reads the aligned table `align` wrote.
+        'typography': ['python3', '-m', 'tools.checks.typography', '--layer', layer],
         # The declared hyperlink manifest (docs: docs/links.md, TOOLING
         # 301): every link of every spoken line declared, and every topic the
         # English makes learnable still learnable in Spanish. It is the link
@@ -361,11 +366,11 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('cell-refs summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
-    if name == 'cell-parity':
-        found = re.search(r'^cell-parity: (\d+) problems, (\d+) stale \(\d+ kept\)$',
+    if name in ('cell-parity', 'typography'):
+        found = re.search(rf'^{name}: (\d+) problems, (\d+) stale \(\d+ kept\)$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
-            raise ValueError('cell-parity summary line not found')
+            raise ValueError(f'{name} summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
     if name == 'topics':

@@ -1,0 +1,319 @@
+"""Typography gates over the Spanish text a player reads.
+
+Reads what `tools/checks/spell.py#record_texts` reads (every translatable
+field, cell names, topic ids, the player-visible script literals) from the
+layer's own plugin and ini JSON, plus every value of the layer's l10n files.
+Translator notes (keys starting with "_") are never read. One line per
+problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
+`typography: N problems, K stale (J kept)`. The rules:
+
+  marks      every "?" and "!" closes a "¿" or "¡" opened in the same
+             sentence, and every opener is closed before the sentence ends
+             (DECISIONS 49, 74, 194). A run of one mark counts once
+             ("¡¡¡AAAH!!!"); "..." does not end a sentence, so an
+             interrupted question still needs its "?" ("¿Puedes...?").
+  spaces     a run of two or more spaces between two words where the
+             English of the same field has none (books copy the English
+             sentence spacing), and any run after a letter or digit where
+             the English has none there either; text with no English pairs
+             against nothing, so any inner double space counts.
+  invisible  a soft hyphen, a no-break space or a zero-width character
+             (DECISIONS 217 forbids U+00A0 in numbers; elsewhere it is a
+             paste accident).
+  quotes     curly or angle quotes; quotes are straight, single inside a
+             script literal (DECISIONS 144, 292, 333; DIGEST "Typography").
+  dashes     "--": the raya is "—" (DECISIONS 49, 313) and an unpaired
+             English " -- " break is "..." (owner, 2026-10-20). A run of
+             three or more hyphens (a separator) is not "--".
+  magicka    "Magicka" with a capital where no sentence starts
+             (DECISIONS 164).
+  honorific  "Muthsera" with a capital where no sentence starts, and
+             "Serjo" or "Kena" with a capital where no sentence starts and
+             no name follows (DECISIONS 299, 303: lower case as vocatives;
+             "Serjo" before a name keeps the capital).
+
+The English pairing comes from the layer's aligned table (`just align`) and,
+for script literals, from the English masters' scripts by literal index.
+Deliberate cases (drunk speech, the Esperanto book, developer notes) are
+rows of the layer's `typography-keep` file (rule, record, note); a row that
+excuses nothing is stale and fails, as in every keep file (TOOLING 181).
+
+Usage: python3 -m tools.checks.typography [--layer ID]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from collections.abc import Iterator
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from tools.checks import spell
+from tools.layout import tree
+from tools.tree import keeps
+
+KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
+RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
+                          'magicka', 'honorific')
+
+
+@dataclass(frozen=True)
+class Text:
+    """One string a player reads, with the English of the same field if known."""
+    record: str         # Type:id
+    field: str
+    es: str
+    en: str | None
+
+
+@dataclass(frozen=True)
+class Problem:
+    rule: str
+    record: str
+    field: str
+    snippet: str
+
+    def line(self) -> str:
+        return f'typography: {self.rule} {self.record} {self.field}: {self.snippet}'
+
+
+# --- the rules ---------------------------------------------------------------
+
+# A line-break tag with the line break that usually follows it, then any
+# other line break, real or escaped as tes3conv writes script literals.
+LINE_TAG = re.compile(r'<\s*(?:br|p)\b[^>]*>[ \t]*(?:\r?\n|\\r\\n|\\n)?', re.IGNORECASE)
+LINE_BREAK = re.compile(r'\r?\n|\\r\\n|\\n')
+PARAGRAPH = re.compile(r'\n\s*\n')
+TAG = re.compile(r'<[^>]*>')
+# `%.0f` in a script literal and `%PCName` in dialogue: the period of a
+# format is no sentence end.
+PLACEHOLDER = re.compile(r'%[.\d]*\w+')
+RUN = re.compile(r'([¿?¡!])\1+')
+OPENS = {'¿': '?', '¡': '!'}
+CLOSES = {'?': '¿', '!': '¡'}
+
+
+def snippet(text: str, at: int, width: int = 30) -> str:
+    out = text[max(0, at - width):at + width]
+    return out.replace('\r', '').replace('\n', '⏎')
+
+
+def plain(text: str) -> str:
+    """The text as lines: one "\\n" per line break, tags and placeholders gone."""
+    text = LINE_TAG.sub('\n', text)
+    text = LINE_BREAK.sub('\n', text)
+    text = TAG.sub('', text)
+    return PLACEHOLDER.sub('X', text)
+
+
+def marks(text: str) -> list[tuple[str, str]]:
+    """(what, snippet) for each unpaired inverted mark.
+
+    A sentence ends at a period that is not part of an ellipsis and at a
+    blank line; a single line break does not end one (verse, headings).
+    """
+    found: list[tuple[str, str]] = []
+    for paragraph in PARAGRAPH.split(plain(text)):
+        flat = RUN.sub(lambda m: m.group(1) + ' ' * (len(m.group(0)) - 1), paragraph)
+        stack: list[tuple[str, int]] = []
+
+        def close(mark: str, where: int) -> None:
+            found.append((f'{mark} not closed', snippet(paragraph, where)))
+
+        for at, char in enumerate(flat):
+            if char in OPENS:
+                if any(mark == char for mark, _ in stack):
+                    where = next(i for mark, i in reversed(stack) if mark == char)
+                    close(char, where)
+                    stack = [(m, i) for m, i in stack if i != where]
+                stack.append((char, at))
+            elif char in CLOSES:
+                opener = CLOSES[char]
+                if any(mark == opener for mark, _ in stack):
+                    where = next(i for mark, i in reversed(stack) if mark == opener)
+                    stack = [(m, i) for m, i in stack if i != where]
+                else:
+                    found.append((f'{char} not opened', snippet(paragraph, at)))
+            elif char == '.' and '.' not in (flat[at + 1:at + 2], flat[at - 1:at]):
+                for mark, where in stack:
+                    close(mark, where)
+                stack = []
+        for mark, where in stack:
+            close(mark, where)
+    return found
+
+
+INNER_SPACES = re.compile(r'(?<=\S) {2,}(?=\S)')
+WORD_SPACES = re.compile(r'(?<=[^\W_]) {2,}(?=\S)')
+
+
+def spaces(es: str, en: str | None) -> list[int]:
+    """Offsets of double spaces the English does not explain. `en` None
+    means the English is unknown: only a run after a word counts."""
+    if en is not None and not INNER_SPACES.search(en):
+        return [m.start() for m in INNER_SPACES.finditer(es)]
+    if en is None or not WORD_SPACES.search(en):
+        return [m.start() for m in WORD_SPACES.finditer(es)]
+    return []
+
+
+INVISIBLE = re.compile('[­ ​‌‍⁠﻿ ]')
+QUOTES = re.compile('[“”„‟‘‚‛«»‹›]')
+DASHES = re.compile(r'(?<!-)--(?!-)')
+# What may stand before a word that starts a sentence: nothing, a sentence
+# end, an opening mark, quote, raya or bracket, a colon, a tag or a break.
+STARTS = re.compile(r'(?:^|[.?!¿¡:"\'(\[—>*]|\\n|\n)\s*$')
+MAGICKA = re.compile(r'\bMagicka\b')
+HONORIFIC = re.compile(r'\bMuthsera\b|\b(?:Serjo|Kena)\b(?! [A-ZÁÉÍÓÚÑ])')
+
+
+def sentence_start(text: str, at: int) -> bool:
+    return STARTS.search(text[:at]) is not None
+
+
+def mid_sentence(rx: re.Pattern[str], text: str) -> list[int]:
+    return [m.start() for m in rx.finditer(text) if not sentence_start(text, m.start())]
+
+
+def problems_of(text: Text) -> list[Problem]:
+    found: list[Problem] = []
+
+    def add(rule: str, at: int, note: str = '') -> None:
+        found.append(Problem(rule, text.record, text.field,
+                             (note + ' ' if note else '') + repr(snippet(text.es, at))))
+
+    for what, shown in marks(text.es):
+        found.append(Problem('marks', text.record, text.field, f'{what} {shown!r}'))
+    for at in spaces(text.es, text.en):
+        add('spaces', at)
+    for m in INVISIBLE.finditer(text.es):
+        add('invisible', m.start(), f'U+{ord(m.group(0)):04X}')
+    for m in QUOTES.finditer(text.es):
+        add('quotes', m.start(), m.group(0))
+    for m in DASHES.finditer(text.es):
+        add('dashes', m.start())
+    for at in mid_sentence(MAGICKA, text.es):
+        add('magicka', at)
+    for at in mid_sentence(HONORIFIC, text.es):
+        add('honorific', at)
+    return found
+
+
+# --- reading the layer -------------------------------------------------------
+
+def unescape(value: str) -> str:
+    """Undo tools/tree/align.py#esc."""
+    return re.sub(r'\\(.)', lambda m: {'t': '\t', 'r': '\r', 'n': '\n'}.get(m.group(1), m.group(1)),
+                  value)
+
+
+def english_fields(aligned: Path) -> dict[tuple[str, str, str], str]:
+    """(type, id, field) -> English text, from the aligned table."""
+    out: dict[tuple[str, str, str], str] = {}
+    if not aligned.is_file():
+        return out
+    csv.field_size_limit(sys.maxsize)
+    with aligned.open(encoding='utf-8', newline='') as stream:
+        for row in csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE):
+            if row.get('en'):
+                out[(row['type'], row['id'].lower(), row['field'])] = unescape(row['en'])
+    return out
+
+
+def english_literals(masters: list[Path]) -> dict[tuple[str, str], list[str]]:
+    """(type, id) -> the player-visible literals of an English script."""
+    out: dict[tuple[str, str], list[str]] = {}
+    for path in masters:
+        if not path.is_file():
+            continue
+        for rec in json.loads(path.read_text(encoding='utf-8')):
+            kind = rec.get('type')
+            field = 'text' if kind == 'Script' else 'script_text' if kind == 'DialogueInfo' else ''
+            if field and isinstance(rec.get(field), str):
+                out[(kind, str(rec['id']).lower())] = spell.script_literals(rec[field])
+    return out
+
+
+def json_records(path: Path) -> list[dict[str, Any]]:
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return [r for r in (data if isinstance(data, list) else [data]) if isinstance(r, dict)]
+
+
+def texts(layer: str) -> Iterator[Text]:
+    layout = tree()
+    english = english_fields(layout.aligned(layer))
+    literals = english_literals([layout.english(m) for m in layout.masters(layer)])
+    files: list[Path] = []
+    for directory in layout.plugin_dirs(layer):
+        files += sorted(directory.rglob('*.json'))
+    if layout.has(layer, 'ini-source'):
+        files.append(layout.path(layer, 'ini-source'))
+    for path in files:
+        for rec in json_records(path):
+            kind = str(rec.get('type'))
+            record = spell.location(rec)
+            rid = record.split(':', 1)[1].lower()
+            index: dict[str, int] = {}
+            for field, value in spell.record_texts(rec):
+                if not isinstance(value, str):
+                    continue
+                en: str | None
+                if field.endswith(':script'):
+                    number = index[field] = index.get(field, -1) + 1
+                    found = literals.get((kind, rid))
+                    en = found[number] if found is not None and number < len(found) else None
+                    field = f'{field}[{number}]'
+                else:
+                    en = english.get((kind, rid, field))
+                yield Text(record, field, value, en)
+    if layout.has(layer, 'l10n'):
+        root = layout.path(layer, 'l10n')
+        for path in sorted(p for p in root.rglob('*.yaml') if p.is_file()):
+            context = path.parent.name
+            for line in path.read_text(encoding='utf-8').splitlines():
+                found_key = re.match(r'^([A-Za-z0-9_]+):\s*(.*)$', line)
+                if found_key and not line.lstrip().startswith('#'):
+                    value = found_key.group(2).strip()
+                    if len(value) >= 2 and value[0] == value[-1] and value[0] in '"\'':
+                        value = value[1:-1]
+                    # No English at hand, but no UI string spaces its
+                    # sentences twice: pair it with English that has none.
+                    yield Text(f'l10n:{context}/{found_key.group(1)}', 'value', value, '')
+
+
+def check(layer: str) -> tuple[list[Problem], list[keeps.Row], int]:
+    """(problems left, stale keep rows, kept rows)."""
+    layout = tree()
+    kept = keeps.read(str(layout.place(layer, 'typography-keep')), KEEP_COLUMNS,
+                      choices={'rule': RULES})
+    used: set[keeps.Key] = set()
+    left: list[Problem] = []
+    for text in texts(layer):
+        for problem in problems_of(text):
+            key = kept.match((problem.rule, problem.record.lower()))
+            if key is not None:
+                used.add(key)
+            else:
+                left.append(problem)
+    return left, kept.stale(used), len(kept)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    args = parser.parse_args(argv)
+    left, stale, kept = check(tree().layer(args.layer).id)
+    for problem in left:
+        print(problem.line())
+    for row in stale:
+        print(row.stale_line('typography'))
+    print(f'typography: {len(left)} problems, {keeps.summary(len(stale), kept)}')
+    return 0 if not left and not stale else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

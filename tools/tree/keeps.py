@@ -19,6 +19,7 @@ columns and the column a `*` may stand in:
     cell-refs-keep            record, value, note
     cell-parity-keep          kind, value, note
     esm-drift-keep            type, id, field, note       (`*` field)
+    typography-keep           rule, record, note
 
 Each checker names its own columns in its `keeps.read` call, which is the
 authority; other TSV files of the tree (the ratchet, read by

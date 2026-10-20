@@ -295,6 +295,12 @@ font layer="":
 glyphs layer="":
     python3 -m tools.checks.glyphs --layer "{{layer}}"
 
+# Inverted marks, double spaces, invisible characters, curly quotes, "--",
+# mid-sentence "Magicka" and honorifics; must report 0 problems, 0 stale
+# (tools/checks/typography.py, exceptions in the layer's typography-keep file)
+typography layer="": (align layer)
+    python3 -m tools.checks.typography --layer "{{layer}}"
+
 # Remove every layer's scratch outputs and built plugins
 clean:
     #!/usr/bin/env bash
