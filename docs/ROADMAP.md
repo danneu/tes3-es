@@ -100,17 +100,4 @@ Names where 1:1 is flat and a bolder rendering fits the world.
 
 ## Deferred
 
-- [ ] Split lines that gender the player by player sex (DECISIONS 243): a
-      female DialogueInfo with the PcSex filter right before each masculine
-      line, a pair list, and a lint so one half of a pair cannot change
-      without the other. First solve the lost topic link: the feminine word
-      often no longer contains the topic id ("forastera" vs the topic
-      "forastero"). Journals, script MessageBoxes and game settings cannot
-      be split and need another answer. The female version says
-      "señora"/"hermana" where the English says "sir"/"brother" to either
-      sex. Research: `docs/evidence/243/20260923-t58-gender-research.md`.
-      Design: `docs/plans/20261015-player-sex-split-design.md`, waiting on
-      the owner's in-game smoke test (TODO.md "Owner").
-- [ ] After 0.0.1, replace the upstream art in `layers/core/assets/`
-      (`Bookart/` maps, `Textures/` menu and journal buttons) with the
-      project's own (DECISIONS 348(6)).
+Deferred and blocked work lives in STATUS.md#open-owner-calls.
