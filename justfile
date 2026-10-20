@@ -333,7 +333,7 @@ run-checks *args:
     python3 -m tools.checks.runner "$@"
 
 # One pass 6 run around the translate-batches workflow (TOOLING 345):
-# `just run prepare mw-mq 29 42 --brief scratch/b.md --what "dialogue lines"`,
+# `just run prepare mw-mq 29 42 --brief docs/briefs/b.md --what "dialogue lines"`,
 # then `just run finish tmp/runs/mw-mq-29-42.args.json [--apply --decided]`.
 # `prepare` takes --layer.
 [positional-arguments]

@@ -83,12 +83,16 @@ PARTS: dict[str, Part] = {
     'book-sections': Part('tables/book-sections.tsv'),
 }
 
-# The docs a tool reads or writes, relative to the repository root.
+# The docs a tool reads or writes, relative to the repository root, and the
+# folder of the briefs a batch pass runs against (plan/261020-0900/D3).
 DOCS: dict[str, str] = {
-    'decisions': 'DECISIONS.md',
-    'tooling': 'TOOLING.md',
-    'digest': 'DIGEST.md',
-    'guidelines': 'GUIDELINES.md',
+    'decisions': 'docs/DECISIONS.md',
+    'tooling': 'docs/TOOLING.md',
+    'digest': 'docs/DIGEST.md',
+    'guidelines': 'docs/GUIDELINES.md',
+    'briefs': 'docs/briefs',
+    'run-log-archive': 'docs/run-log-archive.md',
+    'evidence': 'docs/evidence',
 }
 
 # Parts no check reads: the assets, the voice records and the player notes

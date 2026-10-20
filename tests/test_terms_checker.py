@@ -49,6 +49,7 @@ class TermsCheckerTest(unittest.TestCase):
             self.sources[layer].mkdir(parents=True)
             decisions = self.tree().doc("decisions")
             if not decisions.exists():
+                decisions.parent.mkdir(parents=True, exist_ok=True)
                 decisions.write_text("# Decisions\n\n## 18. A fixture decision\n",
                                      encoding="utf-8")
         document: Collection = {"version": 1, "terms": terms, "legacy_notes": []}

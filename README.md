@@ -63,9 +63,9 @@ mark counts as done in the progress bar.
                          in Sound/Vo/ and the l10n/ engine UI; used as an
                          OpenMW data dir. Also Morrowind.ini, the translated
                          INI (see OpenMW setup)
-      ini/Morrowind.json the Morrowind.ini text (class quiz, level-up messages)
-                         as `Ini` records; `just build` packs it into
-                         assets/Morrowind.ini
+      ini/               Morrowind.json: the Morrowind.ini text (class quiz,
+                         level-up messages) as `Ini` records; `just build`
+                         packs it into the assets' Morrowind.ini
       terms/             collection.json (versioned JSON terminology), its
                          generated index decisions.md, and legacy/ (frozen
                          migration inputs, not editable terminology)
@@ -74,11 +74,17 @@ mark counts as done in the progress bar.
       keep/              the keep files and word lists (see Keep files)
       tables/            hand-kept tables the tools read
       voice/             voices.json, provenance.json and progress.svg
-      dist/LEEME.txt     the Spanish install notes `just release` ships
+      dist/              LEEME.txt, the Spanish install notes `just release`
+                         ships
     out/<id>/            a layer's built .esp files and BSA (ignored by git)
     tmp/<id>/            a layer's reports and aligned table (ignored by git)
     release/             `just release` output: the player folder (a data
                          directory) and its zip (ignored by git)
+    docs/                the logs (DECISIONS.md, TOOLING.md, DIGEST.md), GUIDELINES.md,
+                         ROADMAP.md, links.md, tables.md, the run-log archive,
+                         briefs/ (the briefs batch passes run against), plans/
+                         and evidence/<entry>/ (the files a log entry or run
+                         row relies on, filed by entry number or run id)
     flake.nix            reproducible shell with tes3conv and archive tooling
     tools/               the tools, one Python package per concern (tree, terms,
                          links, checks, edit, build, runs, voice); run one from
@@ -263,9 +269,9 @@ Every checker that accepts a reviewed finding keeps its exceptions in a file,
 and they all keep one policy (`tools/tree/keeps.py`): `link-keep.tsv` (id, topic,
 note), `coverage-keep.tsv` (side, type, id, field, note) and `dupes-keep.tsv`
 (kind, topic, id, note), plus the `exceptions` arrays inside
-the layer's `terms/collection.json` that `lint` reads and the sense rules beside
+the layer's term collection (`layers/core/terms/collection.json` for core) that `lint` reads and the sense rules beside
 them. Hyperlink exceptions are rows of `layers/core/links.tsv`, which `linkmap
-check` reads and reports stale on its own terms (linkmap/README.md). A file
+check` reads and reports stale on its own terms (docs/links.md). A file
 is a TSV whose comment
 lines start with `#`, one of which names the columns separated by tabs; every
 field is required, the last is the note that says why, and `*` stands for a
@@ -397,7 +403,7 @@ and each English link the Spanish does not carry as `en-accident` or
 `en-drop` with a note. `check` reports unreachable, undeclared,
 new-accident, not-carried, unnoted and stale rows. `learnable` reports
 any English-learnable topic the Spanish game no longer teaches, and any
-AddTopic naming a dead id. `linkmap/README.md` has the format and the
+AddTopic naming a dead id. `docs/links.md` has the format and the
 maintenance rules. It is the one list of link exceptions: the old keep
 files `topic-graph-keep.tsv` and `topic-collisions-ok.tsv`, whose every
 row it carried, were deleted (TOOLING 344).
@@ -426,7 +432,7 @@ whole. `--no-context` leaves it out, and `batch-apply` never reads it.
 
 `.claude/workflows/translate-batches.js` is the reviewed-batch loop the prose
 passes run on: each chunk goes to a Sonnet writer, which rewrites the flagged
-lines against a brief (`scratch/*-brief.md`), reading each item's `context`
+lines against a brief (`docs/briefs/*-brief.md`), reading each item's `context`
 and journals file instead of running `just ctx`, and runs the batch dry-run,
 then
 to an Opus verifier, which corrects clear defects, keeps the writer's version
@@ -435,7 +441,7 @@ dry-run pass. The owner decides the disputes, `batch-apply` writes each
 verified chunk, `spell` and `build` run, and the batch is committed (the cheap
 model writes and the strong one reviews on the pilot's evidence, DECISIONS
 40). Nothing in the workflow writes `layers/core/plugins/`. Run it with `args: {chunks: [...],
-brief: "scratch/20260904-variety-brief.md", what: "dialogue lines"}`.
+brief: "docs/briefs/20260904-variety-brief.md", what: "dialogue lines"}`.
 
 In `tools/runs/`, `make_units.sh` re-extracts a range of plan units (plan
 frozen in `layers/core/tables/prose-plan.tsv`) and dedupes cross-unit twins,

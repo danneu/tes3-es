@@ -12,7 +12,7 @@ The defaults are the layer's own inputs (tools/layout.py), the ones
 plugin directories and the English dumps of its masters; reports go to the
 layer's tmp folder.
 
-The links document (linkmap/README.md) is the design document: the data format, the problem
+The links document (docs/links.md) is the design document: the data format, the problem
 classes and their message formats, the engine model and its limits, and the
 integration plan (done: the batch round trip, TOOLING 325, and the keep
 files' deletion, TOOLING 344). In short:
@@ -71,7 +71,7 @@ COLUMNS = ("kind", "id", "dialogue", "topic", "word", "note")
 ANY = keeps.ANY
 
 HEADER = """\
-# The hyperlink manifest (linkmap/README.md). One row per declared link of a
+# The hyperlink manifest (docs/links.md). One row per declared link of a
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
 #   link         the Spanish links `topic` on purpose; any wording that links
 #                it will do, so `word` is empty

@@ -14,10 +14,11 @@
 A Morrowind English->Spanish translation kept as tes3conv JSON under `layers/core/plugins/`,
 rebuilt with `just build` for OpenMW. Read, in this order, before touching
 anything: `STATUS.md` (the working board: position, run log, queue,
-deferred items), `ROADMAP.md` (the current pass and its done test), `GUIDELINES.md`
-(standing rules; "No calques" and "Variety" first), `DIGEST.md` (the live
-rules of both logs by topic, each line citing its entries), `README.md`
-(tools). Open `DECISIONS.md` and `TOOLING.md` only for the why behind a
+deferred items), `docs/ROADMAP.md` (the current pass and its done test),
+`docs/GUIDELINES.md` (standing rules; "No calques" and "Variety" first),
+`docs/DIGEST.md` (the live rules of both logs by topic, each line citing
+its entries), `README.md` (tools). Open `docs/DECISIONS.md` and
+`docs/TOOLING.md` only for the why behind a
 rule: they are append-only logs (never edit an old entry) sharing one
 numbering sequence, DECISIONS for the translation and TOOLING for the
 scripts.
@@ -57,10 +58,11 @@ are never edited by a script.
   `.claude/workflows/translate-batches.js`: Sonnet writes against a brief,
   Opus verifies and reports disputes, nothing inside it writes `layers/core/plugins/`. Use
   it for any pass that edits many records against a written spec; write
-  the pass's brief in `scratch/` first (`scratch/20260904-variety-brief.md`
+  the pass's brief in `docs/briefs/` first and commit it, since `just run
+  prepare` refuses a brief git does not track (`docs/briefs/20260904-variety-brief.md`
   is the model; its topic-id wording for `protect` predates TOOLING 325, so
   a new brief takes its "Topic links" section from
-  `scratch/20261016-links-brief-paragraph.md` instead). The loop is
+  `docs/briefs/20261016-links-brief-paragraph.md` instead). The loop is
   described in README.md.
 - Before translating or reviewing any record whose context is not obvious,
   run `just ctx <type> <id>`: it prints the English and Spanish, the speaker,

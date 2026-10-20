@@ -3,6 +3,7 @@ from contextlib import redirect_stderr, redirect_stdout
 import io
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 from typing import Any
@@ -57,7 +58,7 @@ class RunLoopTests(unittest.TestCase):
             self.write(chunk, [dict(type='DialogueInfo', id='7', field='text', es='viejo',
                                     meta=dict(scope='core', topic='Tema'))])
         self.args = 'tmp/runs/mw-mq-4-5.args.json'
-        self.write(self.args, dict(chunks=self.chunks, brief='scratch/b.md', what='lines',
+        self.write(self.args, dict(chunks=self.chunks, brief='docs/briefs/b.md', what='lines',
                                    writer='opus', run=dict(name='mw-mq-4-5',
                                                            units=['mw-mq-04', 'mw-mq-05'],
                                                            extracted=['mw-mq-04', 'mw-mq-05'])))
@@ -101,6 +102,13 @@ class RunLoopTests(unittest.TestCase):
 
     # --- prepare ----------------------------------------------------------
 
+    def track(self, rel: str) -> None:
+        """Make the temporary root a repository that tracks `rel`."""
+        (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / rel).write_text('brief\n', encoding='utf-8')
+        subprocess.run(['git', 'init', '-q'], cwd=self.root, check=True)
+        subprocess.run(['git', 'add', '--', rel], cwd=self.root, check=True)
+
     def test_parse_chunks_last_line_and_book_message(self) -> None:
         out = 'dedupe noise\n"tmp/batches/a.000.json","tmp/batches/b.001.json",\n'
         self.assertEqual(rl.parse_chunks(out), ['tmp/batches/a.000.json', 'tmp/batches/b.001.json'])
@@ -113,8 +121,9 @@ class RunLoopTests(unittest.TestCase):
             'unit\tx\nmw-mq-04\t1\nmw-mq-05\t2\nmw-mq-06\t3\n', encoding='utf-8')
         self.runner.units = rl.Proc(0, '"tmp/batches/mw-mq-04.000.json","tmp/batches/mw-mq-04.001.json",'
                                        '"tmp/batches/mw-mq-05.000.json",\n', '')
+        self.track('docs/briefs/b.md')
         with redirect_stdout(io.StringIO()):
-            code = rl.main(['prepare', 'mw-mq', '4', '6', '--brief', 'scratch/b.md',
+            code = rl.main(['prepare', 'mw-mq', '4', '6', '--brief', 'docs/briefs/b.md',
                             '--what', 'lines'], self.runner, self.root)
         self.assertEqual(code, 0)
         self.assertEqual(self.runner.calls,
@@ -127,6 +136,7 @@ class RunLoopTests(unittest.TestCase):
 
     def test_prepare_books_uses_book_script_and_stops_on_failure(self) -> None:
         self.runner.units = rl.Proc(1, '', 'bad\n')
+        self.track('b')
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             code = rl.main(['prepare', 'book', '1', '24', '--brief', 'b', '--what', 'books'],
                            self.runner, self.root)
@@ -134,6 +144,20 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(self.runner.calls,
                          [['sh', 'tools/runs/make_book_units.sh', '1', '24', ROOT_LAYER]])
         self.assertFalse((self.root / 'tmp/runs/book-1-24.args.json').exists())
+
+    def test_prepare_refuses_an_untracked_brief(self) -> None:
+        """plan/261020-0900/I6, PO5: a run's brief is tracked."""
+        self.track('docs/briefs/b.md')
+        (self.root / 'docs/briefs/new.md').write_text('brief\n', encoding='utf-8')
+        for brief in ('docs/briefs/new.md', 'scratch/missing.md'):
+            with self.subTest(brief=brief):
+                err = io.StringIO()
+                with redirect_stdout(io.StringIO()), redirect_stderr(err):
+                    code = rl.main(['prepare', 'mw-mq', '4', '6', '--brief', brief,
+                                    '--what', 'lines'], self.runner, self.root)
+                self.assertEqual(code, 1)
+                self.assertIn('not tracked', err.getvalue())
+        self.assertEqual(self.runner.calls, [])
 
     # --- finish -----------------------------------------------------------
 
@@ -205,7 +229,7 @@ class RunLoopTests(unittest.TestCase):
         self.ready(disputed=1)
         self.runner.dry[self.chunks[1].replace('.json', '.verified.json')] = rl.Proc(0, DRY.format(0, 1), '')
         _, out, _ = self.finish('--run', '53')
-        self.assertIn('| 53 | mw-mq-04 .. mw-mq-05 on scratch/b.md; 2 units, 2 extracted, 1 changed, '
+        self.assertIn('| 53 | mw-mq-04 .. mw-mq-05 on docs/briefs/b.md; 2 units, 2 extracted, 1 changed, '
                       '1 already matching | 2 | 6 | 2 | 2 | this commit |', out)
 
     def test_spell_gets_meta_from_the_chunk(self) -> None:

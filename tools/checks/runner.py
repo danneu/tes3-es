@@ -59,7 +59,7 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'build': ['just', 'build', layer],
         'spell': ['nix', 'develop', '-c', 'just', 'spell', layer],
         'variety': ['just', 'variety', layer],
-        # The declared hyperlink manifest (docs: linkmap/README.md, TOOLING
+        # The declared hyperlink manifest (docs: docs/links.md, TOOLING
         # 301): every link of every spoken line declared, and every topic the
         # English makes learnable still learnable in Spanish. It is the link
         # gate: `topic-graph` is no longer run here (TOOLING 323), because

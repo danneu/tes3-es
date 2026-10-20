@@ -306,7 +306,7 @@ class ChecksTests(unittest.TestCase):
 
     def test_digest_inputs_are_in_the_receipt_basis(self) -> None:
         digest = self.tree.doc('digest')
-        digest.write_text('- (D1)\n')
+        write(digest, '- (D1)\n')
         self.assertIn(self.rel(digest), checks.basis(self.tree, 'core'))
 
     def test_cell_stubs_is_a_structural_gate(self) -> None:
@@ -463,7 +463,7 @@ class ChecksTests(unittest.TestCase):
         keep = self.tree.place('core', 'dupes-keep')
         write(keep, '# kind\ttopic\tid\tnote\n')
         log = self.tree.doc('tooling')
-        log.write_text('# Tooling\n')
+        write(log, '# Tooling\n')
         self.run_checks()
         commands = self.commands()
         self.assertTrue(checks.inspect(self.tree, self.out, commands)['passed'])

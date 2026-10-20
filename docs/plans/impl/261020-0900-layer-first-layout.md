@@ -603,7 +603,7 @@ each.
 - [x] C6. Split `spell-allow.txt` (D10): the `id:` rows go to an own
   keep file, the words stay core's inherited list; `spell.py` reads
   both.
-- [ ] C7. Docs and scratch. `git mv` DECISIONS, TOOLING, DIGEST,
+- [x] C7. Docs and scratch. `git mv` DECISIONS, TOOLING, DIGEST,
   GUIDELINES, ROADMAP, `linkmap/README.md`, `tables/README.md` and
   `docs/rank-words.md` into `docs/`, and point the layout module's doc
   paths at them. Move every tracked scratch file per section 5. Rewrite
@@ -741,3 +741,25 @@ each.
   longer ride an inherited word list into another layer. `spell` and
   `spell_batch` default their record lists to the layer's misspellings and
   skips (`spell.record_lists`). `just spell` still reports 0.
+- C7. `tables/README.md` moves to `docs/tables.md` with `git mv`. No layer
+  contract doc exists to fold it into, and a fold would lose the rename
+  (I7).
+- C7. The layout module gains the doc keys `briefs`, `run-log-archive` and
+  `evidence`. The workflow names the links-brief paragraph by file name in
+  the folder `python3 -m tools.layout doc briefs` prints.
+- C7. Scratch files go by unit: a top-level scratch file or folder, or one
+  file of `scratch/archive/`. A unit keeps its own name and inner layout
+  under `docs/evidence/<key>/`, so the scripts in a folder still find each
+  other. The key is the oldest DECISIONS or TOOLING entry that cites a file
+  of the unit by path or name. Without one, it is the oldest run row
+  (STATUS, then the run-log archive). A folder cite counts only when no
+  file of the unit is cited itself. Three units have no cite of either
+  kind. The writer21 split outputs go under 266, the entry of the script
+  that wrote them. The archive notes only ROADMAP cites go under 191, the
+  entry that made the archive. The smoke kit goes under 243, as section 5
+  says. Entries come before runs, whatever their dates; dates would need
+  a lookup the logs do not carry for archive rows.
+- C7. Moved scratch files, briefs and designs keep their blob, so the
+  stale paths inside them stay until C8. The term index is regenerated
+  (PO10). STATUS rows cite the new paths. A cite of a scratch file that
+  was never tracked becomes words plus the entry or run that replaced it.

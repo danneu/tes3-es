@@ -5,7 +5,7 @@
 # be lowercased by tools/edit/sentence_case.py. A word not listed here is
 # lowercased when it is not the first word of the name.
 #
-# Sources: the classification in scratch/20260903-case-inventory.md (classes b,
+# Sources: the classification in docs/evidence/191/20260903-case-inventory.md (classes b,
 # c and d), re-derived against the corpus -- Npc, Cell, Faction, Race and Region
 # names from src/ and from the English masters in tmp/en/, plus the case
 # statistics of the same word in 28919 lines of Spanish dialogue prose.
@@ -851,7 +851,7 @@ Islas Ascadian	place	2	phrase	Region:Ascadian Isles Region	Ascadian Isles, a nam
 Primer Consejo	other	1	phrase	Book:bk_WaroftheFirstCouncil	the First Council, a historical body
 Oficina Imperial del Censo e Impuestos	faction	1	phrase	Faction:Census and Excise	named office, full form with Imperial (topic id)
 #
-# ROADMAP pass 6 (scratch/20260904-rank-words.md): phrases whose capital
+# ROADMAP pass 6 (docs/briefs/rank-words.md): phrases whose capital
 # survives the rank rule, which lower-cases ranks, offices and member nouns in
 # prose. `count` here is the number of times prose writes the phrase, not the
 # name-field count of the rows above. Organizations and places keep their
@@ -969,7 +969,7 @@ Abuelo Escarcha	person	1	phrase	Book:sc_GrandfatherFrost	Grandfather Frost, a ch
 Tío Repartedulces	person	1	phrase	Book:sc_unclesweetshare	Uncle Sweetshare, a character name; pass 4 lowercased "Tío" in the scroll name field (ROADMAP pass 6)
 Menta Na	person	1	phrase	MiscItem:key_menta_na	the daedroth Menta Na (Creature daedroth_menta_unique); pass 4 lowercased "Menta" in her key's name (DECISIONS 333)
 #
-# ROADMAP pass 6, the dialogue casing pass (scratch/20260904-dialogue-case.md).
+# ROADMAP pass 6, the dialogue casing pass (docs/evidence/49/20260904-dialogue-case.md).
 # Person and place names that never sat in a non-initial position of a `name`
 # field, so pass 4 never saw them, and the organization, place and prophecy
 # phrases that pass quotes. `count` is 0: the evidence column carries the

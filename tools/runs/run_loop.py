@@ -1,14 +1,16 @@
 """One pass 6 run in two halves around the workflow (TOOLING 345).
 
-    python3 -m tools.runs.run_loop prepare mw-mq 29 42 --brief scratch/x.md --what "dialogue lines"
-    python3 -m tools.runs.run_loop prepare book 1 24 --brief scratch/y.md --what "books"
+    python3 -m tools.runs.run_loop prepare mw-mq 29 42 --brief docs/briefs/x.md --what "dialogue lines"
+    python3 -m tools.runs.run_loop prepare book 1 24 --brief docs/briefs/y.md --what "books"
     # the session launches translate-batches with the printed args
     python3 -m tools.runs.run_loop finish tmp/runs/mw-mq-29-42.args.json
     # the disputes are decided and the verified files patched
     python3 -m tools.runs.run_loop finish tmp/runs/mw-mq-29-42.args.json --apply --decided
 
-`prepare` runs make_units.sh (or make_book_units.sh for the prefix `book`)
-and writes the workflow's args to tmp/runs/<name>.args.json. That file is
+`prepare` refuses a brief git does not track, so the STATUS row of a run
+never cites a file that is gone (plan/261020-0900/I6). It runs
+make_units.sh (or make_book_units.sh for the prefix `book`) and writes the
+workflow's args to tmp/runs/<name>.args.json. That file is
 the workflow input as it is, plus a `run` block that only `finish` reads.
 
 `finish` reads that file and recomputes everything from disk each time:
@@ -76,7 +78,17 @@ def run_name(prefix: str, first: int, last: int) -> str:
     return f'{prefix}-{first}-{last}'
 
 
+def tracked(root: Path, path: str) -> bool:
+    """Whether git tracks `path` (relative to the repository root)."""
+    return subprocess.run(['git', 'ls-files', '--error-unmatch', '--', path], cwd=root,
+                          capture_output=True).returncode == 0
+
+
 def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
+    if not tracked(root, args.brief):
+        print(f'run-loop: the brief {args.brief} is not tracked by git; '
+              'commit it under the briefs folder first', file=sys.stderr)
+        return 1
     layer = tree().layer(args.layer).id
     if args.prefix == 'book':
         cmd = ['sh', 'tools/runs/make_book_units.sh', str(args.first), str(args.last), layer]

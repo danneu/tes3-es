@@ -49,7 +49,7 @@ the English one (case-insensitively): then no other check catches the
 survivor, because `tools/checks/dupes.py`'s renamed-topic check only looks at
 rows where the English and Spanish ids of the registry differ.
 
-The layer's hyperlink manifest `links.tsv` (linkmap/README.md, TOOLING
+The layer's hyperlink manifest `links.tsv` (docs/links.md, TOOLING
 320) names Spanish topic ids in two columns, and both follow the rename:
 the `topic` column of `link` and `accident` rows, and the `dialogue` column
 (the line's own topic, filled only for a reused INFO id) of every row. The
