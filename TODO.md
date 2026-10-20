@@ -1,7 +1,7 @@
 # TODO
 
-Infrastructure to build before Tamriel Rebuilt, in order. Each item names
-the pain point it removes.
+Infrastructure to build before Tamriel Rebuilt, in order. Each open item
+names the pain point it removes.
 
 - [x] **Structured term store with scopes.** Done: `layers/core/terms/`,
       `just term` (TOOLING 80).
