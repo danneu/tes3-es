@@ -78,7 +78,8 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       journal titles (DECISIONS 81)
 - [x] Morrowind main quest, faction and side quests, generic topics
       (DECISIONS 51-74)
-- [x] Tribunal (DECISIONS 75-84) and Bloodmoon (DECISIONS 86-136)
+- [x] Tribunal (DECISIONS 75-78, 82-84) and Bloodmoon (DECISIONS 86-136
+      for the run entries, 135 for the opening)
 - [x] Books: runs B01-B25, every required book reviewed once (DECISIONS
       273-309)
 - [x] Protected books, by hand (DECISIONS 312; run P01, DECISIONS 313)
