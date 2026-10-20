@@ -179,6 +179,8 @@ Every checker that accepts a reviewed finding keeps it in a file under the
 layer's `keep/`. Each file's header gives its columns and rule, and
 `tools/tree/keeps.py` holds the shared policy: a row that excuses nothing is
 stale and fails its check, so it goes in the commit that makes it stale.
+Prefer a rule to a run of record exceptions when one English phrase or
+spelling names the other sense.
 `ratchet.tsv` pins counts that are not gates yet; `just ratchet` writes a
 run's values back. Link exceptions are rows of `links.tsv`. Two lists are
 different: `spell-nofix.txt` and `variety-keep.txt` name records no script
