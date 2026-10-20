@@ -46587,23 +46587,23 @@
         ]
       },
       "rationale": "Owner call 2026-10-20 after the targeted review: the ability list is \"Rasgos\". \"Habilidades\" sat on the same screens as the skills, which are \"Habilidad\" (sSkill). Only sBirthsignmenu1's \"Abilities:\" is matched: a bare \"Abilities\" would also catch the Spell names Gaenor's Abilities and Divine Abilities and the prose sense. Do not reopen.",
-      "provenance": "partial",
+      "provenance": "documented",
       "rejected": [
         {
           "form": "Habilidades",
           "reason": "the skills' word on the same screens (sSkill \"Habilidad\")"
         }
       ],
-      "decision_refs": [],
+      "decision_refs": [
+        365
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [],
       "legacy_notes": [],
-      "limitations": [
-        "Decision entry pending: draft scratch/20261019-review/entries/decisions-names.md."
-      ]
+      "limitations": []
     },
     {
       "id": "feather.effect",
@@ -46644,23 +46644,23 @@
         ]
       },
       "rationale": "Owner call 2026-10-20 after the targeted review: the effect is \"Levedad\", a noun as the English is, beside \"Sobrecarga\" for Burden. The spells follow DECISIONS 152 (\"Levedad mayor\", \"Levedad superior\"), the potions keep their quality words. Only effect-specific English forms are matched: a bare \"Feather\" would catch the kept names Juicedaw Feather Ring, Ulms's Juicedaw's Feather, Scroll of Ulm Juiceda's Feather and Tern-Feather. Do not reopen.",
-      "provenance": "partial",
+      "provenance": "documented",
       "rejected": [
         {
           "form": "Emplumar",
           "reason": "a verb where the English has a noun, and it reads as covering with feathers"
         }
       ],
-      "decision_refs": [],
+      "decision_refs": [
+        365
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [],
       "legacy_notes": [],
-      "limitations": [
-        "Decision entry pending: draft scratch/20261019-review/entries/decisions-names.md."
-      ]
+      "limitations": []
     },
     {
       "id": "lock.effect",
@@ -46691,7 +46691,7 @@
         ]
       },
       "rationale": "Owner call 2026-10-20 after the targeted review: keep \"Cerradura\". The effect is plainly about locks: its magnitude is the lock level (\"Nivel de cerradura\"), and object nouns already name effects, as \"Escudo\" does. Only \"Lock Level\" is matched: a bare \"Lock\" would catch the kept name \"Perg. rompecerrojos de Ekash\", the key names Num Lock and Scroll Lock, and the verb in prose. Do not reopen.",
-      "provenance": "partial",
+      "provenance": "documented",
       "rejected": [
         {
           "form": "Cierre",
@@ -46702,16 +46702,16 @@
           "reason": "a bolt, not the lock the effect sets"
         }
       ],
-      "decision_refs": [],
+      "decision_refs": [
+        365
+      ],
       "historical_decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [],
       "legacy_notes": [],
-      "limitations": [
-        "Decision entry pending: draft scratch/20261019-review/entries/decisions-names.md."
-      ]
+      "limitations": []
     }
   ]
 }
