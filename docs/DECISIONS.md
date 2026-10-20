@@ -6036,3 +6036,25 @@ Consequences: 348(6) is amended. Whether the art may ship in a public
 release is part of the licence item on the STATUS list.
 
 Status: in force.
+
+## 372. "Lobo de las nieves", one form for the snow wolf (2026-10-20)
+
+Context: the English always says "snow wolf", but the Spanish had two
+forms. "Lobo de las nieves" named the creature, the armor, the book and
+most dialogue. "Lobo(s) de la nieve" stood in 12 Bloodmoon lines and in the
+topic id "lobos de la nieve". Its partner, the snow bear, is always "oso de
+las nieves", so some lines mixed the two forms in one sentence ("las pieles
+de los osos de las nieves y los lobos de la nieve"). Brynjolfr's line
+switched forms within a single paragraph.
+
+Decision: "lobo(s) de las nieves" everywhere. The topic is renamed to
+"lobos de las nieves" with `tools/edit/rename_topic.py`, which also
+rewrites its `topics.tsv` row and its `links.tsv` rows. The 12 lines take
+the plural form. None of them is in a keep list, and none has a Spanish
+clip (`just voice-stale` lists only the 7 clips it already did).
+
+Rejected: "lobo de la nieve" everywhere. The creature name, the armor
+items and the bear already use "de las nieves", the usual Spanish form for
+a snow animal.
+
+Status: done.
