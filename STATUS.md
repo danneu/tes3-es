@@ -160,10 +160,6 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **In-game install test of the 0.0.2 zip** (TOOLING 366, 367, 370; owner).
-  0.0.2 replaces 0.0.1, whose plugin names are retired; test 0.0.2.
-  Follow LEEME.txt on a real OpenMW install. The paste-block install was
-  checked against references/openmw only.
 - **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
   lines that gender the player: a female DialogueInfo with the PcSex filter
   right before each masculine line, a pair list, and a lint so one half of a
@@ -298,6 +294,10 @@ earlier owner call go to the owner.
 
 ### Resolved
 
+- 2026-10-20, the in-game install test of 0.0.2 (TOOLING 366, 367, 370):
+  the owner installed the rebuilt zip with the paste block on OpenMW for
+  macOS, and it works. The zip was rebuilt after A273, so it holds every
+  fix up to that run.
 - 2026-10-20, the snow-wolf term row (DECISIONS 372, 373): the two editor
   test Npcs are translated, their spell-skip rows go, and
   snow-wolf.creature guards "lobo de las nieves".
