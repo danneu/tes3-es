@@ -64,8 +64,8 @@ done. Each item names the pain point it removes. Written after pass 6 run 27.
       listed in STATUS.md#open-owner-calls).
 - [ ] **Licence and redistribution note.** Settle a licence and write a
       redistribution note before any public release; 0.0.1 is private, for
-      testers. It must cover the upstream Spanish plugins in `original/`
-      and their derivatives in `src/`, the upstream art in `data/Bookart`
+      testers. It must cover the upstream Spanish plugins that `src/`
+      derives from (retired from the tree, DECISIONS 348(5)), the upstream art in `data/Bookart`
       and `data/Textures`, the ElevenLabs clips in `data/Sound/Vo` (some
       with voices cloned from the English lines), and the Bethesda record
       data the plugins carry.

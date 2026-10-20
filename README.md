@@ -10,10 +10,10 @@ loads the plugins, but the original Morrowind engine executes only the
 embedded `SCDT` bytecode, which still contains the old script strings and cell
 names. The plugins are therefore not compatible with the original engine.
 
-Upstream: "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). The
-untouched upstream plugins live in `original/`, except its fourth plugin,
-`Espanol - Correccion Quests.esp`, which was folded into the other three
-and removed (DECISIONS 202).
+Upstream: "Ultimate Pack Traduccion Morrowind" v2.2 (2023-07-28). It was a
+bootstrap: `src/` was unpacked from its plugins once and is now the only
+source (DECISIONS 348). The upstream plugins are no longer in the tree; git
+history keeps them under `original/` (last in fc08b69d).
 
 ## Credits
 
@@ -48,7 +48,6 @@ mark counts as done in the progress bar.
 
 ## Layout
 
-    original/            upstream .esp files, never edited
     data/                upstream art: Bookart/ (Spanish maps) and Textures/
                          (HD menu and journal buttons), plus Spanish voice audio
                          in Sound/Vo/; used as an OpenMW data dir. Also
@@ -79,17 +78,15 @@ Any record may carry a `"_note"` key holding a translator's rationale -- why a
 term was chosen, or that a misspelling is deliberate. `just build` strips every
 key starting with `_` while joining, so a note never reaches the plugin, and it
 is free-form text for people, not something the scripts read. Notes live only in
-`src/`, so `just unpack` (which overwrites `src/` from `original/`) drops them.
+`src/`.
 
 ## Workflow
 
     nix develop      # shell with all build and checking tools
-    just unpack      # once: original/*.esp -> src/   (overwrites src/!)
     just find "text seen in game"
     # edit the JSON "text"/"name" fields in src/
     just build       # src/ + tracked assets -> out/*.esp + out/tes3-es.bsa
     just bsa         # tracked Bookart/, Sound/, Textures/ -> out/tes3-es.bsa
-    just check       # tes3cmd diff of out/ against a normalized original/
     just release     # release/tes3-es/ and release/tes3-es.zip for players
 
 With direnv installed, copy `use flake` from `.envrc.example` into the local
@@ -468,17 +465,16 @@ config, paste its output into openmw.cfg, or run the importer once:
 
 - tes3conv (Greatness7/tes3conv), provided by `nix develop` (flake.nix). Does the esp<->JSON
   conversion. Handles the Windows-1252 encoding of the plugins, so JSON is UTF-8.
-- tes3cmd, expected at `../tes3cmd/tes3cmd` (sibling checkout). Used only by
-  `just check` and for ad hoc inspection, e.g.
+- tes3cmd (optional), for ad hoc inspection of the built plugins, e.g.
   `../tes3cmd/tes3cmd dump --match "phrase" out/Espanol\ -\ Morrowind.esp`.
 - python3, just, jq, and hunspell with the es_ES dictionary. `nix develop`
   provides all of them (flake.nix); hunspell is only needed by `just spell`.
 
 ## What tes3conv normalizes
 
-The build is not byte-identical to `original/`. tes3conv rewrites plugins in
-a canonical form, and after one round trip the output is a fixed point. The
-changes are cosmetic to the game engine:
+tes3conv rewrites plugins in a canonical form, so a plugin it reads and
+writes back is not byte-identical to the input, and after one round trip the
+output is a fixed point. The changes are cosmetic to the game engine:
 
 - empty subrecords are dropped (e.g. an empty FNAM display name)
 - strings gain or lose a trailing NUL
@@ -487,6 +483,3 @@ changes are cosmetic to the game engine:
 - the cell reference counter NAM0 is recomputed
 - a record carrying a DELE subrecord also gets the Deleted header flag
 - already-deleted dialogue entries gain an empty DATA block
-
-`just check` compares against a round-tripped original so that an unedited
-tree reports no differences.

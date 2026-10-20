@@ -32,8 +32,8 @@ would make the row stale and `just topics` fail. Only the rows of the masters
 whose Dialogue record was actually renamed are touched.
 
 The topic's file under NN_Dialogue/ is renamed too, keeping the SSSS_ order
-prefix and deriving the slug with split.safe_name, so that a fresh unpack
-produces the same filename. Files are written with rename_cell.dump: the
+prefix and deriving the slug with split.safe_name, so that `split.py split`
+of the built plugin produces the same filename. Files are written with rename_cell.dump: the
 format split.py writes, so only the changed lines show up in a diff, but
 keeping editor-only "_note" keys instead of stripping them.
 

@@ -1,10 +1,8 @@
 # Morrowind English->Spanish translation, kept unpacked as JSON for editing.
 #
 #   nix develop    enter the shell with tes3conv and dream_archivetool
-#   just unpack    original/*.esp -> src/<plugin>/   (run once, or on upstream update)
 #   just build     src/<plugin>/  -> out/*.esp (openmw.cfg reads out/ and data/
 #                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
-#   just check     compare out/*.esp against original/*.esp with tes3cmd diff
 #   just release   out/ + data/ + openmw.cfg -> release/tes3-es/ and .zip
 #   ini/Morrowind.json holds the Morrowind.ini text (questions, level-up
 #                  messages); build packs it into data/Morrowind.ini
@@ -13,7 +11,6 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 tes3conv := "tes3conv"
 archive_tool := "dream_archivetool"
-tes3cmd  := justfile_directory() / "../tes3cmd/tes3cmd"
 split    := "python3 " + justfile_directory() / "scripts/split.py"
 tmp      := justfile_directory() / "tmp"
 
@@ -27,16 +24,6 @@ default:
 # Fetch or refresh third-party source references (OpenMW stable)
 fetch-references:
     bash scripts/fetch_references.sh
-
-# Unpack original/*.esp into src/<plugin>/ (destroys any edits in src/!)
-unpack:
-    mkdir -p "{{tmp}}" src
-    for esp in original/*.esp; do \
-        name=$(basename "$esp" .esp); \
-        echo "unpack: $name"; \
-        "{{tes3conv}}" "$esp" "{{tmp}}/$name.json"; \
-        {{split}} split "{{tmp}}/$name.json" "src/$name"; \
-    done
 
 # Pack tracked game assets into a TES3 BSA. Staging prevents untracked files in
 # data/ (such as .DS_Store) and OpenMW-only l10n files from entering the archive.
@@ -58,7 +45,7 @@ build: bsa
     python3 scripts/ini_text.py pack ini/Morrowind.json data/Morrowind.ini
     # tes3conv keeps a numbered backup (name.000.esp) when it overwrites an
     # existing output; clear out/ so those do not pile up and get picked up
-    # by the out/*.esp globs below and in `check`.
+    # by the out/*.esp glob below.
     rm -f out/*.esp
     for dir in src/*/; do \
         name=$(basename "$dir"); \
@@ -70,21 +57,6 @@ build: bsa
         echo "install: $OPENMW_DATA"; \
         cp out/*.esp out/*.bsa "$OPENMW_DATA/"; \
     fi
-
-# Report record-level differences between original/ and out/ using tes3cmd.
-# The original is first normalized through tes3conv (which drops empty
-# subrecords and trailing NULs) so that an unedited tree reports no diffs.
-# Runs in tmp/ because tes3cmd diff writes *-diff.txt reports next to inputs.
-check:
-    mkdir -p "{{tmp}}/check"
-    for esp in out/*.esp; do \
-        name=$(basename "$esp"); \
-        echo "== $name"; \
-        "{{tes3conv}}" --overwrite "original/$name" "{{tmp}}/check/a.json"; \
-        "{{tes3conv}}" --overwrite "{{tmp}}/check/a.json" "{{tmp}}/check/a.esp"; \
-        cp "$esp" "{{tmp}}/check/b.esp"; \
-        (cd "{{tmp}}/check" && "{{tes3cmd}}" diff --not-equal --1-not-2 --2-not-1 a.esp b.esp 2>&1 | grep -av 'Can.t find "Data Files"') || true; \
-    done
 
 # Grep the unpacked text for a phrase seen in game
 find phrase:
