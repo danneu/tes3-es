@@ -224,7 +224,7 @@ only". `just digest` fails when an entry has no cite here.
 - A pass 6 run goes `run_loop.py prepare`, the workflow, `finish`, then `finish --apply`, which refuses while a chunk is blocked or disputes are open. It keeps no state. (T345)
 - Nix pins the Rust CLIs; `nix develop` is the only setup step. (T211)
 - `variety.py` prefilters with a hashed candidate regex; any lexicon edit updates `LEXICON_CANDIDATE` and its hash, or the tests fail. "achís" is on the vosotros stop list. (D194, T197, T263, T272, T278)
-- `checks.py` aligns once, then runs each private recipe once. (T196)
+- `tools/checks/runner.py` aligns once, then runs each check once. (T196, T369)
 - `sentence_case.py` exempts an Activator named as its cell's sign; a shortened sign takes a `name` row in `layers/core/tables/case-exceptions.tsv`. (D333, T334)
 
 ## Checks
@@ -232,7 +232,7 @@ only". `just digest` fails when an entry has no cite here.
 - The runner keeps each command's log and exit code and enforces its threshold; a missing summary fails, and a later success does not erase an earlier failure. Spell, typecheck, variety hits and lint must be 0. (T87, T228)
 - Gates at 0: `lint` (names, prose, stale), `linkmap` and `linkmap-learnable`, `topics` (the committed pairing registry `topics.tsv`), `coverage` (every live field paired, `coverage-keep.tsv`), `dupes`, `cell-refs`, `cell-parity`, `cell-stubs`, `esm-reverts`, twins. `topic-graph`, `topic-collisions` and `links` are diagnostics. (T175, T177, T179, T223, T228, T241, T301, T323, T344, T354, T355)
 - `tools/tree/keeps.py` reads every TSV exception file; a stale row fails, except in `variety-keep.txt`. `ratchet.tsv` pins counts that cannot be zero yet, failing above or below; `just ratchet` writes them back. (T181, T182)
-- The pre-commit hook runs `checks.py --staged` when a checked path is staged, reading paths unquoted; structural checks are skipped only when the staged JSON cannot affect them; a docs-only commit exits; `SKIP_CHECKS=1` bypasses. (T182, T198, T256)
+- The pre-commit hook relays `tools/checks/runner.py --staged`, which classifies each staged path through `tools/layout.py`: structural checks are skipped only when the staged JSON cannot affect them, a logs-only commit runs only the doc checks, and a commit no check reads runs nothing; `SKIP_CHECKS=1` bypasses. (T182, T198, T256, T369)
 - `tools/checks/runner.py#basis` hashes `layers/core/links.tsv`, so a links.tsv edit stales a receipt. (T324)
 - `just digest` fails when an entry of DECISIONS.md or TOOLING.md has no cite of its prefix here, or a cite names no entry; the hook runs it whenever a log or this file is staged. (T368)
 - Spelling: run `just spell-batch` before applying; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives only while used, with a reason that describes its hits. `just spell` splits at a literal `\n`. (D105, T106, D107, D331, T332)
@@ -245,7 +245,7 @@ only". `just digest` fails when an entry has no cite here.
 
 - `just release` ships loose files, no BSA and no `openmw.cfg`: `pegar-en-openmw.cfg` (a marked block with `data=`, the `content=` lines and the `fallback=` lines) and `LEEME.txt`, which names OpenMW 0.51 as the minimum. Players paste the block at the end of their openmw.cfg; no `config=` chaining. (T137, T366, T367)
 - `tools/build/fallback.py` writes `fallback=` lines for the ini text keys only; a missing key fails the build. (T137)
-- The version lives in the root `VERSION` file; a release starts with a bump and writes `release/tes3-es-<version>.zip`. (T367)
+- The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`. (T367, T369)
 - `out/core/tes3-es.bsa` (`just bsa`, tracked asset overrides) is only for the custom engine. (T210, T367)
 - The release ships `layers/core/assets/l10n`. The upstream art in `layers/core/assets/` stays, credited, in 0.0.1 and is replaced after it. (D147, D348)
 
