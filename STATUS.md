@@ -50,6 +50,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A273 | Snow-wolf term row (owner 2026-10-20): the editor test Npcs BM_snowarmortest and BM_snowarmortest_2 become "Prueba: oso de las nieves" and "Prueba: lobo de las nieves" (31-character limit), their two spell-skip rows are removed, and term snow-wolf.creature joins the store (DECISIONS 372, 373). | 2 | 2 | 0 | 0 | this commit |
 | A272 | The items left by DECISIONS 347 (owner 2026-10-20): Dagoth Ur is "el señor despertado de la Sexta Casa" (by hand, variety-keep row; "compartisteis" stays); "soñador(es)" lower case in 7 records ("un soñador y un embustero" in the three twins); Dagoth Gares's "nuestro señor" and "del señor" (a 347(1) miss); Brynjolfr's journal says "lobo de las nieves" and "oso de las nieves" (a 372 miss); term rows hard-labor.crime and frost-giant.creature, and the dreamer row says lower case in prose (DECISIONS 373). No clip touched. | 9 | 9 | 0 | 0 | this commit |
 | A271 | Snow wolf (owner 2026-10-20): the topic "lobos de la nieve" becomes "lobos de las nieves" (rename_topic: topics.tsv, 7 links.tsv rows) and 12 Bloodmoon lines take "de las nieves", matching the creature, the armor and "oso de las nieves" (DECISIONS 372). No keep record, no clip touched. | 0 | 0 | 0 | 0 | this commit |
 | A270 | Upstream art (owner 2026-10-20): it ships, credited, and replacing it is a far-future goal tied to no version (DECISIONS 371, amends 348(6)). The DIGEST line, this list's art item and README's status line follow; README also drops the plugin rename from the public-release gates, since TOOLING 370 did it. | 0 | 0 | 0 | 0 | this commit |
@@ -291,17 +292,15 @@ earlier owner call go to the owner.
   same plan).
 - **Retire `tools/runs/apply_run.sh`** once a real `just run` has gone
   through (TOOLING 345; A205).
-- **A snow-wolf term row** ("lobo de las nieves", DECISIONS 372, 373):
-  the editor test Npc `bm_snowarmortest_2` keeps the English name "Snow
-  Wolf armor test guy" (a spell-skip row), and a term exception cannot
-  excuse a name field, so the row would fail `just lint`. Needs a call on
-  that Npc name or on the checker.
 - **Replace the upstream art** in `layers/core/assets/` (`Bookart/` maps,
   `Textures/` menu and journal buttons) with the project's own. Long-term,
   tied to no version (DECISIONS 348(6), 371).
 
 ### Resolved
 
+- 2026-10-20, the snow-wolf term row (DECISIONS 372, 373): the two editor
+  test Npcs are translated, their spell-skip rows go, and
+  snow-wolf.creature guards "lobo de las nieves".
 - 2026-10-20, the items left by DECISIONS 347: "el señor despertado",
   "soñador(es)" lower case, the frost-giant and hard-labor term rows
   (DECISIONS 373); "Durmientes" and the verse titles were already settled

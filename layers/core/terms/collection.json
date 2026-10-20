@@ -45613,6 +45613,54 @@
       "limitations": []
     },
     {
+      "id": "snow-wolf.creature",
+      "english": {
+        "canonical": "snow wolf",
+        "aliases": [],
+        "inflections": [
+          "snow wolves"
+        ],
+        "sense": "The white Solstheim wolf: the creature, its pelt and armor, and the topic."
+      },
+      "spanish": {
+        "preferred": "lobo de las nieves",
+        "inflections": [
+          "lobos de las nieves"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "snow wolf",
+          "snow wolves"
+        ],
+        "forward_spanish_forms": [
+          "lobo de las nieves",
+          "lobos de las nieves"
+        ]
+      },
+      "rationale": "DECISIONS 372: one form, matching the creature, the armor items and \"oso de las nieves\"; the topic is \"lobos de las nieves\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "lobo de la nieve",
+          "reason": "DECISIONS 372: the creature, the armor and the bear already say \"de las nieves\"."
+        }
+      ],
+      "decision_refs": [
+        372
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "magicka.attribute",
       "english": {
         "canonical": "Magicka",
