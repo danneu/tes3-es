@@ -7,11 +7,16 @@ Spanish, and Bethesda's own Spanish localizations, capitalize only the first
 word and proper nouns ("Zapato comun", "Espada de hierro").
 
 Usage:
-    sentence_case.py [options] <src_dir>...
+    python3 -m tools.edit.sentence_case [options] [<src_dir>...]
+
+The source directories default to the layer's own plugin directories.
 
     --apply             write the files; without it nothing is written
-    --proper <tsv>      proper-noun table   (default tables/proper-nouns.tsv)
-    --exceptions <tsv>  exception table     (default tables/case-exceptions.tsv)
+    --layer <id>        the layer (default: the root layer); its tables are
+                        the defaults below (tools/layout.py)
+    --proper <tsv>      proper-noun table   (default: the layer's, with its
+                        ancestry's: an inherited part)
+    --exceptions <tsv>  exception table     (default: the layer's own)
     --demonyms          also lowercase the `demonym` rows of the proper-noun
                         table ("espada dwemer", "casco nordico"). Off by
                         default: GUIDELINES leaves that to its own decision.
@@ -63,10 +68,7 @@ SMALL = {"de", "del", "la", "las", "el", "los", "y", "e", "en", "con", "a",
 
 WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*", re.UNICODE)
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
-DEF_PROPER = os.path.join(HERE, "tables", "proper-nouns.tsv")
-DEF_EXCEPT = os.path.join(HERE, "tables", "case-exceptions.tsv")
+from tools.layout import tree  # noqa: E402
 
 
 def read_tsv(path):
@@ -82,10 +84,13 @@ def read_tsv(path):
             yield row
 
 
-def read_proper(path):
-    """-> (protected words, demonym words, protected phrases longest first)."""
+def read_proper(paths):
+    """-> (protected words, demonym words, protected phrases longest first),
+    the union of one or more tables (a layer's ancestry)."""
     words, demonyms, phrases = set(), set(), []
-    for row in read_tsv(path):
+    rows = [row for path in ([paths] if isinstance(paths, str) else paths)
+            for row in read_tsv(path)]
+    for row in rows:
         if len(row) < 2:
             continue
         term, category = row[0], row[1]
@@ -271,22 +276,23 @@ def main(argv):
             return v
         return default
 
-    proper_path = opt("--proper", DEF_PROPER)
-    except_path = opt("--exceptions", DEF_EXCEPT)
+    layout = tree()
+    layer = layout.layer(opt("--layer")).id
+    proper = opt("--proper")
+    proper_paths = [proper] if proper else [str(p) for p in layout.chain(layer, "proper-nouns")]
+    except_path = opt("--exceptions") or str(layout.path(layer, "case-exceptions"))
     if "--glossary" in argv:
         sys.exit("--glossary is retired; use --terms")
     terms = "--terms" in argv
     argv = [a for a in argv if a != "--terms"]
     limit = int(opt("--limit", "0"))
-    src_dirs = [a for a in argv if not a.startswith("-")]
-    if not src_dirs:
-        sys.exit(__doc__)
+    src_dirs = [a for a in argv if not a.startswith("-")] or [
+        str(d) for d in layout.plugin_dirs(layer)]
 
-    words, demonyms, phrases = read_proper(proper_path)
+    words, demonyms, phrases = read_proper(proper_paths)
     skip_types, skip_names, skip_res = read_exceptions(except_path)
-    from tools.checks.variety import read_skip
-    protected_records = read_skip([os.path.join(HERE, "spell-nofix.txt"),
-                                   os.path.join(HERE, "variety-keep.txt")])
+    from tools.checks.variety import protected_lists, read_skip
+    protected_records = read_skip(protected_lists(layer))
     # Reject an invalid store before any source-file writes in a combined run.
     if terms:
         from tools.terms.term_store import Store

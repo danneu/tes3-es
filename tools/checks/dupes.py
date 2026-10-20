@@ -59,7 +59,7 @@ translated, so only their presence survives translation.
 Exceptions are read by `tools/tree/keeps.py`, on the terms every exception file
 of the tree keeps (see its docstring):
 
-    dupes-keep.tsv    kind<TAB>topic<TAB>id<TAB>note
+    the `dupes-keep` file    kind<TAB>topic<TAB>id<TAB>note
 
 `kind` is `line` or `topic`. For a `line` row, `topic` is the Dialogue topic
 and `id` the Spanish info id; for a `topic` row, `topic` is the English topic

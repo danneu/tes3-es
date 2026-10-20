@@ -1,6 +1,6 @@
 """List generated voice clips whose source text no longer matches the record.
 
-voice/provenance.json records, per clip path (e.g. "a/m/Atk_AM009.mp3"),
+A layer's voice provenance file records, per clip path (e.g. "a/m/Atk_AM009.mp3"),
 the Spanish text the clip was synthesized from. A dialogue record whose
 current text differs from that has a stale clip that must be regenerated.
 """
@@ -24,10 +24,18 @@ def clip_key(sound_path: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("provenance", type=Path)
-    parser.add_argument("src_globs", nargs="+", help="src/*/ directories")
+    parser.add_argument("provenance", type=Path, nargs="?",
+                        help="the voice provenance file (default: the layer's)")
+    parser.add_argument("src_globs", nargs="*",
+                        help="plugin directories (default: the layer's own)")
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
     parser.add_argument("--out", type=Path, help="write a TSV instead of stdout")
     args = parser.parse_args()
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    args.provenance = args.provenance or layout.path(layer, "voice-provenance")
+    args.src_globs = args.src_globs or [str(d) for d in layout.plugin_dirs(layer)]
 
     with args.provenance.open(encoding="utf-8") as stream:
         provenance: dict[str, dict[str, object]] = json.load(stream)

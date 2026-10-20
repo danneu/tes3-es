@@ -5,7 +5,7 @@
 one, and rewrites the line's rows in the same write. `tools/edit/ctx.py` shows
 a spoken line the same rows. Each test builds the
 linkmap fixture tree, seeds its manifest, drives batch.py's command line
-and asserts on the exit code, the report, src/ and links.tsv.
+and asserts on the exit code, the report, the plugin and links.tsv.
 """
 
 import contextlib
@@ -53,7 +53,7 @@ class BatchFixture(Fixture):
                 "es_new": es_new, **extra}
 
     def snapshot(self) -> tuple[bytes, bytes]:
-        """src/ and links.tsv as bytes, to show a refused batch wrote nothing."""
+        """The plugin and links.tsv as bytes, to show a refused batch wrote nothing."""
         def read(path: str) -> bytes:
             with open(path, "rb") as f:
                 return f.read()
@@ -152,7 +152,7 @@ class CtxTest(BatchFixture):
     def ctx(self, iid: str, *options: str) -> str:
         stdout = io.StringIO()
         with contextlib.redirect_stdout(stdout):
-            result = ctx.main([self.aligned, "DialogueInfo", iid, "--no-twins",
+            result = ctx.main(["DialogueInfo", iid, "--aligned", self.aligned, "--no-twins",
                                "--src", self.plugin, "--map", self.map, *options])
         self.assertEqual(result, 0)
         return stdout.getvalue()

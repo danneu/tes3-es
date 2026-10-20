@@ -73,7 +73,7 @@ class RenameTopicTest(unittest.TestCase):
                            str(self.tree.root / 'no-registry.tsv'))
         path_patch.start()
         self.addCleanup(path_patch.stop)
-        # Never touch the real linkmap/links.tsv either: no manifest here.
+        # Never touch the real links.tsv either: no manifest here.
         self.manifest = self.tree.root / 'links.tsv'
         map_patch = patch('tools.edit.rename_topic.LINKMAP', str(self.manifest))
         map_patch.start()

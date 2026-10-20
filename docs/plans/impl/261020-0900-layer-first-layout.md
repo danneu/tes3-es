@@ -578,7 +578,7 @@ each.
   edits (PO6 allows any rename score).
 - [x] C3. Package `tools/` by concern (`python3 -m tools....`); remove
   the remaining `sys.path` inserts; tests import the package.
-- [ ] C4. Add `layers/core/layer.toml` (with the version) and the layout
+- [x] C4. Add `layers/core/layer.toml` (with the version) and the layout
   module, whose per-layer convention still resolves to today's paths.
   Move `id/parent/en/es` out of the collection; delete the JSON manifest
   path; remove root `VERSION` and read the version through the module
@@ -592,7 +592,7 @@ each.
     store, `align`, `topics` and the digest gate read layers, masters and
     log paths from the module; the JSON manifest path and root `VERSION`
     are gone; masters are declared (I3); PO2.
-  - [ ] C4b. Route every other consumer of 3.2 (`--layer`, recipes, the
+  - [x] C4b. Route every other consumer of 3.2 (`--layer`, recipes, the
     runner's commands, basis and classification, the hook, `just check`,
     the workflow, docstrings); PO1, PO3, PO9.
 - [ ] C5. The move. `git mv` every layer path of 3.1 into
@@ -678,3 +678,32 @@ each.
   (default: the root layer) instead of every collection at once.
 - C4a. A test points tools at a fixture tree with `layout.override`;
   `layout.checkout()` is always the real tree.
+- C4b. The scripts/ alias and `just run-checks` call the check runner
+  directly, not `just check`: they pass `--staged`, `--out`, `--status` and
+  `--ratchet` through, and `just check` takes only a layer and a receipt
+  folder. `run_loop` calls `just check <layer> <folder>`.
+- C4b. A recipe takes its layer as its first argument where its callers pass
+  no flags (`build`, `check`, `lint`, `variety`, ...), and as `--layer`
+  among the arguments it passes on where they do (`ctx`, `prose-report`,
+  `batch-*`, `replace`, `l10n`, `run`, `ratchet`). `just batch-apply-dry
+  <layer> <file>` is the workflow's dry-run; the workflow takes a `layer`
+  argument and finds the guidelines through `python3 -m tools.layout doc`.
+- C4b. A run's scratch (`tmp/runs`, `tmp/batches`, `tmp/prose`,
+  `tmp/prose-plan-run.tsv`) stays in the root `tmp/`: it belongs to a run,
+  not to a layer's outputs.
+- C4b. `batch` and `apply_run.sh` default to the layer's ini text as well as
+  its plugins (the recipe passed both; `apply_run.sh` passed the plugins
+  only). Tools read plugin directories in the declared load order; the only
+  visible change is in reports: `tmp/linkmap/learnable.tsv` names two
+  Spanish topics as `Ascenso` where it said `ascenso` (the spelling of the
+  first file read); every count and every gate output is unchanged.
+- C4b. `twin_drift` refuses an ancestry with more than one sex-word list:
+  its stale rule cannot merge them yet (the mod pilot, OOS1, decides).
+- C4b. The runner treats the justfile as code, so staging it also runs the
+  unit tests (several tests run recipes). The hook test now checks only that
+  the hook relays the runner; the accented-path test moved to
+  `tests/test_checks.py`, which stages it in a throwaway repository.
+- C4b. PO1 scans tools/, the justfile, the hook and the workflow for every
+  part's place (both conventions), the keep files' names and the quoted
+  names of the real tree's masters and plugin directories, and tests/ for
+  the places only (a fixture may reuse a keep file's name for its own file).

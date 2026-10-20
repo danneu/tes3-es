@@ -1,25 +1,27 @@
 # Morrowind English->Spanish translation, kept unpacked as JSON for editing.
 #
+# Every recipe that reads a layer takes it as its first argument, or as
+# `--layer <id>` among the arguments it passes on; left out, it is the root
+# layer. Where a layer's parts live is answered by tools/layout.py (`layout`
+# below), never spelled here (plan/261020-0900/I1).
+#
 #   nix develop    enter the shell with tes3conv and dream_archivetool
-#   just build     src/<plugin>/  -> out/*.esp (openmw.cfg reads out/ and data/
-#                  directly; $OPENMW_DATA optionally copies out/ elsewhere)
-#   just release   out/ + data/ + dist/LEEME.txt + pegar-en-openmw.cfg
-#                  -> release/tes3-es/ and release/tes3-es-<VERSION>.zip
-#   ini/Morrowind.json holds the Morrowind.ini text (questions, level-up
-#                  messages); build packs it into data/Morrowind.ini
+#   just build     a layer's plugins -> its out folder, with the assets packed
+#                  into a BSA; openmw.cfg reads that folder and the assets
+#                  directly ($OPENMW_DATA optionally copies the plugins elsewhere)
+#   just release   the built plugins, the assets, the player notes and
+#                  pegar-en-openmw.cfg -> release/<name>/ and its zip
+#   just check     the check set of a layer, with a receipt
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 tes3conv := "tes3conv"
 archive_tool := "dream_archivetool"
 split    := "python3 -m tools.tree.split"
-tmp      := justfile_directory() / "tmp"
-# The release version, stamped into the player folder and the zip name; it
-# lives in the root layer's layer.toml (tools/layout.py).
-version  := `python3 -m tools.layout version`
+layout   := "python3 -m tools.layout"
 
 # OpenMW data directory to install built plugins into. Leave unset to only
-# write out/. Example: OPENMW_DATA="$HOME/Games/Morrowind/Data Files"
+# write the layer's out folder. Example: OPENMW_DATA="$HOME/Games/Morrowind/Data Files"
 export OPENMW_DATA := env_var_or_default("OPENMW_DATA", "")
 
 default:
@@ -29,44 +31,58 @@ default:
 fetch-references:
     bash tools/build/fetch_references.sh
 
-# Pack tracked game assets into a TES3 BSA. Staging prevents untracked files in
-# data/ (such as .DS_Store) and OpenMW-only l10n files from entering the archive.
-bsa:
+# Pack a layer's tracked game assets into a TES3 BSA in its out folder. Staging
+# prevents untracked files (such as .DS_Store) and OpenMW-only l10n files from
+# entering the archive.
+bsa layer="":
+    #!/usr/bin/env bash
+    set -euo pipefail
     command -v "{{archive_tool}}" >/dev/null || { echo 'missing {{archive_tool}}; enter `nix develop`' >&2; exit 1; }
-    rm -rf "{{tmp}}/bsa-data"
-    mkdir -p "{{tmp}}/bsa-data" out
-    (cd data && git ls-files -z Bookart Sound Textures) \
-        | rsync -a --from0 --files-from=- data/ "{{tmp}}/bsa-data/"
-    rm -f out/tes3-es.bsa
-    "{{archive_tool}}" create out/tes3-es.bsa "{{tmp}}/bsa-data" --format tes3
-    chmod 0644 out/tes3-es.bsa
-    "{{archive_tool}}" verify out/tes3-es.bsa --read-payloads
+    L=$({{layout}} layer "{{layer}}")
+    art=$({{layout}} path "$L" assets)
+    out=$({{layout}} out "$L")
+    tmp=$({{layout}} tmp "$L")
+    archive="${out:?}/$({{layout}} release "$L").bsa"
+    rm -rf "${tmp:?}/bsa-data"
+    mkdir -p "$tmp/bsa-data" "$out"
+    (cd "$art" && git ls-files -z Bookart Sound Textures) \
+        | rsync -a --from0 --files-from=- "$art/" "$tmp/bsa-data/"
+    rm -f "$archive"
+    "{{archive_tool}}" create "$archive" "$tmp/bsa-data" --format tes3
+    chmod 0644 "$archive"
+    "{{archive_tool}}" verify "$archive" --read-payloads
 
-# Packs ini/Morrowind.json into data/Morrowind.ini first (see tools/build/ini_text.py),
-# joins src/<plugin>/ into out/<plugin>.esp, and builds out/tes3-es.bsa.
-build: bsa
-    mkdir -p "{{tmp}}" out
-    python3 -m tools.build.ini_text pack ini/Morrowind.json data/Morrowind.ini
+# Packs the layer's ini source into its built ini text first (see
+# tools/build/ini_text.py), joins each plugin directory into <name>.esp in the
+# layer's out folder, and builds the layer's BSA.
+build layer="": (bsa layer)
+    #!/usr/bin/env bash
+    set -euo pipefail
+    L=$({{layout}} layer "{{layer}}")
+    out=$({{layout}} out "$L")
+    tmp=$({{layout}} tmp "$L")
+    mkdir -p "$tmp" "$out"
+    python3 -m tools.build.ini_text pack "$({{layout}} path "$L" ini-source)" \
+        "$({{layout}} path "$L" ini-built)"
     # tes3conv keeps a numbered backup (name.000.esp) when it overwrites an
-    # existing output; clear out/ so those do not pile up and get picked up
-    # by the out/*.esp glob below.
-    rm -f out/*.esp
-    for dir in src/*/; do \
-        name=$(basename "$dir"); \
-        echo "build: $name"; \
-        {{split}} join "$dir" "{{tmp}}/$name.json"; \
-        "{{tes3conv}}" "{{tmp}}/$name.json" "out/$name.esp"; \
-    done
-    if [ -n "$OPENMW_DATA" ]; then \
-        echo "install: $OPENMW_DATA"; \
-        cp out/*.esp out/*.bsa "$OPENMW_DATA/"; \
+    # existing output; clear the layer's plugins so those do not pile up.
+    rm -f "${out:?}"/*.esp
+    while IFS= read -r dir; do
+        name=$(basename "$dir")
+        echo "build: $name"
+        {{split}} join "$dir" "$tmp/$name.json"
+        "{{tes3conv}}" "$tmp/$name.json" "$out/$name.esp"
+    done < <({{layout}} plugins "$L")
+    if [ -n "$OPENMW_DATA" ]; then
+        echo "install: $OPENMW_DATA"
+        cp "$out"/*.esp "$out"/*.bsa "$OPENMW_DATA/"
     fi
 
-# Grep the unpacked text for a phrase seen in game
-find phrase:
-    grep -rn --include='*.json' -i -- "{{phrase}}" src
+# Grep a layer's unpacked text for a phrase seen in game
+find phrase layer="":
+    grep -rn --include='*.json' -i -- "{{phrase}}" "$({{layout}} path "{{layer}}" plugins)"
 
-# Directory holding the English Morrowind.esm / Tribunal.esm / Bloodmoon.esm.
+# Directory holding the English masters (Morrowind.esm and the expansions).
 # No default: each machine sets it, for example in .envrc (see .envrc.example).
 export MW_DATA := env_var_or_default("MW_DATA", "")
 
@@ -74,61 +90,69 @@ export MW_DATA := env_var_or_default("MW_DATA", "")
 _need-mw-data:
     @if [ -z "$MW_DATA" ]; then \
         echo 'MW_DATA is not set. Point it at the "Data Files" directory that holds the English' >&2; \
-        echo 'Morrowind.esm, Tribunal.esm and Bloodmoon.esm, for example in .envrc:' >&2; \
+        echo 'masters (Morrowind.esm and the expansions), for example in .envrc:' >&2; \
         echo '  export MW_DATA="$HOME/Games/Morrowind/Data Files"' >&2; \
         exit 1; \
     fi
 
 # Regenerate README voice-porting progress from the English and Spanish audio.
-voice-progress: _need-mw-data
-    python3 -m tools.voice.voice_progress "$MW_DATA/Sound/Vo" data/Sound/Vo README.md --provenance voice/provenance.json
+voice-progress layer="": _need-mw-data
+    python3 -m tools.voice.voice_progress "$MW_DATA/Sound/Vo" --layer "{{layer}}" \
+        --provenance "$({{layout}} path "{{layer}}" voice-provenance)"
 
 # List generated clips whose record text no longer matches what was voiced
 # (letters-only compare, so synthesis respellings and *emphasis* do not count).
-voice-stale *args:
-    python3 -m tools.voice.voice_stale voice/provenance.json src/*/ {{args}}
+# `just voice-stale [layer] [--out <tsv>]`
+voice-stale layer="" *args:
+    python3 -m tools.voice.voice_stale --layer "{{layer}}" {{args}}
 
 # Local UI for generating and promoting Spanish voice files (ElevenLabs).
-voice-ui:
-    python3 -m tools.voice.ui.server
+voice-ui layer="":
+    python3 -m tools.voice.ui.server {{layer}}
 
-# Build tmp/aligned.tsv: English vs Spanish text, one row per field
-align: _need-mw-data
-    paste <(python3 -m tools.layout masters) <(python3 -m tools.layout english) \
-        | while IFS=$'\t' read -r master dump; do \
-            mkdir -p "$(dirname "$dump")"; \
-            "{{tes3conv}}" --overwrite "$MW_DATA/$master.esm" "$dump"; \
+# Build the layer's aligned table: English vs Spanish text, one row per field.
+# Dumps each English master the layer sees with tes3conv first.
+align layer="": _need-mw-data
+    #!/usr/bin/env bash
+    set -euo pipefail
+    L=$({{layout}} layer "{{layer}}")
+    paste <({{layout}} masters "$L") <({{layout}} english "$L") \
+        | while IFS=$'\t' read -r master dump; do
+            mkdir -p "$(dirname "$dump")"
+            "{{tes3conv}}" --overwrite "$MW_DATA/$master.esm" "$dump"
         done
-    python3 -m tools.tree.align "{{tmp}}/aligned.tsv"
+    mkdir -p "$({{layout}} tmp "$L")"
+    python3 -m tools.tree.align "$({{layout}} aligned "$L")" --layer "$L"
 
-# Show the English and Spanish text of one record: `just en [<type>] <id>`.
-# Builds tmp/aligned.tsv first if it is not there yet.
-en a b="":
-    @[ -f "{{tmp}}/aligned.tsv" ] || just align
+# Show the English and Spanish text of one record: `just en [<type>] <id> [layer]`.
+# Builds the layer's aligned table first if it is not there yet.
+en a b="" layer="":
+    @[ -f "$({{layout}} aligned "{{layer}}")" ] || just align "{{layer}}"
     @if [ -n "{{b}}" ]; then \
-        python3 -m tools.edit.en "{{tmp}}/aligned.tsv" "{{a}}" "{{b}}"; \
+        python3 -m tools.edit.en "$({{layout}} aligned "{{layer}}")" "{{a}}" "{{b}}"; \
     else \
-        python3 -m tools.edit.en "{{tmp}}/aligned.tsv" "{{a}}"; \
+        python3 -m tools.edit.en "$({{layout}} aligned "{{layer}}")" "{{a}}"; \
     fi
 
-# Everything needed to judge one record: `just ctx [<type>] <id> [--full]`.
+# Everything needed to judge one record: `just ctx [<type>] <id> [--full] [--layer <id>]`.
 # English, Spanish, speaker, topic, filters, journal, neighbours, twins and
-# the phrases a rewrite must keep. Builds tmp/aligned.tsv if it is missing.
+# the phrases a rewrite must keep. Builds the root layer's aligned table if it
+# is missing.
 [positional-arguments]
 ctx *args:
-    @[ -f "{{tmp}}/aligned.tsv" ] || just align
-    @python3 -m tools.edit.ctx "{{tmp}}/aligned.tsv" "$@"
+    @[ -f "$({{layout}} aligned)" ] || just align
+    @python3 -m tools.edit.ctx "$@"
 
 # List English names with more than one Spanish rendering (glossary candidates)
-glossary-candidates: align
-    python3 -m tools.terms.glossary candidates "{{tmp}}/aligned.tsv"
+glossary-candidates layer="": (align layer)
+    python3 -m tools.terms.glossary candidates "$({{layout}} aligned "{{layer}}")"
 
 # Report names whose Spanish names a different item kind than the English
-typecheck: align
-    just _typecheck
+typecheck layer="": (align layer)
+    just _typecheck "{{layer}}"
 
-_typecheck:
-    python3 -m tools.terms.typecheck "{{tmp}}/aligned.tsv"
+_typecheck layer="":
+    python3 -m tools.terms.typecheck "$({{layout}} aligned "{{layer}}")"
 
 # Look up settled terminology by ID or English/Spanish form (supports --layer and --json)
 [positional-arguments]
@@ -139,115 +163,110 @@ term *args:
 term-index:
     @python3 -m tools.terms.term --write-index
 
-# Report Spanish text that diverges from its field's term scope; a stale term exception fails it
-[positional-arguments]
-lint *args: align linkmap topics coverage dupes
-    just _lint "$@"
+# Report Spanish text that diverges from its field's term scope; a stale term
+# exception fails it. `just lint [layer] [--explain] [--json]`
+lint layer="" *args: (align layer) (linkmap layer) (topics layer) (coverage layer) (dupes layer)
+    just _lint "{{layer}}" {{args}}
 
-[positional-arguments]
-_lint *args:
-    python3 -m tools.terms.glossary check "{{tmp}}/aligned.tsv" "$@"
+_lint layer="" *args:
+    python3 -m tools.terms.glossary check "$({{layout}} aligned "{{layer}}")" {{args}}
 
-# Exceptions: link-keep.tsv (id, topic, note). Report dialogue lines where "¿"
-# or "¡" hides a topic link (the engine's separators do not include them).
-# Summary on stderr; must report 0 lines, 0 stale
-links: align
-    just _links
+# Exceptions: the layer's link-keep file (id, topic, note). Report dialogue
+# lines where "¿" or "¡" hides a topic link (the engine's separators do not
+# include them). Summary on stderr; must report 0 lines, 0 stale
+links layer="": (align layer)
+    just _links "{{layer}}"
 
-_links:
-    python3 -m tools.links.link_marks src/*/ --aligned "{{tmp}}/aligned.tsv" \
-        --out "{{tmp}}/link-marks.tsv"
+_links layer="":
+    python3 -m tools.links.link_marks --layer "{{layer}}" \
+        --aligned "$({{layout}} aligned "{{layer}}")"
 
 # Every dialogue cell filter and script cell literal must name a live cell
-# (TOOLING 223); exceptions in cell-refs-keep.tsv
-cell-refs: align
-    python3 -m tools.checks.cell_refs --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \
-        --src "src/Espanol - Morrowind" "src/Espanol - Tribunal" "src/Espanol - Bloodmoon"
+# (TOOLING 223); exceptions in the layer's cell-refs-keep file
+cell-refs layer="": (align layer)
+    python3 -m tools.checks.cell_refs --layer "{{layer}}"
 
 # Every Spanish cell filter and GetPCCell/ShowMap literal must cover the
-# cells its English covers (TOOLING 241); exceptions in cell-parity-keep.tsv
-cell-parity: align
-    python3 -m tools.checks.cell_parity --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \
-        --src "src/Espanol - Morrowind" "src/Espanol - Tribunal" "src/Espanol - Bloodmoon"
+# cells its English covers (TOOLING 241); exceptions in the layer's
+# cell-parity-keep file
+cell-parity layer="": (align layer)
+    python3 -m tools.checks.cell_parity --layer "{{layer}}"
 
-# Rewrite the name fields `lint` reports to the glossary form (pass --dry-run first)
-[positional-arguments]
-lint-fix *args: align
-    python3 -m tools.terms.glossary fix "{{tmp}}/aligned.tsv" src/*/ "$@"
+# Rewrite the name fields `lint` reports to the glossary form, over every
+# layer's plugins (pass --dry-run first): `just lint-fix [layer] [--dry-run]`
+lint-fix layer="" *args: (align layer)
+    python3 -m tools.terms.glossary fix "$({{layout}} aligned "{{layer}}")" {{args}}
 
 # Report dialogue lines that accidentally hyperlink a Spanish topic id
-# (every topic id; speaker and cell filters), skipping what
-# linkmap/links.tsv declares (TOOLING 322)
-topic-collisions: align
-    python3 -m tools.links.topic_collisions "{{tmp}}/aligned.tsv" src/*/ \
-        --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" \
-             "{{tmp}}/en/Bloodmoon.json" \
-        --out "{{tmp}}/topic-collisions.tsv"
+# (every topic id; speaker and cell filters), skipping what the layer's
+# links.tsv declares (TOOLING 322)
+topic-collisions layer="": (align layer)
+    python3 -m tools.links.topic_collisions --layer "{{layer}}"
 
 # Diagnostic (TOOLING 323, 344): report dialogue lines whose links differ from
-# the English, raw (nothing excused; the accepted differences are rows of
-# linkmap/links.tsv). Not in the check set; linkmap is the link gate.
-topic-graph: align
-    just _topic-graph
+# the English, raw (nothing excused; the accepted differences are rows of the
+# layer's links.tsv). Not in the check set; linkmap is the link gate.
+topic-graph layer="": (align layer)
+    just _topic-graph "{{layer}}"
 
-_topic-graph:
-    python3 -m tools.links.topic_graph "{{tmp}}/aligned.tsv" src/*/ \
-        --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" \
-             "{{tmp}}/en/Bloodmoon.json" \
-        --out "{{tmp}}/topic-graph.tsv"
+_topic-graph layer="":
+    python3 -m tools.links.topic_graph --layer "{{layer}}"
 
-# The declared hyperlink manifest (linkmap/links.tsv, TOOLING 301): every link
-# of every spoken line declared, every English-learnable topic still learnable.
-# Must report 0 problems and 0 lost/unpaired/dead-addtopic
-linkmap: align
-    just _linkmap
+# The declared hyperlink manifest (the layer's links.tsv, TOOLING 301): every
+# link of every spoken line declared, every English-learnable topic still
+# learnable. Must report 0 problems and 0 lost/unpaired/dead-addtopic
+linkmap layer="": (align layer)
+    just _linkmap "{{layer}}"
 
-_linkmap:
-    python3 -m tools.links.linkmap check
-    python3 -m tools.links.linkmap learnable
+_linkmap layer="":
+    python3 -m tools.links.linkmap check --layer "{{layer}}"
+    python3 -m tools.links.linkmap learnable --layer "{{layer}}"
 
-# The committed English<->Spanish topic pairing (topics.tsv); must report 0 problems
-topics: align
-    just _topics
+# The committed English<->Spanish topic pairing (the layer's topics.tsv);
+# must report 0 problems
+topics layer="": (align layer)
+    just _topics "{{layer}}"
 
-_topics:
-    python3 -m tools.links.topics check
+_topics layer="":
+    python3 -m tools.links.topics check --layer "{{layer}}"
 
-# Exceptions: coverage-keep.tsv. English or Spanish fields with no partner in
-# the aligned table; must report 0 en-only, 0 es-only, 0 stale (TOOLING 177, DECISIONS 178)
-coverage: align
-    just _coverage
+# Exceptions: the layer's coverage-keep file. English or Spanish fields with
+# no partner in the aligned table; must report 0 en-only, 0 es-only, 0 stale
+# (TOOLING 177, DECISIONS 178)
+coverage layer="": (align layer)
+    just _coverage "{{layer}}"
 
-_coverage:
-    python3 -m tools.checks.coverage check
+_coverage layer="":
+    python3 -m tools.checks.coverage check --layer "{{layer}}"
 
-# Every non-text value in src/ equals the GOG masters outside DECISIONS
-# 348(3)'s exceptions (records, cells, dialogue); other exceptions live in
-# esm-drift-keep.tsv. Must report 0 drift, 0 stale. Needs tmp/en.
-esm-reverts: align
-    just _esm-reverts
+# Every non-text value of the plugins equals the GOG masters outside
+# DECISIONS 348(3)'s exceptions (records, cells, dialogue); other exceptions
+# live in the layer's esm-drift-keep file. Must report 0 drift, 0 stale.
+# Needs the English dumps.
+esm-reverts layer="": (align layer)
+    just _esm-reverts "{{layer}}"
 
-[positional-arguments]
-_esm-reverts *args:
-    python3 -m tools.checks.check_esm_reverts "$@"
+_esm-reverts layer="" *args:
+    python3 -m tools.checks.check_esm_reverts --layer "{{layer}}" {{args}}
 
 # Every DELETED interior deletes each vanilla reference of its cell, matched
-# by RefNum (DECISIONS 203); must report 0 missing, 0 orphan. Needs tmp/en.
-cell-stubs: align
-    just _cell-stubs
+# by RefNum (DECISIONS 203); must report 0 missing, 0 orphan. Needs the
+# English dumps.
+cell-stubs layer="": (align layer)
+    just _cell-stubs "{{layer}}"
 
-[positional-arguments]
-_cell-stubs *args:
-    python3 -m tools.checks.check_cell_stubs "$@"
+_cell-stubs layer="" *args:
+    python3 -m tools.checks.check_cell_stubs --layer "{{layer}}" {{args}}
 
-# Exceptions: dupes-keep.tsv. A Spanish line the English still says beside it,
-# and a renamed topic whose English original is still live; replays the load
-# order as OpenMW does. Must report 0 line, 0 topic, 0 stale (TOOLING 179)
-dupes: align
-    just _dupes
+# Exceptions: the layer's dupes-keep file. A Spanish line the English still
+# says beside it, and a renamed topic whose English original is still live;
+# replays the load order as OpenMW does. Must report 0 line, 0 topic, 0 stale
+# (TOOLING 179)
+dupes layer="": (align layer)
+    just _dupes "{{layer}}"
 
-_dupes:
-    python3 -m tools.checks.dupes check
+_dupes layer="":
+    python3 -m tools.checks.dupes check --layer "{{layer}}"
 
 # Every DECISIONS.md and TOOLING.md entry is cited in DIGEST.md (D<N>, T<N>),
 # and every cite names a real entry. Must report 0 missing, 0 unknown.
@@ -258,25 +277,34 @@ digest:
 _digest *args:
     python3 -m tools.checks.digest_check "$@"
 
+# Remove every layer's scratch outputs and built plugins
 clean:
-    rm -rf "{{tmp}}" out
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for L in $({{layout}} layers); do
+        tmp=$({{layout}} tmp "$L")
+        out=$({{layout}} out "$L")
+        rm -rf "${tmp:?}" "${out:?}"
+    done
 
-# Spellcheck Spanish text with hunspell es_ES (run inside `nix develop`)
-spell:
-    mkdir -p "{{tmp}}"
-    python3 -m tools.checks.spell "{{tmp}}/spell.tsv" spell-allow.txt src/*/ ini --skip spell-nofix.txt
+# Spellcheck a layer's Spanish text with hunspell es_ES (run inside `nix develop`)
+spell layer="":
+    mkdir -p "$({{layout}} tmp "{{layer}}")"
+    python3 -m tools.checks.spell "$({{layout}} tmp "{{layer}}")/spell.tsv" --layer "{{layer}}"
 
-# Exceptions: variety-keep.txt, which is also read as the report's own keep
-# file: a listed record with no peninsular usage left is reported as stale.
-# Not a gate -- the file is the tree's never-edited registry (TOOLING 181).
-# Report peninsular Spanish (vosotros, coger, vale...) -> tmp/variety.tsv
-variety *args:
-    mkdir -p "{{tmp}}"
-    python3 -m tools.checks.variety "{{tmp}}/variety.tsv" src/*/ ini {{args}}
+# Exceptions: the layer's variety-keep list, which is also read as the
+# report's own keep file: a listed record with no peninsular usage left is
+# reported as stale. Not a gate -- the list is the tree's never-edited
+# registry (TOOLING 181). Report peninsular Spanish (vosotros, coger, vale...)
+# -> variety.tsv in the layer's tmp folder: `just variety [layer] [--category ...]`
+variety layer="" *args:
+    mkdir -p "$({{layout}} tmp "{{layer}}")"
+    python3 -m tools.checks.variety "$({{layout}} tmp "{{layer}}")/variety.tsv" --layer "{{layer}}" {{args}}
 
-# Check data/l10n/*/es.yaml (the OpenMW engine UI) against the pinned English:
-# key parity and order, ICU placeholders, and whether a value that a
-# GameSetting already covers still agrees with it. Must report 0 errors.
+# Check the layer's OpenMW engine UI text (<context>/es.yaml) against the
+# pinned English: key parity and order, ICU placeholders, and whether a value
+# that a GameSetting already covers still agrees with it. Must report 0
+# errors. Takes --layer.
 l10n *args:
     python3 -m tools.checks.l10n_check {{args}}
 
@@ -284,17 +312,22 @@ l10n *args:
 # `just prose-report --write-plan tmp/prose-plan.tsv` writes the whole pass-6
 # partition; `just prose-report --plan tmp/prose-plan.tsv --out-dir tmp/prose`
 # writes one report per unit; a bare selector writes one report to tmp/prose.tsv:
-# `just prose-report --plugin Morrowind --quest A1_1_FindSpymaster`
+# `just prose-report --plugin Morrowind --quest A1_1_FindSpymaster`. Takes --layer.
 prose-report *args:
-    mkdir -p "{{tmp}}/prose"
-    python3 -m tools.edit.prose_report "{{tmp}}/prose.tsv" src/*/ {{args}}
+    mkdir -p tmp/prose
+    python3 -m tools.edit.prose_report tmp/prose.tsv {{args}}
 
-# Check proposed text before it is applied to src/ (requires nix develop).
+# Check proposed text before it is applied (requires nix develop).
 [positional-arguments]
 spell-batch +args:
     python3 -m tools.runs.spell_batch "$@"
 
-# Retain sequential check logs and validate required thresholds against a source basis.
+# The check set of a layer, with a receipt under its tmp folder; `out` names
+# the receipt folder (default: a new timestamped one).
+check layer="" out="":
+    python3 -m tools.checks.runner --layer "{{layer}}" {{ if out == "" { "" } else { "--out " + quote(out) } }}
+
+# Alias of the check runner, kept for one release (plan/261020-0900/D5, FU1).
 [positional-arguments]
 run-checks *args:
     python3 -m tools.checks.runner "$@"
@@ -302,6 +335,7 @@ run-checks *args:
 # One pass 6 run around the translate-batches workflow (TOOLING 345):
 # `just run prepare mw-mq 29 42 --brief scratch/b.md --what "dialogue lines"`,
 # then `just run finish tmp/runs/mw-mq-29-42.args.json [--apply --decided]`.
+# `prepare` takes --layer.
 [positional-arguments]
 run *args:
     python3 -m tools.runs.run_loop "$@"
@@ -310,53 +344,70 @@ run *args:
 hooks:
     git config core.hooksPath .githooks
 
-# Rewrite ratchet.tsv from a check receipt (default: the last run), keeping the notes
+# Rewrite a layer's ratchet from a check receipt (default: its last run),
+# keeping the notes: `just ratchet [--layer <id>] [receipt]`
 [positional-arguments]
 ratchet *args:
     @python3 -m tools.checks.runner --ratchet "$@"
 
 # Pull the records a variety report flags into a JSON batch for translation;
 # each DialogueInfo item carries ctx's context and its journals sit in
-# <out>.journals.json (TOOLING 327)
+# <out>.journals.json (TOOLING 327). Takes --layer.
 batch-extract report out *args:
     mkdir -p "$(dirname "{{out}}")"
-    python3 -m tools.edit.batch extract "{{report}}" "{{out}}" src/*/ ini {{args}}
+    python3 -m tools.edit.batch extract "{{report}}" "{{out}}" {{args}}
 
-# Write a translated batch back into src/ and its rows into linkmap/links.tsv
-# (TOOLING 325; pass --dry-run first)
+# Write a translated batch back into the layer's plugins and its rows into the
+# layer's links.tsv (TOOLING 325; pass --dry-run first). Takes --layer.
 batch-apply batch *args:
-    python3 -m tools.edit.batch apply "{{batch}}" src/*/ ini {{args}}
+    python3 -m tools.edit.batch apply "{{batch}}" {{args}}
 
-# Apply whole-word replacements from a TSV (from<TAB>to) to the Spanish text
+# The workflow's dry-run of one batch file against a layer: checks only.
+batch-apply-dry layer batch:
+    python3 -m tools.edit.batch apply "{{batch}}" --layer "{{layer}}" --dry-run
+
+# Apply whole-word replacements from a TSV (from<TAB>to) to a layer's Spanish
+# text; the layer's spell-nofix list is never edited. Takes --layer.
 replace fixes *args:
-    python3 -m tools.edit.replace "{{fixes}}" src/*/ --exclude spell-nofix.txt {{args}}
+    python3 -m tools.edit.replace "{{fixes}}" {{args}}
 
-# release/tes3-es/ is a plain OpenMW data directory: the built plugins, the
-# tracked data/ assets, LEEME.txt (from dist/) and pegar-en-openmw.cfg, the
-# lines a player pastes at the end of their own openmw.cfg (data= with a
-# placeholder path, content=, and the Morrowind.ini text as fallback= lines).
-# It is not chained with config=: OpenMW makes the last config directory the
-# user one, so settings, keybindings and logs would land in it.
+# The release folder is a plain OpenMW data directory: the layer's built
+# plugins, its tracked assets, LEEME.txt (from its player notes) and
+# pegar-en-openmw.cfg, the lines a player pastes at the end of their own
+# openmw.cfg (data= with a placeholder path, content= in load order, and the
+# Morrowind.ini text as fallback= lines). It is not chained with config=:
+# OpenMW makes the last config directory the user one, so settings,
+# keybindings and logs would land in it.
 # Assemble the player folder and zip it
-release: build
-    rm -rf release/tes3-es release/tes3-es*.zip
-    mkdir -p release/tes3-es
-    cp out/*.esp release/tes3-es/
-    (cd data && git ls-files -z Bookart Sound Textures l10n) \
-        | rsync -a --from0 --files-from=- data/ release/tes3-es/
-    sed 's/@VERSION@/{{version}}/' dist/LEEME.txt > release/tes3-es/LEEME.txt
-    printf '%s\n' '{{version}}' > release/tes3-es/VERSION
-    { \
-        echo '# --- tes3-es: inicio ---'; \
-        echo '# tes3-es {{version}}: Morrowind en español para OpenMW. Instrucciones en LEEME.txt.'; \
-        echo '# Pega todo este bloque al final de tu openmw.cfg y cambia la ruta de'; \
-        echo '# data= por la ruta completa de la carpeta tes3-es.'; \
-        echo 'data="/ruta/completa/a/tes3-es"'; \
-        echo 'content=Espanol - Morrowind.esp'; \
-        echo 'content=Espanol - Tribunal.esp'; \
-        echo 'content=Espanol - Bloodmoon.esp'; \
-        python3 -m tools.build.fallback data/Morrowind.ini; \
-        echo '# --- tes3-es: fin ---'; \
-    } > release/tes3-es/pegar-en-openmw.cfg
-    (cd release && zip -qr "tes3-es-{{version}}.zip" tes3-es)
-    ls -la "release/tes3-es-{{version}}.zip"
+release layer="": (build layer)
+    #!/usr/bin/env bash
+    set -euo pipefail
+    L=$({{layout}} layer "{{layer}}")
+    name=$({{layout}} release "$L")
+    version=$({{layout}} version "$L")
+    out=$({{layout}} out "$L")
+    art=$({{layout}} path "$L" assets)
+    folder="release/${name:?}"
+    rm -rf "$folder" "release/$name"*.zip
+    mkdir -p "$folder"
+    while IFS= read -r plugin; do
+        cp "$out/$plugin" "$folder/"
+    done < <({{layout}} content "$L")
+    (cd "$art" && git ls-files -z Bookart Sound Textures l10n) \
+        | rsync -a --from0 --files-from=- "$art/" "$folder/"
+    sed "s/@VERSION@/$version/" "$({{layout}} path "$L" leeme)" > "$folder/LEEME.txt"
+    printf '%s\n' "$version" > "$folder/VERSION"
+    {
+        echo "# --- $name: inicio ---"
+        echo "# $name $version: Morrowind en español para OpenMW. Instrucciones en LEEME.txt."
+        echo '# Pega todo este bloque al final de tu openmw.cfg y cambia la ruta de'
+        echo "# data= por la ruta completa de la carpeta $name."
+        echo "data=\"/ruta/completa/a/$name\""
+        while IFS= read -r plugin; do
+            echo "content=$plugin"
+        done < <({{layout}} content "$L")
+        python3 -m tools.build.fallback "$({{layout}} path "$L" ini-built)"
+        echo "# --- $name: fin ---"
+    } > "$folder/pegar-en-openmw.cfg"
+    (cd release && zip -qr "$name-$version.zip" "$name")
+    ls -la "release/$name-$version.zip"

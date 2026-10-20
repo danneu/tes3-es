@@ -11,8 +11,8 @@ from pathlib import Path
 import subprocess
 from typing import Any
 
-from tools.repo import ROOT
 from tools.checks import spell
+from tools.layout import tree
 
 JsonObject = dict[str, Any]
 
@@ -41,19 +41,25 @@ def target(item: Any) -> dict[str, str]:
     return ref
 
 
-def inspect(root: Path, paths: list[Path]) -> JsonObject:
-    """Check complete proposals with the corpus rules, then recheck input bytes."""
+def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) -> JsonObject:
+    """Check complete proposals with the corpus rules (the word lists and the
+    deliberate misspellings), then recheck input bytes."""
     if not paths:
         raise ValueError('at least one explicit batch is required')
-    root = root.resolve()
     inputs: list[Path] = [path.resolve() for path in paths]
-    rules: list[Path] = [root / 'spell-allow.txt', root / 'spell-nofix.txt']
+    allow_rules = [path.resolve() for path in allow_paths]
+    skip_rules = [path.resolve() for path in skip_paths]
+    rules: list[Path] = allow_rules + skip_rules
     snapshots: dict[Path, bytes] = {path: path.read_bytes() for path in inputs + rules}
-    allow: set[str]
-    skip: set[str]
-    allow, skip = spell.parse_allow(snapshots[rules[0]].decode('utf-8'))
-    skip |= {line.split('#', 1)[0].strip().lower()
-             for line in snapshots[rules[1]].decode('utf-8').splitlines()} - {''}
+    allow: set[str] = set()
+    skip: set[str] = set()
+    for path in allow_rules:
+        words, ids = spell.parse_allow(snapshots[path].decode('utf-8'))
+        allow |= words
+        skip |= ids
+    for path in skip_rules:
+        skip |= {line.split('#', 1)[0].strip().lower()
+                 for line in snapshots[path].decode('utf-8').splitlines()} - {''}
     counts: Counter[str] = Counter()
     locations: dict[str, dict[tuple[str, ...], JsonObject]] = {}
     seen: set[tuple[str, ...]] = set()
@@ -92,7 +98,7 @@ def inspect(root: Path, paths: list[Path]) -> JsonObject:
     def binding(path: Path) -> dict[str, str]:
         return dict(path=str(path), sha256=hashlib.sha256(snapshots[path]).hexdigest())
 
-    return dict(version=1, advisory=True, root=str(root), inputs=[binding(p) for p in inputs],
+    return dict(version=1, advisory=True, inputs=[binding(p) for p in inputs],
                 rules=[binding(p) for p in rules], items=len(seen), skipped=skipped,
                 unknown_words=len(rows), occurrences=sum(row['occurrences'] for row in rows),
                 unknown=rows)
@@ -100,11 +106,20 @@ def inspect(root: Path, paths: list[Path]) -> JsonObject:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--layer', help='the layer whose lists apply (default: the root layer)')
+    parser.add_argument('--allow', action='append', type=Path,
+                        help="a word list; repeatable (default: the layer's)")
+    parser.add_argument('--skip', action='append', type=Path,
+                        help="a list of deliberate misspellings; repeatable (default: the layer's)")
     parser.add_argument('batches', nargs='+', type=Path)
     args = parser.parse_args(argv)
     try:
-        report: JsonObject = inspect(args.root, args.batches)
+        layout = tree()
+        layer = layout.layer(args.layer).id
+        allow = args.allow or layout.chain(layer, 'spell-allow')
+        skip = args.skip if args.skip is not None else (
+            [layout.path(layer, 'spell-nofix')] if layout.has(layer, 'spell-nofix') else [])
+        report: JsonObject = inspect(allow, skip, args.batches)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f'spell-batch: {exc}', file=sys.stderr)
         return 2

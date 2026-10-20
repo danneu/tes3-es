@@ -2,15 +2,19 @@
 """Count same-speaker twin drift: one NPC saying one English line two ways.
 
 Usage:
-    twin_drift.py <aligned.tsv> <src_dir>... [--out tmp/twin-drift.tsv]
-                  [--out-speakerless tmp/twin-drift-speakerless.tsv]
-                  [--keep twins-keep.tsv] [--sex-words twins-sex-words.tsv]
+    python3 -m tools.checks.twin_drift [<aligned.tsv> <src_dir>...] [--layer <id>]
+                  [--out <tsv>] [--out-speakerless <tsv>]
+                  [--keep <tsv>] [--sex-words <tsv>]
+
+The defaults are the layer's (tools/layout.py): its aligned table, its own
+plugin directories, reports in its tmp folder, its `twins-keep` file and its
+ancestry's `twins-sex-words` list.
 
 A group is one speaker id and one English text (DialogueInfo `text`, after
 stripping surrounding whitespace) whose Spanish twins do not all read the
 same. A player who repeats the choice or reloads hears both, and the
 conventions rule is that identical English and filters get identical
-Spanish. The count is a ratchet metric in `ratchet.tsv`, held at 0 since
+Spanish. The count is a ratchet metric of the layer's ratchet, held at 0 since
 the sweep (DECISIONS 258); the check is TOOLING 229.
 
 The speaker is the DialogueInfo's `speaker_id` in the Spanish plugins (the
@@ -47,7 +51,7 @@ audit's classification:
     ending). When every copy of one variant is such a sex copy and the two
     are filtered to opposite speaker sexes (every copy of one Male, every
     copy of the other Female), the Male text is compared with the Female
-    one after the rows of twins-sex-words.tsv (masculine, feminine, note)
+    one after the rows of the `twins-sex-words` list (masculine, feminine, note)
     are applied: each row whose masculine word or phrase is in the Male
     text and whose feminine one is in the Female text replaces the first
     with the second, longest rows first, and what is left must differ only
@@ -58,7 +62,7 @@ audit's classification:
 
 A group that differs on purpose, where each copy must say something the
 other must not (DECISIONS 258: an item word, a topic id only one plugin
-has), is excused by a row of twins-keep.tsv (kind, who, en, variants,
+has), is excused by a row of the `twins-keep` file (kind, who, en, variants,
 note; kind "speaker" with the speaker id as who, or "topic" with the
 Spanish topic id of a speakerless group; en the English line; variants the
 number of Spanish wordings the group was accepted with). A group with
@@ -75,7 +79,7 @@ Summary on stderr, so the check runner can ratchet it:
         W records (not ratcheted) -> <out>
 
 K counts the groups a keep row excused; S counts the stale rows of both
-twins-keep.tsv and twins-sex-words.tsv. The exit code is 1 when a row of
+the `twins-keep` file and the `twins-sex-words` list. The exit code is 1 when a row of
 either is stale, else 0; the group count is the report.
 """
 
@@ -93,12 +97,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
-DEF_OUT = os.path.join(HERE, "tmp", "twin-drift.tsv")
-DEF_OUT_SPEAKERLESS = os.path.join(HERE, "tmp", "twin-drift-speakerless.tsv")
-DEF_KEEP = os.path.join(HERE, "twins-keep.tsv")
-DEF_SEX_WORDS = os.path.join(HERE, "twins-sex-words.tsv")
+from tools.layout import tree  # noqa: E402
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
 SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
 KINDS: tuple[str, ...] = ("speaker", "topic")
@@ -204,7 +203,7 @@ def word_re(words: str) -> re.Pattern[str]:
 
 @dataclass
 class SexWords:
-    """The rows of twins-sex-words.tsv: a masculine word or phrase of the
+    """The rows of the `twins-sex-words` list: a masculine word or phrase of the
     Male half of a split line and the feminine one its Female half says
     instead ("sacerdote" / "sacerdotisa", "soy mi propio armero" / "de las
     labores de armero me encargo yo misma"), and the rows a pair used."""
@@ -367,7 +366,7 @@ def groups(aligned: str, who: dict[str, str],
     `voices` holds the lower-cased Voice topic ids, whose short lines are
     barks; a group is a bark group when every one of its lines is voiced.
     `faction` and `sex` map an id to its speaker_faction and speaker_sex
-    filters, and `words` holds the rows of twins-sex-words.tsv (see
+    filters, and `words` holds the rows of the `twins-sex-words` list (see
     `deliberate`).
     """
     said, voiced = drifting(*collect(aligned, who, voices or set(), False), faction, sex,
@@ -432,16 +431,31 @@ def records(found: list[Group]) -> int:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("aligned")
-    parser.add_argument("src", nargs="+")
-    parser.add_argument("--out", default=DEF_OUT)
-    parser.add_argument("--out-speakerless", default=DEF_OUT_SPEAKERLESS)
-    parser.add_argument("--keep", default=DEF_KEEP,
+    parser.add_argument("aligned", nargs="?")
+    parser.add_argument("src", nargs="*")
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
+    parser.add_argument("--out")
+    parser.add_argument("--out-speakerless")
+    parser.add_argument("--keep",
                         help="groups that differ on purpose (kind, who, en, variants, note)")
-    parser.add_argument("--sex-words", default=DEF_SEX_WORDS,
+    parser.add_argument("--sex-words",
                         help="words the halves of a split line may differ in "
                              "(masculine, feminine, note)")
     args = parser.parse_args(argv[1:])
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    args.aligned = args.aligned or str(layout.aligned(layer))
+    args.src = args.src or [str(d) for d in layout.plugin_dirs(layer)]
+    args.out = args.out or str(layout.tmp(layer) / "twin-drift.tsv")
+    args.out_speakerless = args.out_speakerless or str(
+        layout.tmp(layer) / "twin-drift-speakerless.tsv")
+    args.keep = args.keep or str(layout.path(layer, "twins-keep"))
+    if args.sex_words is None:
+        lists = layout.chain(layer, "twins-sex-words")
+        if len(lists) > 1:
+            parser.error("one sex-word list per run: the stale rule cannot yet "
+                         "merge an ancestry's lists")
+        args.sex_words = str(lists[0])
     keep = read_keep(args.keep)
     words = read_sex_words(args.sex_words)
     used: set[keeps.Key] = set()

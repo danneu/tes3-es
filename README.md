@@ -95,9 +95,15 @@ is free-form text for people, not something the scripts read. Notes live only in
     nix develop      # shell with all build and checking tools
     just find "text seen in game"
     # edit the JSON "text"/"name" fields in src/
-    just build       # src/ + tracked assets -> out/*.esp + out/tes3-es.bsa
-    just bsa         # tracked Bookart/, Sound/, Textures/ -> out/tes3-es.bsa
-    just release     # release/tes3-es/ and release/tes3-es-<version>.zip for players
+    just build [layer]    # a layer's plugins + tracked assets -> its out folder (.esp + .bsa)
+    just bsa [layer]      # its tracked Bookart/, Sound/, Textures/ -> <release name>.bsa
+    just release [layer]  # release/<name>/ and release/<name>-<version>.zip for players
+    just check [layer]    # the layer's whole check set, with a receipt
+
+Every recipe that reads a layer takes it as its first argument (or
+`--layer <id>` where it passes arguments on to a tool); left out, it is the
+root layer, `core`. `python3 -m tools.layout --help` lists the questions the
+layout module answers for scripts, such as `python3 -m tools.layout path core links`.
 
 `nix develop` needs flakes enabled: add
 `experimental-features = nix-command flakes` to `nix.conf` (or pass
@@ -169,10 +175,9 @@ commented line to copy into `.envrc`.
     sh tools/runs/make_units.sh <prefix> <from> <to> [width]   # the extract step alone
     sh tools/runs/apply_run.sh                                 # dry-run, then apply a file list
     nix develop -c just spell-batch tmp/batches/b.verified.json   # spellcheck proposed text
-    sh scripts/pass6/checks.sh                                    # the full check set
-    just run-checks --out tmp/checks/run32-1   # the whole check set, with a receipt
+    just check [layer] [out]  # the whole check set, with a receipt (out: its folder)
     just hooks                # install .githooks: the check set runs before a commit
-    just ratchet              # lower ratchet.tsv to the last run's values
+    just ratchet              # lower the layer's ratchet to the last run's values
 
     python3 -m unittest discover -s tests -v   # the tooling's behavioral fixtures
 
@@ -273,7 +278,7 @@ English dialogue topic each Spanish one translates.
 | `coverage-keep.tsv`       | side, type, id, field, note (`*` field)                                                                        | a field `align` reports en-only/es-only that is not a real gap                                                                                    | `tools/checks/coverage.py` via `keeps.py`                                                                            | `just coverage` (in `just lint`): `coverage: stale coverage-keep.tsv:<line> <key> <note>`; must be 0 en-only, 0 es-only, 0 stale                                                                                                                                                                                             |
 | `dupes-keep.tsv`          | kind, topic, id, note (`*` id)                                                                                 | a duplicate Spanish line, or a renamed topic's live English twin, the owner accepted                                                              | `tools/checks/dupes.py` via `keeps.py`                                                                               | `just dupes` (in `just lint`): `dupes: stale dupes-keep.tsv:<line> <key> <note>`; must be 0 line, 0 topic, 0 stale                                                                                                                                                                                                           |
 | `link-keep.tsv`           | id, topic, note                                                                                                | a dialogue line whose hidden link (an inverted `¿`/`¡`) the owner accepted                                                                        | `tools/links/link_marks.py` via `keeps.py`                                                                          | `just links`, an optional narrow diagnostic now that `linkmap` gates the resulting link behavior: `links: stale link-keep.tsv:<line> <key> <note>`                                                                                                                                                                         |
-| `ratchet.tsv`             | check, metric, value, note                                                                                     | the accepted baseline for a count that is not a gate yet (variety-keep rows with no usage left, topics warnings, same-speaker twin groups) | `tools/checks/runner.py` via `keeps.py`                                                                        | `just run-checks` / `sh scripts/pass6/checks.sh`: above the baseline is `ratchet: <check>.<metric> <value> > <baseline>`, below it is `... < <baseline>, lower it`, and a row whose metric the run did not produce is `ratchet: stale ratchet.tsv:<line> <key> <note>`. `just ratchet` rewrites the values                   |
+| `ratchet.tsv`             | check, metric, value, note                                                                                     | the accepted baseline for a count that is not a gate yet (variety-keep rows with no usage left, topics warnings, same-speaker twin groups) | `tools/checks/runner.py` via `keeps.py`                                                                        | `just check`: above the baseline is `ratchet: <check>.<metric> <value> > <baseline>`, below it is `... < <baseline>, lower it`, and a row whose metric the run did not produce is `ratchet: stale ratchet.tsv:<line> <key> <note>`. `just ratchet` rewrites the values                   |
 | `spell-allow.txt`         | `word  # reason` (case-insensitive, accent-sensitive), or `id:Type:id  # reason` to skip a record's spellcheck | a Spanish word hunspell es_ES does not know but is correct, or a record exempt from spellcheck                                                    | `tools/checks/spell.py`, and `tools/runs/spell_batch.py` for proposed text                                        | `just spell` (inside `nix develop`): the word/record reappears in `tmp/spell.tsv`, `spell: N unknown words...` nonzero. Not a "never edit" list like spell-nofix.txt: no script refuses to rewrite a record for being listed here                                                                                            |
 | `spell-nofix.txt`         | `Type:id  # reason`                                                                                            | a record with a deliberate misspelling                                                                                                            | `tools/checks/spell.py` (skips its check)                                                                            | listed records are never rewritten by `just replace` (`--exclude`), `tools/terms/glossary.py lint-fix`, `tools/edit/batch.py`, the book scripts, the case scripts or `tools/edit/prose_report.py`; a stale row (a fix already applied but still listed) silently keeps protecting a record that no longer needs it                     |
 | `topics.tsv`              | master, kind, topic_en, topic_es, note                                                                         | the registry row pairing one English topic to its Spanish translation (not an exception)                                                          | `tools/tree/align.py` (`pair_topics` stage 0), `tools/links/topics.py check`                                           | `just topics` (in `just lint`): `topics: N problems (rows M) -> ...`, must be 0. Maintained by `python3 -m tools.links.topics seed` and `tools/edit/rename_topic.py`, hand-edited only for rows the pairing cannot settle                                                                                                           |
@@ -281,20 +286,23 @@ English dialogue topic each Spanish one translates.
 | `variety-lexicon.tsv`     | pattern, note, replacement (tab separated)                                                                     | one peninsular usage `variety` flags and its neutral Latin American replacement                                                                   | `tools/checks/variety.py`                                                                                            | not read by `keeps.py`, no staleness rule; a wrong pattern shows up as wrong or missing hits in `tmp/variety.tsv` under `just variety`                                                                                                                                                                                       |
 
 `.githooks/pre-commit` runs the staged check subset before a commit, and `git
-config core.hooksPath .githooks` (or `just hooks`) installs it. It runs
-`sh scripts/pass6/checks.sh --staged` when the staged tree touches anything the
-checks read -- `src/`, `tools/`, `terms/`, `ini/`, `tests/`, the root `*.tsv`
-and `*.txt` files, `justfile` -- and `python3 -m unittest discover -s tests`
-first when `tools/` or `tests/` are staged. The selector compares staged
-Dialogue JSON with `HEAD`: `topics` ignores only changes to existing
-`DialogueInfo.text` values, while `dupes` additionally requires the record to
-remain speaking. Added or deleted records, changed ids, filters or deletion
-flags, blank/nonblank transitions, source-manifest changes and checker changes
-run the structural checks. A docs-only commit (`*.md`, `scratch/`, `docs/`,
-`voice/`, `data/`) prints one line and exits 0. Run `sh scripts/pass6/checks.sh`
-without `--staged` for every check unconditionally. `SKIP_CHECKS=1 git commit`
-bypasses the hook and says so. Without `nix` on PATH the spell check fails, and
-that failure is the hook's.
+config core.hooksPath .githooks` (or `just hooks`) installs it. The hook only
+calls `python3 -m tools.checks.runner --staged`; the runner decides
+(plan/261020-0900/I4). It classifies each staged path through the layout
+module: code (`tools/`, `tests/`, the `scripts/` alias, `justfile`) runs
+`python3 -m unittest discover -s tests` first and then every check; a part of
+a layer that a check reads (its plugins, ini, terms, topic registry, links,
+keep and table files, or its `layer.toml`) runs every check; a commit that
+stages only the decision logs or the digest runs only the digest gate; any
+other path (other docs, scratch, assets, voice files) runs nothing. The
+selector compares staged Dialogue JSON with `HEAD`: `topics` ignores only
+changes to existing `DialogueInfo.text` values, while `dupes` additionally
+requires the record to remain speaking. Added or deleted records, changed
+ids, filters or deletion flags, blank/nonblank transitions, layer
+declarations and checker changes run the structural checks. Run `just check`
+for every check unconditionally. `SKIP_CHECKS=1 git commit` bypasses the hook
+and says so. Without `nix` on PATH the spell check fails, and that failure is
+the hook's.
 
 `terms/` is the single authority for current terminology. Each stable concept
 ID carries English forms and sense, preferred and accepted Spanish, rationale,
@@ -419,8 +427,9 @@ brief: "scratch/20260904-variety-brief.md", what: "dialogue lines"}`.
 
 In `tools/runs/`, `make_units.sh` re-extracts a range of plan units (plan
 frozen in `tables/prose-plan.tsv`) and dedupes cross-unit twins,
-`apply_run.sh` dry-runs then applies a run's verified chunks, and `checks.sh`
-forwards to `just run-checks`. `run_loop.py` (`just run`) joins them for
+`apply_run.sh` dry-runs then applies a run's verified chunks, and
+`scripts/pass6/checks.sh` stays one release as an alias of the check runner.
+`run_loop.py` (`just run`) joins them for
 one run, in two halves around the workflow, which only the session can
 launch. `prepare` extracts the units and writes the workflow's args to
 `tmp/runs/<name>.args.json`. `finish` reads that file and the workflow

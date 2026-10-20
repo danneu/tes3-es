@@ -2,8 +2,10 @@
 """Compare the Spanish dialogue's hyperlink graph with the English one.
 
 Usage:
-    topic_graph.py <aligned.tsv> <src_dir>...
-        --en <english.json>... [--out tmp/topic-graph.tsv]
+    python3 -m tools.links.topic_graph [<aligned.tsv> <src_dir>...] [--layer <id>]
+        [--en <english.json>...] [--out <report.tsv>]
+
+The defaults are the layer's (tools/layout.py), as for linkmap.
 
 The engine turns a topic id into a hyperlink wherever its keyword walk finds
 it: a match may start at the text start or right after one of the seven
@@ -75,7 +77,7 @@ none), for a stray row `topic_en` names the English id(s) the Spanish topic
 pairs with. `en` and `es` are escaped like aligned.tsv (\\n, \\r, \\t).
 
 The report is raw: nothing is excused. The accepted exceptions are rows of
-linkmap/links.tsv (`en-accident`/`en-drop` for a missing link, `link` or
+the layer's links.tsv (`en-accident`/`en-drop` for a missing link, `link` or
 `accident` for a stray one), and `linkmap check` reads them; the two keep
 files this script used to read were deleted (TOOLING 344).
 
@@ -98,9 +100,6 @@ from tools.tree.aligned import read_aligned  # noqa: E402
 if TYPE_CHECKING:
     from tools.links.topics import Registry
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
-DEF_OUT = os.path.join(HERE, "tmp", "topic-graph.tsv")
 
 COLUMNS = ["kind", "topic_en", "topic_es", "type", "id", "dialogue_type",
            "speaker", "en", "es"]
@@ -431,13 +430,22 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
 
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("aligned", help="tmp/aligned.tsv")
-    p.add_argument("src_dirs", nargs="+", help="unpacked Spanish plugin directories")
-    p.add_argument("--en", nargs="+", required=True, help="English master JSON")
-    p.add_argument("--out", default=DEF_OUT, help="TSV report to write")
+    p.add_argument("aligned", nargs="?", help="the aligned table")
+    p.add_argument("src_dirs", nargs="*", help="unpacked Spanish plugin directories")
+    p.add_argument("--layer", help="the layer (default: the root layer)")
+    p.add_argument("--en", nargs="+", help="English master JSON")
+    p.add_argument("--out", help="TSV report to write")
     args = p.parse_args(argv)
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    args.aligned = args.aligned or str(layout.aligned(layer))
+    args.src_dirs = args.src_dirs or [str(d) for item in layout.ancestry(layer)
+                                      for d in layout.plugin_dirs(item.id)]
+    args.en = args.en or [str(layout.english(m)) for m in layout.masters(layer)]
+    args.out = args.out or str(layout.tmp(layer) / "topic-graph.tsv")
     missing, stray = check(args.aligned, args.src_dirs, args.en, args.out,
-                           align.read_topics())
+                           align.read_topics(layout.place(layer, "topics")))
     print(f"topic-graph: {missing} missing, {stray} stray -> {args.out}",
           file=sys.stderr)
     return 0

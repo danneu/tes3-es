@@ -1,14 +1,23 @@
-"""Run the required checks sequentially and retain source-bound evidence.
+"""Run the required checks of a layer sequentially and retain source-bound evidence.
+
+Usage: python3 -m tools.checks.runner [--layer ID] [--out DIR | --status DIR |
+       --ratchet [RECEIPT]] [--staged]
+
+`just check [layer]` runs it; `--staged` is the pre-commit hook's mode, which
+selects the checks the staged paths can affect and runs the unit tests when
+code or tests are staged (plan/261020-0900/I4). Every path comes from
+tools/layout.py: the commands, the receipt basis, the receipts under the
+layer's tmp folder, the ratchet file and the classification of a staged path.
 
 Some of the counts a run records cannot be zero yet: the `variety` rows
 that no longer excuse a hit, the `topics` heuristic warnings, the live
 Spanish topics the pairing leaves unplaced and the `twins` same-speaker
-drift groups. They are not gates, so nothing stopped them from rising. `ratchet.tsv` at the root
-(check, metric, value, note) is the baseline for exactly the metrics it
-lists: a run above its value fails, and a run below it fails too, with
-`lower it`, so the file always states the truth and an improvement is a
-visible diff. `checks.py --ratchet` writes the last run's values back into
-the file, keeping the notes.
+drift groups. They are not gates, so nothing stopped them from rising. The
+layer's ratchet file (check, metric, value, note) is the baseline for
+exactly the metrics it lists: a run above its value fails, and a run below
+it fails too, with `lower it`, so the file always states the truth and an
+improvement is a visible diff. `--ratchet` writes the last run's values back
+into the file, keeping the notes.
 """
 import argparse
 import copy
@@ -24,71 +33,73 @@ import sys
 from collections.abc import Callable
 from typing import Any, TypeAlias
 
+from tools.layout import UNCHECKED as UNCHECKED_PARTS, Tree, tree
+from tools.tree import keeps  # the one reader for the tree's TSV files, TOOLING 181
+
 JsonObject: TypeAlias = dict[str, Any]
 BlobReader: TypeAlias = Callable[[str, str], bytes | None]
 
-from tools.tree import keeps  # noqa: E402  (the one reader for the tree's TSV files, TOOLING 181)
-from tools.repo import ROOT  # noqa: E402
-COMMANDS: dict[str, list[str]] = {
-    # Alignment is shared by every table-backed checker. Keep it in the
-    # receipt as an ordinary check, then call dependency-free leaf recipes;
-    # the public `just lint`, `just links`, etc. still align themselves for
-    # standalone use.
-    'align': ['just', 'align'],
-    'lint': ['just', '_lint', '--json'],
-    # Every cell a filter or script names must still exist at runtime
-    # (English masters from `align`, then the Spanish plugins).
-    'cell-refs': ['python3', '-m', 'tools.checks.cell_refs',
-                  '--en', 'tmp/en/Morrowind.json', 'tmp/en/Tribunal.json',
-                  'tmp/en/Bloodmoon.json',
-                  '--src', 'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
-                  'src/Espanol - Bloodmoon'],
-    # Every Spanish cell filter and GetPCCell/ShowMap literal covers the
-    # cells its English covers (value level, no record ids; TOOLING 241).
-    'cell-parity': ['python3', '-m', 'tools.checks.cell_parity',
-                    '--en', 'tmp/en/Morrowind.json', 'tmp/en/Tribunal.json',
-                    'tmp/en/Bloodmoon.json',
-                    '--src', 'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
-                    'src/Espanol - Bloodmoon'],
-    'typecheck': ['just', '_typecheck'],
-    'build': ['just', 'build'],
-    'spell': ['nix', 'develop', '-c', 'just', 'spell'],
-    'variety': ['just', 'variety'],
-    # The declared hyperlink manifest (linkmap/README.md, TOOLING 301): every
-    # link of every spoken line declared in linkmap/links.tsv, and every topic
-    # the English makes learnable still learnable in Spanish. It is the link
-    # gate: `topic-graph` is no longer run here (TOOLING 323), because every
-    # missing or stray link it reports is also a linkmap problem
-    # (tests/test_linkmap.py#TopicGraphSubsumedTest). `just
-    # topic-graph` stays as a diagnostic.
-    'linkmap': ['python3', '-m', 'tools.links.linkmap', 'check'],
-    'linkmap-learnable': ['python3', '-m', 'tools.links.linkmap', 'learnable'],
-    'topics': ['just', '_topics'],
-    'coverage': ['just', '_coverage'],
-    'esm-reverts': ['just', '_esm-reverts', '--json'],
-    # Every DELETED interior deletes each vanilla reference of its cell, by
-    # RefNum (DECISIONS 203); a gate, no ratchet row.
-    'cell-stubs': ['just', '_cell-stubs', '--json'],
-    'dupes': ['just', '_dupes'],
-    # One speaker saying one English line two ways (tools/checks/twin_drift.py);
-    # ratcheted in ratchet.tsv at 0, deliberate groups in twins-keep.tsv.
-    'twins': ['python3', '-m', 'tools.checks.twin_drift', 'tmp/aligned.tsv',
-              'src/Espanol - Morrowind', 'src/Espanol - Tribunal',
-              'src/Espanol - Bloodmoon'],
-    # Every DECISIONS and TOOLING entry is cited in DIGEST.md, and every
-    # cite names a real entry (tools/checks/digest_check.py).
-    'digest': ['just', '_digest', '--json'],
-}
+
+def commands_for(layer: str) -> dict[str, list[str]]:
+    """The check set of one layer, in run order."""
+    return {
+        # Alignment is shared by every table-backed checker. Keep it in the
+        # receipt as an ordinary check, then call dependency-free leaf recipes;
+        # the public `just lint`, `just links`, etc. still align themselves for
+        # standalone use.
+        'align': ['just', 'align', layer],
+        'lint': ['just', '_lint', layer, '--json'],
+        # Every cell a filter or script names must still exist at runtime
+        # (English masters from `align`, then the Spanish plugins).
+        'cell-refs': ['python3', '-m', 'tools.checks.cell_refs', '--layer', layer],
+        # Every Spanish cell filter and GetPCCell/ShowMap literal covers the
+        # cells its English covers (value level, no record ids; TOOLING 241).
+        'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
+        'typecheck': ['just', '_typecheck', layer],
+        'build': ['just', 'build', layer],
+        'spell': ['nix', 'develop', '-c', 'just', 'spell', layer],
+        'variety': ['just', 'variety', layer],
+        # The declared hyperlink manifest (docs: linkmap/README.md, TOOLING
+        # 301): every link of every spoken line declared, and every topic the
+        # English makes learnable still learnable in Spanish. It is the link
+        # gate: `topic-graph` is no longer run here (TOOLING 323), because
+        # every missing or stray link it reports is also a linkmap problem
+        # (tests/test_linkmap.py#TopicGraphSubsumedTest). `just topic-graph`
+        # stays as a diagnostic.
+        'linkmap': ['python3', '-m', 'tools.links.linkmap', 'check', '--layer', layer],
+        'linkmap-learnable': ['python3', '-m', 'tools.links.linkmap', 'learnable',
+                              '--layer', layer],
+        'topics': ['just', '_topics', layer],
+        'coverage': ['just', '_coverage', layer],
+        'esm-reverts': ['just', '_esm-reverts', layer, '--json'],
+        # Every DELETED interior deletes each vanilla reference of its cell, by
+        # RefNum (DECISIONS 203); a gate, no ratchet row.
+        'cell-stubs': ['just', '_cell-stubs', layer, '--json'],
+        'dupes': ['just', '_dupes', layer],
+        # One speaker saying one English line two ways (tools/checks/twin_drift.py);
+        # ratcheted at 0, deliberate groups in the layer's twins keep file.
+        'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
+        # Every DECISIONS and TOOLING entry is cited in the digest, and every
+        # cite names a real entry (tools/checks/digest_check.py).
+        'digest': ['just', '_digest', '--json'],
+    }
+
 
 STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts', 'cell-stubs',
                                        'linkmap', 'linkmap-learnable', 'digest')
 LINKMAP_CHECKS: tuple[str, ...] = ('linkmap', 'linkmap-learnable')
-DIGEST_INPUTS: tuple[str, ...] = ('DECISIONS.md', 'TOOLING.md', 'DIGEST.md')
-DIALOGUE_PATH = re.compile(r'^src/[^/]+/\d+_Dialogue/.*\.json$')
-SCRIPT_PATH = re.compile(r'^src/[^/]+/\d+_Script\.json$')
-SRC_TYPE_PATH = re.compile(r'^src/[^/]+/\d+_[^/]+\.json$')
-CELL_PATH = re.compile(r'^src/[^/]+/\d+_Cell/.*\.json$')
-HEADER_PATH = re.compile(r'^src/[^/]+/00_Header\.json$')
+# The checks that read only docs, for a commit that stages nothing else.
+DOC_CHECKS: tuple[str, ...] = ('digest',)
+# The doc names (tools/layout.py) the digest gate reads.
+DIGEST_DOCS: tuple[str, ...] = ('decisions', 'tooling', 'digest')
+# Code: any change can change what every check reports, and runs the tests.
+CODE_PREFIXES: tuple[str, ...] = ('tools/', 'scripts/', 'tests/')
+# Inside a plugin directory, the record files tes3conv's split writes.
+DIALOGUE_PATH = re.compile(r'^\d+_Dialogue/.*\.json$')
+SCRIPT_PATH = re.compile(r'^\d+_Script\.json$')
+TYPE_PATH = re.compile(r'^\d+_[^/]+\.json$')
+CELL_PATH = re.compile(r'^\d+_Cell/.*\.json$')
+HEADER_PATH = re.compile(r'^00_Header\.json$')
 
 
 def git_blob(root: Path, side: str, path: str) -> bytes | None:
@@ -100,8 +111,13 @@ def git_blob(root: Path, side: str, path: str) -> bytes | None:
 
 
 def staged_paths(root: Path) -> list[str]:
-    """The paths in the index relative to HEAD."""
-    result = subprocess.run(['git', 'diff', '--cached', '--name-only', '-z'],
+    """The paths in the index relative to HEAD (every path on a first commit)."""
+    head = subprocess.run(['git', 'rev-parse', '--verify', '-q', 'HEAD'], cwd=root,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    against = [] if head.returncode == 0 else [subprocess.run(
+        ['git', 'hash-object', '-t', 'tree', '/dev/null'], cwd=root,
+        stdout=subprocess.PIPE, text=True, check=True).stdout.strip()]
+    result = subprocess.run(['git', 'diff', '--cached', '--name-only', '-z', *against],
                             cwd=root, stdout=subprocess.PIPE, check=True)
     return [p.decode('utf-8') for p in result.stdout.split(b'\0') if p]
 
@@ -136,35 +152,65 @@ def dialogue_shape(blob: bytes | None, check: str) -> Any | None:
     return shaped
 
 
-def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bool:
+def kind(layout: Tree, path: str) -> str:
+    """What a staged path is to the checks: 'code', 'data' (a part a check
+    reads, or a layer declaration), 'log' (a doc the digest gate reads) or
+    'none'."""
+    if path == 'justfile' or path.startswith(CODE_PREFIXES):
+        return 'code'
+    if any(path == layout.doc(name).relative_to(layout.root).as_posix()
+           for name in DIGEST_DOCS):
+        return 'log'
+    owner = layout.owner(path)
+    if owner is not None and owner[1] not in UNCHECKED_PARTS:
+        return 'data'
+    return 'none'
+
+
+def plugin_file(owner: tuple[str, str, str] | None) -> str:
+    """The path inside its plugin directory of a plugin file, else ""."""
+    if owner is None or owner[1] != 'plugins' or '/' not in owner[2]:
+        return ''
+    return owner[2].split('/', 1)[1]
+
+
+def affects_structure(check: str, paths: list[str], read_blob: BlobReader,
+                      layout: Tree) -> bool:
     """Whether staged paths can change the invariant guarded by `check`."""
     for path in paths:
-        if path == 'justfile' or path.startswith(('tools/', 'scripts/', 'tests/')):
+        what = kind(layout, path)
+        if what == 'code':
             return True
-        if path == 'topics.tsv' or (check == 'topics' and path == RATCHET):
+        if what == 'log':
+            if check == 'digest':
+                return True
+            continue
+        owner = layout.owner(path)
+        if owner is None:
+            continue
+        part, inside = owner[1], plugin_file(owner)
+        # A layer declaration chooses the masters and plugins every check reads.
+        if part == 'declaration':
             return True
-        if check == 'dupes' and path == 'dupes-keep.tsv':
+        if part == 'topics' or (check == 'topics' and part == 'ratchet'):
+            return True
+        if check == 'dupes' and part == 'dupes-keep':
             return True
         # Any dialogue text can gain or lose a link, and a script's AddTopic
         # teaches a topic, so the manifest checks run on every such change.
-        if check in LINKMAP_CHECKS and (path.startswith('linkmap/')
-                                        or DIALOGUE_PATH.match(path)
-                                        or SCRIPT_PATH.match(path)):
+        if check in LINKMAP_CHECKS and (part == 'links' or DIALOGUE_PATH.match(inside)
+                                        or SCRIPT_PATH.match(inside)):
             return True
         # Every non-text value is compared with the masters (TOOLING 212 as
         # amended): records, cells, the keep file, and dialogue whose shape
         # outside the text changed.
-        if check == 'esm-reverts' and (path == 'esm-drift-keep.tsv' or CELL_PATH.match(path)
-                                       or (SRC_TYPE_PATH.match(path) and not DIALOGUE_PATH.match(path))):
+        if check == 'esm-reverts' and (part == 'esm-drift-keep' or CELL_PATH.match(inside)
+                                       or (TYPE_PATH.match(inside)
+                                           and not DIALOGUE_PATH.match(inside))):
             return True
-        if check == 'cell-stubs' and (CELL_PATH.match(path) or HEADER_PATH.match(path)):
+        if check == 'cell-stubs' and (CELL_PATH.match(inside) or HEADER_PATH.match(inside)):
             return True
-        if check == 'digest' and path in DIGEST_INPUTS:
-            return True
-        # A layer declaration chooses the masters and plugins every check reads.
-        if path.startswith('layers/') and path.endswith('/layer.toml'):
-            return True
-        if check in ('topics', 'dupes', 'esm-reverts') and DIALOGUE_PATH.match(path):
+        if check in ('topics', 'dupes', 'esm-reverts') and DIALOGUE_PATH.match(inside):
             shape = 'topics' if check == 'esm-reverts' else check
             before = dialogue_shape(read_blob('head', path), shape)
             after = dialogue_shape(read_blob('index', path), shape)
@@ -173,35 +219,45 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader) -> bo
     return False
 
 
-def staged_commands(root: Path) -> tuple[dict[str, list[str]], JsonObject]:
-    """Select checks from staged content, failing safe to structural checks."""
-    paths = staged_paths(root)
-    reader: BlobReader = lambda side, path: git_blob(root, side, path)
-    skipped = [name for name in STRUCTURAL_CHECKS
-               if not affects_structure(name, paths, reader)]
-    commands = {name: command for name, command in COMMANDS.items()
-                if name not in skipped}
+def select(layout: Tree, layer: str, paths: list[str], read_blob: BlobReader
+           ) -> tuple[dict[str, list[str]], JsonObject, bool]:
+    """(commands, selection, run the unit tests) for staged paths.
+
+    The one place that decides what a commit runs (plan/261020-0900/I4):
+    code or data runs every check (structural checks only when the paths
+    can affect them) and code or tests run the unit tests; a commit that
+    stages only logs runs the doc checks; anything else runs nothing.
+    """
+    kinds = {kind(layout, path) for path in paths}
+    every = commands_for(layer)
+    if kinds & {'code', 'data'}:
+        skipped = [name for name in STRUCTURAL_CHECKS
+                   if not affects_structure(name, paths, read_blob, layout)]
+    elif 'log' in kinds:
+        skipped = [name for name in every if name not in DOC_CHECKS]
+    else:
+        skipped = list(every)
+    commands = {name: command for name, command in every.items() if name not in skipped}
     selection: JsonObject = {'mode': 'staged', 'paths': paths,
                              'checks': list(commands), 'skipped': skipped}
-    return commands, selection
+    return commands, selection, 'code' in kinds
 
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def basis(root: Path) -> dict[str, str]:
-    paths: set[Path] = set()
-    for directory, pattern in [('src', '*.json'), ('terms', '*.json'),
-                               ('layers', '*.toml'),
-                               ('tools', '*.py'), ('tools', '*.sh'),
-                               ('scripts', '*.sh')]:
+def basis(layout: Tree, layer: str) -> dict[str, str]:
+    """Every file a run of the layer's checks depends on, hashed: the layer's
+    inputs as the layout lists them, the code, and the docs the digest gate
+    reads. A receipt whose basis changed is stale."""
+    root = layout.root
+    paths: set[Path] = set(layout.inputs(layer))
+    for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('scripts', '*.sh')]:
         paths.update((root / directory).rglob(pattern))
-    for pattern in ('*.txt', '*.tsv', 'flake.*', 'justfile', *DIGEST_INPUTS):
-        paths.update(root.glob(pattern))
-    # The hyperlink manifest: linkmap is the link gate (TOOLING 323), so a
-    # links.tsv edit must make a saved receipt stale.
-    paths.update((root / 'linkmap').glob('*.tsv'))
+    paths.update(root.glob('flake.*'))
+    paths.add(root / 'justfile')
+    paths.update(layout.doc(name) for name in DIGEST_DOCS)
     return {str(p.relative_to(root)): sha(p) for p in sorted(paths) if p.is_file()}
 
 
@@ -277,7 +333,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if found is None:
             raise ValueError('variety summary line not found')
         hits, stale = int(found.group(1)), int(found.group(2))
-        # `stale` is recorded, not required: variety-keep.txt is also the
+        # `stale` is recorded, not required: the `variety-keep` list is also the
         # tree's registry of records no script may rewrite, so a row with no
         # peninsular usage left is a question for the owner, not a failure.
         return {'hits': hits, 'stale': stale}, hits == 0
@@ -302,7 +358,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('topics summary line not found')
         problems = int(found.group(1))
         # Heuristic warnings are diagnostic, not problems (TOOLING 175);
-        # recorded so ratchet.tsv can hold them down.
+        # recorded so the ratchet can hold them down.
         warned = one_count(r'^topics: (\d+) heuristic warnings$',
                            stdout + '\n' + stderr)
         return {'problems': problems, 'warnings': warned}, problems == 0
@@ -323,8 +379,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return ({'lines': lines, 'topics': topics, 'stale': stale},
                 lines == 0 and topics == 0 and stale == 0)
     if name == 'twins':
-        # The group count is held by ratchet.tsv (at 0 since the sweep,
-        # DECISIONS 258); a stale row of twins-keep.tsv fails here, as in
+        # The group count is held by the ratchet (at 0 since the sweep,
+        # DECISIONS 258); a stale row of the `twins-keep` file fails here, as in
         # every exception file.
         found = re.search(r'^twin-drift: (\d+) groups, \d+ records, (\d+) stale '
                           r'\(\d+ kept\) -> .+$', stdout + '\n' + stderr, re.MULTILINE)
@@ -371,7 +427,6 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     return {key: count}, count == 0
 
 
-RATCHET = 'ratchet.tsv'
 RATCHET_COLUMNS: tuple[str, ...] = ('check', 'metric', 'value', 'note')
 
 
@@ -384,9 +439,9 @@ class Baseline:
     row: keeps.Row
 
 
-def read_ratchet(root: Path) -> list[Baseline]:
+def read_ratchet(path: Path) -> list[Baseline]:
     """The ratchet rows, in file order. A missing file ratchets nothing."""
-    read = keeps.read(str(root / RATCHET), RATCHET_COLUMNS)
+    read = keeps.read(str(path), RATCHET_COLUMNS)
     rows: list[Baseline] = []
     seen: dict[tuple[str, str], keeps.Row] = {}
     for row in read.rows.values():
@@ -408,7 +463,7 @@ def produced(receipt: JsonObject) -> dict[tuple[str, str], int]:
             for metric, value in row.get('metrics', {}).items()}
 
 
-def ratchet(root: Path, receipt: JsonObject,
+def ratchet(path: Path, receipt: JsonObject,
             only: set[str] | None = None) -> JsonObject:
     """Compare the run against every ratchet row.
 
@@ -420,7 +475,7 @@ def ratchet(root: Path, receipt: JsonObject,
     now = produced(receipt)
     rows: list[JsonObject] = []
     problems: list[str] = []
-    for baseline in read_ratchet(root):
+    for baseline in read_ratchet(path):
         if only is not None and baseline.check not in only:
             continue
         value = now.get((baseline.check, baseline.metric))
@@ -436,12 +491,11 @@ def ratchet(root: Path, receipt: JsonObject,
     return {'rows': rows, 'problems': problems, 'passed': not problems}
 
 
-def rewrite(root: Path, receipt: JsonObject) -> list[str]:
-    """Write the run's values into ratchet.tsv, keeping comments and notes."""
+def rewrite(path: Path, receipt: JsonObject) -> list[str]:
+    """Write the run's values into the ratchet file, keeping comments and notes."""
     if receipt.get('selection', {}).get('mode') == 'staged':
         raise ValueError('cannot ratchet from a staged subset; run the full check set')
-    path = root / RATCHET
-    read_ratchet(root)  # the format is validated before the file is touched
+    read_ratchet(path)  # the format is validated before the file is touched
     now = produced(receipt)
     changed: list[str] = []
     lines: list[str] = []
@@ -461,24 +515,32 @@ def rewrite(root: Path, receipt: JsonObject) -> list[str]:
     return changed
 
 
-def newest(root: Path) -> Path:
-    """The receipt directory of the last run under tmp/checks."""
-    directories = [p for p in (root / 'tmp/checks').glob('*')
-                   if (p / 'receipt.json').is_file()]
+def receipts(layout: Tree, layer: str) -> Path:
+    """Where the layer's check receipts go."""
+    return layout.tmp(layer) / 'checks'
+
+
+def newest(layout: Tree, layer: str) -> Path:
+    """The receipt directory of the layer's last run."""
+    base = receipts(layout, layer)
+    directories = [p for p in base.glob('*') if (p / 'receipt.json').is_file()]
     if not directories:
-        raise ValueError('no receipt under tmp/checks; run the checks first')
+        raise ValueError(f'no receipt under {base}; run the checks first')
     return max(directories, key=lambda p: (p / 'receipt.json').stat().st_mtime)
 
 
-def execute(root: Path, out: Path, commands: dict[str, list[str]] | None = None,
+def execute(layout: Tree, layer: str, out: Path,
+            commands: dict[str, list[str]] | None = None,
             selection: JsonObject | None = None) -> JsonObject:
     """New directory only. Failures retain logs; an interrupted receipt never passes."""
-    active = commands if commands is not None else COMMANDS
+    root = layout.root
+    active = commands if commands is not None else commands_for(layer)
     selected = selection or {'mode': 'full', 'checks': list(active), 'skipped': []}
     out.mkdir(parents=True, exist_ok=False)
-    receipt: JsonObject = {'version': 1, 'root': str(root), 'status': 'running',
+    receipt: JsonObject = {'version': 1, 'root': str(root), 'layer': layer,
+               'status': 'running',
                'started': datetime.now(timezone.utc).isoformat(),
-               'basis': basis(root), 'selection': selected,
+               'basis': basis(layout, layer), 'selection': selected,
                'checks': [], 'passed': False}
     save(out / 'receipt.json', receipt)
     try:
@@ -508,13 +570,13 @@ def execute(root: Path, out: Path, commands: dict[str, list[str]] | None = None,
             print(f"{name}: {row['status']} {row.get('metrics', row.get('error', ''))}", flush=True)
         try:
             only = set(active) if selected['mode'] == 'staged' else None
-            receipt['ratchet'] = ratchet(root, receipt, only=only)
+            receipt['ratchet'] = ratchet(layout.place(layer, 'ratchet'), receipt, only=only)
         except (OSError, ValueError) as error:
             receipt['ratchet'] = {'rows': [], 'problems': [f'ratchet: {error}'],
                                   'passed': False}
         for problem in receipt['ratchet']['problems']:
             print(problem, flush=True)
-        after = basis(root)
+        after = basis(layout, layer)
         receipt['changed_inputs'] = sorted(p for p in receipt['basis'].keys() | after.keys()
                                           if receipt['basis'].get(p) != after.get(p))
         receipt['passed'] = (all(r['passed'] for r in receipt['checks'])
@@ -530,29 +592,35 @@ def execute(root: Path, out: Path, commands: dict[str, list[str]] | None = None,
     return receipt
 
 
-def inspect(root: Path, out: Path) -> JsonObject:
+def inspect(layout: Tree, out: Path,
+            commands: dict[str, list[str]] | None = None) -> JsonObject:
+    """Whether a saved receipt still stands: complete, passed, its logs intact
+    and its basis unchanged. `commands` is the check set it must have run
+    (default: its layer's)."""
     receipt = json.loads((out / 'receipt.json').read_text())
-    if receipt['version'] != 1 or receipt['root'] != str(root):
+    if receipt['version'] != 1 or receipt['root'] != str(layout.root):
         raise ValueError('unsupported receipt version or different checkout')
+    layer = receipt.get('layer') or layout.root_id
+    every = commands if commands is not None else commands_for(layer)
     checks = receipt['checks']
-    selection = receipt.get('selection', {'mode': 'full', 'checks': list(COMMANDS),
+    selection = receipt.get('selection', {'mode': 'full', 'checks': list(every),
                                            'skipped': []})
     expected = selection.get('checks', [])
     valid_selection = (selection.get('mode') in ('full', 'staged')
-                       and expected == [name for name in COMMANDS if name in expected]
-                       and set(expected) | set(selection.get('skipped', [])) == set(COMMANDS)
+                       and expected == [name for name in every if name in expected]
+                       and set(expected) | set(selection.get('skipped', [])) == set(every)
                        and not set(expected) & set(selection.get('skipped', [])))
     complete = (valid_selection and [r['name'] for r in checks] == expected
-                and all(r['command'] == COMMANDS[r['name']] and r['passed']
+                and all(r['command'] == every[r['name']] and r['passed']
                         and r['exit_code'] == 0 and r['status'] == 'passed' for r in checks))
-    current = basis(root)
+    current = basis(layout, layer)
     stale = sorted(p for p in receipt['basis'].keys() | current.keys()
                    if receipt['basis'].get(p) != current.get(p))
     damaged: list[str] = []
     for row in checks:
-        for filename, expected in row.get('logs', {}).items():
+        for filename, expected_sha in row.get('logs', {}).items():
             path = out / filename
-            if not path.exists() or sha(path) != expected:
+            if not path.exists() or sha(path) != expected_sha:
                 damaged.append(filename)
     return {'passed': bool(receipt['passed'] and receipt['status'] == 'passed'
                            and complete and not stale and not damaged),
@@ -560,48 +628,71 @@ def inspect(root: Path, out: Path) -> JsonObject:
             'changed_logs': damaged, 'checks': checks}
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+def unit_tests(root: Path) -> int:
+    """The unit tests, as the hook runs them before the checks."""
+    print('Checks: python3 -m unittest discover -s tests', flush=True)
+    return subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'],
+                          cwd=root).returncode
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--layer', help='the layer to check (default: the root layer)')
     options = parser.add_mutually_exclusive_group()
     options.add_argument('--out', type=Path, help='new receipt directory')
     options.add_argument('--status', type=Path, help='inspect existing receipt without running checks')
     options.add_argument('--ratchet', nargs='?', const='', metavar='RECEIPT',
-                         help='write the values of a receipt (default: the last '
-                         'run under tmp/checks) into ratchet.tsv')
+                         help="write the values of a receipt (default: the layer's "
+                         "last run) into the layer's ratchet file")
     parser.add_argument('--staged', action='store_true',
-                        help='skip structural checks unaffected by staged content')
-    args = parser.parse_args()
+                        help='run only what the staged paths can affect, and the '
+                        'unit tests when code or tests are staged')
+    args = parser.parse_args(argv)
     try:
+        layout = tree()
+        layer = layout.layer(args.layer).id
         if args.status:
             if args.staged:
                 raise ValueError('--staged cannot be combined with --status')
-            result = inspect(ROOT, args.status.resolve())
+            result = inspect(layout, args.status.resolve())
             print(json.dumps(result, ensure_ascii=False, indent=2))
         elif args.ratchet is not None:
             if args.staged:
                 raise ValueError('--staged cannot be combined with --ratchet')
-            directory = Path(args.ratchet).resolve() if args.ratchet else newest(ROOT)
+            directory = Path(args.ratchet).resolve() if args.ratchet else newest(layout, layer)
             receipt = json.loads((directory / 'receipt.json').read_text())
-            changed = rewrite(ROOT, receipt)
+            changed = rewrite(layout.path(layer, 'ratchet'), receipt)
             print(f"ratchet: {len(changed)} values rewritten from "
                   f"{directory / 'receipt.json'}")
             for line in changed:
                 print(f'  {line}')
             result = {'passed': True}
         else:
-            directory = args.out or ROOT / 'tmp/checks' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
-            commands, selection = (staged_commands(ROOT) if args.staged
-                                   else (COMMANDS, None))
-            if selection and selection['skipped']:
-                print('Checks: staged content skips ' + ', '.join(selection['skipped']))
-            lock_path = ROOT / 'tmp/pass6-checks.lock'
+            directory = args.out or receipts(layout, layer) / datetime.now(
+                timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+            commands: dict[str, list[str]] = commands_for(layer)
+            selection: JsonObject | None = None
+            if args.staged:
+                reader: BlobReader = lambda side, path: git_blob(layout.root, side, path)
+                commands, selection, tests = select(
+                    layout, layer, staged_paths(layout.root), reader)
+                if tests and unit_tests(layout.root) != 0:
+                    print('checks: the unit tests failed', file=sys.stderr)
+                    return 1
+                if not commands:
+                    print('Checks: nothing the checks read is staged; skipping the check set')
+                    return 0
+                if selection['skipped']:
+                    print('Checks: staged content skips ' + ', '.join(selection['skipped']))
+            lock_path = layout.tmp(layer) / 'checks.lock'
             lock_path.parent.mkdir(parents=True, exist_ok=True)
             with lock_path.open('a') as lock:
                 try:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise ValueError('another checks runner is active')
-                result = execute(ROOT, directory.resolve(), commands, selection)
+                result = execute(layout, layer, directory.resolve(), commands, selection)
             print(f"Checks {result['status']}; receipt: {directory / 'receipt.json'}")
             if result.get('changed_inputs'):
                 print('Inputs changed during checks: ' + ', '.join(result['changed_inputs']))

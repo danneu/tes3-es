@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Apply whole-word text replacements to the Spanish text in src/.
+"""Apply whole-word text replacements to a layer's Spanish text.
 
 Usage:
-    replace.py <fixes.tsv> <src_dir>... [--dry-run] [--exclude <ids.txt>]
+    python3 -m tools.edit.replace <fixes.tsv> [<src_dir>...] [--layer <id>]
+                                  [--dry-run] [--exclude <ids.txt>]
 
 <fixes.tsv>: rows `from<TAB>to[<TAB>...]`, `#` comments allowed. <ids.txt>
-lists `Type:id` records that are never edited (deliberate misspellings). Matching is
+lists `Type:id` records that are never edited (deliberate misspellings). The
+source directories and the exclusions default to the layer's (tools/layout.py):
+its own plugin directories and its `spell-nofix` list. Matching is
 whole-word and case-sensitive, so list each capitalization separately
 ("dió" and "Dió"). Applies to the same fields spell.py checks, except
 record ids: Dialogue topic ids and Cell names are identifiers and are never
@@ -88,19 +91,29 @@ def read_exclude(path):
 
 
 def main(argv):
+    from tools.layout import tree
     dry = "--dry-run" in argv
     argv = [a for a in argv if a != "--dry-run"]
-    exclude = set()
+    layer = None
+    if "--layer" in argv:
+        i = argv.index("--layer")
+        layer = argv[i + 1]
+        del argv[i:i + 2]
+    layout = tree()
+    exclude_path = None
     if "--exclude" in argv:
         i = argv.index("--exclude")
-        exclude = read_exclude(argv[i + 1])
+        exclude_path = argv[i + 1]
         del argv[i:i + 2]
-    if len(argv) < 3:
+    elif layout.has(layer, "spell-nofix"):
+        exclude_path = str(layout.path(layer, "spell-nofix"))
+    exclude = read_exclude(exclude_path) if exclude_path else set()
+    if len(argv) < 2:
         sys.exit(__doc__)
     fixes = read_fixes(argv[1])
     counts = collections.Counter()
     changed = 0
-    for path in json_files(argv[2:]):
+    for path in json_files(argv[2:] or [str(d) for d in layout.plugin_dirs(layer)]):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         before = json.dumps(data, ensure_ascii=False)

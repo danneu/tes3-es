@@ -2,9 +2,12 @@
 """Select prose records by batch unit and write a report `batch.py` can extract.
 
 Usage:
-    prose_report.py <out.tsv> <src_dir>... [selectors] [--unit NAME]
-    prose_report.py --plan <plan.tsv> --out-dir <dir> <src_dir>...
-    prose_report.py --write-plan <plan.tsv> <src_dir>...
+    python3 -m tools.edit.prose_report <out.tsv> [<src_dir>...] [selectors] [--unit NAME]
+    python3 -m tools.edit.prose_report --plan <plan.tsv> --out-dir <dir> [<src_dir>...]
+    python3 -m tools.edit.prose_report --write-plan <plan.tsv> [<src_dir>...]
+
+The source directories default to the layer's own plugins (`--layer`,
+default the root layer; tools/layout.py).
 
 The output is a TSV in `variety.py`'s report format:
 
@@ -15,13 +18,13 @@ snippet the first 80 characters of the current Spanish. `batch.py extract`
 consumes it unchanged, so the whole reviewed-batch loop works on a prose
 selection exactly as it did on a variety report:
 
-    python3 -m tools.edit.prose_report tmp/prose/mq-01.tsv src/*/ \\
+    python3 -m tools.edit.prose_report tmp/prose/mq-01.tsv \\
         --quest A1_1_FindSpymaster A1_2_AntabolisInformant
     python3 -m tools.edit.batch extract tmp/prose/mq-01.tsv \\
-        tmp/batches/mq-01.json src/*/ --chunk 30
+        tmp/batches/mq-01.json --chunk 30
 
-Records named in spell-nofix.txt and variety-keep.txt are skipped, as in
-every other scripted pass. Nothing here writes src/.
+Records the layer's `spell-nofix` and `variety-keep` lists name are skipped,
+as in every other scripted pass. Nothing here writes the plugins.
 
 Selectors (combined with AND; repeatable ones take several values)
 ------------------------------------------------------------------
@@ -31,8 +34,9 @@ Selectors (combined with AND; repeatable ones take several values)
                               lands in exactly one unit)
     --topic <topic id>...     DialogueInfo living under that Dialogue topic
                               (a Journal topic id selects its journal text)
-    --plugin <name>           Morrowind | Tribunal | Bloodmoon, matched
-                              against the src/ folder name
+    --plugin <name>           Morrowind | Tribunal | Bloodmoon: the master
+                              the plugin directory translates, as its layer
+                              declares it
     --type <kind>...          Topic | Greeting | Voice | Persuasion | Journal
     --unattached              only lines with no Journal filter: greetings,
                               topic explanations, services, voice lines
@@ -75,8 +79,7 @@ import sys
 from tools.edit import batch  # noqa: E402
 from tools.checks import variety  # noqa: E402
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
+from tools.layout import tree  # noqa: E402
 
 SNIPPET = 80
 
@@ -86,8 +89,9 @@ SNIPPET = 80
 MAIN_QUEST_RE = re.compile(
     r"^(A1|A2|B1|B2|B2a|B2b|B2c|B3|B4|B5|B6|B7|B8|C0|C1|C2|C3|CX)_", re.I)
 
-PLUGIN_KEYS = {"morrowind": "Morrowind", "tribunal": "Tribunal",
-               "bloodmoon": "Bloodmoon"}
+# The unit-name prefixes of the pass-6 plan for the root layer's second and
+# third masters (the first one's units are split further, see plan_rows).
+LATER_MASTER_TAGS = ("tr", "bm")
 
 
 # --- corpus ---------------------------------------------------------------
@@ -108,13 +112,9 @@ class Line:
 
 
 def plugin_of(path):
-    """Morrowind | Tribunal | Bloodmoon, from the src/ folder."""
-    rel = os.path.relpath(os.path.abspath(path), os.path.join(HERE, "src"))
-    folder = rel.split(os.sep)[0].lower()
-    for needle, name in PLUGIN_KEYS.items():
-        if needle in folder:
-            return name
-    return folder
+    """The master a file's plugin directory translates, as its layer declares
+    it (plan/261020-0900/I3)."""
+    return tree().plugin_master(path)
 
 
 def first_quest(rec):
@@ -126,7 +126,7 @@ def first_quest(rec):
 
 
 def load_lines(src_dirs, skip):
-    """Every DialogueInfo and Book field with text, in src/ reading order.
+    """Every DialogueInfo and Book field with text, in the plugins' reading order.
 
     A record held by several plugins is kept once, under the first plugin
     that holds it: `batch.py apply` writes every copy anyway (DECISIONS 11).
@@ -293,7 +293,7 @@ def bucket_units(buckets, target, minimum, maximum):
 def group_buckets(lines, keyfn, sort=True):
     """(key, [lines]) buckets, by key so units run in journal/topic order.
 
-    Lines keep src/ order inside a bucket: that is the order the engine
+    Lines keep the plugins' order inside a bucket: that is the order the engine
     tries a topic's entries in, and the order a reviewer reads them in.
     """
     buckets = collections.OrderedDict()
@@ -327,41 +327,42 @@ def plan_rows(lines, target, minimum, maximum):
     def by_plugin(seq, plugin):
         return [ln for ln in seq if ln.plugin == plugin]
 
-    # 1. Morrowind main quest: dialogue then its journal.
-    mw_spoken = by_plugin(spoken, "Morrowind")
+    first, *later = tree().masters(None)
+    # 1. The first master's main quest: dialogue then its journal.
+    mw_spoken = by_plugin(spoken, first)
     mq = [ln for ln in mw_spoken if MAIN_QUEST_RE.match(ln.quest or "")]
     emit("mw-mq", group_buckets(mq, lambda l: l.quest),
-         ["--plugin", "Morrowind"], "--quest")
+         ["--plugin", first], "--quest")
     mq_j = [ln for ln in journal
-            if ln.plugin == "Morrowind" and MAIN_QUEST_RE.match(ln.topic or "")]
+            if ln.plugin == first and MAIN_QUEST_RE.match(ln.topic or "")]
     emit("mw-mq-journal", group_buckets(mq_j, lambda l: l.topic),
-         ["--plugin", "Morrowind", "--type", "Journal"], "--topic")
+         ["--plugin", first, "--type", "Journal"], "--topic")
     # Every journal selector carries its plugin: a journal topic id can be
     # held by more than one plugin, so a bare --topic would select the same
     # quest twice.
 
-    # 2. Morrowind faction and side quests, grouped by journal id family.
+    # 2. The first master's faction and side quests, grouped by journal id family.
     side = [ln for ln in mw_spoken
             if ln.quest and not MAIN_QUEST_RE.match(ln.quest)]
     emit("mw-quest", group_buckets(side, lambda l: l.quest),
-         ["--plugin", "Morrowind"], "--quest")
+         ["--plugin", first], "--quest")
     side_j = [ln for ln in journal
-              if ln.plugin == "Morrowind" and not MAIN_QUEST_RE.match(ln.topic or "")]
+              if ln.plugin == first and not MAIN_QUEST_RE.match(ln.topic or "")]
     emit("mw-quest-journal", group_buckets(side_j, lambda l: l.topic),
-         ["--plugin", "Morrowind", "--type", "Journal"], "--topic")
+         ["--plugin", first, "--type", "Journal"], "--topic")
 
-    # 3. Morrowind generic dialogue, by kind then topic.
+    # 3. The first master's generic dialogue, by kind then topic.
     for kind, prefix in (("Topic", "mw-topic"), ("Greeting", "mw-greeting"),
                          ("Persuasion", "mw-persuasion"), ("Voice", "mw-voice")):
-        sel = ["--plugin", "Morrowind", "--unattached", "--type", kind]
+        sel = ["--plugin", first, "--unattached", "--type", kind]
         emit(prefix,
              group_buckets([ln for ln in mw_spoken
                             if not ln.quest and ln.ttype == kind],
                            lambda l: l.topic),
              sel, "--topic")
 
-    # 4 and 5. Tribunal and Bloodmoon: quests, journal, then generic.
-    for plugin, tag in (("Tribunal", "tr"), ("Bloodmoon", "bm")):
+    # 4 and 5. The later masters: quests, journal, then generic.
+    for plugin, tag in zip(later, LATER_MASTER_TAGS):
         sp = by_plugin(spoken, plugin)
         emit(f"{tag}-quest", group_buckets([ln for ln in sp if ln.quest],
                                            lambda l: l.quest),
@@ -434,7 +435,8 @@ def build_parser():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="\n".join(__doc__.split("\n")[3:]))
     p.add_argument("out", nargs="?", help="report TSV to write")
-    p.add_argument("src_dirs", nargs="*", help="src/<plugin>/ directories")
+    p.add_argument("src_dirs", nargs="*", help="plugin directories (default: the layer's)")
+    p.add_argument("--layer", help="the layer (default: the root layer)")
     add_selectors(p)
     p.add_argument("--unit", default="", metavar="NAME")
     p.add_argument("--plan", metavar="PLAN.TSV")
@@ -445,7 +447,7 @@ def build_parser():
     p.add_argument("--max-unit", type=int, default=40)
     p.add_argument("--skip", action="append", metavar="FILE",
                    help="records to leave out; repeatable "
-                        "(default spell-nofix.txt and variety-keep.txt)")
+                        "(default: the layer's two record lists)")
     return p
 
 
@@ -463,9 +465,9 @@ def main(argv=None):
                 src_dirs.insert(0, args.out)
             args.out = None
     if not src_dirs:
-        p.error("no src/<plugin>/ directory given")
+        src_dirs = [str(d) for d in tree().plugin_dirs(args.layer)]
 
-    skip = variety.read_skip(args.skip if args.skip else variety.DEF_SKIP)
+    skip = variety.read_skip(args.skip if args.skip else variety.protected_lists(args.layer))
     lines = load_lines(src_dirs, skip)
 
     if args.write_plan:

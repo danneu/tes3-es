@@ -24,7 +24,8 @@ partners in one master, a re-created info whose shape group is ambiguous,
 and their English counterparts, is compared by value. Every live Spanish
 record of a key is compared with the English, so a plugin's copy that a
 later plugin overrides (live when that plugin is not loaded) is checked too.
-A Spanish file's master is its --src directory's ("Espanol - X").
+A Spanish file's master is the one its layer declares for its plugin
+directory (tools/layout.py).
 
 Cells are paired English -> Spanish from the tree itself: an exterior by its
 grid; an interior by its own name when the Spanish plugins keep it, else by
@@ -65,7 +66,7 @@ A value that covers no cell at all is cell_refs.py's to report, and is
 skipped here, but for one case: in the line-order pass an English call that
 covers cells against a Spanish one that covers none is a loss (a Spanish
 ShowMap naming only an interior covers nothing, and cell_refs.py accepts
-it). Exceptions: cell-parity-keep.tsv (kind, value, note), with
+it). Exceptions: the layer's `cell-parity-keep` file (kind, value, note), with
 the kind and the value as the report prints them ("ShowMap <value>" for a
 ShowMap literal; "<Type> <id>" for a record finding).
 

@@ -7,7 +7,7 @@ touching every one of those, or the cell silently loses its doors, its
 pathfinding, or the dialogue that was filtered to it. Cell names are
 compared case-insensitively, as the engine does.
 
-Survey of the corpus (`src/`, every string value of every record compared
+Survey of the corpus (the core plugins, every string value of every record compared
 against the 1326 cell names the plugins define) -- the fields that really
 hold a cell name, with the number of values that match one:
 

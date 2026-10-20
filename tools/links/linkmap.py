@@ -2,15 +2,17 @@
 """The hyperlink manifest: every link of every Spanish dialogue line, declared.
 
 Usage:
-    linkmap.py seed      [--map linkmap/links.tsv] [common options]
-    linkmap.py check     [--map linkmap/links.tsv] [--out tmp/linkmap/check.tsv]
-    linkmap.py learnable [--map linkmap/links.tsv] [--out tmp/linkmap/learnable.tsv]
+    python3 -m tools.links.linkmap seed      [--layer <id>] [--map <tsv>] [common options]
+    python3 -m tools.links.linkmap check     [--layer <id>] [--map <tsv>] [--out <tsv>]
+    python3 -m tools.links.linkmap learnable [--layer <id>] [--map <tsv>] [--out <tsv>]
 
-Common options (defaults are the repository's own inputs, the ones
-`just topic-graph` reads):
-    --aligned tmp/aligned.tsv  --src src/*/  --en tmp/en/{Morrowind,Tribunal,Bloodmoon}.json
+Common options: --aligned <tsv> --src <plugin dir>... --en <english.json>...
+The defaults are the layer's own inputs (tools/layout.py), the ones
+`just topic-graph` reads: its manifest, its aligned table, its ancestry's
+plugin directories and the English dumps of its masters; reports go to the
+layer's tmp folder.
 
-linkmap/README.md is the design document: the data format, the problem
+The links document (linkmap/README.md) is the design document: the data format, the problem
 classes and their message formats, the engine model and its limits, and the
 integration plan (done: the batch round trip, TOOLING 325, and the keep
 files' deletion, TOOLING 344). In short:
@@ -41,8 +43,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
+from tools.layout import tree as layout_tree  # noqa: E402
 from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import protect  # noqa: E402
@@ -52,11 +53,11 @@ from tools.links import topic_graph  # noqa: E402
 if TYPE_CHECKING:
     from tools.links.topics import Registry
 
-DEF_MAP = os.path.join(HERE, "linkmap", "links.tsv")
-DEF_TMP = os.path.join(HERE, "tmp", "linkmap")
-DEF_ALIGNED = os.path.join(HERE, "tmp", "aligned.tsv")
-DEF_EN = [os.path.join(HERE, "tmp", "en", m + ".json")
-          for m in ("Morrowind", "Tribunal", "Bloodmoon")]
+
+
+def default_map(layer: str | None = None) -> str:
+    """Where the layer's manifest lives (written by `seed` if it is missing)."""
+    return str(layout_tree().place(layer, "links"))
 
 # --- the manifest ------------------------------------------------------------
 
@@ -1015,21 +1016,25 @@ def learnable(tree: Tree, en_paths: list[str], src_dirs: list[str],
 
 # --- command line -------------------------------------------------------------
 
-def default_src() -> list[str]:
-    return sorted(glob.glob(os.path.join(HERE, "src", "*", "")))
-
-
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("command", choices=("seed", "check", "learnable"))
-    p.add_argument("--map", default=DEF_MAP, help="the manifest (links.tsv)")
-    p.add_argument("--aligned", default=DEF_ALIGNED)
+    p.add_argument("--layer", help="the layer (default: the root layer)")
+    p.add_argument("--map", help="the manifest (default: the layer's)")
+    p.add_argument("--aligned")
     p.add_argument("--src", nargs="+", default=None, help="Spanish plugin dirs")
-    p.add_argument("--en", nargs="+", default=DEF_EN, help="English master JSON")
+    p.add_argument("--en", nargs="+", help="English master JSON")
     p.add_argument("--out", default=None, help="TSV report")
     args = p.parse_args(argv)
-    src = args.src or default_src()
-    registry = align.read_topics()
+    layout = layout_tree()
+    layer = layout.layer(args.layer).id
+    args.map = args.map or default_map(layer)
+    args.aligned = args.aligned or str(layout.aligned(layer))
+    args.en = args.en or [str(layout.english(m)) for m in layout.masters(layer)]
+    src = args.src or [str(d) for item in layout.ancestry(layer)
+                       for d in layout.plugin_dirs(item.id)]
+    reports = str(layout.tmp(layer) / "linkmap")
+    registry = align.read_topics(layout.place(layer, "topics"))
 
     if args.command == "seed":
         existing = read_map(args.map)
@@ -1045,7 +1050,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     if args.command == "check":
-        out = args.out or os.path.join(DEF_TMP, "check.tsv")
+        out = args.out or os.path.join(reports, "check.tsv")
         problems, _tree, manifest = run_check(args.aligned, src, args.en,
                                               args.map, out, registry)
         for prob in problems:
@@ -1055,7 +1060,7 @@ def main(argv: list[str]) -> int:
               + f" ({len(manifest.rows)} rows) -> {out}", file=sys.stderr)
         return 1 if problems else 0
 
-    out = args.out or os.path.join(DEF_TMP, "learnable.tsv")
+    out = args.out or os.path.join(reports, "learnable.tsv")
     manifest = Manifest(read_map(args.map))
     tree = load_tree(args.aligned, src, args.en, registry)
     result = learnable(tree, args.en, src, manifest)

@@ -2,7 +2,7 @@
 """Check and safely fix names using the resolved structured terminology store.
 
 Usage: glossary.py check <aligned.tsv> [--explain] [--json]
-       glossary.py fix <aligned.tsv> <src-dir>... [--dry-run]
+       glossary.py fix <aligned.tsv> [<src-dir>...] [--dry-run]
        glossary.py candidates <aligned.tsv> [min-count]
 
 Only explicit legacy-v1 form lists enforce terms; linguistic knowledge is
@@ -32,12 +32,10 @@ from typing import Any
 import unicodedata
 
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique
-from tools.repo import ROOT
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
 NAME_LIMIT = 31
-HERE = ROOT
 UNESCAPE = re.compile(r"\\[nrt]")
 ExceptionKey = tuple[str, str, str, str, str, str, str]
 # A sense rule: (defining layer, term id, rule kind, pattern or "").
@@ -500,8 +498,11 @@ def fix(aligned: str, src_dirs: list[str], dry: bool = False,
     if any(item.status == "non-enforcement" and item.row["field"] == "name"
            for item in report.findings):
         raise ValueError("fix: ambiguous term senses in names; no files written")
-    protected = protected_records(protected_paths if protected_paths is not None else
-                                  [HERE / "spell-nofix.txt", HERE / "variety-keep.txt"])
+    if protected_paths is None:
+        from tools.checks.variety import protected_lists
+        protected_paths = [Path(path) for layer in store.layout.ordered()
+                           for path in protected_lists(layer.id)]
+    protected = protected_records(protected_paths)
     plan: dict[tuple[Path, str, str], tuple[str, str]] = {}
     available = set(json_files(src_dirs))
     unresolved = too_long = skipped = 0
@@ -581,7 +582,8 @@ def main(argv: list[str]) -> int:
         command.add_argument("aligned")
     checker.add_argument("--explain", action="store_true")
     checker.add_argument("--json", action="store_true", dest="machine")
-    fixer.add_argument("src_dirs", nargs="+")
+    fixer.add_argument("src_dirs", nargs="*",
+                       help="plugin directories (default: every layer's)")
     fixer.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv[1:])
     try:
@@ -592,7 +594,11 @@ def main(argv: list[str]) -> int:
             if report.stale():
                 return 1
         else:
-            fix(args.aligned, args.src_dirs, args.dry_run)
+            from tools.layout import tree
+            layout = tree()
+            fix(args.aligned, args.src_dirs or [str(d) for layer in layout.ordered()
+                                                for d in layout.plugin_dirs(layer.id)],
+                args.dry_run)
     except (ValueError, OSError) as error:
         parser.exit(1, f"glossary: {error}\n")
     return 0

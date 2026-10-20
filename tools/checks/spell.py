@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Spellcheck the Spanish text in src/ with hunspell (es_ES).
+"""Spellcheck a layer's Spanish text with hunspell (es_ES).
 
 Usage:
-    spell.py <report.tsv> <allow.txt> <src_dir>... [--skip <ids.txt>]
+    python3 -m tools.checks.spell <report.tsv> [<src_dir>...] [--layer <id>]
+                                  [--allow <words.txt>]... [--skip <ids.txt>]...
+
+The defaults come from the layer (tools/layout.py): its own plugin
+directories and ini text, its ancestry's word lists (the list is inherited,
+plan/261020-0900/D4) and its own list of deliberate misspellings.
 
 Checks every translatable field align.py knows about, plus Cell names,
 Topic/Greeting/Persuasion dialogue ids (the topic name shown to the player),
@@ -18,15 +23,15 @@ then holds those accepted forms. `examples` lists up to three type:id locations.
 Words are checked with `hunspell -l`, which only lists what it rejects.
 The `-a` protocol also returns correction suggestions, and generating those
 is an ngram search over the whole dictionary run once per *rejected* word:
-measured over the 8457 words of spell-allow.txt, `-a` 111.8s against `-l`
+measured over the 8457 words of the core word list, `-a` 111.8s against `-l`
 0.48s for identical verdicts. The cost lands exactly mid-pass, when the
 unknown list is long and the check is run repeatedly. Suggestions beyond the
 accent case bought little -- the report is read by someone who can spell --
 so this asks the dictionary the one question it answers cheaply.
 
-<allow.txt> lists accepted words one per line (`# reason` after the word),
-matched case-insensitively but accent-sensitively. `--skip` names a file of
-`Type:id` records to leave unchecked (spell-nofix.txt). Skipped without checking: tokens
+A word list (`--allow`) holds accepted words one per line (`# reason` after
+the word), matched case-insensitively but accent-sensitively. `--skip` names a
+file of `Type:id` records to leave unchecked. Skipped without checking: tokens
 with no lowercase letter (acronyms, roman numerals), `%Placeholders`, HTML
 tags, and anything with a digit.
 
@@ -172,7 +177,7 @@ def read_allow(path: str) -> tuple[set[str], set[str]]:
 # batch. `-l` prints only the words it rejects, so a run that dies after
 # printing nothing is indistinguishable from "everything is spelled fine" --
 # which would report 0 unknown words and pass the gate. The pair turns that
-# silence into an error. Neither is a word `tokens` can yield from src/.
+# silence into an error. Neither is a word `tokens` can yield from the plugins.
 CANARY_BAD = "zzqxwvj"
 CANARY_GOOD = {"es_ES": "hola", "en_US": "hello"}
 # Whether a dictionary counts an apostrophe as a word character is declared
@@ -247,16 +252,33 @@ def kind(word: str, suggestions: list[str]) -> str:
     return "accent" if suggestions else ""
 
 
-def main(argv):
-    if len(argv) < 4:
-        sys.exit(__doc__)
-    skip_files = []
-    while "--skip" in argv:
-        i = argv.index("--skip")
-        skip_files.append(argv[i + 1])
-        del argv[i:i + 2]
-    report, allow_path, src_dirs = argv[1], argv[2], argv[3:]
-    allow, skip_ids = read_allow(allow_path)
+def main(argv: list[str]) -> None:
+    import argparse
+    from tools.layout import tree
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("report")
+    parser.add_argument("src_dirs", nargs="*")
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
+    parser.add_argument("--allow", action="append", metavar="FILE",
+                        help="accepted words; repeatable (default: the layer's word lists)")
+    parser.add_argument("--skip", action="append", metavar="FILE",
+                        help="records to leave unchecked; repeatable "
+                             "(default: the layer's deliberate misspellings)")
+    args = parser.parse_args(argv[1:])
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    report = args.report
+    src_dirs = args.src_dirs or [str(d) for d in layout.plugin_dirs(layer)] + (
+        [str(layout.path(layer, "ini"))] if layout.has(layer, "ini") else [])
+    allow_paths = args.allow or [str(p) for p in layout.chain(layer, "spell-allow")]
+    skip_files = args.skip if args.skip is not None else (
+        [str(layout.path(layer, "spell-nofix"))] if layout.has(layer, "spell-nofix") else [])
+    allow: set[str] = set()
+    skip_ids: set[str] = set()
+    for allow_path in allow_paths:
+        words, ids = read_allow(allow_path)
+        allow |= words
+        skip_ids |= ids
     for path in skip_files:
         with open(path, encoding="utf-8") as f:
             skip_ids |= {line.split("#", 1)[0].strip().lower() for line in f} - {""}

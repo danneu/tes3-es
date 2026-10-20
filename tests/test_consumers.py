@@ -83,8 +83,9 @@ class ConsumersTest(unittest.TestCase):
         for identifier in identifiers:
             with self.subTest(identifier=identifier):
                 result = subprocess.run(
-                    ['just', '--justfile', str(repo / 'justfile'), '--set', 'tmp', str(self.root),
-                     'ctx', 'Book', identifier, '--full', '--no-twins', '--src', str(plugin)],
+                    ['just', '--justfile', str(repo / 'justfile'),
+                     'ctx', 'Book', identifier, '--full', '--no-twins', '--src', str(plugin),
+                     '--aligned', str(self.tsv)],
                     cwd=repo, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn('== Book:' + identifier, result.stdout)
@@ -105,7 +106,7 @@ class ConsumersTest(unittest.TestCase):
                      "es": "Dos", "es_sources": json.dumps([str(sources[1])])}])
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            ctx.main([str(self.tsv), "Book", "same", "--no-twins", "--src", str(plugin)])
+            ctx.main(["Book", "same", "--aligned", str(self.tsv), "--no-twins", "--src", str(plugin)])
         text = output.getvalue()
         self.assertLess(text.index("en: One"), text.index("es: Uno"))
         self.assertLess(text.index("es: Uno"), text.index("en: Two"))

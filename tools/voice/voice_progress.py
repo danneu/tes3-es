@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from html import escape
 import json
+import os
 from pathlib import Path
 
 
@@ -74,16 +75,24 @@ def update_readme(readme: Path, block: str) -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("english", type=Path, help="English Sound/Vo directory")
-    parser.add_argument("spanish", type=Path, help="Spanish Sound/Vo directory")
+    parser.add_argument("spanish", type=Path, nargs="?",
+                        help="Spanish Sound/Vo directory (default: the layer's audio)")
     parser.add_argument("readme", type=Path, nargs="?", default=Path("README.md"))
-    parser.add_argument("--svg", type=Path, default=Path("docs/voice-progress.svg"))
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
+    parser.add_argument("--svg", type=Path, help="the progress image (default: the layer's)")
     parser.add_argument(
         "--provenance",
         type=Path,
         default=None,
-        help="voice/provenance.json; files marked as needing no translation count as ported",
+        help="the layer's voice provenance file; files marked as needing no "
+             "translation count as ported",
     )
     args = parser.parse_args()
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    args.spanish = args.spanish or layout.path(layer, "audio")
+    args.svg = args.svg or layout.place(layer, "voice-progress")
 
     english = audio_paths(args.english)
     spanish = audio_paths(args.spanish)
@@ -98,7 +107,7 @@ def main() -> None:
     svg_changed = not args.svg.exists() or args.svg.read_text(encoding="utf-8") != svg
     if svg_changed:
         args.svg.write_text(svg, encoding="utf-8")
-    image = args.svg.relative_to(args.readme.parent).as_posix()
+    image = Path(os.path.relpath(args.svg.resolve(), args.readme.resolve().parent)).as_posix()
     changed = update_readme(args.readme, progress_block(image))
     changed = changed or svg_changed
     state = "updated" if changed else "already current"

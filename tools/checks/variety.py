@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Report peninsular Spanish usages in src/, for the neutral LatAm migration.
+"""Report peninsular Spanish usages in a layer's text, for the neutral LatAm migration.
 
 Usage:
-    variety.py <report.tsv> <src_dir>... [--lexicon <tsv>] [--skip <ids.txt>]
+    python3 -m tools.checks.variety <report.tsv> [<src_dir>...] [--layer <id>]
+               [--lexicon <tsv>]... [--skip <ids.txt>]... [--keep <ids.txt>]
                [--category vosotros|lexicon]
+
+The defaults come from the layer (tools/layout.py): its own plugin
+directories and ini text, its ancestry's peninsular word lists (an
+inherited part, plan/261020-0900/D4) and its own two record lists below.
 
 Two categories of hit:
 
@@ -12,25 +17,25 @@ Two categories of hit:
             -abais/-íais, -arais/-ierais/-ieseis, and plural imperatives
             (mirad, decidme, marchaos). The rules live in this file.
   lexicon   peninsular words with a neutral replacement (coger, vale, coche,
-            patata...). The list lives in variety-lexicon.tsv so it can be
-            edited without touching code; see the header there for the format.
+            patata...). The list is the layer's `variety-lexicon` part, so it
+            can be edited without touching code; see its header for the format.
 
 Fields scanned are the ones spell.py checks: everything align.py knows about,
 plus Cell names, Topic/Greeting/Persuasion ids, and the player-visible string
 literals in scripts.
 
-Records named in spell-nofix.txt (deliberate misspellings) and in
-variety-keep.txt (deliberate archaic vosotros: 36 Lessons, Tribunal and
-Daedric speech, prophecies) are not reported (`--skip`, both by default).
-Both files are `Type:id<TAB># reason`, one record per line.
+Records named in the layer's `spell-nofix` list (deliberate misspellings)
+and its `variety-keep` list (deliberate archaic vosotros: 36 Lessons,
+Tribunal and Daedric speech, prophecies) are not reported (`--skip`, both by
+default). Both files are `Type:id<TAB># reason`, one record per line.
 
-variety-keep.txt is this report's own exception file, so `--keep` reads it a
-second time: a skipped record it names is still scanned, its hits are counted
-as kept, and a row whose record has no peninsular usage left -- or names a
-record that is no longer in the tree -- is reported as stale, one line per
-row:
+The `variety-keep` list is this report's own exception file, so `--keep`
+reads it a second time: a skipped record it names is still scanned, its hits
+are counted as kept, and a row whose record has no peninsular usage left --
+or names a record that is no longer in the tree -- is reported as stale, one
+line per row:
 
-    variety: stale variety-keep.txt:<line> <Type:id> <reason>
+    variety: stale <file>:<line> <Type:id> <reason>
 
 Unlike the TSV exception files of `tools/tree/keeps.py`, a stale row here does
 not fail the run. The same file is the tree's registry of records no script
@@ -56,12 +61,26 @@ from typing import Pattern
 
 from tools.checks import spell  # noqa: E402
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
-DEF_LEXICON = os.path.join(HERE, "variety-lexicon.tsv")
-DEF_SKIP = [os.path.join(HERE, "spell-nofix.txt"),
-            os.path.join(HERE, "variety-keep.txt")]
-DEF_KEEP = os.path.join(HERE, "variety-keep.txt")
+from tools.layout import tree  # noqa: E402
+
+
+def default_lexicon(layer: str | None = None) -> list[str]:
+    """The layer's peninsular word lists: its ancestry's, parents first."""
+    return [str(path) for path in tree().chain(layer, "variety-lexicon")]
+
+
+def protected_lists(layer: str | None = None) -> list[str]:
+    """The layer's lists of records no script rewrites: its deliberate
+    misspellings and its deliberate peninsular usages."""
+    layout = tree()
+    return [str(layout.path(layer, part)) for part in ("spell-nofix", "variety-keep")
+            if layout.has(layer, part)]
+
+
+def default_keep(layer: str | None = None) -> str | None:
+    """The layer's own `variety-keep` list, the report's exception file."""
+    layout = tree()
+    return str(layout.path(layer, "variety-keep")) if layout.has(layer, "variety-keep") else None
 
 # Word edges that count accented letters as word characters, unlike \b.
 BEG = r"(?<![^\W\d_])"
@@ -218,10 +237,19 @@ class Lexicon(list[LexiconRule]):
         self.candidate_safe = candidate_safe
 
 
-def read_lexicon(path: str) -> Lexicon:
-    """-> [(compiled regex, note, replacement)] from variety-lexicon.tsv."""
+def read_lexicon(paths: str | list[str]) -> Lexicon:
+    """-> [(compiled regex, note, replacement)] from one or more word lists,
+    in order (a layer's ancestry, parents first)."""
     out: list[LexiconRule] = []
     sources: list[str] = []
+    for path in [paths] if isinstance(paths, str) else paths:
+        read_lexicon_file(path, out, sources)
+    source_sha = hashlib.sha256("\n".join(sources).encode()).hexdigest()
+    return Lexicon(out, source_sha == LEXICON_CANDIDATE_SOURCE_SHA256)
+
+
+def read_lexicon_file(path: str, out: list[LexiconRule], sources: list[str]) -> None:
+    """Append one word list's rules and their source patterns."""
     with open(path, encoding="utf-8") as f:
         for lineno, line in enumerate(f, 1):
             line = line.rstrip("\n")
@@ -238,8 +266,6 @@ def read_lexicon(path: str) -> Lexicon:
                 sys.exit(f"{path}:{lineno}: bad regex: {e}")
             out.append((rx, row[1], row[2] if len(row) > 2 else ""))
             sources.append(row[0])
-    source_sha = hashlib.sha256("\n".join(sources).encode()).hexdigest()
-    return Lexicon(out, source_sha == LEXICON_CANDIDATE_SOURCE_SHA256)
 
 
 def lexicon_hits(text: str, lexicon: Lexicon):
@@ -317,21 +343,30 @@ def main(argv=None):
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="\n".join(__doc__.split("\n")[3:]))
     p.add_argument("report", help="TSV report to write")
-    p.add_argument("src_dirs", nargs="+", help="unpacked plugin directories")
-    p.add_argument("--lexicon", default=DEF_LEXICON,
-                   help=f"peninsular word list (default {DEF_LEXICON})")
+    p.add_argument("src_dirs", nargs="*", help="unpacked plugin directories "
+                   "(default: the layer's own, and its ini text)")
+    p.add_argument("--layer", help="the layer (default: the root layer)")
+    p.add_argument("--lexicon", action="append", metavar="FILE",
+                   help="peninsular word list; repeatable (default: the layer's)")
     p.add_argument("--skip", action="append", metavar="FILE",
                    help="records to leave unreported; repeatable "
-                        "(default spell-nofix.txt and variety-keep.txt)")
-    p.add_argument("--keep", default=DEF_KEEP, metavar="FILE",
+                        "(default: the layer's two record lists)")
+    p.add_argument("--keep", metavar="FILE",
                    help="records whose peninsular usage is deliberate; a row "
-                        f"with none left is stale (default {DEF_KEEP})")
+                        "with none left is stale (default: the layer's)")
     p.add_argument("--category", choices=("vosotros", "lexicon"),
                    help="report only this category")
     args = p.parse_args(argv)
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    if not args.src_dirs:
+        args.src_dirs = [str(d) for d in layout.plugin_dirs(layer)] + (
+            [str(layout.path(layer, "ini"))] if layout.has(layer, "ini") else [])
+    if args.keep is None:
+        args.keep = default_keep(layer)
 
-    lexicon = read_lexicon(args.lexicon)
-    skip = read_skip(args.skip if args.skip else DEF_SKIP)
+    lexicon = read_lexicon(args.lexicon or default_lexicon(layer))
+    skip = read_skip(args.skip if args.skip else protected_lists(layer))
     keep = read_keep(args.keep)
 
     rows = []
@@ -366,7 +401,7 @@ def main(argv=None):
     by_type = collections.Counter(r[0] for r in rows)
     records = {(r[0], r[1]) for r in rows}
     for number, location, note in sorted(stale):
-        print(f"variety: stale {os.path.basename(args.keep)}:{number} "
+        print(f"variety: stale {os.path.basename(args.keep or '')}:{number} "
               f"{location} {note}", file=sys.stderr)
     print(f"variety: {len(rows)} hits in {len(records)} records "
           f"({skipped} records skipped), {len(stale)} stale "

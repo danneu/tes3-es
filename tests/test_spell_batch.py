@@ -25,6 +25,8 @@ class SpellBatchTests(unittest.TestCase):
         (self.root / 'spell-allow.txt').write_text('permitido # reason\n', encoding='utf-8')
         (self.root / 'spell-nofix.txt').write_text('', encoding='utf-8')
         self.batch = self.root / 'batch.json'
+        self.allow = [self.root / 'spell-allow.txt']
+        self.skip = [self.root / 'spell-nofix.txt']
         self.write([self.item()])
 
     def item(self, identifier: str = '1', topic: str = 'Tema',
@@ -39,7 +41,7 @@ class SpellBatchTests(unittest.TestCase):
         second = self.root / 'second.json'
         self.write([self.item(topic='Otra', text='errata')], second)
         with patch.object(sb.spell, 'hunspell', return_value={'errata': ['errónea']}):
-            report = sb.inspect(self.root, [self.batch, second])
+            report = sb.inspect(self.allow, self.skip, [self.batch, second])
         self.assertEqual((report['unknown_words'], report['occurrences']), (1, 3))
         row = report['unknown'][0]
         self.assertEqual(row['suggestions'], ['errónea'])
@@ -55,7 +57,7 @@ class SpellBatchTests(unittest.TestCase):
                                    es_new='<FONT FACE="ignored">ÁMBITO Ámbito ambito %PCName IV</FONT> hola\\r\\nmundo')
         self.write([book])
         with patch.object(sb.spell, 'hunspell', return_value={}) as dictionary:
-            sb.inspect(self.root, [self.batch])
+            sb.inspect(self.allow, self.skip, [self.batch])
         dictionary.assert_called_once_with(['ambito', 'hola', 'mundo'], strict=True)
 
     def test_nofix_and_allowance_id_exclusions(self) -> None:
@@ -63,7 +65,7 @@ class SpellBatchTests(unittest.TestCase):
         (self.root / 'spell-nofix.txt').write_text('DialogueInfo:2 # deliberate\n', encoding='utf-8')
         self.write([self.item(), self.item(identifier='2'), self.item(identifier='3', text='hola')])
         with patch.object(sb.spell, 'hunspell', return_value={}) as dictionary:
-            report = sb.inspect(self.root, [self.batch])
+            report = sb.inspect(self.allow, self.skip, [self.batch])
         dictionary.assert_called_once_with(['hola'], strict=True)
         self.assertEqual(len(report['skipped']), 2)
 
@@ -71,7 +73,7 @@ class SpellBatchTests(unittest.TestCase):
         second = self.root / 'second.json'
         self.write([self.item(topic='tema')], second)
         with self.assertRaisesRegex(ValueError, 'duplicate'):
-            sb.inspect(self.root, [self.batch, second])
+            sb.inspect(self.allow, self.skip, [self.batch, second])
 
     def test_malformed_and_unsupported_items(self) -> None:
         cases: list[Any] = [[], {}, [None], [dict(self.item(), es_new=None)],
@@ -83,16 +85,16 @@ class SpellBatchTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.write(value)
                 with self.assertRaises(ValueError):
-                    sb.inspect(self.root, [self.batch])
+                    sb.inspect(self.allow, self.skip, [self.batch])
 
     def test_missing_inputs_and_rules(self) -> None:
         with self.assertRaises(ValueError):
-            sb.inspect(self.root, [])
+            sb.inspect(self.allow, self.skip, [])
         with self.assertRaises(OSError):
-            sb.inspect(self.root, [self.root / 'missing'])
+            sb.inspect(self.allow, self.skip, [self.root / 'missing'])
         (self.root / 'spell-allow.txt').unlink()
         with self.assertRaises(OSError):
-            sb.inspect(self.root, [self.batch])
+            sb.inspect(self.allow, self.skip, [self.batch])
 
     def test_input_and_rule_drift_refuse_report(self) -> None:
         for filename in ('batch.json', 'spell-allow.txt', 'spell-nofix.txt'):
@@ -104,7 +106,7 @@ class SpellBatchTests(unittest.TestCase):
                     return {}
                 with patch.object(sb.spell, 'hunspell', side_effect=drift):
                     with self.assertRaisesRegex(ValueError, 'changed during'):
-                        sb.inspect(self.root, [self.batch])
+                        sb.inspect(self.allow, self.skip, [self.batch])
                 path.write_bytes(before)
 
     def test_exit_codes_json_and_no_writes(self) -> None:
@@ -112,7 +114,7 @@ class SpellBatchTests(unittest.TestCase):
         for bad, expected in [({}, 0), ({'errata': []}, 1)]:
             output = io.StringIO()
             with patch.object(sb.spell, 'hunspell', return_value=bad), redirect_stdout(output):
-                code = sb.main(['--root', str(self.root), str(self.batch)])
+                code = sb.main(['--allow', str(self.allow[0]), '--skip', str(self.skip[0]), str(self.batch)])
             self.assertEqual(code, expected)
             self.assertEqual(json.loads(output.getvalue())['unknown_words'], len(bad))
         after: dict[str, bytes] = {p.name: p.read_bytes() for p in self.root.iterdir()}
@@ -123,12 +125,12 @@ class SpellBatchTests(unittest.TestCase):
                       ValueError('dictionary response')):
             output, errors = io.StringIO(), io.StringIO()
             with patch.object(sb.spell, 'hunspell', side_effect=error), redirect_stdout(output), redirect_stderr(errors):
-                self.assertEqual(sb.main(['--root', str(self.root), str(self.batch)]), 2)
+                self.assertEqual(sb.main(['--allow', str(self.allow[0]), '--skip', str(self.skip[0]), str(self.batch)]), 2)
             self.assertEqual(output.getvalue(), '')
             self.assertIn('spell-batch:', errors.getvalue())
         self.batch.write_text('{bad', encoding='utf-8')
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-            self.assertEqual(sb.main(['--root', str(self.root), str(self.batch)]), 2)
+            self.assertEqual(sb.main(['--allow', str(self.allow[0]), '--skip', str(self.skip[0]), str(self.batch)]), 2)
 
     def test_subprocess_cli_handles_space_paths_without_writes(self) -> None:
         batch = self.root / 'proposed text.json'
@@ -141,8 +143,9 @@ class SpellBatchTests(unittest.TestCase):
         before: dict[str, bytes] = {str(p.relative_to(self.root)): p.read_bytes()
                                   for p in self.root.rglob('*') if p.is_file()}
         environment: dict[str, str] = dict(os.environ, PATH=str(self.root) + os.pathsep + os.environ['PATH'])
-        result = subprocess.run([sys.executable, '-B', '-m', 'tools.runs.spell_batch', '--root',
-                                 str(self.root), str(batch)], env=environment, cwd=ROOT,
+        result = subprocess.run([sys.executable, '-B', '-m', 'tools.runs.spell_batch',
+                                 '--allow', str(self.allow[0]), '--skip', str(self.skip[0]),
+                                 str(batch)], env=environment, cwd=ROOT,
                                 text=True, capture_output=True, check=False)
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertEqual(json.loads(result.stdout)['occurrences'], 2)

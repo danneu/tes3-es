@@ -3,6 +3,7 @@ import contextlib
 import fcntl
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +13,8 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
+from fixture_layers import Declared, build
+from tools import layout
 from tools.repo import ROOT
 from tools.checks import runner as checks
 
@@ -23,8 +26,10 @@ class ChecksTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        (self.root / 'src/core').mkdir(parents=True)
-        self.source = self.root / 'src/core/dialogue.json'
+        self.tree = build(self.root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+        self.plugin = self.tree.plugin_dirs('core')[0]
+        self.plugin.mkdir(parents=True)
+        self.source = self.plugin / 'dialogue.json'
         self.source.write_text('[]')
         self.out = self.root / 'receipt'
         self.outputs = {
@@ -56,20 +61,35 @@ class ChecksTests(unittest.TestCase):
     def run_checks(self, exit_codes: dict[str, int] | None = None,
                    extra: dict[str, str] | None = None) -> tuple[JsonObject, JsonObject]:
         commands = self.commands(exit_codes=exit_codes, extra=extra)
-        with patch.object(checks, 'COMMANDS', commands), contextlib.redirect_stdout(io.StringIO()):
-            receipt = checks.execute(self.root, self.out)
-            status = checks.inspect(self.root, self.out)
+        with contextlib.redirect_stdout(io.StringIO()):
+            receipt = checks.execute(self.tree, 'core', self.out, commands)
+            status = checks.inspect(self.tree, self.out, commands)
         return receipt, status
 
+    def rel(self, path: Path) -> str:
+        """A fixture path as git stages it, relative to the tree's root."""
+        return path.relative_to(self.root).as_posix()
+
+    def plugin_file(self, inside: str) -> str:
+        return self.rel(self.plugin / inside)
+
+    def part(self, name: str) -> str:
+        return self.rel(self.tree.place('core', name))
+
+    def affects(self, check: str, paths: list[str], reader: 'checks.BlobReader') -> bool:
+        return checks.affects_structure(check, paths, reader, self.tree)
+
     def test_production_commands_align_once_then_use_leaf_recipes(self) -> None:
-        self.assertEqual(checks.COMMANDS['align'], ['just', 'align'])
-        self.assertEqual(list(checks.COMMANDS).count('align'), 1)
+        commands = checks.commands_for('core')
+        self.assertEqual(commands['align'], ['just', 'align', 'core'])
+        self.assertEqual(list(commands).count('align'), 1)
         for name in ('lint', 'typecheck', 'topics',
                      'coverage', 'esm-reverts', 'dupes'):
-            self.assertTrue(checks.COMMANDS[name][1].startswith('_'))
+            self.assertTrue(commands[name][1].startswith('_'))
+            self.assertIn('core', commands[name])
         # linkmap is the link gate; topic-graph is a diagnostic (TOOLING 323).
-        self.assertNotIn('topic-graph', checks.COMMANDS)
-        self.assertIn('linkmap', checks.COMMANDS)
+        self.assertNotIn('topic-graph', commands)
+        self.assertIn('linkmap', commands)
         self.assertEqual(checks.metrics('align', '', ''), ({}, True))
 
     def test_success_retains_full_logs_and_readonly_status(self) -> None:
@@ -79,8 +99,7 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(len(receipt['checks']), 5)
         self.assertIn('full diagnostic', (self.out / 'lint.stderr.log').read_text())
         before = (self.out / 'receipt.json').read_bytes()
-        with patch.object(checks, 'COMMANDS', self.commands()):
-            checks.inspect(self.root, self.out)
+        checks.inspect(self.tree, self.out, self.commands())
         self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
 
     def test_command_failure_cannot_be_hidden_by_later_success(self) -> None:
@@ -165,31 +184,32 @@ class ChecksTests(unittest.TestCase):
 
     def test_source_change_during_execution_invalidates_receipt(self) -> None:
         receipt, status = self.run_checks(extra={'build':
-            'from pathlib import Path; Path("src/core/dialogue.json").write_text("[1]"); '})
+            f'from pathlib import Path; Path({str(self.source)!r}).write_text("[1]"); '})
         self.assertFalse(status['passed'])
-        self.assertEqual(receipt['changed_inputs'], ['src/core/dialogue.json'])
+        self.assertEqual(receipt['changed_inputs'], [self.rel(self.source)])
 
     def test_added_deleted_and_changed_rules_invalidate_saved_pass(self) -> None:
         self.run_checks()
-        with patch.object(checks, 'COMMANDS', self.commands()):
-            added = self.root / 'src/core/new.json'
-            added.write_text('[]')
-            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
-            added.unlink()
-            self.source.unlink()
-            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
-            self.source.write_text('[]')
-            (self.root / 'spell-allow.txt').write_text('new-word')
-            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+        commands = self.commands()
+        added = self.plugin / 'new.json'
+        added.write_text('[]')
+        self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
+        added.unlink()
+        self.source.unlink()
+        self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
+        self.source.write_text('[]')
+        self.assertTrue(checks.inspect(self.tree, self.out, commands)['passed'])
+        self.tree.place('core', 'spell-allow').write_text('new-word')
+        self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
 
     def test_changed_or_missing_logs_invalidate_saved_pass(self) -> None:
         self.run_checks()
-        with patch.object(checks, 'COMMANDS', self.commands()):
-            log = self.out / 'build.stdout.log'
-            log.write_text('different')
-            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
-            log.unlink()
-            self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+        commands = self.commands()
+        log = self.out / 'build.stdout.log'
+        log.write_text('different')
+        self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
+        log.unlink()
+        self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
 
     def test_reuse_refused_and_interruption_never_passes(self) -> None:
         self.run_checks()
@@ -200,35 +220,33 @@ class ChecksTests(unittest.TestCase):
         self.out = self.root / 'interrupted'
         with patch.object(checks.subprocess, 'run', side_effect=KeyboardInterrupt), \
                 contextlib.redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
-            checks.execute(self.root, self.out)
-        self.assertFalse(checks.inspect(self.root, self.out)['passed'])
+            checks.execute(self.tree, 'core', self.out, self.commands())
+        self.assertFalse(checks.inspect(self.tree, self.out, self.commands())['passed'])
         self.assertEqual(json.loads((self.out / 'receipt.json').read_text())['status'], 'interrupted')
 
     def test_missing_executable_retains_failure(self) -> None:
         commands = self.commands()
         commands['build'] = [str(self.root / 'missing-command')]
-        with patch.object(checks, 'COMMANDS', commands), contextlib.redirect_stdout(io.StringIO()):
-            receipt = checks.execute(self.root, self.out)
+        with contextlib.redirect_stdout(io.StringIO()):
+            receipt = checks.execute(self.tree, 'core', self.out, commands)
         self.assertFalse(receipt['passed'])
         self.assertIsNone(receipt['checks'][2]['exit_code'])
 
     def test_cli_failure_status_and_concurrent_runner_refusal(self) -> None:
         self.outputs['typecheck'] = 'typecheck: 1 kind mismatches'
-        with patch.object(checks, 'ROOT', self.root), \
-                patch.object(checks, 'COMMANDS', self.commands()), \
+        with layout.override(self.tree), \
+                patch.object(checks, 'commands_for', lambda layer: self.commands()), \
                 contextlib.redirect_stdout(io.StringIO()), \
                 contextlib.redirect_stderr(io.StringIO()):
-            with patch.object(sys, 'argv', ['checks', '--out', str(self.out)]):
-                self.assertEqual(checks.main(), 1)
+            self.assertEqual(checks.main(['--out', str(self.out)]), 1)
             before = (self.out / 'receipt.json').read_bytes()
-            with patch.object(sys, 'argv', ['checks', '--status', str(self.out)]):
-                self.assertEqual(checks.main(), 1)
+            self.assertEqual(checks.main(['--status', str(self.out)]), 1)
             self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
-            with (self.root / 'tmp/pass6-checks.lock').open('a') as lock:
+            lock_path = self.tree.tmp('core') / 'checks.lock'
+            with lock_path.open('a') as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 other = self.root / 'other'
-                with patch.object(sys, 'argv', ['checks', '--out', str(other)]):
-                    self.assertEqual(checks.main(), 1)
+                self.assertEqual(checks.main(['--out', str(other)]), 1)
                 self.assertFalse(other.exists())
 
     def test_esm_reverts_metric_parses_json_receipt(self) -> None:
@@ -239,30 +257,30 @@ class ChecksTests(unittest.TestCase):
 
     def test_esm_reverts_runs_for_staged_cell_file(self) -> None:
         empty: checks.BlobReader = lambda side, name: b'[]'
-        for path in ('src/core/30_Cell/0001_Hall.json', 'esm-drift-keep.tsv'):
-            self.assertTrue(checks.affects_structure('esm-reverts', [path], empty), path)
+        for path in (self.plugin_file('30_Cell/0001_Hall.json'), self.part('esm-drift-keep')):
+            self.assertTrue(self.affects('esm-reverts', [path], empty), path)
 
     def test_esm_reverts_skipped_for_dialogue_only_staged_set(self) -> None:
-        path = 'src/core/31_Dialogue/0001_topic.json'
+        path = self.plugin_file('31_Dialogue/0001_topic.json')
         before = json.dumps([{'type': 'DialogueInfo', 'id': '1',
                              'text': 'Before', 'speaker_id': 'npc'}]).encode()
         after = json.dumps([{'type': 'DialogueInfo', 'id': '1',
                             'text': 'After', 'speaker_id': 'npc'}]).encode()
         blobs = {('head', path): before, ('index', path): after}
         reader = lambda side, name: blobs.get((side, name))
-        self.assertFalse(checks.affects_structure('esm-reverts', [path], reader))
+        self.assertFalse(self.affects('esm-reverts', [path], reader))
 
     def test_esm_reverts_runs_for_staged_type_file(self) -> None:
-        path = 'src/core/13_MiscItem.json'
+        path = self.plugin_file('13_MiscItem.json')
         empty: checks.BlobReader = lambda side, name: b'{}'
-        self.assertTrue(checks.affects_structure('esm-reverts', [path], empty))
+        self.assertTrue(self.affects('esm-reverts', [path], empty))
 
     def test_cell_stubs_runs_for_staged_cell_file(self) -> None:
         empty: checks.BlobReader = lambda side, name: b'[]'
-        for path in ('src/core/30_Cell/0001_Hall.json', 'src/core/00_Header.json'):
-            self.assertTrue(checks.affects_structure('cell-stubs', [path], empty), path)
-        for path in ('src/core/13_MiscItem.json', 'src/core/31_Dialogue/0001_topic.json'):
-            self.assertFalse(checks.affects_structure('cell-stubs', [path], empty), path)
+        for inside in ('30_Cell/0001_Hall.json', '00_Header.json'):
+            self.assertTrue(self.affects('cell-stubs', [self.plugin_file(inside)], empty), inside)
+        for inside in ('13_MiscItem.json', '31_Dialogue/0001_topic.json'):
+            self.assertFalse(self.affects('cell-stubs', [self.plugin_file(inside)], empty), inside)
 
     def test_cell_stubs_metric_parses_json_receipt(self) -> None:
         self.assertEqual(checks.metrics('cell-stubs', '{"missing": 0, "orphan": 0}', ''),
@@ -274,10 +292,11 @@ class ChecksTests(unittest.TestCase):
 
     def test_digest_runs_when_a_log_or_the_digest_is_staged(self) -> None:
         empty: checks.BlobReader = lambda side, name: b'[]'
-        for path in ('DECISIONS.md', 'TOOLING.md', 'DIGEST.md'):
-            self.assertTrue(checks.affects_structure('digest', [path], empty), path)
-        for path in ('STATUS.md', 'README.md', 'src/core/13_MiscItem.json'):
-            self.assertFalse(checks.affects_structure('digest', [path], empty), path)
+        for name in ('decisions', 'tooling', 'digest'):
+            path = self.rel(self.tree.doc(name))
+            self.assertTrue(self.affects('digest', [path], empty), path)
+        for path in ('STATUS.md', 'README.md', self.plugin_file('13_MiscItem.json')):
+            self.assertFalse(self.affects('digest', [path], empty), path)
 
     def test_digest_metric_gates_missing_and_unknown(self) -> None:
         self.assertEqual(checks.metrics('digest', '{"missing": 0, "unknown": 0}', ''),
@@ -286,15 +305,17 @@ class ChecksTests(unittest.TestCase):
         self.assertFalse(checks.metrics('digest', '{"missing": 0, "unknown": 2}', '')[1])
 
     def test_digest_inputs_are_in_the_receipt_basis(self) -> None:
-        (self.root / 'DIGEST.md').write_text('- (D1)\n')
-        self.assertIn('DIGEST.md', checks.basis(self.root))
+        digest = self.tree.doc('digest')
+        digest.write_text('- (D1)\n')
+        self.assertIn(self.rel(digest), checks.basis(self.tree, 'core'))
 
     def test_cell_stubs_is_a_structural_gate(self) -> None:
         self.assertIn('cell-stubs', checks.STRUCTURAL_CHECKS)
-        self.assertEqual(checks.COMMANDS['cell-stubs'], ['just', '_cell-stubs', '--json'])
+        self.assertEqual(checks.commands_for('core')['cell-stubs'],
+                         ['just', '_cell-stubs', 'core', '--json'])
 
     def test_dialogue_prose_does_not_run_structural_checks(self) -> None:
-        path = 'src/core/31_Dialogue/0001_topic.json'
+        path = self.plugin_file('31_Dialogue/0001_topic.json')
         before = json.dumps([{'type': 'Dialogue', 'id': 'topic'},
                              {'type': 'DialogueInfo', 'id': '1',
                               'text': 'Before', 'speaker_id': 'npc'}]).encode()
@@ -303,20 +324,20 @@ class ChecksTests(unittest.TestCase):
                              'text': 'After', 'speaker_id': 'npc'}]).encode()
         blobs = {('head', path): before, ('index', path): after}
         reader = lambda side, name: blobs.get((side, name))
-        self.assertFalse(checks.affects_structure('topics', [path], reader))
-        self.assertFalse(checks.affects_structure('dupes', [path], reader))
+        self.assertFalse(self.affects('topics', [path], reader))
+        self.assertFalse(self.affects('dupes', [path], reader))
 
     def test_linkmap_checks_run_for_dialogue_prose_scripts_and_the_manifest(self) -> None:
         """Any dialogue text can gain or lose a link and a script's AddTopic
         teaches a topic, so prose that skips topics/dupes still runs them."""
         empty: checks.BlobReader = lambda side, name: b'[]'
         for name in ('linkmap', 'linkmap-learnable'):
-            for path in ('src/core/31_Dialogue/0001_topic.json',
-                         'src/core/08_Script.json', 'linkmap/links.tsv',
-                         'topics.tsv'):
-                self.assertTrue(checks.affects_structure(name, [path], empty), path)
-            self.assertFalse(checks.affects_structure(
-                name, ['src/core/16_Npc.json', 'scratch/x.md'], empty))
+            for path in (self.plugin_file('31_Dialogue/0001_topic.json'),
+                         self.plugin_file('08_Script.json'), self.part('links'),
+                         self.part('topics')):
+                self.assertTrue(self.affects(name, [path], empty), path)
+            self.assertFalse(self.affects(
+                name, [self.plugin_file('16_Npc.json'), 'scratch/x.md'], empty))
 
     def test_linkmap_metrics_gate_problems_but_not_accident_only(self) -> None:
         clean = ('linkmap: 0 unreachable, 0 undeclared, 0 new-accident, '
@@ -332,19 +353,19 @@ class ChecksTests(unittest.TestCase):
     def test_keep_freeze_left_with_the_keep_files(self) -> None:
         # The two frozen keep files were deleted, and the check that froze
         # them went with them (TOOLING 344); links.tsv is the one list.
-        self.assertNotIn('keep-freeze', checks.COMMANDS)
+        self.assertNotIn('keep-freeze', checks.commands_for('core'))
 
     def test_a_linkmap_edit_invalidates_a_saved_receipt(self) -> None:
-        manifest = self.root / 'linkmap' / 'links.tsv'
-        manifest.parent.mkdir()
+        manifest = self.tree.place('core', 'links')
+        manifest.parent.mkdir(parents=True, exist_ok=True)
         manifest.write_text('# kind\tid\tdialogue\ttopic\tword\tnote\n')
-        before = checks.basis(self.root)
-        self.assertIn('linkmap/links.tsv', before)
+        before = checks.basis(self.tree, 'core')
+        self.assertIn(self.rel(manifest), before)
         manifest.write_text(manifest.read_text() + 'link\t1\t\tx\t\t\n')
-        self.assertNotEqual(before, checks.basis(self.root))
+        self.assertNotEqual(before, checks.basis(self.tree, 'core'))
 
     def test_blank_or_structural_dialogue_edits_fail_safe(self) -> None:
-        path = 'src/core/31_Dialogue/0001_topic.json'
+        path = self.plugin_file('31_Dialogue/0001_topic.json')
         before = json.dumps([{'type': 'DialogueInfo', 'id': '1',
                              'text': '', 'speaker_id': 'npc'}]).encode()
         speaking = json.dumps([{'type': 'DialogueInfo', 'id': '1',
@@ -356,26 +377,104 @@ class ChecksTests(unittest.TestCase):
             blobs = {('head', path): before, ('index', path): after}
             return lambda side, name: blobs.get((side, name))
 
-        self.assertFalse(checks.affects_structure('topics', [path], changed(speaking)))
-        self.assertTrue(checks.affects_structure('dupes', [path], changed(speaking)))
+        self.assertFalse(self.affects('topics', [path], changed(speaking)))
+        self.assertTrue(self.affects('dupes', [path], changed(speaking)))
         # esm-reverts compares an info's non-text fields with the masters
         # (TOOLING 212 as amended): a speaker change runs it, a text change
         # does not.
         for name in ('topics', 'dupes', 'esm-reverts'):
-            self.assertTrue(checks.affects_structure(name, [path], changed(filtered)))
-        self.assertFalse(checks.affects_structure('esm-reverts', [path], changed(speaking)))
+            self.assertTrue(self.affects(name, [path], changed(filtered)))
+        self.assertFalse(self.affects('esm-reverts', [path], changed(speaking)))
 
     def test_registry_checker_and_source_changes_force_their_checks(self) -> None:
         empty: checks.BlobReader = lambda side, path: b'{}'
-        self.assertTrue(checks.affects_structure('topics', ['topics.tsv'], empty))
-        self.assertTrue(checks.affects_structure('dupes', ['topics.tsv'], empty))
-        self.assertFalse(checks.affects_structure('topics', ['dupes-keep.tsv'], empty))
-        self.assertTrue(checks.affects_structure('dupes', ['dupes-keep.tsv'], empty))
+        topics, dupes_keep = self.part('topics'), self.part('dupes-keep')
+        self.assertTrue(self.affects('topics', [topics], empty))
+        self.assertTrue(self.affects('dupes', [topics], empty))
+        self.assertFalse(self.affects('topics', [dupes_keep], empty))
+        self.assertTrue(self.affects('dupes', [dupes_keep], empty))
         # A term collection holds terminology only; the layer declaration
         # chooses the masters and plugins, so any change to it is structural.
+        declaration = self.rel(self.tree.layer('core').home / layout.DECLARATION)
         for name in checks.STRUCTURAL_CHECKS:
-            self.assertFalse(checks.affects_structure(name, ['terms/core/collection.json'], empty))
-            self.assertTrue(checks.affects_structure(name, ['layers/core/layer.toml'], empty))
+            self.assertFalse(self.affects(name, [self.part('terms')], empty))
+            self.assertTrue(self.affects(name, [declaration], empty))
+
+    def select(self, *paths: str) -> tuple[list[str], list[str], bool]:
+        empty: checks.BlobReader = lambda side, name: None
+        commands, selection, tests = checks.select(self.tree, 'core', list(paths), empty)
+        return list(commands), selection['skipped'], tests
+
+    def test_every_staged_class_selects_its_checks_and_code_selects_the_tests(self) -> None:
+        # plan/261020-0900/PO3: one file of each class, classified through the layout.
+        every = list(checks.commands_for('core'))
+        data = [self.plugin_file('31_Dialogue/0001_topic.json'), self.plugin_file('08_Script.json'),
+                self.plugin_file('30_Cell/0001_Hall.json'), self.plugin_file('00_Header.json'),
+                self.part('dupes-keep'), self.part('topics'), self.part('links'),
+                self.rel(self.tree.layer('core').home / layout.DECLARATION), self.part('terms')]
+        for path in data:
+            with self.subTest(path=path):
+                selected, _skipped, tests = self.select(path)
+                self.assertFalse(tests)
+                for name in every:
+                    if name not in checks.STRUCTURAL_CHECKS:
+                        self.assertIn(name, selected)
+        self.assertIn('dupes', self.select(self.part('dupes-keep'))[0])
+        self.assertIn('linkmap', self.select(self.part('links'))[0])
+        self.assertIn('cell-stubs', self.select(self.plugin_file('30_Cell/0001_Hall.json'))[0])
+        self.assertEqual(self.select(self.rel(self.tree.layer('core').home / layout.DECLARATION))[1], [])
+        for path in ('tools/layout.py', 'tests/test_checks.py', 'scripts/pass6/checks.sh', 'justfile'):
+            with self.subTest(path=path):
+                self.assertEqual(self.select(path), (every, [], True))
+
+    def test_logs_select_only_the_doc_checks_and_other_paths_select_nothing(self) -> None:
+        for name in ('decisions', 'tooling', 'digest'):
+            with self.subTest(doc=name):
+                selected, _skipped, tests = self.select(self.rel(self.tree.doc(name)))
+                self.assertEqual((selected, tests), (list(checks.DOC_CHECKS), False))
+        for path in ('README.md', 'scratch/notas-extraños.md',
+                     self.rel(self.tree.place('core', 'audio') / 'a' / 'b.mp3')):
+            with self.subTest(path=path):
+                self.assertEqual(self.select(path)[0], [])
+        mixed = self.select(self.rel(self.tree.doc('tooling')), self.part('topics'))[0]
+        self.assertIn('digest', mixed)
+        self.assertIn('lint', mixed)
+
+    def test_an_accented_staged_path_is_read_and_classified(self) -> None:
+        # git quotes a non-ASCII path by default (core.quotePath), which once
+        # hid it from the hook's filter (commit ae7abea6).
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        env['GIT_CONFIG_GLOBAL'] = os.devnull
+        env['GIT_CONFIG_NOSYSTEM'] = '1'
+        run = lambda *args: subprocess.run(['git', *args], cwd=self.root, env=env,
+                                           check=True, capture_output=True)
+        run('init', '-q')
+        accented = self.plugin / '22_Dialogue' / '0700_extraños_mecanismos.json'
+        accented.parent.mkdir(parents=True)
+        accented.write_text('[]')
+        run('add', self.rel(accented))
+        with patch.dict(os.environ, env, clear=True):
+            staged = checks.staged_paths(self.root)
+        self.assertEqual(staged, [self.rel(accented)])
+        self.assertEqual(checks.kind(self.tree, staged[0]), 'data')
+
+    def test_a_keep_file_or_a_log_edit_invalidates_a_saved_receipt(self) -> None:
+        # plan/261020-0900/PO9: the basis follows the layout module.
+        keep = self.tree.place('core', 'dupes-keep')
+        keep.write_text('# kind\ttopic\tid\tnote\n')
+        log = self.tree.doc('tooling')
+        log.write_text('# Tooling\n')
+        self.run_checks()
+        commands = self.commands()
+        self.assertTrue(checks.inspect(self.tree, self.out, commands)['passed'])
+        for changed in (keep, log):
+            with self.subTest(changed=changed.name):
+                before = changed.read_text()
+                changed.write_text(before + 'x\n')
+                status = checks.inspect(self.tree, self.out, commands)
+                self.assertFalse(status['passed'])
+                self.assertEqual(status['stale_inputs'], [self.rel(changed)])
+                changed.write_text(before)
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for build failure fixture')
     def test_existing_build_recipe_stops_on_first_plugin_failure(self) -> None:
@@ -389,8 +488,8 @@ class ChecksTests(unittest.TestCase):
         converter.write_text('#!/bin/sh\nexit 17\n')
         converter.chmod(0o755)
         build = ['just', f'tes3conv={converter}', 'build']
-        (self.root / 'src/second').mkdir()
-        (self.root / 'src/second/records.json').write_text('[]')
+        (self.plugin.parent / 'second').mkdir()
+        (self.plugin.parent / 'second' / 'records.json').write_text('[]')
         result = subprocess.run(build, cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertNotIn('build: second', result.stdout)

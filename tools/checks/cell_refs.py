@@ -40,7 +40,7 @@ as its first word, which is all the engine reads; a Spanish bare argument
 followed by another word is always a problem (quote it), never a keep row,
 and an English one is read by its first word except in GetPCCell, where it
 does not compile (`first_word_compiles`).
-Exceptions: cell-refs-keep.tsv (record, value, note), one row per value
+Exceptions: the layer's `cell-refs-keep` file (record, value, note), one row per value
 that is knowingly left alone.
 
 Usage:

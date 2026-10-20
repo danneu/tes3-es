@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Round-trip batches of Spanish text out of src/ and back, for the variety pass.
+"""Round-trip batches of a layer's Spanish text out of its plugins and back.
 
 Usage:
-    batch.py extract <report.tsv> <out.json> <src_dir>...
-             [--types Type,Type] [--limit N] [--chunk N] [--ids ids.txt]
-             [--aligned tmp/aligned.tsv] [--lexicon <tsv>] [--skip <ids.txt>]
-             [--no-context]
+    python3 -m tools.edit.batch extract <report.tsv> <out.json> [<src_dir>...]
+             [--layer <id>] [--types Type,Type] [--limit N] [--chunk N]
+             [--ids ids.txt] [--aligned <tsv>] [--lexicon <tsv>]...
+             [--skip <ids.txt>]... [--no-context]
+
+        The source directories, the aligned table, the word lists, the
+        record lists and the manifest default to the layer's (tools/layout.py):
+        its own plugin directories and ini text, and so on.
 
         <report.tsv> is what `just variety` writes (type, id, field, category,
         match, snippet). Hits are grouped by (type, id, field) and written as
@@ -14,7 +18,7 @@ Usage:
             {"type", "id", "field", "en", "es", "flags": ["category:match"],
              "protect": [...], "twins": [{"id", "topic", "es"}], "meta": {...}}
 
-        "es" is the field's current Spanish text in src/. `meta.copies` says
+        "es" is the field's current Spanish text in the plugins. `meta.copies` says
         how many plugin files hold the id when more than one does, and
         `meta.copies_disagree` that their text differs; `meta.copy_texts`
         retains each distinct value. The copy carrying
@@ -31,7 +35,7 @@ Usage:
         or the hyperlink and the map break (see protect.py). For the text
         of a spoken line (a Topic, Greeting or Persuasion DialogueInfo,
         `linkmap.is_spoken`) it lists the Cell names only, and the item
-        carries "links" instead: the line's linkmap/links.tsv rows, its
+        carries "links" instead: the line's links.tsv rows, its
         speaker-sex sibling's included (`linkmap.links_object`),
 
             {"link": [topic_es], "accident": [[topic_es, word]],
@@ -76,14 +80,14 @@ Usage:
         carry the whole script as "es", because a MessageBox literal cannot
         be edited out of its script; only the literals are rescanned.
 
-        Records listed in spell-nofix.txt and variety-keep.txt are skipped.
+        Records the layer's `spell-nofix` and `variety-keep` lists name are
+        skipped.
         --types keeps only those record types, --ids only the "Type:id" lines
         of a file, --limit caps the number of groups, and --chunk N also
         writes out.000.json, out.001.json ... of N groups each.
 
-    batch.py apply <batch.json> <src_dir>... [--dry-run] [--force]
-             [--map linkmap/links.tsv] [--aligned tmp/aligned.tsv]
-             [--topics topics.tsv]
+    python3 -m tools.edit.batch apply <batch.json> [<src_dir>...] [--layer <id>]
+             [--dry-run] [--force] [--map <tsv>] [--aligned <tsv>] [--topics <tsv>]
 
         <batch.json> is a list of {"type", "id", "field", "es_new", "note"?,
         "links_new"?, "unprotect"?}.
@@ -155,11 +159,8 @@ from tools.checks import spell  # noqa: E402
 from tools.checks import variety  # noqa: E402
 from tools.tree.aligned import read_aligned as aligned_rows  # noqa: E402
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
+from tools.layout import tree  # noqa: E402
 from tools.links import linkmap  # noqa: E402
-
-DEF_ALIGNED = os.path.join(HERE, "tmp", "aligned.tsv")
 
 PLACEHOLDER_RE = re.compile(r"%[A-Za-z]+")
 MARKUP = {
@@ -193,7 +194,7 @@ class Twin(TypedDict):
 # --- src ------------------------------------------------------------------
 
 def load_src(dirs):
-    """Yield (path, topic, record) over src/, in align.py's reading order.
+    """Yield (path, topic, record) over the plugin directories, in align.py's reading order.
 
     `topic` is the id of the Dialogue record the file opened with, so a
     DialogueInfo can be addressed by (type, id, topic). Its id alone does
@@ -432,7 +433,7 @@ def unprotected(pairs: Sequence[tuple[str, str]]) -> list[str]:
     `topic_graph.py` reports a stray link -- a topic the Spanish line
     hyperlinks and the English line never did -- and the rewrite exists to
     remove it, so the link check has to be told which ids may go. On a
-    spoken line the ids come from linkmap/links.tsv and an unprotected id
+    spoken line the ids come from links.tsv and an unprotected id
     removes the line's own `link` row (TOOLING 325); on any other text
     every other id in the text stays protected as before.
     """
@@ -499,7 +500,7 @@ def bundle(found: ctx.DialogueContext) -> dict[str, Any]:
 
 def extract(args: argparse.Namespace) -> int:
     groups = read_report(args.report)
-    skip = variety.read_skip(args.skip if args.skip else variety.DEF_SKIP)
+    skip = variety.read_skip(args.skip if args.skip else variety.protected_lists(args.layer))
     lexicon = variety.read_lexicon(args.lexicon)
     aligned = read_aligned(args.aligned)
     same_en = english_twins(aligned)
@@ -520,7 +521,7 @@ def extract(args: argparse.Namespace) -> int:
     ] = collections.OrderedDict()
     paths: dict[tuple[str, str, str], list[str]] = {}   # file of each copy
     topics = {}                        # full key -> (topic id, topic type)
-    # ctx's view of src/, fed by this same pass: the protect vocabulary
+    # ctx's view of the plugins, fed by this same pass: the protect vocabulary
     # (what a rewrite must keep verbatim) and the dialogue tree `context`
     # is read from.
     tree = ctx.Src()
@@ -876,7 +877,7 @@ def apply(args: argparse.Namespace) -> int:
         sys.exit("batch: apply expects a JSON list of items")
     lexicon = variety.read_lexicon(args.lexicon)
 
-    # One pass over src/: the topic ids for the link check, and the records
+    # One pass over the plugins: the topic ids for the link check, and the records
     # the batch names (keeping every plugin copy of each). Records are
     # indexed by (type, id, topic), because a DialogueInfo id is unique only
     # inside its topic; `copies_of` falls back to the id when it is.
@@ -1051,40 +1052,48 @@ def main(argv: Sequence[str] | None = None) -> int:
     e = sub.add_parser("extract", help="variety report -> batch JSON")
     e.add_argument("report")
     e.add_argument("out")
-    e.add_argument("src_dirs", nargs="+")
+    e.add_argument("src_dirs", nargs="*")
+    e.add_argument("--layer", help="the layer (default: the root layer)")
     e.add_argument("--types", help="comma separated record types to keep")
     e.add_argument("--limit", type=int, help="cap the number of groups")
     e.add_argument("--chunk", type=int, help="also write chunks of N groups")
     e.add_argument("--no-context", dest="context", action="store_false",
                    help="leave out each DialogueInfo item's `context`")
     e.add_argument("--ids", help="file of Type:id lines to keep")
-    e.add_argument("--aligned", default=DEF_ALIGNED,
-                   help=f"English/Spanish table (default {DEF_ALIGNED})")
-    e.add_argument("--lexicon", default=variety.DEF_LEXICON)
-    e.add_argument("--map", default=linkmap.DEF_MAP,
-                   help=f"the hyperlink manifest (default {linkmap.DEF_MAP})")
+    e.add_argument("--aligned", help="English/Spanish table (default: the layer's)")
+    e.add_argument("--lexicon", action="append", metavar="FILE")
+    e.add_argument("--map", help="the hyperlink manifest (default: the layer's)")
     e.add_argument("--skip", action="append", metavar="FILE",
                    help="records to leave out; repeatable "
-                        "(default spell-nofix.txt and variety-keep.txt)")
+                        "(default: the layer's two record lists)")
 
-    a = sub.add_parser("apply", help="batch JSON -> src/")
+    a = sub.add_parser("apply", help="batch JSON -> the layer's plugins")
     a.add_argument("batch")
-    a.add_argument("src_dirs", nargs="+")
+    a.add_argument("src_dirs", nargs="*")
+    a.add_argument("--layer", help="the layer (default: the root layer)")
     a.add_argument("--dry-run", action="store_true")
     a.add_argument("--force", action="store_true",
                    help="write even when checks fail")
-    a.add_argument("--lexicon", default=variety.DEF_LEXICON)
-    a.add_argument("--map", default=linkmap.DEF_MAP,
-                   help="the hyperlink manifest a spoken line is checked "
-                        f"against and rewritten in (default {linkmap.DEF_MAP})")
-    a.add_argument("--aligned", default=DEF_ALIGNED,
-                   help=f"for speaker-sex copies (default {DEF_ALIGNED})")
+    a.add_argument("--lexicon", action="append", metavar="FILE")
+    a.add_argument("--map", help="the hyperlink manifest a spoken line is checked "
+                   "against and rewritten in (default: the layer's)")
+    a.add_argument("--aligned", help="for speaker-sex copies (default: the layer's)")
     a.add_argument("--topics",
                    help="the topic registry, to retire an en-* row a new link "
                         "carries (default: the root layer's)")
 
     args = p.parse_args(argv)
     try:
+        layout = tree()
+        args.layer = layout.layer(args.layer).id
+        if not args.src_dirs:
+            args.src_dirs = [str(d) for d in layout.plugin_dirs(args.layer)] + (
+                [str(layout.path(args.layer, "ini"))] if layout.has(args.layer, "ini") else [])
+        args.aligned = args.aligned or str(layout.aligned(args.layer))
+        args.lexicon = args.lexicon or variety.default_lexicon(args.layer)
+        args.map = args.map or linkmap.default_map(args.layer)
+        if args.mode == "apply" and args.topics is None:
+            args.topics = str(layout.place(args.layer, "topics"))
         return extract(args) if args.mode == "extract" else apply(args)
     except ValueError as exc:
         print(str(exc), file=sys.stderr)

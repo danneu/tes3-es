@@ -87,7 +87,7 @@ WEARABLE_TYPES = {"Armor", "Clothing"}
 GRADES = re.compile(r"^(bargain|cheap|standard|quality|exclusive|fresh)\b")
 
 # Records where the English name itself is wrong, so the Spanish rightly
-# names another kind. Each carries a "_note" in src/ saying so.
+# names another kind. Each carries a "_note" in its plugin saying so.
 EXEMPT = {
     # A skirt mesh that vanilla named "Expensive Shirt"; "Falda Cara" is
     # right and matches expensive_skirt_01/02/04.

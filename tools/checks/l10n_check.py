@@ -2,12 +2,13 @@
 """Check the Spanish OpenMW l10n files against the pinned English ones.
 
 Usage:
-    l10n_check.py [<es.yaml>...] [--reference <dir>] [--gmst <dir>]
-                  [--src <dir>...] [--quiet]
+    python3 -m tools.checks.l10n_check [<es.yaml>...] [--layer <id>]
+                  [--reference <dir>] [--gmst <dir>] [--src <dir>...] [--quiet]
 
-With no files, checks every `data/l10n/*/es.yaml`.
+With no files, checks every `<context>/es.yaml` of the layer's l10n assets;
+the GameSettings come from its ancestry's plugin directories (tools/layout.py).
 
-These files are outside `src/`, so `spell.py`, `glossary.py` and `variety.py`
+These files are outside the plugins, so `spell.py`, `glossary.py` and `variety.py`
 never see them (DECISIONS 145, TOOLING 146). Nothing else checks them either,
 and the failure that matters is silent: OpenMW's `Manager::readLangData`
 catches a parse or format error, logs "Cannot load message bundles" and moves
@@ -52,10 +53,6 @@ from tools.repo import ROOT  # noqa: E402
 HERE = str(ROOT)
 DEF_REFERENCE = os.path.join(HERE, "references/openmw/files/data/l10n")
 DEF_GMST = os.path.join(HERE, "references/openmw/files/data-mw/l10n")
-DEF_L10N = os.path.join(HERE, "data/l10n")
-# openmw.cfg order: a later plugin's GameSetting wins.
-DEF_SRC = [os.path.join(HERE, "src", name) for name in (
-    "Espanol - Morrowind", "Espanol - Tribunal", "Espanol - Bloodmoon")]
 
 KEY_RE = re.compile(r"^([A-Za-z0-9_]+):")
 GMST_TOKEN_RE = re.compile(r"\{gmst:([A-Za-z0-9_]+)\}")
@@ -324,6 +321,7 @@ def check_file(path: str, reference_dir: str, gmst_dir: str,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*")
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
     parser.add_argument("--reference", default=DEF_REFERENCE)
     parser.add_argument("--gmst", default=DEF_GMST)
     parser.add_argument("--src", action="append")
@@ -331,20 +329,26 @@ def main() -> int:
                         help="report errors only, not warnings")
     args = parser.parse_args()
 
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
     files: list[str] = args.files
     if not files:
-        if not os.path.isdir(DEF_L10N):
-            print("l10n: no data/l10n yet, nothing to check")
+        if not layout.has(layer, "l10n"):
+            print(f"l10n: layer {layer} has no l10n assets, nothing to check")
             return 0
-        for context in sorted(os.listdir(DEF_L10N)):
-            candidate = os.path.join(DEF_L10N, context, "es.yaml")
+        l10n = str(layout.path(layer, "l10n"))
+        for context in sorted(os.listdir(l10n)):
+            candidate = os.path.join(l10n, context, "es.yaml")
             if os.path.exists(candidate):
                 files.append(candidate)
     if not files:
         print("l10n: no es.yaml files found, nothing to check")
         return 0
 
-    settings = gamesettings(args.src or DEF_SRC)
+    # openmw.cfg order: a later plugin's GameSetting wins.
+    settings = gamesettings(args.src or [str(d) for item in layout.ancestry(layer)
+                                         for d in layout.plugin_dirs(item.id)])
     problems: list[Problem] = []
     for path in files:
         problems.extend(check_file(path, args.reference, args.gmst, settings))

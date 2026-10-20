@@ -1,18 +1,19 @@
 #!/bin/sh
 # Re-extract the i-th..j-th book units of the plan (1-based, in plan order),
 # so twins are fresh. Book units are named book-<record id>, not numbered.
-# Usage: sh tools/runs/make_book_units.sh 1 24
+# Usage: sh tools/runs/make_book_units.sh 1 24 [layer]
 set -e
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
-from=$1; to=$2
-head -1 tables/prose-plan.tsv > tmp/prose-plan-run.tsv
-grep "^book-" tables/prose-plan.tsv | sed -n "${from},${to}p" >> tmp/prose-plan-run.tsv
-just prose-report --plan tmp/prose-plan-run.tsv --out-dir tmp/prose > tmp/prose-report-run.log 2>&1
+from=$1; to=$2; layer=${3:-}
+plan=$(python3 -m tools.layout path "$layer" prose-plan)
+head -1 "$plan" > tmp/prose-plan-run.tsv
+grep "^book-" "$plan" | sed -n "${from},${to}p" >> tmp/prose-plan-run.tsv
+just prose-report --layer "$layer" --plan tmp/prose-plan-run.tsv --out-dir tmp/prose > tmp/prose-report-run.log 2>&1
 units=$(tail -n +2 tmp/prose-plan-run.tsv | cut -f1)
 for u in $units; do
   if [ -f "tmp/prose/$u.tsv" ]; then
     rm -f "tmp/batches/$u".*.json "tmp/batches/$u.json"
-    python3 -m tools.edit.batch extract "tmp/prose/$u.tsv" "tmp/batches/$u.json" src/*/ --chunk 40 > "tmp/batches/$u.log" 2>&1
+    python3 -m tools.edit.batch extract "tmp/prose/$u.tsv" "tmp/batches/$u.json" --layer "$layer" --chunk 40 > "tmp/batches/$u.log" 2>&1
   fi
 done
 # A keep-listed book (variety-keep, spell-nofix) extracts nothing; its failed

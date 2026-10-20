@@ -31,7 +31,7 @@ class VoiceProgressTests(unittest.TestCase):
                 f"before\n{voice_progress.START}\nold\n{voice_progress.END}\nafter\n",
                 encoding="utf-8",
             )
-            block = voice_progress.progress_block("docs/voice-progress.svg")
+            block = voice_progress.progress_block("images/progress.svg")
 
             self.assertTrue(voice_progress.update_readme(readme, block))
             self.assertFalse(voice_progress.update_readme(readme, block))

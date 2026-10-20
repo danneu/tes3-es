@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from typing import Any, TypeAlias
 
+from fixture_layers import Declared, build
 from tools.checks import runner as checks
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -20,11 +21,12 @@ class RatchetTests(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+        self.path = self.root / 'ratchet.tsv'
         self.write(['lint\tprose_issues\t50\tprose findings, pass 6 lowers this',
                     'variety\tstale\t10\towner call, see TOOLING 181'])
 
     def write(self, rows: list[str]) -> None:
-        (self.root / checks.RATCHET).write_text(HEADER + '\n'.join(rows) + '\n')
+        self.path.write_text(HEADER + '\n'.join(rows) + '\n')
 
     def receipt(self, prose: int = 50, stale: int = 10,
                 extra: JsonObject | None = None) -> JsonObject:
@@ -35,18 +37,18 @@ class RatchetTests(unittest.TestCase):
         ] + ([extra] if extra else [])}
 
     def test_baseline_value_passes_and_a_rise_fails(self) -> None:
-        result = checks.ratchet(self.root, self.receipt())
+        result = checks.ratchet(self.path, self.receipt())
         self.assertTrue(result['passed'])
         self.assertEqual(result['problems'], [])
         self.assertEqual(result['rows'][0],
                          {'check': 'lint', 'metric': 'prose_issues',
                           'baseline': 50, 'value': 50})
-        risen = checks.ratchet(self.root, self.receipt(prose=51))
+        risen = checks.ratchet(self.path, self.receipt(prose=51))
         self.assertFalse(risen['passed'])
         self.assertEqual(risen['problems'], ['ratchet: lint.prose_issues 51 > 50'])
 
     def test_a_fall_fails_so_the_file_states_the_truth(self) -> None:
-        result = checks.ratchet(self.root, self.receipt(prose=49, stale=0))
+        result = checks.ratchet(self.path, self.receipt(prose=49, stale=0))
         self.assertFalse(result['passed'])
         self.assertEqual(result['problems'],
                          ['ratchet: lint.prose_issues 49 < 50, lower it',
@@ -55,7 +57,7 @@ class RatchetTests(unittest.TestCase):
     def test_a_row_the_run_did_not_produce_is_stale(self) -> None:
         self.write(['lint\tprose_issues\t50\tprose findings',
                     'topics\twarnings\t18\tregistry against the stages'])
-        result = checks.ratchet(self.root, self.receipt())
+        result = checks.ratchet(self.path, self.receipt())
         self.assertFalse(result['passed'])
         self.assertEqual(result['problems'],
                          ['ratchet: stale ratchet.tsv:4 topics warnings 18 '
@@ -65,32 +67,32 @@ class RatchetTests(unittest.TestCase):
     def test_a_staged_subset_ignores_baselines_for_skipped_checks(self) -> None:
         self.write(['lint\tprose_issues\t50\tprose findings',
                     'topics\twarnings\t18\tregistry against the stages'])
-        result = checks.ratchet(self.root, self.receipt(), only={'lint', 'build'})
+        result = checks.ratchet(self.path, self.receipt(), only={'lint', 'build'})
         self.assertTrue(result['passed'])
         self.assertEqual(len(result['rows']), 1)
 
     def test_a_produced_metric_with_no_row_is_not_ratcheted(self) -> None:
         run = self.receipt(extra={'name': 'topics',
                                   'metrics': {'problems': 0, 'warnings': 99}})
-        self.assertTrue(checks.ratchet(self.root, run)['passed'])
+        self.assertTrue(checks.ratchet(self.path, run)['passed'])
 
     def test_rewrite_lowers_the_values_and_keeps_comments_and_notes(self) -> None:
-        changed = checks.rewrite(self.root, self.receipt(prose=48, stale=10))
+        changed = checks.rewrite(self.path, self.receipt(prose=48, stale=10))
         self.assertEqual(changed, ['lint.prose_issues 50 -> 48'])
-        text = (self.root / checks.RATCHET).read_text()
+        text = self.path.read_text()
         self.assertEqual(text, HEADER
                          + 'lint\tprose_issues\t48\tprose findings, '
                            'pass 6 lowers this\n'
                            'variety\tstale\t10\towner call, see TOOLING 181\n')
-        self.assertTrue(checks.ratchet(self.root, self.receipt(prose=48))['passed'])
+        self.assertTrue(checks.ratchet(self.path, self.receipt(prose=48))['passed'])
 
     def test_rewrite_refuses_a_stale_row_and_a_malformed_file(self) -> None:
         self.write(['lint\tprose_issues\t50\tprose findings',
                     'topics\twarnings\t18\tregistry against the stages'])
-        before = (self.root / checks.RATCHET).read_text()
+        before = self.path.read_text()
         with self.assertRaises(ValueError):
-            checks.rewrite(self.root, self.receipt())
-        self.assertEqual(before, (self.root / checks.RATCHET).read_text())
+            checks.rewrite(self.path, self.receipt())
+        self.assertEqual(before, self.path.read_text())
         for rows in (['lint\tprose_issues\tmany\tnot a count'],
                      ['lint\tprose_issues\t50\tfirst',
                       'lint\tprose_issues\t60\tsecond'],
@@ -98,22 +100,23 @@ class RatchetTests(unittest.TestCase):
             with self.subTest(rows=rows):
                 self.write(rows)
                 with self.assertRaises(ValueError):
-                    checks.ratchet(self.root, self.receipt())
+                    checks.ratchet(self.path, self.receipt())
 
     def test_a_missing_file_ratchets_nothing(self) -> None:
-        (self.root / checks.RATCHET).unlink()
-        self.assertEqual(checks.ratchet(self.root, self.receipt()),
+        self.path.unlink()
+        self.assertEqual(checks.ratchet(self.path, self.receipt()),
                          {'rows': [], 'problems': [], 'passed': True})
 
     def test_the_last_receipt_is_the_newest_one(self) -> None:
-        directory = self.root / 'tmp/checks'
+        tree = build(self.root / 'tree', Declared('core'))
+        directory = checks.receipts(tree, 'core')
         (directory / 'first').mkdir(parents=True)
         (directory / 'second').mkdir()
         for name, stamp in (('first', 1000), ('second', 2000)):
             path = directory / name / 'receipt.json'
             path.write_text(json.dumps({'checks': []}))
             os.utime(path, (stamp, stamp))
-        self.assertEqual(checks.newest(self.root), directory / 'second')
+        self.assertEqual(checks.newest(tree, 'core'), directory / 'second')
 
 
 if __name__ == '__main__':

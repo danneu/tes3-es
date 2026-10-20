@@ -2,7 +2,11 @@
 """Everything needed to judge one record's translation, in one place.
 
 Usage:
-    ctx.py <aligned.tsv> [<type>] <id> [--full] [--no-twins] [--src <dir>...]
+    python3 -m tools.edit.ctx [<type>] <id> [--layer <id>] [--aligned <tsv>]
+                              [--full] [--no-twins] [--src <dir>...] [--map <tsv>]
+
+The aligned table, the plugin directories (the layer's ancestry's) and the
+manifest default to the layer's (tools/layout.py; default the root layer).
 
 Prints plain text, one labelled section per kind of context. Sections that
 have nothing to say are left out.
@@ -30,7 +34,7 @@ have nothing to say are left out.
                          their Spanish, so a rewrite can stay consistent
                          ("SAME" marks the ones already translated alike)
     links:               a spoken line (Topic, Greeting, Persuasion): its
-                         declared hyperlinks in linkmap/links.tsv, its
+                         declared hyperlinks in links.tsv, its
                          speaker-sex sibling's rows included -- the topics
                          that must still link, the accidents that may
                          vanish, and the en rows (TOOLING 325). It is the
@@ -43,12 +47,12 @@ have nothing to say are left out.
 <type> may be left out, and both it and <id> are matched case-insensitively.
 `--full` prints long text fields whole instead of the first 600 characters
 (dialogue lines are never truncated). `--no-twins` skips the twins section.
-`--map` names the hyperlink manifest (default linkmap/links.tsv).
-The English-text index the twins need is cached in tmp/ctx-twins.json and
-rebuilt whenever aligned.tsv changes.
+`--map` names the hyperlink manifest (default: the layer's links.tsv).
+The English-text index the twins need is cached in ctx-twins.json beside
+aligned.tsv and rebuilt whenever aligned.tsv changes.
 
-Reads src/ directly, so it always shows what is on disk; the English comes
-from aligned.tsv, which `just align` writes.
+Reads the plugins directly, so it always shows what is on disk; the English
+comes from aligned.tsv, which `just align` writes.
 
 The speaker, topic, filters, script, journal, neighbours and candidates
 sections are computed by `dialogue_context` and printed from it;
@@ -57,7 +61,6 @@ sections are computed by `dialogue_context` and printed from it;
 """
 
 import argparse
-import glob
 import hashlib
 import io
 import json
@@ -70,13 +73,13 @@ from tools.tree import protect  # noqa: E402
 from tools.tree.aligned import parse_aligned  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
+from tools.layout import tree  # noqa: E402
 from tools.links import linkmap  # noqa: E402
+from tools.repo import ROOT  # noqa: E402
 
-DEF_SRC = os.path.join(HERE, "src", "*", "")
-DEF_MAP = os.path.join(HERE, "linkmap", "links.tsv")
-TWIN_CACHE = os.path.join(HERE, "tmp", "ctx-twins.json")
+HERE = str(ROOT)
+# The twins cache; None puts it beside the aligned table (a test points it elsewhere).
+TWIN_CACHE: str | None = None
 TWIN_CACHE_VERSION = 3
 TRUNC = 600      # long fields are cut here unless --full
 SNIPPET = 120    # neighbours and twins show this much
@@ -171,8 +174,9 @@ def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
     """md5 of an English dialogue line -> the ids that share it (>= 2)."""
     stamp = [TWIN_CACHE_VERSION, hashlib.sha256(
         json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode('utf-8')).hexdigest()]
+    cache = TWIN_CACHE or os.path.join(os.path.dirname(os.path.abspath(tsv)), "ctx-twins.json")
     try:
-        with open(TWIN_CACHE, encoding="utf-8") as f:
+        with open(cache, encoding="utf-8") as f:
             cached = json.load(f)
         if cached.get("stamp") == stamp:
             return cached["groups"]
@@ -187,8 +191,8 @@ def twin_index(tsv: str, rows: list[ContextRow]) -> dict[str, list[TwinEntry]]:
             (rid, topic, row[7], row[8], row[10], es))
     groups = {k: v for k, v in groups.items() if len(v) > 1}
     try:
-        os.makedirs(os.path.dirname(TWIN_CACHE), exist_ok=True)
-        with atomic_text(TWIN_CACHE) as f:
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        with atomic_text(cache) as f:
             json.dump({"stamp": stamp, "groups": groups}, f)
     except OSError:
         pass
@@ -205,7 +209,7 @@ class Src:
     """The protect vocabulary and the dialogue tree, fed one record at a time.
 
     `add` takes the records in align.py's reading order (`load_src`), so a
-    caller that already walks src/ (batch.py extract) feeds the same pass.
+    caller that already walks the plugins (batch.py extract) feeds the same pass.
     `want` is the (type, lowercased id) whose copies `hits` collects; None
     collects nothing.
     """
@@ -309,7 +313,7 @@ def show_links(links: Links, rid: str, topic: str) -> None:
 
 
 def load_src(dirs):
-    """(path, record) over src/, in the order align.py reads them."""
+    """(path, record) over the plugin directories, in the order align.py reads them."""
     for d in dirs:
         for entry in sorted(os.listdir(d)):
             p = os.path.join(d, entry)
@@ -384,16 +388,21 @@ def main(argv: list[str] | None = None) -> int:
         description=__doc__.split("\n\n")[0],
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="\n".join(__doc__.split("\n")[3:]))
-    p.add_argument("aligned")
     p.add_argument("what", nargs="+", metavar="[TYPE] ID")
+    p.add_argument("--layer", help="the layer (default: the root layer)")
+    p.add_argument("--aligned", help="the aligned table (default: the layer's)")
     p.add_argument("--full", action="store_true",
                    help="print long text fields whole")
     p.add_argument("--no-twins", dest="twins", action="store_false",
                    help="skip the twins section")
-    p.add_argument("--src", nargs="+", help="plugin directories (default src/*/)")
-    p.add_argument("--map", default=DEF_MAP,
-                   help="the hyperlink manifest (default linkmap/links.tsv)")
+    p.add_argument("--src", nargs="+", help="plugin directories (default: the layer's "
+                   "ancestry's)")
+    p.add_argument("--map", help="the hyperlink manifest (default: the layer's)")
     args = p.parse_args(argv)
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    args.aligned = args.aligned or str(layout.aligned(layer))
+    args.map = args.map or linkmap.default_map(layer)
 
     if len(args.what) == 1:
         want_type, want_id = None, args.what[0]
@@ -401,16 +410,17 @@ def main(argv: list[str] | None = None) -> int:
         want_type, want_id = args.what[0].lower(), args.what[1]
     else:
         p.error("give an id, optionally preceded by a record type")
-    dirs = args.src or sorted(glob.glob(DEF_SRC))
+    dirs = args.src or [str(d) for item in layout.ancestry(layer)
+                         for d in layout.plugin_dirs(item.id)]
     if not dirs:
-        sys.exit("ctx: no plugin directories under src/")
+        sys.exit("ctx: the layer declares no plugin directory")
 
     rows, args.aligned_sha256 = read_snapshot(args.aligned)
     args.en_of = english_lookup(rows)
     args.links = Links(args.map, dirs, args.aligned)
     src = Src(dirs, (want_type, want_id.lower()))
     if not src.hits:
-        sys.exit(f"ctx: no record matching {' '.join(args.what)} in src/")
+        sys.exit(f"ctx: no record matching {' '.join(args.what)} in the plugins")
 
     # A DialogueInfo id is unique only inside its topic: Bethesda reused a
     # few INFO ids, so an id can name two records and both are reported.

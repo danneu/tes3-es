@@ -179,7 +179,7 @@ class Vocabulary:
         self._trie = None
 
     def add(self, rec):
-        """Collect from one record; safe to call on every record in src/."""
+        """Collect from one record; safe to call on every record of the plugins."""
         t = rec.get("type")
         if t == "Dialogue" and rec.get("dialogue_type") in LINKED_TYPES:
             # A topic the plugin deletes (the English id replaced by a
@@ -238,7 +238,7 @@ class Vocabulary:
     def guarded(self, text: str, spoken: bool = False) -> list[tuple[str, str]]:
         """The `found` phrases a rewrite of `text` is shown in `protect`.
 
-        A spoken line's hyperlinks are declared in linkmap/links.tsv
+        A spoken line's hyperlinks are declared in links.tsv
         (`linkmap.is_spoken`), so for it only the cell names stay, a name
         that is both a cell and a topic included. Every other text keeps
         its topic ids too.

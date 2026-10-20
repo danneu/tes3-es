@@ -2,15 +2,18 @@
 """Alignment coverage: every live field of either language is in a pair.
 
 Usage:
-    coverage.py check [--gaps tmp/aligned.coverage.tsv]
-                      [--keep coverage-keep.tsv] [--out tmp/coverage.tsv]
+    python3 -m tools.checks.coverage check [--layer <id>] [--gaps <tsv>]
+                                           [--keep <tsv>] [--out <tsv>]
 
-`tmp/aligned.tsv` only ever holds pairs, so the two remainders are invisible
+The defaults are the layer's (tools/layout.py): the coverage sidecar of its
+aligned table, its `coverage-keep` file and a report in its tmp folder.
+
+The aligned table only ever holds pairs, so the two remainders are invisible
 in it: a live English field the Spanish never translates, and a live Spanish
 field with no English original. `tools/tree/align.py` collects both while the
 records are in memory and writes them to `<aligned>.coverage.tsv` (see
 `align.Coverage`); `just align` is the only producer, and this script is the
-gate. Nothing here parses `src/` again.
+gate. Nothing here parses the plugins again.
 
 What "live" means is what the alignment means by it, and nothing more:
 
@@ -34,7 +37,7 @@ What it reports (one line each on stderr, exit 1 if any):
 Exceptions are read by `tools/tree/keeps.py`, on the terms every exception file
 of the tree keeps (see its docstring):
 
-    coverage-keep.tsv    side<TAB>type<TAB>id<TAB>field<TAB>note
+    the `coverage-keep` file    side<TAB>type<TAB>id<TAB>field<TAB>note
 
 `side` is `en` or `es`, `type` and `id` name the record, and `field` may be
 `*` for every field of it. A row is for a gap that is not one -- an entry the
@@ -56,11 +59,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
-DEF_GAPS = align.coverage_path(os.path.join(HERE, "tmp", "aligned.tsv"))
-DEF_KEEP = os.path.join(HERE, "coverage-keep.tsv")
-DEF_OUT = os.path.join(HERE, "tmp", "coverage.tsv")
+from tools.layout import tree  # noqa: E402
 
 COLUMNS = ("problem", "type", "id", "field", "topic", "layer", "source", "text")
 KEEP_COLUMNS = ("side", "type", "id", "field", "note")
@@ -190,14 +189,18 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("check",))
-    parser.add_argument("--gaps", default=DEF_GAPS,
-                        help="the sidecar `just align` writes beside the table")
-    parser.add_argument("--keep", default=DEF_KEEP,
-                        help="accepted gaps (side, type, id, field, note)")
-    parser.add_argument("--out", default=DEF_OUT, help="TSV report to write")
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
+    parser.add_argument("--gaps", help="the sidecar `just align` writes beside the table")
+    parser.add_argument("--keep", help="accepted gaps (side, type, id, field, note)")
+    parser.add_argument("--out", help="TSV report to write")
     args = parser.parse_args(argv[1:])
     try:
-        return check(args.gaps, args.keep, args.out)
+        layout = tree()
+        layer = layout.layer(args.layer).id
+        gaps = args.gaps or align.coverage_path(str(layout.aligned(layer)))
+        keep = args.keep or str(layout.path(layer, "coverage-keep"))
+        out = args.out or str(layout.tmp(layer) / "coverage.tsv")
+        return check(gaps, keep, out)
     except (OSError, ValueError, KeyError) as error:
         print(f"coverage: {error}", file=sys.stderr)
         return 2

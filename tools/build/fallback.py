@@ -8,7 +8,9 @@ them from Morrowind.ini by turning "Section:Key" into "Section_Key"
 script does the same for the text-bearing keys only, so a release can ship
 them as lines a player pastes into openmw.cfg, without the importer.
 
-Usage: python3 -m tools.build.fallback data/Morrowind.ini [--encoding cp1252]
+Usage: python3 -m tools.build.fallback <Morrowind.ini> [--encoding cp1252]
+
+(`just release` passes the layer's built ini text, tools/layout.py.)
 """
 
 from __future__ import annotations

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Report every non-text value in src/ that differs from the GOG masters.
+"""Report every non-text value of the plugins that differs from the GOG masters.
 
 DECISIONS 348(3): the plugins carry only the translation. Every non-text
 value equals the last master that defines it (Morrowind.esm, Tribunal.esm,
 Bloodmoon.esm load in that order and every ESP loads after them), except
 what translating requires: renamed topics and cells with their DELETED
 stubs, speaker-sex splits, and journal flags. Those three are structural
-excuses below; anything else needs a row in esm-drift-keep.tsv citing its
+excuses below; anything else needs a row in the layer's `esm-drift-keep` file citing its
 DECISIONS entry. A finding that equals an earlier master's value is also
 counted as a "revert", the class DECISIONS 200 first gated (TOOLING 212).
 

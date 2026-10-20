@@ -1,6 +1,7 @@
 """Behavioral coverage for the voice catalog's pure functions."""
 
 from pathlib import Path
+import os
 import re
 import sys
 import tempfile
@@ -452,6 +453,22 @@ class VoiceProgressTests(unittest.TestCase):
 
     def test_a_missing_provenance_file_is_not_an_error(self) -> None:
         self.assertIn("1 / 4", self.run_main(["--provenance", str(self.root / "absent.json")]))
+
+    def test_a_relative_readme_links_an_absolute_image_from_its_own_folder(self) -> None:
+        # The recipe passes no readme (README.md, relative) and the layout
+        # places the image by an absolute path.
+        previous = os.getcwd()
+        os.chdir(self.root)
+        self.addCleanup(os.chdir, previous)
+        original = sys.argv
+        sys.argv = ["voice_progress.py", str(self.english), str(self.spanish), "README.md",
+                    "--svg", str(self.svg.resolve())]
+        try:
+            voice_progress.main()
+        finally:
+            sys.argv = original
+        self.assertIn(self.svg.relative_to(self.root).as_posix(),
+                      self.readme.read_text(encoding="utf-8"))
 
 
 class RangeTests(unittest.TestCase):

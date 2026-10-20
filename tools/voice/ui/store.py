@@ -14,10 +14,6 @@ import time
 from typing import Any
 import uuid
 
-CANDIDATE_ROOT: str = "tmp/voice-candidates"
-SAMPLE_ROOT: str = "tmp/voice-samples"
-VOICES_FILE: str = "voice/voices.json"
-PROVENANCE_FILE: str = "voice/provenance.json"
 
 CANDIDATE_ID_RE: re.Pattern[str] = re.compile(
     r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
@@ -105,12 +101,15 @@ class SkipConflict(Exception):
 class Store:
     """Owns the checked-in JSON state and the throwaway candidate files."""
 
-    def __init__(self, repo_root: Path) -> None:
-        self.repo_root = repo_root
-        self.voices_path = repo_root / VOICES_FILE
-        self.provenance_path = repo_root / PROVENANCE_FILE
-        self.candidate_root = repo_root / CANDIDATE_ROOT
-        self.sample_root = repo_root / SAMPLE_ROOT
+    def __init__(self, work_root: Path, voices_path: Path | None = None,
+                 provenance_path: Path | None = None) -> None:
+        """`work_root` holds the throwaway candidates and samples (the layer's
+        tmp folder); the two JSON files are the layer's voice parts
+        (tools/layout.py), kept under `work_root` when not given."""
+        self.voices_path = voices_path or work_root / "voices.json"
+        self.provenance_path = provenance_path or work_root / "provenance.json"
+        self.candidate_root = work_root / "voice-candidates"
+        self.sample_root = work_root / "voice-samples"
         self._lock = threading.Lock()
 
     # --- voices.json ------------------------------------------------------

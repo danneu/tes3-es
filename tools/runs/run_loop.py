@@ -30,6 +30,7 @@ import sys
 from collections.abc import Callable, Sequence
 from typing import Any, TypeAlias
 
+from tools.layout import tree  # noqa: E402
 from tools.repo import ROOT  # noqa: E402
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -76,11 +77,12 @@ def run_name(prefix: str, first: int, last: int) -> str:
 
 
 def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
+    layer = tree().layer(args.layer).id
     if args.prefix == 'book':
-        cmd = ['sh', 'tools/runs/make_book_units.sh', str(args.first), str(args.last)]
+        cmd = ['sh', 'tools/runs/make_book_units.sh', str(args.first), str(args.last), layer]
     else:
         cmd = ['sh', 'tools/runs/make_units.sh', args.prefix,
-               str(args.first), str(args.last), str(args.width)]
+               str(args.first), str(args.last), str(args.width), layer]
     proc = runner(cmd)
     if proc.code != 0:
         print(proc.out + proc.err, end='', file=sys.stderr)
@@ -90,7 +92,7 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     name = run_name(args.prefix, args.first, args.last)
     units = plan_units(root / 'tmp/prose-plan-run.tsv')
     workflow: JsonObject = dict(
-        chunks=chunks, brief=args.brief, what=args.what, writer=args.writer,
+        chunks=chunks, brief=args.brief, what=args.what, writer=args.writer, layer=layer,
         run=dict(name=name, units=units,
                  extracted=sorted({unit_of(c) for c in chunks})))
     out = root / 'tmp/runs' / f'{name}.args.json'
@@ -177,19 +179,14 @@ class Chunk:
     problems: list[str] = field(default_factory=list)
 
 
-def src_dirs(root: Path) -> list[str]:
-    """The directories `just batch-apply` passes: src/*/ and ini."""
-    dirs = sorted(f'src/{p.name}/' for p in (root / 'src').iterdir() if p.is_dir())
-    return dirs + (['ini'] if (root / 'ini').is_dir() else [])
-
-
-def apply_cmd(verified: str, root: Path, dry: bool, force: bool) -> list[str]:
-    return (['python3', '-m', 'tools.edit.batch', 'apply', verified, *src_dirs(root)]
+def apply_cmd(verified: str, layer: str, dry: bool, force: bool) -> list[str]:
+    """`batch apply` of one verified file over the layer's own plugins and ini."""
+    return (['python3', '-m', 'tools.edit.batch', 'apply', verified, '--layer', layer]
             + (['--dry-run'] if dry else []) + (['--force'] if force else []))
 
 
-def dry_run(c: Chunk, root: Path, force: bool, runner: Runner) -> None:
-    proc = runner(apply_cmd(c.verified, root, True, force))
+def dry_run(c: Chunk, layer: str, force: bool, runner: Runner) -> None:
+    proc = runner(apply_cmd(c.verified, layer, True, force))
     match = DRY_LINE.search(proc.out)
     if proc.code != 0 or match is None:
         tail = (proc.err or proc.out).strip().splitlines()[-3:]
@@ -212,7 +209,7 @@ def with_meta(chunk: Path, verified: Path) -> list[JsonObject]:
         (i.get('type'), str(i.get('id')), i.get('field')), {})} for i in items]
 
 
-def spell_report(chunks: Sequence[Chunk], root: Path, name: str,
+def spell_report(chunks: Sequence[Chunk], root: Path, name: str, layer: str,
                  runner: Runner) -> list[str]:
     """Unknown words in the proposed text, as spell-allow candidates."""
     folder = root / 'tmp/runs' / f'{name}.spell'
@@ -225,7 +222,8 @@ def spell_report(chunks: Sequence[Chunk], root: Path, name: str,
         paths.append(str(out.relative_to(root)))
     if not paths:
         return []
-    proc = runner(['nix', 'develop', '-c', 'python3', '-m', 'tools.runs.spell_batch', *paths])
+    proc = runner(['nix', 'develop', '-c', 'python3', '-m', 'tools.runs.spell_batch',
+                   '--layer', layer, *paths])
     if proc.code not in (0, 1):
         return [f'spell-batch could not run ({proc.code}): '
                 + ' | '.join(proc.err.strip().splitlines()[-2:])]
@@ -259,6 +257,8 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     args_path = Path(args.args)
     workflow: JsonObject = json.loads((root / args_path).read_text(encoding='utf-8'))
     name: str = workflow.get('run', {}).get('name') or args_path.name.split('.')[0]
+    layout = tree()
+    layer = layout.layer(workflow.get('layer')).id
     chunk_paths: list[str] = workflow['chunks']
     journals = ([Path(j) for j in args.journal] if args.journal else
                 find_journals(Path(args.journals_root or journals_root(root)),
@@ -293,13 +293,13 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
 
     for c in chunks:
         if not c.problems:
-            dry_run(c, root, c.verified in forced, runner)
+            dry_run(c, layer, c.verified in forced, runner)
     blocked = [c for c in chunks if c.problems]
     for c in blocked:
         print(f'BLOCKED {c.chunk}: ' + '; '.join(c.problems))
     ready = [c for c in chunks if not c.problems]
 
-    for line in spell_report(ready, root, name, runner):
+    for line in spell_report(ready, root, name, layer, runner):
         print(f'spell: {line}')
     print('draft run-log row:')
     print(draft_row(args.run or name, workflow, chunks))
@@ -316,7 +316,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         return 1
     applied: list[str] = []
     for c in ready:
-        proc = runner(apply_cmd(c.verified, root, False, c.verified in forced))
+        proc = runner(apply_cmd(c.verified, layer, False, c.verified in forced))
         if proc.code != 0:
             print(proc.err, end='', file=sys.stderr)
             print(f'run-loop: apply failed on {c.verified}; already written: '
@@ -326,7 +326,8 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         print(f'{c.verified}: ' + (proc.out.strip().splitlines() or [''])[-1])
     if args.no_checks:
         return 0
-    proc = runner(['python3', '-m', 'tools.checks.runner', '--out', f'tmp/checks/{name}'])
+    receipt = (layout.tmp(layer) / 'checks' / name).relative_to(layout.root)
+    proc = runner(['just', 'check', layer, str(receipt)])
     print('\n'.join((proc.out + proc.err).strip().splitlines()[-8:]))
     return proc.code
 
@@ -345,12 +346,13 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
     p.add_argument('--what', required=True)
     p.add_argument('--writer', default='opus', choices=('opus', 'sonnet'),
                    help='opus for every prose-pass batch (DECISIONS 51)')
+    p.add_argument('--layer', help='the layer the run edits (default: the root layer)')
     f = sub.add_parser('finish', help='disputes, dry-run, spelling, row; apply and check')
     f.add_argument('args', help='tmp/runs/<name>.args.json from prepare')
     f.add_argument('--journal', action='append', default=[],
                    help='a workflow journal.jsonl, in launch order (default: found)')
     f.add_argument('--journals-root', help=argparse.SUPPRESS)
-    f.add_argument('--apply', action='store_true', help='write src/ and run the checks')
+    f.add_argument('--apply', action='store_true', help="write the layer's plugins and run the checks")
     f.add_argument('--decided', action='store_true',
                    help='the disputes are decided and the verified files patched')
     f.add_argument('--force', action='append', default=[], metavar='VERIFIED',

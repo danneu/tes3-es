@@ -8,22 +8,23 @@ that no longer describes the tree. Every checker that reads one of these
 files reports its stale rows one line each and exits 1, exactly as
 `coverage` and `dupes` did first (TOOLING 177, 179).
 
-The exception files, their columns and the column a `*` may stand in:
+The exception files of a layer (tools/layout.py names them by part), their
+columns and the column a `*` may stand in:
 
-    link-keep.tsv             id, topic, note
-    coverage-keep.tsv         side, type, id, field, note (`*` field)
-    dupes-keep.tsv            kind, topic, id, note       (`*` id)
-    twins-keep.tsv            kind, who, en, variants, note
-    twins-sex-words.tsv       masculine, feminine, note
-    cell-refs-keep.tsv        record, value, note
-    cell-parity-keep.tsv      kind, value, note
-    esm-drift-keep.tsv        type, id, field, note       (`*` field)
+    link-keep                 id, topic, note
+    coverage-keep             side, type, id, field, note (`*` field)
+    dupes-keep                kind, topic, id, note       (`*` id)
+    twins-keep                kind, who, en, variants, note
+    twins-sex-words           masculine, feminine, note
+    cell-refs-keep            record, value, note
+    cell-parity-keep          kind, value, note
+    esm-drift-keep            type, id, field, note       (`*` field)
 
 Each checker names its own columns in its `keeps.read` call, which is the
-authority; other TSV files of the tree (ratchet.tsv, read by
+authority; other TSV files of the tree (the ratchet, read by
 tools/checks/runner.py) use this reader too.
 
-A hyperlink exception is a row of linkmap/links.tsv, which has its own
+A hyperlink exception is a row of the layer's links.tsv, which has its own
 reader (`linkmap.read_map`) and its own stale rule (`linkmap check`). The
 two topic-graph keep files it replaced were deleted (TOOLING 344).
 

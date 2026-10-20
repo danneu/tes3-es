@@ -1,15 +1,17 @@
 """Mirror the player-visible Morrowind.ini strings as JSON records.
 
 The character-creation questions and the level-up messages live in
-Morrowind.ini, not in a plugin, so the JSON tree under src/ never saw them.
-This script keeps them in ini/Morrowind.json as records the scanners and
+Morrowind.ini, not in a plugin, so the plugins' JSON tree never saw them.
+This script keeps them in the layer's ini source (its `ini-source` part) as
+records the scanners and
 the batch tooling already understand:
 
     {"type": "Ini", "id": "Question_1_Question", "section": "Question 1",
      "key": "Question", "text": "..."}
 
 The id is the fallback key OpenMW reads (tools/build/fallback.py). The JSON is
-the edited source; `just build` packs it back into data/Morrowind.ini, which
+the edited source; `just build` packs it back into the layer's built ini
+text (its `ini-built` part, in the assets), which
 stays the file the release and openmw-iniimporter read.
 
 Usage:

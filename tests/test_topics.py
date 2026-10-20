@@ -278,10 +278,10 @@ class RenameTest(unittest.TestCase):
 
     def test_a_plugin_directory_has_its_declared_master(self) -> None:
         from tools.edit import rename_topic
-        self.assertEqual(rename_topic.master_of_dir("src/Espanol - Bloodmoon"),
-                         "Bloodmoon")
-        self.assertEqual(rename_topic.master_of_dir("src/Espanol - Bloodmoon/"),
-                         "Bloodmoon")
+        layout = tree()
+        plugin, directory = layout.layer().plugins[-1], layout.plugin_dirs()[-1]
+        self.assertEqual(rename_topic.master_of_dir(str(directory)), plugin.master)
+        self.assertEqual(rename_topic.master_of_dir(str(directory) + "/"), plugin.master)
 
 
 class AlignTest(unittest.TestCase):

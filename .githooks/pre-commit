@@ -1,18 +1,18 @@
 #!/bin/sh
-# Run the check set before a commit that touches anything the checks read.
+# Run what the staged change can affect before a commit.
 #
 # Install: git config core.hooksPath .githooks   (or `just hooks`)
 #
-# A docs-only commit (*.md other than the decision logs and DIGEST.md,
-# scratch/, docs/, voice/, data/) is not measured
-# by the checks, so it prints one line and exits 0. Everything else runs
-# `python3 -m tools.checks.runner --staged`, plus the unit tests when tools/,
-# tests/ or the scripts/ alias are staged. `SKIP_CHECKS=1 git commit` bypasses the hook with a warning.
+# The check runner decides everything (plan/261020-0900/I4): it classifies
+# each staged path through tools/layout.py, runs the unit tests when code or
+# tests are staged, the checks the paths can affect, only the doc checks for
+# a commit of logs alone, and nothing for a commit no check reads. The hook
+# keeps no path list of its own, so the two cannot disagree.
 #
-# The hook reads the staged tree against HEAD, so `git commit --amend` of a
-# docs-only change is a docs-only commit here too. It adds no requirement
-# of its own: if `nix` is missing, checks.sh fails the spell check, and that
-# failure is the hook's failure.
+# The runner reads the staged tree against HEAD, so `git commit --amend` of
+# a docs-only change is a docs-only commit here too. If `nix` is missing, the
+# spell check fails, and that failure is the hook's failure.
+# `SKIP_CHECKS=1 git commit` bypasses the hook with a warning.
 set -eu
 
 if [ "${SKIP_CHECKS:-}" = "1" ]; then
@@ -20,35 +20,6 @@ if [ "${SKIP_CHECKS:-}" = "1" ]; then
     exit 0
 fi
 
-root=$(git rev-parse --show-toplevel)
-cd "$root"
-
-# core.quotePath=false: by default git prints a path with a non-ASCII byte
-# quoted, with octal escapes ("src/.../0700_extra\303\261os_mecanismos.json"),
-# and the pattern below, anchored at "src/", would not match it.
-if git rev-parse --verify -q HEAD >/dev/null; then
-    staged=$(git -c core.quotePath=false diff --cached --name-only)
-else
-    staged=$(git -c core.quotePath=false diff --cached --name-only \
-        "$(git hash-object -t tree /dev/null)")
-fi
-
-# Everything the checks read: the source tree, the tools (and the scripts/
-# alias) and their tests, the terminology store, the ini text, the root
-# exception and ratchet files, the hyperlink manifest, the justfile that spells
-# the commands, and the decision logs with their digest (`just digest`).
-checked=$(printf '%s\n' "$staged" | grep -E \
-    '^(src/|tools/|scripts/|terms/|ini/|tests/|linkmap/.*\.tsv$|justfile$|[^/]+\.(tsv|txt)$|(DECISIONS|TOOLING|DIGEST)\.md$)' || true)
-
-if [ -z "$checked" ]; then
-    echo "pre-commit: nothing the checks read is staged; skipping the check set"
-    exit 0
-fi
-
-if printf '%s\n' "$checked" | grep -qE '^(tools/|scripts/|tests/)'; then
-    echo "pre-commit: python3 -m unittest discover -s tests"
-    python3 -m unittest discover -s tests
-fi
-
+cd "$(git rev-parse --show-toplevel)"
 echo "pre-commit: python3 -m tools.checks.runner --staged"
-python3 -m tools.checks.runner --staged
+exec python3 -m tools.checks.runner --staged

@@ -2,8 +2,11 @@
 """Report dialogue lines where an inverted mark hides a topic link.
 
 Usage:
-    link_marks.py <src_dir>... [--aligned tmp/aligned.tsv] [--out tmp/link-marks.tsv]
-                  [--keep link-keep.tsv]
+    python3 -m tools.links.link_marks [<src_dir>...] [--layer <id>] [--aligned <tsv>]
+                                      [--out <tsv>] [--keep <tsv>]
+
+The defaults are the layer's (tools/layout.py): its own plugin directories,
+its aligned table, a report in its tmp folder and its `link-keep` file.
 
 OpenMW links a topic id in a line only when the id starts at the text start
 or right after one of eight bytes: newline, carriage return, space, tab,
@@ -31,7 +34,7 @@ tmp/aligned.tsv when it is given and has the line; `just ctx DialogueInfo
 <id>` opens the rest.
 
 Exceptions are read by `tools/tree/keeps.py`, on the terms every exception file
-of the tree keeps (see its docstring); default link-keep.tsv at the root:
+of the tree keeps (see its docstring); default the layer's `link-keep` file:
     id<TAB>topic<TAB>note
 One row per reviewed line the owner accepted (the topic is granted by
 another line, or the mark is the natural wording and the link does not
@@ -54,11 +57,8 @@ from tools.tree import keeps  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
-DEF_KEEP = os.path.join(HERE, "link-keep.tsv")
+from tools.layout import tree  # noqa: E402
 KEEP_COLUMNS = ("id", "topic", "note")
-DEF_OUT = os.path.join(HERE, "tmp", "link-marks.tsv")
 MARKS = "¿¡"
 SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
                   "speaker_faction", "speaker_cell", "player_faction")
@@ -164,11 +164,17 @@ def check(src_dirs: list[str], aligned: str | None, out: str, keep_path: str
 
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("src_dirs", nargs="+", help="unpacked plugin directories")
-    p.add_argument("--aligned", default=None, help="tmp/aligned.tsv, for the English column")
-    p.add_argument("--out", default=DEF_OUT, help="TSV report to write")
-    p.add_argument("--keep", default=DEF_KEEP, help="accepted lines (id, topic, note)")
+    p.add_argument("src_dirs", nargs="*", help="unpacked plugin directories")
+    p.add_argument("--layer", help="the layer (default: the root layer)")
+    p.add_argument("--aligned", default=None, help="the aligned table, for the English column")
+    p.add_argument("--out", help="TSV report to write")
+    p.add_argument("--keep", help="accepted lines (id, topic, note)")
     args = p.parse_args(argv)
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    args.src_dirs = args.src_dirs or [str(d) for d in layout.plugin_dirs(layer)]
+    args.out = args.out or str(layout.tmp(layer) / "link-marks.tsv")
+    args.keep = args.keep or str(layout.path(layer, "link-keep"))
     findings, kept, stale = check(args.src_dirs, args.aligned, args.out, args.keep)
     for row in stale:
         print(row.stale_line("links"), file=sys.stderr)

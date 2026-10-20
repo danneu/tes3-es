@@ -1,4 +1,4 @@
-"""Guards the terms/legacy ledger against edits (TOOLING 160).
+"""Guards the root layer's frozen term ledger against edits (TOOLING 160).
 
 Standalone from the migration script: this only reads the checked-in
 archive, the migration report and the current term Store, so it survives

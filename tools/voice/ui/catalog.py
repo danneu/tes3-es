@@ -16,7 +16,10 @@ from pathlib import Path
 import re
 from typing import Any
 
-PLUGINS: tuple[str, ...] = ("Morrowind", "Tribunal", "Bloodmoon")
+# The inputs come from tools/layout.py: (master, English dump) pairs and
+# (master, plugin directory) pairs, in load order.
+Dumps = list[tuple[str, Path]]
+Plugins = list[tuple[str, Path]]
 
 RACE_NAMES: dict[str, str] = {
     "a": "Argonian",
@@ -224,21 +227,15 @@ def first_text(sources: Iterable[Source]) -> str | None:
 # --- loading --------------------------------------------------------------
 
 
-def english_json_paths(en_dir: Path) -> list[tuple[str, Path]]:
-    """Return (plugin, json path) for the English plugin dumps that exist."""
-    found: list[tuple[str, Path]] = []
-    for plugin in PLUGINS:
-        path = en_dir / f"{plugin}.json"
-        if path.is_file():
-            found.append((plugin, path))
-    return found
+def english_json_paths(dumps: Dumps) -> list[tuple[str, Path]]:
+    """Return (master, json path) for the English master dumps that exist."""
+    return [(plugin, path) for plugin, path in dumps if path.is_file()]
 
 
-def spanish_json_paths(src_root: Path) -> list[tuple[str, list[Path]]]:
-    """Return (plugin, files) for the Spanish dialogue and script JSON per plugin."""
+def spanish_json_paths(plugins: Plugins) -> list[tuple[str, list[Path]]]:
+    """Return (master, files) for the Spanish dialogue and script JSON per plugin."""
     found: list[tuple[str, list[Path]]] = []
-    for plugin in PLUGINS:
-        plugin_dir = src_root / f"Espanol - {plugin}"
+    for plugin, plugin_dir in plugins:
         if not plugin_dir.is_dir():
             continue
         files: list[Path] = []
@@ -257,10 +254,10 @@ def topic_from_filename(name: str) -> str:
     return _NUMERIC_PREFIX.sub("", Path(name).stem)
 
 
-def load_english_sources(en_dir: Path) -> list[Source]:
+def load_english_sources(dumps: Dumps) -> list[Source]:
     """Load the English plugin dumps one at a time and keep only the voiced lines."""
     per_plugin: list[tuple[str, list[Source]]] = []
-    for plugin, path in english_json_paths(en_dir):
+    for plugin, path in english_json_paths(dumps):
         with path.open(encoding="utf-8") as stream:
             records: list[dict[str, Any]] = json.load(stream)
         per_plugin.append((plugin, sources_from_records(records, plugin)))
@@ -268,10 +265,10 @@ def load_english_sources(en_dir: Path) -> list[Source]:
     return resolve_sources(per_plugin)
 
 
-def load_spanish_sources(src_root: Path) -> list[Source]:
+def load_spanish_sources(plugins: Plugins) -> list[Source]:
     """Load the Spanish dialogue and script records that name a voice file."""
     per_plugin: list[tuple[str, list[Source]]] = []
-    for plugin, files in spanish_json_paths(src_root):
+    for plugin, files in spanish_json_paths(plugins):
         sources: list[Source] = []
         for path in files:
             with path.open(encoding="utf-8") as stream:
@@ -320,10 +317,10 @@ class Catalog:
         return {entry["path"]: entry for entry in self.files}
 
 
-def build(vo_root: Path, en_dir: Path, src_root: Path) -> Catalog:
+def build(vo_root: Path, dumps: Dumps, plugins: Plugins) -> Catalog:
     """Build the catalog from the English tree and the two sets of records."""
-    english = index_sources(load_english_sources(en_dir))
-    spanish = index_sources(load_spanish_sources(src_root))
+    english = index_sources(load_english_sources(dumps))
+    spanish = index_sources(load_spanish_sources(plugins))
     files: list[dict[str, Any]] = []
     labels: dict[str, str] = {}
     for relative in english_files(vo_root):
@@ -348,28 +345,29 @@ def build(vo_root: Path, en_dir: Path, src_root: Path) -> Catalog:
     return Catalog(files=files, groups=groups)
 
 
-def input_paths(en_dir: Path, src_root: Path) -> Iterator[Path]:
+def input_paths(dumps: Dumps, plugins: Plugins) -> Iterator[Path]:
     """Yield every JSON input whose mtime can invalidate the cached catalog."""
-    for _plugin, path in english_json_paths(en_dir):
+    for _plugin, path in english_json_paths(dumps):
         yield path
-    for _plugin, files in spanish_json_paths(src_root):
+    for _plugin, files in spanish_json_paths(plugins):
         yield from files
 
 
-def is_stale(cache: Path, en_dir: Path, src_root: Path) -> bool:
+def is_stale(cache: Path, dumps: Dumps, plugins: Plugins) -> bool:
     """Report whether the cached catalog is missing or older than any input."""
     if not cache.is_file():
         return True
     built = cache.stat().st_mtime
-    return any(path.stat().st_mtime > built for path in input_paths(en_dir, src_root))
+    return any(path.stat().st_mtime > built for path in input_paths(dumps, plugins))
 
 
-def load(cache: Path, vo_root: Path, en_dir: Path, src_root: Path, rebuild: bool = False) -> Catalog:
+def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
+         rebuild: bool = False) -> Catalog:
     """Return the catalog, rebuilding and caching it when asked or when stale."""
-    if not rebuild and not is_stale(cache, en_dir, src_root):
+    if not rebuild and not is_stale(cache, dumps, plugins):
         with cache.open(encoding="utf-8") as stream:
             return Catalog.from_json(json.load(stream))
-    catalog = build(vo_root, en_dir, src_root)
+    catalog = build(vo_root, dumps, plugins)
     cache.parent.mkdir(parents=True, exist_ok=True)
     temporary = cache.with_name(cache.name + ".tmp")
     with temporary.open("w", encoding="utf-8") as stream:

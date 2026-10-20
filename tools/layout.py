@@ -19,7 +19,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from functools import cache
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import sys
 import tomllib
@@ -128,6 +128,19 @@ DOCS: dict[str, str] = {
     'digest': 'DIGEST.md',
     'guidelines': 'GUIDELINES.md',
 }
+
+# Parts no check reads: the assets, the voice records and the player notes
+# ship or document the layer; the term index and the frozen ledger are
+# generated or historical.
+UNCHECKED: frozenset[str] = frozenset({
+    'assets', 'ini-built', 'audio', 'l10n', 'voices', 'voice-provenance',
+    'voice-progress', 'leeme', 'term-index', 'term-ledger', 'migration-report'})
+
+
+def is_directory(part: str) -> bool:
+    """Whether a part is a folder (no file suffix in its name)."""
+    return '.' not in PurePosixPath(PARTS[part].path).name
+
 
 TMP = 'tmp'
 OUT = 'out'
@@ -369,6 +382,46 @@ class Tree:
         except LayoutError:
             return self.plugin_master(path)
 
+    def owner(self, path: str) -> tuple[str, str, str] | None:
+        """(layer, part, rest) for a repository-relative path that belongs to
+        a layer: its declaration (part "declaration") or one of its parts,
+        `rest` being the path inside a directory part. The most specific
+        part wins; a path of no layer is None."""
+        target = PurePosixPath(path)
+        for layer in self.ordered():
+            home = PurePosixPath(layer.home.relative_to(self.root).as_posix())
+            if target == home / DECLARATION:
+                return layer.id, 'declaration', ''
+            places = sorted(((PurePosixPath(self.place(layer.id, part).relative_to(self.root)
+                                            .as_posix()), part) for part in PARTS),
+                            key=lambda item: len(item[0].parts), reverse=True)
+            for place, part in places:
+                if target == place:
+                    return layer.id, part, ''
+                if is_directory(part) and place in target.parents:
+                    return layer.id, part, target.relative_to(place).as_posix()
+        return None
+
+    def inputs(self, name: str | None = None) -> list[Path]:
+        """Every existing file the layer's checks read along its ancestry:
+        the declarations, the plugin and ini JSON and every data part."""
+        found: set[Path] = set()
+        for layer in self.ancestry(name):
+            found.add(layer.home / DECLARATION)
+            for part in PARTS:
+                if part in UNCHECKED:
+                    continue
+                place = self.place(layer.id, part)
+                if place.is_dir():
+                    found.update(p for p in place.rglob('*.json') if p.is_file())
+                elif place.is_file():
+                    found.add(place)
+        return sorted(found)
+
+    def aligned(self, name: str | None = None) -> Path:
+        """The layer's English/Spanish table, written by `just align`."""
+        return self.tmp(name) / 'aligned.tsv'
+
     def tmp(self, name: str | None = None) -> Path:
         """A layer's scratch outputs (aligned table, reports, receipts)."""
         layer = self.layer(name)
@@ -446,10 +499,10 @@ def main(argv: list[str] | None = None) -> int:
                     'paths print relative to the repository root, one per line.')
     parser.add_argument('query', choices=[
         'layer', 'layers', 'ancestry', 'version', 'release', 'masters', 'english',
-        'plugins', 'content', 'path', 'chain', 'tmp', 'out', 'doc'])
+        'plugins', 'content', 'path', 'place', 'chain', 'tmp', 'out', 'aligned', 'doc'])
     parser.add_argument('layer', nargs='?', default='',
                         help='layer id (default: the root layer); the doc name for `doc`')
-    parser.add_argument('part', nargs='?', help='the part, for `path` and `chain`')
+    parser.add_argument('part', nargs='?', help='the part, for `path`, `place` and `chain`')
     args = parser.parse_args(argv)
     try:
         layout = tree()
@@ -461,7 +514,7 @@ def main(argv: list[str] | None = None) -> int:
             lines = [layer.id for layer in layout.ordered()]
         else:
             layer = layout.layer(args.layer)
-            if args.query in ('path', 'chain') and not args.part:
+            if args.query in ('path', 'place', 'chain') and not args.part:
                 parser.error(f'{args.query} needs a part')
             lines = {
                 'layer': lambda: [layer.id],
@@ -474,6 +527,8 @@ def main(argv: list[str] | None = None) -> int:
                 'plugins': lambda: [_relative(p, root) for p in layout.plugin_dirs(layer.id)],
                 'content': lambda: [f'{p.directory}.esp' for p in layer.plugins],
                 'path': lambda: [_relative(layout.path(layer.id, args.part), root)],
+                'place': lambda: [_relative(layout.place(layer.id, args.part), root)],
+                'aligned': lambda: [_relative(layout.aligned(layer.id), root)],
                 'chain': lambda: [_relative(p, root) for p in layout.chain(layer.id, args.part)],
                 'tmp': lambda: [_relative(layout.tmp(layer.id), root)],
                 'out': lambda: [_relative(layout.out(layer.id), root)],

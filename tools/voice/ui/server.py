@@ -18,6 +18,7 @@ from typing import Any
 import urllib.parse
 import uuid
 
+from tools.layout import tree
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
 
@@ -98,17 +99,22 @@ class Job:
 class State:
     """Everything the request handlers share."""
 
-    def __init__(self, repo_root: Path, mw_data: Path) -> None:
+    def __init__(self, repo_root: Path, mw_data: Path, layer: str | None = None) -> None:
+        layout = tree()
+        self.layer = layout.layer(layer).id
+        work = layout.tmp(self.layer)
         self.repo_root = repo_root
         self.mw_data = mw_data
         self.vo_root = mw_data / "Sound" / "Vo"
-        self.spanish_root = repo_root / "data" / "Sound" / "Vo"
-        self.en_dir = repo_root / "tmp" / "en"
-        self.src_root = repo_root / "src"
-        self.cache_path = repo_root / "tmp" / "voice-catalog.json"
-        self.store = store.Store(repo_root)
+        self.spanish_root = layout.place(self.layer, "audio")
+        self.dumps = [(m, layout.english(m)) for m in layout.masters(self.layer)]
+        self.plugins = [(plugin.master, directory) for plugin, directory in
+                        zip(layout.layer(self.layer).plugins, layout.plugin_dirs(self.layer))]
+        self.cache_path = work / "voice-catalog.json"
+        self.store = store.Store(work, layout.place(self.layer, "voices"),
+                                 layout.place(self.layer, "voice-provenance"))
         self.client = eleven.ElevenClient(eleven.api_key(repo_root))
-        self.audio_cache = audio.AudioCache(repo_root / "tmp" / "voice-audio-cache.json")
+        self.audio_cache = audio.AudioCache(work / "voice-audio-cache.json")
         self.jobs: dict[str, Job] = {}
         self._catalog: catalog.Catalog | None = None
         self._by_path: dict[str, dict[str, Any]] = {}
@@ -122,7 +128,7 @@ class State:
         with self._catalog_lock:
             if self._catalog is None or rebuild:
                 built = catalog.load(
-                    self.cache_path, self.vo_root, self.en_dir, self.src_root, rebuild=rebuild
+                    self.cache_path, self.vo_root, self.dumps, self.plugins, rebuild=rebuild
                 )
                 self._catalog = built
                 self._by_path = built.by_path()
@@ -477,10 +483,10 @@ class State:
             "-m",
             "tools.voice.voice_progress",
             str(self.vo_root),
-            "data/Sound/Vo",
-            "README.md",
+            "--layer",
+            self.layer,
             "--provenance",
-            store.PROVENANCE_FILE,
+            str(self.store.provenance_path),
         ]
         subprocess.run(command, cwd=self.repo_root, capture_output=True, text=True, check=False)
 
@@ -931,7 +937,8 @@ def main() -> None:
     """Start the server and print its URL."""
     mimetypes.init()
     mw_data = mw_data_dir()
-    state = State(REPO_ROOT, mw_data)
+    layer = sys.argv[1] if len(sys.argv) > 1 else None
+    state = State(REPO_ROOT, mw_data, layer)
     migrated = state.store.migrate_candidates()
     if migrated:
         print(f"migrated {len(migrated)} numbered candidates to uuid7 ids", flush=True)

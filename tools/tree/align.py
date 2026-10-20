@@ -132,7 +132,7 @@ class Coverage:
     English record does not carry; both are invisible in `aligned.tsv`,
     which only ever holds pairs. This collects the two remainders while the
     records are already in memory, so `tools/checks/coverage.py` can gate on
-    them without parsing `src/` a second time.
+    them without parsing the plugins a second time.
 
     The English side is layer-wide: a child layer inherits its parent's
     masters, so an English field is only unpaired when no layer paired it.
@@ -191,7 +191,7 @@ FIELDS = {
     "Door": ("id", ["name"]),
     "Faction": ("id", ["name", "rank_names"]),
     "GameSetting": ("id", ["value"]),
-    "Ini": ("id", ["text"]),  # ini/Morrowind.json, see tools/build/ini_text.py
+    "Ini": ("id", ["text"]),  # the layer's ini source, see tools/build/ini_text.py
     "Ingredient": ("id", ["name"]),
     "Light": ("id", ["name"]),
     "Lockpick": ("id", ["name"]),
@@ -341,7 +341,7 @@ def scan(files):
     record order, which is the order tes3conv lays dialogue out: a Dialogue
     record followed by the DialogueInfo entries that belong to it. Topics do
     not run across a file boundary, so `files` yields one list of records
-    per file (src/ keeps one topic per file).
+    per file (a plugin directory keeps one topic per file).
 
     The third value is {(topic index, entry id): {field: text}}, which is
     what addresses a DialogueInfo whose id is reused in another topic.

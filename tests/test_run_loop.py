@@ -8,7 +8,10 @@ import tempfile
 from typing import Any
 import unittest
 
+from tools.layout import tree
 from tools.runs import run_loop as rl
+
+ROOT_LAYER = tree().layer().id
 
 DRY = 'batch apply: {} items would change, {} no-ops, 0 warnings, links.tsv -0 +0 rows (dry run)\n'
 
@@ -25,7 +28,7 @@ class FakeRunner:
 
     def __call__(self, cmd: list[str]) -> rl.Proc:
         self.calls.append(cmd)
-        if cmd[:3] == ['python3', '-m', 'tools.checks.runner']:
+        if cmd[:2] == ['just', 'check']:
             return rl.Proc(0, 'checks: all passed\n', '')
         if cmd[0] == 'sh':
             return self.units
@@ -46,7 +49,7 @@ class RunLoopTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        for d in ('src/Espanol - Morrowind', 'tmp/batches', 'tmp/runs', 'journals'):
+        for d in ('tmp/batches', 'tmp/runs', 'journals'):
             (self.root / d).mkdir(parents=True)
         self.runner = FakeRunner()
         self.chunks = ['tmp/batches/mw-mq-04.000.json', 'tmp/batches/mw-mq-05.000.json']
@@ -114,7 +117,8 @@ class RunLoopTests(unittest.TestCase):
             code = rl.main(['prepare', 'mw-mq', '4', '6', '--brief', 'scratch/b.md',
                             '--what', 'lines'], self.runner, self.root)
         self.assertEqual(code, 0)
-        self.assertEqual(self.runner.calls, [['sh', 'tools/runs/make_units.sh', 'mw-mq', '4', '6', '2']])
+        self.assertEqual(self.runner.calls,
+                         [['sh', 'tools/runs/make_units.sh', 'mw-mq', '4', '6', '2', ROOT_LAYER]])
         data = json.loads((self.root / 'tmp/runs/mw-mq-4-6.args.json').read_text(encoding='utf-8'))
         self.assertEqual(data['writer'], 'opus')
         self.assertEqual(len(data['chunks']), 3)
@@ -127,7 +131,8 @@ class RunLoopTests(unittest.TestCase):
             code = rl.main(['prepare', 'book', '1', '24', '--brief', 'b', '--what', 'books'],
                            self.runner, self.root)
         self.assertEqual(code, 1)
-        self.assertEqual(self.runner.calls, [['sh', 'tools/runs/make_book_units.sh', '1', '24']])
+        self.assertEqual(self.runner.calls,
+                         [['sh', 'tools/runs/make_book_units.sh', '1', '24', ROOT_LAYER]])
         self.assertFalse((self.root / 'tmp/runs/book-1-24.args.json').exists())
 
     # --- finish -----------------------------------------------------------
@@ -184,7 +189,8 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(len(self.runner.applied()), 2)
         self.assertIn('checks: all passed', out)
-        self.assertEqual(self.runner.calls[-1], ['python3', '-m', 'tools.checks.runner', '--out', 'tmp/checks/mw-mq-4-5'])
+        receipt = (tree().tmp(ROOT_LAYER) / 'checks' / 'mw-mq-4-5').relative_to(tree().root)
+        self.assertEqual(self.runner.calls[-1], ['just', 'check', ROOT_LAYER, str(receipt)])
 
     def test_apply_stops_at_first_failure_and_names_written_files(self) -> None:
         self.ready()
@@ -193,7 +199,7 @@ class RunLoopTests(unittest.TestCase):
         code, _, err = self.finish('--apply')
         self.assertEqual(code, 1)
         self.assertIn('already written: tmp/batches/mw-mq-04.000.verified.json', err)
-        self.assertNotIn(['python3', '-m', 'tools.checks.runner'], [c[:3] for c in self.runner.calls])
+        self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
 
     def test_draft_row_from_journal_and_dry_runs(self) -> None:
         self.ready(disputed=1)

@@ -2,9 +2,13 @@
 """Report dialogue lines that accidentally hyperlink a Spanish topic id.
 
 Usage:
-    topic_collisions.py <aligned.tsv> <src_dir>...
-        --en <english.json>... [--out <report.tsv>] [--ok <exceptions.tsv>]
+    python3 -m tools.links.topic_collisions [<aligned.tsv> <src_dir>...]
+        [--layer <id>] [--en <english.json>...] [--out <report.tsv>]
         [--map <links.tsv>]
+
+The defaults are the layer's (tools/layout.py): its aligned table, its
+ancestry's plugin directories, the English dumps of its masters, a report
+in its tmp folder and its manifest.
 
 The engine turns a topic id into a hyperlink case-insensitively in a line
 the speaker can say and that speaker has a response on the topic, but not
@@ -53,7 +57,7 @@ Output (TSV, --out, default tmp/topic-collisions.tsv):
 `snippet` 120 characters of the Spanish around the match. `type` and `id`
 address the record, so `just ctx DialogueInfo <id>` opens it.
 
-Declared links (default linkmap/links.tsv, TOOLING 322): a match the
+Declared links (default the layer's links.tsv, TOOLING 322): a match the
 hyperlink manifest already declares is not reported. That is a `link` row
 for the topic, or an `accident` row for the topic whose `word` is the word
 the match sits in (`linkmap.word_at`), on the line itself or, for a
@@ -80,8 +84,6 @@ from tools.tree.aligned import read_aligned  # noqa: E402
 if TYPE_CHECKING:
     from tools.links.topics import Registry
 
-from tools.repo import ROOT  # noqa: E402
-HERE = str(ROOT)
 
 # Dialogue kinds whose entries are spoken lines the engine hyperlinks. Not
 # Voice (Hello, Idle, Attack, Hit, Flee, Thief...): `DialogueManager::say`
@@ -132,7 +134,7 @@ def compatible(line, resp, cells: bool = True) -> bool:
 
 
 def scan_src(dirs):
-    """(topics, lines, es_topics, dead) over src/.
+    """(topics, lines, es_topics, dead) over the plugin directories.
 
     topics:    Topic id as written -> [speaker filters of its responses]
     lines:     [(id, topic id, speaker filters, Spanish text, sex-copy
@@ -444,7 +446,7 @@ def declared(manifest: Any, iid: str, topic: str, sibling: str, t_es: str,
 
 def word_at(text: str, beg: int, end: int) -> str:
     """The lowercased word a match sits in: the match, run on to the end of
-    the word it ends in ("vas", "guardias"). linkmap/links.tsv keys an
+    the word it ends in ("vas", "guardias"). links.tsv keys an
     accident row by it (`linkmap.word_at` is this function)."""
     stop = end
     while stop < len(text) and text[stop].isalnum():
@@ -460,12 +462,12 @@ def snippet(text, start, end):
 
 
 def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
-          map_path: str | None = None) -> tuple[int, int]:
+          map_path: str | None = None, registry: str | None = None) -> tuple[int, int]:
     copies: set[str] = set()
     en_by_key, en_by_id = read_english(aligned, copies)
     topics, lines, es_topics, dead = scan_src(src_dirs)
     en_of = english_ids(en_paths, es_topics, dead=dead, aligned=aligned,
-                        report=True, registry=align.read_topics())
+                        report=True, registry=align.read_topics(registry))
 
     words = sorted(t for t in topics if t.strip())
 
@@ -536,18 +538,27 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
 
 def main(argv):
     p = argparse.ArgumentParser(add_help=False)
-    p.add_argument("aligned")
-    p.add_argument("src", nargs="+")
-    p.add_argument("--en", nargs="+", required=True)
-    p.add_argument("--out", default=os.path.join(HERE, "tmp",
-                                                 "topic-collisions.tsv"))
-    p.add_argument("--map", default=os.path.join(HERE, "linkmap",
-                                                 "links.tsv"))
+    p.add_argument("aligned", nargs="?")
+    p.add_argument("src", nargs="*")
+    p.add_argument("--layer")
+    p.add_argument("--en", nargs="+")
+    p.add_argument("--out")
+    p.add_argument("--map")
     p.add_argument("-h", "--help", action="store_true")
     args = p.parse_args(argv[1:])
     if args.help:
         sys.exit(__doc__)
-    n, m = check(args.aligned, args.src, args.en, args.out, args.map)
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    args.aligned = args.aligned or str(layout.aligned(layer))
+    args.src = args.src or [str(d) for item in layout.ancestry(layer)
+                            for d in layout.plugin_dirs(item.id)]
+    args.en = args.en or [str(layout.english(m)) for m in layout.masters(layer)]
+    args.out = args.out or str(layout.tmp(layer) / "topic-collisions.tsv")
+    args.map = args.map or str(layout.place(layer, "links"))
+    n, m = check(args.aligned, args.src, args.en, args.out, args.map,
+                 str(layout.place(layer, "topics")))
     print(f"topic-collisions: {n} hits on {m} topics -> {args.out}")
     return 0
 
