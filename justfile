@@ -245,8 +245,9 @@ coverage: align
 _coverage:
     python3 scripts/coverage.py check
 
-# Records in src/ that revert an expansion patch to an earlier master's value
-# (DECISIONS 200); must report 0. Needs tmp/en (see `just align`).
+# Every non-text value in src/ equals the GOG masters outside DECISIONS
+# 348(3)'s exceptions (records, cells, dialogue); other exceptions live in
+# esm-drift-keep.tsv. Must report 0 drift, 0 stale. Needs tmp/en.
 esm-reverts: align
     just _esm-reverts
 

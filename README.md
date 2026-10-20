@@ -130,7 +130,8 @@ commented line to copy into `.envrc`.
     just cell-refs            # every dialogue cell filter and script cell literal names a live cell (cell-refs-keep.tsv)
     just cell-parity          # every Spanish cell filter and GetPCCell/ShowMap literal covers its English cells (cell-parity-keep.tsv)
     just l10n                 # data/l10n/*/es.yaml (engine UI) against the pinned English; must report 0 errors
-    just esm-reverts          # records that revert an expansion master's patch to an earlier master (DECISIONS 200); must report 0
+    just esm-reverts          # every non-text value equals the GOG masters outside 348(3)'s exceptions; esm-drift-keep.tsv; must report 0 drift, 0 stale
+    just cell-stubs           # every DELETED interior deletes each vanilla reference by RefNum (DECISIONS 349); must report 0 missing, 0 orphan
     just dupes                # Spanish lines or topics the English still says beside them -> tmp/dupes.tsv
     just replace fixes.tsv    # apply whole-word replacements from a TSV to src/
     just batch-extract tmp/variety.tsv tmp/batches/b.json --chunk 25
