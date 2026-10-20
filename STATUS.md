@@ -9,17 +9,18 @@ same commit as the work. Plain ASCII except Spanish text.
 ## Current position (2026-10-20)
 
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
-(`layers/core/assets/l10n`, DECISIONS 145-148). Release 0.0.1 is built
-(`tes3-es-0.0.1.zip`), a private build for testers.
+(`layers/core/assets/l10n`, DECISIONS 145, 147, 148; TOOLING 146).
+Release 0.0.1 is built (`tes3-es-0.0.1.zip`), a private build for testers.
 
 Settled on 2026-10-20: the targeted review of the never-reviewed text
-(DECISIONS 359) and its follow-ups (364); stage directions stay directions
-(360, amends 194(1)); "ratón" for the mouse (361); the `just ctx`
-FactionRankDifference gloss (TOOLING 362); "Cazador de brujas" (363);
-"Rasgos", "Levedad", "Cerradura" and "¡Ja!" (365); the paste-block install
-(TOOLING 366); the per-layer version and the loose-file release (367, its
-version part now in `layer.toml`); DIGEST.md and its gate (368); the
-layer-first layout (369).
+(DECISIONS 359) and its follow-ups (DECISIONS 364); stage directions stay
+directions (DECISIONS 360, amends DECISIONS 194(1)); "ratón" for the mouse
+(DECISIONS 361); the `just ctx` FactionRankDifference gloss (TOOLING 362);
+"Cazador de brujas" (DECISIONS 363); "Rasgos", "Levedad", "Cerradura" and
+"¡Ja!" (DECISIONS 365); the paste-block install (TOOLING 366); the
+per-layer version and the loose-file release (TOOLING 367, its version part
+now in `layer.toml`); DIGEST.md and its gate (TOOLING 368); the layer-first
+layout (TOOLING 369).
 
 Open: the calls under "Open owner calls" (read them first), the Deferred
 items, ROADMAP's Deferred section and the optional voice units.
@@ -47,7 +48,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
-| A267 | Docs trim (owner 2026-10-20): README becomes the front page (cc4e95ea); AGENTS (c2340bec), GUIDELINES (296f57cd), ROADMAP (70875a15), TODO (288f8164) and this file tightened. Dropped facts point to the code, the entries or git history. | 0 | 0 | 0 | 0 | this commit |
+| A267 | Docs trim (owner 2026-10-20): README becomes the front page (cc4e95ea); AGENTS (c2340bec), GUIDELINES (296f57cd), ROADMAP (70875a15), TODO (288f8164) and this file (86ec2e35) tightened. Dropped facts point to the code, the entries or git history. Follow-ups: README's "Workflow" heading and release gates (940a8a72); ROADMAP's Tribunal cite (a1e18297). Review fixes: README's rule-over-exceptions preference (6dd3f142); GUIDELINES' gendered forms in the term store (850a25cb); AGENTS' ctx line-type qualifier (2511ae77); TODO's preamble (21d54a78); ROADMAP's DECISIONS sub-ranges (87afd19a); in this commit, full log prefixes in Current position, sermon 8 closed by DECISIONS 337, and the apply_run.sh item dropped (pass 6 is closed). | 0 | 0 | 0 | 0 | 86ec2e35 |
 | A266 | Layout C8: the `just doc-paths` gate; the plan is closed (TOOLING 369). | 0 | 0 | 0 | 0 | c463a3f0 |
 | A265 | Layout C7: the logs and docs move to docs/, every tracked scratch file to docs/briefs/, docs/plans/ or docs/evidence/; `just run prepare` refuses an untracked brief. | 0 | 0 | 0 | 0 | 7a3e535c |
 | A264 | Layout C6: the record rows of spell-allow.txt move to spell-skip.txt; word lists hold words only. | 0 | 0 | 0 | 0 | 80651439 |
@@ -179,10 +180,6 @@ call go to the owner.
   "Owner").
 - No-op records deletion (Deferred items, DECISIONS 204): the owner said
   keep waiting (2026-10-16). Revisit at the end of the project.
-- 36 Lessons address, left from the meaning review (DECISIONS 336, 337),
-  not blocking: sermon 8's Nerevar addresses Ayem in tú, a mortal to a
-  goddess, where 158(1) gives vos; sermon 30's City-Face addresses Vivec in
-  tú (kept, the pair is consistent).
 - Voice clips: `just voice-stale` lists 7 clips (6 from earlier passes and
   n/m/Hlo_NM019.mp3 since A202), to regenerate together when the owner
   next runs voice.
@@ -266,8 +263,6 @@ Editor calls made while the owner was away (to 2026-10-16), open to veto
 - FU1: remove the scripts/pass6/checks.sh stub and `just run-checks` after
   one release.
 - FU2: the build-failure test that passes vacuously.
-- `tools/runs/apply_run.sh` stays for hand runs until one real run goes
-  through `just run` (A205, TOOLING 345).
 - Left by DECISIONS 347: "el Lord Despertado", the "Soñador(es)" capitals
   beside "durmientes", and a frost-giant term ("gigante de hielo", 347(6)).
 
@@ -278,6 +273,10 @@ Editor calls made while the owner was away (to 2026-10-16), open to veto
   class (363), the shield and DetectAnimal descriptions (364), sTypeAbility,
   sEffectFeather, sEffectLock and the "¡Ha!" twins (365); and the install
   method, release version, digest and layout calls (TOOLING 366-369).
+- 36 Lessons address, left from the meaning review (DECISIONS 336): closed
+  by DECISIONS 337. Sermon 8's Nerevar keeps vos to Ayem, a mortal to a
+  goddess, as DECISIONS 158(1) gives; sermon 30's City-Face keeps tú to
+  Vivec (the pair is consistent).
 - 2026-10-16, asked interactively: the keep files deleted (A204, TOOLING
   344); the owner's README edit committed (9add51ad) and the pending README
   text applied (2d480a75); "Lord" capitalized in names (A203, DECISIONS
