@@ -2658,3 +2658,74 @@ as TOOLING 369 left them. The Step 0 smoke test files in
 `docs/evidence/243/20261016-smoke/` keep the old names: run against this
 build, its `.top` must be copied as `Morrowind (es).top`, and its
 `content=` lines use the new names.
+
+## 374. The release ships its own default font, TES3ES Cards (2026-10-20)
+
+Context: in the smoke test of 2026-10-20 a greeting showed "Quieres una
+pequeña sugerencia?": "¿", "¡" and "Ñ" were invisible. The English GOTY
+bitmap font `magic_cards_regular.fnt` has empty slots for them, and OpenMW
+reads every bitmap font as CP437
+(`components/fontloader/fontloader.cpp#FontLoader::FontLoader`, references/openmw
+commit f4bec41444214a7903bebd178389ca22ca13f646, tag openmw-0.51.0), so no
+bitmap font can draw capital Á Í Ó Ú, long dashes or curly quotes either.
+The plugins hold about 11,000 "¿", 5,100 "¡" and 20 "Ñ". OpenMW picks the
+default font from the fallback key `Fonts_Font_0`;
+`FontLoader::loadFont` tries `fonts/<name>.fnt`, then
+`fonts/<name>.omwfont`, a MyGUI TrueType resource. The last `fallback=`
+line wins (`components/fallback/validate.cpp#Fallback::validate`). The
+owner tested `fallback=Fonts_Font_0,MysticCards`, OpenMW's bundled
+TrueType font, in game on 2026-10-20: "¿Puedo ayudarte en algo?" displays,
+and the owner approved the look. MysticCards is SIL OFL 1.1 with the
+Reserved Font Names "MysticCards" and "Pelagiad", and it has no "ª" or
+"º", which our text uses 21 times (eight Divayth keys such as "637ª llave
+de Divayth", a diary's "6ª luna", a contract's "Artículo 1.º").
+
+Decision (owner 2026-10-20): (1) The layer ships a renamed copy of
+MysticCards with "ª" and "º" added, rather than rewriting the 21 strings.
+`tools/build/font.py` (`just font`, fontTools from the dev shell) reads the
+pinned MysticCards files from references/openmw, checked by sha256, and
+writes the layer's `font` part and its siblings:
+`layers/core/assets/Fonts/TES3ES_Cards.ttf`, `TES3ES_Cards.omwfont` and
+`TES3ES_CardsFontLicense.txt`. Each ordinal is the font's own "a" or "o"
+scaled to 62% and raised to cap height, over a bar as thick as the scaled
+underscore. The .omwfont changes only its `Source` and gains the Codes 170
+and 186; MyGUI draws a character only when both the cmap and the Codes
+have it. The output is byte-identical on a rerun. (2) The name. The family
+is "TES3ES Cards" (PostScript "TES3ES-Cards"), the file stem
+`TES3ES_Cards`: plain ASCII with no space for the cfg value, the project
+prefix so another mod's font cannot collide in the VFS, and "Cards" to
+keep the lineage visible without a reserved name. Every name record is
+replaced; the copyright record keeps its credit and adds the change.
+(3) The OFL obligations. The licence ships beside the font: a notice
+naming the original, what changed and the new name, then the original
+licence verbatim with its copyright lines. The font is never sold alone,
+and the derivative stays under OFL 1.1. (4) `pegar-en-openmw.cfg` ends its
+`fallback=` lines with `fallback=Fonts_Font_0,TES3ES_Cards`, written by
+`tools/build/fallback.py --font`; `Fonts_Font_2`, the Daedric scroll font,
+is untouched. The release copies `Fonts/`; the BSA does not carry it.
+LEEME says why the block changes the font and that the OpenMW import
+wizard removes the `fallback=` lines, so the block must be pasted again.
+(5) The `glyphs` gate (`tools/checks/glyphs.py`, `just glyphs`, in the
+check set, 0 problems): every character of the plugin and ini JSON and the
+l10n files must be in the cmap and the Codes, reported with its record id.
+Text after `<FONT FACE="Daedric">` up to the next `<FONT` tag is skipped,
+since OpenMW draws it with the scroll font
+(`FontLoader::getFontForFace`). Space, tab and line breaks are exempt. The
+cmap half comes from the layer's `font-coverage` table, which the font
+tool writes with the .ttf's sha256, so the gate needs neither fontTools
+nor references/ and fails when the table is stale.
+
+Rejected: (1) Dropping "¿" and "¡". The RAE's Diccionario panhispánico de
+dudas says the opening marks are required in Spanish and must not be
+dropped in imitation of English. (2) Better Dialogue Font. It is derived
+from Bethesda's font, and as a bitmap it cannot show Á Í Ó Ú or long
+dashes in OpenMW. (3) Patching Bethesda's bitmap font. The same CP437
+limit applies, and the font is Bethesda's to license. (4) An .omwfont named
+`magic_cards_regular`, so no cfg line is needed. It is never read: the
+game's `.fnt` of that name wins in `loadFont`. (5) Rewriting the 21 "ª"
+and "º" strings ("637.ª" as "número 637", spelled-out ordinals). The owner
+chose to keep the text.
+
+Status: the font, the gate and the release line are in (A274, 02bc8a9d);
+the 0.0.2 zip rebuilt with them holds `Fonts/` and the line. Pending the
+owner's in-game check that "637ª", "¿", "¡", "Ñ" and "Á" display (STATUS).

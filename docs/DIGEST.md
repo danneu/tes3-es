@@ -246,6 +246,7 @@ only". `just digest` fails when an entry has no cite here.
 
 - `just release` ships loose files, no BSA and no `openmw.cfg`: `pegar-en-openmw.cfg` (a marked block with `data=`, the `content=` lines and the `fallback=` lines) and `LEEME.txt`, which names OpenMW 0.51 as the minimum. Players paste the block at the end of their openmw.cfg; no `config=` chaining. (T137, T366, T367)
 - `tools/build/fallback.py` writes `fallback=` lines for the ini text keys only; a missing key fails the build. (T137)
+- The release makes the project's own TrueType font the default: `layers/core/assets/Fonts/TES3ES_Cards.*`, OpenMW's MysticCards renamed (OFL reserved names) with "ª" and "º" added, its licence beside it, and `fallback=Fonts_Font_0,TES3ES_Cards` last in the paste block; `Fonts_Font_2` stays. `just font` rebuilds it from the pinned references byte for byte; `just glyphs` (in the check set, 0 problems) requires every character of the text, Daedric-face spans aside, in its cmap and Codes. Never drop "¿" or "¡". (T374)
 - The version lives in the layer's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`. (T367, T369)
 - `out/core/tes3-es.bsa` (`just bsa`, tracked asset overrides) is only for the custom engine. (T210, T367)
 - A Spanish plugin is named after the English plugin it translates plus " (es)" (`Morrowind (es).esp`), its directory under `layers/<id>/plugins/` likewise, and a `.cel`, `.top` or `.mrk` companion takes the same stem. `content=` lines are written unquoted; OpenMW reads them verbatim. (T370)
