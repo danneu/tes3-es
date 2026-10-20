@@ -198,7 +198,8 @@ respect the batch's scope.
   English: about a third of names are identical in both languages on
   purpose.
 - Gendered NPC names follow the NPC's sex: "Vampiro" / "Vampiresa",
-  "Devoto" / "Devota".
+  "Devoto" / "Devota". Both forms are listed in `layers/core/terms/` as
+  variants.
 
 ## Text
 
