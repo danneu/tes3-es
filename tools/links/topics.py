@@ -234,9 +234,10 @@ def sides(layout: Tree, layer: str | None) -> tuple[list[SourceFile], list[Sourc
     """(English files, Spanish files) of one layer, as `align.align_tree`
     reads them: the ancestry's English masters and the layer's own plugins."""
     from tools.tree import provenance
+    from tools.tree.english import load as load_english
     en_files: list[SourceFile] = []
     for item in layout.ancestry(layer):
-        en_files += [(os.path.realpath(p), align.read_json(p))
+        en_files += [(os.path.realpath(p), load_english(p))
                      for p in (layout.english(m) for m in item.masters)]
     es_files = list(provenance.source_files(str(d) for d in layout.plugin_dirs(layer)))
     return en_files, es_files

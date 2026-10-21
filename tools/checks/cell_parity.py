@@ -92,6 +92,7 @@ from tools.checks import cell_refs  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.edit import rename_cell  # noqa: E402
 from tools.links import topics  # noqa: E402
+from tools.tree.english import load as load_english
 
 Record = dict[str, Any]
 RefKey = tuple[str, int, int, int]
@@ -667,7 +668,8 @@ def main(argv: list[str]) -> int:
     keep = args.keep or str(layout.path(layer, "cell-parity-keep"))
     registry = args.registry or str(layout.place(layer, "topics"))
 
-    masters = {os.path.basename(p): load_json(p) for p in en}
+    masters = {os.path.basename(p): data if isinstance(data := load_english(p), list) else []
+               for p in en}
     # Every content file's master, as the layers declare it (I3).
     file_master: dict[str, str] = {os.path.basename(p): layout.english_master(p) for p in en}
     corpus: dict[str, list[Record]] = {}

@@ -85,6 +85,7 @@ from tools.checks import spell
 from tools.links import topics
 from tools.layout import tree
 from tools.tree import keeps
+from tools.tree.english import load as load_english
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
@@ -353,7 +354,7 @@ def english_literals(masters: list[Path]) -> dict[tuple[str, str, str], list[str
         if not path.is_file():
             continue
         topic = ''
-        for rec in json.loads(path.read_text(encoding='utf-8')):
+        for rec in load_english(path):
             kind = rec.get('type')
             if kind == 'Dialogue':
                 topic = str(rec.get('id', '')).lower()

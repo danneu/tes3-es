@@ -28,6 +28,8 @@ import os
 import sys
 from typing import Any
 
+from tools.tree.english import load as load_english
+
 Record = dict[str, Any]
 RefNum = tuple[str, int]
 
@@ -110,7 +112,8 @@ def load_masters(dumps: list[tuple[str, str]]) -> list[tuple[str, list[str], lis
     """The English masters in load order, from (master, dump path) pairs."""
     out: list[tuple[str, list[str], list[Record]]] = []
     for m, path in dumps:
-        recs = load(path)
+        data = load_english(path)
+        recs = data if isinstance(data, list) else [data]
         out.append((m + ".esm", header_masters(recs), recs))
     return out
 

@@ -63,6 +63,7 @@ from typing import Any, Iterable, Iterator
 
 from tools.tree import keeps  # noqa: E402
 from tools.edit import rename_cell  # noqa: E402
+from tools.tree.english import load as load_english
 
 Record = dict[str, Any]
 
@@ -364,7 +365,8 @@ def main(argv: list[str]) -> int:
     en_names = Names()
     masters: dict[str, list[Record]] = {}
     for path in args.en:
-        masters[os.path.basename(path)] = load_json(path)
+        data = load_english(path)
+        masters[os.path.basename(path)] = data if isinstance(data, list) else []
         names.load(masters[os.path.basename(path)])
         en_names.load(masters[os.path.basename(path)])
     en_match = Matcher(en_names.all())

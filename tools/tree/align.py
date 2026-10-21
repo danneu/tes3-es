@@ -89,6 +89,7 @@ from typing import TYPE_CHECKING, TypedDict, Any
 from tools.tree.aligned import AlignedRow
 from tools.tree.atomic import atomic_text
 from tools.tree.literals import script_literals, sub_script_literals
+from tools.tree.english import load as load_english
 
 if TYPE_CHECKING:
     from tools.layout import Tree
@@ -1307,7 +1308,7 @@ def align_tree(layout: Tree, name: str | None
             if not directory.is_dir():
                 raise ValueError(f"layer {layer.id}: missing es input {directory}")
         en_files = list(english_files[parent] if parent else []) + [
-            (os.path.realpath(p), read_json(p)) for p in en_paths]
+            (os.path.realpath(p), load_english(p)) for p in en_paths]
         es_files = list(provenance.source_files(str(d) for d in dirs))
         aligned, effective, spare = align_layer(
             layer.id, en_files, es_files, views[parent] if parent else {}, coverage,

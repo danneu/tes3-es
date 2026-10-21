@@ -79,6 +79,7 @@ from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
 from tools.tree import protect  # noqa: E402
+from tools.tree.english import files as english_files  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
 
 if TYPE_CHECKING:
@@ -297,7 +298,7 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
     on stderr and counted on a summary line of their own.
     """
     if en_snapshot is None:
-        _en, en_topics, in_topic = align.scan(align.json_files(en_paths))
+        _en, en_topics, in_topic = align.scan(english_files(en_paths))
     else:
         en_topics, in_topic = en_snapshot
     names: dict[str, str] = {}

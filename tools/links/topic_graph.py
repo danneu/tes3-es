@@ -98,6 +98,7 @@ from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
 from tools.tree import protect  # noqa: E402
+from tools.tree.english import files as english_files  # noqa: E402
 from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
@@ -204,7 +205,7 @@ class Side:
 def scan_english(en_paths: list[str], structural: bool = True) -> tuple[
         Side, list[align.Topic], dict[tuple[int, str], dict[str, str]]]:
     """`scan_english_files` over the English master dumps at `en_paths`."""
-    return scan_english_files(align.json_files(en_paths), structural)
+    return scan_english_files(english_files(en_paths), structural)
 
 
 def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True) -> tuple[

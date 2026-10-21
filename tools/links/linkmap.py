@@ -48,6 +48,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
 from tools.tree import protect  # noqa: E402
+from tools.tree.english import files as english_files  # noqa: E402
 from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
 from tools.links import topic_graph  # noqa: E402
@@ -302,7 +303,7 @@ def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
               registry: "Registry | None") -> Tree:
     """`load_files_tree` over the dumps at `en_paths` and the Dialogue files
     of `src_dirs`, each read once as it is scanned."""
-    return load_files_tree(aligned, src_dirs, en_paths, align.json_files(en_paths),
+    return load_files_tree(aligned, src_dirs, en_paths, english_files(en_paths),
                            align.json_files(topic_graph.spanish_dialogue_files(src_dirs)),
                            registry)
 
@@ -1089,7 +1090,7 @@ def main(argv: list[str]) -> int:
     out = args.out or os.path.join(reports, "learnable.tsv")
     manifest = Manifest(read_map(args.map))
     # Read once: the tree and the learn paths walk the same records.
-    en_files = list(align.json_files(args.en))
+    en_files = list(english_files(args.en))
     es_files = list(align.json_files(topic_graph.spanish_dialogue_files(src)))
     tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry)
     result = learnable(tree, en_files, es_files, src, manifest)

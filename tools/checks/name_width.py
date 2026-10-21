@@ -45,6 +45,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.layout import Tree
+from tools.tree.english import load as load_english
 
 FONT_LINE = re.compile(r'^# font: (\S+) sha256 ([0-9a-f]{64})$')
 HEIGHT_LINE = re.compile(r'^# height: (\d+)$')
@@ -150,7 +151,11 @@ def narrowest(lists: Iterable[NameList]) -> NameList | None:
 
 
 def json_records(path: Path) -> list[dict[str, Any]]:
-    data = json.loads(path.read_text(encoding='utf-8'))
+    return dict_records(json.loads(path.read_text(encoding='utf-8')))
+
+
+def dict_records(data: Any) -> list[dict[str, Any]]:
+    """The records of one parsed content file."""
     return [record for record in (data if isinstance(data, list) else [data])
             if isinstance(record, dict)]
 
@@ -198,6 +203,8 @@ class NameWidths:
         font, problems = read_widths(layout.path(home, 'font-widths'),
                                      layout.path(home, 'font'))
         records: list[dict[str, Any]] = []
-        for path in [*english, *spanish]:
+        for path in english:
+            records.extend(dict_records(load_english(path)))
+        for path in spanish:
             records.extend(json_records(path))
         return cls.from_records(font, records, problems)

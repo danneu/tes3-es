@@ -92,6 +92,7 @@ from tools.layout import tree
 from tools.checks import player_sex
 from tools.tree import align, markers
 from tools.voice.voice_stale import clip_key
+from tools.tree.english import load as load_english
 
 Record = dict[str, Any]
 
@@ -388,7 +389,7 @@ def read_english(masters: list[Path]) -> English:
     by_topic: dict[str, list[Record]] = defaultdict(list)
     for path in masters:
         topic = ''
-        for rec in align.read_json(str(path)):
+        for rec in load_english(path):
             if rec.get('type') == 'Dialogue':
                 topic = str(rec.get('id') or '').lower()
             elif rec.get('type') == 'DialogueInfo':

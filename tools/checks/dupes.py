@@ -91,6 +91,7 @@ from tools.tree.atomic import atomic_text  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 from tools.repo import ROOT  # noqa: E402
+from tools.tree.english import load as load_english
 HERE = str(ROOT)
 
 COLUMNS = ("problem", "topic", "id", "plugin", "source", "detail", "text")
@@ -175,7 +176,7 @@ def content_files(en_paths: list[str], es_dirs: list[str]) -> list[ContentFile]:
     for path in en_paths:
         # The file's own name labels it, as a directory's name labels a plugin.
         out.append(("en", os.path.splitext(os.path.basename(path))[0], path,
-                    align.read_json(path)))
+                    load_english(path)))
     for directory in es_dirs:
         plugin = os.path.basename(os.path.normpath(directory))
         for path, records in provenance.source_files([directory]):

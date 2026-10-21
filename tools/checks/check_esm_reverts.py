@@ -55,6 +55,7 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable
 
 from tools.tree import align
+from tools.tree.english import load as load_english
 
 KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
 
@@ -782,7 +783,8 @@ def load_masters(dumps: list[tuple[str, str]]) -> list[Layer]:
     """The English masters in load order, from (master, dump path) pairs."""
     out: list[Layer] = []
     for m, path in dumps:
-        recs = load(path)
+        data = load_english(path)
+        recs = data if isinstance(data, list) else [data]
         out.append(Layer(m + ".esm", header_masters(recs), [r for r in recs if r.get("type") not in ("Header", "TES3")]))
     return out
 
