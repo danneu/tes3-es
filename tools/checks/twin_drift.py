@@ -29,6 +29,16 @@ speaker groups. A group said only in Voice topics (Hello, Idle, Attack,
 Flee, Thief...) is printed with its count and not ratcheted: barks are
 varied across sibling records and a Voice pass reviews them.
 
+A third count covers the player-visible literals of scripts (MessageBox
+and its buttons, Choice buttons, Say subtitles; tools/tree/literals.py),
+in Scripts and in DialogueInfo result scripts. A literal group is one
+English literal, whoever says it: a button reads one way across the game.
+Each Spanish literal pairs with the English one at its position in the
+English record (`literal_pairs`). Only gender agreement is excused here;
+every other wording that must differ, such as the two DECISIONS 339 renderings of
+"Nevermind" or a button that names a slave's sex, takes a keep row of kind
+"literal" with "any" as its who.
+
 Two kinds of difference are deliberate and are not counted, following the
 audit's classification:
 
@@ -71,12 +81,14 @@ in beside the accepted two is reported, and the row goes stale with it. A
 row that excuses no group is stale, as in every exception file of the tree
 (keeps.py).
 
-Output (TSV, --out): speaker, en, variants (" || "-joined), ids; and
-(--out-speakerless) kind (spoken or voice), topic, en, variants, ids.
+Output (TSV, --out): speaker, en, variants (" || "-joined), ids;
+(--out-speakerless) kind (spoken or voice), topic, en, variants, ids; and
+(--out-literals) who, en, variants, ids ("Type:id" records).
 Summary on stderr, so the check runner can ratchet it:
     twin-drift: N groups, M records, S stale (K kept) -> <out>
     twin-drift speakerless: N spoken groups, M records; V Voice groups,
         W records (not ratcheted) -> <out>
+    twin-drift literals: N groups, M records -> <out>
 
 K counts the groups a keep row excused; S counts the stale rows of both
 the `twins-keep` file and the `twins-sex-words` list. The exit code is 1 when a row of
@@ -92,15 +104,20 @@ import sys
 import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
+from pathlib import Path
 
+from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
+from tools.tree.literals import script_literals  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
 SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
-KINDS: tuple[str, ...] = ("speaker", "topic")
+KINDS: tuple[str, ...] = ("speaker", "topic", "literal")
+# The `who` of a literal keep row: a literal group spans every speaker.
+ANY_SPEAKER = "any"
 
 GENDER_WORDS = {"el", "la", "lo", "los", "las", "un", "una", "del", "al"}
 
@@ -385,6 +402,59 @@ def speakerless_groups(aligned: str, who: dict[str, str],
     return drifting(*collect(aligned, who, voices or set(), True), faction, sex, words)
 
 
+def literal_pairs(masters: list[Path], registry: Path, src_dirs: list[str]
+                  ) -> list[tuple[str, str, str]]:
+    """(English literal, Spanish literal, "Type:id") for every player-visible
+    literal (MessageBox, Choice, Say; tools/tree/literals.py) of a live
+    Spanish Script or DialogueInfo result script.
+
+    A literal pairs with the English one at its position in the English
+    record (a DialogueInfo through its topic, as typography reads it), and
+    only when both records show the same number of literals: a Spanish
+    script that adds a line has no safe pairing, so it is left out. A
+    DialogueInfo whose Spanish id is not the English one has no English
+    record to pair with and is left out too."""
+    english = typography.english_literals(masters)
+    to_english = typography.english_topics(registry)
+    out: list[tuple[str, str, str]] = []
+    for records in align.src_files(src_dirs):
+        topic = ""
+        for rec in records:
+            kind = rec.get("type")
+            if kind == "Dialogue":
+                topic = str(rec.get("id") or "").lower()
+            field = "text" if kind == "Script" else "script_text" if kind == "DialogueInfo" else ""
+            if not field or align.deleted(rec) or not isinstance(rec.get(field), str):
+                continue
+            shown = script_literals(rec[field])
+            if not shown:
+                continue
+            rid = str(rec.get("id") or "").lower()
+            here = topic if kind == "DialogueInfo" else ""
+            found = english.get((str(kind), rid, to_english.get(here, here)),
+                                english.get((str(kind), rid, "")))
+            if found is None or len(found) != len(shown):
+                continue
+            where = f"{kind}:{rec.get('id')}"
+            out.extend((en.strip(), es.strip(), where) for en, es in zip(found, shown)
+                       if en.strip() and es.strip())
+    return out
+
+
+def literal_groups(pairs: list[tuple[str, str, str]]) -> list[Group]:
+    """("", English, {Spanish: [records]}) for every English literal whose
+    Spanish differs other than in gender agreement. The group is the English
+    string alone, whoever says it: a button or a message reads one way."""
+    table: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for en, es, where in pairs:
+        ids = table[en][es]
+        if where not in ids:
+            ids.append(where)
+    found = [("", en, dict(variants)) for en, variants in table.items()
+             if len(variants) > 1 and not deliberate(en, variants, False)]
+    return sorted(found, key=lambda g: g[1])
+
+
 def read_keep(path: str) -> keeps.Keeps:
     return keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS})
 
@@ -436,6 +506,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--layer", help="the layer (default: the root layer)")
     parser.add_argument("--out")
     parser.add_argument("--out-speakerless")
+    parser.add_argument("--out-literals")
     parser.add_argument("--keep",
                         help="groups that differ on purpose (kind, who, en, variants, note)")
     parser.add_argument("--sex-words",
@@ -449,6 +520,7 @@ def main(argv: list[str]) -> int:
     args.out = args.out or str(layout.tmp(layer) / "twin-drift.tsv")
     args.out_speakerless = args.out_speakerless or str(
         layout.tmp(layer) / "twin-drift-speakerless.tsv")
+    args.out_literals = args.out_literals or str(layout.tmp(layer) / "twin-drift-literals.tsv")
     args.keep = args.keep or str(layout.path(layer, "twins-keep"))
     if args.sex_words is None:
         lists = layout.chain(layer, "twins-sex-words")
@@ -466,15 +538,23 @@ def main(argv: list[str]) -> int:
     said, voiced = speakerless_groups(args.aligned, who, voices, faction, sex, words)
     said, kept_said = excuse(said, "topic", keep, used)
     voiced, kept_voiced = excuse(voiced, "topic", keep, used)
+    pairs = literal_pairs([layout.english(m) for m in layout.masters(layer)],
+                          layout.place(layer, "topics"), args.src)
+    literals = [(ANY_SPEAKER, en, variants) for _w, en, variants in literal_groups(pairs)]
+    literals, kept_literals = excuse(literals, "literal", keep, used)
     write(args.out, "speaker\ten\tvariants\tids", [shown(g) for g in found])
     write(args.out_speakerless, "kind\ttopic\ten\tvariants\tids",
           [["spoken"] + shown(g) for g in said] + [["voice"] + shown(g) for g in voiced])
+    write(args.out_literals, "who\ten\tvariants\tids", [shown(g) for g in literals])
     stale = keep.stale(used) + words.stale()
     for row in stale:
         print(row.stale_line("twin-drift"), file=sys.stderr)
+    total_kept = kept + kept_said + kept_voiced + kept_literals
     print(f"twin-drift: {len(found)} groups, {records(found)} records, "
-          f"{keeps.summary(len(stale), kept + kept_said + kept_voiced)} -> {args.out}",
+          f"{keeps.summary(len(stale), total_kept)} -> {args.out}",
           file=sys.stderr)
+    print(f"twin-drift literals: {len(literals)} groups, {records(literals)} records "
+          f"-> {args.out_literals}", file=sys.stderr)
     print(f"twin-drift speakerless: {len(said)} spoken groups, {records(said)} records; "
           f"{len(voiced)} Voice groups, {records(voiced)} records (not ratcheted) "
           f"-> {args.out_speakerless}", file=sys.stderr)

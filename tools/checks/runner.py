@@ -422,8 +422,16 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                           stdout + '\n' + stderr, re.MULTILINE)
         if loose is None:
             raise ValueError('twin-drift speakerless summary line not found')
+        # Script literals grouped by their English string
+        # (tools/checks/twin_drift.py#literal_groups): ratcheted at 0 like the
+        # speaker groups.
+        literal = re.search(r'^twin-drift literals: (\d+) groups, \d+ records -> .+$',
+                            stdout + '\n' + stderr, re.MULTILINE)
+        if literal is None:
+            raise ValueError('twin-drift literals summary line not found')
         return ({'groups': int(found.group(1)), 'stale': stale,
-                 'speakerless': int(loose.group(1)), 'voice': int(loose.group(2))},
+                 'speakerless': int(loose.group(1)), 'voice': int(loose.group(2)),
+                 'literals': int(literal.group(1))},
                 stale == 0)
     if name == 'esm-reverts':
         report = json.loads(stdout)

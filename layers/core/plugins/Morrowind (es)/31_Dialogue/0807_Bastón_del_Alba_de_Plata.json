@@ -230,7 +230,7 @@
         }
       }
     ],
-    "script_text": "Choice \"Le das 300 draques.\" 1 \"No importa.\" 2"
+    "script_text": "Choice \"Le das 300 draques.\" 1 \"Olvídalo.\" 2"
   },
   {
     "type": "DialogueInfo",
@@ -266,7 +266,7 @@
         }
       }
     ],
-    "script_text": "Journal HT_SilverDawn 100\r\nPlayer->RemoveItem \"silver_staff_dawn_uniq\" 1\r\nPlayer->AddItem \"Glass Jinkblade\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10\r\nChoice \"Enséñame a cegar a mis enemigos.\" 3 \"No importa.\" 4"
+    "script_text": "Journal HT_SilverDawn 100\r\nPlayer->RemoveItem \"silver_staff_dawn_uniq\" 1\r\nPlayer->AddItem \"Glass Jinkblade\" 1\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 10\r\nChoice \"Enséñame a cegar a mis enemigos.\" 3 \"Olvídalo.\" 4"
   },
   {
     "type": "DialogueInfo",

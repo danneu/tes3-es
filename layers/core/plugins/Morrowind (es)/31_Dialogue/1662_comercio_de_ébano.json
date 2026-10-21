@@ -147,7 +147,7 @@
         }
       }
     ],
-    "script_text": "ModDisposition 10\r\nChoice \"Si ambos vendemos el precio cae.\" 1 \"No tenemos suficiente ébano.\" 2"
+    "script_text": "ModDisposition 10\r\nChoice \"Si ambos vendemos, el precio cae.\" 1 \"No tenemos suficiente ébano.\" 2"
   },
   {
     "type": "DialogueInfo",
@@ -183,7 +183,7 @@
         }
       }
     ],
-    "script_text": "ModDisposition -10\r\nChoice \"Si ambos vendemos los precios caen.\" 1 \"No tenemos suficiente ébano.\" 2"
+    "script_text": "ModDisposition -10\r\nChoice \"Si ambos vendemos, el precio cae.\" 1 \"No tenemos suficiente ébano.\" 2"
   },
   {
     "type": "DialogueInfo",

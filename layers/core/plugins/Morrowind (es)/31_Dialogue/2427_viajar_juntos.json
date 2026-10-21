@@ -249,7 +249,7 @@
         }
       }
     ],
-    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; followNow = 0; \r\nChoice, \"Sí, por favor, acompáñame al campamento Zainab.\" 5, \"No, debes esperar aquí por ahora.\" 6"
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; followNow = 0; \r\nChoice, \"Sí, por favor, acompáñame al campamento Zainab.\" 5, \"No, deberías esperar aquí por ahora.\" 6"
   },
   {
     "type": "DialogueInfo",
@@ -644,7 +644,7 @@
         }
       }
     ],
-    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; \r\nChoice, \"Sí, por favor acompáñame al campamento Zainab.\" 1, \"No, por ahora debes esperar aquí.\" 2"
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; \r\nChoice, \"Sí, por favor, acompáñame al campamento Zainab.\" 1, \"No, deberías esperar aquí por ahora.\" 2"
   },
   {
     "type": "DialogueInfo",
@@ -868,7 +868,7 @@
         }
       }
     ],
-    "script_text": "Choice, \"Sí, por favor sígueme a los Libros raros de Jobasha.\", 1, \"No, por ahora tienes que esperar aquí.\", 2"
+    "script_text": "Choice, \"Sí, por favor sígueme a los Libros raros de Jobasha.\", 1, \"No, deberías esperar aquí por ahora.\", 2"
   },
   {
     "type": "DialogueInfo",
@@ -904,7 +904,7 @@
         }
       }
     ],
-    "script_text": "Choice, \"Sí, por favor sígueme a los Libros raros de Jobasha.\", 1, \"No, tienes que esperar aquí por el momento.\", 2"
+    "script_text": "Choice, \"Sí, por favor sígueme a los Libros raros de Jobasha.\", 1, \"No, deberías esperar aquí por ahora.\", 2"
   },
   {
     "type": "DialogueInfo",
@@ -4161,7 +4161,7 @@
         }
       }
     ],
-    "script_text": "Choice \"No, sigue conmigo.\" 1 \"Sí, espera aquí.\" 2"
+    "script_text": "Choice \"No, sígueme.\" 1 \"Sí, espera aquí.\" 2"
   },
   {
     "type": "DialogueInfo",
@@ -4701,6 +4701,6 @@
         }
       }
     ],
-    "script_text": "Choice \"Sí, sígueme.\" 1 \"No, no importa.\" 2"
+    "script_text": "Choice \"Sí, sígueme.\" 1 \"No, olvídalo.\" 2"
   }
 ]

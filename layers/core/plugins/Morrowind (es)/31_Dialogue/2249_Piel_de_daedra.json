@@ -39,7 +39,7 @@
         }
       }
     ],
-    "script_text": "Journal HT_DaedraSkin 100\r\nPlayer->RemoveItem Ingred_Daedra_Skin_01 1\r\nAddItem Ingred_Daedra_Skin_01 1\r\nPlayer->AddItem Gold_001 300\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 5\r\nChoice \"Enséñame cómo paralizar.\" 3 \"No importa.\" 4"
+    "script_text": "Journal HT_DaedraSkin 100\r\nPlayer->RemoveItem Ingred_Daedra_Skin_01 1\r\nAddItem Ingred_Daedra_Skin_01 1\r\nPlayer->AddItem Gold_001 300\r\nModPCFacRep 5 \"Telvanni\"\r\nModDisposition 5\r\nChoice \"Enséñame cómo paralizar.\" 3 \"Olvídalo.\" 4"
   },
   {
     "type": "DialogueInfo",

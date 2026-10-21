@@ -194,7 +194,7 @@
         }
       }
     ],
-    "script_text": ";Angaredhel; item gold_001 < 25; \r\nChoice \"No tengo 25 de oro.\" 2 \"No en este momento, gracias.\" 3"
+    "script_text": ";Angaredhel; item gold_001 < 25; \r\nChoice \"No tengo 25 de oro.\" 2 \"Por el momento no, gracias.\" 3"
   },
   {
     "type": "DialogueInfo",
@@ -230,7 +230,7 @@
         }
       }
     ],
-    "script_text": ";Angaredhel; item gold_001 < 25; \r\n Choice \"Sí, compraré los papeles.\" 1 \"No por el momento, gracias.\" 3"
+    "script_text": ";Angaredhel; item gold_001 < 25; \r\n Choice \"Sí, compraré los papeles.\" 1 \"Por el momento no, gracias.\" 3"
   },
   {
     "type": "DialogueInfo",
@@ -266,7 +266,7 @@
         }
       }
     ],
-    "script_text": ";Angaredhel; item gold_001 < 25; \r\nChoice \"No tengo 25 de oro.\" 2 \"No en este momento, gracias.\" 3"
+    "script_text": ";Angaredhel; item gold_001 < 25; \r\nChoice \"No tengo 25 de oro.\" 2 \"Por el momento no, gracias.\" 3"
   },
   {
     "type": "DialogueInfo",
@@ -290,6 +290,6 @@
     "sound_path": "",
     "text": "Según los Artículos Colectivos del Consejo de la Gran Casa Telvanni, los huéspedes ajenos a la Casa y los forasteros no pueden circular por Sadrith Mora ni hablar ni hacer negocios con ciudadanos, comerciantes o cantineros si no tienen papeles de hospitalidad. La medida vela por la comodidad y la protección de nuestros huéspedes. Como prefecto de hospitalidad de Sadrith Mora, puedo entregarte estos papeles por 25 de oro. ¿Quieres comprar los papeles de hospitalidad?",
     "filters": [],
-    "script_text": ";Angaredhel; item gold_001 >= 25;\r\n Choice \"Sí, compraré los papeles.\" 1 \"No en este momento, gracias.\" 3"
+    "script_text": ";Angaredhel; item gold_001 >= 25;\r\n Choice \"Sí, compraré los papeles.\" 1 \"Por el momento no, gracias.\" 3"
   }
 ]

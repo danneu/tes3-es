@@ -5,6 +5,7 @@ import json
 import os
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from tools.checks import twin_drift  # noqa: E402
@@ -299,7 +300,8 @@ class KeepTests(unittest.TestCase):
     """twins-keep.tsv excuses a group that differs on purpose; a row that
     excuses nothing is stale and fails the run."""
 
-    def run_main(self, keep_rows: str, extra: str = "", sex_words: str = "") -> tuple[int, str]:
+    def run_main(self, keep_rows: str, extra: str = "", sex_words: str = "",
+                 literals: list[tuple[str, str, str]] | None = None) -> tuple[int, str]:
         with tempfile.TemporaryDirectory() as tmp:
             aligned = os.path.join(tmp, "aligned.tsv")
             with open(aligned, "w", encoding="utf-8") as f:
@@ -317,6 +319,7 @@ class KeepTests(unittest.TestCase):
             with patch.object(twin_drift, "speakers",
                               lambda _src: {"1": "eno", "2": "eno", "3": "eno"}), \
                     patch.object(twin_drift, "voice_topics", lambda _src: set()), \
+                    patch.object(twin_drift, "literal_pairs", lambda *_a: literals or []), \
                     contextlib.redirect_stderr(err):
                 code = twin_drift.main(["twin_drift.py", aligned, tmp,
                                         "--out", os.path.join(tmp, "out.tsv"),
@@ -348,6 +351,7 @@ class KeepTests(unittest.TestCase):
             err = io.StringIO()
             with patch.object(twin_drift, "speakers", lambda _src: {}), \
                     patch.object(twin_drift, "voice_topics", lambda _src: set()), \
+                    patch.object(twin_drift, "literal_pairs", lambda *_a: []), \
                     contextlib.redirect_stderr(err):
                 code = twin_drift.main(["twin_drift.py", aligned, tmp,
                                         "--out", os.path.join(tmp, "out.tsv"),
@@ -382,6 +386,96 @@ class KeepTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("twin-drift: stale words.tsv:2 monje monja monks", err)
         self.assertIn("twin-drift: 0 groups, 0 records, 1 stale (1 kept)", err)
+
+    def test_a_literal_row_excuses_a_literal_group(self) -> None:
+        pairs = [("Nevermind.", "Olvídalo.", "DialogueInfo:1"),
+                 ("Nevermind.", "No me interesa.", "DialogueInfo:2")]
+        belt = "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n"
+        code, err = self.run_main(belt, literals=pairs)
+        self.assertEqual(code, 0)
+        self.assertIn("twin-drift literals: 1 groups, 2 records", err)
+        code, err = self.run_main(
+            belt + "literal\tany\tNevermind.\t2\tDECISIONS 339\n", literals=pairs)
+        self.assertEqual(code, 0)
+        self.assertIn("twin-drift literals: 0 groups, 0 records", err)
+        self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (2 kept)", err)
+
+    def test_a_literal_row_that_excuses_nothing_is_stale(self) -> None:
+        code, err = self.run_main(
+            "speaker\teno\tWith this Belt, you are done.\t2\tthe real item\n"
+            "literal\tany\tNevermind.\t2\tDECISIONS 339\n",
+            literals=[("Nevermind.", "Olvídalo.", "DialogueInfo:1")])
+        self.assertEqual(code, 1)
+        self.assertIn("twin-drift: stale keep.tsv:3 literal any", err)
+
+
+class LiteralTests(unittest.TestCase):
+    """Script literals: one English string, one Spanish wording."""
+
+    def test_two_wordings_of_one_literal_are_a_group(self) -> None:
+        found = twin_drift.literal_groups([
+            ("Yes, here it is.", "Sí, aquí está.", "DialogueInfo:1"),
+            ("Yes, here it is.", "Sí, aquí lo tienes.", "DialogueInfo:2"),
+            ("Yes, here it is.", "Sí, aquí está.", "DialogueInfo:3"),
+            ("No", "No", "Script:a"), ("No", "No", "Script:b")])
+        self.assertEqual(found, [("", "Yes, here it is.", {
+            "Sí, aquí está.": ["DialogueInfo:1", "DialogueInfo:3"],
+            "Sí, aquí lo tienes.": ["DialogueInfo:2"]})])
+
+    def test_gender_agreement_alone_is_not_drift(self) -> None:
+        self.assertEqual(twin_drift.literal_groups([
+            ("Free the slave.", "Liberas al esclavo.", "DialogueInfo:1"),
+            ("Free the slave.", "Liberas a la esclava.", "DialogueInfo:2"),
+            ("Thank him.", "Le das las gracias, agradecido.", "DialogueInfo:3"),
+            ("Thank him.", "Le das las gracias, agradecida.", "DialogueInfo:4")]),
+            [("", "Free the slave.", {"Liberas al esclavo.": ["DialogueInfo:1"],
+                                      "Liberas a la esclava.": ["DialogueInfo:2"]})])
+
+    def test_a_short_button_is_not_a_bark(self) -> None:
+        found = twin_drift.literal_groups([("Ok", "Aceptar", "Script:a"),
+                                           ("Ok", "De acuerdo", "Script:b")])
+        self.assertEqual([g[1] for g in found], ["Ok"])
+
+    def pairs(self, english: list[dict[str, object]],
+              spanish: list[dict[str, object]]) -> list[tuple[str, str, str]]:
+        with tempfile.TemporaryDirectory() as tmp:
+            master = os.path.join(tmp, "master.json")
+            with open(master, "w", encoding="utf-8") as f:
+                json.dump(english, f)
+            plugins = os.path.join(tmp, "es")
+            os.mkdir(plugins)
+            with open(os.path.join(plugins, "records.json"), "w", encoding="utf-8") as f:
+                json.dump(spanish, f)
+            return twin_drift.literal_pairs([Path(master)], Path(tmp) / "none.tsv", [plugins])
+
+    def test_literals_pair_by_position_and_a_say_path_is_not_text(self) -> None:
+        en = 'MessageBox "Pick one" "Yes" "No"\r\nSay "Vo\\a.wav" "Hello"'
+        es = 'MessageBox "Elige uno" "Sí" "No"\r\nSay "Vo\\a.wav" "Hola"'
+        found = self.pairs([{"type": "Script", "id": "Pick", "text": en}],
+                           [{"type": "Script", "id": "pick", "text": es}])
+        self.assertEqual(found, [("Pick one", "Elige uno", "Script:pick"),
+                                 ("Yes", "Sí", "Script:pick"), ("No", "No", "Script:pick"),
+                                 ("Hello", "Hola", "Script:pick")])
+
+    def test_a_record_whose_literal_count_differs_is_left_out(self) -> None:
+        found = self.pairs(
+            [{"type": "Script", "id": "door", "text": 'MessageBox "Locked."'}],
+            [{"type": "Script", "id": "door",
+              "text": 'MessageBox "Cerrada."\r\nMessageBox "Aún no."'}])
+        self.assertEqual(found, [])
+
+    def test_a_result_script_pairs_through_its_topic(self) -> None:
+        found = self.pairs(
+            [{"type": "Dialogue", "id": "rats", "dialogue_type": "Topic"},
+             {"type": "DialogueInfo", "id": "1", "text": "Rats!",
+              "script_text": 'Choice "I can get rid of them." 1'}],
+            [{"type": "Dialogue", "id": "rats", "dialogue_type": "Topic"},
+             {"type": "DialogueInfo", "id": "1", "text": "¡Ratas!",
+              "script_text": 'Choice "Puedo librarte de ellas." 1'},
+             {"type": "DialogueInfo", "id": "2", "text": "Sin original",
+              "script_text": 'Choice "Nada." 1'}])
+        self.assertEqual(found, [("I can get rid of them.", "Puedo librarte de ellas.",
+                                  "DialogueInfo:1")])
 
 
 if __name__ == "__main__":
