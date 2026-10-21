@@ -118,7 +118,7 @@
     "flags": "",
     "id": "173263525702029756",
     "prev_id": "7022251451974821732",
-    "next_id": "2881816586228271887",
+    "next_id": "173263525702029756F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -145,6 +145,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173263525702029756F",
+    "prev_id": "173263525702029756",
+    "next_id": "2881816586228271887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡Eres el Falso Encarnado y el Demonio de las Mentiras! ¡Dices ser la Elegida de Azura y el salvador de Morrowind, pero maldices al Tribunal, les llamas falsos dioses y pones al pueblo en contra de sus verdaderos protectores! ¡No eres más que un soñador y un embustero, un sirviente enloquecido del Demonio Dagoth Ur, y hay que destruirte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
@@ -153,8 +211,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2881816586228271887",
-    "prev_id": "173263525702029756",
-    "next_id": "796831297140985878",
+    "prev_id": "173263525702029756F",
+    "next_id": "2881816586228271887F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -181,6 +239,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2881816586228271887F",
+    "prev_id": "2881816586228271887",
+    "next_id": "796831297140985878",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡Eres el Falso Encarnado y el Demonio de las Mentiras! ¡Dices ser la Elegida de Azura y el salvador de Morrowind, pero maldices al Tribunal, les llamas falsos dioses y pones al pueblo en contra de sus verdaderos protectores! ¡No eres más que un soñador y un embustero, un sirviente enloquecido del Demonio Dagoth Ur, y hay que destruirte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
@@ -189,8 +305,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "796831297140985878",
-    "prev_id": "2881816586228271887",
-    "next_id": "1840787983837895",
+    "prev_id": "2881816586228271887F",
+    "next_id": "796831297140985878F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -217,6 +333,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "796831297140985878F",
+    "prev_id": "796831297140985878",
+    "next_id": "1840787983837895",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No! ¡Eres el Falso Encarnado y el Demonio de las Mentiras! ¡Dices ser la Elegida de Azura y el salvador de Morrowind, pero maldices al Tribunal, les llamas falsos dioses y pones al pueblo en contra de sus verdaderos protectores! ¡No eres más que un soñador y un embustero, un sirviente enloquecido del Demonio Dagoth Ur, y hay que destruirte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; CHOICE 3; \r\nSetDisposition 0\r\nSetFight 100"
@@ -225,7 +399,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1840787983837895",
-    "prev_id": "796831297140985878",
+    "prev_id": "796831297140985878F",
     "next_id": "510148053121427911",
     "data": {
       "dialogue_type": "Topic",
@@ -442,7 +616,7 @@
     "flags": "",
     "id": "548828339314879592",
     "prev_id": "618102037459403",
-    "next_id": "835328303897027160",
+    "next_id": "548828339314879592F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -469,6 +643,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "548828339314879592F",
+    "prev_id": "548828339314879592",
+    "next_id": "835328303897027160",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, @forastera#. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
@@ -477,8 +709,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "835328303897027160",
-    "prev_id": "548828339314879592",
-    "next_id": "21975313771929414701",
+    "prev_id": "548828339314879592F",
+    "next_id": "835328303897027160F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -505,6 +737,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "835328303897027160F",
+    "prev_id": "835328303897027160",
+    "next_id": "21975313771929414701",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, @forastera#. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
@@ -513,8 +803,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21975313771929414701",
-    "prev_id": "835328303897027160",
-    "next_id": "2286718578530023825",
+    "prev_id": "835328303897027160F",
+    "next_id": "21975313771929414701F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -541,6 +831,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21975313771929414701F",
+    "prev_id": "21975313771929414701",
+    "next_id": "2286718578530023825",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, @forastera#. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; Journal \"A2-6_Incarnate\" >= 50; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2 \"Soy el Nerevarine en una búsqueda para completar las profecías.\" 3"
@@ -549,8 +897,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2286718578530023825",
-    "prev_id": "21975313771929414701",
-    "next_id": "2141590401485716288",
+    "prev_id": "21975313771929414701F",
+    "next_id": "2286718578530023825F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -577,6 +925,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2286718578530023825F",
+    "prev_id": "2286718578530023825",
+    "next_id": "2141590401485716288",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, @forastera#. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
@@ -585,8 +991,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2141590401485716288",
-    "prev_id": "2286718578530023825",
-    "next_id": "16298124322867928832",
+    "prev_id": "2286718578530023825F",
+    "next_id": "2141590401485716288F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -602,15 +1008,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No te conozco, forastero. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2141590401485716288F",
+    "prev_id": "2141590401485716288",
+    "next_id": "16298124322867928832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, @forastera#. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "16298124322867928832",
-    "prev_id": "2141590401485716288",
-    "next_id": "",
+    "prev_id": "2141590401485716288F",
+    "next_id": "16298124322867928832F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -633,6 +1087,64 @@
         "function": "JournalType",
         "comparison": "GreaterEqual",
         "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; \r\nChoice \"Sí, estoy aquí para rendir culto.\" 1 \"No, estoy aquí para saquear este santuario.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16298124322867928832F",
+    "prev_id": "16298124322867928832",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te conozco, @forastera#. ¿Qué haces aquí? ¿Vienes a rendir culto en este santuario inmundo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
         "value": {
           "type": "Integer",
           "data": 1

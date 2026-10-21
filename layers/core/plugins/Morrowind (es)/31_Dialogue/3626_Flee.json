@@ -214,6 +214,53 @@
     "flags": "",
     "id": "23479110451066522769",
     "prev_id": "17483237412278615134",
+    "next_id": "23479110451066522769F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\f\\Fle_RF003.mp3",
+    "text": "¡Volveré, y tú estarás muerto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23479110451066522769F",
+    "prev_id": "23479110451066522769",
     "next_id": "5791145011646328610",
     "data": {
       "dialogue_type": "Voice",
@@ -241,6 +288,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=40"
@@ -249,7 +307,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5791145011646328610",
-    "prev_id": "23479110451066522769",
+    "prev_id": "23479110451066522769F",
     "next_id": "88121902734329680",
     "data": {
       "dialogue_type": "Voice",
@@ -886,6 +944,53 @@
     "flags": "",
     "id": "252026630484810576",
     "prev_id": "173071755966513744",
+    "next_id": "252026630484810576F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\r\\m\\Fle_RM003.mp3",
+    "text": "¡Volveré, y tú estarás muerto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Random100>=40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "252026630484810576F",
+    "prev_id": "252026630484810576",
     "next_id": "176593271205478412",
     "data": {
       "dialogue_type": "Voice",
@@ -913,6 +1018,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Random100>=40"
@@ -921,7 +1037,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "176593271205478412",
-    "prev_id": "252026630484810576",
+    "prev_id": "252026630484810576F",
     "next_id": "23210184922661626192",
     "data": {
       "dialogue_type": "Voice",

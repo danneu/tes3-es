@@ -3607,7 +3607,7 @@
     "flags": "",
     "id": "2228820944513115945",
     "prev_id": "14754140323127010594",
-    "next_id": "26343206982263727499",
+    "next_id": "2228820944513115945F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3645,6 +3645,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2228820944513115945F",
+    "prev_id": "2228820944513115945",
+    "next_id": "26343206982263727499",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dralas Gilu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -3653,8 +3722,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26343206982263727499",
-    "prev_id": "2228820944513115945",
-    "next_id": "46022140150889270",
+    "prev_id": "2228820944513115945F",
+    "next_id": "26343206982263727499F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3692,6 +3761,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26343206982263727499F",
+    "prev_id": "26343206982263727499",
+    "next_id": "46022140150889270",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dravasa Andrethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -3700,8 +3838,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "46022140150889270",
-    "prev_id": "26343206982263727499",
-    "next_id": "4189101232490916222",
+    "prev_id": "26343206982263727499F",
+    "next_id": "46022140150889270F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3739,6 +3877,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "46022140150889270F",
+    "prev_id": "46022140150889270",
+    "next_id": "4189101232490916222",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Drarayne Girith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -3747,8 +3954,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4189101232490916222",
-    "prev_id": "46022140150889270",
-    "next_id": "337770411951028747",
+    "prev_id": "46022140150889270F",
+    "next_id": "4189101232490916222F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3786,6 +3993,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4189101232490916222F",
+    "prev_id": "4189101232490916222",
+    "next_id": "337770411951028747",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Rararyn Radarys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -3794,8 +4070,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "337770411951028747",
-    "prev_id": "4189101232490916222",
-    "next_id": "6115518113924870",
+    "prev_id": "4189101232490916222F",
+    "next_id": "337770411951028747F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3833,6 +4109,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "337770411951028747F",
+    "prev_id": "337770411951028747",
+    "next_id": "6115518113924870",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Llandras Belaal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -3841,8 +4186,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6115518113924870",
-    "prev_id": "337770411951028747",
-    "next_id": "1771918854144078749",
+    "prev_id": "337770411951028747F",
+    "next_id": "6115518113924870F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3880,6 +4225,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6115518113924870F",
+    "prev_id": "6115518113924870",
+    "next_id": "1771918854144078749",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eralane Hledas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -3888,8 +4302,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1771918854144078749",
-    "prev_id": "6115518113924870",
-    "next_id": "103861990245892713",
+    "prev_id": "6115518113924870F",
+    "next_id": "1771918854144078749F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3927,6 +4341,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1771918854144078749F",
+    "prev_id": "1771918854144078749",
+    "next_id": "103861990245892713",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vivyne Andrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -3935,8 +4418,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "103861990245892713",
-    "prev_id": "1771918854144078749",
-    "next_id": "2087020852641730126",
+    "prev_id": "1771918854144078749F",
+    "next_id": "103861990245892713F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3974,6 +4457,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103861990245892713F",
+    "prev_id": "103861990245892713",
+    "next_id": "2087020852641730126",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Nelmil Hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -3982,8 +4534,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2087020852641730126",
-    "prev_id": "103861990245892713",
-    "next_id": "22527109181135525191",
+    "prev_id": "103861990245892713F",
+    "next_id": "2087020852641730126F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4021,6 +4573,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2087020852641730126F",
+    "prev_id": "2087020852641730126",
+    "next_id": "22527109181135525191",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -4029,8 +4650,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22527109181135525191",
-    "prev_id": "2087020852641730126",
-    "next_id": "4361189281330324887",
+    "prev_id": "2087020852641730126F",
+    "next_id": "22527109181135525191F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4068,6 +4689,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22527109181135525191F",
+    "prev_id": "22527109181135525191",
+    "next_id": "4361189281330324887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Alvura Othrenim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -4076,8 +4766,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4361189281330324887",
-    "prev_id": "22527109181135525191",
-    "next_id": "16241194422339517824",
+    "prev_id": "22527109181135525191F",
+    "next_id": "4361189281330324887F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4115,6 +4805,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4361189281330324887F",
+    "prev_id": "4361189281330324887",
+    "next_id": "16241194422339517824",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Daynasa Telandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -4123,8 +4882,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16241194422339517824",
-    "prev_id": "4361189281330324887",
-    "next_id": "21752199521701717760",
+    "prev_id": "4361189281330324887F",
+    "next_id": "16241194422339517824F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4162,6 +4921,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16241194422339517824F",
+    "prev_id": "16241194422339517824",
+    "next_id": "21752199521701717760",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Neldris Llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -4170,8 +4998,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21752199521701717760",
-    "prev_id": "16241194422339517824",
-    "next_id": "2708525712178928293",
+    "prev_id": "16241194422339517824F",
+    "next_id": "21752199521701717760F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4209,6 +5037,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21752199521701717760F",
+    "prev_id": "21752199521701717760",
+    "next_id": "2708525712178928293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Assi Serimilk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -4217,8 +5114,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2708525712178928293",
-    "prev_id": "21752199521701717760",
-    "next_id": "1010250002734832001",
+    "prev_id": "21752199521701717760F",
+    "next_id": "2708525712178928293F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4256,6 +5153,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2708525712178928293F",
+    "prev_id": "2708525712178928293",
+    "next_id": "1010250002734832001",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vireveri Darethran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -4264,8 +5230,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1010250002734832001",
-    "prev_id": "2708525712178928293",
-    "next_id": "24287286951883532352",
+    "prev_id": "2708525712178928293F",
+    "next_id": "1010250002734832001F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4303,6 +5269,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1010250002734832001F",
+    "prev_id": "1010250002734832001",
+    "next_id": "24287286951883532352",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Endris Dilmyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Sexta Casa, la Casa Dormida, la Casa Dagoth, la Casa de Lord Dagoth. La verdadera casa, la única casa que acoge a todos los verdaderos dunmer y saca a los n'wah de nuestra tierra. Presta atención, @forastera#. El día del juicio está cerca. Toma lo que puedas y vete de nuestra tierra, pues cuando Lord Dagoth llegue, aquí no habrá lugar para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_2_AntabolisInformant",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sleepers; A1_2_AntabolisInformant >= 10\r\nModFight 10\r\nModDisposition -10"
@@ -4311,7 +5346,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24287286951883532352",
-    "prev_id": "1010250002734832001",
+    "prev_id": "1010250002734832001F",
     "next_id": "14070324592755230041",
     "data": {
       "dialogue_type": "Topic",

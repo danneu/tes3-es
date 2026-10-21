@@ -34,7 +34,7 @@
     "flags": "",
     "id": "7962504431205856",
     "prev_id": "103857971936326361",
-    "next_id": "12129268512344217887",
+    "next_id": "7962504431205856F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -50,14 +50,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Es un pueblo lo bastante grande, %PCName. Deberías saber dónde queda, aunque seas forastero. Si quieres, pídele al Gremio de Magos que te teletransporte a Ald'ruhn y de ahí tomas un zancador de ciénagas.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7962504431205856F",
+    "prev_id": "7962504431205856",
+    "next_id": "12129268512344217887",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mallam ryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un pueblo lo bastante grande, %PCName. Deberías saber dónde queda, aunque seas @forastera#. Si quieres, pídele al Gremio de Magos que te teletransporte a Ald'ruhn y de ahí tomas un zancador de ciénagas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "12129268512344217887",
-    "prev_id": "7962504431205856",
+    "prev_id": "7962504431205856F",
     "next_id": "1206330399117963474",
     "data": {
       "dialogue_type": "Topic",

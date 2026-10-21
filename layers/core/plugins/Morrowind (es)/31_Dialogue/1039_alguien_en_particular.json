@@ -57,7 +57,7 @@
     "flags": "",
     "id": "273938299215761706",
     "prev_id": "2963712435680719868",
-    "next_id": "51402605238438277",
+    "next_id": "273938299215761706F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -84,6 +84,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "273938299215761706F",
+    "prev_id": "273938299215761706",
+    "next_id": "51402605238438277",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo me meto en mis asuntos. ¿Por qué no te metes tú en los tuyos, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -92,7 +150,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "51402605238438277",
-    "prev_id": "273938299215761706",
+    "prev_id": "273938299215761706F",
     "next_id": "10065191822045011376",
     "data": {
       "dialogue_type": "Topic",

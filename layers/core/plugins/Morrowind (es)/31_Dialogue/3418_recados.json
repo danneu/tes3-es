@@ -595,7 +595,7 @@
     "flags": "",
     "id": "20262152411198228062",
     "prev_id": "15449222813161031752",
-    "next_id": "16221100422236614099",
+    "next_id": "20262152411198228062F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -611,14 +611,62 @@
     "player_faction": "Telvanni",
     "sound_path": "",
     "text": "Eres el forastero que ha causado tantos problemas. No, no me malinterpretes: me alegra lo que ya has conseguido. Puede que más adelante tenga algunas cosas para ti, pero por ahora habla con Galos Mathendis, mi vocal en Sadrith Mora.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20262152411198228062F",
+    "prev_id": "20262152411198228062",
+    "next_id": "16221100422236614099",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Eres el @forastera# que ha causado tantos problemas. No, no me malinterpretes: me alegra lo que ya has conseguido. Puede que más adelante tenga algunas cosas para ti, pero por ahora habla con Galos Mathendis, mi vocal en Sadrith Mora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "16221100422236614099",
-    "prev_id": "20262152411198228062",
+    "prev_id": "20262152411198228062F",
     "next_id": "16385170912664114750",
     "data": {
       "dialogue_type": "Topic",

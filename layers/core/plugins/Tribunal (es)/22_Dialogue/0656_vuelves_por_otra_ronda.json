@@ -57,7 +57,7 @@
     "flags": "",
     "id": "14300111262166815720",
     "prev_id": "17132252272294027848",
-    "next_id": "4315312693078929382",
+    "next_id": "14300111262166815720F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -84,6 +84,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14300111262166815720F",
+    "prev_id": "14300111262166815720",
+    "next_id": "4315312693078929382",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te alcanza para mi apetito, @forastera#. *hipo*",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -92,7 +150,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4315312693078929382",
-    "prev_id": "14300111262166815720",
+    "prev_id": "14300111262166815720F",
     "next_id": "3858122711545229223",
     "data": {
       "dialogue_type": "Topic",

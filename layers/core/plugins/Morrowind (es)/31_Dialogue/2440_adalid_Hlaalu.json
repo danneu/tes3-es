@@ -339,6 +339,53 @@
     "flags": "",
     "id": "2831431763277244087",
     "prev_id": "1619918001607132244",
+    "next_id": "2831431763277244087F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los Hlaalu son grandes mercaderes, ávidos de beneficio y sutiles con las palabras. Será difícil encontrar a alguien en quien confiar, quizás imposible. Puede que tengas que pelear con palabras para llegar a la verdad. Cuidado con los engaños y las mentiras. Mira detrás de las apariencias. Busca el poder oculto. Sé cauteloso. Sé desconfiado.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nibani Maesa; Journal \"A2-4_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2831431763277244087F",
+    "prev_id": "2831431763277244087",
     "next_id": "21400118082082725780",
     "data": {
       "dialogue_type": "Topic",
@@ -366,6 +413,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Nibani Maesa; Journal \"A2-4_Incarnate\" >= 50;"
@@ -374,7 +432,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21400118082082725780",
-    "prev_id": "2831431763277244087",
+    "prev_id": "2831431763277244087F",
     "next_id": "18783110521547018136",
     "data": {
       "dialogue_type": "Topic",
@@ -3807,6 +3865,53 @@
     "flags": "",
     "id": "42633002246817969",
     "prev_id": "1156729050217751851",
+    "next_id": "42633002246817969F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creí que habíamos quedado en que tomarías mi lugar. Ya puedes nombrarte adalid. Sé estricto e inflexible. Nevena Ules y Velanda Omani entrarán en cintura. Usaré la influencia que me quede.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_WinCamonna",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal B6_DrenHortator 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42633002246817969F",
+    "prev_id": "42633002246817969",
     "next_id": "304685932110689248",
     "data": {
       "dialogue_type": "Topic",
@@ -3834,6 +3939,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal B6_DrenHortator 50"
@@ -3842,8 +3958,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "304685932110689248",
-    "prev_id": "42633002246817969",
-    "next_id": "1418519662163017603",
+    "prev_id": "42633002246817969F",
+    "next_id": "304685932110689248F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3870,6 +3986,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "304685932110689248F",
+    "prev_id": "304685932110689248",
+    "next_id": "1418519662163017603",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es la peor historia que he oído en mi vida. ¿Qué te hace pensar que me importan esas profecías? Si eres la Elegida, ¿por qué tienes que recurrir a mí? ¿Por qué no eres adalid ya, eh? Creo que ya me hiciste perder bastante tiempo. Adiós.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -10\r\nGoodbye"
@@ -3878,7 +4052,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1418519662163017603",
-    "prev_id": "304685932110689248",
+    "prev_id": "304685932110689248F",
     "next_id": "2705720037888411711",
     "data": {
       "dialogue_type": "Topic",
@@ -4023,6 +4197,53 @@
     "flags": "",
     "id": "25900322532069326821",
     "prev_id": "1591816992796315541",
+    "next_id": "25900322532069326821F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conque quieres ser adalid de la Casa Hlaalu. Y vienes a verme. Muestras una sabiduría poco común para ser un forastero. Pero ¿cuánto vale para ti el título de adalid? ¿Por qué quieres ser adalid?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_drenblackmail",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Cuentas tu historia y pides que te confirmen como adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Para derrotar a Dagoth Ur y proteger Morrowind del Imperio.\" 2 \"Tengo unos papeles que creo que deberías ver.\" 4 \"Olvídalo.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25900322532069326821F",
+    "prev_id": "25900322532069326821",
     "next_id": "13995396844620528",
     "data": {
       "dialogue_type": "Topic",
@@ -4038,7 +4259,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Conque quieres ser adalid de la Casa Hlaalu. Y vienes a verme. Muestras una sabiduría poco común para ser un forastero. Pero ¿cuánto vale para ti el título de adalid? ¿Por qué quieres ser adalid?",
+    "text": "Conque quieres ser adalid de la Casa Hlaalu. Y vienes a verme. Muestras una sabiduría poco común para ser un @forastera#. Pero ¿cuánto vale para ti el título de adalid? ¿Por qué quieres ser adalid?",
     "filters": [
       {
         "index": 0,
@@ -4050,6 +4271,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Cuentas tu historia y pides que te confirmen como adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Para derrotar a Dagoth Ur y proteger Morrowind del Imperio.\" 2 \"Tengo unos papeles que creo que deberías ver.\" 4 \"Olvídalo.\" 5"
@@ -4058,8 +4290,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13995396844620528",
-    "prev_id": "25900322532069326821",
-    "next_id": "2598230672421517515",
+    "prev_id": "25900322532069326821F",
+    "next_id": "13995396844620528F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -4075,15 +4307,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Conque quieres ser adalid de la Casa Hlaalu. Y vienes a verme. Muestras una sabiduría poco común para ser un forastero. Pero ¿cuánto vale para ti el título de adalid? ¿Por qué quieres ser adalid?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Cuentas tu historia y pides que te confirmen como adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Para derrotar a Dagoth Ur y proteger Morrowind del Imperio.\" 2 \"Olvídalo.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13995396844620528F",
+    "prev_id": "13995396844620528",
+    "next_id": "2598230672421517515",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conque quieres ser adalid de la Casa Hlaalu. Y vienes a verme. Muestras una sabiduría poco común para ser un @forastera#. Pero ¿cuánto vale para ti el título de adalid? ¿Por qué quieres ser adalid?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice \"Cuentas tu historia y pides que te confirmen como adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Para derrotar a Dagoth Ur y proteger Morrowind del Imperio.\" 2 \"Olvídalo.\" 5"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2598230672421517515",
-    "prev_id": "13995396844620528",
-    "next_id": "2537347112881121228",
+    "prev_id": "13995396844620528F",
+    "next_id": "2598230672421517515F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4110,6 +4390,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Cuentas tu historia y pides que te confirmen como adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Tengo unos papeles que creo que deberías ver.\" 4 \"Olvídalo.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2598230672421517515F",
+    "prev_id": "2598230672421517515",
+    "next_id": "2537347112881121228",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conque quieres ser adalid de la Casa Hlaalu. Y vienes a verme. Muestras una sabiduría poco común para ser un @forastera#. Pero ¿cuánto vale para ti el título de adalid? ¿Por qué quieres ser adalid?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "bk_drenblackmail",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Cuentas tu historia y pides que te confirmen como adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Tengo unos papeles que creo que deberías ver.\" 4 \"Olvídalo.\" 5"
@@ -4118,8 +4456,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2537347112881121228",
-    "prev_id": "2598230672421517515",
-    "next_id": "2690316738211220802",
+    "prev_id": "2598230672421517515F",
+    "next_id": "2537347112881121228F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4135,14 +4473,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Conque quieres ser adalid de la Casa Hlaalu. Y vienes a verme. Muestras una sabiduría poco común para ser un forastero. Pero ¿cuánto vale para ti el título de adalid? ¿Por qué quieres ser adalid?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Cuentas tu historia y pides que te confirmen como adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Olvídalo.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2537347112881121228F",
+    "prev_id": "2537347112881121228",
+    "next_id": "2690316738211220802",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Orvas Dren Druglord",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conque quieres ser adalid de la Casa Hlaalu. Y vienes a verme. Muestras una sabiduría poco común para ser un @forastera#. Pero ¿cuánto vale para ti el título de adalid? ¿Por qué quieres ser adalid?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice \"Cuentas tu historia y pides que te confirmen como adalid.\" 1 \"Para derrotar a Dagoth Ur y traer la paz a Morrowind.\" 3 \"Olvídalo.\" 5"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2690316738211220802",
-    "prev_id": "2537347112881121228",
+    "prev_id": "2537347112881121228F",
     "next_id": "7971145071337630401",
     "data": {
       "dialogue_type": "Topic",

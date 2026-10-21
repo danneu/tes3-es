@@ -198,6 +198,64 @@
     "flags": "",
     "id": "14019196903151723658",
     "prev_id": "3121826102868720049",
+    "next_id": "14019196903151723658F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si piensas enfrentarte al ashkhan Ulath-Pal y a sus seguidores, conoce a tu enemigo y ven preparado. Sus seguidores son los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Son los guerreros más fuertes de los Erabenimsun. Creo que a Ranabi y a Ashu-Ahhe los vencerás en combate individual. Pero si te enfrentas solo a Ulath-Pal y a su guardaespaldas, Ahaz, puede que no salgas vencedor. Si tienes habilidades y recursos ocultos, o si eres un poderoso hechicero o encantador, quizá logres derrotarlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14019196903151723658F",
+    "prev_id": "14019196903151723658",
     "next_id": "7340228062460010366",
     "data": {
       "dialogue_type": "Topic",
@@ -236,6 +294,17 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
@@ -244,7 +313,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7340228062460010366",
-    "prev_id": "14019196903151723658",
+    "prev_id": "14019196903151723658F",
+    "next_id": "7340228062460010366F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si piensas enfrentarte al ashkhan Ulath-Pal y a sus seguidores, conoce a tu enemigo y ven preparado. Sus seguidores son los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Son los guerreros más fuertes de los Erabenimsun. Quizá puedas vencer a Ranabi y a Ashu-Ahhe en combate individual. Pero, a menos que tengas habilidades y recursos ocultos, o seas un poderoso hechicero o encantador, no sé cómo podrías derrotar a Ulath-Pal y a su guardaespaldas, Ahaz.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7340228062460010366F",
+    "prev_id": "7340228062460010366",
     "next_id": "19181314282708623986",
     "data": {
       "dialogue_type": "Topic",
@@ -283,6 +410,17 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
@@ -291,7 +429,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19181314282708623986",
-    "prev_id": "7340228062460010366",
+    "prev_id": "7340228062460010366F",
+    "next_id": "19181314282708623986F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si piensas enfrentarte al ashkhan Ulath-Pal y a sus seguidores, conoce a tu enemigo y ven preparado. Sus seguidores son los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Son los guerreros más fuertes de los Erabenimsun, y mucho más fuertes que tú. A menos que tengas habilidades y recursos ocultos, o seas un poderoso hechicero o encantador, no sé cómo podrías derrotarlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcStrength",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19181314282708623986F",
+    "prev_id": "19181314282708623986",
     "next_id": "1938199411544321286",
     "data": {
       "dialogue_type": "Topic",
@@ -330,6 +526,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
@@ -338,7 +545,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1938199411544321286",
-    "prev_id": "19181314282708623986",
+    "prev_id": "19181314282708623986F",
+    "next_id": "1938199411544321286F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si piensas enfrentarte al ashkhan Ulath-Pal y a sus seguidores, conoce a tu enemigo y ven preparado. Sus seguidores son los gulakhans Ahaz, Ranabi y Ashu-Ahhe. Son los guerreros más fuertes de los Erabenimsun, y tienen más experiencia que tú. A menos que tengas habilidades y recursos ocultos, o seas un poderoso hechicero o encantador, no sé cómo podrías derrotarlos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1938199411544321286F",
+    "prev_id": "1938199411544321286",
     "next_id": "2416420111417724390",
     "data": {
       "dialogue_type": "Topic",
@@ -377,6 +642,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Manirai; Journal \"B4_KillWarLovers\" >= 5;"
@@ -385,7 +661,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2416420111417724390",
-    "prev_id": "1938199411544321286",
+    "prev_id": "1938199411544321286F",
     "next_id": "29574284372487118317",
     "data": {
       "dialogue_type": "Topic",
@@ -529,7 +805,7 @@
     "flags": "",
     "id": "15715246802758614941",
     "prev_id": "287577552860613661",
-    "next_id": "2810612373138703173",
+    "next_id": "15715246802758614941F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -556,6 +832,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat ; Journal \"A2_6_Incarnate\" >= 30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15715246802758614941F",
+    "prev_id": "15715246802758614941",
+    "next_id": "2810612373138703173",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conque tú eres el @forastera# que afirma cumplir las profecías Nerevarine. Entonces mi consejo es sencillo y gratis. Habla con el ashkahn Kaushad, pues siente una gran curiosidad por ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sonummu Zabamat ; Journal \"A2_6_Incarnate\" >= 30;"
@@ -564,8 +898,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2810612373138703173",
-    "prev_id": "15715246802758614941",
-    "next_id": "",
+    "prev_id": "15715246802758614941F",
+    "next_id": "2810612373138703173F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -581,7 +915,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Para ti, forastero, mi consejo es gratis, porque para ti no vale nada. Pero algún día, quizá, tendrás un problema que no puedas resolver. Entonces tal vez me lo traigas, y tal vez te ayude... por un precio.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sonummu Zabamat"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2810612373138703173F",
+    "prev_id": "2810612373138703173",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sonummu zabamat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para ti, @forastera#, mi consejo es gratis, porque para ti no vale nada. Pero algún día, quizá, tendrás un problema que no puedas resolver. Entonces tal vez me lo traigas, y tal vez te ayude... por un precio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Sonummu Zabamat"
   }
 ]

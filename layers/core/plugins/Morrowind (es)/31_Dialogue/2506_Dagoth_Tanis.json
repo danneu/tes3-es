@@ -82,7 +82,7 @@
     "flags": "",
     "id": "10084316391314629090",
     "prev_id": "281154378687221331",
-    "next_id": "2937221880291901628",
+    "next_id": "10084316391314629090F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -120,6 +120,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem Expensive_Ring_01_HRDT 1\r\nPlayer->AddItem \"Ancestor's Ring\" 1\r\nJournal HR_DagothTanis 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10084316391314629090F",
+    "prev_id": "10084316391314629090",
+    "next_id": "2937221880291901628",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Es una lástima que Irer Nervion muriera, pero Dagoth Tanis está muerto y has devuelto su anillo del antepasado. ¿Tienes un anillo del antepasado propio? Aunque eres @forastera#, te daré uno de los anillos de antepasado de mi familia. Que Almalexia se apiade de ti y de tus antepasados.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "Expensive_Ring_01_HRDT",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->RemoveItem Expensive_Ring_01_HRDT 1\r\nPlayer->AddItem \"Ancestor's Ring\" 1\r\nJournal HR_DagothTanis 100\r\nModPCFacRep 10 \"Redoran\"\r\nModDisposition 20"
@@ -128,7 +197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2937221880291901628",
-    "prev_id": "10084316391314629090",
+    "prev_id": "10084316391314629090F",
     "next_id": "15502229270685413",
     "data": {
       "dialogue_type": "Topic",

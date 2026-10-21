@@ -510,7 +510,7 @@
     "flags": "",
     "id": "15793321511392031575",
     "prev_id": "1924912360984825125",
-    "next_id": "11458100501302119369",
+    "next_id": "15793321511392031575F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -537,6 +537,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15793321511392031575F",
+    "prev_id": "15793321511392031575",
+    "next_id": "11458100501302119369",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tussurradad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Más huevo de kwama? No, @forastera#. Eres demasiado generoso. Quédatelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "food_kwama_egg_02",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -545,8 +603,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11458100501302119369",
-    "prev_id": "15793321511392031575",
-    "next_id": "2639522091120511816",
+    "prev_id": "15793321511392031575F",
+    "next_id": "11458100501302119369F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -573,6 +631,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11458100501302119369F",
+    "prev_id": "11458100501302119369",
+    "next_id": "2639522091120511816",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tussurradad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Más huevo de kwama? No, @forastera#. Eres demasiado generoso. Quédatelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "food_kwama_egg_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -581,8 +697,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2639522091120511816",
-    "prev_id": "11458100501302119369",
-    "next_id": "28885171882598725831",
+    "prev_id": "11458100501302119369F",
+    "next_id": "2639522091120511816F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -609,6 +725,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2639522091120511816F",
+    "prev_id": "2639522091120511816",
+    "next_id": "28885171882598725831",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shabinbael",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bueno, gracias, @forastera#, muy amable de tu parte, pero da la casualidad de que ahora tengo bastante raíz de trama. Gracias por pensar en mí, pero guarda este regalo para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -617,8 +791,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28885171882598725831",
-    "prev_id": "2639522091120511816",
-    "next_id": "17122012663703605",
+    "prev_id": "2639522091120511816F",
+    "next_id": "28885171882598725831F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -645,6 +819,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28885171882598725831F",
+    "prev_id": "28885171882598725831",
+    "next_id": "17122012663703605",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shallath-piremus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bueno, gracias, @forastera#, muy amable de tu parte, pero da la casualidad de que ahora tengo bastante raíz de trama. Gracias por pensar en mí, pero guarda este regalo para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -653,8 +885,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17122012663703605",
-    "prev_id": "28885171882598725831",
-    "next_id": "3092026972262374647",
+    "prev_id": "28885171882598725831F",
+    "next_id": "17122012663703605F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -681,6 +913,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17122012663703605F",
+    "prev_id": "17122012663703605",
+    "next_id": "3092026972262374647",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bueno, gracias, @forastera#, muy amable de tu parte, pero da la casualidad de que ahora tengo bastante raíz de trama. Gracias por pensar en mí, pero guarda este regalo para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -689,7 +979,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3092026972262374647",
-    "prev_id": "17122012663703605",
+    "prev_id": "17122012663703605F",
     "next_id": "5408165372742427301",
     "data": {
       "dialogue_type": "Topic",
@@ -762,7 +1052,7 @@
     "flags": "",
     "id": "107449173200277222",
     "prev_id": "5408165372742427301",
-    "next_id": "161644993293582724",
+    "next_id": "107449173200277222F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -789,6 +1079,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107449173200277222F",
+    "prev_id": "107449173200277222",
+    "next_id": "161644993293582724",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shallath-piremus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bueno, @forastera#, no eres orgulloso. Pero eres cortés, y en un @forastera# eso no es de despreciar. Está bien. Acepto tu regalo. Y gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
@@ -797,8 +1145,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "161644993293582724",
-    "prev_id": "107449173200277222",
-    "next_id": "242302142031414354",
+    "prev_id": "107449173200277222F",
+    "next_id": "161644993293582724F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -825,6 +1173,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161644993293582724F",
+    "prev_id": "161644993293582724",
+    "next_id": "242302142031414354",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shabinbael",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bueno, @forastera#, no eres orgulloso. Pero eres cortés, y en un @forastera# eso no es de despreciar. Está bien. Acepto tu regalo. Y gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
@@ -833,8 +1239,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "242302142031414354",
-    "prev_id": "161644993293582724",
-    "next_id": "4572154092732332664",
+    "prev_id": "161644993293582724F",
+    "next_id": "242302142031414354F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -861,6 +1267,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "242302142031414354F",
+    "prev_id": "242302142031414354",
+    "next_id": "4572154092732332664",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un obsequio de raíz de trama? Bueno, @forastera#, no eres orgulloso. Pero eres cortés, y en un @forastera# eso no es de despreciar. Está bien. Acepto tu regalo. Y gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ingred_trama_root_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->removeitem ingred_trama_root_01 1\r\nadditem ingred_trama_root_01 1\r\nmodDisposition 10"
@@ -869,8 +1333,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4572154092732332664",
-    "prev_id": "242302142031414354",
-    "next_id": "29210153361932113685",
+    "prev_id": "242302142031414354F",
+    "next_id": "4572154092732332664F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -886,14 +1350,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Quieres ofrecerme un regalo, forastero? Entonces tráeme un huevo de kwama, que tengo hambre.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4572154092732332664F",
+    "prev_id": "4572154092732332664",
+    "next_id": "29210153361932113685",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tussurradad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ofrecerme un regalo, @forastera#? Entonces tráeme un huevo de kwama, que tengo hambre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "29210153361932113685",
-    "prev_id": "4572154092732332664",
+    "prev_id": "4572154092732332664F",
     "next_id": "1254811306722630168",
     "data": {
       "dialogue_type": "Topic",

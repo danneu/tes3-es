@@ -131,7 +131,7 @@
     "flags": "",
     "id": "23576220211423514324",
     "prev_id": "305996678198439929",
-    "next_id": "19139287163203512660",
+    "next_id": "23576220211423514324F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -158,6 +158,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23576220211423514324F",
+    "prev_id": "23576220211423514324",
+    "next_id": "19139287163203512660",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres un consejo, @forastera#? Mantente lejos de la Camonna Tong. No nos agradan los forasteros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -166,7 +224,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19139287163203512660",
-    "prev_id": "23576220211423514324",
+    "prev_id": "23576220211423514324F",
     "next_id": "190453052515814369",
     "data": {
       "dialogue_type": "Topic",
@@ -662,6 +720,75 @@
     "flags": "",
     "id": "39552635230657179",
     "prev_id": "12917733188495939",
+    "next_id": "39552635230657179F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un aventurero independiente, ¿verdad? Si buscas un desafío, prueba en Esutanamus, un santuario daédrico situado en una isla mar adentro hacia el sureste, o en Nchuleft, una ruina dwemer al sureste, donde se unen las llanuras y las laderas de la Montaña Roja. Ambas son ruinas grandes y fáciles de encontrar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ; ; random100 <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "39552635230657179F",
+    "prev_id": "39552635230657179",
     "next_id": "22741266951436712057",
     "data": {
       "dialogue_type": "Topic",
@@ -711,6 +838,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vos ; ; random100 <= 50;"
@@ -719,7 +857,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22741266951436712057",
-    "prev_id": "39552635230657179",
+    "prev_id": "39552635230657179F",
+    "next_id": "22741266951436712057F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un aventurero independiente, ¿verdad? En las Grazelands, al sur y al oeste, hay muchas tumbas, ruinas y guaridas. Mantén los ojos bien abiertos: a menudo se reconoce la entrada por un grupo de rocas o árboles.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22741266951436712057F",
+    "prev_id": "22741266951436712057",
     "next_id": "677944423046923989",
     "data": {
       "dialogue_type": "Topic",
@@ -769,6 +976,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vos ;"
@@ -777,7 +995,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "677944423046923989",
-    "prev_id": "22741266951436712057",
+    "prev_id": "22741266951436712057F",
     "next_id": "30696374967517577",
     "data": {
       "dialogue_type": "Topic",
@@ -836,6 +1054,75 @@
     "flags": "",
     "id": "30696374967517577",
     "prev_id": "677944423046923989",
+    "next_id": "30696374967517577F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si eres mercenario o un héroe en busca de aventuras, tienes que visitar al maestro Aryon. Siempre tiene muchos proyectos ambiciosos entre manos. Y TIENES que ver su torre. Es impresionante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30696374967517577F",
+    "prev_id": "30696374967517577",
     "next_id": "2270729783254161801",
     "data": {
       "dialogue_type": "Topic",
@@ -885,6 +1172,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vos ;"
@@ -893,7 +1191,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2270729783254161801",
-    "prev_id": "30696374967517577",
+    "prev_id": "30696374967517577F",
     "next_id": "1921131430108332615",
     "data": {
       "dialogue_type": "Topic",
@@ -1206,7 +1504,7 @@
     "flags": "",
     "id": "31005160372891213503",
     "prev_id": "1488635072214910475",
-    "next_id": "1304524464103348091",
+    "next_id": "31005160372891213503F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1222,15 +1520,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No te metas en asuntos que no te incumben, forastero. Esto es entre Therana y yo. No quiero ayuda. Tampoco toleraré intromisiones.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default; random100 <= 33;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31005160372891213503F",
+    "prev_id": "31005160372891213503",
+    "next_id": "1304524464103348091",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trerayna dalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te metas en asuntos que no te incumben, @forastera#. Esto es entre Therana y yo. No quiero ayuda. Tampoco toleraré intromisiones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";default; random100 <= 33;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1304524464103348091",
-    "prev_id": "31005160372891213503",
-    "next_id": "4709312971804825108",
+    "prev_id": "31005160372891213503F",
+    "next_id": "1304524464103348091F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1246,15 +1592,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Mantente al margen, forastero. Trerayna Dalen es nuestra maestra y este es un asunto de los altos Telvanni.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default; random100 <= 33;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1304524464103348091F",
+    "prev_id": "1304524464103348091",
+    "next_id": "4709312971804825108",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "estinan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mantente al margen, @forastera#. Trerayna Dalen es nuestra maestra y este es un asunto de los altos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";default; random100 <= 33;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "4709312971804825108",
-    "prev_id": "1304524464103348091",
-    "next_id": "3179556482263026859",
+    "prev_id": "1304524464103348091F",
+    "next_id": "4709312971804825108F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1270,14 +1664,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Aquí no tienes nada que hacer, forastero. Trerayna Dalen es nuestra maestra y este es un asunto de los altos Telvanni.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default; random100 <= 33;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4709312971804825108F",
+    "prev_id": "4709312971804825108",
+    "next_id": "3179556482263026859",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endring",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí no tienes nada que hacer, @forastera#. Trerayna Dalen es nuestra maestra y este es un asunto de los altos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";default; random100 <= 33;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "3179556482263026859",
-    "prev_id": "4709312971804825108",
+    "prev_id": "4709312971804825108F",
     "next_id": "12476278541650717800",
     "data": {
       "dialogue_type": "Topic",
@@ -1302,7 +1744,7 @@
     "flags": "",
     "id": "12476278541650717800",
     "prev_id": "3179556482263026859",
-    "next_id": "221402483795166021",
+    "next_id": "12476278541650717800F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1318,14 +1760,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Regresa por donde viniste, forastero. Trerayna Dalen es nuestra maestra y este es un asunto de los altos Telvanni.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default; random100 <= 33;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12476278541650717800F",
+    "prev_id": "12476278541650717800",
+    "next_id": "221402483795166021",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "foronir",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Regresa por donde viniste, @forastera#. Trerayna Dalen es nuestra maestra y este es un asunto de los altos Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";default; random100 <= 33;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "221402483795166021",
-    "prev_id": "12476278541650717800",
+    "prev_id": "12476278541650717800F",
     "next_id": "26162168161972518968",
     "data": {
       "dialogue_type": "Topic",
@@ -1350,6 +1840,75 @@
     "flags": "",
     "id": "26162168161972518968",
     "prev_id": "221402483795166021",
+    "next_id": "26162168161972518968F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En principio, no se asignan a los miembros labores que superen su rango o capacidad. En la práctica, a veces hay errores. No tienes por qué fracasar y morir por culpa de esos errores. Usa el buen juicio. Ten paciencia. Toma la iniciativa. Entrena. Equípate. Estudia con más cuidado a tu objetivo y la situación. Luego, cuando estés preparado, retoma la tarea y llévala a buen término.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26162168161972518968F",
+    "prev_id": "26162168161972518968",
     "next_id": "13640318562211919306",
     "data": {
       "dialogue_type": "Topic",
@@ -1399,6 +1958,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1407,7 +1977,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13640318562211919306",
-    "prev_id": "26162168161972518968",
+    "prev_id": "26162168161972518968F",
     "next_id": "11947179366161203",
     "data": {
       "dialogue_type": "Topic",
@@ -1466,6 +2036,75 @@
     "flags": "",
     "id": "11947179366161203",
     "prev_id": "13640318562211919306",
+    "next_id": "11947179366161203F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Que tu señor te asigne una tarea no quiere decir que estés listo para cumplirla. Tu señor no sabe bien qué eres capaz de afrontar. Y a la mayoría de los señores Telvanni ni siquiera les importa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11947179366161203F",
+    "prev_id": "11947179366161203",
     "next_id": "96322164076299436",
     "data": {
       "dialogue_type": "Topic",
@@ -1515,6 +2154,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1523,7 +2173,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "96322164076299436",
-    "prev_id": "11947179366161203",
+    "prev_id": "11947179366161203F",
+    "next_id": "96322164076299436F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si aceptas una tarea de un superior, te comprometes por honor a cumplirla. Pero, salvo que haya un plazo o esté en juego tu honor, NO debes morir en el intento. Usa el sentido común. Si ves que aún no estás preparado para afrontar un desafío, ten paciencia, entrena, equípate y retoma la tarea más adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "96322164076299436F",
+    "prev_id": "96322164076299436",
     "next_id": "396613601281755130",
     "data": {
       "dialogue_type": "Topic",
@@ -1573,6 +2292,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1581,7 +2311,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "396613601281755130",
-    "prev_id": "96322164076299436",
+    "prev_id": "96322164076299436F",
+    "next_id": "396613601281755130F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Que tu superior te asigne una tarea no quiere decir que estés listo para cumplirla. Tu superior no sabe bien qué eres capaz de afrontar. Y a algunos superiores ni siquiera les importa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "396613601281755130F",
+    "prev_id": "396613601281755130",
     "next_id": "259942865635092117",
     "data": {
       "dialogue_type": "Topic",
@@ -1631,6 +2430,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1639,7 +2449,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "259942865635092117",
-    "prev_id": "396613601281755130",
+    "prev_id": "396613601281755130F",
     "next_id": "28177259642621728771",
     "data": {
       "dialogue_type": "Topic",
@@ -2823,6 +3633,64 @@
     "flags": "",
     "id": "3016264761971728343",
     "prev_id": "31479101062352930554",
+    "next_id": "3016264761971728343F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Mages Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No temas invertir en una armadura. Aunque seas un hechicero prudente y evites el combate cercano, las cosas pueden salir mal; una armadura puede salvarte el pellejo cuando menos te lo esperes.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3016264761971728343F",
+    "prev_id": "3016264761971728343",
     "next_id": "707819516231810696",
     "data": {
       "dialogue_type": "Topic",
@@ -2861,6 +3729,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2869,7 +3748,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "707819516231810696",
-    "prev_id": "3016264761971728343",
+    "prev_id": "3016264761971728343F",
     "next_id": "91510361932627599",
     "data": {
       "dialogue_type": "Topic",
@@ -3400,6 +4279,75 @@
     "flags": "",
     "id": "3075413332454929067",
     "prev_id": "276881608633172795",
+    "next_id": "3075413332454929067F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El peregrinaje al Santuario de Molag Bal no es apto para viajeros ocasionales. Su interior está maldito y lleno de peligros, y el Templo no ha logrado librarlo de las brujas y los brujos que adoran a los daedra. Contempla las ruinas desde fuera, pero no entres a menos que seas fuerte y estés bien preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Suran; random100 <= 33;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3075413332454929067F",
+    "prev_id": "3075413332454929067",
     "next_id": "2117237921323220278",
     "data": {
       "dialogue_type": "Topic",
@@ -3449,6 +4397,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Suran; random100 <= 33;"
@@ -3457,7 +4416,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2117237921323220278",
-    "prev_id": "3075413332454929067",
+    "prev_id": "3075413332454929067F",
     "next_id": "508824254249168437",
     "data": {
       "dialogue_type": "Topic",
@@ -3817,7 +4776,7 @@
     "flags": "",
     "id": "2933164702792021458",
     "prev_id": "84312379587652772",
-    "next_id": "3054442211812013686",
+    "next_id": "2933164702792021458F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -3877,6 +4836,97 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen; random100 <= 20;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2933164702792021458F",
+    "prev_id": "2933164702792021458",
+    "next_id": "3054442211812013686",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Acabas de llegar a Morrowind, eh? Bueno, los nativos no son muy cordiales. Aún guardan rencor al Imperio y desprecian a las demás razas. Tampoco les agradan mucho los dunmer forasteros. Si no eres un dunmer nacido aquí, eres @forastera#, como todos nosotros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotRace",
+        "function": "NotRace",
+        "comparison": "Equal",
+        "id": "Dark Elf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Seyda Neen; random100 <= 20;"
@@ -3885,7 +4935,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3054442211812013686",
-    "prev_id": "2933164702792021458",
+    "prev_id": "2933164702792021458F",
     "next_id": "16218272792095952",
     "data": {
       "dialogue_type": "Topic",
@@ -4187,6 +5237,75 @@
     "flags": "",
     "id": "234287841168030031",
     "prev_id": "3255310583163914497",
+    "next_id": "234287841168030031F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "NO te adentres en tierras salvajes hasta que estés preparado. Yo lo hice, me quitaron todo lo que llevaba y tuve suerte de salir con vida. En los pueblos de esta zona del suroeste abundan el trabajo y las buenas oportunidades. ¿La Montaña Roja? Ni hablar. ¿El este, con los Telvanni? Todavía no. ¿El norte, en Sheogorad? Mejor tira tus cosas al agua y córtate el cuello: será mucho más rápido y menos doloroso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen; random100 <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234287841168030031F",
+    "prev_id": "234287841168030031",
     "next_id": "856214413164273087",
     "data": {
       "dialogue_type": "Topic",
@@ -4236,6 +5355,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Seyda Neen; random100 <= 50;"
@@ -4244,7 +5374,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "856214413164273087",
-    "prev_id": "234287841168030031",
+    "prev_id": "234287841168030031F",
     "next_id": "272151181915281170",
     "data": {
       "dialogue_type": "Topic",
@@ -4535,7 +5665,7 @@
     "flags": "",
     "id": "290424981117230807",
     "prev_id": "23461272711692331735",
-    "next_id": "2136124912127065261",
+    "next_id": "290424981117230807F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4584,6 +5714,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen; PCLevel <2;  random100 <= 90;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "290424981117230807F",
+    "prev_id": "290424981117230807",
+    "next_id": "2136124912127065261",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Uf! Estás más verde que la verdeamarga, @forastera#. Ya podrías traer un cartel colgado: \"Recién llegado al pueblo\". Un consejo. Cómprate un poco de simpatía. Suelta unos cuantos draques y ganarás un amiga. La gente se suelta si repartes un poco del oro del emperador.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Seyda Neen; PCLevel <2;  random100 <= 90;"
@@ -4592,8 +5802,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2136124912127065261",
-    "prev_id": "290424981117230807",
-    "next_id": "8301187191161611327",
+    "prev_id": "290424981117230807F",
+    "next_id": "2136124912127065261F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4642,6 +5852,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Seyda Neen;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2136124912127065261F",
+    "prev_id": "2136124912127065261",
+    "next_id": "8301187191161611327",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Tu primera visita a Morrowind, @forastera#? Entonces aprende la ley y las costumbres del lugar. Consigue un ejemplar de \"Ley y costumbres en Morrowind\". Aquí la esclavitud es legal. El asesinato vil es ilegal, pero si el otro golpea primero, quedas libre de culpa. Un ataque verbal es ilegal, igual que un ataque físico sin provocación. La gente es susceptible con el honor personal. Cuida la lengua o te retarán a duelo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Seyda Neen;"
@@ -4650,7 +5940,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8301187191161611327",
-    "prev_id": "2136124912127065261",
+    "prev_id": "2136124912127065261F",
     "next_id": "3134129964876314433",
     "data": {
       "dialogue_type": "Topic",
@@ -4709,7 +5999,7 @@
     "flags": "",
     "id": "3134129964876314433",
     "prev_id": "8301187191161611327",
-    "next_id": "2741066531984117339",
+    "next_id": "3134129964876314433F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4758,6 +6048,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sadrith Mora; Telvanni"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3134129964876314433F",
+    "prev_id": "3134129964876314433",
+    "next_id": "2741066531984117339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Aunque no lo parezca, por la zona hay unas cuantas tumbas viejas y abandonadas. Creía que aquí nunca se había asentado nadie, pero por lo visto, mucho antes de que el Imperio abriera Vvardenfell a los colonos, alguien dejó descansando aquí a un montón de antepasados. Casi ninguno de nosotros logra vencer el reparo supersticioso a hurgar en una tumba ancestral. Pero tú eres @forastera#. A ti no debería molestarte, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sadrith Mora; Telvanni"
@@ -4766,7 +6136,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2741066531984117339",
-    "prev_id": "3134129964876314433",
+    "prev_id": "3134129964876314433F",
     "next_id": "2581624354151364066",
     "data": {
       "dialogue_type": "Topic",
@@ -5228,6 +6598,75 @@
     "flags": "",
     "id": "2441142542640818872",
     "prev_id": "2184728842546019675",
+    "next_id": "2441142542640818872F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos tenido muchos problemas con monstruos de plaga que se escapan por el Vallado Espiritual y atacan el poblado y los asentamientos de los alrededores. El Templo y la Casa Redoran han pedido voluntarios que ayuden a proteger Maar Gan de los ataques. Habla con los sacerdotes del santuario si estás dispuesto a echar una mano. Y habla también con los voluntarios que se alojan en la Taberna de Andus.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Maar Gan; random100 <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2441142542640818872F",
+    "prev_id": "2441142542640818872",
     "next_id": "29808239682462111553",
     "data": {
       "dialogue_type": "Topic",
@@ -5277,6 +6716,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Maar Gan; random100 <= 50;"
@@ -5285,7 +6735,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29808239682462111553",
-    "prev_id": "2441142542640818872",
+    "prev_id": "2441142542640818872F",
     "next_id": "66814576200015326",
     "data": {
       "dialogue_type": "Topic",
@@ -5460,6 +6910,75 @@
     "flags": "",
     "id": "201882961974801680",
     "prev_id": "31770240923247032717",
+    "next_id": "201882961974801680F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si andas buscando problemas y no eres muy supersticioso, por aquí hay varias tumbas antiguas abandonadas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hla Oad; random100 <= 15;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "201882961974801680F",
+    "prev_id": "201882961974801680",
     "next_id": "2238228158287022473",
     "data": {
       "dialogue_type": "Topic",
@@ -5509,6 +7028,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Hla Oad; random100 <= 15;"
@@ -5517,7 +7047,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2238228158287022473",
-    "prev_id": "201882961974801680",
+    "prev_id": "201882961974801680F",
     "next_id": "119802667289912807",
     "data": {
       "dialogue_type": "Topic",
@@ -6399,6 +7929,75 @@
     "flags": "",
     "id": "20392225971245920880",
     "prev_id": "3528677187410269",
+    "next_id": "20392225971245920880F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Dagon Fel",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí en Sheogorad hay ruinas de sobra. Si eres un aventurero que busca botín, o problemas, quizá valga la pena explorar la isla. Mzuleft es la gran ruina dwemer que todos conocen. Pero en la isla hay otros lugares, menos famosos y menos visitados, que podrían ser más interesantes. Y más seguros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagon Fel;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20392225971245920880F",
+    "prev_id": "20392225971245920880",
     "next_id": "2475845702385631107",
     "data": {
       "dialogue_type": "Topic",
@@ -6448,6 +8047,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagon Fel;"
@@ -6456,7 +8066,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2475845702385631107",
-    "prev_id": "20392225971245920880",
+    "prev_id": "20392225971245920880F",
     "next_id": "24122284242624317152",
     "data": {
       "dialogue_type": "Topic",
@@ -6689,7 +8299,7 @@
     "flags": "",
     "id": "686310959678021230",
     "prev_id": "20611295471551616711",
-    "next_id": "2775122294307029747",
+    "next_id": "686310959678021230F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -6749,6 +8359,97 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ald'ruhn; Thieves Guild; Samefaction = 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "686310959678021230F",
+    "prev_id": "686310959678021230",
+    "next_id": "2775122294307029747",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hazte un favor, amiga. Únete al Gremio. Mira, quizá te juzgué mal, no te ofendas. Pero llevo rato observándote, y por tu aspecto y tu modo de moverte, pareces del Oficio. El Gremio puede ayudarte. Y, francamente, al Gremio le vendría bien tu ayuda. Quizá ya lo sepas, quizá no... El Gremio y la Camonna Tong están en una Guerra de Gremios por el control de Vvardenfell. La Camonna Tong es el antiguo sindicato dunmer. Odian a los forasteros, y siempre los odiarán. Si ganan, aquí no habrá lugar para ti, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ald'ruhn; Thieves Guild; Samefaction = 0"
@@ -6757,7 +8458,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2775122294307029747",
-    "prev_id": "686310959678021230",
+    "prev_id": "686310959678021230F",
     "next_id": "572829185274464241",
     "data": {
       "dialogue_type": "Topic",
@@ -7454,6 +9155,75 @@
     "flags": "",
     "id": "84372506210727392",
     "prev_id": "338298952125091",
+    "next_id": "84372506210727392F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Thief",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé listo. Únete al Gremio. Honor entre ladrones, ¿no? Eres nuevo aquí, no conoces el terreno, te metes en un lío pequeño; en uno grande, más bien. Ya aprenderás, y rápido, supongo. Pero en cuanto pongan precio a tu cabeza, la cosa se pone más difícil. El Gremio te lleva por buen camino, hacia lo dulce y lejos de lo amargo. Y es un gremio como cualquier otro: descuentos en entrenamiento, en servicios y en todo. Hazte un favor. Empieza por lo fácil, con amigos. Ya después, si quieres ir por tu cuenta, adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";thieves; random 100 >= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "84372506210727392F",
+    "prev_id": "84372506210727392",
     "next_id": "314758905907924166",
     "data": {
       "dialogue_type": "Topic",
@@ -7503,6 +9273,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";thieves; random 100 >= 90"
@@ -7511,7 +9292,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "314758905907924166",
-    "prev_id": "84372506210727392",
+    "prev_id": "84372506210727392F",
+    "next_id": "314758905907924166F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Monk",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé listo. Únete al Gremio. Honor entre ladrones, ¿no? Eres nuevo aquí, no conoces el terreno, te metes en un lío pequeño; en uno grande, más bien. Ya aprenderás, y rápido, supongo. Pero en cuanto pongan precio a tu cabeza, la cosa se pone más difícil. El Gremio te lleva por buen camino, hacia lo dulce y lejos de lo amargo. Y es un gremio como cualquier otro: descuentos en entrenamiento, en servicios y en todo. Hazte un favor. Empieza por lo fácil, con amigos. Ya después, si quieres ir por tu cuenta, adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";thieves; random 100 >= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "314758905907924166F",
+    "prev_id": "314758905907924166",
     "next_id": "25211281192704618231",
     "data": {
       "dialogue_type": "Topic",
@@ -7561,6 +9411,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";thieves; random 100 >= 90"
@@ -7569,7 +9430,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25211281192704618231",
-    "prev_id": "314758905907924166",
+    "prev_id": "314758905907924166F",
+    "next_id": "25211281192704618231F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pilgrim",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé listo. Únete al Gremio. Honor entre ladrones, ¿no? Eres nuevo aquí, no conoces el terreno, te metes en un lío pequeño; en uno grande, más bien. Ya aprenderás, y rápido, supongo. Pero en cuanto pongan precio a tu cabeza, la cosa se pone más difícil. El Gremio te lleva por buen camino, hacia lo dulce y lejos de lo amargo. Y es un gremio como cualquier otro: descuentos en entrenamiento, en servicios y en todo. Hazte un favor. Empieza por lo fácil, con amigos. Ya después, si quieres ir por tu cuenta, adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";thieves; random 100 >= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25211281192704618231F",
+    "prev_id": "25211281192704618231",
     "next_id": "121251574853022655",
     "data": {
       "dialogue_type": "Topic",
@@ -7619,6 +9549,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";thieves; random 100 >= 90"
@@ -7627,7 +9568,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "121251574853022655",
-    "prev_id": "25211281192704618231",
+    "prev_id": "25211281192704618231F",
+    "next_id": "121251574853022655F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Bard",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé listo. Únete al Gremio. Honor entre ladrones, ¿no? Eres nuevo aquí, no conoces el terreno, te metes en un lío pequeño; en uno grande, más bien. Ya aprenderás, y rápido, supongo. Pero en cuanto pongan precio a tu cabeza, la cosa se pone más difícil. El Gremio te lleva por buen camino, hacia lo dulce y lejos de lo amargo. Y es un gremio como cualquier otro: descuentos en entrenamiento, en servicios y en todo. Hazte un favor. Empieza por lo fácil, con amigos. Ya después, si quieres ir por tu cuenta, adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";thieves; random 100 >= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "121251574853022655F",
+    "prev_id": "121251574853022655",
     "next_id": "1578412810324268594",
     "data": {
       "dialogue_type": "Topic",
@@ -7677,6 +9687,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";thieves; random 100 >= 90"
@@ -7685,7 +9706,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1578412810324268594",
-    "prev_id": "121251574853022655",
+    "prev_id": "121251574853022655F",
+    "next_id": "1578412810324268594F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Assassin",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé listo. Únete al Gremio. Honor entre ladrones, ¿no? Eres nuevo aquí, no conoces el terreno, te metes en un lío pequeño; en uno grande, más bien. Ya aprenderás, y rápido, supongo. Pero en cuanto pongan precio a tu cabeza, la cosa se pone más difícil. El Gremio te lleva por buen camino, hacia lo dulce y lejos de lo amargo. Y es un gremio como cualquier otro: descuentos en entrenamiento, en servicios y en todo. Hazte un favor. Empieza por lo fácil, con amigos. Ya después, si quieres ir por tu cuenta, adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";thieves; random 100 >= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1578412810324268594F",
+    "prev_id": "1578412810324268594",
     "next_id": "32672164182856330047",
     "data": {
       "dialogue_type": "Topic",
@@ -7735,6 +9825,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";thieves; random 100 >= 90"
@@ -7743,7 +9844,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32672164182856330047",
-    "prev_id": "1578412810324268594",
+    "prev_id": "1578412810324268594F",
+    "next_id": "32672164182856330047F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Agent",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé listo. Únete al Gremio. Honor entre ladrones, ¿no? Eres nuevo aquí, no conoces el terreno, te metes en un lío pequeño; en uno grande, más bien. Ya aprenderás, y rápido, supongo. Pero en cuanto pongan precio a tu cabeza, la cosa se pone más difícil. El Gremio te lleva por buen camino, hacia lo dulce y lejos de lo amargo. Y es un gremio como cualquier otro: descuentos en entrenamiento, en servicios y en todo. Hazte un favor. Empieza por lo fácil, con amigos. Ya después, si quieres ir por tu cuenta, adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";thieves; random 100 >= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32672164182856330047F",
+    "prev_id": "32672164182856330047",
     "next_id": "577346852195211225",
     "data": {
       "dialogue_type": "Topic",
@@ -7793,6 +9963,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";thieves; random 100 >= 90"
@@ -7801,7 +9982,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "577346852195211225",
-    "prev_id": "32672164182856330047",
+    "prev_id": "32672164182856330047F",
+    "next_id": "577346852195211225F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Acrobat",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé listo. Únete al Gremio. Honor entre ladrones, ¿no? Eres nuevo aquí, no conoces el terreno, te metes en un lío pequeño; en uno grande, más bien. Ya aprenderás, y rápido, supongo. Pero en cuanto pongan precio a tu cabeza, la cosa se pone más difícil. El Gremio te lleva por buen camino, hacia lo dulce y lejos de lo amargo. Y es un gremio como cualquier otro: descuentos en entrenamiento, en servicios y en todo. Hazte un favor. Empieza por lo fácil, con amigos. Ya después, si quieres ir por tu cuenta, adelante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";thieves; random 100 >= 90"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "577346852195211225F",
+    "prev_id": "577346852195211225",
     "next_id": "994624855506220023",
     "data": {
       "dialogue_type": "Topic",
@@ -7851,6 +10101,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";thieves; random 100 >= 90"
@@ -7859,7 +10120,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "994624855506220023",
-    "prev_id": "577346852195211225",
+    "prev_id": "577346852195211225F",
     "next_id": "686015162159114703",
     "data": {
       "dialogue_type": "Topic",
@@ -11922,6 +14183,75 @@
     "flags": "",
     "id": "1286270722158312355",
     "prev_id": "24444236803198721473",
+    "next_id": "1286270722158312355F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pilgrim",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Artisa Arelas es una peregrina muy viajada y con muchos conocimientos. Trabaja en las Oficinas del Canónigo, en el Templo. Si eres educado y respetuoso, te responderá todas las preguntas que tengas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "artisa arelas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1286270722158312355F",
+    "prev_id": "1286270722158312355",
     "next_id": "224229371152019255",
     "data": {
       "dialogue_type": "Topic",
@@ -11971,6 +14301,17 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -11979,7 +14320,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "224229371152019255",
-    "prev_id": "1286270722158312355",
+    "prev_id": "1286270722158312355F",
     "next_id": "15463314551947429299",
     "data": {
       "dialogue_type": "Topic",
@@ -12781,6 +15122,64 @@
     "flags": "",
     "id": "15933216522200427592",
     "prev_id": "1584133641041224652",
+    "next_id": "15933216522200427592F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres mejorar una habilidad en la que eres pésimo, vale la pena pagar un poco de entrenamiento, aunque sea para arrancar. Claro que puedes aprender por tu cuenta, pero es lento y frustrante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";bottom; default"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15933216522200427592F",
+    "prev_id": "15933216522200427592",
     "next_id": "3219120251791225772",
     "data": {
       "dialogue_type": "Topic",
@@ -12819,6 +15218,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";bottom; default"
@@ -12827,7 +15237,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3219120251791225772",
-    "prev_id": "15933216522200427592",
+    "prev_id": "15933216522200427592F",
     "next_id": "1650105461312428566",
     "data": {
       "dialogue_type": "Topic",
@@ -12897,7 +15307,7 @@
     "flags": "",
     "id": "1650105461312428566",
     "prev_id": "3219120251791225772",
-    "next_id": "30065136011644315896",
+    "next_id": "1650105461312428566F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -12935,6 +15345,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";bottom; default"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1650105461312428566F",
+    "prev_id": "1650105461312428566",
+    "next_id": "30065136011644315896",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No pelees cuando estés cansada. No intentes conjurar hechizos cuando estés cansada. Fallarás mucho más seguido cuando estés cansada. Por eso los veteranos siempre llevan un par de pociones de restaurar fatiga para una emergencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";bottom; default"
@@ -12943,7 +15422,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30065136011644315896",
-    "prev_id": "1650105461312428566",
+    "prev_id": "1650105461312428566F",
     "next_id": "13756105811994122503",
     "data": {
       "dialogue_type": "Topic",
@@ -13013,7 +15492,7 @@
     "flags": "",
     "id": "13756105811994122503",
     "prev_id": "30065136011644315896",
-    "next_id": "17545243371364211941",
+    "next_id": "13756105811994122503F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -13051,6 +15530,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";bottom; default"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13756105811994122503F",
+    "prev_id": "13756105811994122503",
+    "next_id": "17545243371364211941",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si te metes en problemas cuando estás cansada, deja de ser tan imprudente. Mantente alerta. Si vas a entrar en territorio desconocido y crees que puede ser hostil, baja el ritmo y ve caminando, mira alrededor, recobra el aliento y prepárate para los problemas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";bottom; default"
@@ -13059,7 +15607,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17545243371364211941",
-    "prev_id": "13756105811994122503",
+    "prev_id": "13756105811994122503F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

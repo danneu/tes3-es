@@ -262,7 +262,7 @@
     "flags": "",
     "id": "219581527119828243",
     "prev_id": "182182870626229908",
-    "next_id": "77374915955711940",
+    "next_id": "219581527119828243F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -278,14 +278,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Los depósitos de ébano en bruto de aquí son los más ricos del mundo. Y son nuestros. No toques el ébano, forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "219581527119828243F",
+    "prev_id": "219581527119828243",
+    "next_id": "77374915955711940",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Yanemus",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los depósitos de ébano en bruto de aquí son los más ricos del mundo. Y son nuestros. No toques el ébano, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "77374915955711940",
-    "prev_id": "219581527119828243",
+    "prev_id": "219581527119828243F",
     "next_id": "21395936813931721",
     "data": {
       "dialogue_type": "Topic",
@@ -1676,6 +1724,64 @@
     "flags": "",
     "id": "316332177611364594",
     "prev_id": "2803529760326468338",
+    "next_id": "316332177611364594F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En Morrowind, seas mercenario profesional, peregrino o viajero, vas a querer algo de armadura. Los escudos y los escudos torre dan una protección básica, pero te limitan a las armas de una mano. Para la armadura corporal, consigue primero una coraza para el pecho, luego grebas para las piernas, casco para la cabeza y botas para los pies. Añade hombreras izquierda y derecha para los brazos y guanteletes o brazales para los antebrazos. Equilibra la protección con el peso; no puedes pelear si el peso de la armadura te agota.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 44
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Fighters Guild; default; Imperial Legion; default;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "316332177611364594F",
+    "prev_id": "316332177611364594",
     "next_id": "18234306622913716764",
     "data": {
       "dialogue_type": "Topic",
@@ -1714,6 +1820,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Fighters Guild; default; Imperial Legion; default;"
@@ -1722,7 +1839,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18234306622913716764",
-    "prev_id": "316332177611364594",
+    "prev_id": "316332177611364594F",
     "next_id": "18411192701745523741",
     "data": {
       "dialogue_type": "Topic",
@@ -2851,6 +2968,64 @@
     "flags": "",
     "id": "103458813007929075",
     "prev_id": "316620366293225399",
+    "next_id": "103458813007929075F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En Morrowind, seas mercenario profesional, peregrino o viajero, vas a querer algo de armadura. Los escudos y los escudos torre dan una protección básica, pero te limitan a las armas de una mano. Para la armadura corporal, consigue primero una coraza para el pecho, luego grebas para las piernas, casco para la cabeza y botas para los pies. Añade hombreras izquierda y derecha para los brazos y guanteletes o brazales para los antebrazos. Equilibra la protección con el peso; no puedes pelear si el peso de la armadura te agota.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 94
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Fighters Guild; default; Imperial Legion; default;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103458813007929075F",
+    "prev_id": "103458813007929075",
     "next_id": "31535186231337132410",
     "data": {
       "dialogue_type": "Topic",
@@ -2889,6 +3064,17 @@
           "type": "Integer",
           "data": 94
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Fighters Guild; default; Imperial Legion; default;"
@@ -2897,7 +3083,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31535186231337132410",
-    "prev_id": "103458813007929075",
+    "prev_id": "103458813007929075F",
     "next_id": "11743269982325728353",
     "data": {
       "dialogue_type": "Topic",
@@ -10072,7 +10258,7 @@
     "flags": "",
     "id": "3010513587107817306",
     "prev_id": "2392418814229156699",
-    "next_id": "2705844682954521120",
+    "next_id": "3010513587107817306F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -10110,6 +10296,75 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3010513587107817306F",
+    "prev_id": "3010513587107817306",
+    "next_id": "2705844682954521120",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por si no lo sabías, las armas y las armaduras pierden eficacia cuando se desgastan. Repáralas tú misma, si tienes la habilidad, o llévaselas a un herrero para que las repare.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -10118,7 +10373,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2705844682954521120",
-    "prev_id": "3010513587107817306",
+    "prev_id": "3010513587107817306F",
     "next_id": "1876222912775829177",
     "data": {
       "dialogue_type": "Topic",
@@ -10143,7 +10398,7 @@
     "flags": "",
     "id": "1876222912775829177",
     "prev_id": "2705844682954521120",
-    "next_id": "",
+    "next_id": "1876222912775829177F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -10169,6 +10424,64 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1876222912775829177F",
+    "prev_id": "1876222912775829177",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las armas y las armaduras desgastadas funcionan mal. Repáralas tú misma, si tienes algo de habilidad, o llévaselas a un herrero para que las repare.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

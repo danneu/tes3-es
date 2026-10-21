@@ -535,7 +535,7 @@
     "flags": "",
     "id": "240694339168917575",
     "prev_id": "412618388328515675",
-    "next_id": "184733276241518624",
+    "next_id": "240694339168917575F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -551,14 +551,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Un pequeño consejo, forastero: vete mientras puedas.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "240694339168917575F",
+    "prev_id": "240694339168917575",
+    "next_id": "184733276241518624",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "irwaen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un pequeño consejo, @forastera#: vete mientras puedas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "184733276241518624",
-    "prev_id": "240694339168917575",
+    "prev_id": "240694339168917575F",
     "next_id": "2660324848206815003",
     "data": {
       "dialogue_type": "Greeting",
@@ -619,7 +667,7 @@
     "flags": "",
     "id": "12367187141688628360",
     "prev_id": "2660324848206815003",
-    "next_id": "5751170581154322364",
+    "next_id": "12367187141688628360F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -635,14 +683,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Quieres un pequeño consejo, forastero?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12367187141688628360F",
+    "prev_id": "12367187141688628360",
+    "next_id": "5751170581154322364",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "cun",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres un pequeño consejo, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "5751170581154322364",
-    "prev_id": "12367187141688628360",
+    "prev_id": "12367187141688628360F",
     "next_id": "2730917146129921276",
     "data": {
       "dialogue_type": "Greeting",
@@ -739,7 +835,7 @@
     "flags": "",
     "id": "2934725773208020344",
     "prev_id": "29300200673009117112",
-    "next_id": "257271491726010965",
+    "next_id": "2934725773208020344F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -755,14 +851,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Tengo un pequeño consejo para ti, forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2934725773208020344F",
+    "prev_id": "2934725773208020344",
+    "next_id": "257271491726010965",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "trerayna dalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tengo un pequeño consejo para ti, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "257271491726010965",
-    "prev_id": "2934725773208020344",
+    "prev_id": "2934725773208020344F",
     "next_id": "1506124848231934131",
     "data": {
       "dialogue_type": "Greeting",
@@ -5232,7 +5376,7 @@
     "flags": "",
     "id": "174264622797529038",
     "prev_id": "390021445518619439",
-    "next_id": "29683304392817919193",
+    "next_id": "174264622797529038F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5259,6 +5403,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "174264622797529038F",
+    "prev_id": "174264622797529038",
+    "next_id": "29683304392817919193",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí termina nuestro viaje, %PCRace. Te agradezco que me hayas traído a este lugar. Ha sido una espina clavada en el costado de la Camonna Tong demasiado tiempo, demasiado. Sigue tu camino, @forastera#, o morirás junto con este guardia rojo. Es la opción que te doy.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_FakeSlave",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5267,7 +5469,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29683304392817919193",
-    "prev_id": "174264622797529038",
+    "prev_id": "174264622797529038F",
     "next_id": "2222958881487514257",
     "data": {
       "dialogue_type": "Greeting",
@@ -6646,7 +6848,7 @@
     "flags": "",
     "id": "11991227312267724885",
     "prev_id": "10226130343113922755",
-    "next_id": "1592024070112572945",
+    "next_id": "11991227312267724885F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -6673,6 +6875,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ordinator_High_Fane; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11991227312267724885F",
+    "prev_id": "11991227312267724885",
+    "next_id": "1592024070112572945",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ordinator_high fane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conocemos tu plan, @forastera#...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ordinator_High_Fane; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50"
@@ -6681,7 +6941,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1592024070112572945",
-    "prev_id": "11991227312267724885",
+    "prev_id": "11991227312267724885F",
     "next_id": "365312161262776913",
     "data": {
       "dialogue_type": "Greeting",
@@ -11545,7 +11805,7 @@
     "flags": "",
     "id": "677243903027217529",
     "prev_id": "2142517917119083534",
-    "next_id": "25981793133192201",
+    "next_id": "677243903027217529F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -11572,6 +11832,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; unique IDs"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "677243903027217529F",
+    "prev_id": "677243903027217529",
+    "next_id": "25981793133192201",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bethes sarothril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y quién eres tú, @forastera#? ¿Qué haces aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; unique IDs"
@@ -11580,8 +11898,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25981793133192201",
-    "prev_id": "677243903027217529",
-    "next_id": "812125951736414995",
+    "prev_id": "677243903027217529F",
+    "next_id": "25981793133192201F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -11608,6 +11926,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; unique IDs"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25981793133192201F",
+    "prev_id": "25981793133192201",
+    "next_id": "812125951736414995",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drores arvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y quién eres tú, @forastera#? ¿Qué haces aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; unique IDs"
@@ -11616,8 +11992,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "812125951736414995",
-    "prev_id": "25981793133192201",
-    "next_id": "1672221471134131626",
+    "prev_id": "25981793133192201F",
+    "next_id": "812125951736414995F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -11644,6 +12020,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";10 Elite Ordinators; unique IDs"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "812125951736414995F",
+    "prev_id": "812125951736414995",
+    "next_id": "1672221471134131626",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y quién eres tú, @forastera#? ¿Qué haces aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";10 Elite Ordinators; unique IDs"
@@ -11652,7 +12086,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1672221471134131626",
-    "prev_id": "812125951736414995",
+    "prev_id": "812125951736414995F",
     "next_id": "18957246652271928795",
     "data": {
       "dialogue_type": "Greeting",

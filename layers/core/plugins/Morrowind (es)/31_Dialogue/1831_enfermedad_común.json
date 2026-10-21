@@ -10,7 +10,7 @@
     "flags": "",
     "id": "48547332137273430",
     "prev_id": "",
-    "next_id": "7323204272725211542",
+    "next_id": "48547332137273430F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -26,15 +26,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Hay dieciséis tipos de enfermedad común, forastero: articulación pétrea, articulación maldita, sorbeseso, escalofríos, demencia serpiginosa, espora verde, gusano húmedo, chancro de herrumbre, blanduras, ataxia, marchitez, fiebre de pantano, temblequera, podredumbre parda, garrapata amarilla y traqueteo. Los sanadores de los pueblos asentados las dividen en tres clases: leves, serias y agudas. Las serias y las agudas son más peligrosas, desde luego, pero ninguna es mortal. Aun así, tienes que curártelas, o te debilitan y la gente no querrá hablar contigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "48547332137273430F",
+    "prev_id": "48547332137273430",
+    "next_id": "7323204272725211542",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Wise Woman Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay dieciséis tipos de enfermedad común, @forastera#: articulación pétrea, articulación maldita, sorbeseso, escalofríos, demencia serpiginosa, espora verde, gusano húmedo, chancro de herrumbre, blanduras, ataxia, marchitez, fiebre de pantano, temblequera, podredumbre parda, garrapata amarilla y traqueteo. Los sanadores de los pueblos asentados las dividen en tres clases: leves, serias y agudas. Las serias y las agudas son más peligrosas, desde luego, pero ninguna es mortal. Aun así, tienes que curártelas, o te debilitan y la gente no querrá hablar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "7323204272725211542",
-    "prev_id": "48547332137273430",
-    "next_id": "1615697381450326313",
+    "prev_id": "48547332137273430F",
+    "next_id": "7323204272725211542F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -50,14 +98,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Hay dieciséis tipos de enfermedad común, forastero: articulación pétrea, articulación maldita, sorbeseso, escalofríos, demencia serpiginosa, espora verde, gusano húmedo, chancro de herrumbre, blanduras, ataxia, marchitez, fiebre de pantano, temblequera, podredumbre parda, garrapata amarilla y traqueteo. Los sanadores de los pueblos asentados las dividen en tres clases: leves, serias y agudas. Las serias y las agudas son más peligrosas, desde luego, pero ninguna es mortal. Aun así, tienes que curártelas, o te debilitan y la gente no querrá hablar contigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7323204272725211542F",
+    "prev_id": "7323204272725211542",
+    "next_id": "1615697381450326313",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maela kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay dieciséis tipos de enfermedad común, @forastera#: articulación pétrea, articulación maldita, sorbeseso, escalofríos, demencia serpiginosa, espora verde, gusano húmedo, chancro de herrumbre, blanduras, ataxia, marchitez, fiebre de pantano, temblequera, podredumbre parda, garrapata amarilla y traqueteo. Los sanadores de los pueblos asentados las dividen en tres clases: leves, serias y agudas. Las serias y las agudas son más peligrosas, desde luego, pero ninguna es mortal. Aun así, tienes que curártelas, o te debilitan y la gente no querrá hablar contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1615697381450326313",
-    "prev_id": "7323204272725211542",
+    "prev_id": "7323204272725211542F",
     "next_id": "17749156981068711093",
     "data": {
       "dialogue_type": "Topic",

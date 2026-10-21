@@ -730,7 +730,7 @@
     "flags": "",
     "id": "1735130542245211428",
     "prev_id": "229415463619312597",
-    "next_id": "23005874287791168",
+    "next_id": "1735130542245211428F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -746,15 +746,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estás en una mina de huevos, forastero, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1735130542245211428F",
+    "prev_id": "1735130542245211428",
+    "next_id": "23005874287791168",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis, Mina de Huevos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en una mina de huevos, @forastera#, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "23005874287791168",
-    "prev_id": "1735130542245211428",
-    "next_id": "135432130159824932",
+    "prev_id": "1735130542245211428F",
+    "next_id": "23005874287791168F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -770,15 +818,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estás en una mina de huevos, forastero, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23005874287791168F",
+    "prev_id": "23005874287791168",
+    "next_id": "135432130159824932",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Huevos Pudai",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en una mina de huevos, @forastera#, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "135432130159824932",
-    "prev_id": "23005874287791168",
-    "next_id": "1874124262958711121",
+    "prev_id": "23005874287791168F",
+    "next_id": "135432130159824932F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -794,15 +890,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estás en una mina de huevos, forastero, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "135432130159824932F",
+    "prev_id": "135432130159824932",
+    "next_id": "1874124262958711121",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Huevos Hawia",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en una mina de huevos, @forastera#, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1874124262958711121",
-    "prev_id": "135432130159824932",
-    "next_id": "395920511175119336",
+    "prev_id": "135432130159824932F",
+    "next_id": "1874124262958711121F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -818,15 +962,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estás en una mina de huevos, forastero, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1874124262958711121F",
+    "prev_id": "1874124262958711121",
+    "next_id": "395920511175119336",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Huevos Ahallaraddon",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en una mina de huevos, @forastera#, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "395920511175119336",
-    "prev_id": "1874124262958711121",
-    "next_id": "312714628197793506",
+    "prev_id": "1874124262958711121F",
+    "next_id": "395920511175119336F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -842,15 +1034,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estás en una mina de huevos, forastero, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "395920511175119336F",
+    "prev_id": "395920511175119336",
+    "next_id": "312714628197793506",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Huevos Asha-Ahhe",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en una mina de huevos, @forastera#, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "312714628197793506",
-    "prev_id": "395920511175119336",
-    "next_id": "940215053234113895",
+    "prev_id": "395920511175119336F",
+    "next_id": "312714628197793506F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -866,14 +1106,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estás en una mina de huevos, forastero, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "312714628197793506F",
+    "prev_id": "312714628197793506",
+    "next_id": "940215053234113895",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Huevos Panud",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en una mina de huevos, @forastera#, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "940215053234113895",
-    "prev_id": "312714628197793506",
+    "prev_id": "312714628197793506F",
     "next_id": "688666531463814199",
     "data": {
       "dialogue_type": "Greeting",
@@ -992,7 +1280,7 @@
     "flags": "",
     "id": "2609028450791423869",
     "prev_id": "65247375109195555",
-    "next_id": "14066126371128111656",
+    "next_id": "2609028450791423869F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -1030,6 +1318,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pelagiad; first time"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2609028450791423869F",
+    "prev_id": "2609028450791423869",
+    "next_id": "14066126371128111656",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, @forastera#. ¿Qué te trae a Pelagiad? ¿Te ayudo a encontrar algún lugar específico?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Pelagiad; first time"
@@ -1038,7 +1395,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14066126371128111656",
-    "prev_id": "2609028450791423869",
+    "prev_id": "2609028450791423869F",
     "next_id": "322002466260616269",
     "data": {
       "dialogue_type": "Greeting",
@@ -1216,7 +1573,7 @@
     "flags": "",
     "id": "2620023210351727582",
     "prev_id": "687710004117162656",
-    "next_id": "107992939233215927",
+    "next_id": "2620023210351727582F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -1254,6 +1611,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Pelagiad; first time"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2620023210351727582F",
+    "prev_id": "2620023210351727582",
+    "next_id": "107992939233215927",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en Pelagiad, @forastera#. El pueblo de Pelagiad. ¿Buscas algún lugar específico?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Pelagiad; first time"
@@ -1262,7 +1688,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "107992939233215927",
-    "prev_id": "2620023210351727582",
+    "prev_id": "2620023210351727582F",
     "next_id": "1019541042114913878",
     "data": {
       "dialogue_type": "Greeting",
@@ -2214,7 +2640,7 @@
     "flags": "",
     "id": "3393168333191327643",
     "prev_id": "316986674103756615",
-    "next_id": "171953147122316320",
+    "next_id": "3393168333191327643F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -2252,6 +2678,75 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3393168333191327643F",
+    "prev_id": "3393168333191327643",
+    "next_id": "171953147122316320",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esto es Tel Vos, @forastera#. Cuida los modales y todo irá bien. Si buscas servicios, pregunta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vos ;"
@@ -2260,7 +2755,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "171953147122316320",
-    "prev_id": "3393168333191327643",
+    "prev_id": "3393168333191327643F",
     "next_id": "509239219415158",
     "data": {
       "dialogue_type": "Greeting",
@@ -2657,7 +3152,7 @@
     "flags": "",
     "id": "18432257622490827473",
     "prev_id": "26868428267147611",
-    "next_id": "278826220533428056",
+    "next_id": "18432257622490827473F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -2684,6 +3179,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18432257622490827473F",
+    "prev_id": "18432257622490827473",
+    "next_id": "278826220533428056",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sedyni veran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos son los muelles de Vos, @forastera#. Y soy %Name, capitana de barco de Vos, a tu servicio. ¿Cuál es tu destino? Y si eres nuevo en Vos, puedo hablarte de los servicios locales o indicarte un lugar específico aquí cerca. Si buscas a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2692,7 +3245,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "278826220533428056",
-    "prev_id": "18432257622490827473",
+    "prev_id": "18432257622490827473F",
     "next_id": "3540218622240031833",
     "data": {
       "dialogue_type": "Greeting",
@@ -3106,7 +3659,7 @@
     "flags": "",
     "id": "1599198711327627129",
     "prev_id": "3216018795591117943",
-    "next_id": "1672839401724323664",
+    "next_id": "1599198711327627129F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -3144,6 +3697,75 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vos ;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1599198711327627129F",
+    "prev_id": "1599198711327627129",
+    "next_id": "1672839401724323664",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vos",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres, @forastera#? Te lo digo de una vez: en Vos no tenemos gran cosa en cuanto a servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vos ;"
@@ -3152,7 +3774,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1672839401724323664",
-    "prev_id": "1599198711327627129",
+    "prev_id": "1599198711327627129F",
     "next_id": "97621560569321095",
     "data": {
       "dialogue_type": "Greeting",
@@ -3573,7 +4195,7 @@
     "flags": "",
     "id": "16032260275024476",
     "prev_id": "17544129772771618037",
-    "next_id": "2899615293236502096",
+    "next_id": "16032260275024476F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -3600,6 +4222,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16032260275024476F",
+    "prev_id": "16032260275024476",
+    "next_id": "2899615293236502096",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Adondasi Sadalvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos son los muelles de Vivec, @forastera#. Soy el capitán de barco y manejo todo el tráfico marítimo de aquí. Dime tu destino, si vas a zarpar. O si eres nuevo en Vivec, puedo orientarte hacia los servicios locales o hacia un lugar específico de Vivec. Si buscas a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3608,7 +4288,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2899615293236502096",
-    "prev_id": "16032260275024476",
+    "prev_id": "16032260275024476F",
     "next_id": "2804783641716124280",
     "data": {
       "dialogue_type": "Greeting",
@@ -3657,7 +4337,7 @@
     "flags": "",
     "id": "16236103082159512960",
     "prev_id": "2804783641716124280",
-    "next_id": "15018220952982227549",
+    "next_id": "16236103082159512960F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -3684,6 +4364,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16236103082159512960F",
+    "prev_id": "16236103082159512960",
+    "next_id": "15018220952982227549",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Adondasi Sadalvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el puerto de zancador de ciénagas de la ciudad de Vivec, @forastera#. Soy caravanero y me encargo del puerto. Dime tu destino, si quieres viajar. O si eres nuevo en Vivec, puedo ayudarte con los servicios locales o con cualquier lugar específico de Vivec que busques. O si buscas a alguien en particular, quizá sepa dónde encontrarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3692,8 +4430,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15018220952982227549",
-    "prev_id": "16236103082159512960",
-    "next_id": "21523189183271824257",
+    "prev_id": "16236103082159512960F",
+    "next_id": "15018220952982227549F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -3709,14 +4447,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy el caravanero de Vivec. Dime tu destino y te diré si puedo ayudarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15018220952982227549F",
+    "prev_id": "15018220952982227549",
+    "next_id": "21523189183271824257",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Adondasi Sadalvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy el caravanero de Vivec. Dime tu destino y te diré si puedo ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "21523189183271824257",
-    "prev_id": "15018220952982227549",
+    "prev_id": "15018220952982227549F",
     "next_id": "31691145932748225704",
     "data": {
       "dialogue_type": "Greeting",
@@ -4549,7 +5335,7 @@
     "flags": "",
     "id": "853723616322517471",
     "prev_id": "269201116439833191",
-    "next_id": "172947430284668223",
+    "next_id": "853723616322517471F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -4576,6 +5362,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "853723616322517471F",
+    "prev_id": "853723616322517471",
+    "next_id": "172947430284668223",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tonas telvani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos son los muelles de Tel Mora, @forastera#. Y soy %Name, capitán de barco de Tel Mora, a tu servicio. ¿Cuál es tu destino? Y si eres nuevo en Tel Mora, puedo hablarte de los servicios locales o indicarte un lugar específico de por aquí. Si buscas a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4584,7 +5428,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "172947430284668223",
-    "prev_id": "853723616322517471",
+    "prev_id": "853723616322517471F",
     "next_id": "2242687301055330367",
     "data": {
       "dialogue_type": "Greeting",
@@ -4857,7 +5701,7 @@
     "flags": "",
     "id": "55028083319021366",
     "prev_id": "2430081702165419991",
-    "next_id": "1233776281405822748",
+    "next_id": "55028083319021366F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -4895,6 +5739,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "55028083319021366F",
+    "prev_id": "55028083319021366",
+    "next_id": "1233776281405822748",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tel Mora no queda precisamente en las rutas de peregrinaje, @forastera#. ¿Qué buscas aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4903,7 +5816,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1233776281405822748",
-    "prev_id": "55028083319021366",
+    "prev_id": "55028083319021366F",
     "next_id": "321141293815012308",
     "data": {
       "dialogue_type": "Greeting",
@@ -5572,7 +6485,7 @@
     "flags": "",
     "id": "70928474118079986",
     "prev_id": "837395621728429947",
-    "next_id": "12087203132419732663",
+    "next_id": "70928474118079986F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -5610,6 +6523,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "70928474118079986F",
+    "prev_id": "70928474118079986",
+    "next_id": "12087203132419732663",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Branora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No seas tímido, @forastera#. No mordemos. Es decir, en Tel Branora solo mordemos a los tontos. Soy %name. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5618,8 +6600,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12087203132419732663",
-    "prev_id": "70928474118079986",
-    "next_id": "30486242361330131861",
+    "prev_id": "70928474118079986F",
+    "next_id": "12087203132419732663F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -5657,6 +6639,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12087203132419732663F",
+    "prev_id": "12087203132419732663",
+    "next_id": "30486242361330131861",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tel Branora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCName. ¿Qué trae a un @forastera# hasta Tel Branora? ¿Hay algún lugar específico que quieras visitar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5665,7 +6716,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30486242361330131861",
-    "prev_id": "12087203132419732663",
+    "prev_id": "12087203132419732663F",
     "next_id": "1709319512901926684",
     "data": {
       "dialogue_type": "Greeting",
@@ -6344,7 +7395,7 @@
     "flags": "",
     "id": "14547233552417125516",
     "prev_id": "260033079287338317",
-    "next_id": "1121159352437325857",
+    "next_id": "14547233552417125516F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -6371,6 +7422,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14547233552417125516F",
+    "prev_id": "14547233552417125516",
+    "next_id": "1121159352437325857",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "folsi thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el puerto del zancador de ciénagas de la ciudad de Suran, @forastera#, en la región de las Islas Ascadian. Soy caravanera y llevo el puerto del zancador de ciénagas. Dime tu destino, si necesitas transporte. Y si acabas de llegar a Suran, puedo orientarte sobre los servicios locales o sobre cualquier lugar específico de Suran que busques. Si andas tras alguien en particular, quizá sepa dónde encontrarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6379,8 +7488,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1121159352437325857",
-    "prev_id": "14547233552417125516",
-    "next_id": "13123135203127018107",
+    "prev_id": "14547233552417125516F",
+    "next_id": "1121159352437325857F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -6396,14 +7505,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy la caravanera de Suran. Dime tu destino y te digo si puedo ayudarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1121159352437325857F",
+    "prev_id": "1121159352437325857",
+    "next_id": "13123135203127018107",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "folsi thendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy la caravanera de Suran. Dime tu destino y te digo si puedo ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "13123135203127018107",
-    "prev_id": "1121159352437325857",
+    "prev_id": "1121159352437325857F",
     "next_id": "17479182661536316494",
     "data": {
       "dialogue_type": "Greeting",
@@ -6652,7 +7809,7 @@
     "flags": "",
     "id": "229762268116711042",
     "prev_id": "2548120941869118943",
-    "next_id": "14765157662090021599",
+    "next_id": "229762268116711042F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -6690,6 +7847,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "229762268116711042F",
+    "prev_id": "229762268116711042",
+    "next_id": "14765157662090021599",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Suran",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres preguntar, @forastera#? Tengo cosas que hacer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6698,7 +7924,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14765157662090021599",
-    "prev_id": "229762268116711042",
+    "prev_id": "229762268116711042F",
     "next_id": "112637219225711061",
     "data": {
       "dialogue_type": "Greeting",
@@ -7236,7 +8462,7 @@
     "flags": "",
     "id": "300163321917712125",
     "prev_id": "5557242962585911103",
-    "next_id": "158151035130261577",
+    "next_id": "300163321917712125F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -7263,6 +8489,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "300163321917712125F",
+    "prev_id": "300163321917712125",
+    "next_id": "158151035130261577",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "darvame hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el pueblo portuario de Seyda Neen, @forastera#, en la región de la Costa Amarga. Soy caravanera y me encargo del puerto de zancador de ciénagas de aquí. Dime tu destino, si buscas transporte. Y si eres nuevo en Seyda Neen, puedo ayudarte con los servicios locales o con cualquier lugar específico de Seyda Neen que busques. Y si quieres ver a alguien en particular, quizá sepa dónde buscarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7271,8 +8555,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "158151035130261577",
-    "prev_id": "300163321917712125",
-    "next_id": "101831915227721950",
+    "prev_id": "300163321917712125F",
+    "next_id": "158151035130261577F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -7288,14 +8572,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy la caravanera de Seyda Neen. Dime tu destino y te digo si puedo ayudarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "158151035130261577F",
+    "prev_id": "158151035130261577",
+    "next_id": "101831915227721950",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "darvame hleran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Seyda Neen",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy la caravanera de Seyda Neen. Dime tu destino y te digo si puedo ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "101831915227721950",
-    "prev_id": "158151035130261577",
+    "prev_id": "158151035130261577F",
     "next_id": "30983196271207323684",
     "data": {
       "dialogue_type": "Greeting",
@@ -8211,7 +9543,7 @@
     "flags": "",
     "id": "396130461258012491",
     "prev_id": "13180129321489980",
-    "next_id": "24552316723080523021",
+    "next_id": "396130461258012491F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -8238,6 +9570,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "396130461258012491F",
+    "prev_id": "396130461258012491",
+    "next_id": "24552316723080523021",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gals arethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos son los muelles de Sadrith Mora, @forastera#. Y soy %Name, capitán de barco de Sadrith Mora, a tu servicio. ¿Cuál es tu destino? Y si eres nuevo en Sadrith Mora, puedo hablarte de los servicios locales o indicarte un lugar específico aquí cerca. Si buscas a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -8246,7 +9636,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24552316723080523021",
-    "prev_id": "396130461258012491",
+    "prev_id": "396130461258012491F",
     "next_id": "13233177591496319647",
     "data": {
       "dialogue_type": "Greeting",
@@ -8436,7 +9826,7 @@
     "flags": "",
     "id": "7208657587212210",
     "prev_id": "270905104303655523",
-    "next_id": "311272342867123891",
+    "next_id": "7208657587212210F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -8474,6 +9864,75 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7208657587212210F",
+    "prev_id": "7208657587212210",
+    "next_id": "311272342867123891",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida a Sadrith Mora, %PCName. Aquí está la sede de distrito de la Casa Telvanni. Por aquí pasan muchos forasteros, pero Sadrith Mora no es una ciudad muy amable. Menos aún si eres @forastera#. ¿Te ayudo a encontrar servicios?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -8482,7 +9941,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "311272342867123891",
-    "prev_id": "7208657587212210",
+    "prev_id": "7208657587212210F",
     "next_id": "1123014688254184222",
     "data": {
       "dialogue_type": "Greeting",
@@ -8519,7 +9978,7 @@
     "flags": "",
     "id": "1123014688254184222",
     "prev_id": "311272342867123891",
-    "next_id": "26110231153241124209",
+    "next_id": "1123014688254184222F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -8557,6 +10016,75 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1123014688254184222F",
+    "prev_id": "1123014688254184222",
+    "next_id": "26110231153241124209",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Piensas quedarte mucho tiempo en Sadrith Mora, @forastera#? ¿Te vendría bien un pequeño consejo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -8565,7 +10093,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26110231153241124209",
-    "prev_id": "1123014688254184222",
+    "prev_id": "1123014688254184222F",
     "next_id": "142534147270531550",
     "data": {
       "dialogue_type": "Greeting",
@@ -8613,7 +10141,7 @@
     "flags": "",
     "id": "142534147270531550",
     "prev_id": "26110231153241124209",
-    "next_id": "313869594192987046",
+    "next_id": "142534147270531550F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -8651,6 +10179,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "142534147270531550F",
+    "prev_id": "142534147270531550",
+    "next_id": "313869594192987046",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres nuevo por aquí, @forastera#. Si buscas a alguien en particular, pregunta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -8659,8 +10256,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "313869594192987046",
-    "prev_id": "142534147270531550",
-    "next_id": "8970297012819712299",
+    "prev_id": "142534147270531550F",
+    "next_id": "313869594192987046F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -8698,6 +10295,75 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "313869594192987046F",
+    "prev_id": "313869594192987046",
+    "next_id": "8970297012819712299",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres en Sadrith Mora, @forastera#? ¿Buscas a alguien en particular?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -8706,7 +10372,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8970297012819712299",
-    "prev_id": "313869594192987046",
+    "prev_id": "313869594192987046F",
     "next_id": "3082721086697017991",
     "data": {
       "dialogue_type": "Greeting",
@@ -9078,7 +10744,7 @@
     "flags": "",
     "id": "863816894142589888",
     "prev_id": "209088433144188453",
-    "next_id": "3042938242535217514",
+    "next_id": "863816894142589888F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -9105,6 +10771,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "863816894142589888F",
+    "prev_id": "863816894142589888",
+    "next_id": "3042938242535217514",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya, @forastera#, ¿y por qué no me preguntaste antes? ¿Qué quieres esta vez? ¿Buscas servicios en Sadrith Mora? ¿Por qué no vas a buscarlos tú misma?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -9113,8 +10837,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3042938242535217514",
-    "prev_id": "863816894142589888",
-    "next_id": "654304522443428863",
+    "prev_id": "863816894142589888F",
+    "next_id": "3042938242535217514F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -9141,6 +10865,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3042938242535217514F",
+    "prev_id": "3042938242535217514",
+    "next_id": "654304522443428863",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Sadrith Mora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Adelante, @forastera#. ¿Cuál es tu pregunta? ¿Buscas a alguien en particular? ¿O solo andas dando vueltas y molestando a todo el mundo en Sadrith Mora?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -9149,7 +10931,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "654304522443428863",
-    "prev_id": "3042938242535217514",
+    "prev_id": "3042938242535217514F",
     "next_id": "219413552320024900",
     "data": {
       "dialogue_type": "Greeting",
@@ -9186,7 +10968,7 @@
     "flags": "",
     "id": "219413552320024900",
     "prev_id": "654304522443428863",
-    "next_id": "14314110052492824030",
+    "next_id": "219413552320024900F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -9213,6 +10995,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "219413552320024900F",
+    "prev_id": "219413552320024900",
+    "next_id": "14314110052492824030",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rindral dralor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos son los muelles de Molag Mar, @forastera#. Soy %Name, el capitán de barco de Molag Mar. ¿Cuál es tu destino? Si quieres, te hablo de los servicios locales o te indico un lugar específico de por aquí. Y si buscas a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -9221,7 +11061,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14314110052492824030",
-    "prev_id": "219413552320024900",
+    "prev_id": "219413552320024900F",
     "next_id": "25871219932225614115",
     "data": {
       "dialogue_type": "Greeting",
@@ -9270,7 +11110,7 @@
     "flags": "",
     "id": "2029221758321562073",
     "prev_id": "25871219932225614115",
-    "next_id": "1346612322168014102",
+    "next_id": "2029221758321562073F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -9297,6 +11137,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2029221758321562073F",
+    "prev_id": "2029221758321562073",
+    "next_id": "1346612322168014102",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dilami androm",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta es la aldea de Molag Mar, @forastera#, en la región de Molag Amur. Soy caravanera y llevo el puerto de zancador de ciénagas de aquí. Dime tu destino, si buscas transporte. O si acabas de llegar a Molag Mar, puedo ayudarte con los servicios locales o con cualquier lugar específico de Molag Mar que busques. Si buscas a alguien en particular, quizá sepa dónde buscarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -9305,8 +11203,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1346612322168014102",
-    "prev_id": "2029221758321562073",
-    "next_id": "21654267391564210808",
+    "prev_id": "2029221758321562073F",
+    "next_id": "1346612322168014102F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -9322,14 +11220,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy la caravanera de Molag Mar. Dime tu destino y te digo si puedo ayudarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1346612322168014102F",
+    "prev_id": "1346612322168014102",
+    "next_id": "21654267391564210808",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dilami androm",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Molag Mar",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy la caravanera de Molag Mar. Dime tu destino y te digo si puedo ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "21654267391564210808",
-    "prev_id": "1346612322168014102",
+    "prev_id": "1346612322168014102F",
     "next_id": "12478231461270728630",
     "data": {
       "dialogue_type": "Greeting",
@@ -10245,7 +12191,7 @@
     "flags": "",
     "id": "170064371472425713",
     "prev_id": "3047611520114989383",
-    "next_id": "202453533291798700",
+    "next_id": "170064371472425713F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -10272,6 +12218,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "170064371472425713F",
+    "prev_id": "170064371472425713",
+    "next_id": "202453533291798700",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daras aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida al pueblo de Maar Gan, @forastera#, aquí en las Ashlands. Maar Gan alberga el sagrado santuario de la Torre, el lugar de peregrinaje favorito de los fieles del Templo. Soy el caravanero del lugar y me encargo del puerto del zancador de ciénagas. Si necesitas transporte, dime tu destino. O si eres nuevo en Maar Gan, deja que te hable de los servicios locales o de cualquier lugar específico de Maar Gan que andes buscando. Y si preguntas por alguien en particular, quizá sepa dónde encontrarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -10280,8 +12284,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "202453533291798700",
-    "prev_id": "170064371472425713",
-    "next_id": "2792423678156007998",
+    "prev_id": "170064371472425713F",
+    "next_id": "202453533291798700F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -10308,6 +12312,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "202453533291798700F",
+    "prev_id": "202453533291798700",
+    "next_id": "2792423678156007998",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daras aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el pueblo de Maar Gan, @forastera#, aquí en las Ashlands. Soy caravanero y me encargo del puerto del zancador de ciénagas. Si necesitas transporte, dime tu destino. O si eres nuevo en Maar Gan, puedo ayudarte con los servicios locales o con cualquier lugar específico de Maar Gan que andes buscando. Y si preguntas por alguien en particular, quizá sepa dónde encontrarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -10316,8 +12378,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2792423678156007998",
-    "prev_id": "202453533291798700",
-    "next_id": "22698175063203614444",
+    "prev_id": "202453533291798700F",
+    "next_id": "2792423678156007998F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -10333,14 +12395,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy el caravanero de Maar Gan. Dime tu destino y te diré si puedo ayudarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2792423678156007998F",
+    "prev_id": "2792423678156007998",
+    "next_id": "22698175063203614444",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daras aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy el caravanero de Maar Gan. Dime tu destino y te diré si puedo ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "22698175063203614444",
-    "prev_id": "2792423678156007998",
+    "prev_id": "2792423678156007998F",
     "next_id": "857414309166435939",
     "data": {
       "dialogue_type": "Greeting",
@@ -10683,7 +12793,7 @@
     "flags": "",
     "id": "299214893846932331",
     "prev_id": "2606193113117476",
-    "next_id": "119901551215023562",
+    "next_id": "299214893846932331F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -10721,6 +12831,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "299214893846932331F",
+    "prev_id": "299214893846932331",
+    "next_id": "119901551215023562",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Maar Gan",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en Maar Gan, @forastera#. Si tienes un lugar específico en mente, quizá pueda decirte dónde queda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -10729,7 +12908,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "119901551215023562",
-    "prev_id": "299214893846932331",
+    "prev_id": "299214893846932331F",
     "next_id": "52608667322866",
     "data": {
       "dialogue_type": "Greeting",
@@ -11340,7 +13519,7 @@
     "flags": "",
     "id": "2399686892009622600",
     "prev_id": "2081356453141816051",
-    "next_id": "320311952228188890",
+    "next_id": "2399686892009622600F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -11367,6 +13546,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2399686892009622600F",
+    "prev_id": "2399686892009622600",
+    "next_id": "320311952228188890",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "seldus nerendus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el pueblo de Khuul, @forastera#. Soy caravanero y me encargo del puerto de zancador de ciénagas. Dime tu destino, si buscas transporte. O si eres nuevo en Khuul, te puedo indicar los servicios locales, los pocos que hay. O si buscas un lugar específico o a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -11375,8 +13612,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "320311952228188890",
-    "prev_id": "2399686892009622600",
-    "next_id": "816517557170676268",
+    "prev_id": "2399686892009622600F",
+    "next_id": "320311952228188890F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -11392,14 +13629,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy el caravanero de Khuul. Dime tu destino y te digo si puedo ayudarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "320311952228188890F",
+    "prev_id": "320311952228188890",
+    "next_id": "816517557170676268",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "seldus nerendus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy el caravanero de Khuul. Dime tu destino y te digo si puedo ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "816517557170676268",
-    "prev_id": "320311952228188890",
+    "prev_id": "320311952228188890F",
     "next_id": "7650207111432788",
     "data": {
       "dialogue_type": "Greeting",
@@ -11742,7 +14027,7 @@
     "flags": "",
     "id": "840531570213545191",
     "prev_id": "16242102091354012553",
-    "next_id": "2936218542372420444",
+    "next_id": "840531570213545191F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -11780,6 +14065,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "840531570213545191F",
+    "prev_id": "840531570213545191",
+    "next_id": "2936218542372420444",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Khuul",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, @forastera#, estás muy lejos de casa. ¿Buscas algún lugar específico en Khuul? ¿O solo andas conociendo mundo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -11788,7 +14142,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2936218542372420444",
-    "prev_id": "840531570213545191",
+    "prev_id": "840531570213545191F",
     "next_id": "2569832021176157532",
     "data": {
       "dialogue_type": "Greeting",
@@ -12351,7 +14705,7 @@
     "flags": "",
     "id": "1821141731767616125",
     "prev_id": "3015983212011418229",
-    "next_id": "166581282199926857",
+    "next_id": "1821141731767616125F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -12378,6 +14732,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1821141731767616125F",
+    "prev_id": "1821141731767616125",
+    "next_id": "166581282199926857",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baleni salavel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos son los muelles de Hla Oad, @forastera#. Soy %Name, capitán de barco de Hla Oad, a tu servicio. ¿Cuál es tu destino? ¿O eres nuevo en Hla Oad? Puedo hablarte de los servicios locales, los pocos que hay, o indicarte algún lugar específico de por aquí. Si buscas a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -12386,7 +14798,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "166581282199926857",
-    "prev_id": "1821141731767616125",
+    "prev_id": "1821141731767616125F",
     "next_id": "15928128981757010065",
     "data": {
       "dialogue_type": "Greeting",
@@ -12482,7 +14894,7 @@
     "flags": "",
     "id": "212729692268016117",
     "prev_id": "1340912254302698597",
-    "next_id": "2304412504870832145",
+    "next_id": "212729692268016117F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -12520,6 +14932,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "212729692268016117F",
+    "prev_id": "212729692268016117",
+    "next_id": "2304412504870832145",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, %PCName, puedo decirte que estás en Hla Oad. Y si aceptas un pequeño consejo, no te quedarás mucho. Aquí la gente no es muy amable y no le gustan los extraños fisgones. No te ofendas, @forastera#. Pero si no conoces la región de la Costa Amarga, puedes meterte en problemas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -12528,8 +15009,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2304412504870832145",
-    "prev_id": "212729692268016117",
-    "next_id": "146118072747612733",
+    "prev_id": "212729692268016117F",
+    "next_id": "2304412504870832145F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -12567,6 +15048,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2304412504870832145F",
+    "prev_id": "2304412504870832145",
+    "next_id": "146118072747612733",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Hla Oad",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, @forastera#, de algún modo acabaste en Hla Oad. Tienes cara de aventurero. ¿Explorando la región de la Costa Amarga? No es que sea asunto mío. ¿Buscas algún lugar específico? ¿Algún pequeño secreto que quieras compartir conmigo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -12575,7 +15125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "146118072747612733",
-    "prev_id": "2304412504870832145",
+    "prev_id": "2304412504870832145F",
     "next_id": "299053187317631426",
     "data": {
       "dialogue_type": "Greeting",
@@ -13326,7 +15876,7 @@
     "flags": "",
     "id": "31677139081450730413",
     "prev_id": "24419209563106118453",
-    "next_id": "240685064921014667",
+    "next_id": "31677139081450730413F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -13353,6 +15903,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31677139081450730413F",
+    "prev_id": "31677139081450730413",
+    "next_id": "240685064921014667",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "punibi yahaz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#, y bienvenida a Gnisis. Somos un pueblo minero pequeño, con un templo, una guarnición de la Legión y un práctico puesto de avituallamiento por si vas a explorar la Cuchilla del Oeste. Soy el caravanero del lugar. Puedo llevarte en zancador de ciénagas hasta tu destino. O, si acabas de llegar a Gnisis, ¿te ayudo con los servicios locales? ¿Buscas a alguien en particular? ¿O hay algún lugar específico que quieras encontrar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -13361,8 +15969,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "240685064921014667",
-    "prev_id": "31677139081450730413",
-    "next_id": "297702379936315197",
+    "prev_id": "31677139081450730413F",
+    "next_id": "240685064921014667F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -13389,6 +15997,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "240685064921014667F",
+    "prev_id": "240685064921014667",
+    "next_id": "297702379936315197",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "punibi yahaz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el pueblo de Gnisis, @forastera#, en la Cuchilla del Oeste. Soy caravanero y llevo el puerto de zancador de ciénagas. Dime tu destino, si lo que buscas es transporte. O si acabas de llegar a Gnisis, puedo ayudarte con los servicios locales o con cualquier lugar específico de Gnisis que busques. O si quieres dar con alguien en particular, quizá sepa dónde buscar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -13397,8 +16063,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "297702379936315197",
-    "prev_id": "240685064921014667",
-    "next_id": "26861233102943229523",
+    "prev_id": "240685064921014667F",
+    "next_id": "297702379936315197F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -13414,14 +16080,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy el caravanero aquí en Gnisis. Dime tu destino y te digo si puedo ayudarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "297702379936315197F",
+    "prev_id": "297702379936315197",
+    "next_id": "26861233102943229523",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "punibi yahaz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy el caravanero aquí en Gnisis. Dime tu destino y te digo si puedo ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "26861233102943229523",
-    "prev_id": "297702379936315197",
+    "prev_id": "297702379936315197F",
     "next_id": "13154210390681636",
     "data": {
       "dialogue_type": "Greeting",
@@ -13764,7 +16478,7 @@
     "flags": "",
     "id": "1710511711243113676",
     "prev_id": "16062130332534430154",
-    "next_id": "2698613122238222341",
+    "next_id": "1710511711243113676F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -13802,6 +16516,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1710511711243113676F",
+    "prev_id": "1710511711243113676",
+    "next_id": "2698613122238222341",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cuál es tu pregunta, @forastera#? Si buscas algún lugar específico en Gnisis, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -13810,7 +16593,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2698613122238222341",
-    "prev_id": "1710511711243113676",
+    "prev_id": "1710511711243113676F",
     "next_id": "21384100571366522604",
     "data": {
       "dialogue_type": "Greeting",
@@ -13858,7 +16641,7 @@
     "flags": "",
     "id": "21384100571366522604",
     "prev_id": "2698613122238222341",
-    "next_id": "139128153096211242",
+    "next_id": "21384100571366522604F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -13885,6 +16668,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21384100571366522604F",
+    "prev_id": "21384100571366522604",
+    "next_id": "139128153096211242",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnisis",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, @forastera#. ¿Qué te trae por Gnisis? ¿Buscas a alguien en particular? ¿Tal vez servicios? ¿Un lugar específico?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -13893,7 +16734,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "139128153096211242",
-    "prev_id": "21384100571366522604",
+    "prev_id": "21384100571366522604F",
     "next_id": "1052118651138681734",
     "data": {
       "dialogue_type": "Greeting",
@@ -14337,7 +17178,7 @@
     "flags": "",
     "id": "4188721575955379",
     "prev_id": "1404858763116621332",
-    "next_id": "20099115652559013257",
+    "next_id": "4188721575955379F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -14364,6 +17205,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4188721575955379F",
+    "prev_id": "4188721575955379",
+    "next_id": "20099115652559013257",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "valveli arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida a Gnaar Mok, @forastera#. Es pequeño, pero mugriento. Y soy la capitana de barco de Gnaar Mok, a tu servicio. ¿Cuál es tu destino? O, si por desgracia acabas de llegar a Gnaar Mok, lo lamento por ti. Pero puedo orientarte hacia los servicios de aquí o hacia un lugar específico cercano. Si buscas a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -14372,8 +17271,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20099115652559013257",
-    "prev_id": "4188721575955379",
-    "next_id": "15770235241721020239",
+    "prev_id": "4188721575955379F",
+    "next_id": "20099115652559013257F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -14400,6 +17299,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20099115652559013257F",
+    "prev_id": "20099115652559013257",
+    "next_id": "15770235241721020239",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "valveli arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Contemplas los hermosos muelles de Gnaar Mok, @forastera#. Y soy la capitana de barco de Gnaar Mok, a tu servicio. Si tienes suerte, estás por zarpar. ¿Cuál es tu destino? ¿Acaso eres nuevo en Gnaar Mok? Lo lamento por ti. Pero puedo orientarte hacia los servicios de aquí o hacia un lugar específico cercano. Si buscas a alguien en particular, quizá pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -14408,7 +17365,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15770235241721020239",
-    "prev_id": "20099115652559013257",
+    "prev_id": "20099115652559013257F",
     "next_id": "1599330792639928780",
     "data": {
       "dialogue_type": "Greeting",
@@ -14587,7 +17544,7 @@
     "flags": "",
     "id": "29007187551650023262",
     "prev_id": "2332715116509923343",
-    "next_id": "2187910662512426867",
+    "next_id": "29007187551650023262F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -14625,6 +17582,75 @@
           "type": "Integer",
           "data": 33
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29007187551650023262F",
+    "prev_id": "29007187551650023262",
+    "next_id": "2187910662512426867",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Cómo fuiste a parar a Gnaar Mok, @forastera#? ¿Andas perdido?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 33
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -14633,7 +17659,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2187910662512426867",
-    "prev_id": "29007187551650023262",
+    "prev_id": "29007187551650023262F",
     "next_id": "1541724308325544040",
     "data": {
       "dialogue_type": "Greeting",
@@ -15240,7 +18266,7 @@
     "flags": "",
     "id": "371644952580220864",
     "prev_id": "1647730473658910313",
-    "next_id": "1539117133292267333",
+    "next_id": "371644952580220864F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -15278,6 +18304,75 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "371644952580220864F",
+    "prev_id": "371644952580220864",
+    "next_id": "1539117133292267333",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Puerta Espiritual",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí, @forastera#? Pregunta. Si lo sé, te lo digo. ¿Buscas servicios?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -15286,7 +18381,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1539117133292267333",
-    "prev_id": "371644952580220864",
+    "prev_id": "371644952580220864F",
     "next_id": "1465232853275224118",
     "data": {
       "dialogue_type": "Greeting",
@@ -15658,7 +18753,7 @@
     "flags": "",
     "id": "54333005743313409",
     "prev_id": "291593461020615455",
-    "next_id": "483830357822322499",
+    "next_id": "54333005743313409F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -15685,6 +18780,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "54333005743313409F",
+    "prev_id": "54333005743313409",
+    "next_id": "483830357822322499",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "haema farseer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estos son los muelles de Ebonheart, @forastera#. Soy la capitana de barco de Ebonheart y manejo aquí todo el tráfico marítimo. Dime tu destino, si vas a zarpar. O si eres nuevo en Ebonheart, puedo orientarte hacia los servicios locales o hacia cualquier lugar específico de Ebonheart. Si buscas a alguien en particular, tal vez pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -15693,7 +18846,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "483830357822322499",
-    "prev_id": "54333005743313409",
+    "prev_id": "54333005743313409F",
     "next_id": "16793076253245962",
     "data": {
       "dialogue_type": "Greeting",
@@ -17973,7 +21126,7 @@
     "flags": "",
     "id": "12276261502082514665",
     "prev_id": "246722978347167258",
-    "next_id": "1905230872147845531",
+    "next_id": "12276261502082514665F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -18011,6 +21164,75 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12276261502082514665F",
+    "prev_id": "12276261502082514665",
+    "next_id": "1905230872147845531",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué te trae por Caldera, @forastera#? ¿Andas buscando servicios?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -18019,7 +21241,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1905230872147845531",
-    "prev_id": "12276261502082514665",
+    "prev_id": "12276261502082514665F",
     "next_id": "20149116271627017700",
     "data": {
       "dialogue_type": "Greeting",
@@ -18795,7 +22017,7 @@
     "flags": "",
     "id": "3180567311628915848",
     "prev_id": "1820412213010627430",
-    "next_id": "20707138201364232320",
+    "next_id": "3180567311628915848F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -18822,6 +22044,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3180567311628915848F",
+    "prev_id": "3180567311628915848",
+    "next_id": "20707138201364232320",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "selvil sareloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esta es la ciudad de Balmora, @forastera#. Soy caravanero y aquí manejo el puerto del zancador de ciénagas. Si buscas transporte, dime tu destino. O si eres nuevo en Balmora, puedo indicarte los servicios locales o algún lugar específico de Balmora. Y si buscas a alguien en particular, tal vez pueda ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -18830,8 +22110,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20707138201364232320",
-    "prev_id": "3180567311628915848",
-    "next_id": "15646302862756117954",
+    "prev_id": "3180567311628915848F",
+    "next_id": "20707138201364232320F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -18847,14 +22127,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy el caravanero de Balmora. Dime tu destino y te digo si puedo ayudarte.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20707138201364232320F",
+    "prev_id": "20707138201364232320",
+    "next_id": "15646302862756117954",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "selvil sareloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy el caravanero de Balmora. Dime tu destino y te digo si puedo ayudarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "15646302862756117954",
-    "prev_id": "20707138201364232320",
+    "prev_id": "20707138201364232320F",
     "next_id": "251151904048165262",
     "data": {
       "dialogue_type": "Greeting",
@@ -19574,7 +22902,7 @@
     "flags": "",
     "id": "585325453303146252",
     "prev_id": "83332529291335550",
-    "next_id": "1567134072468411202",
+    "next_id": "585325453303146252F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -19601,6 +22929,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "585325453303146252F",
+    "prev_id": "585325453303146252",
+    "next_id": "1567134072468411202",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mira, @forastera#. Los extranjeros no caen muy bien en Morrowind. Trata de ser más amable si esperas que la gente te ayude.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -19609,7 +22995,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1567134072468411202",
-    "prev_id": "585325453303146252",
+    "prev_id": "585325453303146252F",
     "next_id": "109714532246812892",
     "data": {
       "dialogue_type": "Greeting",
@@ -20208,7 +23594,7 @@
     "flags": "",
     "id": "201892560148713052",
     "prev_id": "2304131803256723287",
-    "next_id": "556564682548813776",
+    "next_id": "201892560148713052F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -20235,6 +23621,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "201892560148713052F",
+    "prev_id": "201892560148713052",
+    "next_id": "556564682548813776",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te voy a dar un consejo, @forastera#. En Balmora no tenemos ninguna queja de los forasteros. No como en otras partes de Morrowind. Pero tienes que esforzarte por ser más amable, o no vas a caerle bien a nadie.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -20243,7 +23687,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "556564682548813776",
-    "prev_id": "201892560148713052",
+    "prev_id": "201892560148713052F",
     "next_id": "2120145291414916687",
     "data": {
       "dialogue_type": "Greeting",
@@ -20280,7 +23724,7 @@
     "flags": "",
     "id": "2120145291414916687",
     "prev_id": "556564682548813776",
-    "next_id": "1647423652710419192",
+    "next_id": "2120145291414916687F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -20307,6 +23751,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2120145291414916687F",
+    "prev_id": "2120145291414916687",
+    "next_id": "1647423652710419192",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "navam veran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esto es Ald'ruhn, @forastera#. Soy caravanero y puedo hablarte del viaje en zancador de ciénagas si me dices tu destino. Y si eres nuevo en Ald'ruhn, también puedo hablarte de los servicios locales o ayudarte a encontrar a alguien en particular. Y si buscas un lugar específico en Ald'ruhn, adelante, pregunta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -20315,8 +23817,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1647423652710419192",
-    "prev_id": "2120145291414916687",
-    "next_id": "14286161623040930788",
+    "prev_id": "2120145291414916687F",
+    "next_id": "1647423652710419192F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -20332,14 +23834,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Buen día, forastero. Soy el caravanero de Ald'ruhn. ¿Piensas viajar? ¿Cuál es tu destino?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1647423652710419192F",
+    "prev_id": "1647423652710419192",
+    "next_id": "14286161623040930788",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "navam veran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen día, @forastera#. Soy el caravanero de Ald'ruhn. ¿Piensas viajar? ¿Cuál es tu destino?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "14286161623040930788",
-    "prev_id": "1647423652710419192",
+    "prev_id": "1647423652710419192F",
     "next_id": "10933144210792822",
     "data": {
       "dialogue_type": "Greeting",
@@ -21576,7 +25126,7 @@
     "flags": "",
     "id": "18696176822029015",
     "prev_id": "25559172101309260",
-    "next_id": "274125546349017383",
+    "next_id": "18696176822029015F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 20,
@@ -21603,6 +25153,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18696176822029015F",
+    "prev_id": "18696176822029015",
+    "next_id": "274125546349017383",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 20,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "theldyn virith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Esto es Ald Velothi, @forastera#. ¿Buscas a alguien en particular? ¿Necesitas servicios? ¿O es que buscas algún lugar específico?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -21611,7 +25219,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "274125546349017383",
-    "prev_id": "18696176822029015",
+    "prev_id": "18696176822029015F",
     "next_id": "1545910535149798000",
     "data": {
       "dialogue_type": "Greeting",
@@ -21800,7 +25408,7 @@
     "flags": "",
     "id": "1359342322314428097",
     "prev_id": "310111353469141139",
-    "next_id": "1644399841459024313",
+    "next_id": "1359342322314428097F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 40,
@@ -21827,6 +25435,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1359342322314428097F",
+    "prev_id": "1359342322314428097",
+    "next_id": "1644399841459024313",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Velothi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida a Ald Velothi, @forastera#. No creo haberte visto por aquí antes. ¿En qué puedo servirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -21835,7 +25501,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1644399841459024313",
-    "prev_id": "1359342322314428097",
+    "prev_id": "1359342322314428097F",
     "next_id": "28464202951519130753",
     "data": {
       "dialogue_type": "Greeting",
@@ -22096,7 +25762,7 @@
     "flags": "",
     "id": "2463271141283621259",
     "prev_id": "1571273972288228365",
-    "next_id": "97954661051120155",
+    "next_id": "2463271141283621259F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 60,
@@ -22123,6 +25789,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2463271141283621259F",
+    "prev_id": "2463271141283621259",
+    "next_id": "97954661051120155",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que no nos conocemos, @forastera#. Me llamo %Name. ¿En qué puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -22131,7 +25855,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "97954661051120155",
-    "prev_id": "2463271141283621259",
+    "prev_id": "2463271141283621259F",
     "next_id": "24749969537626515",
     "data": {
       "dialogue_type": "Greeting",
@@ -24483,7 +28207,7 @@
     "flags": "",
     "id": "124025415162306748",
     "prev_id": "312233868197001883",
-    "next_id": "2568101152069719284",
+    "next_id": "124025415162306748F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -24521,6 +28245,75 @@
           "type": "Integer",
           "data": 75
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "124025415162306748F",
+    "prev_id": "124025415162306748",
+    "next_id": "2568101152069719284",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí no vas a ganar ningún concurso de popularidad, @forastera#. En fin, ¿cuál es tu problema?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24529,7 +28322,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2568101152069719284",
-    "prev_id": "124025415162306748",
+    "prev_id": "124025415162306748F",
     "next_id": "29211237192928831264",
     "data": {
       "dialogue_type": "Greeting",
@@ -24624,7 +28417,7 @@
     "flags": "",
     "id": "2235129792441530561",
     "prev_id": "29211237192928831264",
-    "next_id": "2368324508261765191",
+    "next_id": "2235129792441530561F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -24662,6 +28455,75 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2235129792441530561F",
+    "prev_id": "2235129792441530561",
+    "next_id": "2368324508261765191",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres tan popular como un cuenco de brea. ¿Y de quién es la culpa? Tuya, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24670,7 +28532,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2368324508261765191",
-    "prev_id": "2235129792441530561",
+    "prev_id": "2235129792441530561F",
     "next_id": "3178018216748532354",
     "data": {
       "dialogue_type": "Greeting",
@@ -24754,7 +28616,7 @@
     "flags": "",
     "id": "28241237242614217453",
     "prev_id": "3178018216748532354",
-    "next_id": "283238755243816603",
+    "next_id": "28241237242614217453F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -24781,6 +28643,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28241237242614217453F",
+    "prev_id": "28241237242614217453",
+    "next_id": "283238755243816603",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Acepta un consejo, @forastera#. Eres un extranjera, y los extranjeros no caen muy bien en Morrowind. Vuélvete más agradable o nadie te hablará.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24789,7 +28709,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "283238755243816603",
-    "prev_id": "28241237242614217453",
+    "prev_id": "28241237242614217453F",
     "next_id": "229989162320411118",
     "data": {
       "dialogue_type": "Greeting",

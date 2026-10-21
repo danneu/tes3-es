@@ -4694,7 +4694,7 @@
     "flags": "",
     "id": "302463345151697838",
     "prev_id": "30574862084628886",
-    "next_id": "12312192372035210158",
+    "next_id": "302463345151697838F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4721,6 +4721,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "302463345151697838F",
+    "prev_id": "302463345151697838",
+    "next_id": "12312192372035210158",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te doy la bienvenida, %PCName. Ha llegado la hora de que hablemos de cosas mayores. Te he observado desde que llegaste a Vvardenfell, y me has servido con fuerza y lealtad. Nadie más que el Nerevarine podría haber logrado tanto como tú. ¡Cuánto he esperado este momento! ¡Mi Nerevar, has vuelto a mí por fin! Desde mi Templo he visto a otros reclamar ese nombre, y los he visto caer. Ahora creo que @eres la Elegida# que anunció la profecía.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_MissingHand_02",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4729,7 +4787,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12312192372035210158",
-    "prev_id": "302463345151697838",
+    "prev_id": "302463345151697838F",
     "next_id": "907110961059216987",
     "data": {
       "dialogue_type": "Greeting",
@@ -16432,6 +16490,53 @@
     "flags": "",
     "id": "21840139682906620446",
     "prev_id": "27176376136947382",
+    "next_id": "21840139682906620446F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Olvyne Dobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Oye, %PCName. Te vi hablando con Felvan. Los dos se veían muy amigos. ¿Qué pasa? No estarás asustado ni nada, ¿verdad?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords_a",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21840139682906620446F",
+    "prev_id": "21840139682906620446",
     "next_id": "28322600298415826",
     "data": {
       "dialogue_type": "Greeting",
@@ -16459,6 +16564,17 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -16467,7 +16583,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28322600298415826",
-    "prev_id": "21840139682906620446",
+    "prev_id": "21840139682906620446F",
     "next_id": "46851215124814314",
     "data": {
       "dialogue_type": "Greeting",

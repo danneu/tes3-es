@@ -11591,7 +11591,7 @@
     "flags": "",
     "id": "26098124701462813987",
     "prev_id": "17069797242319491",
-    "next_id": "2977131965308834447",
+    "next_id": "26098124701462813987F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -11629,6 +11629,75 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26098124701462813987F",
+    "prev_id": "26098124701462813987",
+    "next_id": "2977131965308834447",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rigmor halfhand",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí? Tengo entendido que investigas el robo de Engar Melena-Helada. Algo terrible. Pero a ti te enviaron a investigar un crimen: ¿qué puedo hacer por ti, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Trial",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -11637,7 +11706,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2977131965308834447",
-    "prev_id": "26098124701462813987",
+    "prev_id": "26098124701462813987F",
     "next_id": "30556102651615731232",
     "data": {
       "dialogue_type": "Greeting",
@@ -12371,7 +12440,7 @@
     "flags": "",
     "id": "4255228791889067",
     "prev_id": "6991202761063622152",
-    "next_id": "5459204642516532497",
+    "next_id": "4255228791889067F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -12409,6 +12478,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4255228791889067F",
+    "prev_id": "4255228791889067",
+    "next_id": "5459204642516532497",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hace demasiado tiempo que estás infectado, y percibo en ti la sombra de la bestia. Aquí no eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -12417,7 +12555,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5459204642516532497",
-    "prev_id": "4255228791889067",
+    "prev_id": "4255228791889067F",
     "next_id": "2497260363070019146",
     "data": {
       "dialogue_type": "Greeting",
@@ -13524,7 +13662,7 @@
     "flags": "",
     "id": "1929830229122142844",
     "prev_id": "490618045126615171",
-    "next_id": "27099147812040728032",
+    "next_id": "1929830229122142844F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -13562,6 +13700,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1929830229122142844F",
+    "prev_id": "1929830229122142844",
+    "next_id": "27099147812040728032",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Intentaba explicarte, @forastera#, que tienes mucho que compensar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -13570,8 +13777,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27099147812040728032",
-    "prev_id": "1929830229122142844",
-    "next_id": "510835113482771",
+    "prev_id": "1929830229122142844F",
+    "next_id": "27099147812040728032F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -13609,6 +13816,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27099147812040728032F",
+    "prev_id": "27099147812040728032",
+    "next_id": "510835113482771",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí, @forastera#? ¿Cuáles son tus asuntos aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_CariusGone",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "misc_skull_Skaal",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -13617,7 +13893,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "510835113482771",
-    "prev_id": "27099147812040728032",
+    "prev_id": "27099147812040728032F",
     "next_id": "24638205231777111247",
     "data": {
       "dialogue_type": "Greeting",
@@ -24186,6 +24462,64 @@
     "flags": "",
     "id": "32149213684488912",
     "prev_id": "27533150712461921887",
+    "next_id": "32149213684488912F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gidar Verothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "¿Hay algún problema? Creí que ya estabas listo para partir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "Gidarfollow",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32149213684488912F",
+    "prev_id": "32149213684488912",
     "next_id": "23913345637994842",
     "data": {
       "dialogue_type": "Greeting",
@@ -24224,6 +24558,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24232,7 +24577,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23913345637994842",
-    "prev_id": "32149213684488912",
+    "prev_id": "32149213684488912F",
     "next_id": "10305268598373813",
     "data": {
       "dialogue_type": "Greeting",
@@ -24269,6 +24614,75 @@
     "flags": "",
     "id": "10305268598373813",
     "prev_id": "23913345637994842",
+    "next_id": "10305268598373813F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gidar Verothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "¿Conque tú eres la escolta? Bueno, está bien. Avísame cuando estés listo para partir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Gamin Girith",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Sabinus Oranius",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10305268598373813F",
+    "prev_id": "10305268598373813",
     "next_id": "14410146582869918431",
     "data": {
       "dialogue_type": "Greeting",
@@ -24318,6 +24732,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -24326,7 +24751,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14410146582869918431",
-    "prev_id": "10305268598373813",
+    "prev_id": "10305268598373813F",
     "next_id": "224541147282137952",
     "data": {
       "dialogue_type": "Greeting",

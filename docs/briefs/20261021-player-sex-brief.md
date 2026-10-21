@@ -107,7 +107,13 @@ with it:
   the player.
 - A faction rank name, which is a record name shared with `%PCRank`. It
   keeps the rank record's form (DECISIONS 390(6)); a word that would agree
-  with it is reworded away (393(4)).
+  with it is reworded away (393(4)). This holds where the line names the
+  player's rank ("eres el archimaestro de la Casa Redoran", "consejero").
+  A rank-like word the speaker uses to address her or to describe her
+  ("hermano", "amigo del clan" as a form of address or a bond) is not a
+  rank name: it follows her sex, as "@amiga del clan#" did in the pilot.
+- "miembro", which has one form for both sexes: "un miembro joven" stays
+  as it is.
 - Placeholders (`%PCName`, `%PCRace`, `%PCRank` and the rest), markup,
   cell names in `protect`, deliberate flavor.
 

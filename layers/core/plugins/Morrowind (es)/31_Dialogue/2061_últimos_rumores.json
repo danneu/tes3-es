@@ -129,6 +129,64 @@
     "flags": "",
     "id": "20824296581617511761",
     "prev_id": "3339147983143010601",
+    "next_id": "20824296581617511761F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eres el profetizado? Tiempos extraños. ¿Cuándo irás a la Montaña Roja para enfrentarte al Demonio Dagoth Ur? Cuando vayas, que nuestras bendiciones te acompañen.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20824296581617511761F",
+    "prev_id": "20824296581617511761",
     "next_id": "127921907676529544",
     "data": {
       "dialogue_type": "Topic",
@@ -167,6 +225,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -175,7 +244,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "127921907676529544",
-    "prev_id": "20824296581617511761",
+    "prev_id": "20824296581617511761F",
     "next_id": "1124094844717977",
     "data": {
       "dialogue_type": "Topic",
@@ -234,7 +303,7 @@
     "flags": "",
     "id": "1124094844717977",
     "prev_id": "127921907676529544",
-    "next_id": "2449632375284811909",
+    "next_id": "1124094844717977F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -261,6 +330,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1124094844717977F",
+    "prev_id": "1124094844717977",
+    "next_id": "2449632375284811909",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivimos tiempos extraños, @forastera#. Las voces que hablan en sueños dicen que el durmiente despierta. Dagoth Ur se agita bajo la Montaña Roja, y todas sus huestes se desbordarán y asolarán la tierra.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -269,7 +396,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2449632375284811909",
-    "prev_id": "1124094844717977",
+    "prev_id": "1124094844717977F",
     "next_id": "208222726320210747",
     "data": {
       "dialogue_type": "Topic",
@@ -604,7 +731,7 @@
     "flags": "",
     "id": "2006019135927810663",
     "prev_id": "2909914043309362504",
-    "next_id": "157921037894023261",
+    "next_id": "2006019135927810663F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -642,6 +769,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2006019135927810663F",
+    "prev_id": "2006019135927810663",
+    "next_id": "157921037894023261",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "danso indules",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -650,8 +846,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "157921037894023261",
-    "prev_id": "2006019135927810663",
-    "next_id": "14416162722671924727",
+    "prev_id": "2006019135927810663F",
+    "next_id": "157921037894023261F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -689,6 +885,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "157921037894023261F",
+    "prev_id": "157921037894023261",
+    "next_id": "14416162722671924727",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "relms gilvilo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -697,8 +962,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14416162722671924727",
-    "prev_id": "157921037894023261",
-    "next_id": "1805929061172984264",
+    "prev_id": "157921037894023261F",
+    "next_id": "14416162722671924727F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -736,6 +1001,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14416162722671924727F",
+    "prev_id": "14416162722671924727",
+    "next_id": "1805929061172984264",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saruse hloran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -744,8 +1078,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1805929061172984264",
-    "prev_id": "14416162722671924727",
-    "next_id": "2978954963063032333",
+    "prev_id": "14416162722671924727F",
+    "next_id": "1805929061172984264F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -783,6 +1117,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1805929061172984264F",
+    "prev_id": "1805929061172984264",
+    "next_id": "2978954963063032333",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daroso sethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -791,8 +1194,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2978954963063032333",
-    "prev_id": "1805929061172984264",
-    "next_id": "5492675653064323",
+    "prev_id": "1805929061172984264F",
+    "next_id": "2978954963063032333F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -830,6 +1233,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2978954963063032333F",
+    "prev_id": "2978954963063032333",
+    "next_id": "5492675653064323",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "balver sarethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -838,8 +1310,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5492675653064323",
-    "prev_id": "2978954963063032333",
-    "next_id": "32723168242952217421",
+    "prev_id": "2978954963063032333F",
+    "next_id": "5492675653064323F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -877,6 +1349,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5492675653064323F",
+    "prev_id": "5492675653064323",
+    "next_id": "32723168242952217421",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aroa nethalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -885,8 +1426,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32723168242952217421",
-    "prev_id": "5492675653064323",
-    "next_id": "2958920201298945",
+    "prev_id": "5492675653064323F",
+    "next_id": "32723168242952217421F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -924,6 +1465,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32723168242952217421F",
+    "prev_id": "32723168242952217421",
+    "next_id": "2958920201298945",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relur Faryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -932,8 +1542,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2958920201298945",
-    "prev_id": "32723168242952217421",
-    "next_id": "20262830956509475",
+    "prev_id": "32723168242952217421F",
+    "next_id": "2958920201298945F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -971,6 +1581,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2958920201298945F",
+    "prev_id": "2958920201298945",
+    "next_id": "20262830956509475",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "delmene helas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -979,8 +1658,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20262830956509475",
-    "prev_id": "2958920201298945",
-    "next_id": "2375960051218115641",
+    "prev_id": "2958920201298945F",
+    "next_id": "20262830956509475F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1018,6 +1697,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20262830956509475F",
+    "prev_id": "20262830956509475",
+    "next_id": "2375960051218115641",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "devas irano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -1026,8 +1774,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2375960051218115641",
-    "prev_id": "20262830956509475",
-    "next_id": "580528431196982528",
+    "prev_id": "20262830956509475F",
+    "next_id": "2375960051218115641F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1065,6 +1813,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2375960051218115641F",
+    "prev_id": "2375960051218115641",
+    "next_id": "580528431196982528",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevil malvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -1073,8 +1890,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "580528431196982528",
-    "prev_id": "2375960051218115641",
-    "next_id": "78306348167629049",
+    "prev_id": "2375960051218115641F",
+    "next_id": "580528431196982528F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1112,6 +1929,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "580528431196982528F",
+    "prev_id": "580528431196982528",
+    "next_id": "78306348167629049",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "adrusu rothrano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -1120,8 +2006,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "78306348167629049",
-    "prev_id": "580528431196982528",
-    "next_id": "111349392731216268",
+    "prev_id": "580528431196982528F",
+    "next_id": "78306348167629049F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1159,6 +2045,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "78306348167629049F",
+    "prev_id": "78306348167629049",
+    "next_id": "111349392731216268",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vilyn rervam",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -1167,8 +2122,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "111349392731216268",
-    "prev_id": "78306348167629049",
-    "next_id": "168465105441831242",
+    "prev_id": "78306348167629049F",
+    "next_id": "111349392731216268F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1206,6 +2161,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "111349392731216268F",
+    "prev_id": "111349392731216268",
+    "next_id": "168465105441831242",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dalse adren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué podría matar a dos ordenanzas sin darles tiempo a sacar las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tiene que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Se dice que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron exactamente igual?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "dreamer prophet",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "town_Vivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -1214,7 +2238,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "168465105441831242",
-    "prev_id": "111349392731216268",
+    "prev_id": "111349392731216268F",
     "next_id": "141843021585617905",
     "data": {
       "dialogue_type": "Topic",
@@ -3135,6 +4159,42 @@
     "flags": "",
     "id": "1609492421035532449",
     "prev_id": "3265124592075317631",
+    "next_id": "1609492421035532449F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Eiruki Hearth-Healer",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya te enteraste? Se robaron la cota de malla del señor. Intentan mantenerlo en secreto, pero van a rodar cabezas, de eso puedes estar seguro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1609492421035532449F",
+    "prev_id": "1609492421035532449",
     "next_id": "123112471718626755",
     "data": {
       "dialogue_type": "Topic",
@@ -3151,14 +4211,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Ya te enteraste? Se robaron la cota de malla del señor. Intentan mantenerlo en secreto, pero van a rodar cabezas, de eso puedes estar seguro.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "123112471718626755",
-    "prev_id": "1609492421035532449",
+    "prev_id": "1609492421035532449F",
     "next_id": "241431210126613909",
     "data": {
       "dialogue_type": "Topic",
@@ -4045,7 +5117,7 @@
     "flags": "",
     "id": "12336263242395314510",
     "prev_id": "1652242911944932224",
-    "next_id": "31744231322191314468",
+    "next_id": "12336263242395314510F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4061,14 +5133,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Mira, eres igualito a ese amigo especial de Crassius Curio del que todo el mundo hablaba. ¿Qué habrá sido de él? Ahora que lo pienso, todos los acompañantes de Curio han tenido ese aire. Si te topas con Curio, yo que tú tendría cuidado.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12336263242395314510F",
+    "prev_id": "12336263242395314510",
+    "next_id": "31744231322191314468",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nalasa sarothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mira, eres igualito a ese amiga especial de Crassius Curio del que todo el mundo hablaba. ¿Qué habrá sido de él? Ahora que lo pienso, todos los acompañantes de Curio han tenido ese aire. Si te topas con Curio, yo que tú tendría cuidado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "31744231322191314468",
-    "prev_id": "12336263242395314510",
+    "prev_id": "12336263242395314510F",
     "next_id": "20576310631896912755",
     "data": {
       "dialogue_type": "Topic",
@@ -5435,6 +6555,53 @@
     "flags": "",
     "id": "119292668938188446",
     "prev_id": "1010424767218039373",
+    "next_id": "119292668938188446F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ashumanu eraishah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, no sé si alguien más lo habrá visto, pero yo vi hace poco a un loco que andaba por las colinas al este de aquí. Iba cubierto de armadura de pies a cabeza, blandiendo la espada y murmurando que no había nadie que lo desafiara. Yo me mantendría lejos, viajero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Umbra",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_Umbra\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "119292668938188446F",
+    "prev_id": "119292668938188446",
     "next_id": "2285569511578711146",
     "data": {
       "dialogue_type": "Topic",
@@ -5462,6 +6629,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MS_Umbra\" 10"
@@ -5470,7 +6648,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2285569511578711146",
-    "prev_id": "119292668938188446",
+    "prev_id": "119292668938188446F",
     "next_id": "1091125581126610899",
     "data": {
       "dialogue_type": "Topic",
@@ -6814,7 +7992,7 @@
     "flags": "",
     "id": "27359308853209726135",
     "prev_id": "281781679220332355",
-    "next_id": "7897104801480424251",
+    "next_id": "27359308853209726135F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -6841,6 +8019,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27359308853209726135F",
+    "prev_id": "27359308853209726135",
+    "next_id": "7897104801480424251",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué puede matar a dos ordenanzas antes de que saquen las armas? ¿Degollarlos? Pasó aquí mismo, en Vivec. Tuvo que ser un hechicero o un vampiro. En la Oficina de los Vigías, en la Sala de la Justicia, les preocupa mandar a sus propios ordenanzas tras este asesino. Dicen que la Oficina de los Vigías busca ayuda de fuera. Tú eres @forastera#. ¿Sabías que a otros cinco forasteros los mataron de la misma manera?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Vivec; default; Dunmer; \r\nJournal town_Vivec 1"
@@ -6849,7 +8085,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7897104801480424251",
-    "prev_id": "27359308853209726135",
+    "prev_id": "27359308853209726135F",
     "next_id": "12808112932677520322",
     "data": {
       "dialogue_type": "Topic",
@@ -9845,7 +11081,7 @@
     "flags": "",
     "id": "29739240692420621646",
     "prev_id": "28000231562619521239",
-    "next_id": "1532512058430410891",
+    "next_id": "29739240692420621646F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -9894,6 +11130,86 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";random100 <= 33;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29739240692420621646F",
+    "prev_id": "29739240692420621646",
+    "next_id": "1532512058430410891",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Oíste que Bolvyn Venim mató a otro @forastera# en un duelo? El hombre era oficial de la guardia de la Casa, pero Bolvyn Venim insultó a sus antepasados durante una cena, así que el oficial no tuvo más remedio que exigirle satisfacción. Y, claro, no tenía ninguna posibilidad contra Venim. O sea que fue un asesinato, la verdad. Tú eres @forastera#, ¿verdad? Pues ten cuidado. Mucho ojo en tus tratos con Venim. O, mejor todavía, mantente lejos de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Redoran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";random100 <= 33;"
@@ -9902,7 +11218,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1532512058430410891",
-    "prev_id": "29739240692420621646",
+    "prev_id": "29739240692420621646F",
     "next_id": "279581339097492106",
     "data": {
       "dialogue_type": "Topic",

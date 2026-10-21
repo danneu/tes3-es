@@ -46,7 +46,7 @@
     "flags": "",
     "id": "18071325481132419998",
     "prev_id": "18440223781340522507",
-    "next_id": "147810004115789668",
+    "next_id": "18071325481132419998F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -84,6 +84,75 @@
           "type": "Integer",
           "data": -1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18071325481132419998F",
+    "prev_id": "18071325481132419998",
+    "next_id": "147810004115789668",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has roto la maldición! Veo que ya no ensombrece tu alma. Debes de tener mucha fuerza, mi amiga, para haber logrado algo así. No quiero ni imaginar los horrores que has visto mientras vivías con la bestia. Los skaal vuelven a contarte entre sus amigos. De hecho, te nombran Blodskaal, camarada de sangre de nuestro pueblo. Te darán un hogar aquí, la antigua casa de Rigmor Mediamano, donde podrás descansar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_FrostGiant2",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal BM_SkaalAttack 105"
@@ -92,8 +161,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "147810004115789668",
-    "prev_id": "18071325481132419998",
-    "next_id": "4063266311874511427",
+    "prev_id": "18071325481132419998F",
+    "next_id": "147810004115789668F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -131,6 +200,75 @@
           "type": "Integer",
           "data": -1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147810004115789668F",
+    "prev_id": "147810004115789668",
+    "next_id": "4063266311874511427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has roto la maldición! Veo que ya no ensombrece tu alma. Debes de tener mucha fuerza, mi amiga, para haber logrado algo así. No quiero ni imaginar los horrores que has visto mientras vivías con la bestia. Los skaal vuelven a contarte entre sus amigos. De hecho, te nombran Blodskaal, camarada de sangre de nuestro pueblo. Te darán un hogar aquí, la antigua casa de Rigmor Mediamano, donde podrás descansar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt2",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal BM_SkaalAttack 105"
@@ -139,8 +277,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4063266311874511427",
-    "prev_id": "147810004115789668",
-    "next_id": "21145196202606520375",
+    "prev_id": "147810004115789668F",
+    "next_id": "4063266311874511427F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -178,6 +316,75 @@
           "type": "Integer",
           "data": -1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4063266311874511427F",
+    "prev_id": "4063266311874511427",
+    "next_id": "21145196202606520375",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has roto la maldición! Veo que ya no ensombrece tu alma. Debes de tener mucha fuerza, mi amiga, para haber logrado algo así. No quiero ni imaginar los horrores que has visto mientras vivías con la bestia. Los skaal vuelven a contarte entre sus amigos. De hecho, te nombran Blodskaal, camarada de sangre de nuestro pueblo. Te darán un hogar aquí, la antigua casa de Rigmor Mediamano, donde podrás descansar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Ceremony2",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal BM_SkaalAttack 105"
@@ -186,8 +393,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21145196202606520375",
-    "prev_id": "4063266311874511427",
-    "next_id": "2943417785417314658",
+    "prev_id": "4063266311874511427F",
+    "next_id": "21145196202606520375F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -225,6 +432,75 @@
           "type": "Integer",
           "data": -1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21145196202606520375F",
+    "prev_id": "21145196202606520375",
+    "next_id": "2943417785417314658",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Has roto la maldición! Veo que ya no ensombrece tu alma. Debes de ser fuerte, mi amiga, para haber hecho algo así. No quiero ni imaginar los horrores que viste en tus días con la bestia. Vuelves a ser amiga de los skaal. Es más, los skaal te nombran Blodskaal, camarada de sangre de nuestro pueblo. Te daremos un hogar aquí, la antigua casa de Rigmor Mediamano, para que descanses. Ahora tenemos que hablar del Ristaag, una ceremonia skaal importante.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": -1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal BM_SkaalAttack 105"
@@ -233,8 +509,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2943417785417314658",
-    "prev_id": "21145196202606520375",
-    "next_id": "267401351120089973",
+    "prev_id": "21145196202606520375F",
+    "next_id": "2943417785417314658F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -272,6 +548,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_SkaalAttack 95\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2943417785417314658F",
+    "prev_id": "2943417785417314658",
+    "next_id": "267401351120089973",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has vivido demasiado tiempo con esta enfermedad, @forastera#. Aunque ya no la percibo en ti, veo algo aún más oscuro. Mientras no te libres de esta maldición, no eres bienvenida entre los skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "PCWerewolf",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal BM_SkaalAttack 95\r\nGoodbye"
@@ -280,7 +625,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "267401351120089973",
-    "prev_id": "2943417785417314658",
+    "prev_id": "2943417785417314658F",
     "next_id": "23353290681108016352",
     "data": {
       "dialogue_type": "Topic",
@@ -339,7 +684,7 @@
     "flags": "",
     "id": "23353290681108016352",
     "prev_id": "267401351120089973",
-    "next_id": "48049452924131351",
+    "next_id": "23353290681108016352F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -377,6 +722,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23353290681108016352F",
+    "prev_id": "23353290681108016352",
+    "next_id": "48049452924131351",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por favor, mi amiga. Cura esta enfermedad. Los skaal solo te deseamos el bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_SkaalAttack",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "hasdisease",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -385,7 +799,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "48049452924131351",
-    "prev_id": "23353290681108016352",
+    "prev_id": "23353290681108016352F",
     "next_id": "31293133642577323590",
     "data": {
       "dialogue_type": "Topic",

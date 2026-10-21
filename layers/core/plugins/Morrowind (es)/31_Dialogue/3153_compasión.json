@@ -10,6 +10,64 @@
     "flags": "",
     "id": "27238305751399731599",
     "prev_id": "",
+    "next_id": "27238305751399731599F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que eres un Falso Encarnado. Aún no estoy convencido, pero ya no confío en ti.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27238305751399731599F",
+    "prev_id": "27238305751399731599",
     "next_id": "15886269761989117617",
     "data": {
       "dialogue_type": "Topic",
@@ -48,6 +106,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -56,7 +125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15886269761989117617",
-    "prev_id": "27238305751399731599",
+    "prev_id": "27238305751399731599F",
     "next_id": "2312527976221225592",
     "data": {
       "dialogue_type": "Topic",
@@ -165,6 +234,64 @@
     "flags": "",
     "id": "29914238421347426986",
     "prev_id": "2002195351748419616",
+    "next_id": "29914238421347426986F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡¿Mataste a Bulfim gra-Shugharz?! ¡Debías curarla, no matarla! Quizá no seas el indicado para el Templo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "bulfim_gra_shugarz",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_Compassion",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_Compassion 200\r\nModDisposition -20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29914238421347426986F",
+    "prev_id": "29914238421347426986",
     "next_id": "2215026641968827092",
     "data": {
       "dialogue_type": "Topic",
@@ -203,6 +330,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_Compassion 200\r\nModDisposition -20"
@@ -211,7 +349,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2215026641968827092",
-    "prev_id": "29914238421347426986",
+    "prev_id": "29914238421347426986F",
     "next_id": "613064632292223605",
     "data": {
       "dialogue_type": "Topic",
@@ -259,6 +397,75 @@
     "flags": "",
     "id": "613064632292223605",
     "prev_id": "2215026641968827092",
+    "next_id": "613064632292223605F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has superado lo que esperaba de ti, %PCName. Eres tan ingenioso como compasivo, sin duda. ¿Estás preparado para más tareas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "p_cure_blight_s",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TT_Compassion",
+        "value": {
+          "type": "Integer",
+          "data": 99
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem \"p_cure_blight_s\" 1\r\nJournal TT_Compassion 100\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "613064632292223605F",
+    "prev_id": "613064632292223605",
     "next_id": "1996065662610329587",
     "data": {
       "dialogue_type": "Topic",
@@ -308,6 +515,17 @@
           "type": "Integer",
           "data": 99
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->RemoveItem \"p_cure_blight_s\" 1\r\nJournal TT_Compassion 100\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10"
@@ -316,7 +534,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1996065662610329587",
-    "prev_id": "613064632292223605",
+    "prev_id": "613064632292223605F",
     "next_id": "710824588833415125",
     "data": {
       "dialogue_type": "Topic",
@@ -375,6 +593,64 @@
     "flags": "",
     "id": "710824588833415125",
     "prev_id": "1996065662610329587",
+    "next_id": "710824588833415125F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una lástima. Pero se gastó en un acto virtuoso. Bien hecho, %PCName. ¿Estás preparado para más tareas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TT_Compassion",
+        "value": {
+          "type": "Integer",
+          "data": 99
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_Compassion 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "710824588833415125F",
+    "prev_id": "710824588833415125",
     "next_id": "2796670822571010700",
     "data": {
       "dialogue_type": "Topic",
@@ -413,6 +689,17 @@
           "type": "Integer",
           "data": 99
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_Compassion 100"
@@ -421,7 +708,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2796670822571010700",
-    "prev_id": "710824588833415125",
+    "prev_id": "710824588833415125F",
     "next_id": "102013759499815014",
     "data": {
       "dialogue_type": "Topic",

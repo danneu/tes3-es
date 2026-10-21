@@ -355,6 +355,53 @@
     "flags": "",
     "id": "3243621092015692",
     "prev_id": "1105133763022616003",
+    "next_id": "3243621092015692F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "baladas demnevanni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, claro. Tu historia resulta muy convincente. Y no hay duda sobre la prueba que ofreces. En general, me has parecido un colega agradable, y creo que eres un candidato de lo más adecuado para adalid de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_BaladasHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3243621092015692F",
+    "prev_id": "3243621092015692",
     "next_id": "21981902582582239",
     "data": {
       "dialogue_type": "Topic",
@@ -382,6 +429,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_BaladasHort\" 50"
@@ -390,7 +448,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21981902582582239",
-    "prev_id": "3243621092015692",
+    "prev_id": "3243621092015692F",
     "next_id": "1869485903228031883",
     "data": {
       "dialogue_type": "Topic",
@@ -571,6 +629,53 @@
     "flags": "",
     "id": "259563006370046043",
     "prev_id": "1941321473235020585",
+    "next_id": "259563006370046043F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Está bien. He oído tu historia. Y eres uno de los nuestros, así que supongo que te debo una respuesta directa. No tengo intención de nombrarte adalid de la Casa Telvanni. Es evidente que quieres usar el cargo de adalid para promover tus propios intereses dentro de la casa. Me niego a discutir más el tema. No cambiaré de opinión. Si sigues molestándome, te mataré. Esta discusión ha terminado.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_GothrenHort",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_GothrenHort\" 60\r\nModDisposition -50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "259563006370046043F",
+    "prev_id": "259563006370046043",
     "next_id": "1795163191477621951",
     "data": {
       "dialogue_type": "Topic",
@@ -598,6 +703,17 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_GothrenHort\" 60\r\nModDisposition -50\r\nGoodbye"
@@ -606,8 +722,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1795163191477621951",
-    "prev_id": "259563006370046043",
-    "next_id": "1828032094545019340",
+    "prev_id": "259563006370046043F",
+    "next_id": "1795163191477621951F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 80,
@@ -634,6 +750,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_GothrenHort\" 50\r\nModDisposition -50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1795163191477621951F",
+    "prev_id": "1795163191477621951",
+    "next_id": "1828032094545019340",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gothren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien. He oído tu historia. Y no eres uno de los nuestros, así que supongo que tendré que explicarme. Si no, seguirás molestándome. No tengo intención de nombrarte adalid de la Casa Telvanni. No conviene a los intereses Telvanni dar un puesto tan importante a un @forastera# desconocido y poco fiable, ajeno a la casa. No cambiaré de opinión. Si insistes en molestarme, lo lamentarás. Esta discusión ha terminado.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_GothrenHort",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_GothrenHort\" 50\r\nModDisposition -50\r\nGoodbye"
@@ -642,7 +816,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1828032094545019340",
-    "prev_id": "1795163191477621951",
+    "prev_id": "1795163191477621951F",
     "next_id": "12932262922113427634",
     "data": {
       "dialogue_type": "Topic",
@@ -895,6 +1069,53 @@
     "flags": "",
     "id": "524385222021717768",
     "prev_id": "1074817505277035869",
+    "next_id": "524385222021717768F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Qué bien, querido. ¿El adalid es esa cosa tonta que me mostraste? ¿Lo harías otra vez? ¡Ooooo! ¡Gracias! Ah. Querido. Cansada ahora. *Zzzzzz.* [Al parecer, la maestra Therana se ha quedado dormida a media frase.]",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TelvanniHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "524385222021717768F",
+    "prev_id": "524385222021717768",
     "next_id": "7095151171620528009",
     "data": {
       "dialogue_type": "Topic",
@@ -922,6 +1143,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -930,7 +1162,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7095151171620528009",
-    "prev_id": "524385222021717768",
+    "prev_id": "524385222021717768F",
+    "next_id": "7095151171620528009F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Les diste un adonis a todos los consejeros? ¿No? ¿Entonces esa cosa que me enseñaste? Me alegro, querido, de verdad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "HortatorVotes",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_TelvanniHort\" 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7095151171620528009F",
+    "prev_id": "7095151171620528009",
     "next_id": "3265056211926511389",
     "data": {
       "dialogue_type": "Topic",
@@ -958,6 +1237,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_TelvanniHort\" 50\r\nGoodbye"
@@ -966,7 +1256,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3265056211926511389",
-    "prev_id": "7095151171620528009",
+    "prev_id": "7095151171620528009F",
+    "next_id": "3265056211926511389F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres ver mi adonis? Ay, querido, ¿dónde lo puse? ¿En el sótano? ¿Qué dijiste? ¿Quieres SER un adonis? Bueno, si eso es lo que quieres, adelante. Recuerdo mi primer adonis. Tenía una cría de scrib y la guardaba en mi adonis, pero se la comió una araña. Con cuerpo de hombre. Abajo en el sótano. ¿Qué decías? ¿Adónde te fuiste?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B7_TheranaHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3265056211926511389F",
+    "prev_id": "3265056211926511389",
     "next_id": "178572816586007806",
     "data": {
       "dialogue_type": "Topic",
@@ -994,6 +1331,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1002,7 +1350,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "178572816586007806",
-    "prev_id": "3265056211926511389",
+    "prev_id": "3265056211926511389F",
     "next_id": "2343410077202749237",
     "data": {
       "dialogue_type": "Topic",
@@ -2239,6 +2587,42 @@
     "flags": "",
     "id": "99232018159223730",
     "prev_id": "418923825171972376",
+    "next_id": "99232018159223730F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Adalid? ¿El jefe de guerra de la Casa Telvanni? ¿Hace falta eso? ¿Por qué nadie me habla de estas cosas? En fin. ¿Quieres el trabajo? ¿Estás capacitado? Bien. Pues adelante. Me da igual. Sé el adalid. Ahora vete.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_NelothHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "99232018159223730F",
+    "prev_id": "99232018159223730",
     "next_id": "2910731691890924831",
     "data": {
       "dialogue_type": "Topic",
@@ -2255,14 +2639,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Adalid? ¿El jefe de guerra de la Casa Telvanni? ¿Hace falta eso? ¿Por qué nadie me habla de estas cosas? En fin. ¿Quieres el trabajo? ¿Estás capacitado? Bien. Pues adelante. Me da igual. Sé el adalid. Ahora vete.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"B7_NelothHort\" 50"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2910731691890924831",
-    "prev_id": "99232018159223730",
+    "prev_id": "99232018159223730F",
     "next_id": "309326522465923765",
     "data": {
       "dialogue_type": "Topic",
@@ -2764,6 +3160,53 @@
     "flags": "",
     "id": "20411115782606626116",
     "prev_id": "2555103552142726969",
+    "next_id": "20411115782606626116F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, entiendo. Estás dispuesto a asumir la responsabilidad, y yo estoy dispuesto a votar por ti como adalid. Creo que los demás consejeros Telvanni también cooperarán, aunque a algunos habrá que persuadirlos un poco. El maestro Neloth tiene mal carácter y la maestra Therana está perdiendo la cabeza. No eres hombre, así que le gustarás a la maestra Dratha. El archimagíster Gothren es otro problema. No te rechazará de frente, pero te dará largas sin fin. Te recomiendo que mates al archimagíster Gothren.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"B7_AryonHort\" 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20411115782606626116F",
+    "prev_id": "20411115782606626116",
     "next_id": "1912932156604710196",
     "data": {
       "dialogue_type": "Topic",
@@ -2791,6 +3234,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"B7_AryonHort\" 50"
@@ -2799,7 +3253,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1912932156604710196",
-    "prev_id": "20411115782606626116",
+    "prev_id": "20411115782606626116F",
     "next_id": "5638192752835019386",
     "data": {
       "dialogue_type": "Topic",

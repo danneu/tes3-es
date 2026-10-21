@@ -34,7 +34,7 @@
     "flags": "",
     "id": "6643274893123421616",
     "prev_id": "749914731240121175",
-    "next_id": "135133599266575988",
+    "next_id": "6643274893123421616F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -61,6 +61,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6643274893123421616F",
+    "prev_id": "6643274893123421616",
+    "next_id": "135133599266575988",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Camonna Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No vine a darte indicaciones, @forastera#. Ve y pregúntales a tus amigos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -69,7 +127,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "135133599266575988",
-    "prev_id": "6643274893123421616",
+    "prev_id": "6643274893123421616F",
     "next_id": "731756372583928808",
     "data": {
       "dialogue_type": "Topic",
@@ -2064,7 +2122,7 @@
     "flags": "",
     "id": "1085125169764525191",
     "prev_id": "21565221076732445",
-    "next_id": "1320715006169031411",
+    "next_id": "1085125169764525191F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -2135,6 +2193,108 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Gnaar Mok;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1085125169764525191F",
+    "prev_id": "1085125169764525191",
+    "next_id": "1320715006169031411",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Gnaar Mok",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Descanso de Druegh-jigger es la única taberna. El Feudo Arenim es un feudo Hlaalu, así que los sirvientes y parientes pueden conseguir camas y servicios ahí. Y, aparte de un puñado de chozas de pescadores, eso es todo lo que hay en Gnaar Mok. Ah, y el local de Nadene Rotheran es territorio de la Camonna Tong. Pero tú eres @forastera#. Ahí NO quieres meterte. Valveli Arelas, en el muelle, ofrece pasaje en barco a Hla Oad y Khuul.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nadene rotheran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "valveli arelas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotClass",
+        "function": "NotClass",
+        "comparison": "Equal",
+        "id": "Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Gnaar Mok, Choza de Nadene Rotheran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Gnaar Mok;"
@@ -2143,7 +2303,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1320715006169031411",
-    "prev_id": "1085125169764525191",
+    "prev_id": "1085125169764525191F",
     "next_id": "785317362024314446",
     "data": {
       "dialogue_type": "Topic",

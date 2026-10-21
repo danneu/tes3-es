@@ -567,7 +567,7 @@
     "flags": "",
     "id": "313921700382721226",
     "prev_id": "8310289551400716447",
-    "next_id": "236862164823713248",
+    "next_id": "313921700382721226F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -616,6 +616,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "313921700382721226F",
+    "prev_id": "313921700382721226",
+    "next_id": "236862164823713248",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo ha cambiado. Ahora el Templo dice que eres la Encarnada y Nerevarine de la profecía. Cuesta acostumbrarse. Pero nuestras esperanzas y plegarias te acompañan a la Montaña Roja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -624,8 +704,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "236862164823713248",
-    "prev_id": "313921700382721226",
-    "next_id": "21989131261812611",
+    "prev_id": "313921700382721226F",
+    "next_id": "236862164823713248F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -663,6 +743,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "236862164823713248F",
+    "prev_id": "236862164823713248",
+    "next_id": "21989131261812611",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida de nuevo, Nerevarine. Y gracias por todo lo que has hecho. Tu nombre y tus hazañas están en boca de todos. Dime... ¿encontraste muchos tesoros en la Montaña Roja?",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -671,8 +820,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21989131261812611",
-    "prev_id": "236862164823713248",
-    "next_id": "2313659232599217051",
+    "prev_id": "236862164823713248F",
+    "next_id": "21989131261812611F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -710,6 +859,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21989131261812611F",
+    "prev_id": "21989131261812611",
+    "next_id": "2313659232599217051",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida de nuevo, Nerevarine. Y gracias por todo lo que has hecho. Tu nombre y tus hazañas están en boca de todos. Dime... ¿encontraste muchos tesoros en la Montaña Roja?",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition 10"
@@ -718,8 +936,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2313659232599217051",
-    "prev_id": "21989131261812611",
-    "next_id": "244898016126088449",
+    "prev_id": "21989131261812611F",
+    "next_id": "2313659232599217051F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -768,6 +986,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2313659232599217051F",
+    "prev_id": "2313659232599217051",
+    "next_id": "244898016126088449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Hlaalu",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo dice que Vivec le ha retirado la maldición al Nerevarine y que la persecución de los Sacerdotes Disidentes terminó. Pero si eres la Encarnada y Nerevarine de la profecía, ¿no deberías estar en la Montaña Roja peleando contra Dagoth Ur?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -776,7 +1074,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "244898016126088449",
-    "prev_id": "2313659232599217051",
+    "prev_id": "2313659232599217051F",
     "next_id": "6226224081015526199",
     "data": {
       "dialogue_type": "Topic",
@@ -929,7 +1227,7 @@
     "flags": "",
     "id": "2656232161960827852",
     "prev_id": "3025523536158696475",
-    "next_id": "104078313290277623",
+    "next_id": "2656232161960827852F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1000,6 +1298,108 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2656232161960827852F",
+    "prev_id": "2656232161960827852",
+    "next_id": "104078313290277623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todo el mundo habla de ello. Se ha levantado la maldición sobre el Nerevarine. La persecución de los Sacerdotes Disidentes terminó. Vivec dice que eres la Encarnada de la profecía. Son noticias esperanzadoras. Pero nadie dormirá tranquilo hasta que vayas a la Montaña Roja y acabes con Dagoth Ur y la Sexta Casa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotFaction",
+        "function": "NotFaction",
+        "comparison": "Equal",
+        "id": "Ashlanders",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotCell",
+        "function": "NotCell",
+        "comparison": "Equal",
+        "id": "Caverna del Encarnado",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1008,7 +1408,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "104078313290277623",
-    "prev_id": "2656232161960827852",
+    "prev_id": "2656232161960827852F",
     "next_id": "19166218799409018",
     "data": {
       "dialogue_type": "Topic",
@@ -1233,6 +1633,53 @@
     "flags": "",
     "id": "12658279681169618925",
     "prev_id": "14350201462720024778",
+    "next_id": "12658279681169618925F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Querías que te nombraran Nerevarine, y te he nombrado Nerevarine. ¿No estás satisfecho?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12658279681169618925F",
+    "prev_id": "12658279681169618925",
     "next_id": "31724250072172831019",
     "data": {
       "dialogue_type": "Topic",
@@ -1260,6 +1707,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
@@ -1268,7 +1726,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31724250072172831019",
-    "prev_id": "12658279681169618925",
+    "prev_id": "12658279681169618925F",
     "next_id": "12310605815888204",
     "data": {
       "dialogue_type": "Topic",
@@ -2025,7 +2483,7 @@
     "flags": "",
     "id": "1608012281368725721",
     "prev_id": "2010422150163519866",
-    "next_id": "29752248941652918125",
+    "next_id": "1608012281368725721F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2052,6 +2510,64 @@
           "type": "Integer",
           "data": 45
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1608012281368725721F",
+    "prev_id": "1608012281368725721",
+    "next_id": "29752248941652918125",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eres el Nerevarine? Pero... eres un @forastera#. ¿Cómo puede ser? ¡Cuántas maravillas hay en el mundo! Antes yo era esclava; ahora soy compañera del Nerevarine y prometida de un jefe Zainab.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2060,7 +2576,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29752248941652918125",
-    "prev_id": "1608012281368725721",
+    "prev_id": "1608012281368725721F",
     "next_id": "27350152761467025100",
     "data": {
       "dialogue_type": "Topic",
@@ -2274,7 +2790,7 @@
     "flags": "",
     "id": "22466138011353127518",
     "prev_id": "3117512738144743548",
-    "next_id": "3002118323309994622",
+    "next_id": "22466138011353127518F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2312,6 +2828,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 15; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22466138011353127518F",
+    "prev_id": "22466138011353127518",
+    "next_id": "3002118323309994622",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya. ¿Conque mataste al vampiro Calvario? Ejem. Bueno. Con gusto te reconoceré como el Nerevarine Zainab. Pero... quien pide un honor al ashkhan acostumbra ofrecerle un regalo generoso como señal de respeto. Como eres un @forastera# y no conoces nuestras costumbres, te haré el gran favor de decirte qué regalo deseo recibir: una prometida Telvanni de alta cuna. Bonita, entrada en carnes, de caderas anchas para que me dé muchos hijos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "calvario",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 15; \r\nChoice \"Continúa.\" 3"
@@ -2320,7 +2905,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3002118323309994622",
-    "prev_id": "22466138011353127518",
+    "prev_id": "22466138011353127518F",
+    "next_id": "3002118323309994622F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te has ocupado del vampiro Calvario? ¿No? ¿De veras? ¿Olvidaste nuestra pequeña charla? Me pediste que te encargara una tarea, y te sugerí que fueras a matar al vampiro Calvario en la cercana Tumba Ancestral Nerano. ¡Sol y viento, hombre! ¿Cómo puedes ser tan olvidadizo? ¿ESO es propio de un gran jefe de guerra?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3002118323309994622F",
+    "prev_id": "3002118323309994622",
     "next_id": "181057483115533849",
     "data": {
       "dialogue_type": "Topic",
@@ -2348,6 +2980,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad"
@@ -2356,7 +2999,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "181057483115533849",
-    "prev_id": "3002118323309994622",
+    "prev_id": "3002118323309994622F",
     "next_id": "92132424381704403",
     "data": {
       "dialogue_type": "Topic",
@@ -2404,6 +3047,64 @@
     "flags": "",
     "id": "92132424381704403",
     "prev_id": "181057483115533849",
+    "next_id": "92132424381704403F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien. Un vampiro llamado Calvario se refugió en la cercana Tumba Ancestral Nerano. Si eres tan digno como dices, deshacerte de él debería ser cosa de nada. Ya está. Ahí tienes tu tarea. ¿Y ahora me dejarías en paz un rato?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30; CHOICE 5;\r\nJournal \"B3_ZainabBride\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "92132424381704403F",
+    "prev_id": "92132424381704403",
     "next_id": "196463234774831796",
     "data": {
       "dialogue_type": "Topic",
@@ -2442,6 +3143,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30; CHOICE 5;\r\nJournal \"B3_ZainabBride\" 5"
@@ -2450,8 +3162,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "196463234774831796",
-    "prev_id": "92132424381704403",
-    "next_id": "25981159422980310401",
+    "prev_id": "92132424381704403F",
+    "next_id": "196463234774831796F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2489,6 +3201,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30; CHOICE 2;\r\nChoice \"Pides a Kaushad que te asigne una labor.\" 5 \"Persuades a Kaushad de que eres tú.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "196463234774831796F",
+    "prev_id": "196463234774831796",
+    "next_id": "25981159422980310401",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ja, ja! Disculpa. No me tomes por grosero. Pero, en serio, ¿tú misma te crees esa historia? No quiero ofenderte, pero admítelo: eres un @forastera# y no sabes nada de nuestras costumbres. ¿Cómo vas a ser nuestro jefe de guerra? ¿Qué ashkhan con cabeza te elegiría para dirigir las tribus? Ja, ja.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30; CHOICE 2;\r\nChoice \"Pides a Kaushad que te asigne una labor.\" 5 \"Persuades a Kaushad de que eres tú.\" 6"
@@ -2497,7 +3278,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25981159422980310401",
-    "prev_id": "196463234774831796",
+    "prev_id": "196463234774831796F",
     "next_id": "67666712799429931",
     "data": {
       "dialogue_type": "Topic",
@@ -2545,7 +3326,7 @@
     "flags": "",
     "id": "67666712799429931",
     "prev_id": "25981159422980310401",
-    "next_id": "1402518176807520906",
+    "next_id": "67666712799429931F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -2572,6 +3353,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30; \r\nChoice \"Educadamente alejas la conversación de ese tema.\" 1 \"Cuentas tu historia, muestras tus pruebas y pides ser nombrado Nerevarine.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "67666712799429931F",
+    "prev_id": "67666712799429931",
+    "next_id": "1402518176807520906",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos oído los rumores. Sabemos que eres el @forastera# que afirma cumplir las profecías Nerevarine. Pero enséñanos, %PCName... ¿cómo podría un @forastera# ser el Nerevarine?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30; \r\nChoice \"Educadamente alejas la conversación de ese tema.\" 1 \"Cuentas tu historia, muestras tus pruebas y pides ser nombrado Nerevarine.\" 2"
@@ -2580,8 +3419,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1402518176807520906",
-    "prev_id": "67666712799429931",
-    "next_id": "167812978418042573",
+    "prev_id": "67666712799429931F",
+    "next_id": "1402518176807520906F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2608,6 +3447,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30;\r\nJournal \"B3_ZainabBride\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1402518176807520906F",
+    "prev_id": "1402518176807520906",
+    "next_id": "167812978418042573",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos oído los rumores. Sabemos que eres el @forastera# que afirma cumplir las profecías Nerevarine. Pero ¿cómo podría un @forastera# ser el Nerevarine? Tienes que admitirlo... suena a disparate. Pareces bastante agradable, y fuerte y sano para ser un @forastera#. Pero perdona si no estoy dispuesto a tomarme en serio tus pretensiones.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30;\r\nJournal \"B3_ZainabBride\" 1"
@@ -2616,7 +3513,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "167812978418042573",
-    "prev_id": "1402518176807520906",
+    "prev_id": "1402518176807520906F",
     "next_id": "1667186542506425804",
     "data": {
       "dialogue_type": "Topic",
@@ -2653,7 +3550,7 @@
     "flags": "",
     "id": "1667186542506425804",
     "prev_id": "167812978418042573",
-    "next_id": "183689411791916645",
+    "next_id": "1667186542506425804F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2713,6 +3610,97 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal; Journal \"A2-6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1667186542506425804F",
+    "prev_id": "1667186542506425804",
+    "next_id": "183689411791916645",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un @forastera#. No sorprende que no sepas comportarte. Pero sorprende que no sepas escuchar. No hablaremos de esto hasta que muestres cortesía a mis gulakhans.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B2a_Kausi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B2b_Dutadalk",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B2c_Yenammu",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Sinnammu Mirpal; Journal \"A2-6_Incarnate\" >= 50;"
@@ -2721,7 +3709,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "183689411791916645",
-    "prev_id": "1667186542506425804",
+    "prev_id": "1667186542506425804F",
     "next_id": "6230158342492029403",
     "data": {
       "dialogue_type": "Topic",
@@ -2996,7 +3984,7 @@
     "flags": "",
     "id": "497629294140376717",
     "prev_id": "2535824416190717409",
-    "next_id": "72021838794715128",
+    "next_id": "497629294140376717F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3023,6 +4011,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Kausi; Journal \"A2-6_Incarnate\" >= 50; \r\nJournal B2a_Kausi 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "497629294140376717F",
+    "prev_id": "497629294140376717",
+    "next_id": "72021838794715128",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kausi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vienes a reclamar el nombre de Nerevarine? Espero que vengas a hacer las proezas del Nerevarine. Necesitamos las proezas, no el nombre. Debes hablar con la mujer sabia, Sinnammu Mirpal. Somos una tribu pobre y triste, sin ashkhan, guiada por una mujer sabia. Y nosotros somos sus gulakhans. Lo decimos con vergüenza, pues somos tan débiles e indefensos como niños. Ve a verla, @forastera#. Dile que harás las proezas de un héroe y salvarás a los Ahemmusa. Quizá entonces te hayas ganado el nombre de \"Nerevarine\".",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Kausi; Journal \"A2-6_Incarnate\" >= 50; \r\nJournal B2a_Kausi 1"
@@ -3031,7 +4077,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "72021838794715128",
-    "prev_id": "497629294140376717",
+    "prev_id": "497629294140376717F",
     "next_id": "2297194901202529088",
     "data": {
       "dialogue_type": "Topic",
@@ -3068,7 +4114,7 @@
     "flags": "",
     "id": "2297194901202529088",
     "prev_id": "72021838794715128",
-    "next_id": "295522058519163840",
+    "next_id": "2297194901202529088F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3095,6 +4141,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2297194901202529088F",
+    "prev_id": "2297194901202529088",
+    "next_id": "295522058519163840",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_peakstar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
@@ -3103,7 +4207,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "295522058519163840",
-    "prev_id": "2297194901202529088",
+    "prev_id": "2297194901202529088F",
     "next_id": "105616972233494640",
     "data": {
       "dialogue_type": "Topic",
@@ -3140,7 +4244,7 @@
     "flags": "",
     "id": "105616972233494640",
     "prev_id": "295522058519163840",
-    "next_id": "1812419429233622434",
+    "next_id": "105616972233494640F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3156,14 +4260,109 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido. No debes fallar.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "105616972233494640F",
+    "prev_id": "105616972233494640",
+    "next_id": "1812419429233622434",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_peakstar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida. No debes fallar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1812419429233622434",
-    "prev_id": "105616972233494640",
+    "prev_id": "105616972233494640F",
+    "next_id": "1812419429233622434F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_ane teria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1812419429233622434F",
+    "prev_id": "1812419429233622434",
     "next_id": "96513077718829414",
     "data": {
       "dialogue_type": "Topic",
@@ -3179,7 +4378,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido.",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida.",
     "filters": [
       {
         "index": 0,
@@ -3191,6 +4390,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
@@ -3199,8 +4409,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "96513077718829414",
-    "prev_id": "1812419429233622434",
-    "next_id": "616548381509112558",
+    "prev_id": "1812419429233622434F",
+    "next_id": "96513077718829414F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3216,14 +4426,109 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido. No debes fallar.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "96513077718829414F",
+    "prev_id": "96513077718829414",
+    "next_id": "616548381509112558",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_ane teria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida. No debes fallar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "616548381509112558",
-    "prev_id": "96513077718829414",
+    "prev_id": "96513077718829414F",
+    "next_id": "616548381509112558F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_conoon chodal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "616548381509112558F",
+    "prev_id": "616548381509112558",
     "next_id": "103092852867521924",
     "data": {
       "dialogue_type": "Topic",
@@ -3239,7 +4544,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido.",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida.",
     "filters": [
       {
         "index": 0,
@@ -3251,6 +4556,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
@@ -3259,8 +4575,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "103092852867521924",
-    "prev_id": "616548381509112558",
-    "next_id": "99022212516343551",
+    "prev_id": "616548381509112558F",
+    "next_id": "103092852867521924F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3276,14 +4592,109 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido. No debes fallar.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "103092852867521924F",
+    "prev_id": "103092852867521924",
+    "next_id": "99022212516343551",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_conoon chodal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida. No debes fallar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "99022212516343551",
-    "prev_id": "103092852867521924",
+    "prev_id": "103092852867521924F",
+    "next_id": "99022212516343551F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_erur-dan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "99022212516343551F",
+    "prev_id": "99022212516343551",
     "next_id": "139438588222717816",
     "data": {
       "dialogue_type": "Topic",
@@ -3299,7 +4710,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido.",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida.",
     "filters": [
       {
         "index": 0,
@@ -3311,6 +4722,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
@@ -3319,8 +4741,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "139438588222717816",
-    "prev_id": "99022212516343551",
-    "next_id": "507417822417627591",
+    "prev_id": "99022212516343551F",
+    "next_id": "139438588222717816F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3336,14 +4758,109 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido. No debes fallar.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "139438588222717816F",
+    "prev_id": "139438588222717816",
+    "next_id": "507417822417627591",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_erur-dan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida. No debes fallar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "507417822417627591",
-    "prev_id": "139438588222717816",
+    "prev_id": "139438588222717816F",
+    "next_id": "507417822417627591F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_hort_ledd",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "507417822417627591F",
+    "prev_id": "507417822417627591",
     "next_id": "16075268122032629973",
     "data": {
       "dialogue_type": "Topic",
@@ -3359,7 +4876,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido.",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida.",
     "filters": [
       {
         "index": 0,
@@ -3371,6 +4888,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
@@ -3379,8 +4907,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16075268122032629973",
-    "prev_id": "507417822417627591",
-    "next_id": "70014377241521193",
+    "prev_id": "507417822417627591F",
+    "next_id": "16075268122032629973F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3396,15 +4924,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido. No debes fallar.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16075268122032629973F",
+    "prev_id": "16075268122032629973",
+    "next_id": "70014377241521193",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_hort_ledd",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida. No debes fallar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "70014377241521193",
-    "prev_id": "16075268122032629973",
-    "next_id": "583825599921339",
+    "prev_id": "16075268122032629973F",
+    "next_id": "70014377241521193F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3431,6 +5007,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "70014377241521193F",
+    "prev_id": "70014377241521193",
+    "next_id": "583825599921339",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_idrenie nerot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Demonio está muerto y la plaga ha desaparecido. Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
@@ -3439,8 +5073,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "583825599921339",
-    "prev_id": "70014377241521193",
-    "next_id": "18847189093137628129",
+    "prev_id": "70014377241521193F",
+    "next_id": "583825599921339F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -3456,14 +5090,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Tú eres el Nerevarine. Tú eres el Encarnado. Tú eres el elegido. No debes fallar.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "583825599921339F",
+    "prev_id": "583825599921339",
+    "next_id": "18847189093137628129",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ghost_npc_idrenie nerot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú eres el Nerevarine. Tú eres la Encarnada. Tú eres la Elegida. No debes fallar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Peakstar; Journal \"A2_6_Incarnate\" <= 50;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "18847189093137628129",
-    "prev_id": "583825599921339",
+    "prev_id": "583825599921339F",
     "next_id": "290382292946215260",
     "data": {
       "dialogue_type": "Topic",
@@ -4301,7 +5983,7 @@
     "flags": "",
     "id": "2750569791061015535",
     "prev_id": "1127613956580613760",
-    "next_id": "195381810934932090",
+    "next_id": "2750569791061015535F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -4328,6 +6010,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2750569791061015535F",
+    "prev_id": "2750569791061015535",
+    "next_id": "195381810934932090",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los ashlanders tenemos una profecía: algún día, una reencarnación del héroe legendario Nerevar unirá a los dunmer contra los invasores forasteros, los expulsará de nuestras tierras y restaurará la antigua fe y el honor de los pueblos elfos oscuros, tal como nos enseñó el profeta Veloth. Como eres @forastera#, no corresponde que hablemos contigo de esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4336,7 +6076,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "195381810934932090",
-    "prev_id": "2750569791061015535",
+    "prev_id": "2750569791061015535F",
     "next_id": "52912644057432601",
     "data": {
       "dialogue_type": "Topic",

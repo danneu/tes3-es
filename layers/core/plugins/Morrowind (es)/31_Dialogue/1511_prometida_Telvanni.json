@@ -10,7 +10,7 @@
     "flags": "",
     "id": "18294124081883425261",
     "prev_id": "",
-    "next_id": "23585283422667725",
+    "next_id": "18294124081883425261F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18294124081883425261F",
+    "prev_id": "18294124081883425261",
+    "next_id": "23585283422667725",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Desde luego, es encantadora, @forastera#. Gracias de nuevo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 60"
@@ -45,8 +103,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23585283422667725",
-    "prev_id": "18294124081883425261",
-    "next_id": "173684618123225277",
+    "prev_id": "18294124081883425261F",
+    "next_id": "23585283422667725F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +131,64 @@
           "type": "Integer",
           "data": 55
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 55; \r\nJournal \"B3_ZainabBride\" 60\r\nplayer->additem \"Exquisite_Shirt_01_Wedding\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23585283422667725F",
+    "prev_id": "23585283422667725",
+    "next_id": "173684618123225277",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[susurrando] ¡Psst! ¡Eh, @forastera#! No me creas tan tonto. Claro que me doy cuenta de que me engañaste. No me importa. De hecho, creo que fuiste muy listo al embaucar al jefe de los Zainab, y creo que quizá un Nerevarine listo no sea tan mala cosa después de todo. Además, ahora estoy MUCHO más feliz con esta buena muchacha de lo que habría estado con una dama Telvanni presuntuosa. Y aquí tienes un pequeño obsequio. De mi parte. Quizá cuando la uses te acuerdes de Falura Llervu y de mí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 55; \r\nJournal \"B3_ZainabBride\" 60\r\nplayer->additem \"Exquisite_Shirt_01_Wedding\" 1"
@@ -81,7 +197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "173684618123225277",
-    "prev_id": "23585283422667725",
+    "prev_id": "23585283422667725F",
     "next_id": "1772430844181427661",
     "data": {
       "dialogue_type": "Topic",
@@ -190,6 +306,65 @@
     "flags": "",
     "id": "2929320962185013745",
     "prev_id": "1357831872547726721",
+    "next_id": "2929320962185013745F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "therana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Qué encanto, querido, pero creo que no. Tengo mucho por hacer aquí. Además, ya estoy casada. Estoy bastante segura. Avos. O Aven. Creo. Un hombrecillo. Anda por aquí, en alguna parte. Una especie de cosa mágica. Bastante gracioso, la verdad. ¿Te lo conté? ¿Lo fácil que es confundir esas coordenadas caretellianas? Ay, cielos... para morirse de risa. Bastante gracioso. Sí, en efecto. Eh... ¿De qué estábamos hablando?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Therana;",
+    "_note": "\"caretellianas\" renders the English \"caretellian coordinates\"; an invented word, not a misspelling."
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2929320962185013745F",
+    "prev_id": "2929320962185013745",
     "next_id": "717026031309014817",
     "data": {
       "dialogue_type": "Topic",
@@ -228,6 +403,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Therana;",
@@ -237,7 +423,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "717026031309014817",
-    "prev_id": "2929320962185013745",
+    "prev_id": "2929320962185013745F",
     "next_id": "231186656100951150",
     "data": {
       "dialogue_type": "Topic",

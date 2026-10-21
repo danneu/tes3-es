@@ -58,6 +58,53 @@
     "flags": "",
     "id": "29754274322251324644",
     "prev_id": "26003290602717310479",
+    "next_id": "29754274322251324644F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No puedo ascenderte si no perteneces a la Casa Hlaalu, ¿o sí, querido?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29754274322251324644F",
+    "prev_id": "29754274322251324644",
     "next_id": "3026219951219216473",
     "data": {
       "dialogue_type": "Topic",
@@ -85,6 +132,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -93,7 +151,43 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3026219951219216473",
-    "prev_id": "29754274322251324644",
+    "prev_id": "29754274322251324644F",
+    "next_id": "3026219951219216473F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Eres el nuevo gran maestro de la Casa Hlaalu, %PCName. Incluso superas en rango a tu Tío Crassius. ¿Hasta dónde quieres llegar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3026219951219216473F",
+    "prev_id": "3026219951219216473",
     "next_id": "27082252162155919761",
     "data": {
       "dialogue_type": "Topic",
@@ -110,14 +204,26 @@
     "player_faction": "Hlaalu",
     "sound_path": "",
     "text": "Eres el nuevo gran maestro de la Casa Hlaalu, %PCName. Incluso superas en rango a tu Tío Crassius. ¿Hasta dónde quieres llegar?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "27082252162155919761",
-    "prev_id": "3026219951219216473",
+    "prev_id": "3026219951219216473F",
     "next_id": "3004932586283503729",
     "data": {
       "dialogue_type": "Topic",
@@ -214,6 +320,53 @@
     "flags": "",
     "id": "16834306132881313515",
     "prev_id": "10104138211035623256",
+    "next_id": "16834306132881313515F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 4
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "Eres un candidato ideal, bomboncito, con todas las habilidades que buscamos los Hlaalu... Pero aún no nos has hecho suficientes favores a mí y a los demás de la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16834306132881313515F",
+    "prev_id": "16834306132881313515",
     "next_id": "1009130211755232733",
     "data": {
       "dialogue_type": "Topic",
@@ -241,6 +394,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -249,7 +413,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1009130211755232733",
-    "prev_id": "16834306132881313515",
+    "prev_id": "16834306132881313515F",
     "next_id": "19872161802878912169",
     "data": {
       "dialogue_type": "Topic",
@@ -700,7 +864,7 @@
     "flags": "",
     "id": "4972191472721519374",
     "prev_id": "8466135031099923993",
-    "next_id": "3053625967243672619",
+    "next_id": "4972191472721519374F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -716,14 +880,62 @@
     "player_faction": "Hlaalu",
     "sound_path": "",
     "text": "No puedo ascenderte más. Tienes que encontrar un padrino entre los consejeros Hlaalu. Como eres extranjero, deberías hablar con Crassius Curio. Dudo que alguno de los demás consejeros te respalde.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4972191472721519374F",
+    "prev_id": "4972191472721519374",
+    "next_id": "3053625967243672619",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Hlaalu",
+    "sound_path": "",
+    "text": "No puedo ascenderte más. Tienes que encontrar un padrino entre los consejeros Hlaalu. Como eres extranjera, deberías hablar con Crassius Curio. Dudo que alguno de los demás consejeros te respalde.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "3053625967243672619",
-    "prev_id": "4972191472721519374",
+    "prev_id": "4972191472721519374F",
     "next_id": "832320766971630749",
     "data": {
       "dialogue_type": "Topic",
@@ -892,6 +1104,53 @@
     "flags": "",
     "id": "16689258602436323803",
     "prev_id": "647816445164239167",
+    "next_id": "16689258602436323803F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Eres consejero y eres nuestro adalid. No veo razón para no nombrarte el nuevo %NextPCRank de la Casa Redoran. Felicidades, %NextPCRank %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_VenimHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16689258602436323803F",
+    "prev_id": "16689258602436323803",
     "next_id": "9386255432717911047",
     "data": {
       "dialogue_type": "Topic",
@@ -919,6 +1178,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -927,7 +1197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9386255432717911047",
-    "prev_id": "16689258602436323803",
+    "prev_id": "16689258602436323803F",
     "next_id": "1207914543323010649",
     "data": {
       "dialogue_type": "Topic",
@@ -3629,6 +3899,53 @@
     "flags": "",
     "id": "29968223914325815",
     "prev_id": "31153659443617006",
+    "next_id": "29968223914325815F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Cumple con honor los mandatos de ejecución y ponte a practicar tus habilidades. Aún no estás preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29968223914325815F",
+    "prev_id": "29968223914325815",
     "next_id": "65412813424900431",
     "data": {
       "dialogue_type": "Topic",
@@ -3656,6 +3973,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3664,7 +3992,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "65412813424900431",
-    "prev_id": "29968223914325815",
+    "prev_id": "29968223914325815F",
     "next_id": "14133143502354820053",
     "data": {
       "dialogue_type": "Topic",
@@ -3917,6 +4245,53 @@
     "flags": "",
     "id": "1894280941600718005",
     "prev_id": "753630530427715364",
+    "next_id": "1894280941600718005F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cumple tus tareas y ponte a practicar tus habilidades. Aún no estás preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1894280941600718005F",
+    "prev_id": "1894280941600718005",
     "next_id": "2962924587392114456",
     "data": {
       "dialogue_type": "Topic",
@@ -3944,6 +4319,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3952,7 +4338,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2962924587392114456",
-    "prev_id": "1894280941600718005",
+    "prev_id": "1894280941600718005F",
     "next_id": "10814449268322009",
     "data": {
       "dialogue_type": "Topic",
@@ -4133,6 +4519,42 @@
     "flags": "",
     "id": "18280281691568113452",
     "prev_id": "23482160911376113137",
+    "next_id": "18280281691568113452F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Eres el maestro del Gremio. Nadie tiene un rango más alto que el tuyo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18280281691568113452F",
+    "prev_id": "18280281691568113452",
     "next_id": "2162263530688553",
     "data": {
       "dialogue_type": "Topic",
@@ -4149,14 +4571,26 @@
     "player_faction": "Fighters Guild",
     "sound_path": "",
     "text": "Eres el maestro del Gremio. Nadie tiene un rango más alto que el tuyo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2162263530688553",
-    "prev_id": "18280281691568113452",
+    "prev_id": "18280281691568113452F",
     "next_id": "16628319492544916441",
     "data": {
       "dialogue_type": "Topic",
@@ -4205,6 +4639,53 @@
     "flags": "",
     "id": "1056415252841031382",
     "prev_id": "16628319492544916441",
+    "next_id": "1056415252841031382F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cumple tus tareas y ponte a practicar tus habilidades. Aún no estás preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1056415252841031382F",
+    "prev_id": "1056415252841031382",
     "next_id": "3175629439143964105",
     "data": {
       "dialogue_type": "Topic",
@@ -4232,6 +4713,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4240,7 +4732,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3175629439143964105",
-    "prev_id": "1056415252841031382",
+    "prev_id": "1056415252841031382F",
     "next_id": "2083432752205215749",
     "data": {
       "dialogue_type": "Topic",
@@ -4433,6 +4925,42 @@
     "flags": "",
     "id": "1423733531351122222",
     "prev_id": "46351188827076872",
+    "next_id": "1423733531351122222F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "¡Pero si eres el caballero del Dragón Imperial! No tienes necesidad de ascender más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1423733531351122222F",
+    "prev_id": "1423733531351122222",
     "next_id": "31228123011781867",
     "data": {
       "dialogue_type": "Topic",
@@ -4449,14 +4977,26 @@
     "player_faction": "Imperial Legion",
     "sound_path": "",
     "text": "¡Pero si eres el caballero del Dragón Imperial! No tienes necesidad de ascender más.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "31228123011781867",
-    "prev_id": "1423733531351122222",
+    "prev_id": "1423733531351122222F",
     "next_id": "16976196101546632345",
     "data": {
       "dialogue_type": "Topic",
@@ -4996,6 +5536,42 @@
     "flags": "",
     "id": "1051627123405714789",
     "prev_id": "60031221297423319",
+    "next_id": "1051627123405714789F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Eres el nuevo archimagíster de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1051627123405714789F",
+    "prev_id": "1051627123405714789",
     "next_id": "200130052244715676",
     "data": {
       "dialogue_type": "Topic",
@@ -5012,14 +5588,26 @@
     "player_faction": "Telvanni",
     "sound_path": "",
     "text": "Eres el nuevo archimagíster de la Casa Telvanni.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "200130052244715676",
-    "prev_id": "1051627123405714789",
+    "prev_id": "1051627123405714789F",
     "next_id": "1262718877221279099",
     "data": {
       "dialogue_type": "Topic",
@@ -5403,6 +5991,42 @@
     "flags": "",
     "id": "121357284559423446",
     "prev_id": "256103070510481544",
+    "next_id": "121357284559423446F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Eres el nuevo %PCRank de la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "121357284559423446F",
+    "prev_id": "121357284559423446",
     "next_id": "2977722203222218475",
     "data": {
       "dialogue_type": "Topic",
@@ -5419,14 +6043,26 @@
     "player_faction": "Telvanni",
     "sound_path": "",
     "text": "Eres el nuevo %PCRank de la Casa Telvanni.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2977722203222218475",
-    "prev_id": "121357284559423446",
+    "prev_id": "121357284559423446F",
     "next_id": "61117595262204154",
     "data": {
       "dialogue_type": "Topic",

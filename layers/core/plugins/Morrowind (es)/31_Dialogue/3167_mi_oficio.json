@@ -58,7 +58,7 @@
     "flags": "",
     "id": "1138821410253995635",
     "prev_id": "3020161092515718270",
-    "next_id": "15878199043072027956",
+    "next_id": "1138821410253995635F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -74,14 +74,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Soy cazavampiros. Es el trabajo de mi vida, como lo fue para mi padre y para el padre de él. Busco a los oscuros dondequiera que se escondan. Con Luz del día en la mano y Sol oscuro en el brazo, los mato para que no sigan haciendo presa de la gente inocente de Tamriel. Teme a estas criaturas, forastero. Destrúyelos si puedes, huye si hace falta, pero nunca dejes que su enfermedad te corra por las venas. O te encontraré.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1138821410253995635F",
+    "prev_id": "1138821410253995635",
+    "next_id": "15878199043072027956",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ano vando",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy cazavampiros. Es el trabajo de mi vida, como lo fue para mi padre y para el padre de él. Busco a los oscuros dondequiera que se escondan. Con Luz del día en la mano y Sol oscuro en el brazo, los mato para que no sigan haciendo presa de la gente inocente de Tamriel. Teme a estas criaturas, @forastera#. Destrúyelos si puedes, huye si hace falta, pero nunca dejes que su enfermedad te corra por las venas. O te encontraré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "15878199043072027956",
-    "prev_id": "1138821410253995635",
+    "prev_id": "1138821410253995635F",
     "next_id": "19669133342977420636",
     "data": {
       "dialogue_type": "Topic",
@@ -214,6 +262,42 @@
     "flags": "",
     "id": "2378330001545615187",
     "prev_id": "8962292681592529570",
+    "next_id": "2378330001545615187F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulath-pal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy el ashkhan de los Erabenimsun. Eres un necio si no lo sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2378330001545615187F",
+    "prev_id": "2378330001545615187",
     "next_id": "4185166362181911073",
     "data": {
       "dialogue_type": "Topic",
@@ -230,14 +314,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Soy el ashkhan de los Erabenimsun. Eres un necio si no lo sabes.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "4185166362181911073",
-    "prev_id": "2378330001545615187",
+    "prev_id": "2378330001545615187F",
     "next_id": "12955320612668331084",
     "data": {
       "dialogue_type": "Topic",
@@ -610,6 +706,42 @@
     "flags": "",
     "id": "5848231932482624023",
     "prev_id": "154611115987654903",
+    "next_id": "5848231932482624023F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ra'gruzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás ciego? Ra'Gruzgob es khajiita.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5848231932482624023F",
+    "prev_id": "5848231932482624023",
     "next_id": "2815024382274277457",
     "data": {
       "dialogue_type": "Topic",
@@ -626,14 +758,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Estás ciego? Ra'Gruzgob es khajiita.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2815024382274277457",
-    "prev_id": "5848231932482624023",
+    "prev_id": "5848231932482624023F",
     "next_id": "29299247321543331428",
     "data": {
       "dialogue_type": "Topic",

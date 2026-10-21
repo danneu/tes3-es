@@ -82,6 +82,97 @@
     "flags": "",
     "id": "305152001295328041",
     "prev_id": "2396531908936926195",
+    "next_id": "305152001295328041F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "han-ammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Has matado a Ulath-Pal y a sus seguidores? ¿Entonces los mataste solo por estas profecías? Estás loco. Te lo digo: no soy el ashkhan y no quiero ser ashkhan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ulath-pal",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ahaz",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ashu-ahhe",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "ranabi",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "305152001295328041F",
+    "prev_id": "305152001295328041",
     "next_id": "7018211973305450",
     "data": {
       "dialogue_type": "Topic",
@@ -153,6 +244,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Han-Ammu; Journal \"B4_KillWarLovers\" >= 5;"
@@ -161,7 +263,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7018211973305450",
-    "prev_id": "305152001295328041",
+    "prev_id": "305152001295328041F",
     "next_id": "21398285731128014568",
     "data": {
       "dialogue_type": "Topic",
@@ -234,7 +336,7 @@
     "flags": "",
     "id": "13745379721786468",
     "prev_id": "21398285731128014568",
-    "next_id": "294378223498310967",
+    "next_id": "13745379721786468F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -261,6 +363,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Ulath-Pal; Journal \"A2_6_Incarnate\" >= 30; \r\nSetDisposition 0\r\nJournal \"B4_KillWarLovers\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13745379721786468F",
+    "prev_id": "13745379721786468",
+    "next_id": "294378223498310967",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulath-pal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quieres que te nombre Nerevarine Erabenimsun? Preferiría nombrarte \"%PCName Cagada-de-Guar\". Eres un perro. Te desprecio por extranjera e imbécil, y lo mismo hacen todos mis fieles gulakhans. El único honor que te concederé será matarte con mis propias manos si vuelves a molestarme. Vete de mi vista ahora, mientras puedas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B4_KillWarLovers",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Ulath-Pal; Journal \"A2_6_Incarnate\" >= 30; \r\nSetDisposition 0\r\nJournal \"B4_KillWarLovers\" 1"
@@ -269,7 +429,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "294378223498310967",
-    "prev_id": "13745379721786468",
+    "prev_id": "13745379721786468F",
     "next_id": "2947213397226413113",
     "data": {
       "dialogue_type": "Topic",
@@ -422,6 +582,64 @@
     "flags": "",
     "id": "7363218522289716027",
     "prev_id": "2183088992902716713",
+    "next_id": "7363218522289716027F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pero antes que nada debes eliminar a Ulath-Pal y a sus seguidores. Después deberías venir a hablar conmigo, y veremos cómo podrías ser nombrado Nerevarine Erabenimsun.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"A2_6_Incarnate\" >= 30; \r\nJournal \"B4_KillWarLovers\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7363218522289716027F",
+    "prev_id": "7363218522289716027",
     "next_id": "1995418581643631720",
     "data": {
       "dialogue_type": "Topic",
@@ -460,6 +678,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Manirai; Journal \"A2_6_Incarnate\" >= 30; \r\nJournal \"B4_KillWarLovers\" 5"
@@ -468,7 +697,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1995418581643631720",
-    "prev_id": "7363218522289716027",
+    "prev_id": "7363218522289716027F",
     "next_id": "29777273602502511840",
     "data": {
       "dialogue_type": "Topic",
@@ -793,7 +1022,7 @@
     "flags": "",
     "id": "8446153961906731679",
     "prev_id": "3252666872271614263",
-    "next_id": "32756145961797316361",
+    "next_id": "8446153961906731679F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -820,6 +1049,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8446153961906731679F",
+    "prev_id": "8446153961906731679",
+    "next_id": "32756145961797316361",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vivimos tiempos extraños, @forastera#. Las voces que hablan en sueños dicen que el durmiente despierta. Dagoth Ur se agita bajo la Montaña Roja, y todas sus huestes se derramarán sobre la tierra y la asolarán. Eso dicen. Y entonces llegas tú, el profetizado. Tiempos extraños. ¿Cuándo irás a la Montaña Roja a enfrentarte al Demonio Dagoth Ur? Ve, y que nuestras bendiciones te acompañen.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -828,7 +1115,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32756145961797316361",
-    "prev_id": "8446153961906731679",
+    "prev_id": "8446153961906731679F",
     "next_id": "2419512526283228869",
     "data": {
       "dialogue_type": "Topic",
@@ -1211,7 +1498,7 @@
     "flags": "",
     "id": "75526499859125128",
     "prev_id": "10287157971438214316",
-    "next_id": "308574348295993367",
+    "next_id": "75526499859125128F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1249,6 +1536,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "75526499859125128F",
+    "prev_id": "75526499859125128",
+    "next_id": "308574348295993367",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Pregúntame de estas cosas. Si eres paciente. Si quieres ser sabio. O, si te impacienta saber, simplemente pregunta: \"¿Consigo pasar la prueba de las profecías Nerevarine?\" Adelante, @forastera#. Soy la mujer sabia. Haz tus preguntas. Y contestaré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1257,7 +1613,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "308574348295993367",
-    "prev_id": "75526499859125128",
+    "prev_id": "75526499859125128F",
     "next_id": "17683137841717014352",
     "data": {
       "dialogue_type": "Topic",
@@ -1377,7 +1733,7 @@
     "flags": "",
     "id": "3214628176238462343",
     "prev_id": "672721013212133451",
-    "next_id": "26046267772728426298",
+    "next_id": "3214628176238462343F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1404,6 +1760,64 @@
           "type": "Integer",
           "data": 45
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3214628176238462343F",
+    "prev_id": "3214628176238462343",
+    "next_id": "26046267772728426298",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora que eres un @amiga del clan#, quiero hablar claro. Me resulta difícil creer que seas el Nerevarine. Eres un @forastera#, y el Nerevarine viene para expulsar a todos los forasteros de Morrowind. ¿Cómo podría un @forastera# ser la Encarnada? Las Grandes Casas robaron nuestras tierras y se burlaron de nosotros con falsos dioses. Los ateos forasteros roban nuestra tierra y dignidad. El Nerevarine es la última esperanza que tienen los ashlanders. No permitiré que un @forastera# nos robe esta esperanza.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Continúa.\" 1"
@@ -1412,7 +1826,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26046267772728426298",
-    "prev_id": "3214628176238462343",
+    "prev_id": "3214628176238462343F",
     "next_id": "2240222414862428342",
     "data": {
       "dialogue_type": "Topic",
@@ -1449,7 +1863,7 @@
     "flags": "",
     "id": "2240222414862428342",
     "prev_id": "26046267772728426298",
-    "next_id": "20967225143047710150",
+    "next_id": "2240222414862428342F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1465,15 +1879,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Conozco esas profecías. Pero te metiste aquí sin ser bienvenido. Sal de mi yurta. Ahora.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2240222414862428342F",
+    "prev_id": "2240222414862428342",
+    "next_id": "20967225143047710150",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conozco esas profecías. Pero te metiste aquí sin ser bienvenida. Sal de mi yurta. Ahora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Goodbye"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "20967225143047710150",
-    "prev_id": "2240222414862428342",
-    "next_id": "134031411177545464",
+    "prev_id": "2240222414862428342F",
+    "next_id": "20967225143047710150F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1500,6 +1962,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20967225143047710150F",
+    "prev_id": "20967225143047710150",
+    "next_id": "134031411177545464",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Todavía no puedo creerlo. Un @forastera#... Pero ya no eres un @forastera#, %PCName. Llegaste a nosotros como @forastera#, según la profecía. Pero ahora eres uno de los nuestros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1508,7 +2028,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "134031411177545464",
-    "prev_id": "20967225143047710150",
+    "prev_id": "20967225143047710150F",
     "next_id": "16064487324622339",
     "data": {
       "dialogue_type": "Topic",
@@ -2001,7 +2521,7 @@
     "flags": "",
     "id": "28662182822911720524",
     "prev_id": "2052175821158315226",
-    "next_id": "24991678436253794",
+    "next_id": "28662182822911720524F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2050,6 +2570,86 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28662182822911720524F",
+    "prev_id": "28662182822911720524",
+    "next_id": "24991678436253794",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes muy buena opinión de ti misma. Pero yo no la comparto. No hablarás con Sul-Matuul ni con Nibani Maesa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Zabamund"
@@ -2058,7 +2658,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24991678436253794",
-    "prev_id": "28662182822911720524",
+    "prev_id": "28662182822911720524F",
+    "next_id": "24991678436253794F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No eres un adversario indigno. Percibo honor en tus palabras y coraje en tu corazón. Lamentaría tener que matarte. Pero lamento aún más que puedas matarme. Muy bien. Quizás Sul-Matuul se enoje conmigo. Pero creo que puedo soportarlo. Ve a la Yurta del Ashkhan y habla con Sul-Matuul. Hazle tus preguntas y dile que te he enviado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Zabamund\r\r\nJournal A2_1_MeetSulMatuul 35\r\n\"sul-matuul\"->setdisposition 50\r\n\"sul-matuul\"->setfight 30\r\n\"sul-matuul\"->stopcombat"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24991678436253794F",
+    "prev_id": "24991678436253794",
     "next_id": "26294218232546212164",
     "data": {
       "dialogue_type": "Topic",
@@ -2108,6 +2777,17 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Zabamund\r\r\nJournal A2_1_MeetSulMatuul 35\r\n\"sul-matuul\"->setdisposition 50\r\n\"sul-matuul\"->setfight 30\r\n\"sul-matuul\"->stopcombat"
@@ -2116,7 +2796,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26294218232546212164",
-    "prev_id": "24991678436253794",
+    "prev_id": "24991678436253794F",
     "next_id": "12780160902047420777",
     "data": {
       "dialogue_type": "Topic",
@@ -2460,7 +3140,7 @@
     "flags": "",
     "id": "3176791671205028378",
     "prev_id": "173883071789174229",
-    "next_id": "1872496331345913947",
+    "next_id": "3176791671205028378F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2498,6 +3178,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;;2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3176791671205028378F",
+    "prev_id": "3176791671205028378",
+    "next_id": "1872496331345913947",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me sorprende que seas un ignorante, @forastera#. Y no me toca a mí enseñarte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp;;2"
@@ -2506,7 +3255,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1872496331345913947",
-    "prev_id": "3176791671205028378",
+    "prev_id": "3176791671205028378F",
     "next_id": "204096968670832447",
     "data": {
       "dialogue_type": "Topic",
@@ -2543,7 +3292,7 @@
     "flags": "",
     "id": "204096968670832447",
     "prev_id": "1872496331345913947",
-    "next_id": "199017621209432182",
+    "next_id": "204096968670832447F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2559,14 +3308,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Este no es asunto para charlas ociosas con desconocidos. ¿Por qué tendría que confiar en ti, forastero?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "204096968670832447F",
+    "prev_id": "204096968670832447",
+    "next_id": "199017621209432182",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este no es asunto para charlas ociosas con desconocidos. ¿Por qué tendría que confiar en ti, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Ashlander, Urshilaku Camp"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "199017621209432182",
-    "prev_id": "204096968670832447",
+    "prev_id": "204096968670832447F",
     "next_id": "31349121562668227936",
     "data": {
       "dialogue_type": "Topic",

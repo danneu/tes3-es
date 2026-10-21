@@ -10,7 +10,7 @@
     "flags": "",
     "id": "3002128591243117024",
     "prev_id": "",
-    "next_id": "23569254301788524708",
+    "next_id": "3002128591243117024F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3002128591243117024F",
+    "prev_id": "3002128591243117024",
+    "next_id": "23569254301788524708",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Pelagiad, Casa de Ahnassi",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí siempre eres bienvenida, mi @amiga MUY especial#. La casa de Ahnassi es la casa de %PCName. Toma lo que necesites, da lo que puedas. Lo que Ahnassi tiene es tuyo. Abajo hay comida y bebida de sobra, y una cama cómoda. ¿Quieres la túnica que Ahnassi trae puesta? No tienes más que pedirla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80"
@@ -45,8 +103,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23569254301788524708",
-    "prev_id": "3002128591243117024",
-    "next_id": "107231047211973906",
+    "prev_id": "3002128591243117024F",
+    "next_id": "23569254301788524708F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +131,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23569254301788524708F",
+    "prev_id": "23569254301788524708",
+    "next_id": "107231047211973906",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Siempre eres bienvenida a la casa de Ahnassi, mi @amiga MUY especial#. Toma lo que necesites, da lo que puedas. Lo que Ahnassi tiene es tuyo. Abajo hay comida y bebida de sobra, y una cama cómoda. ¿Quieres la túnica que Ahnassi trae puesta? No tienes más que pedirla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 80"
@@ -81,8 +197,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "107231047211973906",
-    "prev_id": "23569254301788524708",
-    "next_id": "",
+    "prev_id": "23569254301788524708F",
+    "next_id": "107231047211973906F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -98,7 +214,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Los viajeros siempre son bienvenidos aquí, forastero. Solo se pide que hables y actúes con cortesía, y que compartas tus noticias del mundo exterior para pagar la hospitalidad que recibes, pues un jefe sabio se mantiene al tanto de lo que ocurre.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107231047211973906F",
+    "prev_id": "107231047211973906",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Los viajeros siempre son bienvenidos aquí, @forastera#. Solo se pide que hables y actúes con cortesía, y que compartas tus noticias del mundo exterior para pagar la hospitalidad que recibes, pues un jefe sabio se mantiene al tanto de lo que ocurre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Ashkhan Kaushad"
   }
 ]

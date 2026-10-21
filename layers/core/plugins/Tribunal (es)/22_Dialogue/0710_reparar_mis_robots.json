@@ -140,7 +140,7 @@
     "flags": "",
     "id": "2219525614942619200",
     "prev_id": "498782551387227245",
-    "next_id": "262258653144191507",
+    "next_id": "2219525614942619200F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -167,6 +167,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2219525614942619200F",
+    "prev_id": "2219525614942619200",
+    "next_id": "262258653144191507",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me mientas, @forastera#. Si quieres ver un combate de robots, tienes que traerme tres engranajes dwemer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -175,7 +233,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "262258653144191507",
-    "prev_id": "2219525614942619200",
+    "prev_id": "2219525614942619200F",
     "next_id": "525912272994815257",
     "data": {
       "dialogue_type": "Topic",
@@ -295,7 +353,7 @@
     "flags": "",
     "id": "16050244961446713546",
     "prev_id": "232062044100449410",
-    "next_id": "27813124041763018832",
+    "next_id": "16050244961446713546F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -322,6 +380,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16050244961446713546F",
+    "prev_id": "16050244961446713546",
+    "next_id": "27813124041763018832",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ignatius_flaccus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No me mientas, @forastera#. Si quieres ver un combate de robots, tienes que traerme diez piezas de chatarra.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -330,7 +446,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27813124041763018832",
-    "prev_id": "16050244961446713546",
+    "prev_id": "16050244961446713546F",
     "next_id": "8570309812347620857",
     "data": {
       "dialogue_type": "Topic",

@@ -46,6 +46,42 @@
     "flags": "",
     "id": "3699284121503130338",
     "prev_id": "926915689227502988",
+    "next_id": "3699284121503130338F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\ord\\Int_ORM001.mp3",
+    "text": "¡Intruso!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3699284121503130338F",
+    "prev_id": "3699284121503130338",
     "next_id": "9186169003120532361",
     "data": {
       "dialogue_type": "Voice",
@@ -62,14 +98,26 @@
     "player_faction": "",
     "sound_path": "Vo\\ord\\Int_ORM001.mp3",
     "text": "¡Intruso!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "9186169003120532361",
-    "prev_id": "3699284121503130338",
+    "prev_id": "3699284121503130338F",
     "next_id": "646015902180220935",
     "data": {
       "dialogue_type": "Voice",

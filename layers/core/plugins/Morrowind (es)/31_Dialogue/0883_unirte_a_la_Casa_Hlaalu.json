@@ -118,6 +118,53 @@
     "flags": "",
     "id": "1189011105943620160",
     "prev_id": "4019180222525518104",
+    "next_id": "1189011105943620160F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Las reglas de la Casa Hlaalu son simples. Nunca debes interferir en los negocios de la Casa Hlaalu. O si lo haces, procura que no te atrapen. Mientras no te atrapen robando a un miembro o atacándolo, no tendrás problemas. Si te expulsan, tendrás que expiar tus culpas, y eso puede salir caro. ¿Sigues interesado?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, me gustaría unirme.\" 1 \"No, no me interesa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1189011105943620160F",
+    "prev_id": "1189011105943620160",
     "next_id": "31479245142979411597",
     "data": {
       "dialogue_type": "Topic",
@@ -145,6 +192,17 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, me gustaría unirme.\" 1 \"No, no me interesa.\" 3"
@@ -153,7 +211,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31479245142979411597",
-    "prev_id": "1189011105943620160",
+    "prev_id": "1189011105943620160F",
     "next_id": "462621715288623534",
     "data": {
       "dialogue_type": "Topic",

@@ -165,7 +165,7 @@
     "flags": "",
     "id": "320783182788837597",
     "prev_id": "17979201012089114583",
-    "next_id": "2685631327186633031",
+    "next_id": "320783182788837597F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -192,6 +192,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->AddItem BM_Mace_Aevar_UNI 1\r\nJournal BM_Stones 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "320783182788837597F",
+    "prev_id": "320783182788837597",
+    "next_id": "2685631327186633031",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharsten heart-fang",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has completado el Ritual de los Presentes. Tus esfuerzos me impresionan, @forastera#. Pero aún queda mucho por hacer. Has mostrado cierta lealtad a los skaal, y eso me sorprende. La tradición dicta que ahora te quedes con esto: la maza de Aevar Piedracantor. Es un tesoro de los skaal que no me hace ninguna gracia poner en manos de alguien de fuera. Aun así, te lo has ganado. Por ahora. Ahora es momento de probar tu sabiduría.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Stones",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->AddItem BM_Mace_Aevar_UNI 1\r\nJournal BM_Stones 100"
@@ -200,7 +258,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2685631327186633031",
-    "prev_id": "320783182788837597",
+    "prev_id": "320783182788837597F",
     "next_id": "633581041127418921",
     "data": {
       "dialogue_type": "Topic",

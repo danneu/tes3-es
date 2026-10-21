@@ -82,7 +82,7 @@
     "flags": "",
     "id": "32147262272102422806",
     "prev_id": "2090314536287661173",
-    "next_id": "1266284481779822971",
+    "next_id": "32147262272102422806F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 6; \r\nJournal Town_Aldruhn 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32147262272102422806F",
+    "prev_id": "32147262272102422806",
+    "next_id": "1266284481779822971",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está claro que no entiendes los matices del honor, @forastera#. Ningún dunmer que se respete permitiría que unas amenazas burdas influyeran en él. Ya te lo dije: ahora no tengo el dinero, pero espero tenerlo pronto. Es la palabra de un caballero, y no consentiré que un @forastera# grosero ponga en duda mi honor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ienas Sarandas; CHOICE 6; \r\nJournal Town_Aldruhn 40"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1266284481779822971",
-    "prev_id": "32147262272102422806",
+    "prev_id": "32147262272102422806F",
     "next_id": "23939876240323066",
     "data": {
       "dialogue_type": "Topic",
@@ -334,7 +392,7 @@
     "flags": "",
     "id": "4083203743167810288",
     "prev_id": "196311919643620715",
-    "next_id": "173882128522232732",
+    "next_id": "4083203743167810288F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -361,6 +419,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 3; \r\nChoice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4083203743167810288F",
+    "prev_id": "4083203743167810288",
+    "next_id": "173882128522232732",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. En efecto. Es un brandy EXCELENTE. Gracias, amiga. Es... es... ¡Ay, no puedo soportarlo! ¡He sido tan necio! He perdido todo lo que me dejaron mis padres y vendí todos los muebles solo para pagar mis deudas de juego. Llevo tiempo fingiendo que todo saldrá bien, pero no hago más que engañarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ienas Sarandas; CHOICE 3; \r\nChoice \"Continúa.\" 7"
@@ -369,8 +485,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "173882128522232732",
-    "prev_id": "4083203743167810288",
-    "next_id": "26221260442221021900",
+    "prev_id": "4083203743167810288F",
+    "next_id": "173882128522232732F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -397,6 +513,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 2; \r\nChoice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "173882128522232732F",
+    "prev_id": "173882128522232732",
+    "next_id": "26221260442221021900",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. En efecto. Es un brandy EXCELENTE. Gracias, amiga. Es... es... ¡Ay, no puedo soportarlo! ¡He sido tan necio! He perdido todo lo que me dejaron mis padres y vendí todos los muebles solo para pagar mis deudas de juego. Llevo tiempo fingiendo que todo saldrá bien, pero no hago más que engañarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ienas Sarandas; CHOICE 2; \r\nChoice \"Continúa.\" 7"
@@ -405,8 +579,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26221260442221021900",
-    "prev_id": "173882128522232732",
-    "next_id": "755621398870423083",
+    "prev_id": "173882128522232732F",
+    "next_id": "26221260442221021900F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -433,6 +607,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas; CHOICE 1; \r\nChoice \"Continúa.\" 7"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26221260442221021900F",
+    "prev_id": "26221260442221021900",
+    "next_id": "755621398870423083",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. En efecto. Es un whisky EXCELENTE. Gracias, amiga. Es... es... ¡Ay, no puedo soportarlo! ¡He sido tan necio! He perdido todo lo que me dejaron mis padres y vendí todos los muebles solo para pagar mis deudas de juego. Llevo tiempo fingiendo que todo saldrá bien, pero no hago más que engañarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ienas Sarandas; CHOICE 1; \r\nChoice \"Continúa.\" 7"
@@ -441,7 +673,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "755621398870423083",
-    "prev_id": "26221260442221021900",
+    "prev_id": "26221260442221021900F",
     "next_id": "143922153952227323",
     "data": {
       "dialogue_type": "Topic",

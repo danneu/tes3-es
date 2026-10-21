@@ -10,7 +10,7 @@
     "flags": "",
     "id": "1248415032614120911",
     "prev_id": "",
-    "next_id": "218051894382021198",
+    "next_id": "1248415032614120911F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1248415032614120911F",
+    "prev_id": "1248415032614120911",
+    "next_id": "218051894382021198",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Balmora, Club del Consejo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es un local dunmer decente. Para dunmer de aquí. El Culto Imperial no nos interesa, @forastera#. Aquí no nos interesa nada imperial. ¿Entendido?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "218051894382021198",
-    "prev_id": "1248415032614120911",
+    "prev_id": "1248415032614120911F",
     "next_id": "2696630706275561623",
     "data": {
       "dialogue_type": "Topic",

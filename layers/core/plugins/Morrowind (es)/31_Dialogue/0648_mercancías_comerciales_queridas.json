@@ -237,7 +237,7 @@
     "flags": "",
     "id": "16264196901221710107",
     "prev_id": "307301857498821356",
-    "next_id": "2853880531337022088",
+    "next_id": "16264196901221710107F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -264,6 +264,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Zainab camp; Ashlander; male; Journal town_Tel_Vos >= 10; \r\nJournal town_Tel_Vos_he 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16264196901221710107F",
+    "prev_id": "16264196901221710107",
+    "next_id": "2853880531337022088",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Mercancías nos sobran. ¿Qué? ¿El @forastera# cree que somos salvajes? ¿Porque no tenemos lo que tienen los pueblos sedentarios? ¿Edificios grandes? ¿Muebles pesados? Esa basura no nos sirve de nada. ¿Y tenemos necesidad de vestirnos con ropas ridículas y pararnos por ahí con armas vistosas para sentirnos hombres? Ja. Pero claro, no conoces a los ashlanders. No es tu culpa. @Forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "town_Tel_Vos",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Zainab camp; Ashlander; male; Journal town_Tel_Vos >= 10; \r\nJournal town_Tel_Vos_he 1"
@@ -272,7 +330,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2853880531337022088",
-    "prev_id": "16264196901221710107",
+    "prev_id": "16264196901221710107F",
     "next_id": "56822687351231947",
     "data": {
       "dialogue_type": "Topic",
