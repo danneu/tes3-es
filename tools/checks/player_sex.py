@@ -35,7 +35,8 @@ may be empty.
   fields      the halves differ in speaker, data, sound, flags or result
               script beyond its shown literals;
   order       the chain is broken: F.prev_id is not M, M.next_id is not F,
-              or the line after F does not point back at F;
+              another line of M's topic names M as its prev_id, or a later
+              plugin would reorder the pair (later_conflicts);
   changed     a half's text, script, filters or place changed since the
               pair was last accepted; the message names the half that moved,
               so an edit to M that F did not follow is caught;
@@ -49,9 +50,14 @@ Exit 1 on any problem.
 (or of the rows of the male ids given) whose pair has no problem but
 `changed`, and refuses the others and any id given that names no row.
 
+The chain is the prev_id links, not the order of the file, and a prev_id may
+name a line of another plugin; `split` and `unsplit` change only the links
+of the male line's own topic file (make_pair).
+
 `unsplit` undoes the pairs of the ids given (a male id, or its twin's): it
 deletes the twin, drops the male line's last `PcSex` slot (align.unsplit),
-points the line after the twin back at the male line, and deletes the row.
+points the lines that followed the twin back at the male line, and deletes
+the row.
 The male line comes back as it was before `split`. It prints the explicit
 link forms the deleted twin carried; `python3 -m tools.links.phrase_forms
 check` then names the rows no other line uses.
@@ -220,15 +226,81 @@ class Located:
 
 @dataclass
 class Index:
-    """The layer's own dialogue, by plugin and lowercased INFO id."""
+    """The layer's own dialogue, by plugin and lowercased INFO id, with its
+    plugins in load order."""
     infos: dict[tuple[str, str], list[Located]] = field(default_factory=lambda: defaultdict(list))
     files: dict[str, list[Record]] = field(default_factory=dict)
+    plugins: list[str] = field(default_factory=list)
+    # (plugin, lowercased topic) -> (path, position of its Dialogue record)
+    topics: dict[tuple[str, str], tuple[str, int]] = field(default_factory=dict)
 
     def find(self, plugin: str, iid: str, dialogue: str = "") -> list[Located]:
         found = self.infos.get((plugin, iid.lower()), [])
         if dialogue:
             found = [f for f in found if f.topic.lower() == dialogue.lower()]
         return found
+
+    def later(self, male: Located) -> list[str]:
+        """The plugins that load after the male line's."""
+        return self.plugins[self.plugins.index(male.plugin) + 1:] if male.plugin in self.plugins else []
+
+
+def topic_infos(records: list[Record], pos: int) -> list[Record]:
+    """The DialogueInfo records of the topic that holds position `pos`."""
+    start = pos
+    while start > 0 and records[start].get("type") != "Dialogue":
+        start -= 1
+    out: list[Record] = []
+    for rec in records[start + 1:]:
+        if rec.get("type") == "Dialogue":
+            break
+        if rec.get("type") == "DialogueInfo":
+            out.append(rec)
+    return out
+
+
+def led_by(records: list[Record], pos: int, iid: str) -> list[Record]:
+    """The lines of the topic at `pos` whose prev_id names `iid`.
+
+    The engine places an info right after its prev_id and ignores next_id
+    (references/openmw components/esm3/infoorder.hpp#InfoOrder::insertInfo),
+    so these, and not the next record of the file, follow `iid`.
+    """
+    want = iid.lower()
+    return [r for r in topic_infos(records, pos) if str(r.get("prev_id") or "").lower() == want]
+
+
+def later_conflicts(index: Index, male: Located, led: Iterable[Record]) -> list[str]:
+    """How a plugin loading after the male line's would break its pair.
+
+    Every Spanish plugin loads after the English masters, and the engine
+    moves an info only when its prev_id differs from the one it holds. So
+    the new twin lands right after its male line, and a line X a later
+    plugin keeps at its master's prev_id, the male line, stays after the
+    twin. Three cases break the pair: a later plugin redefines the male
+    line (its filters replace the `PcSex` slot); it redefines a line the
+    split chained after the twin (`led`) back to the male line, between the
+    halves; or it keeps such an X while `led` is not empty, so the lines of
+    `led` jump ahead of X, out of the English order.
+    """
+    out: list[str] = []
+    iid = str(male.rec.get("id") or "")
+    led_ids = {str(r.get("id") or "").lower() for r in led}
+    for plugin in index.later(male):
+        if index.find(plugin, iid, male.topic):
+            out.append(f"{plugin} redefines the male line, so its filters replace the split's")
+        place = index.topics.get((plugin, male.topic.lower()))
+        if place is None:
+            continue
+        for other in led_by(index.files[place[0]], place[1], iid):
+            oid = str(other.get("id") or "")
+            if oid.lower() in led_ids:
+                out.append(f"{plugin} redefines {oid} with prev_id the male line, "
+                           "so the engine puts it between the halves")
+            elif led_ids:
+                out.append(f"{plugin}'s {oid} also follows the male line, so "
+                           + ", ".join(sorted(led_ids)) + " after the twin would jump ahead of it")
+    return out
 
 
 def dialogue_files(directory: Path) -> Iterator[Path]:
@@ -241,6 +313,7 @@ def index_dirs(dirs: Iterable[Path]) -> Index:
     index = Index()
     for directory in dirs:
         plugin = directory.name
+        index.plugins.append(plugin)
         for path in dialogue_files(directory):
             records: list[Record] = align.read_json(str(path))
             index.files[str(path)] = records
@@ -248,6 +321,7 @@ def index_dirs(dirs: Iterable[Path]) -> Index:
             for pos, rec in enumerate(records):
                 if rec.get("type") == "Dialogue":
                     topic, kind = str(rec.get("id") or ""), str(rec.get("dialogue_type") or "")
+                    index.topics[(plugin, topic.lower())] = (str(path), pos)
                 elif rec.get("type") == "DialogueInfo" and not align.deleted(rec):
                     index.infos[(plugin, str(rec.get("id") or "").lower())].append(
                         Located(plugin, topic, kind, str(path), records, pos))
@@ -270,7 +344,7 @@ class Problem:
         return f"player-sex: {self.kind} {self.where} -- {self.detail}"
 
 
-def structure(male: Located) -> list[tuple[str, str]]:
+def structure(male: Located, index: Index) -> list[tuple[str, str]]:
     """(kind, detail) for every way a pair breaks the split's shape."""
     out: list[tuple[str, str]] = []
     rec = male.rec
@@ -295,13 +369,14 @@ def structure(male: Located) -> list[tuple[str, str]]:
         out.append(("fields", "the halves differ in " + ", ".join(differ)))
     elif not out and align.player_sex_copy_of(twin, rec) is None:
         out.append(("fields", "the result scripts differ beyond their shown literals"))
-    following = male.after(2)
     if twin.get("prev_id") != rec.get("id") or rec.get("next_id") != twin.get("id"):
         out.append(("order", "M.next_id and F.prev_id must name each other"))
-    elif following is not None and (following.get("prev_id") != twin.get("id")
-                                    or twin.get("next_id") != following.get("id")):
-        out.append(("order", f"the line after the twin ({following.get('id')}) "
-                             "and the twin must name each other"))
+    for other in led_by(male.records, male.pos, str(rec.get("id") or "")):
+        if other is not twin:
+            out.append(("order", f"{other.get('id')} names the male line as its prev_id, "
+                                 "so the engine puts it between the halves"))
+    out.extend(("order", detail) for detail in later_conflicts(
+        index, male, led_by(male.records, male.pos, str(twin.get("id") or ""))))
     return out
 
 
@@ -347,7 +422,7 @@ def check(table: Table, index: Index) -> list[Problem]:
                                     "another row names this line"))
             continue
         listed.add(key)
-        broken = structure(male)
+        broken = structure(male, index)
         for kind, detail in broken:
             problems.append(Problem(kind, f"{row.where()} {row.shown()}", detail))
         if not any(kind == "twin" for kind, _ in broken):
@@ -381,7 +456,7 @@ def sync(table: Table, index: Index, only: set[str]) -> list[Problem]:
         if male is None:
             refused.append(Problem("missing", f"{row.where()} {row.shown()}", why))
             continue
-        broken = structure(male)
+        broken = structure(male, index)
         if broken:
             refused.extend(Problem(kind, f"{row.where()} {row.shown()}", detail)
                            for kind, detail in broken)
@@ -474,28 +549,36 @@ def pc_filter(index: int, value: int) -> Record:
             "comparison": "Equal", "id": "", "value": {"type": "Integer", "data": value}}
 
 
-def make_pair(male: Located, text: str) -> Record:
-    """Split one male line in place; the twin record it inserted."""
+def make_pair(index: Index, male: Located, text: str) -> Record:
+    """Split one male line in place; the twin record it inserted.
+
+    The lines of the file whose prev_id is the male line now follow the
+    twin. A link to a line of another plugin is left alone: that plugin
+    loads its own copy, and the engine keeps it where it was.
+    """
     rec = male.rec
+    iid = str(rec.get("id") or "")
     if any(f.get("function") == align.PC_SEX for f in rec.get("filters") or []):
-        raise ValueError(f"{rec.get('id')}: already tests PcSex")
-    if male.after() is not None and str(male.after().get("id")) == align.twin_id(str(rec["id"])):
-        raise ValueError(f"{rec.get('id')}: already split")
+        raise ValueError(f"{iid}: already tests PcSex")
+    if male.after() is not None and str(male.after().get("id")) == align.twin_id(iid):
+        raise ValueError(f"{iid}: already split")
     slot = len(rec.get("filters") or [])
     if slot >= MAX_FILTERS:
-        raise ValueError(f"{rec.get('id')}: no free filter slot")
-    following = male.after()
+        raise ValueError(f"{iid}: no free filter slot")
+    led = led_by(male.records, male.pos, iid)
+    conflicts = later_conflicts(index, male, led)
+    if conflicts:
+        raise ValueError(f"{iid}: " + "; ".join(conflicts))
     twin = copy.deepcopy(rec)
     rec["filters"] = list(rec.get("filters") or []) + [pc_filter(slot, 0)]
     twin["filters"] = list(twin.get("filters") or []) + [pc_filter(slot, 1)]
-    twin["id"] = align.twin_id(str(rec["id"]))
+    twin["id"] = align.twin_id(iid)
     twin["prev_id"] = rec["id"]
     twin["next_id"] = rec.get("next_id") or ""
     twin["text"] = text
     rec["next_id"] = twin["id"]
-    if following is not None:
-        following["prev_id"] = twin["id"]
-        twin["next_id"] = following["id"]
+    for other in led:
+        other["prev_id"] = twin["id"]
     male.records.insert(male.pos + 1, twin)
     return twin
 
@@ -512,7 +595,7 @@ def split(table: Table, index: Index, rows: list[list[str]]) -> list[str]:
         male = found[0]
         if not text.strip():
             raise ValueError(f"{plugin} {male_id}: no female text")
-        twin = make_pair(male, unesc(text))
+        twin = make_pair(index, male, unesc(text))
         # The twin moved every later line of its file down one place.
         for places in index.infos.values():
             for place in places:
@@ -552,19 +635,18 @@ def row_for(table: Table, iid: str) -> PairRow:
 def unsplit_pair(index: Index, male: Located) -> Record:
     """Undo one split in place, the inverse of make_pair; the deleted twin."""
     rec = male.rec
-    twin, following = male.after(), male.after(2)
+    twin = male.after()
     iid = str(rec.get("id") or "")
     if not align.is_split_male(rec, twin) or twin is None or align.pc_sex(twin) != 1:
         raise ValueError(f"{iid}: not followed by its twin with PcSex 0 and 1")
     if twin.get("prev_id") != rec.get("id") or rec.get("next_id") != twin.get("id"):
         raise ValueError(f"{iid}: M.next_id and F.prev_id do not name each other")
-    if following is not None and following.get("prev_id") != twin.get("id"):
-        raise ValueError(f"{iid}: the line after the twin does not point back at it")
+    led = led_by(male.records, male.pos, str(twin.get("id") or ""))
     restored = align.unsplit([rec, twin])[0]
     restored["next_id"] = twin.get("next_id") or ""
     male.records[male.pos] = restored
-    if following is not None:
-        following["prev_id"] = restored["id"]
+    for other in led:
+        other["prev_id"] = restored["id"]
     del male.records[male.pos + 1]
     for places in index.infos.values():
         places[:] = [p for p in places if not (p.path == male.path and p.pos == male.pos + 1)]

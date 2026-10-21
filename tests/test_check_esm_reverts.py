@@ -252,6 +252,37 @@ class DialogueTests(unittest.TestCase):
                 found = run_dialogue([topic('t'), info('1'), info('2', '1')], [topic('t')] + es)
                 self.assertIn(('DialogueInfo', '1', '.filters'), fields(found))
 
+    def test_a_split_in_a_topic_that_shares_an_info_id_is_excused(self) -> None:
+        # Regression (STATUS A341): Bethesda reused INFO ids in two topics, and
+        # a split in "unirte a la Casa Hlaalu" read as drift because the
+        # check keyed each plugin's infos by id alone.
+        other = info('1', speaker_id='ajira', filters=[self.pc(1)])
+        en = [topic('a'), info('1'), info('2', '1'), topic('b'), other]
+        es = [topic('a'), info('1', filters=[self.pc(0)], next_id='1F'),
+              info('1F', '1', filters=[self.pc(1)], text='Hola, forastera.'),
+              info('2', '1F'), topic('b'), other]
+        self.assertEqual(run_dialogue(en, es), [])
+
+    def test_a_line_a_later_plugin_moves_between_the_halves_is_flagged(self) -> None:
+        en = [topic('t'), info('1'), info('2', '1')]
+        es = [topic('t'), info('1', filters=[self.pc(0)], next_id='1F'),
+              info('1F', '1', filters=[self.pc(1)], text='Hola, forastera.'), info('2', '1F')]
+        later = Layer('Tribunal (es).esp', ['Morrowind.esm'], [topic('t'), info('2', '1')])
+        found = drift.check_dialogue([master('Morrowind.esm', en)], [plugin(es), later], {}, {})
+        self.assertEqual(fields(found), [('DialogueInfo', '1', '.prev_id(split)')])
+
+    def test_a_later_master_line_after_the_male_line_stays_after_the_twin(self) -> None:
+        # The ps-p2 shape: Tribunal chains its own line after a Morrowind line
+        # that is split. The twin is new, so the engine puts it right after
+        # its male line, and the Tribunal line, at its master's prev_id, stays.
+        en = [topic('t'), info('1'), info('2', '1')]
+        tr = [topic('t'), info('3', '1')]
+        es = [topic('t'), info('1', filters=[self.pc(0)], next_id='1F'),
+              info('1F', '1', filters=[self.pc(1)], text='Hola, forastera.'), info('2', '1')]
+        masters = [master('Morrowind.esm', en), master('Tribunal.esm', tr, ['Morrowind.esm'])]
+        later = Layer('Tribunal (es).esp', ['Morrowind.esm', 'Tribunal.esm'], tr)
+        self.assertEqual(drift.check_dialogue(masters, [plugin(es), later], {}, {}), [])
+
     def test_lone_speaker_sex_change_is_flagged(self) -> None:
         male = info('1', data=dict(info('1')['data'], speaker_sex='Male'))
         found = run_dialogue([topic('t'), info('1')], [topic('t'), male])

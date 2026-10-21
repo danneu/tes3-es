@@ -228,7 +228,7 @@ class UnsplitTests(unittest.TestCase):
 
     def test_a_broken_pair_is_refused(self) -> None:
         records = self.records()
-        records[3]["prev_id"] = "10"   # 20 no longer points at the twin 10F
+        records[2]["prev_id"] = "30"   # the twin 10F no longer follows 10
         self.file.write_text(json.dumps(records), encoding="utf-8")
         with self.assertRaises(ValueError):
             player_sex.unsplit(self.table, self.index(), ["10"])
@@ -241,6 +241,103 @@ class UnsplitTests(unittest.TestCase):
         path = self.root / "ids.txt"
         path.write_text("10\n\n# undone by hand\n20F  # a twin id\n", encoding="utf-8")
         self.assertEqual(player_sex.read_ids(str(path)), ["10", "20F"])
+
+
+class CrossPluginChainTests(unittest.TestCase):
+    """The chain is the prev_id links, which may name a line of another plugin.
+
+    Regression (STATUS A341): `split` took the next record of the file for the
+    male line's partner and rewrote the prev_id of Greeting 9's
+    688666531463814199, which names the Tribunal line 86952829776707818, and
+    `unsplit` did not restore it. The engine places an info after its prev_id
+    (components/esm3/infoorder.hpp#InfoOrder::insertInfo), so only lines whose
+    prev_id is the male line follow it.
+    """
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.dirs = [self.root / PLUGIN, self.root / "Tribunal (es)"]
+        head = {"type": "Dialogue", "flags": "", "id": "Greeting 9", "dialogue_type": "Greeting"}
+        self.original = {
+            PLUGIN: [head, info("10", "Hola, forastero.", nxt="30"),
+                     info("30", "Hola.", prev="77", nxt="40"),
+                     info("40", "Adiós.", prev="30")],
+            "Tribunal (es)": [head, info("77", "Mournhold.", nxt="30"),
+                              info("55", "Sí.", prev="10")]}
+        for name, records in self.original.items():
+            (self.root / name / "22_Dialogue").mkdir(parents=True)
+            self.file(name).write_text(json.dumps(records, ensure_ascii=False), encoding="utf-8")
+        self.table = player_sex.Table(str(self.root / "pairs.tsv"), list(player_sex.HEAD), [])
+
+    def file(self, name: str) -> Path:
+        return self.root / name / "22_Dialogue" / "0001_Greeting_9.json"
+
+    def records(self, name: str) -> list[Record]:
+        return json.loads(self.file(name).read_text(encoding="utf-8"))
+
+    def run_and_save(self, step: Any, *args: Any) -> Any:
+        index = player_sex.index_dirs(self.dirs)
+        result = step(self.table, index, *args)
+        paths = result[0] if isinstance(result, tuple) else result
+        for path in paths:
+            player_sex.write_json(path, index.files[path])
+        return result
+
+    def test_split_leaves_a_link_to_another_plugin_and_unsplit_restores_the_file(self) -> None:
+        self.run_and_save(player_sex.split, [[PLUGIN, "10", "", "Hola, forastera."]])
+        records = self.records(PLUGIN)
+        self.assertEqual([(r["id"], r["prev_id"], r["next_id"]) for r in records[1:]],
+                         [("10", "", "10F"), ("10F", "10", "30"), ("30", "77", "40"),
+                          ("40", "30", "")])
+        self.assertEqual(player_sex.check(self.table, player_sex.index_dirs(self.dirs)), [])
+        self.run_and_save(player_sex.unsplit, ["10"])
+        for name, records in self.original.items():
+            self.assertEqual(json.dumps(self.records(name)), json.dumps(records), name)
+
+    def lead(self, name: str, iid: str, prev: str) -> None:
+        records = self.records(name)
+        for rec in records:
+            if rec.get("id") == iid:
+                rec["prev_id"] = prev
+        self.file(name).write_text(json.dumps(records), encoding="utf-8")
+
+    def test_split_moves_every_line_the_male_line_leads_and_no_other(self) -> None:
+        self.lead(PLUGIN, "40", "10")     # 40 follows 10 through its prev_id, not by place
+        self.lead("Tribunal (es)", "55", "77")
+        self.run_and_save(player_sex.split, [[PLUGIN, "10", "", "Hola, forastera."]])
+        self.assertEqual({r["id"]: r["prev_id"] for r in self.records(PLUGIN)[1:]},
+                         {"10": "", "10F": "10", "30": "77", "40": "10F"})
+
+    def test_a_line_left_between_the_halves_fails_the_gate(self) -> None:
+        self.run_and_save(player_sex.split, [[PLUGIN, "10", "", "Hola, forastera."]])
+        records = self.records(PLUGIN)
+        records[4]["prev_id"] = "10"
+        self.file(PLUGIN).write_text(json.dumps(records), encoding="utf-8")
+        problems = player_sex.check(self.table, player_sex.index_dirs(self.dirs))
+        self.assertEqual([p.kind for p in problems], ["order"])
+        self.assertIn("40", problems[0].detail)
+
+    def test_a_later_plugin_that_would_reorder_the_pair_refuses_the_split(self) -> None:
+        # The engine loads every Spanish plugin after the masters. A later
+        # plugin's override of the male line drops its PcSex slot; and when
+        # a later line X keeps prev_id the male line, a line R the split
+        # moves after the twin would jump ahead of X, out of the English order.
+        cases = {"redefines the male line": ("Tribunal (es)", "55", "10", info("10", "Hola.")),
+                 "also follows the male line": (PLUGIN, "40", "10", None),
+                 "redefines 40": ("Tribunal (es)", "55", "77", info("40", "Adiós.", prev="10"))}
+        for name, (where, iid, prev, extra) in cases.items():
+            with self.subTest(name):
+                self.setUp()
+                self.lead(PLUGIN, "40", "10")
+                self.lead(where, iid, prev)
+                if extra is not None:
+                    records = self.records("Tribunal (es)") + [extra]
+                    self.file("Tribunal (es)").write_text(json.dumps(records), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, name):
+                    player_sex.split(self.table, player_sex.index_dirs(self.dirs),
+                                     [[PLUGIN, "10", "", "Hola, forastera."]])
 
 
 class DraftTests(unittest.TestCase):

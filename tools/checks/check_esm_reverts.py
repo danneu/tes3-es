@@ -587,6 +587,38 @@ def copy_of(rec: Record, by_id: dict[str, Record]) -> Record | None:
     return None
 
 
+def topic_infos(layer: Layer) -> dict[str, dict[str, Record]]:
+    """A plugin's infos by lowercased topic, then id: the engine resolves a
+    prev_id inside its topic, and Bethesda reused some INFO ids across topics."""
+    out: dict[str, dict[str, Record]] = collections.defaultdict(dict)
+    topic = ""
+    for rec in layer.records:
+        if rec.get("type") == "Dialogue":
+            topic = str(rec["id"]).lower()
+        elif rec.get("type") == "DialogueInfo":
+            out[topic][rec["id"]] = rec
+    return out
+
+
+def split_order(infos: list[Record]) -> list[Finding]:
+    """A line split by player sex whose twin does not follow it in the merged
+    order (DECISIONS 388): a later plugin moved a line between the halves.
+
+    The English order check skips the twin, so it cannot see this.
+    """
+    out: list[Finding] = []
+    ids = {i["id"] for i in infos}
+    for n, info in enumerate(infos):
+        twin = align.twin_id(str(info["id"]))
+        if align.pc_sex(info) != 0 or twin not in ids:
+            continue
+        after = infos[n + 1]["id"] if n + 1 < len(infos) else ""
+        if after != twin:
+            out.append(Finding("DialogueInfo", info["id"], ".prev_id(split)", show(after),
+                               f"its twin {twin} must follow it"))
+    return out
+
+
 def check_dialogue(masters: list[Layer], plugins: list[Layer],
                    refit: dict[int, tuple[str, str, str]], es_to_en: dict[str, set[str]]) -> list[Finding]:
     out: list[Finding] = []
@@ -628,22 +660,30 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                         [(en_topic, i) for i in [x for _t, x in by_info_id.get(en_id, [])]]
             if cands:
                 partner[id(rec)] = min(cands, key=lambda c: len(info_diff(rec, c[1], True)))
-    # field comparison, with Female copies and their originals
+    # field comparison, with Female copies and their originals; every key is
+    # (topic, id), since an INFO id is unique only inside its topic
+    copy_ids: set[Key] = set()
     for layer in plugins:
-        by_id = {r["id"]: r for r in layer.records if r.get("type") == "DialogueInfo"}
-        has_copy: set[str] = set()
-        copies: dict[str, Record] = {}
-        player_split: set[str] = set()
+        by_id = topic_infos(layer)
+        has_copy: set[Key] = set()
+        copies: dict[Key, Record] = {}
+        player_split: set[Key] = set()
+        topic = ""
         for n, rec in enumerate(layer.records):
+            if rec.get("type") == "Dialogue":
+                topic = str(rec["id"]).lower()
+            if rec.get("type") != "DialogueInfo":
+                continue
             following = layer.records[n + 1] if n + 1 < len(layer.records) else None
-            if rec.get("type") == "DialogueInfo" and align.is_split_male(rec, following):
-                player_split.add(rec["id"])
-            if rec.get("type") == "DialogueInfo" and id(rec) not in partner:
-                orig = copy_of(rec, by_id)
+            if align.is_split_male(rec, following):
+                player_split.add((topic, rec["id"]))
+            if id(rec) not in partner:
+                orig = copy_of(rec, by_id.get(topic, {}))
                 if orig is not None:
                     if align.player_sex_copy_of(rec, orig) is None:
-                        has_copy.add(orig["id"])
-                    copies[rec["id"]] = orig
+                        has_copy.add((topic, orig["id"]))
+                    copies[(topic, rec["id"])] = orig
+        copy_ids |= set(copies)
         topic = ""
         for rec in layer.records:
             if rec.get("type") == "Dialogue":
@@ -657,13 +697,13 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 if (name, index) not in theirs and name in journal_index and index not in journal_index[name]:
                     out.append(Finding("DialogueInfo", rec["id"], ".script_text(journal)",
                                        f"{name} {index}", "no such journal index"))
-            if rec["id"] in copies:
+            if (topic, rec["id"]) in copies:
                 continue
             if p is None:
                 out.append(Finding("DialogueInfo", rec["id"], "<info>", topic, "no English partner"))
                 continue
-            split = rec["id"] in has_copy and rec.get("data", {}).get("speaker_sex") == "Male"
-            for path, a, b in info_diff(rec, p[1], split, rec["id"] in player_split):
+            split = (topic, rec["id"]) in has_copy and rec.get("data", {}).get("speaker_sex") == "Male"
+            for path, a, b in info_diff(rec, p[1], split, (topic, rec["id"]) in player_split):
                 out.append(Finding("DialogueInfo", rec["id"], path, show(a), show(b)))
     # Script records' journal writes the master's script does not make
     master_scripts = {str(r.get("id", "")).lower(): r for layer in masters for r in layer.records
@@ -678,22 +718,23 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                         out.append(Finding("Script", str(rec.get("id")), ".text(journal)",
                                            f"{name} {index}", "no such journal index"))
     # order
-    copy_ids = {rec["id"] for layer in plugins for rec in layer.records
-                if rec.get("type") == "DialogueInfo" and id(rec) not in partner
-                and copy_of(rec, {r["id"]: r for r in layer.records if r.get("type") == "DialogueInfo"})}
-    refit_by_id: dict[str, tuple[str, str]] = {}
+    refit_by_id: dict[Key, tuple[str, str]] = {}
     for layer in plugins:
+        topic = ""
         for rec in layer.records:
-            if rec.get("type") == "DialogueInfo" and id(rec) in refit:
-                refit_by_id[rec["id"]] = (refit[id(rec)][1], refit[id(rec)][2])
+            if rec.get("type") == "Dialogue":
+                topic = str(rec["id"]).lower()
+            elif rec.get("type") == "DialogueInfo" and id(rec) in refit:
+                refit_by_id[(topic, rec["id"])] = (refit[id(rec)][1], refit[id(rec)][2])
     en_pos = {t: {i["id"]: n for n, i in enumerate(infos)} for t, infos in en_order.items()}
     for topic, infos in sorted(es_order.items()):
+        out.extend(split_order(infos))
         targets = sorted(es_to_en.get(topic, set()) | ({topic} if topic in en_order else set()))
         per: dict[str, list[tuple[int, Record]]] = collections.defaultdict(list)
         for info in infos:
-            if info["id"] in copy_ids:
+            if (topic, info["id"]) in copy_ids:
                 continue
-            et, eid = refit_by_id.get(info["id"], ("", info["id"]))
+            et, eid = refit_by_id.get((topic, info["id"]), ("", info["id"]))
             for t in ([et] if et else targets):
                 if t in en_pos and eid in en_pos[t]:
                     per[t].append((en_pos[t][eid], info))
