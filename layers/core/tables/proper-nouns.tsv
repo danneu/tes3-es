@@ -314,7 +314,7 @@ Illnea	person	1	prose 1U/0l	Book:sc_illneasbreath  Pergamino del Aliento de Illn
 Ilmeni	person	1	npc,prose 20U/0l	Clothing:expensive_glove_left_ilmeni  Guante de Ilmeni	
 Imayn	person	1	npc,prose 24U/0l	MiscItem:key_tel_aruhn_slave1  Llave d Jaula Esclavos de Imayn	
 Inasi	person	1	prose 0U/0l	Book:sc_inasismysticfinger  Perg. del Dedo Místico de Inasi	
-Indaren	person	1	npc,cell,prose 12U/0l	MiscItem:key_Indaren  Llave oxidada de tumba Indaren	
+Indaren	person	1	npc,cell,prose 12U/0l	MiscItem:key_Indaren  Llave oxidada de la tumba de Indaren	
 Indrele	person	1	npc,cell,prose 9U/0l	Book:bk_indreledeed  Venta de la Casa de Indrele	
 Inorra	person	1	npc,prose 0U/0l	Book:bk_notetoinorra  Nota para Inorra	
 Irgola	person	1	npc,cell,prose 6U/0l	Book:bk_notefromirgola  Nota de Irgola	
@@ -549,11 +549,11 @@ Aleft	place	1	cell,prose 0U/0l	MiscItem:key_Aleft_chest  Llave del cofre de Alef
 Amur	place	1	region,prose 54U/0l	Region:Molag Mar Region  Región de Molag Amur	
 Anudnabia	place	1	cell,prose 2U/0l	Door:Ex_Dae_door_static  Puerta Bloqueada de Anudnabia	added after the sentence_case.py dry run; the inventory missed it
 Aran	place	1	cell,prose 0U/0l	MiscItem:key_Aran_tomb  Llave de la tumba de Aran	
-Arb	place	1	region,prose 0U/0l	Region:Brodir Grove Region  Solstheim, Región Arb. Brodir	
+Arboleda	place	1	region,prose 0U/0l	Region:Brodir Grove Region  Solstheim, Región Arboleda Brodir	
 Arkngthand	place	1	cell,prose 12U/0l	MiscItem:misc_dwrv_ark_key00  Llave Planta Baja de Arkngthand	
 Arvs-Drelen	place	1	cell,prose 0U/0l	MiscItem:key_arvs-drelen_cell  Llave de Celda de Arvs-Drelen	
 Assarnud	place	1	cell,prose 0U/0l	MiscItem:key_assarnudslaves_01  Llave del Esclavo de Assarnud	
-Brodir	place	1	cell,region,prose 13U/0l	Region:Brodir Grove Region  Solstheim, Región Arb. Brodir	
+Brodir	place	1	cell,region,prose 13U/0l	Region:Brodir Grove Region  Solstheim, Región Arboleda Brodir	
 Bthanchend	place	1	cell,prose 0U/0l	MiscItem:key_Bthanchend_chest  Llave del cofre de Bthanchend	
 Bthuand	place	1	cell,prose 15U/0l	MiscItem:key_Bthuand  Llave de Bthuand	
 Daeus	place	1	cell,prose 25U/0l	MiscItem:key_Galom_Daeus  Llave de Galom Daeus	
@@ -676,7 +676,7 @@ Graff	artifact	1	prose 0U/0l	Armor:imperial_helm_frald_uniq  Casco de Graff el B
 Igniis	artifact	1	prose 0U/0l	Clothing:amulet of igniis  Amuleto de Igniis	
 Inas	artifact	1	prose 0U/0l	Book:sc_inaschastening  Pergamino: Reprimenda de Inas	
 Kemel-Ze	artifact	1	prose 0U/0l	Book:bk_tamrielicreligions  Las Ruinas de Kemel-Ze	
-Nirn	artifact	1	prose 0U/0l	Book:bk_spiritofnirn  Espíritu de Nirn	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: world name, always proper, but appears adjectivally
+Nirn	artifact	1	prose 0U/0l	Book:bk_spiritofnirn  Espíritu de Nirn, dios de los mortales	DECIDED 2026-09-04 (DECISIONS 30), keeps its capital: world name, always proper, but appears adjectivally
 Pai	artifact	1	prose 0U/0l	Clothing:ring of the five fingers of pai  Anillo d los Cinco Dedos de Pai	
 Pelagius	artifact	1	prose 0U/0l	Book:bk_madnessofpelagius  La Demencia de Pelagius	
 Radrene	artifact	1	prose 0U/0l	Book:sc_radrenesspellbreaker  Per.Tritura-Hechizos de Radrene	
@@ -886,7 +886,7 @@ Príncipe de las Intrigas	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Mep
 Princesa de las Intrigas	deity	1	phrase	Book:bk_varietiesoffaithintheempire	feminine of the same name
 Príncipe de la Rabia	deity	1	phrase	Book:bk_varietiesoffaithintheempire	Mehrunes Dagon's name
 Príncipes de la Inconsciencia	deity	1	phrase	Book:bk_varietiesoffaithintheempire	the sleeping Daedra of the same catalogue
-Príncipe de las Nieves	person	13	phrase	MiscItem:key_snowprince	the Snow Prince, a character (case-exceptions row "Caída del Prínc. de las Nieves")
+Príncipe de las Nieves	person	13	phrase	MiscItem:key_snowprince	the Snow Prince, a character (case-exceptions row "Caída del Príncipe de las Nieves")
 Príncipe de la Nieve	person	2	phrase	MiscItem:key_snowprince	the same character, second spelling
 Reina del Cielo	deity	3	phrase	Book:bk_varietiesoffaithintheempire	Azura's name, also "Reina del Cielo Nocturno" and "Reina del Cielo de la Noche"
 Reina Rostro de Serpiente	deity	1	phrase	Book:BookSkill_Athletics3	Ayem's name in the 36 Lessons
