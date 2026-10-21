@@ -1627,6 +1627,15 @@ function buildRow(f, index) {
     if (s0.kind) { bits.push(s0.kind); }
     cp.appendChild(el("span", "src", bits.join(" / ")));
   }
+  if (f.twin_of) {
+    /* A female twin (DECISIONS 399(3)): it plays the male clip until a clip
+       is promoted here, which moves it onto this path. */
+    cp.appendChild(el("span", "src", "female twin of " + f.twin_of
+      + (f.has_spanish ? "" : "; plays its clip until one is promoted here")));
+    if ((f.twin_texts || []).length > 1) {
+      cp.appendChild(el("span", "src", "twins differ: " + f.twin_texts.join(" | ")));
+    }
+  }
   main.appendChild(cp);
 
   main.appendChild(el("div", "cen", f.english || ""));

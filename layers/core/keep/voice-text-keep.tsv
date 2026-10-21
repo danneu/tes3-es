@@ -1,18 +1,11 @@
 # Voiced lines tools/checks/voice_text.py reports but the owner accepted: a
 # DialogueInfo whose text differs from the text its Spanish clip was recorded
 # from (the layer's voice provenance, compared as the voice tool compares it).
-# A voiced line keeps its clip's words until the clip is regenerated
-# (DECISIONS 388(3)). Columns: id<TAB>clip<TAB>note. id is the INFO id; clip
-# the provenance key, as the check prints it. The rows below predate the
-# check and wait for the owner: regenerate the clip, or restore the text.
-# `#` comments allowed, note required; a row that excuses nothing is stale and
-# fails the check (keeps.py).
+# The fix the gate names is deleting the clip, not a row here: the text wins,
+# and the line plays the English recording until the owner voices it again
+# (DECISIONS 399(2); `python3 -m tools.voice.clips drop <id>`). A row is for
+# a mismatch the owner chooses to hear, with the reason. Columns:
+# id<TAB>clip<TAB>note. id is the INFO id; clip the provenance key, as the
+# check prints it. `#` comments allowed, note required; a row that excuses
+# nothing is stale and fails the check (keeps.py).
 # id	clip	note
-769812117146202051	a/m/Hlo_AM017.mp3	pre-existing, owner to review
-32041233772344431048	a/m/Hlo_AM022.mp3	pre-existing, owner to review
-3827285623220426460	a/m/Hlo_AM019.mp3	pre-existing, owner to review
-2727711784283417741	n/m/Hlo_NM022.mp3	pre-existing, owner to review
-295937765471428980	n/m/Hlo_NM019.mp3	pre-existing, owner to review
-33485689244183659	n/m/Hlo_NM022.mp3	pre-existing, owner to review
-32148718791218317	a/f/Hlo_AF017.mp3	pre-existing, owner to review
-176131432296532112	a/m/bIdl_AM005.mp3	pre-existing, owner to review

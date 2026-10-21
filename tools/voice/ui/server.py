@@ -19,6 +19,7 @@ import urllib.parse
 import uuid
 
 from tools.layout import tree
+from tools.voice import clips
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
 
@@ -52,6 +53,18 @@ def check_sample_limits(count: int, total_seconds: float) -> None:
         raise ApiError(
             "a voice sample takes at most "
             f"{int(MAX_SAMPLE_SECONDS // 60)} minutes, got {total_seconds:.1f} seconds"
+        )
+
+
+def refuse_split_twins(entry: dict[str, Any]) -> None:
+    """Refuse one clip for female twins that say different things: the twin
+    path serves every twin of the male file (catalog.twin_entry)."""
+    texts = {catalog.normalize_voice_text(text): text for text in entry.get("twin_texts") or []}
+    if len(texts) > 1:
+        raise ApiError(
+            f"the female twins on {entry['path']} say different things; make their texts "
+            "agree before promoting one clip for them: " + " | ".join(texts.values()),
+            status=409,
         )
 
 
@@ -110,6 +123,7 @@ class State:
         self.dumps = [(m, layout.english(m)) for m in layout.masters(self.layer)]
         self.plugins = [(plugin.master, directory) for plugin, directory in
                         zip(layout.layer(self.layer).plugins, layout.plugin_dirs(self.layer))]
+        self.plugin_dirs = [directory for _master, directory in self.plugins]
         self.cache_path = work / "voice-catalog.json"
         self.store = store.Store(work, layout.place(self.layer, "voices"),
                                  layout.place(self.layer, "voice-provenance"))
@@ -196,7 +210,8 @@ class State:
         duration_en: float | None = None
         duration_es: float | None = None
         if with_duration:
-            duration_en = self.audio_cache.duration(entry["key"], self.vo_root / path)
+            duration_en = self.audio_cache.duration(
+                entry["key"], self.vo_root / catalog.english_path(entry))
             if has_spanish:
                 duration_es = self.audio_cache.duration(
                     f"es:{entry['key']}", self.spanish_root / path
@@ -208,6 +223,8 @@ class State:
             "english": entry["english"],
             "spanish": entry["spanish"],
             "sources": entry["sources"],
+            "twin_of": entry.get("twin_of"),
+            "twin_texts": entry.get("twin_texts"),
             "duration_en": duration_en,
             "duration_es": duration_es,
             "has_spanish": has_spanish,
@@ -257,7 +274,8 @@ class State:
         }
         self.store.write_candidate(real_path, candidate_id, payload, meta)
         raw_path, normalized, meta_path = self.store.candidate_files(real_path, candidate_id)
-        target = self.audio_cache.loudness(entry["key"], self.vo_root / real_path)
+        target = self.audio_cache.loudness(
+            entry["key"], self.vo_root / catalog.english_path(entry))
         audio.normalize(raw_path, normalized, target)
         self.audio_cache.save()
         meta["loudness_target"] = target
@@ -276,16 +294,17 @@ class State:
         entries = [self.entry(path) for path in paths]
         total = 0.0
         for entry in entries:
-            measured = self.audio_cache.duration(entry["key"], self.vo_root / entry["path"])
+            measured = self.audio_cache.duration(
+                entry["key"], self.vo_root / catalog.english_path(entry))
             total += measured or 0.0
         self.audio_cache.save()
         check_sample_limits(len(entries), total)
-        sources = [self.vo_root / entry["path"] for entry in entries]
+        sources = [self.vo_root / catalog.english_path(entry) for entry in entries]
         for source in sources:
             if not source.is_file():
                 raise ApiError(f"missing English audio: {source.name}", status=404)
         sample_id = store.uuid7()
-        real_paths = [entry["path"] for entry in entries]
+        real_paths = [catalog.english_path(entry) for entry in entries]
         meta: dict[str, Any] = {
             "sample": sample_id,
             "group": group_key,
@@ -404,6 +423,9 @@ class State:
         if not normalized.is_file():
             raise ApiError(f"candidate {candidate_id} of {real_path} has no audio", status=404)
         meta = store.read_json(meta_path, {})
+        twin_of = entry.get("twin_of")
+        if twin_of:
+            refuse_split_twins(entry)
         self.store.promote(real_path, candidate_id, self.spanish_root)
         record = {key: value for key, value in meta.items() if key != "created"}
         record.setdefault("source_text", entry["spanish"] or "")
@@ -411,6 +433,10 @@ class State:
         record["promoted"] = store.now_stamp()
         self.store.set_provenance(real_path, record)
         self.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
+        if twin_of:
+            # The twins now have a clip of their own: move them onto it
+            # (DECISIONS 399(3)).
+            clips.move_twins(clips.voiced_lines(self.plugin_dirs), twin_of, own=True)
         self.run_voice_progress()
         return self.file_json(entry)
 
@@ -430,11 +456,9 @@ class State:
     def remove_spanish(self, path: str) -> dict[str, Any]:
         """Delete a Spanish voice file and forget how it was made."""
         entry = self.entry(path)
-        real_path = entry["path"]
-        target = self.spanish_root / real_path
-        if target.is_file():
-            target.unlink()
-        self.store.drop_provenance(real_path)
+        clips.drop(entry["path"], clips.voiced_lines(self.plugin_dirs), self.spanish_root,
+                   self.store, self.audio_cache)
+        self.audio_cache.save()
         self.run_voice_progress()
         return self.file_json(entry)
 
@@ -798,8 +822,10 @@ class Handler(BaseHTTPRequestHandler):
         kind = raw[0]
         if kind in ("en", "es"):
             entry = state.entry(urllib.parse.unquote("/".join(raw[1:])))
-            root = state.vo_root if kind == "en" else state.spanish_root
-            self.send_file(root / entry["path"], "audio/mpeg")
+            if kind == "en":
+                self.send_file(state.vo_root / catalog.english_path(entry), "audio/mpeg")
+            else:
+                self.send_file(state.spanish_root / entry["path"], "audio/mpeg")
             return
         if kind == "sample" and len(raw) >= 3:
             sample_id = urllib.parse.unquote(raw[-1])
@@ -905,7 +931,7 @@ class Handler(BaseHTTPRequestHandler):
         group = self.known_group(key)
         entries = [entry for entry in state.catalog().files if entry["group"] == key]
         state.audio_cache.warm_durations(
-            [(entry["key"], state.vo_root / entry["path"]) for entry in entries]
+            [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in entries]
         )
         spanish = state.spanish_paths()
         voices = state.store.voices()

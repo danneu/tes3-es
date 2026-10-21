@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A350 | Voice ruling of DECISIONS 399 (TOOLING entry drafted for the orchestrator). `python3 -m tools.voice.clips drop` deleted the 7 clips behind the 8 rows of `voice-text-keep.tsv` (a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022, bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022) with their provenance entries; no voice-ui candidate or cache existed for them. The rows are empty, every line keeps its text, the staged BSA no longer holds the files, and `just voice-stale` lists 0 clips. 138079613065014340 and 286181469480679397 matched their shared clips and play English again too. The voice-text gate names the deletion as the fix and fails a twin on its own path with no clip. A voiced female twin is listed in `just voice-ui` right after its male file, in its group; promoting its clip moves it to the male path plus `F` (vo/n/m/Hlo_NM022F.mp3), deleting it moves it back, and the pair gate and twin finder accept the own path. 52 twin entries; the twins of n/f/bIdl_NF007 say "tonta" and "boba", so voice-ui refuses one clip for them. CPU unchanged: voice-text 0.2 s user, player-sex check 0.6 s user, before and after. | 0 | 0 | 0 | 0 | this commit |
 | A349 | Check-set speed, same output: `lint` (`tools/terms/glossary.py`) folds text with one `str.translate` over a lazily filled table of nonspacing marks instead of a per-character generator, tests a term's folded form as a substring before its whole-word regex, and resolves each cited path once per pass (`glossary.py#resolver`). `lint` 17.2 -> 6.6 CPU-s; `just check core` wall 51 s -> 31 s (load 17-37 from other jobs). Metrics, ratchet rows and every log byte-identical to the baseline. TOOLING entry drafted for the orchestrator. | 0 | 0 | 0 | 0 | this commit |
 | A348 | Player-sex workflow run `ps-p3`, applied (DECISIONS 388, 390, 393; the brief's steps 7-9): translate-batches on `docs/briefs/20261021-player-sex-brief.md`, Opus writers and verifiers, the 404 female-twin items of A344 (397 lines, 24 of them Choice scripts) in 10 chunks. 282 items changed from the draft and 122 were already right. No note says "unsplit:", so no pair is undone. `sync` accepts all 397 rows with 0 refused: no twin says what its male line says, so no row needs an "identical:" note; 976 pairs in all. The reused id 1733911399141146687 keeps its `meta.topic` in chunks 000 and 008. Disputes (orchestrator): 204186042278416672F keeps "Espero no toparme con otra mercader tan perspicaz como tú", since "another" counts the player among the sharp traders; 1749437732779125280F keeps the reword "es obvio que tienes recursos, %PCRace", since a race name prints in its one masculine form and nothing may agree across %PCRace, as with %PCRank under 393(4). No twin of the run puts an article or adjective on %PCRace. The writers' phrase-forms rows are all used, so none is pruned. "armera" (RAE "armero, ra"; the twins of "como armero" in "reparar arma") joins `spell-allow.txt`; its masculine is a dictionary word, so the brief's rule did not let the writer add it. The `player-sex-scan` count stays 1017: the run's lines were split as drafts in A344, and none is undone. For a later run: the Champion of Clutter title still reads "campeón" to a female player in Greeting 1 (12230316112533715009, 2798217038967119171, 1573509749913884, 279238275314724978, 31995282172166517260), which the scan missed. | 169 | 400 | 3 | 2 | this commit |
 | A347 | Check-set speed, same output: `just check` runs independent checks side by side (`tools/checks/runner.py#Pool`): `align` and the unit tests first, the `BESIDE_ALIGN` checks beside them, the rest after `align`, at most `workers()` at once (one per core, half the memory at 2.5 GB each; 6 here). Wall 158 s -> 51 s (load above 30 from other jobs both times), CPU 135 -> 151 s. Metrics, ratchet rows and every log byte-identical to the sequential run. The twin-drift tests no longer write the real tmp/core/twin-drift-literals.tsv. TOOLING entry drafted for the orchestrator. | 0 | 0 | 0 | 0 | this commit |
@@ -269,9 +270,16 @@ earlier owner call go to the owner.
   pass 6's done test; the owner declined them on 2026-10-16. Run them with
   the same workflow and brief if a later pass reaches them; "Remaining
   units" counts them.
-- **Voice clips** (DECISIONS 341; owner). `just voice-stale` lists 7 clips
-  (6 from earlier passes and n/m/Hlo_NM019.mp3 since A202), to regenerate
-  together when the owner next runs voice.
+- **Lines to voice again** (DECISIONS 399; owner). A350 deleted the 7
+  clips that did not say their lines' text (the 8 lines of A345 and
+  `just voice-stale`'s list): a/m/Hlo_AM017, Hlo_AM019, Hlo_AM022,
+  bIdl_AM005, a/f/Hlo_AF017, n/m/Hlo_NM019, Hlo_NM022. They play the
+  English until the owner voices them in `just voice-ui`, which lists them
+  as files with no Spanish audio. Two lines that matched their shared clip
+  lost it too: 138079613065014340 (a/m/Hlo_AM022) and 286181469480679397
+  (n/m/Hlo_NM022). The voiced female twins sit next to their male lines
+  there; the twins of n/f/bIdl_NF007 say "tonta" and "boba", so voice-ui
+  refuses one clip for them until their texts agree.
 - **Editor calls open to veto** (owner). Made while the owner was away (to
   2026-10-16); each is reversible with a new entry:
   - DECISIONS 337, the largest edit to protected text: the 36 Lessons were
@@ -366,9 +374,6 @@ None open.
   gives to a female player only say "huérfano" and "amigo" and are fixed
   in place, not split: 19821293371703031681 and 23507190521698815597
   (`player_sex_scan` lists them).
-- **Voiced lines off their clips** (owner; A345): 8 rows of
-  `layers/core/keep/voice-text-keep.tsv` say other words than their Spanish
-  clip. For each, regenerate the clip or restore the text, then drop the row.
 - **The PfP pilot layer plan** (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;

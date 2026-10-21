@@ -381,13 +381,42 @@ def _shared_with_twin(rec: dict[str, Any]) -> str:
                          rec.get("sound_path") or ""], sort_keys=True)
 
 
+def twin_sound_path(male_path: str) -> str:
+    """The sound path a voiced female twin moves to once the owner makes its
+    own clip (DECISIONS 399(3)): the male path with `TWIN_SUFFIX` before
+    the extension: vo/n/m/Hlo_NM022.mp3 -> vo/n/m/Hlo_NM022F.mp3."""
+    cut = max(male_path.rfind("/"), male_path.rfind("\\"))
+    dot = male_path.rfind(".")
+    if dot <= cut:
+        return male_path + TWIN_SUFFIX
+    return male_path[:dot] + TWIN_SUFFIX + male_path[dot:]
+
+
+def twin_sound(twin: dict[str, Any], male: dict[str, Any]) -> str:
+    """Where a female twin's sound stands against its male line's: "" when it
+    has none, "male" on the male line's path (it plays the male clip),
+    "own" on `twin_sound_path` of it (its own clip), "other" otherwise.
+    Paths compare as the engine finds files: case and slash folded."""
+    mine = str(twin.get("sound_path") or "")
+    his = str(male.get("sound_path") or "")
+    if not mine and not his:
+        return ""
+    fold = lambda path: path.replace("\\", "/").lower()  # noqa: E731
+    if fold(mine) == fold(his):
+        return "male"
+    if his and fold(mine) == fold(twin_sound_path(his)):
+        return "own"
+    return "other"
+
+
 def player_sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str | None:
     """The id of the male line `rec` is the female twin of, or None.
 
     By place, id and filters alone (DECISIONS 388): `rec` follows `prev`
     in the chain, its id is `twin_id(prev)`, the two carry `PcSex` 1 and 0
     in the last slot, and they share everything else that decides when and
-    how the line fires (`_shared_with_twin`).
+    how the line fires (`_shared_with_twin`). A twin may sit on its own
+    sound path instead of its male line's (`twin_sound`, DECISIONS 399(3)).
     """
     if prev is None or rec.get("prev_id") != prev.get("id"):
         return None
@@ -395,6 +424,8 @@ def player_sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str 
         return None
     if pc_sex(rec) != 1 or pc_sex(prev) != 0:
         return None
+    if twin_sound(rec, prev) == "own":
+        rec = dict(rec, sound_path=prev.get("sound_path"))
     if _shared_with_twin(rec) != _shared_with_twin(prev):
         return None
     return str(prev.get("id"))

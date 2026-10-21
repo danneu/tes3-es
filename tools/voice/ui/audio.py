@@ -202,6 +202,12 @@ class AudioCache:
             entry.update(values)
             self._dirty = True
 
+    def drop(self, key: str) -> None:
+        """Forget a path's measurements (its file was deleted)."""
+        with self._lock:
+            if self._entries.pop(key, None) is not None:
+                self._dirty = True
+
     def duration(self, key: str, path: Path) -> float | None:
         """Return the cached duration, measuring it once when missing."""
         cached = self.get(key).get("duration")

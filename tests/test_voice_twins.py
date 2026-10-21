@@ -1,0 +1,281 @@
+"""Deleting a clip, and the voiced female twin's own path (DECISIONS 399)."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+from unittest import mock
+
+from tools.checks import player_sex, voice_text
+from tools.tree import align
+from tools.voice import clips, voice_progress
+from tools.voice.ui import audio, catalog, server, store
+from tools.voice.voice_stale import recorded_texts
+
+MALE = "Vo\\n\\m\\Hlo_1.mp3"
+OWN = "Vo\\n\\m\\Hlo_1F.mp3"
+
+
+def pc(value: int) -> list[dict[str, Any]]:
+    return [{"index": 0, "filter_type": "Function", "function": "PcSex", "comparison": "Equal",
+             "id": "", "value": {"type": "Integer", "data": value}}]
+
+
+def info(iid: str, text: str, prev: str, value: int | None, sound: str = MALE,
+         nxt: str = "") -> dict[str, Any]:
+    return {"type": "DialogueInfo", "id": iid, "prev_id": prev, "next_id": nxt,
+            "data": {"dialogue_type": "Voice"}, "speaker_id": "", "sound_path": sound,
+            "text": text, "filters": pc(value) if value is not None else [],
+            "script_text": ""}
+
+
+def pair(twin_sound: str = MALE, twin_text: str = "¡Fuera, forastera!") -> list[dict[str, Any]]:
+    return [{"type": "Dialogue", "id": "Hello", "dialogue_type": "Voice"},
+            info("1", "¡Fuera, forastero!", "", 0, nxt="1F"),
+            info("1F", twin_text, "1", 1, sound=twin_sound)]
+
+
+class Fixture:
+    """A plugin directory, a Spanish audio tree and a voice store."""
+
+    def __init__(self, root: Path, records: list[dict[str, Any]]) -> None:
+        self.plugin = root / "p"
+        (self.plugin / "31_Dialogue").mkdir(parents=True)
+        self.file = self.plugin / "31_Dialogue" / "0001_Hello.json"
+        clips.write_records(self.file, records)
+        self.audio = root / "es"
+        self.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
+        self.cache = audio.AudioCache(root / "work" / "cache.json")
+
+    def clip(self, key: str, text: str, candidate: str | None = None) -> None:
+        path = self.audio / key
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"mp3")
+        entry: dict[str, Any] = {"text": text, "tool": "elevenlabs"}
+        if candidate is not None:
+            entry["candidate"] = candidate
+            self.store.write_candidate(key, candidate, b"raw", {"text": text})
+        self.store.set_provenance(key, entry)
+        self.cache.put(f"es:{catalog.join_key(key)}", duration=1.0)
+
+    def records(self) -> list[dict[str, Any]]:
+        return json.loads(self.file.read_text(encoding="utf-8"))
+
+    def lines(self) -> list[clips.Line]:
+        return clips.voiced_lines([self.plugin])
+
+
+class TwinPathTest(unittest.TestCase):
+    def test_the_twin_path_puts_F_before_the_extension(self) -> None:
+        self.assertEqual(align.twin_sound_path(MALE), OWN)
+        self.assertEqual(align.twin_sound_path("vo/a/f/bIdl_AF005.mp3"), "vo/a/f/bIdl_AF005F.mp3")
+
+    def test_a_twin_on_its_own_path_is_still_the_twin(self) -> None:
+        # Intent: moving a twin to its own clip must not unpair it, or every
+        # tool that finds twins by place and shape loses it.
+        records = pair(OWN.lower().replace("\\", "/"))
+        self.assertEqual(align.twin_sound(records[2], records[1]), "own")
+        self.assertEqual(align.player_sex_copy_of(records[2], records[1]), "1")
+        records = pair("Vo\\n\\m\\Hlo_2.mp3")
+        self.assertEqual(align.twin_sound(records[2], records[1]), "other")
+        self.assertIsNone(align.player_sex_copy_of(records[2], records[1]))
+
+    def test_the_pair_gate_takes_the_own_path_and_refuses_another(self) -> None:
+        for sound, ok in ((MALE, True), (OWN, True), ("Vo\\n\\m\\Hlo_2.mp3", False)):
+            with tempfile.TemporaryDirectory() as temporary:
+                fixture = Fixture(Path(temporary), pair(sound))
+                index = player_sex.index_dirs([fixture.plugin])
+                male = index.find("p", "1", "")[0]
+                fields = [d for kind, d in player_sex.structure(male, index) if kind == "fields"]
+                self.assertEqual(not fields, ok, (sound, fields))
+
+
+class DropTest(unittest.TestCase):
+    def test_drop_deletes_the_clip_and_all_that_brings_it_back(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = Fixture(root, pair())
+            candidate = store.uuid7()
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera de aquí!", candidate)
+            lines = fixture.lines()
+            key = clips.resolve("1", lines)
+            done = clips.drop(key, lines, fixture.audio, fixture.store, fixture.cache)
+            self.assertFalse((fixture.audio / "n/m/Hlo_1.mp3").exists())
+            self.assertEqual(fixture.store.provenance(), {})
+            self.assertEqual(fixture.store.candidate_ids("n/m/Hlo_1.mp3"), [])
+            self.assertEqual(fixture.cache.get("es:n/m/hlo_1"), {})
+            # Both halves played it: each goes back to the English recording.
+            self.assertEqual([line.id for line in done.others], ["1", "1F"])
+            self.assertEqual(fixture.records(), pair())
+
+    def test_dropping_a_twins_own_clip_puts_it_back_on_the_male_path(self) -> None:
+        # Intent: no vanilla file stands behind the twin path, so a twin left
+        # there without its clip would say nothing (DECISIONS 399(3)).
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), pair(OWN))
+            fixture.clip("n/m/Hlo_1F.mp3", "¡Fuera, forastera!")
+            lines = fixture.lines()
+            done = clips.drop(clips.resolve("1F", lines), lines, fixture.audio, fixture.store)
+            self.assertEqual([line.id for line in done.moved], ["1F"])
+            self.assertEqual(fixture.records()[2]["sound_path"], MALE)
+
+    def test_a_dry_run_changes_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), pair())
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera de aquí!")
+            lines = fixture.lines()
+            clips.drop("n/m/Hlo_1.mp3", lines, fixture.audio, fixture.store, dry_run=True)
+            self.assertTrue((fixture.audio / "n/m/Hlo_1.mp3").exists())
+            self.assertIn("n/m/Hlo_1.mp3", fixture.store.provenance())
+
+    def test_an_unknown_line_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), pair())
+            with self.assertRaises(ValueError):
+                clips.resolve("2", fixture.lines())
+
+
+class GateTest(unittest.TestCase):
+    def found(self, records: list[dict[str, Any]],
+              provenance: dict[str, dict[str, object]]) -> list[voice_text.Mismatch]:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), records)
+            return voice_text.mismatches([fixture.plugin], recorded_texts(provenance))
+
+    def test_the_failure_names_the_deletion(self) -> None:
+        found = self.found(pair(), {"n/m/Hlo_1.mp3": {"text": "¡Fuera de aquí!"}})
+        self.assertIn("python3 -m tools.voice.clips drop --layer core 1",
+                      found[0].line("core"))
+
+    def test_a_twin_on_its_own_path_is_held_to_its_own_clip(self) -> None:
+        provenance = {"n/m/Hlo_1.mp3": {"text": "¡Fuera, forastero!"},
+                      "n/m/Hlo_1F.mp3": {"text": "¡Fuera, forastera!"}}
+        self.assertEqual(self.found(pair(OWN), provenance), [])
+        provenance["n/m/Hlo_1F.mp3"] = {"text": "¡Largo, forastera!"}
+        self.assertEqual([(m.id, m.clip) for m in self.found(pair(OWN), provenance)],
+                         [("1F", "n/m/Hlo_1F.mp3")])
+
+    def test_a_twin_on_its_own_path_with_no_clip_fails(self) -> None:
+        found = self.found(pair(OWN), {"n/m/Hlo_1.mp3": {"text": "¡Fuera, forastero!"}})
+        self.assertEqual([(m.id, m.recorded) for m in found], [("1F", None)])
+        self.assertIn("plays nothing", found[0].line("core"))
+
+
+class CatalogTest(unittest.TestCase):
+    def build(self, records: list[dict[str, Any]]) -> catalog.Catalog:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = Fixture(root, records)
+            vo = root / "vo"
+            (vo / "n" / "m").mkdir(parents=True)
+            (vo / "n" / "m" / "Hlo_1.mp3").write_bytes(b"")
+            (vo / "n" / "m" / "Hlo_2.mp3").write_bytes(b"")
+            return catalog.build(vo, [], [("Morrowind", fixture.plugin)])
+
+    def test_a_voiced_twin_is_listed_next_to_its_male_line_in_its_group(self) -> None:
+        for sound in (MALE, OWN):
+            files = self.build(pair(sound)).files
+            self.assertEqual([f["path"] for f in files],
+                             ["n/m/Hlo_1.mp3", "n/m/Hlo_1F.mp3", "n/m/Hlo_2.mp3"])
+            male, twin = files[0], files[1]
+            self.assertEqual(male["spanish"], "¡Fuera, forastero!")
+            self.assertEqual(twin["spanish"], "¡Fuera, forastera!")
+            self.assertEqual(twin["group"], male["group"])
+            self.assertEqual(catalog.english_path(twin), "n/m/Hlo_1.mp3")
+            self.assertEqual(twin["twin_of"], "n/m/Hlo_1.mp3")
+
+    def test_an_old_cache_is_rebuilt(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary) / "catalog.json"
+            vo = Path(temporary) / "vo"
+            (vo / "a").mkdir(parents=True)
+            (vo / "a" / "x.mp3").write_bytes(b"")
+            cache.write_text(json.dumps({"files": [], "groups": []}))
+            self.assertEqual(len(catalog.load(cache, vo, [], []).files), 1)
+
+
+class ServerTest(unittest.TestCase):
+    """State.promote and remove_spanish on a twin, with no API and no audio
+    tools: the candidate is a file written by the fixture."""
+
+    def state(self, fixture: Fixture, built: catalog.Catalog) -> server.State:
+        state = object.__new__(server.State)
+        state.store = fixture.store
+        state.spanish_root = fixture.audio
+        state.audio_cache = fixture.cache
+        state.plugin_dirs = [fixture.plugin]
+        state._catalog = built
+        state._by_path = built.by_path()
+        state._by_folded = {path.casefold(): path for path in state._by_path}
+        state._catalog_lock = mock.MagicMock()
+        return state
+
+    def run_promote(self, records: list[dict[str, Any]]) -> tuple[Fixture, server.State]:
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        fixture = Fixture(root, records)
+        vo = root / "vo"
+        (vo / "n" / "m").mkdir(parents=True)
+        (vo / "n" / "m" / "Hlo_1.mp3").write_bytes(b"")
+        built = catalog.build(vo, [], [("Morrowind", fixture.plugin)])
+        state = self.state(fixture, built)
+        candidate = store.uuid7()
+        twin = "n/m/Hlo_1F.mp3"
+        fixture.store.write_candidate(twin, candidate, b"raw", {"text": "¡Fuera, forastera!"})
+        fixture.store.candidate_files(twin, candidate)[1].write_bytes(b"mp3")
+        with mock.patch.object(server.State, "run_voice_progress"), \
+                mock.patch.object(server.State, "file_json", return_value={}):
+            state.promote(twin, candidate)
+        return fixture, state
+
+    def test_promoting_a_twins_clip_moves_it_to_its_own_path(self) -> None:
+        fixture, state = self.run_promote(pair())
+        self.assertTrue((fixture.audio / "n/m/Hlo_1F.mp3").is_file())
+        self.assertIn("n/m/Hlo_1F.mp3", fixture.store.provenance())
+        self.assertEqual(fixture.records()[2]["sound_path"], OWN)
+        self.assertEqual(fixture.records()[1]["sound_path"], MALE)
+        with mock.patch.object(server.State, "run_voice_progress"), \
+                mock.patch.object(server.State, "file_json", return_value={}):
+            state.remove_spanish("n/m/Hlo_1F.mp3")
+        self.assertEqual(fixture.records()[2]["sound_path"], MALE)
+        self.assertFalse((fixture.audio / "n/m/Hlo_1F.mp3").exists())
+
+    def test_twins_that_say_different_things_share_no_clip(self) -> None:
+        records = pair() + [info("2", "¡Fuera, forastero!", "1F", 0, nxt="2F"),
+                            info("2F", "¡Largo, forastera!", "2", 1)]
+        with self.assertRaises(server.ApiError) as caught:
+            self.run_promote(records)
+        self.assertEqual(caught.exception.status, 409)
+
+
+    def test_a_dropped_clip_is_listed_as_a_line_to_voice(self) -> None:
+        # DECISIONS 399(2): the line plays English again and voice-ui lists it
+        # among the files with no Spanish audio, which the "missing Spanish
+        # only" filter and "Generate candidates for all missing" take.
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        fixture = Fixture(root, pair())
+        fixture.clip("n/m/Hlo_1.mp3", "¡Fuera de aquí!")
+        vo = root / "vo"
+        (vo / "n" / "m").mkdir(parents=True)
+        (vo / "n" / "m" / "Hlo_1.mp3").write_bytes(b"")
+        state = self.state(fixture, catalog.build(vo, [], [("Morrowind", fixture.plugin)]))
+        entry = state.entry("n/m/Hlo_1.mp3")
+        self.assertTrue(state.file_json(entry, with_duration=False)["has_spanish"])
+        lines = fixture.lines()
+        clips.drop(clips.resolve("1", lines), lines, fixture.audio, fixture.store)
+        shown = state.file_json(entry, with_duration=False)
+        self.assertFalse(shown["has_spanish"])
+        self.assertEqual(shown["spanish"], "¡Fuera, forastero!")
+        twin = state.file_json(state.entry("n/m/Hlo_1F.mp3"), with_duration=False)
+        self.assertFalse(twin["has_spanish"])
+        self.assertEqual(twin["twin_of"], "n/m/Hlo_1.mp3")
+
+
+class ProgressTest(unittest.TestCase):
+    def test_a_twin_clip_is_no_unmatched_file(self) -> None:
+        english = {"n/m/hlo_1.mp3"}
+        self.assertEqual(voice_progress.unmatched_paths(
+            english, {"n/m/hlo_1.mp3", "n/m/hlo_1f.mp3", "n/m/hlo_9.mp3"}), {"n/m/hlo_9.mp3"})
+
+
+if __name__ == "__main__":
+    unittest.main()

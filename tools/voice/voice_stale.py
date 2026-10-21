@@ -6,7 +6,8 @@ current text differs from that has a stale clip that must be regenerated.
 
 The female twin of a line split by player sex plays its male line's clip
 (DECISIONS 388(3)), so its feminine text is no sign of a stale clip: only
-the male line is compared (align.player_sex_copy_of).
+the male line is compared (align.player_sex_copy_of). A twin on its own
+path (align.twin_sound, DECISIONS 399(3)) has its own clip and is compared.
 """
 from __future__ import annotations
 
@@ -71,8 +72,9 @@ def main() -> int:
                                         else None)
                 if record.get("type") != "DialogueInfo" or not record.get("sound_path"):
                     continue
-                if align.player_sex_copy_of(record, prev) is not None:
-                    continue
+                if (align.player_sex_copy_of(record, prev) is not None
+                        and align.twin_sound(record, prev) != "own"):
+                    continue  # it plays its male line's clip
                 key = clip_key(record["sound_path"])
                 if key.lower() not in by_key:
                     continue

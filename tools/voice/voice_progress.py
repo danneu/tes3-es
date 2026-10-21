@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 
+from tools.tree.align import twin_sound_path
+
 
 START = "<!-- voice-progress:start -->"
 END = "<!-- voice-progress:end -->"
@@ -23,6 +25,14 @@ def audio_paths(directory: Path) -> set[str]:
         for path in directory.rglob("*")
         if path.is_file() and path.suffix.casefold() in AUDIO_SUFFIXES
     }
+
+
+def unmatched_paths(english: set[str], spanish: set[str]) -> set[str]:
+    """The Spanish files with no English counterpart. A female twin's own
+    clip (DECISIONS 399(3)) has none of its own: it stands beside its male
+    line's file, and is not a vanilla file to port, so it is not counted."""
+    twins = {twin_sound_path(path).casefold() for path in english}
+    return spanish - english - twins
 
 
 def no_speech_paths(provenance: Path | None) -> set[str]:
@@ -98,7 +108,7 @@ def main() -> None:
     spanish = audio_paths(args.spanish)
     no_speech = no_speech_paths(args.provenance)
     ported = len(english & (spanish | no_speech))
-    unmatched = spanish - english
+    unmatched = unmatched_paths(english, spanish)
     if unmatched:
         names = ", ".join(sorted(unmatched))
         raise ValueError(f"Spanish voice files without an English counterpart: {names}")

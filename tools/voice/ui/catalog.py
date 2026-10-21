@@ -4,6 +4,12 @@ The catalog is the read-only backbone of the voice UI: every English mp3 under
 `$MW_DATA/Sound/Vo` becomes one entry carrying the English line, the Spanish
 line, the records it came from, and the group (voice bank or Misc family) it
 belongs to.
+
+A voiced female twin (DECISIONS 388, 399(3)) gets an entry of its own right
+after its male line's, in the same group: its path is the twin path
+(tools/tree/align.py#twin_sound_path), which has no English file, so
+`english_path` names the male line's for playback, loudness and cloning.
+The twin keeps playing the male clip until the owner promotes one for it.
 """
 
 from __future__ import annotations
@@ -15,6 +21,8 @@ import os
 from pathlib import Path
 import re
 from typing import Any
+
+from tools.tree import align
 
 # The inputs come from tools/layout.py: (master, English dump) pairs and
 # (master, plugin directory) pairs, in load order.
@@ -43,6 +51,9 @@ SPECIAL_BANKS: dict[str, str] = {
 }
 
 AUDIO_SUFFIXES: frozenset[str] = frozenset({".mp3", ".wav"})
+# Bumped when an entry's shape changes, so an older cache is rebuilt even
+# when no input is newer than it.
+CATALOG_VERSION: int = 2
 
 _TRAILING_INDEX = re.compile(r"[ _-]*[0-9]+[a-z]?$", re.IGNORECASE)
 _SAY_LINE = re.compile(
@@ -138,6 +149,9 @@ class Source:
     speaker_id: str
     key: str
     text: str
+    # A female twin: the join key of its male line's sound, which it plays
+    # until it has its own clip; its `key` is then the twin path's.
+    twin_of: str = ""
 
     def as_reference(self) -> dict[str, str]:
         """Return the JSON shape the API exposes for a source."""
@@ -154,14 +168,22 @@ def sources_from_records(records: Iterable[dict[str, Any]], plugin: str) -> list
     """Extract voiced dialogue and Say lines from one plugin's record list."""
     found: list[Source] = []
     topic = ""
+    prev: dict[str, Any] | None = None
     for record in records:
         kind = record.get("type")
+        before, prev = prev, (record if kind == "DialogueInfo" else None)
         if kind == "Dialogue":
             topic = str(record.get("id") or "")
         elif kind == "DialogueInfo":
             sound = str(record.get("sound_path") or "")
             if not sound:
                 continue
+            key, twin_of = join_key(sound), ""
+            if before is not None and align.player_sex_copy_of(record, before) is not None:
+                male = str(before.get("sound_path") or "")
+                if male:
+                    twin_of = join_key(male)
+                    key = join_key(align.twin_sound_path(male))
             found.append(
                 Source(
                     plugin=plugin,
@@ -169,8 +191,9 @@ def sources_from_records(records: Iterable[dict[str, Any]], plugin: str) -> list
                     id=str(record.get("id") or ""),
                     topic=topic,
                     speaker_id=str(record.get("speaker_id") or ""),
-                    key=join_key(sound),
+                    key=key,
                     text=str(record.get("text") or ""),
+                    twin_of=twin_of,
                 )
             )
         elif kind == "Script":
@@ -305,7 +328,7 @@ class Catalog:
 
     def as_json(self) -> dict[str, Any]:
         """Return the serializable form written to the cache file."""
-        return {"files": self.files, "groups": self.groups}
+        return {"version": CATALOG_VERSION, "files": self.files, "groups": self.groups}
 
     @classmethod
     def from_json(cls, data: dict[str, Any]) -> "Catalog":
@@ -320,7 +343,12 @@ class Catalog:
 def build(vo_root: Path, dumps: Dumps, plugins: Plugins) -> Catalog:
     """Build the catalog from the English tree and the two sets of records."""
     english = index_sources(load_english_sources(dumps))
-    spanish = index_sources(load_spanish_sources(plugins))
+    loaded = load_spanish_sources(plugins)
+    spanish = index_sources(source for source in loaded if not source.twin_of)
+    twins: dict[str, list[Source]] = {}
+    for source in loaded:
+        if source.twin_of:
+            twins.setdefault(source.twin_of, []).append(source)
     files: list[dict[str, Any]] = []
     labels: dict[str, str] = {}
     for relative in english_files(vo_root):
@@ -328,21 +356,47 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins) -> Catalog:
         group_key, group_label = group_for(relative)
         labels.setdefault(group_key, group_label)
         en_sources = english.get(key, [])
-        files.append(
-            {
-                "path": relative,
-                "key": key,
-                "group": group_key,
-                "english": first_text(en_sources),
-                "spanish": first_text(spanish.get(key, [])),
-                "sources": [source.as_reference() for source in en_sources],
-            }
-        )
+        entry: dict[str, Any] = {
+            "path": relative,
+            "key": key,
+            "group": group_key,
+            "english": first_text(en_sources),
+            "spanish": first_text(spanish.get(key, [])),
+            "sources": [source.as_reference() for source in en_sources],
+        }
+        files.append(entry)
+        if key in twins:
+            files.append(twin_entry(entry, twins[key]))
     groups = [
         {"key": key, "label": labels[key], "kind": group_kind(key)}
         for key in sorted(labels, key=lambda item: (group_kind(item) == "misc", item.casefold()))
     ]
     return Catalog(files=files, groups=groups)
+
+
+def twin_entry(male: dict[str, Any], twins: list[Source]) -> dict[str, Any]:
+    """The entry of the female twins that play `male`'s file: one clip on the
+    twin path serves them all, as one male clip serves every line on it.
+    `twin_texts` lists their distinct texts; the owner cannot promote one
+    clip for twins that say different things."""
+    path = align.twin_sound_path(male["path"])
+    texts = list(dict.fromkeys(source.text.strip() for source in twins if source.text.strip()))
+    return {
+        "path": path,
+        "key": join_key(path),
+        "group": male["group"],
+        "english": male["english"],
+        "spanish": first_text(twins),
+        "sources": [source.as_reference() for source in twins],
+        "english_path": male["path"],
+        "twin_of": male["path"],
+        "twin_texts": texts,
+    }
+
+
+def english_path(entry: dict[str, Any]) -> str:
+    """The English file an entry plays, measures and clones from."""
+    return str(entry.get("english_path") or entry["path"])
 
 
 def input_paths(dumps: Dumps, plugins: Plugins) -> Iterator[Path]:
@@ -366,7 +420,9 @@ def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
     """Return the catalog, rebuilding and caching it when asked or when stale."""
     if not rebuild and not is_stale(cache, dumps, plugins):
         with cache.open(encoding="utf-8") as stream:
-            return Catalog.from_json(json.load(stream))
+            data = json.load(stream)
+        if data.get("version") == CATALOG_VERSION:
+            return Catalog.from_json(data)
     catalog = build(vo_root, dumps, plugins)
     cache.parent.mkdir(parents=True, exist_ok=True)
     temporary = cache.with_name(cache.name + ".tmp")

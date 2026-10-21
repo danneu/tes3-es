@@ -386,7 +386,11 @@ def structure(male: Located, index: Index) -> list[tuple[str, str]]:
         out.append(("filters", "the male line already tests PcSex"))
     elif filters[:-1] != twin_filters[:-1]:
         out.append(("filters", "the halves' other filters differ"))
-    differ = [f for f in SHARED_FIELDS if rec.get(f) != twin.get(f)]
+    # A voiced twin plays its male line's clip until the owner makes its own,
+    # then sits on its own path (align.twin_sound, DECISIONS 399(3)).
+    differ = [f for f in SHARED_FIELDS if f != "sound_path" and rec.get(f) != twin.get(f)]
+    if align.twin_sound(twin, rec) == "other":
+        differ.append("sound_path")
     if differ:
         out.append(("fields", "the halves differ in " + ", ".join(differ)))
     elif not out and align.player_sex_copy_of(twin, rec) is None:

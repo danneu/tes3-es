@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Delete Spanish voice clips, and move voiced female twins between paths.
+
+DECISIONS 399: when a voiced line and its Spanish clip disagree, the text
+wins. The clip and its provenance entry are deleted, the line plays the
+original English recording again, and `just voice-ui` lists it as a line to
+voice. A voiced female twin plays its male line's clip until the owner
+makes its own; promoting one moves the twin to its own path
+(`tools/tree/align.py#twin_sound_path`), and deleting that clip moves it
+back, so a woman never hears silence where no file stands.
+
+Usage:
+    python3 -m tools.voice.clips drop [--layer ID] [--dry-run] <target>...
+
+A target is a DialogueInfo id (its sound path names the clip) or a clip key
+as the voice-text gate prints it (a/m/Hlo_AM017.mp3). `drop` deletes the
+Spanish file, its provenance entry, the voice UI's candidate the clip was
+promoted from and its cached duration, moves back any twin that sat on the
+clip, and prints the other lines that played it: they lose it too.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from tools.tree import align
+from tools.voice.ui import audio, catalog, store
+from tools.voice.voice_stale import clip_key
+
+Record = dict[str, Any]
+
+
+def fold(key: str) -> str:
+    return clip_key(key).casefold()
+
+
+@dataclass
+class Line:
+    """One voiced DialogueInfo, where it sits, and the male line it is the
+    female twin of (None for any other line)."""
+    file: Path
+    records: list[Record]
+    pos: int
+    male: Record | None
+
+    @property
+    def rec(self) -> Record:
+        return self.records[self.pos]
+
+    @property
+    def id(self) -> str:
+        return str(self.rec.get("id") or "")
+
+    @property
+    def sound(self) -> str:
+        return str(self.rec.get("sound_path") or "")
+
+    def male_sound(self) -> str:
+        return str(self.male.get("sound_path") or "") if self.male is not None else ""
+
+
+def dialogue_files(dirs: Iterable[Path]) -> Iterator[Path]:
+    for directory in dirs:
+        yield from sorted(directory.glob("*_Dialogue/*.json"))
+
+
+def voiced_lines(dirs: Iterable[Path]) -> list[Line]:
+    """Every live DialogueInfo of `dirs` that has a sound path."""
+    out: list[Line] = []
+    for path in dialogue_files(dirs):
+        raw = path.read_text(encoding="utf-8")
+        if '"sound_path": "' not in raw.replace('"sound_path": ""', ""):
+            continue
+        records: list[Record] = json.loads(raw)
+        prev: Record | None = None
+        for pos, rec in enumerate(records):
+            if rec.get("type") != "DialogueInfo":
+                prev = None
+                continue
+            if rec.get("sound_path") and not align.deleted(rec):
+                male = prev if align.player_sex_copy_of(rec, prev) is not None else None
+                out.append(Line(path, records, pos, male))
+            prev = rec
+    return out
+
+
+def write_records(path: Path, records: list[Record]) -> None:
+    """A plugin file in the tree's own format (tools/checks/player_sex.py#write_json)."""
+    with path.open("w", encoding="utf-8") as stream:
+        json.dump(records, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+
+
+def move_twins(lines: list[Line], male_key: str, own: bool) -> list[Line]:
+    """Put every female twin whose male line plays `male_key` on its own
+    path (`own`) or back on the male path, and write the files; return the
+    twins moved."""
+    moved: list[Line] = []
+    for line in lines:
+        if line.male is None or fold(line.male_sound()) != fold(male_key):
+            continue
+        target = align.twin_sound_path(line.male_sound()) if own else line.male_sound()
+        if line.sound != target:
+            line.rec["sound_path"] = target
+            moved.append(line)
+    for path in dict.fromkeys(line.file for line in moved):
+        write_records(path, next(line.records for line in moved if line.file == path))
+    return moved
+
+
+def find_file(root: Path, key: str) -> Path | None:
+    """The file under `root` that `key` names, its case folded as the engine
+    folds it, or None. The tree keeps the English tree's spelling, which a
+    record's sound path need not share."""
+    here = root
+    for part in clip_key(key).split("/"):
+        if not here.is_dir():
+            return None
+        match = next((child for child in sorted(here.iterdir())
+                      if child.name.casefold() == part.casefold()), None)
+        if match is None:
+            return None
+        here = match
+    return here if here.is_file() else None
+
+
+def provenance_key(provenance: dict[str, Any], key: str) -> str | None:
+    """The provenance entry's own spelling of `key`, or None."""
+    want = fold(key)
+    return next((name for name in provenance if fold(name) == want), None)
+
+
+@dataclass
+class Dropped:
+    """What `drop` did for one clip."""
+    key: str
+    file: Path | None
+    entry: bool
+    candidate: bool
+    moved: list[Line]
+    others: list[Line]
+
+
+def resolve(target: str, lines: list[Line]) -> str:
+    """The clip key a target names: a clip key as given, or the sound path of
+    the DialogueInfo with that id. Raises ValueError when no line has it."""
+    if "/" in target or "\\" in target or target.lower().endswith((".mp3", ".wav")):
+        return clip_key(target)
+    found = {clip_key(line.sound) for line in lines if line.id.lower() == target.lower()}
+    if not found:
+        raise ValueError(f"no voiced DialogueInfo {target}")
+    if len({fold(key) for key in found}) > 1:
+        raise ValueError(f"{target} names lines on {len(found)} clips: " + ", ".join(sorted(found)))
+    return sorted(found)[0]
+
+
+def drop(key: str, lines: list[Line], audio_root: Path, clips: store.Store,
+         cache: audio.AudioCache | None = None, dry_run: bool = False) -> Dropped:
+    """Delete one clip with everything that would bring it back (module
+    doc): the file, its provenance entry, the candidate it was promoted
+    from and its cached duration. A twin on the clip goes back to its male
+    line's path."""
+    name = provenance_key(clips.provenance(), key)
+    entry = clips.provenance_for(name) if name is not None else None
+    file = find_file(audio_root, key)
+    candidate = str(entry.get("candidate") or "") if entry else ""
+    users = [line for line in lines if fold(line.sound) == fold(key)]
+    own = [line for line in users if line.male is not None
+           and align.twin_sound(line.rec, line.male) == "own"]
+    others = [line for line in users if line not in own]
+    if dry_run:
+        kept = (name is not None and store.is_candidate_id(candidate)
+                and clips.candidate_files(name, candidate)[2].is_file())
+        return Dropped(name or key, file, name is not None, kept, own, others)
+    if file is not None:
+        file.unlink()
+    removed = False
+    if name is not None:
+        if store.is_candidate_id(candidate):
+            removed = clips.delete_candidate(name, candidate)
+        clips.drop_provenance(name)
+    if cache is not None:
+        cache.drop(f"es:{catalog.join_key(key)}")
+    moved: list[Line] = []
+    for male in dict.fromkeys(line.male_sound() for line in own):
+        moved += move_twins(lines, male, own=False)
+    return Dropped(name or key, file, name is not None, removed, moved, others)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    parser.add_argument("command", choices=("drop",))
+    parser.add_argument("targets", nargs="+", help="DialogueInfo ids or clip keys")
+    parser.add_argument("--layer", help="the layer (default: the root layer)")
+    parser.add_argument("--dry-run", action="store_true", help="report, change nothing")
+    args = parser.parse_args(argv)
+    from tools.layout import tree
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    lines = voiced_lines(layout.plugin_dirs(layer))
+    try:
+        keys = list(dict.fromkeys(resolve(target, lines) for target in args.targets))
+    except ValueError as error:
+        print(f"voice clips: {error}; nothing changed", file=sys.stderr)
+        return 1
+    seen: set[str] = set()
+    work = layout.tmp(layer)
+    clips = store.Store(work, layout.place(layer, "voices"),
+                        layout.place(layer, "voice-provenance"))
+    cache = audio.AudioCache(work / "voice-audio-cache.json")
+    verb = "would drop" if args.dry_run else "dropped"
+    for key in keys:
+        if fold(key) in seen:
+            continue
+        seen.add(fold(key))
+        done = drop(key, lines, layout.place(layer, "audio"), clips, cache, args.dry_run)
+        if done.file is None and not done.entry:
+            print(f"voice clips: {key} has no Spanish clip")
+            continue
+        print(f"voice clips: {verb} {done.key}"
+              + ("" if done.file else " (no file)") + ("" if done.entry else " (no provenance)")
+              + (", its promoted candidate" if done.candidate else ""))
+        for line in done.moved:
+            print(f"  twin {line.id} back on {line.male_sound()}")
+        for line in done.others:
+            print(f"  plays English again: {line.id}")
+    cache.save()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
