@@ -118,7 +118,7 @@ def main(argv):
             data = json.load(f)
         before = json.dumps(data, ensure_ascii=False)
         for rec in data:
-            if spell.location(rec).lower() not in exclude:
+            if align.listed_key(spell.location(rec).lower(), exclude) is None:
                 fix_record(rec, fixes, counts)
         if json.dumps(data, ensure_ascii=False) != before:
             changed += 1

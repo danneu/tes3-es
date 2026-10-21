@@ -27,7 +27,9 @@ literals in scripts.
 Records named in the layer's `spell-nofix` list (deliberate misspellings)
 and its `variety-keep` list (deliberate archaic vosotros: 36 Lessons,
 Tribunal and Daedric speech, prophecies) are not reported (`--skip`, both by
-default). Both files are `Type:id<TAB># reason`, one record per line.
+default). Both files are `Type:id<TAB># reason`, one record per line. A
+player-sex female twin `<id>F` is listed when its male line is
+(`tools/tree/align.py#listed_key`), so its hits count toward that row.
 
 The `variety-keep` list is this report's own exception file, so `--keep`
 reads it a second time: a skipped record it names is still scanned, its hits
@@ -62,6 +64,7 @@ from typing import Pattern
 from tools.checks import spell  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
+from tools.tree.align import listed_key as listed  # noqa: E402
 
 
 def default_lexicon(layer: str | None = None) -> list[str]:
@@ -377,14 +380,17 @@ def main(argv=None):
         low = loc.lower()
         rtype, _, rid = loc.partition(":")
         found = []
-        if low not in skip or low in keep:
+        # A female twin is listed when its male line is (align.listed_key).
+        skipped_by = listed(low, skip)
+        kept_by = listed(low, keep)
+        if skipped_by is None or kept_by is not None:
             for field, text in spell.record_texts(rec):
                 for a, b, word, category in hits(text, lexicon, args.category):
                     found.append((rtype, rid, field, category, word,
                                   snippet(text, a, b)))
-        if low in keep and found:
-            used.add(low)
-        if low in skip:
+        if kept_by is not None and found:
+            used.add(kept_by)
+        if skipped_by is not None:
             skipped += 1
             continue
         rows.extend(found)

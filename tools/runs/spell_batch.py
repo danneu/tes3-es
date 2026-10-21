@@ -88,7 +88,7 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
             if key in seen:
                 raise ValueError(f'duplicate batch target: {ref}')
             seen.add(key)
-            if f"{ref['type']}:{ref['id']}".lower() in skip:
+            if spell.align.listed_key(f"{ref['type']}:{ref['id']}".lower(), skip) is not None:
                 skipped.append(ref)
                 continue
             for word in (w for piece in shown(ref, item['es_new']) for w in spell.tokens(piece)):

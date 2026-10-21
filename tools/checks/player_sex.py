@@ -7,6 +7,7 @@ Usage:
     python3 -m tools.checks.player_sex unsplit [--layer <id>] [<id>...] [--ids-file <path>] [--dry-run]
     python3 -m tools.checks.player_sex draft [--layer <id>] <in.tsv> <out.tsv>
     python3 -m tools.checks.player_sex split [--layer <id>] <in.tsv> [--dry-run]
+                                             [--allow-protected <id>]...
 
 DECISIONS 388 splits a Topic, Greeting, Persuasion or Voice line that
 genders the player into two stored lines. The male line M keeps its id and
@@ -104,7 +105,11 @@ male line now follows the twin; when it is itself the male line of a pair
 whose recorded hash was current, `split` records the new hash, since only
 its place moved (`current_rows`); `unsplit` does the same for the lines it
 points back at the male line. `split` refuses a male line such a line sits
-before in the file (`placed_before`), and the whole list with it.
+before in the file (`placed_before`), and the whole list with it. It also
+refuses a male line the layer's `variety-keep` or `spell-nofix` list names,
+since no script rewrites such a record, unless `--allow-protected <id>`
+names it: an owner-approved split, one id at a time. Its twin is covered by
+the male line's row (`tools/tree/align.py#listed_key`).
 """
 
 from __future__ import annotations
@@ -117,7 +122,7 @@ import os
 import re
 import sys
 from collections import defaultdict
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Container, Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -777,9 +782,25 @@ def current_rows(table: Table, male: Located, recs: Iterable[Record]) -> list[tu
     return out
 
 
-def split(table: Table, index: Index, rows: list[list[str]]) -> list[str]:
-    """Make each pair; the paths of the files changed."""
+def split(table: Table, index: Index, rows: list[list[str]],
+          protected: Container[str] = frozenset(),
+          allowed: Collection[str] = ()) -> list[str]:
+    """Make each pair; the paths of the files changed.
+
+    `protected` holds the lower-cased `DialogueInfo:<id>` keys of the
+    layer's lists of records no script rewrites (variety.protected_lists).
+    A male line they name is refused unless `allowed` names its id, an
+    edit the owner approved one id at a time; an allowed id that no row
+    splits, or that no list names, is refused too, so a stale permission
+    does not linger in a command.
+    """
     changed_files: list[str] = []
+    wanted = {i.lower() for i in allowed}
+    unused = wanted - {row[1].lower() for row in rows
+                       if len(row) > 1 and f"dialogueinfo:{row[1]}".lower() in protected}
+    if unused:
+        raise ValueError(f"--allow-protected {', '.join(sorted(unused))}: "
+                         "no row splits a protected line of that id")
     for row in rows:
         plugin, male_id, dialogue, text = (row + ["", "", "", ""])[:4]
         note = row[4] if len(row) > 4 and row[4] else "DECISIONS 388"
@@ -789,6 +810,11 @@ def split(table: Table, index: Index, rows: list[list[str]]) -> list[str]:
         male = found[0]
         if not text.strip():
             raise ValueError(f"{plugin} {male_id}: no female text")
+        if f"dialogueinfo:{male_id}".lower() in protected:
+            if male_id.lower() not in wanted:
+                raise ValueError(f"{male_id}: a list of records no script rewrites "
+                                 "(variety-keep, spell-nofix) names it; split it only "
+                                 f"with the owner's approval, --allow-protected {male_id}")
         moved = current_rows(table, male, led_by(male.records, male.pos,
                                                  str(male.rec.get("id") or "")))
         twin = make_pair(index, male, unesc(text))
@@ -1012,6 +1038,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true",
                         help="sync, split, unsplit: report, change nothing")
     parser.add_argument("--ids-file", help="sync, unsplit: also the ids of this file")
+    parser.add_argument("--allow-protected", action="append", default=[], metavar="ID",
+                        help="split: a male line a protected list names that the owner "
+                             "approved splitting; repeatable")
     args = parser.parse_args(argv)
     ids = list(args.args)
     if args.ids_file:
@@ -1064,8 +1093,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if len(args.args) != 1:
         parser.error("split needs <in.tsv>")
+    if args.allow_protected and args.command != "split":
+        parser.error("--allow-protected is for split")
+    from tools.checks import variety
+    protected = variety.read_skip(variety.protected_lists(layer))
     try:
-        changed_files = split(table, index, read_tsv(args.args[0]))
+        changed_files = split(table, index, read_tsv(args.args[0]), protected,
+                              args.allow_protected)
     except ValueError as error:
         print(f"player-sex: {error}; nothing changed", file=sys.stderr)
         return 1

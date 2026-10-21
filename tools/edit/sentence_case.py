@@ -291,7 +291,7 @@ def main(argv):
 
     words, demonyms, phrases = read_proper(proper_paths)
     skip_types, skip_names, skip_res = read_exceptions(except_path)
-    from tools.checks.variety import protected_lists, read_skip
+    from tools.checks.variety import listed, protected_lists, read_skip
     protected_records = read_skip(protected_lists(layer))
     # Reject an invalid store before any source-file writes in a combined run.
     if terms:
@@ -311,7 +311,7 @@ def main(argv):
         dirty = False
         for rec in data:
             rtype = rec.get("type")
-            if f"{rtype}:{rec.get('id', '')}".lower() in protected_records:
+            if listed(f"{rtype}:{rec.get('id', '')}".lower(), protected_records) is not None:
                 stats["exempt"] += 1
                 continue
             if rtype in SKIP_TYPES:

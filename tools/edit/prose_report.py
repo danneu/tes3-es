@@ -24,7 +24,8 @@ selection exactly as it did on a variety report:
         tmp/batches/mq-01.json --chunk 30
 
 Records the layer's `spell-nofix` and `variety-keep` lists name are skipped,
-as in every other scripted pass. Nothing here writes the plugins.
+as in every other scripted pass, with the female twin of a male line they
+name (`tools/tree/align.py#listed_key`). Nothing here writes the plugins.
 
 Selectors (combined with AND; repeatable ones take several values)
 ------------------------------------------------------------------
@@ -143,7 +144,7 @@ def load_lines(src_dirs, skip):
         if "DELETED" in str(rec.get("flags", "")):
             continue
         rid = str(rec.get("id") or "")
-        if f"{rtype}:{rid}".lower() in skip:
+        if variety.listed(f"{rtype}:{rid}".lower(), skip) is not None:
             continue
         text = rec.get("text") or ""
         if not text.strip():

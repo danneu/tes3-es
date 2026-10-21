@@ -95,7 +95,8 @@ Usage:
         topic that holds no such line is reported missing.
 
         Records the layer's `spell-nofix` and `variety-keep` lists name are
-        skipped. So is a female twin whose pair the layer's
+        skipped, and so is the female twin of a male line they name
+        (align.listed_key). So is a female twin whose pair the layer's
         `player-sex-pairs` table (`--pairs`) already holds accepted, when
         every row of its item is a player-sex scan row
         (tools/checks/player_sex.py#REPORT_CATEGORY): a run takes only the
@@ -644,7 +645,7 @@ def extract(args: argparse.Namespace) -> int:
     for key, recs in found.items():
         rtype, rid, key_topic = key
         loc = f"{rtype}:{rid}".lower()
-        if loc in skip:
+        if align.listed_key(loc, skip) is not None:
             continue
         if types and rtype not in types:
             continue

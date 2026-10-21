@@ -83,7 +83,7 @@ import json
 import os
 import re
 import sys
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Container, Iterable
 from typing import TYPE_CHECKING, TypedDict, Any
 
 from tools.tree.aligned import AlignedRow
@@ -330,6 +330,25 @@ COPY_MATCHES = (MATCH_SEX_COPY, MATCH_PLAYER_SEX_COPY)
 def twin_id(male_id: str) -> str:
     """The id of the female twin of the male line `male_id`."""
     return male_id + TWIN_SUFFIX
+
+
+def listed_key(key: str, listed: Container[str]) -> str | None:
+    """The row of a record list that covers the record `key`, else None.
+
+    `key` and the list's rows are lower-cased `Type:id` keys, as the
+    layer's `variety-keep`, `spell-nofix` and `spell-skip` lists are read.
+    A female twin is covered by its male line's row: the twin carries the
+    exemptions of its male line (owner ruling, 2026-10-21), so the row it
+    returns is the male line's. A twin's own row is found first.
+    """
+    if key in listed:
+        return key
+    suffix = TWIN_SUFFIX.lower()
+    if key.startswith("dialogueinfo:") and key.endswith(suffix):
+        male = key[:-len(suffix)]
+        if male in listed:
+            return male
+    return None
 
 
 def pc_sex(rec: dict[str, Any]) -> int | None:

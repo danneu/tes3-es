@@ -35,7 +35,9 @@ so this asks the dictionary the one question it answers cheaply.
 A word list (`--allow`) holds accepted words one per line (`# reason` after
 the word), matched case-insensitively but accent-sensitively; a record row
 (`id:...`, the old form) there is an error. `--skip` names a file of
-`Type:id` records to leave unchecked. Skipped without checking: tokens
+`Type:id` records to leave unchecked; a player-sex female twin `<id>F` is
+listed when its male line is (`tools/tree/align.py#listed_key`). Skipped
+without checking: tokens
 with no lowercase letter (acronyms, roman numerals), `%Placeholders`, HTML
 tags, and anything with a digit.
 
@@ -258,7 +260,7 @@ def main(argv: list[str]) -> None:
     examples = collections.defaultdict(list)
     for rec in align.load_src_dirs(src_dirs):
         loc = location(rec)
-        if loc.lower() in skip_ids:
+        if align.listed_key(loc.lower(), skip_ids) is not None:
             continue
         for _, text in record_texts(rec):
             for tok in tokens(text):

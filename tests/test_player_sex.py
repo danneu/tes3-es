@@ -213,6 +213,22 @@ class PairGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             player_sex.split(self.table, self.index(), [[PLUGIN, "10", "", "x"]])
 
+    def test_split_refuses_a_protected_line_unless_the_owner_allowed_its_id(self) -> None:
+        rows = [[PLUGIN, "20", "", "Hola, amiga."]]
+        protected = {"dialogueinfo:20"}
+        with self.assertRaisesRegex(ValueError, "--allow-protected 20"):
+            player_sex.split(self.table, self.index(), rows, protected)
+        with self.assertRaisesRegex(ValueError, "no row splits a protected line"):
+            player_sex.split(self.table, self.index(), rows, protected, ["20", "30"])
+        with self.assertRaisesRegex(ValueError, "no row splits a protected line"):
+            player_sex.split(self.table, self.index(), rows, set(), ["20"])
+        self.assertEqual(len(self.table.rows), 1)  # a refusal adds no row
+        index = self.index()
+        self.assertEqual(player_sex.split(self.table, index, rows, protected, ["20"]),
+                         [str(self.file)])
+        self.assertEqual([r["id"] for r in index.files[str(self.file)][1:]],
+                         ["10", "10F", "20", "20F"])
+
 
 class UnsplitTests(unittest.TestCase):
     """`unsplit` is the inverse of `split`: the male line comes back byte for byte."""
