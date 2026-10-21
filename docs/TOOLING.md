@@ -3664,3 +3664,26 @@ value's answer: values rarely repeat.
 Consequences: `cell-parity` takes 5.69 CPU-s, down from 6.49 (STATUS
 A358, the perf row), with every metric, ratchet row, log and report
 byte-identical.
+
+## 411. `align` resolves each directory once (2026-10-21)
+
+Context: `align` is the first job of `just check`, and every dump reader
+waits for it (TOOLING 400). Its profile put about 1.7 of 13 s in
+`Tree._plugin_owner` and `Tree.english_master`, which called
+`Path.resolve` on every file: about 336,000 lstat calls.
+
+Decision: `tools/layout.py#Tree.resolved` resolves a path's directory
+once per tree and joins the name to it. A path whose last part is a
+symlink, that holds a ".." part, or whose name is empty, "." or ".."
+still goes through `Path.resolve`, so the answer is the same in every
+case. A comparison over every core plugin and dump file found no
+difference, and a test covers symlinked files and folders, "..", missing
+files and relative names.
+
+Rejected: (1) Caching whole resolved paths: each file is resolved once,
+so it saves nothing. (2) Comparing unresolved paths: a symlinked plugin
+folder would fall outside its layer.
+
+Consequences: `align` takes 5.60 CPU-s, down from 6.14 (STATUS A359),
+with every metric, ratchet row, log and report byte-identical. The wall
+time of the whole set moves with machine load more than with this.

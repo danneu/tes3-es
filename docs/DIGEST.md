@@ -245,6 +245,7 @@ only". `just digest` fails when an entry has no cite here.
 - The runner gives each check `TES3ES_NO_GC=1`, and `tools/__init__.py` then turns off the cyclic collector; the tests and the voice UI keep it. (T405)
 - A check reads an English dump with `tools/tree/english.py#load`, which keeps each parse as marshal beside the dump, named by the sha256 of its bytes; never `json.load` on a dump. (T406)
 - `cell-parity` finds the cells a value covers with a bisect over sorted names (`tools/checks/cell_parity.py#starting`), not a scan of every cell. (T410)
+- `align` resolves each directory once per tree and joins the name (`tools/layout.py#Tree.resolved`); a symlinked last part, a ".." or a bare name still goes through `Path.resolve`. (T411)
 - `tools/checks/runner.py#basis` hashes `layers/core/links.tsv`, so a links.tsv edit stales a receipt. (T324)
 - `just digest` fails when an entry of DECISIONS.md or TOOLING.md has no cite of its prefix here, or a cite names no entry; it is in the check set every commit's receipt covers. (T368, T391)
 - Spelling: run `just spell-batch` before applying; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives only while used, with a reason that describes its hits. `just spell` splits at a literal `\n`. (D105, T106, D107, D331, T332)
