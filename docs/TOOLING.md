@@ -3068,3 +3068,76 @@ the heuristic misses ("Eres consejero como yo y amigo de Athyn Sarethi",
 302023902120415873), so the screening keeps the recall gap of T58. Every
 current pair round-trips: `unsplit` of all 199 gives each file its
 records from before its split.
+
+## 395. The player-sex tools follow the engine's info order (2026-10-21, extends 389 and 394, corrects 394)
+
+Context: preparing the run ps-p2 (STATUS A341) showed three tool gaps.
+(1) `player_sex split` took the next record of the file for the male
+line's chain partner and set its prev_id to the twin. In Greeting 9 that
+record, 688666531463814199, has prev_id 86952829776707818, a Tribunal
+line, and `unsplit` did not restore it. TOOLING 394's claim that every
+pair round-trips held for its 199 pairs only because none had a neighbour
+of that kind: the mechanism was wrong. (2) Tribunal's 159632969214530224
+has prev_id 940215053234113895, so the run held that male line out,
+fearing the merged order would put the Tribunal line between the halves.
+(3) `check_esm_reverts` keyed a plugin's infos by id alone. Bethesda reused
+some INFO ids in two topics, so splits in "unirte a la Casa Hlaalu"
+(1733911399141146687, 19816109801401511688, 1585629843039518751) read as
+drift: the twins had "no English partner", and the other topic's lines
+lost their last filter.
+
+OpenMW orders a topic's infos by prev_id alone and ignores next_id
+(references/openmw f4bec414,
+`components/esm3/infoorder.hpp#InfoOrder::insertInfo`). An info whose id
+is already held at the same prev_id is replaced in place. Any other info
+goes right after its prev_id, or last when the prev_id is unknown. Every
+Spanish plugin loads after the English masters, so a new twin always lands
+right after its male line. A later plugin's line that keeps its master's
+prev_id, the male line, does not move, and stays after the twin.
+
+Decision: (1) `split` and `unsplit` follow the prev_id links. `split`
+repoints to the twin only the lines of the male line's own topic file
+whose prev_id names the male line (`tools/checks/player_sex.py#led_by`).
+The twin's next_id takes the male line's old next_id. A link to another
+plugin's line is left alone. `unsplit` points the lines that follow the
+twin back at the male line. (2) `split` refuses a male line when a later
+plugin of the layer would reorder the pair
+(`tools/checks/player_sex.py#later_conflicts`): (a) it redefines the male
+line, whose filters then replace the `PcSex` slot; (b) it redefines a line
+the split moves after the twin, with prev_id the male line; (c) it keeps a
+line after the male line while the split moves a line of its own file
+after the twin, which would then jump ahead of it, out of the English
+order. A male line that a later plugin merely chains after is split as
+usual.
+(3) The `player-sex` gate's `order` takes the same rules. It no longer
+requires the record after the twin to point back at it. It does flag any
+other line of the topic whose prev_id is the male line.
+`tools/checks/check_esm_reverts.py#split_order` checks, with the masters,
+that every twin follows its male line in the merged order
+(`.prev_id(split)`). The English order check skips twins, so it could not
+see a line between the halves. (4) esm-reverts keys a plugin's infos,
+speaker-sex copies, player-sex splits and refit pairs by (topic, id)
+(`tools/checks/check_esm_reverts.py#topic_infos`).
+
+Rejected: (1) Refusing every male line that a later plugin chains after:
+the engine keeps 159632969214530224 after the twin, and a scratch split of
+940215053234113895 merges as 940215053234113895, its twin,
+159632969214530224, with 0 drift. (2) Repointing the later plugin's line
+to the twin: Tribunal (es) does not master Morrowind (es), and a prev_id it
+cannot resolve sends the line to the end. (3) Dropping the same-file
+repoint of (1), though the engine would keep such a line after the twin
+anyway: the plugin's own prev/next chain would disagree, and the 579
+existing pairs use it. (4) Limiting esm-reverts' English partner to the
+plugin's topic and its registry targets: it moved 389879302635925829
+("peregrinaje"), which Bethesda shipped under "pilgrimage" and the typo
+"pligrimage", onto the typo's filters and made new drift (TOOLING 167).
+The partner keeps the fewest differences across topics.
+
+Consequences: an in-memory `unsplit` of all 579 pairs gives 75 files whose
+id order, prev_id, next_id and filters equal commit 89124233, before any
+split, and changes no other file. On the live tree, an in-memory split of
+the 4 lines held out of ps-p2 leaves 688666531463814199 at prev_id
+86952829776707818 and passes the gate, and `unsplit` restores both files
+byte for byte. In a scratch copy, the same split gives 0 drift, against 7
+from esm-reverts as it was. The 4 lines can go into a later run; the
+three Hlaalu rows need the dialogue column "unirte a la Casa Hlaalu".
