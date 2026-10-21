@@ -96,6 +96,36 @@ class BatchIdentityTests(unittest.TestCase):
         item, = json.loads(self.output.read_text())
         self.assertEqual(item["twins"], [{"id": "reusedF", "topic": "first", "es": "Hola, amiga."}])
 
+    def test_a_twins_script_item_carries_the_male_script_and_its_english(self) -> None:
+        # The ps-p3 verifiers got an empty English and the male line's text
+        # (2798319645206439151F, 1140817346183198607F).
+        male_script = 'Choice "Sí, soy digno." 1'
+        self.write_records("topics.json", [
+            {"type": "Dialogue", "id": "unirte", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "reused", "text": "Bienvenido.",
+             "script_text": male_script, "next_id": "reusedF"},
+            {"type": "DialogueInfo", "id": "reusedF", "text": "Bienvenida.",
+             "script_text": male_script, "prev_id": "reused"}])
+        self.report.write_text("type\tid\tfield\tcategory\tmatch\tsnippet\n"
+                               "DialogueInfo\treusedF\tscript_text\tplayer-sex\t\t\n",
+                               encoding="utf-8")
+        self.write_alignment([
+            ["DialogueInfo", "reused", "text", "Welcome.", "Bienvenido.", "id", "unirte"]])
+        english = self.root / "Morrowind.json"
+        english.write_text(json.dumps([
+            {"type": "Dialogue", "id": "join"},
+            {"type": "DialogueInfo", "id": "reused", "text": "Welcome.",
+             "script_text": 'Choice "Yes, I am worthy." 1'}]), encoding="utf-8")
+        result, output = self.run_batch("extract", self.report, self.output, self.source,
+                                        "--aligned", self.aligned, "--lexicon", self.lexicon,
+                                        "--skip", self.skip, "--english", english)
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertEqual(item["en"], 'Choice "Yes, I am worthy." 1')
+        self.assertEqual(item["pair"], {"half": "female", "other_id": "reused",
+                                        "other_es": male_script})
+        self.assertEqual(item["protect"], [])
+
     def test_extraction_turns_a_stray_category_into_unprotect(self) -> None:
         """A "stray:<topic_es>" row names the link the rewrite is to remove."""
         self.report.write_text(
@@ -453,6 +483,25 @@ class TopicLinkCheckTests(unittest.TestCase):
         self.assertEqual(result, 1, output)
         self.assertIn("topic links dropped: entrega", output)
         self.assertEqual(path.read_bytes(), before)
+
+    def test_a_choice_label_is_not_link_checked(self) -> None:
+        # OpenMW writes a Choice as one hot link with no topic search
+        # (f4bec414, apps/openmw/mwgui/dialogue.cpp,
+        # DialogueWindow::updateHistory): the ps-p3 writers had to
+        # `unprotect` feminine labels (2522624425119794794F).
+        self.write_records("00_topics.json", [
+            {"type": "Dialogue", "id": "amigo", "dialogue_type": "Topic"}])
+        path = self.write_records("10_topic.json", [
+            {"type": "Dialogue", "id": "ayuda", "dialogue_type": "Topic"},
+            {"type": "DialogueInfo", "id": "entry", "text": "Hola.",
+             "data": {"dialogue_type": "Topic"},
+             "script_text": 'Choice "Soy tu amigo." 1'}])
+        result, output = self.apply_item(field="script_text",
+                                         es_new='Choice "Soy tu amiga." 1')
+        self.assertEqual(result, 0, output)
+        self.assertNotIn("topic links dropped", output)
+        self.assertEqual(json.loads(path.read_text())[1]["script_text"],
+                         'Choice "Soy tu amiga." 1')
 
     # --- unprotect: the stray links a rewrite is there to remove -----------
 

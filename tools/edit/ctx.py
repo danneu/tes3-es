@@ -245,6 +245,7 @@ class Src:
                 "topic_type": self._ttype,
                 "speaker": rec.get("speaker_id") or "",
                 "text": rec.get("text") or "",
+                "script_text": rec.get("script_text") or "",
                 "index": (rec.get("data") or {}).get("disposition"),
             })
             self.by_id.setdefault(rid.lower(), []).append(i)
@@ -273,19 +274,23 @@ class Src:
         return out
 
 
-    def pair_of(self, rid: str, topic: str | None) -> dict[str, str] | None:
+    def pair_of(self, rid: str, topic: str | None,
+                field: str = "text") -> dict[str, str] | None:
         """The other half of a line split by player sex (DECISIONS 388), or
         None: {"half": "male" or "female" (this line's), "other_id",
-        "other_es"}. A writer edits both halves together, or the
-        `player-sex` gate fails (tools/checks/player_sex.py)."""
+        "other_es"}. "other_es" is the other half's `field`: its result
+        script for a script item, whose Choice labels are what the writer
+        matches. A writer edits both halves together, or the `player-sex`
+        gate fails (tools/checks/player_sex.py)."""
+        key = "script_text" if field.split(":")[0] == "script_text" else "text"
         for i in self.by_id.get(rid.lower(), []):
             if topic and str(self.infos[i]["topic"] or "").lower() != topic.lower():
                 continue
             before, after = self.neighbours(i)
             if after is not None and after["id"] == align.twin_id(rid):
-                return {"half": "male", "other_id": after["id"], "other_es": after["text"]}
+                return {"half": "male", "other_id": after["id"], "other_es": after[key]}
             if before is not None and align.twin_id(before["id"]) == rid:
-                return {"half": "female", "other_id": before["id"], "other_es": before["text"]}
+                return {"half": "female", "other_id": before["id"], "other_es": before[key]}
         return None
 
 

@@ -32,7 +32,8 @@ Usage:
 
         "protect" lists the Dialogue topic ids and Cell names that occur in
         "es" whole-word: engine identifiers the rewrite has to keep verbatim
-        or the hyperlink and the map break (see protect.py). For the text
+        or the hyperlink and the map break (see protect.py); it is empty for
+        a script, whose literals are never hyperlinked. For the text
         of a spoken line (a Topic, Greeting or Persuasion DialogueInfo,
         `linkmap.is_spoken`) it lists the Cell names only, and the item
         carries "links" instead: the line's links.tsv rows, its
@@ -49,8 +50,11 @@ Usage:
         their current Spanish, so the same line does not drift apart in two
         places; both are empty lists when there is nothing to say. A half of
         a line split by player sex carries "pair" ({"half", "other_id",
-        "other_es"}, DECISIONS 388): the other half must follow an edit,
-        or the `player-sex` gate fails. `apply` refuses an explicit link
+        "other_es"}, DECISIONS 388): the other half's same field (its result
+        script for a script item) must follow an edit, or the `player-sex`
+        gate fails. A DialogueInfo script item's "en" is the English result
+        script (of the male line, for a twin), read from the English master
+        dumps (`--english`), since the aligned table holds no scripts. `apply` refuses an explicit link
         `@form#` new to any text but a female twin's spoken line.
 
         A DialogueInfo item also carries "context": what `tools/edit/ctx.py`
@@ -476,6 +480,28 @@ def read_manifest(path: str) -> list[linkmap.Row]:
     return linkmap.read_map(path)
 
 
+def english_scripts(dumps: Sequence[str]) -> dict[str, str]:
+    """Lowercased DialogueInfo id -> its English result script, from the
+    English master dumps in load order (a later master's copy wins). An id
+    Bethesda reused with two different scripts maps to "": no guess."""
+    by_topic: dict[str, dict[str, str]] = {}
+    for path in dumps:
+        if not os.path.exists(path):
+            continue
+        topic = ""
+        for rec in align.read_json(path):
+            if rec.get("type") == "Dialogue":
+                topic = str(rec.get("id") or "").lower()
+            elif rec.get("type") == "DialogueInfo":
+                by_topic.setdefault(str(rec.get("id") or "").lower(), {})[topic] = \
+                    str(rec.get("script_text") or "")
+    out: dict[str, str] = {}
+    for rid, found in by_topic.items():
+        values = set(found.values())
+        out[rid] = values.pop() if len(values) == 1 else ""
+    return out
+
+
 def meta_for(rec, topic, topic_type, copies):
     meta = {}
     if rec.get("type") == "DialogueInfo":
@@ -570,6 +596,8 @@ def extract(args: argparse.Namespace) -> int:
     # ctx's English (every layer, by topic and file) for the neighbours and
     # journals `context` shows, read only when an item needs it.
     ctx_rows: tuple[ctx.EnglishLookup, str] | None = None
+    # The English result scripts, read only when a script item needs one.
+    scripts: dict[str, str] | None = None
 
     out, missing = [], []
     for key, recs in found.items():
@@ -600,10 +628,21 @@ def extract(args: argparse.Namespace) -> int:
                 meta["copies_disagree"] = True
                 meta["copy_texts"] = list(dict.fromkeys(t for t in texts if t is not None))
             en = english(aligned, rtype, rid, field, topics[key][0])
+            pair = (tree.pair_of(str(rec.get("id", rid)), topics[key][0], field)
+                    if rtype == "DialogueInfo" else None)
+            if not en and rtype == "DialogueInfo" and is_script(rtype, field):
+                # aligned.tsv holds no scripts: the English result script
+                # of the line, or of the male line for a twin.
+                if scripts is None:
+                    scripts = english_scripts(args.english)
+                male = pair["other_id"] if pair and pair["half"] == "female" else rid
+                en = scripts.get(str(male).lower(), "")
             unprotect = unprotected(pairs)
             line = is_line(rtype, field, rec)
-            if not protect.links_text(rtype, meta.get("dialogue_type"),
-                                      meta.get("quest_state")):
+            if (is_script(rtype, field)
+                    or not protect.links_text(rtype, meta.get("dialogue_type"),
+                                              meta.get("quest_state"))):
+                # A script's literals are never hyperlinked (`check_item`).
                 guarded = []
             else:
                 # A spoken line's topics are governed by `links` (links.tsv).
@@ -628,12 +667,10 @@ def extract(args: argparse.Namespace) -> int:
                     manifest, str(rec.get("id", rid)), str(topics[key][0] or "")))
             if unprotect:
                 item["unprotect"] = unprotect
-            if rtype == "DialogueInfo":
+            if pair is not None:
                 # The other half of a player-sex split: an edit to one
                 # half alone fails the `player-sex` gate (DECISIONS 388).
-                pair = tree.pair_of(str(rec.get("id", rid)), topics[key][0])
-                if pair is not None:
-                    item["pair"] = pair
+                item["pair"] = pair
             if args.context and rtype == "DialogueInfo":
                 if ctx_rows is None:
                     rows, digest = ctx.read_snapshot(args.aligned)
@@ -796,10 +833,15 @@ def check_item(item, es, vocab, lexicon, rec=None):
     # A spoken line's links are judged against links.tsv for the whole
     # batch at once (`linkmap.check_rewrites` in `apply`); this whole-word
     # rule is for the other hyperlinked texts, journal entry bodies above all.
+    # A script's literals are never hyperlinked: OpenMW writes each Choice
+    # as one hot link of its own with no topic search (f4bec414,
+    # apps/openmw/mwgui/dialogue.cpp, DialogueWindow::updateHistory, which
+    # runs the keyword search over the history only), and a MessageBox is
+    # a message box.
     spoken = linkmap.is_spoken(str(item.get("type", "")), dialogue_type) \
         and base_field(field) == "text"
-    if not spoken and protect.links_text(item.get("type"), dialogue_type,
-                                         quest_state):
+    if (not spoken and not is_script(str(item.get("type", "")), field)
+            and protect.links_text(item.get("type"), dialogue_type, quest_state)):
         # Only a link the old text spells as a whole word is protected; the
         # new text is credited with every link the engine would make in it.
         lost_topics = (vocab.topics_in(es, whole_word=True)
@@ -1096,6 +1138,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     e.add_argument("--skip", action="append", metavar="FILE",
                    help="records to leave out; repeatable "
                         "(default: the layer's two record lists)")
+    e.add_argument("--english", action="append", metavar="JSON",
+                   help="an English master dump, for a script item's English; "
+                        "repeatable, in load order (default: the layer's masters)")
 
     a = sub.add_parser("apply", help="batch JSON -> the layer's plugins")
     a.add_argument("batch")
@@ -1122,6 +1167,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.aligned = args.aligned or str(layout.aligned(args.layer))
         args.lexicon = args.lexicon or variety.default_lexicon(args.layer)
         args.map = args.map or linkmap.default_map(args.layer)
+        if args.mode == "extract" and args.english is None:
+            args.english = [str(layout.english(m)) for m in layout.masters(args.layer)]
         if args.mode == "apply" and args.topics is None:
             args.topics = str(layout.place(args.layer, "topics"))
         return extract(args) if args.mode == "extract" else apply(args)
