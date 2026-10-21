@@ -6435,3 +6435,36 @@ rejected (1). (3) "una de los": it mixes genders in one phrase.
 
 Consequences: 234912026478963047F still reads "una de los %PCRanks" and is
 fixed in the next run.
+
+## 398. Rulings from the player-sex run ps-p3 (2026-10-21, extends 388 and 393)
+
+Context: the run ps-p3 (STATUS A348) raised two disputes that the brief
+`docs/briefs/20261021-player-sex-brief.md` does not settle; the editor
+decided them under 390(5).
+
+Decision: (1) Nothing agrees across %PCRace, as nothing agrees across
+%PCRank (393(4)). Each race prints its one masculine name
+(`layers/core/plugins/Morrowind (es)/05_Race.json`: "Argoniano", "Elfo
+oscuro", "Orco"), so "una %PCRace" would print "una Argoniano". A twin
+that would put a feminine article or adjective on the placeholder is
+reworded instead, most simply with the race as a form of address:
+"¿Estás segura de eso? O sea, con solo verte, es obvio que tienes
+recursos, %PCRace." (1749437732779125280F), as Gaenor already says "me
+crees tonto, %PCRace" (1427024818124768213). The male line keeps "eres un
+%PCRace de recursos". (2) A comparison that counts the player among the
+people compared agrees with her: "I hope I don't encounter another trader
+as sharp as you" becomes "Espero no toparme con otra mercader tan
+perspicaz como tú" (204186042278416672F). "Another" makes her one of the
+sharp traders. A third person the player is not one of stays masculine
+(the brief's verifier rule 3): "el cliente quede contento"
+(15517172812159024624F).
+
+Rejected: (1) The minimal twin "eres un %PCRace de recursos": it says
+"un Argoniano" to a woman, which the female twin exists to avoid. (2)
+"otro mercader" in (2): it reads the trader as a stranger, which the
+English "another" does not allow.
+
+Consequences: the unsplit lines that put an article or adjective on
+%PCRace ("no eras más que un %PCRace recién salido del cascarón", "No
+eres un %PCRace digno de confianza", "Pareces un %PCRace listo") are
+reworded the same way when their run comes. No check flags that shape yet.
