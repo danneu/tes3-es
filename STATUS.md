@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A315 | DECISIONS 385(6): "sacerdotes disidentes" stays lower case beside a lower-case head noun (the 39 lower-case spans need no edit; no mixed-case span exists), and the three proper-noun rows "Sacerdotes Disidentes"/"Sacerdote Disidente" now say they protect only the faction name. "planta subterránea", line by line against the English: every line naming one canton's underworks already has the label's capitals ("la Planta Subterránea del Cuartel Extranjero", "del Cantón de San Olms", and the Foreign Quarter rumor lines); Danar Uvelas's "allá abajo, en la Planta Subterránea" names no canton and goes lower case; the lines that name a place only by "near St. Olms" or "of Vivec" stay generic. | 4 | 4 | 0 | 0 | this commit |
 | A314 | DECISIONS 385(7), capitals for a unique named thing: the two martial schools read "el Arroz Salado y el Caramillo Dorado" in all eight "artes marciales" lines (undoing A307's lower case), and "Tío Crassius", Curio's byname for himself, takes its capital in the six lines that wrote "tío Crassius". | 14 | 14 | 0 | 0 | this commit |
 | A313 | Follow-up to A302, from the same LanguageTool list (`tmp/scans/patterns-data/lt-grammar.txt`, Y_E_O_U): "o" becomes "u" before a word that sounds "o", quotes or not: "exploradores u hostigadores" (Race:Redguard), "la Bal Molagmer, u "Hombres de piedra de fuego"" (2), "Los Betmeri, u "hombres bestia"" (2); and the Shunari button "No, aún no" ("not yet"). The "e Ienas"/"e Iachesis" hits stay: the names may start with a diphthong, a reading no rule settles. | 6 | 6 | 0 | 0 | this commit |
 | A312 | Term rows for frequent names that were consistent but unguarded (`tmp/scans/consistent.txt`, `tmp/scans/consistency.md` "Consistent and frequent"): 49 rows so `just lint` keeps each one rendering: the five Great Houses ("Casa X"), "Culto Imperial", "Gremio de Magos" (alias "Guild of Mages"), "Gremio de Luchadores", "Gremio de Ladrones", "Montaña Roja", "Sexta Casa", "Grandes Casas", "Legión Imperial", the five forts ("Fuerte X"), "Templo del Tribunal", the regions and provinces ("Islas Ascadian", "Costa Amarga", "Cuchilla del Oeste", "Costa de Azura", "Pantano Negro", "Roca Alta"), "Roca del Cuervo", "Gran Catedral", "Luna-y-Estrella", "Pabellón del Carcayú", "Ministerio de la Verdad", "Nueve Divinos", "Gran Bazar", "San Olms", "San Delyn", "Plantación Dren", "Sala de la Sabiduría", "Sala de la Justicia", "Palacio Real", "Monte Kand", "Complejo Hlaalu", "Cueva Koal", "Ciudad Imperial", "Intervención divina", "zancador de ciénagas", "ejecución honorable", "troll"/"trolls", "elfos de las nieves", "Eydis Ojo-de-Fuego", "Sjoring Corazón-de-Piedra". Six lines take scoped exceptions with reasons: three English slips the Spanish corrects (HT_DrakePride's title says Redoran for a Telvanni quest, B6_YnglingHort says Redoran for the Hlaalu Hortator, MT_WritBemis's title says Mages Guild for a Morag Tong writ) and three natural renderings ("los consejeros Redoran", "la Tesorería Hlaalu", "como un Indoril"). Left without a row: "East Empire Company" (the ledger's name abbreviates it "CIE" to fit 38, and lint never excuses a name), "South Wall" (the Balmora guide's English "the south wall" is a wall), and the scan's own skips (Foreign Quarter's dialogue/book split, "the Blight", "Tumba Ancestral", "Sacerdotes Disidentes" and "Hermandad Oscura", whose generic or lower-case uses need sense rules). `just term-index` refreshed. | 49 | 49 | 0 | 0 | this commit |
@@ -335,10 +336,6 @@ earlier owner call go to the owner.
 
 Case calls from `tmp/scans/case.md` D that no rule settles (run A308):
 
-- **"planta subterránea"** (D4): the topic (English "underworks", lower
-  case) against the cells "Vivec, X, Planta Subterránea". Recommended:
-  keep the topic; a line naming one canton's underworks takes the label,
-  a generic one stays lower case; needs a line-by-line pass.
 - **"mina de huevos Inanius"** (D6): the topic (English "Inanius egg
   mine") and 9 lines against the cell "Mina de Huevos Inanius".
   Recommended: case-only rename to the label and the 9 lines (one place,
@@ -377,6 +374,7 @@ Case calls from `tmp/scans/case.md` D that no rule settles (run A308):
 
 ### Resolved
 
+- 2026-10-21, "planta subterránea" (case scan D4; DECISIONS 385(6), A315): the topic stays; a line naming one canton's underworks takes its label, a generic one stays lower case.
 - 2026-10-21, "Tío Crassius" (case scan D8; DECISIONS 385(7), A314): his self-chosen byname keeps its capital in every line.
 - 2026-10-20, keep-list book names under DECISIONS 377 (A284): the five
   Real Barenziah volumes take the comma, the seven "Un baile en el fuego"
