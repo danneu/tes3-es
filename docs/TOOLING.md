@@ -3644,3 +3644,23 @@ the writer when the words table knows its word. The ps-p4 verified files
 spell-check in full: 394 items, 0 unknown words. `player-sex` and
 `player-sex-scan` cost what they did (1.00 -> 0.91 and 3.07 -> 3.12 CPU-s,
 medians of three, the same output).
+
+## 410. `cell-parity` finds a value's cells in a sorted run (2026-10-21)
+
+Context: `cell-parity` spent most of its own time in `Cover.english` and
+`Cover.runtime`, which tested `startswith` against every cell pair and
+every Spanish cell name for each value it checks: about 23 million calls.
+
+Decision: `Cover` keeps its pairs sorted by English name and its cell
+names sorted, and `tools/checks/cell_parity.py#starting` returns the run
+of names with a prefix: `bisect_left` to the prefix, then forward while
+the prefix holds. Every name with the prefix sorts at or after it, and
+such names sort together, so the run is exactly the set the full scan
+found.
+
+Rejected: (1) A trie: more code for the same answer. (2) Caching each
+value's answer: values rarely repeat.
+
+Consequences: `cell-parity` takes 5.69 CPU-s, down from 6.49 (STATUS
+A358, the perf row), with every metric, ratchet row, log and report
+byte-identical.
