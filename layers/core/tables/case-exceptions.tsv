@@ -69,6 +69,9 @@ name	Entrada del Censo e Impuestos	keep	The institution "Oficina del Censo e Imp
 name	Llave celda Ministerio de la Verdad	keep	The institution "Ministerio de la Verdad" keeps its capitals; the key drops its own prepositions to fit 38 characters (DECISIONS 377).
 name	Llave sector Ministerio de la Verdad	keep	The institution "Ministerio de la Verdad" keeps its capitals; the key drops its own prepositions to fit 38 characters (DECISIONS 377).
 name	Vari: Encantador	keep	A sign for the cell "Ald-ruhn, Llether Vari: Encantador" that, like its English, shortens the owner's name, so sentence_case.py#sign_names cannot match it; it keeps the cell's capitals (DECISIONS 333).
+name	Sala del Vidriero	keep	The banner of the cell "Vivec, San Delyn, Sala del Vidriero"; it names its cell with the cell's capitals (DECISIONS 333), and the cell's three-part shape keeps sentence_case.py#sign_names from matching it.
+name	Santuario Sagrado	keep	The Sanctus Shrine and its blessing spell name the place "Santuario Sagrado", the cell and the topic, with its capitals.
+name	Canal Puzle	keep	The Vivec canal "Canal Puzle", as its cells and topic write it (term puzzle-canal.legacy).
 name	La Abadía de San Delyn el Sabio	keep"el Sabio" is an epithet of the saint, capitalized as in "Alfonso X el Sabio".
 #
 # ---------------------------------------------------------- named artifacts
