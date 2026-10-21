@@ -359,6 +359,7 @@ class KeepTests(unittest.TestCase):
                 code = twin_drift.main(["twin_drift.py", aligned, tmp,
                                         "--out", os.path.join(tmp, "out.tsv"),
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
+                                        "--out-literals", os.path.join(tmp, "literals.tsv"),
                                         "--keep", keep, "--sex-words", words])
         return code, err.getvalue()
 
@@ -391,6 +392,7 @@ class KeepTests(unittest.TestCase):
                 code = twin_drift.main(["twin_drift.py", aligned, tmp,
                                         "--out", os.path.join(tmp, "out.tsv"),
                                         "--out-speakerless", os.path.join(tmp, "loose.tsv"),
+                                        "--out-literals", os.path.join(tmp, "literals.tsv"),
                                         "--keep", keep,
                                         "--sex-words", os.path.join(tmp, "none.tsv")])
         self.assertEqual(code, 0)

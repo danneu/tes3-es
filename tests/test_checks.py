@@ -225,11 +225,88 @@ class ChecksTests(unittest.TestCase):
             self.run_checks()
         self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
         self.out = self.root / 'interrupted'
-        with patch.object(checks.subprocess, 'run', side_effect=KeyboardInterrupt), \
+        with patch.object(checks.subprocess, 'Popen', side_effect=KeyboardInterrupt), \
                 contextlib.redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
             checks.execute(self.tree, 'core', self.out, self.commands())
         self.assertFalse(checks.inspect(self.tree, self.out, self.commands())['passed'])
         self.assertEqual(json.loads((self.out / 'receipt.json').read_text())['status'], 'interrupted')
+
+    def test_an_interruption_ends_every_running_check(self) -> None:
+        # A check still running when the run is interrupted must not keep
+        # writing its logs behind an `interrupted` receipt.
+        pid = self.root / 'pid'
+        commands = self.commands()
+        commands['build'] = [sys.executable, '-c',
+                             f'import os, time; open({str(pid)!r}, "w").write(str(os.getpid())); '
+                             'time.sleep(60)']
+        commands['typecheck'] = [sys.executable, '-c',
+                                 f'import os, time\nwhile not os.path.exists({str(pid)!r}): '
+                                 'time.sleep(0.01)\nprint("typecheck: 0 kind mismatches")']
+        real = checks.metrics
+
+        def interrupt(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
+            if name == 'typecheck':
+                raise KeyboardInterrupt
+            return real(name, stdout, stderr)
+        with patch.object(checks, 'metrics', interrupt), \
+                patch.object(checks, 'workers', lambda: 5), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(KeyboardInterrupt):
+            checks.execute(self.tree, 'core', self.out, commands)
+        with self.assertRaises(ProcessLookupError):
+            os.kill(int(pid.read_text()), 0)
+        receipt = json.loads((self.out / 'receipt.json').read_text())
+        self.assertEqual(receipt['status'], 'interrupted')
+        self.assertFalse(checks.inspect(self.tree, self.out, commands)['passed'])
+
+    def test_checks_after_align_start_once_it_ended_and_rows_keep_order(self) -> None:
+        aligned = self.root / 'aligned'
+        commands = {'align': [sys.executable, '-c', 'import time; time.sleep(0.5); '
+                              f'open({str(aligned)!r}, "w").write("x")'],
+                    **self.commands()}
+        # typecheck reads the aligned table; it fails if align has not ended.
+        commands['typecheck'] = [sys.executable, '-c',
+                                 f'import os, sys\nif not os.path.exists({str(aligned)!r}): '
+                                 'sys.exit(1)\nprint("typecheck: 0 kind mismatches")']
+        with patch.object(checks, 'workers', lambda: 6), \
+                contextlib.redirect_stdout(io.StringIO()):
+            receipt = checks.execute(self.tree, 'core', self.out, commands)
+        self.assertEqual([r['name'] for r in receipt['checks']], list(commands))
+        self.assertTrue(receipt['passed'], receipt['checks'])
+
+    def test_jobs_wait_for_align_unless_they_run_beside_it(self) -> None:
+        jobs = checks.jobs_for(checks.commands_for('core'), ['python3', '-m', 'unittest'])
+        self.assertEqual(jobs[0].name, 'align')
+        self.assertEqual(jobs[1].name, checks.UNIT)
+        for job in jobs[1:]:
+            self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}
+                             else ('align',), job.name)
+        self.assertLessEqual(checks.BESIDE_ALIGN, set(checks.commands_for('core')))
+        self.assertNotIn('align', checks.BESIDE_ALIGN)
+
+    def test_the_checks_beside_align_read_nothing_it_writes(self) -> None:
+        # A check beside `align` must not read the English dumps or the
+        # aligned table: it would race their rewrite. Direct readers name
+        # the layout helpers for them; a new one must leave BESIDE_ALIGN.
+        modules = {'variety': ['tools.checks.variety'], 'digest': ['tools.checks.digest_check'],
+                   'doc-paths': ['tools.checks.doc_paths'],
+                   'build': ['tools.links.phrase_forms', 'tools.build.ini_text'],
+                   'spell': ['tools.checks.spell_env', 'tools.checks.spell']}
+        for name in sorted(checks.BESIDE_ALIGN):
+            command = checks.commands_for('core')[name]
+            for module in modules.get(name) or [command[command.index('-m') + 1]]:
+                source = (ROOT / (module.replace('.', '/') + '.py')).read_text()
+                for reader in ('.aligned(', '.english(', 'tmp/en'):
+                    self.assertNotIn(reader, source, f'{name} ({module})')
+
+    def test_workers_are_capped_by_cores_and_memory(self) -> None:
+        gib = 2**30
+        for cores, memory, expected in ((10, 32 * gib, 6), (4, 64 * gib, 4),
+                                        (16, 8 * gib, 1), (None, 64 * gib, 1)):
+            values = {'SC_PAGE_SIZE': 4096, 'SC_PHYS_PAGES': memory // 4096}
+            with self.subTest(cores=cores, memory=memory), \
+                    patch.object(checks.os, 'cpu_count', lambda c=cores: c), \
+                    patch.object(checks.os, 'sysconf', lambda key: values[key]):
+                self.assertEqual(checks.workers(), expected)
 
     def test_missing_executable_retains_failure(self) -> None:
         commands = self.commands()

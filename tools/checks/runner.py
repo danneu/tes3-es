@@ -1,10 +1,11 @@
-"""Run the required checks of a layer sequentially and retain source-bound evidence.
+"""Run the required checks of a layer and retain source-bound evidence.
 
 Usage: python3 -m tools.checks.runner [--layer ID] [--out DIR | --status DIR |
        --ratchet [RECEIPT]] [--staged]
 
-`just check [layer]` runs it: the unit tests, then every check, into a
-receipt that records the tree it verified and the outside inputs it read.
+`just check [layer]` runs it: the unit tests and every check, side by side
+where one does not read another's output (`execute`), into a receipt that
+records the tree it verified and the outside inputs it read.
 `--staged` is the pre-commit hook's mode and runs nothing: it passes only
 when the working tree equals the index and a saved passing receipt verified
 exactly the index's tree under the same outside inputs (`commit_gate`).
@@ -22,6 +23,8 @@ improvement is a visible diff. `--ratchet` writes the last run's values back
 into the file, keeping the notes.
 """
 import argparse
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+import contextlib
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import fcntl
@@ -31,10 +34,12 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
-from collections.abc import Iterable, Iterator
+import threading
+from collections.abc import Callable, Iterable, Iterator
 from typing import Any, TypeAlias
 
 from tools.layout import LAYERS_DIR, Tree, tree
@@ -119,6 +124,29 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # (tools/checks/doc_paths.py, plan/261020-0900/I5).
         'doc-paths': ['just', '_doc-paths'],
     }
+
+
+# The checks that read neither what `align` writes (the English dumps, the
+# aligned table and its coverage rows) nor another check's output, so they
+# run beside `align`; every other check starts once `align` has finished.
+# A traced run of the set showed each one's reads (TOOLING draft "parallel
+# checks"); tests/test_checks.py pins the set against the modules' sources.
+BESIDE_ALIGN: frozenset[str] = frozenset({
+    'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
+    'phrase-forms', 'digest', 'doc-paths'})
+# The heaviest single check's peak memory: the runner starts no more checks
+# at once than half the machine's memory holds at this peak.
+PEAK_BYTES = 5 * 2**29  # 2.5 GiB
+
+
+def workers() -> int:
+    """How many checks run at once: one per core, capped by memory."""
+    cores = os.cpu_count() or 1
+    try:
+        memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
+    except (OSError, ValueError):
+        return max(1, min(cores, 2))
+    return max(1, min(cores, memory // 2 // PEAK_BYTES))
 
 
 # The doc names (tools/layout.py) the digest gate reads.
@@ -634,22 +662,113 @@ def newest(layout: Tree, layer: str) -> Path:
 UNIT_TESTS: list[str] = [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests']
 
 
-def run_unit_tests(root: Path, out: Path, command: list[str]) -> JsonObject:
-    """The unit tests, logged beside the checks, without git's hook
-    variables (`without_git_env`)."""
-    print('Checking the unit tests...', flush=True)
-    stdout_path, stderr_path = out / 'unit-tests.stdout.log', out / 'unit-tests.stderr.log'
-    row: JsonObject = {'command': command, 'exit_code': None, 'passed': False}
-    try:
+@dataclass(frozen=True)
+class Job:
+    """One command the runner starts: a check, or the unit tests (`UNIT`)."""
+    name: str
+    command: list[str]
+    env: dict[str, str] | None
+    after: tuple[str, ...]
+
+
+# The job name of the unit tests; no check is named so.
+UNIT = 'unit-tests'
+
+
+class Pool:
+    """Runs jobs side by side, each in its own process group, and stops
+    every live one when the run is interrupted (`stop`)."""
+
+    def __init__(self, root: Path, out: Path) -> None:
+        self.root, self.out = root, out
+        self.lock = threading.Lock()
+        self.live: set[subprocess.Popen[bytes]] = set()
+        self.stopping = False
+
+    def run(self, job: Job) -> int:
+        """Run one job to its end, its output in the job's two logs."""
+        stdout_path, stderr_path = logs(self.out, job.name)
         with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
-            row['exit_code'] = subprocess.run(command, cwd=root, env=without_git_env(),
-                                              stdout=stdout, stderr=stderr).returncode
-        row['passed'] = row['exit_code'] == 0
-    except OSError as error:
-        row['error'] = str(error)
-    row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
-    print(f"unit tests: {'passed' if row['passed'] else 'failed'}", flush=True)
-    return row
+            with self.lock:
+                if self.stopping:
+                    raise KeyboardInterrupt
+                print('Checking the unit tests...' if job.name == UNIT
+                      else f'Checking {job.name}...', flush=True)
+                process = subprocess.Popen(job.command, cwd=self.root, env=job.env,
+                                           stdout=stdout, stderr=stderr,
+                                           start_new_session=True)
+                self.live.add(process)
+            try:
+                return process.wait()
+            finally:
+                with self.lock:
+                    self.live.discard(process)
+
+    def stop(self) -> None:
+        """Start no more jobs and end every live one with its children."""
+        with self.lock:
+            self.stopping = True
+            live = list(self.live)
+        for signal_number in (signal.SIGTERM, signal.SIGKILL):
+            for process in live:
+                if process.poll() is None:
+                    with contextlib.suppress(ProcessLookupError, PermissionError):
+                        os.killpg(process.pid, signal_number)
+            for process in live:
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    process.wait(timeout=5)
+
+    def all(self, jobs: list[Job], limit: int,
+            done: Callable[[Job, int | None, str | None], None]) -> None:
+        """Run every job, at most `limit` at once, each once the jobs it
+        names in `after` have ended, in list order otherwise; `done(job,
+        exit code, error)` runs in this thread as each one ends."""
+        pending = list(jobs)
+        ended: set[str] = set()
+        running: dict[Future[int], Job] = {}
+        with ThreadPoolExecutor(max_workers=limit) as executor:
+            try:
+                while pending or running:
+                    for job in list(pending):
+                        if len(running) >= limit:
+                            break
+                        if all(name in ended for name in job.after):
+                            pending.remove(job)
+                            running[executor.submit(self.run, job)] = job
+                    if not running:
+                        raise ValueError('unsatisfiable job order: '
+                                         + ', '.join(job.name for job in pending))
+                    finished, _ = wait(running, return_when=FIRST_COMPLETED)
+                    for future in finished:
+                        job = running.pop(future)
+                        ended.add(job.name)
+                        try:
+                            code: int | None = future.result()
+                            error: str | None = None
+                        except OSError as failure:
+                            code, error = None, str(failure)
+                        done(job, code, error)
+            except BaseException:
+                self.stop()
+                raise
+
+
+def logs(out: Path, name: str) -> tuple[Path, Path]:
+    """A job's stdout and stderr logs in the receipt directory."""
+    return out / f'{name}.stdout.log', out / f'{name}.stderr.log'
+
+
+def jobs_for(active: dict[str, list[str]], tests: list[str] | None) -> list[Job]:
+    """The run's jobs: `align` first, the unit tests (without git's hook
+    variables, `without_git_env`) and the `BESIDE_ALIGN` checks beside it,
+    every other check after it, each group in `active` order."""
+    first = [name for name in active if name == 'align']
+    jobs = [Job(name, active[name], None, ()) for name in first]
+    if tests is not None:
+        jobs.append(Job(UNIT, tests, without_git_env(), ()))
+    jobs += [Job(name, command, None, () if name in BESIDE_ALIGN else tuple(first))
+             for name, command in active.items() if name != 'align']
+    return jobs
 
 
 def execute(layout: Tree, layer: str, out: Path,
@@ -658,10 +777,11 @@ def execute(layout: Tree, layer: str, out: Path,
     """New directory only. Failures retain logs; an interrupted receipt never passes.
 
     `tests` is the unit-test command a full run (`main`) passes; the receipt
-    then vouches for the tests too. The receipt records the tree it verified
-    (`worktree_tree`, only when the working tree did not move during the
-    run) and the outside inputs (`fingerprint`), which the commit gate
-    compares."""
+    then vouches for the tests too. The checks run side by side (`jobs_for`,
+    at most `workers()` at once), but the receipt lists them in `commands`
+    order. The receipt records the tree it verified (`worktree_tree`, only
+    when the working tree did not move during the run) and the outside
+    inputs (`fingerprint`), which the commit gate compares."""
     root = layout.root
     active = commands if commands is not None else commands_for(layer)
     out.mkdir(parents=True, exist_ok=False)
@@ -675,33 +795,48 @@ def execute(layout: Tree, layer: str, out: Path,
     try:
         tree_before = worktree_tree(root)
         receipt['fingerprint'] = fingerprint(layout)
-        if tests is not None:
-            receipt['unit_tests'] = run_unit_tests(root, out, tests)
-            save(out / 'receipt.json', receipt)
+        rows: dict[str, JsonObject] = {}
         for name, command in active.items():
-            row: JsonObject = {'name': name, 'command': command, 'status': 'running',
-                   'exit_code': None, 'passed': False}
-            receipt['checks'].append(row)
-            save(out / 'receipt.json', receipt)
-            print(f'Checking {name}...', flush=True)
-            stdout_path, stderr_path = out / f'{name}.stdout.log', out / f'{name}.stderr.log'
+            rows[name] = {'name': name, 'command': command, 'status': 'pending',
+                          'exit_code': None, 'passed': False}
+            receipt['checks'].append(rows[name])
+        if tests is not None:
+            receipt['unit_tests'] = {'command': tests, 'exit_code': None, 'passed': False}
+        save(out / 'receipt.json', receipt)
+
+        def done(job: Job, code: int | None, error: str | None) -> None:
+            stdout_path, stderr_path = logs(out, job.name)
+            if job.name == UNIT:
+                row = receipt['unit_tests']
+                row['exit_code'] = code
+                row['passed'] = code == 0
+                if error is not None:
+                    row['error'] = error
+                row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
+                save(out / 'receipt.json', receipt)
+                print(f"unit tests: {'passed' if row['passed'] else 'failed'}", flush=True)
+                return
+            row = rows[job.name]
+            row['exit_code'] = code
             try:
-                with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
-                    result = subprocess.run(command, cwd=root, stdout=stdout, stderr=stderr)
-                row['exit_code'] = result.returncode
-                if result.returncode != 0:
-                    row['error'] = f'command exited {result.returncode}'
+                if error is not None:
+                    row['error'] = error
+                elif code != 0:
+                    row['error'] = f'command exited {code}'
                 else:
                     row['metrics'], row['passed'] = metrics(
-                        name, stdout_path.read_text(), stderr_path.read_text())
+                        job.name, stdout_path.read_text(), stderr_path.read_text())
                     if not row['passed']:
                         row['error'] = 'required threshold exceeded'
-            except (OSError, ValueError, KeyError, TypeError) as error:
-                row['error'] = str(error)
+            except (OSError, ValueError, KeyError, TypeError) as failure:
+                row['error'] = str(failure)
             row['status'] = 'passed' if row['passed'] else 'failed'
             row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
             save(out / 'receipt.json', receipt)
-            print(f"{name}: {row['status']} {row.get('metrics', row.get('error', ''))}", flush=True)
+            print(f"{job.name}: {row['status']} {row.get('metrics', row.get('error', ''))}",
+                  flush=True)
+
+        Pool(root, out).all(jobs_for(active, tests), workers(), done)
         try:
             receipt['ratchet'] = ratchet(layout.place(layer, 'ratchet'), receipt)
         except (OSError, ValueError) as error:
