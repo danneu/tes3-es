@@ -3210,3 +3210,32 @@ waits for the owner: `variety-keep.txt` names it. A run's step 8 still
 cannot use `finish --apply`, since a draft keeps `changed`. The check set
 costs about 4.4 s more for the scan. A run that undoes pairs raises the
 scan's count and rewrites its ratchet row.
+
+## 397. The `voice-text` gate holds a voiced line to its clip (2026-10-21)
+
+Context: DECISIONS 388(3) and 338 keep a voiced line's text until its
+Spanish clip is regenerated, but only `just voice-stale` compared them, by
+hand, and it skips female twins. A twin plays its male line's clip, so a
+feminized twin of a voiced line says other words than the player hears.
+On 2026-10-21, 8 lines already differ from their clips.
+
+Decision: `tools/checks/voice_text.py` joins the check set. A
+DialogueInfo whose sound path has a clip with a stored text in the
+layer's voice provenance must say that text. The lookup folds case and
+turns `\` into `/` (`tools/voice/voice_stale.py#clip_key`); the text is
+`source_text` when the entry has one, else `text`
+(`tools/voice/voice_stale.py#recorded_texts`, shared with `voice-stale`),
+compared through `tools/voice/ui/catalog.py#normalize_voice_text`. A twin
+is checked like any line. Exceptions go in the layer's
+`voice-text-keep.tsv` (id, clip, note); the 8 lines are its first rows,
+"pre-existing, owner to review". The voice provenance is now a check
+input, so a receipt hashes it.
+
+Rejected: (1) Making `voice-stale` the gate: it lists clips to
+regenerate, one row per clip, and skips twins by design. (2) Comparing
+with `text` alone: 73 entries respell a word for the synthesis
+("doon-mer"), and would all read as mismatches.
+
+Consequences: a text edit to a voiced line fails until the clip is
+regenerated or a keep row says why. The 8 rows wait for the owner:
+regenerate each clip or restore its text.
