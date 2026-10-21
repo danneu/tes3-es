@@ -68,9 +68,14 @@ The output is a TSV whose first three columns are what
   english     the aligned English
   spanish     the current Spanish
 `--topics` keeps only the lines of those topics (case-insensitive).
-`--report` also writes the twins' ids (`<male_id>F`) as a batch-extract
-report (type, id, field, category, match, snippet), for after the split:
-one row per text hit, and one per script_text when a Choice label hits.
+`--report` also writes the twins' ids (`<male_id>F`, `<male_id>F@<topic>`
+for an INFO id reused in two topics, which batch-extract reads as that
+topic's line only) as a batch-extract report (type, id, field, category
+player_sex.REPORT_CATEGORY, match, snippet), for after the split: one row
+per text hit, and one per script_text when a Choice label hits. A line
+whose only hit is a Choice label still gets text rows when its text holds a
+word the layer's player-sex-words table drafts ("word:amigo" for "gran
+amigo", which no rule takes), so the writer sees the twin's text too.
 
 Needs `just align` (the English dumps and the aligned table). Prints the
 counts by kind, voiced, clip, full filters, speaker-sex pairs and lost links.
@@ -457,12 +462,17 @@ def lost_links(links: list[str], hits: list[str], drafted: set[str]) -> list[str
             if (words | drafted) & {w.lower() for w in GENDERED.findall(topic)}]
 
 
-def drafted_words(layer: str) -> set[str]:
-    """The masculine words in -o/-os the player-sex-words table changes."""
+def layer_swaps(layer: str) -> list[player_sex.Swap]:
+    """The player-sex-words rows along the layer's ancestry."""
     layout = tree()
     paths = [layout.place(item.id, 'player-sex-words') for item in layout.ancestry(layer)
              if layout.has(item.id, 'player-sex-words')]
-    return changed_words(player_sex.read_words(paths))
+    return player_sex.read_words(paths)
+
+
+def drafted_words(layer: str) -> set[str]:
+    """The masculine words in -o/-os the player-sex-words table changes."""
+    return changed_words(layer_swaps(layer))
 
 
 def changed_words(swaps: list[player_sex.Swap]) -> set[str]:
@@ -588,15 +598,23 @@ def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str], l
     return out, skipped, female_only
 
 
-def report_rows(cands: list[Candidate]) -> list[list[str]]:
-    """The twins' batch-extract report: one row per hit, on the twin's id."""
+def report_rows(cands: list[Candidate], swaps: list[player_sex.Swap]) -> list[list[str]]:
+    """The twins' batch-extract report: one row per hit, on the twin's id,
+    with its topic for an INFO id reused in two topics. A line whose only
+    hits are Choice labels gets a text row per `swaps` row its text drafts
+    (Regression, STATUS A358: 30831231841368617250's "gran amigo" had none)."""
     rows: list[list[str]] = []
+    category = player_sex.REPORT_CATEGORY
     for c in cands:
-        twin = align.twin_id(c.male_id)
-        for hit in c.hits:
-            rows.append(['DialogueInfo', twin, 'text', 'player-sex', hit, clean(c.spanish)[:120]])
+        twin = align.twin_id(c.male_id) + (f'@{c.topic}' if c.dialogue else '')
+        text_hits = c.hits
+        if not text_hits and c.choice_hits:
+            _draft, used = player_sex.draft(c.spanish, swaps, linked=False)
+            text_hits = ['word:' + rule.split('>', 1)[0] for rule in used]
+        for hit in text_hits:
+            rows.append(['DialogueInfo', twin, 'text', category, hit, clean(c.spanish)[:120]])
         for hit in c.choice_hits:
-            rows.append(['DialogueInfo', twin, 'script_text', 'player-sex', hit,
+            rows.append(['DialogueInfo', twin, 'script_text', category, hit,
                          ' | '.join(c.choices)[:120]])
     return rows
 
@@ -620,7 +638,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text('type\tid\tfield\tcategory\tmatch\tsnippet\n'
-                               + ''.join('\t'.join(r) + '\n' for r in report_rows(cands)),
+                               + ''.join('\t'.join(r) + '\n'
+                                         for r in report_rows(cands, layer_swaps(layer))),
                                encoding='utf-8')
     kinds = Counter(c.kind for c in cands)
     print(f"player-sex-scan: {len(cands)} candidates in "

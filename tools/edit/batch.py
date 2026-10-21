@@ -88,11 +88,23 @@ Usage:
         carry the whole script as "es", because a MessageBox literal cannot
         be edited out of its script; only the literals are rescanned.
 
+        A report row's DialogueInfo id may name its topic, `<id>@<topic>`
+        (case-insensitive), as the player-sex tools do: the row then selects
+        that topic's line only. A bare id selects the line in every topic,
+        since Bethesda reused a few INFO ids in two topics. A row naming a
+        topic that holds no such line is reported missing.
+
         Records the layer's `spell-nofix` and `variety-keep` lists name are
-        skipped.
-        --types keeps only those record types, --ids only the "Type:id" lines
-        of a file, --limit caps the number of groups, and --chunk N also
-        writes out.000.json, out.001.json ... of N groups each.
+        skipped. So is a female twin whose pair the layer's
+        `player-sex-pairs` table (`--pairs`) already holds accepted, when
+        every row of its item is a player-sex scan row
+        (tools/checks/player_sex.py#REPORT_CATEGORY): a run takes only the
+        drafts it split, never a twin an earlier run accepted in another
+        topic of a reused id. The count is printed.
+        --types keeps only those record types, --ids only the "Type:id" (or
+        "DialogueInfo:<id>@<topic>") lines of a file, --limit caps the number
+        of groups, and --chunk N also writes out.000.json, out.001.json ... of
+        N groups each.
 
     python3 -m tools.edit.batch apply <batch.json> [<src_dir>...] [--layer <id>]
              [--dry-run] [--force] [--map <tsv>] [--aligned <tsv>] [--topics <tsv>]
@@ -172,6 +184,7 @@ from tools.tree.aligned import read_aligned as aligned_rows  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 from tools.links import linkmap  # noqa: E402
+from tools.checks import player_sex  # noqa: E402
 
 # The placeholder tokens and book tags are the `typography` gate's
 # (tools/checks/typography.py#TOKEN, #MARKUP), so the apply and the commit
@@ -404,8 +417,19 @@ def read_ids(path):
 
 # --- extract --------------------------------------------------------------
 
+def split_topic(rtype: str, rid: str) -> tuple[str, str]:
+    """(id, lowercased topic) of a DialogueInfo id written `<id>@<topic>`;
+    any other id has no topic."""
+    if rtype == "DialogueInfo" and "@" in rid:
+        iid, _at, topic = rid.partition("@")
+        return iid.strip(), topic.strip().lower()
+    return rid, ""
+
+
 def read_report(path):
-    """(type, id, field) -> [(category, match)] in report order."""
+    """(type, id, field, topic) -> [(category, match)] in report order; the
+    id is lowercased, and the topic is the one an `<id>@<topic>` row names,
+    lowercased, else ""."""
     groups = collections.OrderedDict()
     with open(path, encoding="utf-8") as f:
         header = next(f, "").rstrip("\n").split("\t")
@@ -415,7 +439,8 @@ def read_report(path):
             row = line.rstrip("\n").split("\t")
             if len(row) < 5:
                 continue
-            key = (row[0], row[1].lower(), base_field(row[2]))
+            rid, topic = split_topic(row[0], row[1])
+            key = (row[0], rid.lower(), base_field(row[2]), topic)
             groups.setdefault(key, []).append((row[3], row[4]))
     return groups
 
@@ -502,6 +527,19 @@ def english_scripts(dumps: Sequence[str]) -> dict[str, str]:
     return out
 
 
+def accepted_twins(path: str) -> set[tuple[str, str, str]]:
+    """(plugin, lowercased male id, lowercased dialogue) of every accepted
+    row of a player-sex pair table; the dialogue is "" for an id in one
+    topic. A missing table has none."""
+    return {(row.plugin, row.male_id.lower(), row.dialogue.lower())
+            for row in player_sex.read_table(path).rows if row.state == player_sex.ACCEPTED}
+
+
+def plugin_of(path: str) -> str:
+    """The plugin directory of a dialogue file (<plugin>/<group>/<file>.json)."""
+    return os.path.basename(os.path.dirname(os.path.dirname(path)))
+
+
 def meta_for(rec, topic, topic_type, copies):
     meta = {}
     if rec.get("type") == "DialogueInfo":
@@ -546,10 +584,13 @@ def extract(args: argparse.Namespace) -> int:
     only = read_ids(args.ids) if args.ids else None
 
     by_record: collections.OrderedDict[
-        tuple[str, str], list[tuple[str, list[tuple[str, str]]]]
+        tuple[str, str], list[tuple[str, str, list[tuple[str, str]]]]
     ] = collections.OrderedDict()
-    for (t, i, field), pairs in groups.items():
-        by_record.setdefault((t, i), []).append((field, pairs))
+    for (t, i, field, want), pairs in groups.items():
+        by_record.setdefault((t, i), []).append((field, want, pairs))
+    # Read on the first player-sex twin item.
+    accepted: set[tuple[str, str, str]] | None = None
+    skipped_accepted = 0
 
     # Keyed by (type, id, topic): a reused DialogueInfo id names one record
     # per topic, and each gets its own group.
@@ -601,15 +642,20 @@ def extract(args: argparse.Namespace) -> int:
 
     out, missing = [], []
     for key, recs in found.items():
-        rtype, rid, _topic = key
+        rtype, rid, key_topic = key
         loc = f"{rtype}:{rid}".lower()
         if loc in skip:
             continue
         if types and rtype not in types:
             continue
-        if only is not None and loc not in only:
+        if only is not None and loc not in only and f"{loc}@{key_topic}" not in only:
             continue
-        for field, pairs in by_record[key[:2]]:
+        # The rows for this field: a bare id's, and those naming this topic.
+        fields: dict[str, list[tuple[str, str]]] = {}
+        for field, want, pairs in by_record[key[:2]]:
+            if not want or want == key_topic:
+                fields.setdefault(field, []).extend(pairs)
+        for field, pairs in fields.items():
             texts = [get_field(rec, field) for rec in recs]
             if all(t is None for t in texts):
                 missing.append(f"{rtype}:{rid} {field}")
@@ -630,6 +676,16 @@ def extract(args: argparse.Namespace) -> int:
             en = english(aligned, rtype, rid, field, topics[key][0])
             pair = (tree.pair_of(str(rec.get("id", rid)), topics[key][0], field)
                     if rtype == "DialogueInfo" else None)
+            if (pair is not None and pair["half"] == "female"
+                    and all(c == player_sex.REPORT_CATEGORY for c, _m in pairs)):
+                if accepted is None:
+                    accepted = accepted_twins(args.pairs)
+                plugin = plugin_of(paths[key][shown])
+                male = pair["other_id"].lower()
+                if ((plugin, male, "") in accepted
+                        or (plugin, male, str(topics[key][0] or "").lower()) in accepted):
+                    skipped_accepted += 1
+                    continue
             if not en and rtype == "DialogueInfo" and is_script(rtype, field):
                 # aligned.tsv holds no scripts: the English result script
                 # of the line, or of the male line for a twin.
@@ -683,6 +739,10 @@ def extract(args: argparse.Namespace) -> int:
 
     for key in set(by_record) - {k[:2] for k in found}:
         missing.append(f"{key[0]}:{key[1]} (no record in src)")
+    held = {k[:2] for k in found}
+    for t, i, _field, want in groups:
+        if want and (t, i, want) not in found and (t, i) in held:
+            missing.append(f"{t}:{i}@{want} (no record in that topic)")
 
     if args.limit is not None:
         out = out[:args.limit]
@@ -705,6 +765,9 @@ def extract(args: argparse.Namespace) -> int:
     print(f"  {with_en} groups with English text, "
           f"{sum(1 for g in out if g['meta'])} with meta"
           + (f", {chunks} chunks of {args.chunk}" if chunks else ""))
+    if skipped_accepted:
+        print(f"  {skipped_accepted} player-sex items skipped: their twin's pair is "
+              "already accepted")
     if missing:
         print(f"  {len(missing)} report rows with no field in src:",
               file=sys.stderr)
@@ -1138,6 +1201,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     e.add_argument("--skip", action="append", metavar="FILE",
                    help="records to leave out; repeatable "
                         "(default: the layer's two record lists)")
+    e.add_argument("--pairs", help="the player-sex pair table, whose accepted twins a "
+                   "player-sex row does not extract (default: the layer's)")
     e.add_argument("--english", action="append", metavar="JSON",
                    help="an English master dump, for a script item's English; "
                         "repeatable, in load order (default: the layer's masters)")
@@ -1169,6 +1234,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.map = args.map or linkmap.default_map(args.layer)
         if args.mode == "extract" and args.english is None:
             args.english = [str(layout.english(m)) for m in layout.masters(args.layer)]
+        if args.mode == "extract" and args.pairs is None:
+            args.pairs = str(layout.place(args.layer, "player-sex-pairs"))
         if args.mode == "apply" and args.topics is None:
             args.topics = str(layout.place(args.layer, "topics"))
         return extract(args) if args.mode == "extract" else apply(args)

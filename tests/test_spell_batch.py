@@ -70,6 +70,20 @@ class SpellBatchTests(unittest.TestCase):
         dictionary.assert_called_once_with(['hola'], strict=True)
         self.assertEqual(len(report['skipped']), 2)
 
+    def test_a_script_item_is_checked_by_its_shown_strings(self) -> None:
+        # Regression (STATUS A358): a batch holding the Choice items of the
+        # player-sex pass was refused whole, so the run's spelling went
+        # unchecked. A script's commands and ids are not words.
+        script = dict(self.item(text='hola'), field='script_text',
+                      es_new='Journal "MV_FakeSlave" 25\r\nChoice "No estoy segurra." 2')
+        self.write([self.item(text='hola'), script])
+        with patch.object(sb.spell, 'hunspell', return_value={'segurra': ['segura']}) as dictionary:
+            report = sb.inspect(self.allow, self.skip, [self.batch])
+        dictionary.assert_called_once_with(['No', 'estoy', 'hola', 'segurra'], strict=True)
+        self.assertEqual(report['items'], 2)
+        target, = report['unknown'][0]['targets']
+        self.assertEqual(target['target']['field'], 'script_text')
+
     def test_a_record_row_in_a_word_list_is_refused(self) -> None:
         (self.root / 'spell-allow.txt').write_text('id:DialogueInfo:1\n', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'record row in a word list'):

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import re
 import unittest
 
+from tools.checks import player_sex
 from tools.checks import player_sex_scan as scan
 
 
@@ -121,9 +123,38 @@ class ReportTest(unittest.TestCase):
         cand = scan.Candidate("P", "123", "", "t", "Topic", 1, "", "", "", [],
                               ["voc:forastero"], ['"Sí, soy digno."'], ["pc1:soy digno [choice]"],
                               "", "Hola, forastero.")
-        rows = scan.report_rows([cand])
+        rows = scan.report_rows([cand], [])
         self.assertEqual([(r[1], r[2]) for r in rows],
                          [("123F", "text"), ("123F", "script_text")])
+
+    @staticmethod
+    def swaps() -> list[player_sex.Swap]:
+        return [player_sex.Swap(m, f, re.compile(r"(?<![\w@])" + m + r"(?![\w#])", re.I))
+                for m, f in (("mi amigo", "@mi amiga#"), ("amigo", "amiga"))]
+
+    def test_a_choice_only_line_reports_the_words_its_text_drafts(self) -> None:
+        # Regression (STATUS A358): 30831231841368617250 hit only in its Choice
+        # label ("no estoy seguro"), so its twin got no text item, though the
+        # text says "gran amigo", which no hit rule takes.
+        cand = scan.Candidate("P", "308", "", "t", "Topic", 1, "", "", "", [], [],
+                              ['"no estoy seguro."'], ["pc1:estoy seguro [choice]"], "",
+                              "Por favor, gran amigo, ¿no vas a ayudarme?")
+        rows = scan.report_rows([cand], self.swaps())
+        self.assertEqual([(r[1], r[2], r[3], r[4]) for r in rows],
+                         [("308F", "text", "player-sex", "word:amigo"),
+                          ("308F", "script_text", "player-sex", "pc1:estoy seguro [choice]")])
+        cand.spanish = "Te ayudaré."
+        self.assertEqual([r[2] for r in scan.report_rows([cand], self.swaps())],
+                         ["script_text"])
+
+    def test_a_reused_id_names_its_topic(self) -> None:
+        # Regression (STATUS A358): a bare 1582818284250414443F made
+        # batch-extract take the twin ps-p3 had accepted in another topic.
+        cand = scan.Candidate("P", "158", "pieles de Marsus Tullius",
+                              "pieles de Marsus Tullius", "Topic", 1, "", "", "", [],
+                              ["voc:amigo"], [], [], "", "Hola, amigo.")
+        self.assertEqual([r[1] for r in scan.report_rows([cand], [])],
+                         ["158F@pieles de Marsus Tullius"])
 
 
 if __name__ == "__main__":

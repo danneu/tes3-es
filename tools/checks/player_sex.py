@@ -43,8 +43,9 @@ review them, and many drafts still say what the male line says.
               masculine form, so nothing agrees across it (DECISIONS
               398(1), `race_agreement`);
   order       the chain is broken: F.prev_id is not M, M.next_id is not F,
-              another line of M's topic names M as its prev_id, or a later
-              plugin would reorder the pair (later_conflicts);
+              another line of M's topic names M as its prev_id, a line
+              whose prev_id is F sits before F in the file (placed_before),
+              or a later plugin would reorder the pair (later_conflicts);
   changed     a half's text, script, filters or place changed since the
               pair was last accepted; the message names the half that moved,
               so an edit to M that F did not follow is caught;
@@ -98,7 +99,12 @@ it but `split`.
 `split` reads plugin, male_id, dialogue, text (the reviewed female text,
 escaped as aligned.tsv escapes it) and an optional note, makes each pair in
 the plugins (the male filter, the twin, the chain) and adds its table row
-with fresh hashes, as a draft.
+with fresh hashes, as a draft. A line of the file whose prev_id is the
+male line now follows the twin; when it is itself the male line of a pair
+whose recorded hash was current, `split` records the new hash, since only
+its place moved (`current_rows`); `unsplit` does the same for the lines it
+points back at the male line. `split` refuses a male line such a line sits
+before in the file (`placed_before`), and the whole list with it.
 """
 
 from __future__ import annotations
@@ -127,6 +133,9 @@ Record = dict[str, Any]
 
 COLUMNS: tuple[str, ...] = ("plugin", "male_id", "dialogue", "male", "female", "state", "note")
 DRAFT, ACCEPTED = "draft", "accepted"
+# The category of the scan's batch-extract rows
+# (tools/checks/player_sex_scan.py#report_rows), which `batch extract` knows.
+REPORT_CATEGORY = "player-sex"
 STATES: tuple[str, ...] = (DRAFT, ACCEPTED)
 # A note that starts so excuses an accepted twin that says what its male line
 # says; the rest of the note says why.
@@ -309,6 +318,23 @@ def led_by(records: list[Record], pos: int, iid: str) -> list[Record]:
     return [r for r in topic_infos(records, pos) if str(r.get("prev_id") or "").lower() == want]
 
 
+def placed_before(records: list[Record], pos: int, led: Iterable[Record]) -> list[str]:
+    """The ids of the lines of `led` that the file holds before position `pos`.
+
+    The engine reads a plugin's infos in file order
+    (references/openmw f4bec414, components/esm3/loaddial.cpp#Dialogue::readInfo)
+    and places each after its prev_id, or last in the topic when it does not
+    know that id yet (components/esm3/infoorder.hpp#InfoOrder::insertInfo).
+    A line whose prev_id is a twin must therefore come after the twin in the
+    file: read before it, it names an id the engine has not seen, and it
+    moves to the end of the topic.
+    """
+    wanted = {id(r) for r in led}
+    if not wanted:
+        return []
+    return [str(r.get("id") or "") for r in records[:pos] if id(r) in wanted]
+
+
 def later_conflicts(index: Index, male: Located, led: Iterable[Record]) -> list[str]:
     """How a plugin loading after the male line's would break its pair.
 
@@ -418,8 +444,11 @@ def structure(male: Located, index: Index) -> list[tuple[str, str]]:
         if other is not twin:
             out.append(("order", f"{other.get('id')} names the male line as its prev_id, "
                                  "so the engine puts it between the halves"))
-    out.extend(("order", detail) for detail in later_conflicts(
-        index, male, led_by(male.records, male.pos, str(twin.get("id") or ""))))
+    led = led_by(male.records, male.pos, str(twin.get("id") or ""))
+    for early in placed_before(male.records, male.pos + 1, led):
+        out.append(("order", f"{early} names the twin as its prev_id but sits before it in "
+                             "the file, so the engine moves it to the end of the topic"))
+    out.extend(("order", detail) for detail in later_conflicts(index, male, led))
     return out
 
 
@@ -708,6 +737,11 @@ def make_pair(index: Index, male: Located, text: str) -> Record:
         raise ValueError(f"{iid}: no free filter slot")
     led = led_by(male.records, male.pos, iid)
     conflicts = later_conflicts(index, male, led)
+    early = placed_before(male.records, male.pos, led)
+    if early:
+        conflicts.append(", ".join(early) + " names the male line as its prev_id but sits "
+                         "before it in the file; once that prev_id names the twin, the engine "
+                         "reads it before the twin and moves it to the end of the topic")
     if conflicts:
         raise ValueError(f"{iid}: " + "; ".join(conflicts))
     twin = copy.deepcopy(rec)
@@ -724,6 +758,25 @@ def make_pair(index: Index, male: Located, text: str) -> Record:
     return twin
 
 
+def current_rows(table: Table, male: Located, recs: Iterable[Record]) -> list[tuple[PairRow, Record]]:
+    """The rows of `table` whose male line is one of `recs`, lines of
+    `male`'s topic, and whose recorded male hash is current.
+
+    `split` and `unsplit` repoint such a line's prev_id, and its hash then
+    goes stale though only its place moved. A row already stale (an edit
+    not yet synced) is left out, so the gate still reports it.
+    """
+    out: list[tuple[PairRow, Record]] = []
+    for rec in recs:
+        iid = str(rec.get("id") or "").lower()
+        for row in table.rows:
+            if (row.plugin == male.plugin and row.male_id.lower() == iid
+                    and row.dialogue.lower() in ("", male.topic.lower())
+                    and row.male == male_hash(rec, male.topic)):
+                out.append((row, rec))
+    return out
+
+
 def split(table: Table, index: Index, rows: list[list[str]]) -> list[str]:
     """Make each pair; the paths of the files changed."""
     changed_files: list[str] = []
@@ -736,7 +789,11 @@ def split(table: Table, index: Index, rows: list[list[str]]) -> list[str]:
         male = found[0]
         if not text.strip():
             raise ValueError(f"{plugin} {male_id}: no female text")
+        moved = current_rows(table, male, led_by(male.records, male.pos,
+                                                 str(male.rec.get("id") or "")))
         twin = make_pair(index, male, unesc(text))
+        for other_row, other in moved:
+            other_row.male = male_hash(other, male.topic)
         # The twin moved every later line of its file down one place.
         for places in index.infos.values():
             for place in places:
@@ -867,7 +924,12 @@ def unsplit(table: Table, index: Index, ids: list[str]) -> tuple[list[str], list
         # Positions moved under earlier undos in the same file: look again.
         male, _why = resolve(row, index)
         assert male is not None
+        twin = male.after()
+        moved = current_rows(table, male, led_by(male.records, male.pos,
+                                                 str((twin or {}).get("id") or "")))
         twin = unsplit_pair(index, male)
+        for other_row, other in moved:
+            other_row.male = male_hash(other, male.topic)
         table.rows.remove(row)
         forms = [form for _beg, _end, form in markers.explicit(str(twin.get("text") or ""))]
         undone.append(Undone(row, male.topic, forms, twin_clip(male.rec)))
@@ -1002,7 +1064,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if len(args.args) != 1:
         parser.error("split needs <in.tsv>")
-    changed_files = split(table, index, read_tsv(args.args[0]))
+    try:
+        changed_files = split(table, index, read_tsv(args.args[0]))
+    except ValueError as error:
+        print(f"player-sex: {error}; nothing changed", file=sys.stderr)
+        return 1
     if not args.dry_run:
         for path in changed_files:
             write_json(path, index.files[path])

@@ -411,6 +411,104 @@ class CrossPluginChainTests(unittest.TestCase):
                                      [[PLUGIN, "10", "", "Hola, forastera."]])
 
 
+class PlaceTests(unittest.TestCase):
+    """A split moves the lines its male line leads; their pairs and places.
+
+    Regressions of the run ps-p4 (STATUS A358): `split` repointed the prev_id
+    of 21 accepted male lines onto a new twin and left their hashes stale;
+    and it split 2047130459593218715 in "Trebonius", though our file holds
+    145448221388318435, whose prev_id it is, before it. The engine reads a
+    plugin's infos in file order (components/esm3/loaddial.cpp#Dialogue::readInfo)
+    and puts an info whose prev_id it has not read yet at the end of the
+    topic (components/esm3/infoorder.hpp#InfoOrder::insertInfo).
+    """
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.dir = Path(temporary.name) / PLUGIN
+        (self.dir / "31_Dialogue").mkdir(parents=True)
+        self.file = self.dir / "31_Dialogue" / "0001_Greeting_1.json"
+        self.head: Record = {"type": "Dialogue", "flags": "", "id": "Greeting 1",
+                             "dialogue_type": "Greeting"}
+        self.table = player_sex.Table(str(Path(temporary.name) / "pairs.tsv"),
+                                      list(player_sex.HEAD), [])
+
+    def write(self, records: list[Record]) -> None:
+        self.file.write_text(json.dumps([self.head] + records, ensure_ascii=False),
+                             encoding="utf-8")
+
+    def records(self) -> list[Record]:
+        return json.loads(self.file.read_text(encoding="utf-8"))
+
+    def step(self, action: Any, *args: Any) -> None:
+        index = player_sex.index_dirs([self.dir])
+        result = action(self.table, index, *args)
+        for path in result[0] if isinstance(result, tuple) else result:
+            player_sex.write_json(path, index.files[path])
+
+    def problems(self) -> list[tuple[str, str]]:
+        return [(p.kind, p.detail)
+                for p in player_sex.check(self.table, player_sex.index_dirs([self.dir]))]
+
+    def accepted_neighbour(self) -> None:
+        """10, then 20 split and accepted, with prev_id 10."""
+        self.write([info("10", "Hola, forastero.", nxt="20"),
+                    info("20", "Bienvenido.", prev="10")])
+        self.step(player_sex.split, [[PLUGIN, "20", "", "Bienvenida."]])
+        self.assertEqual(player_sex.sync(self.table, player_sex.index_dirs([self.dir]), []), [])
+
+    def test_split_keeps_an_accepted_neighbour_whose_place_alone_moved(self) -> None:
+        self.accepted_neighbour()
+        self.step(player_sex.split, [[PLUGIN, "10", "", "Hola, forastera."]])
+        self.assertEqual({r["id"]: r["prev_id"] for r in self.records()[1:]},
+                         {"10": "", "10F": "10", "20": "10F", "20F": "20"})
+        self.assertEqual(self.problems(), [])
+        self.assertEqual([r.state for r in self.table.rows], ["accepted", "draft"])
+        self.step(player_sex.unsplit, ["10"])
+        self.assertEqual(self.problems(), [])
+
+    def test_split_leaves_a_neighbour_with_an_unsynced_edit_stale(self) -> None:
+        self.accepted_neighbour()
+        records = self.records()[1:]
+        records[0]["text"] = "Hola, forastero. Pasa."
+        records[1]["text"] = "Bienvenido. Pasa."   # 20 edited, its twin not
+        self.write(records)
+        self.step(player_sex.split, [[PLUGIN, "10", "", "Hola, forastera."]])
+        self.assertEqual(self.problems(), [
+            ("changed", "the male line changed alone; make the twin follow, then sync")])
+
+    def test_one_split_call_refreshes_a_draft_it_made_earlier(self) -> None:
+        self.write([info("10", "Hola, forastero.", nxt="20"),
+                    info("20", "Bienvenido.", prev="10")])
+        self.step(player_sex.split, [[PLUGIN, "20", "", "Bienvenida."],
+                                     [PLUGIN, "10", "", "Hola, forastera."]])
+        self.assertEqual(self.problems(), [])
+
+    def test_split_refuses_a_line_the_file_holds_before_its_prev_id(self) -> None:
+        # The shape of "Trebonius": 145448221388318435 before 2047130459593218715.
+        self.write([info("30", "Me da igual.", prev="10", nxt="10"),
+                    info("10", "Eres el nuevo archimago.", nxt="20"),
+                    info("20", "¿Tareas?", prev="30")])
+        before = self.file.read_bytes()
+        with self.assertRaisesRegex(ValueError, "30 names the male line as its prev_id but "
+                                                "sits before it in the file"):
+            self.step(player_sex.split, [[PLUGIN, "10", "", "Eres la nueva archimaga."]])
+        self.assertEqual(self.file.read_bytes(), before)
+        self.assertEqual(self.table.rows, [])
+
+    def test_the_gate_flags_a_line_before_the_twin_it_follows(self) -> None:
+        self.write([info("10", "Hola, forastero.", nxt="30"),
+                    info("30", "Me da igual.", prev="10")])
+        self.step(player_sex.split, [[PLUGIN, "10", "", "Hola, forastera."]])
+        self.assertEqual(self.problems(), [])
+        head, male, twin, follower = self.records()
+        self.file.write_text(json.dumps([head, follower, male, twin]), encoding="utf-8")
+        self.assertEqual(self.problems(), [
+            ("order", "30 names the twin as its prev_id but sits before it in the file, "
+                      "so the engine moves it to the end of the topic")])
+
+
 class RaceAgreementTests(unittest.TestCase):
     """DECISIONS 398(1): nothing agrees across %PCRace in a female twin."""
 

@@ -17,7 +17,8 @@ the workflow input as it is, plus a `run` block that only `finish` reads.
 - the verify results, from the workflow journals that name the run's chunks
 - the disputes, written to tmp/runs/<name>.disputes.json for the review
 - a fresh dry-run of every verified file
-- the proposed text's spelling
+- the proposed text's spelling; when spell-batch cannot run, `finish`
+  says so on stderr, applies nothing and exits 1
 - the ids of the items whose note starts "unsplit:", written to
   tmp/runs/<name>.unsplit.txt when there are any (the player-sex pass)
 - a draft STATUS run-log row
@@ -223,9 +224,18 @@ def with_meta(chunk: Path, verified: Path) -> list[JsonObject]:
         (i.get('type'), str(i.get('id')), i.get('field')), {})} for i in items]
 
 
+class SpellBatchError(Exception):
+    """spell-batch did not run, or gave no report: the run's spelling is unchecked."""
+
+
 def spell_report(chunks: Sequence[Chunk], root: Path, name: str, layer: str,
                  runner: Runner) -> list[str]:
-    """Unknown words in the proposed text, as spell-allow candidates."""
+    """Unknown words in the proposed text, as spell-allow candidates.
+
+    Raises SpellBatchError when spell-batch exits with neither 0 nor 1 or
+    prints no JSON report (Regression, STATUS A358: a batch with Choice
+    script items made it refuse the batch, and `finish` printed one line and
+    went on)."""
     folder = root / 'tmp/runs' / f'{name}.spell'
     folder.mkdir(parents=True, exist_ok=True)
     paths: list[str] = []
@@ -239,13 +249,17 @@ def spell_report(chunks: Sequence[Chunk], root: Path, name: str, layer: str,
     proc = runner(['nix', 'develop', '-c', 'python3', '-m', 'tools.runs.spell_batch',
                    '--layer', layer, *paths])
     if proc.code not in (0, 1):
-        return [f'spell-batch could not run ({proc.code}): '
-                + ' | '.join(proc.err.strip().splitlines()[-2:])]
-    report: JsonObject = json.loads(proc.out)
+        raise SpellBatchError(f'spell-batch could not run ({proc.code}): '
+                              + ' | '.join(proc.err.strip().splitlines()[-2:]))
+    try:
+        report: JsonObject = json.loads(proc.out)
+        unknown: list[JsonObject] = report['unknown']
+    except (ValueError, KeyError, TypeError) as exc:
+        raise SpellBatchError(f'spell-batch gave no report: {exc}') from exc
     return [f'{row["word"]} x{row["occurrences"]} '
             + ' '.join(f'{t["target"]["type"]}:{t["target"]["id"]}' for t in row['targets'])
             + (f' (suggest {", ".join(row["suggestions"][:3])})' if row['suggestions'] else '')
-            for row in report['unknown']]
+            for row in unknown]
 
 
 UNSPLIT = 'unsplit:'
@@ -340,8 +354,13 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         print(f'BLOCKED {c.chunk}: ' + '; '.join(c.problems))
     ready = [c for c in chunks if not c.problems]
 
-    for line in spell_report(ready, root, name, layer, runner):
-        print(f'spell: {line}')
+    spell_failed = False
+    try:
+        for line in spell_report(ready, root, name, layer, runner):
+            print(f'spell: {line}')
+    except SpellBatchError as exc:
+        spell_failed = True
+        print(f'run-loop: {exc}; the run\'s spelling is unchecked', file=sys.stderr)
     unsplit = unsplit_ids(root, chunks)
     if unsplit:
         listed = root / 'tmp/runs' / f'{name}.unsplit.txt'
@@ -351,7 +370,11 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     print(draft_row(args.run or name, workflow, chunks, len(unsplit)))
 
     if not args.apply:
-        return 1 if blocked else 0
+        return 1 if blocked or spell_failed else 0
+    if spell_failed:
+        print('run-loop: nothing applied; spell-batch must run on the verified files',
+              file=sys.stderr)
+        return 1
     if blocked:
         print('run-loop: nothing applied; every chunk must have a verified file, '
               'a verify result and a passing dry-run', file=sys.stderr)

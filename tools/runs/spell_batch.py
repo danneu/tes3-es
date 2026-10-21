@@ -1,4 +1,10 @@
-"""Read-only proposed-text spelling diagnostic; never application evidence."""
+"""Read-only proposed-text spelling diagnostic; never application evidence.
+
+An item is a DialogueInfo or Book text, or a DialogueInfo result script
+(`script_text`, a Choice label of the player-sex pass), whose shown strings
+are checked as `spell` reads them (tools/checks/spell.py#record_texts,
+`script_literals`), so a command or an id in the script is not a word.
+"""
 import sys
 
 sys.dont_write_bytecode = True
@@ -15,6 +21,15 @@ from tools.checks import spell
 from tools.layout import tree
 
 JsonObject = dict[str, Any]
+# (type, field) of the items a batch may hold.
+TARGETS: tuple[tuple[str, str], ...] = (
+    ('DialogueInfo', 'text'), ('Book', 'text'), ('DialogueInfo', 'script_text'))
+
+
+def shown(ref: dict[str, str], text: str) -> list[str]:
+    """What the player reads of an item's proposed text: a script's string
+    literals, or the whole text."""
+    return list(spell.script_literals(text)) if ref['field'] == 'script_text' else [text]
 
 
 def target(item: Any) -> dict[str, str]:
@@ -24,13 +39,14 @@ def target(item: Any) -> dict[str, str]:
     if any(value != 'core' for value in (item.get('scope', 'core'),
                                         meta.get('scope', 'core'))):
         raise ValueError('batch target must have core scope')
-    if item.get('type') not in ('DialogueInfo', 'Book') or item.get('field') != 'text':
-        raise ValueError('batch target must be DialogueInfo.text or Book.text')
+    if (item.get('type'), item.get('field')) not in TARGETS:
+        raise ValueError('batch target must be ' + ', '.join(f'{t}.{f}' for t, f in TARGETS))
     if not isinstance(item.get('id'), str) or not item['id'].strip():
         raise ValueError('batch target requires a nonblank string id')
     if not isinstance(item.get('es_new'), str):
         raise ValueError('batch target requires es_new text')
-    ref: dict[str, str] = dict(scope='core', type=item['type'], id=item['id'], field='text')
+    ref: dict[str, str] = dict(scope='core', type=item['type'], id=item['id'],
+                               field=item['field'])
     if item['type'] == 'DialogueInfo':
         topic: Any = meta.get('topic', item.get('topic'))
         if not isinstance(topic, str) or not topic.strip():
@@ -75,7 +91,7 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
             if f"{ref['type']}:{ref['id']}".lower() in skip:
                 skipped.append(ref)
                 continue
-            for word in spell.tokens(item['es_new']):
+            for word in (w for piece in shown(ref, item['es_new']) for w in spell.tokens(piece)):
                 if spell.fold(word) in allow:
                     continue
                 counts[word] += 1

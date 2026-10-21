@@ -29,6 +29,8 @@ class BatchIdentityTests(unittest.TestCase):
                                encoding="utf-8")
         self.aligned = self.root / "aligned.tsv"
         self.output = self.root / "batch.json"
+        # No pair table: the real one is never read.
+        self.pairs = self.root / "pairs.tsv"
 
     def write_records(self, name: str, records: Sequence[Mapping[str, object]]) -> Path:
         path = self.source / name
@@ -48,10 +50,10 @@ class BatchIdentityTests(unittest.TestCase):
             result = batch.main(list(map(str, arguments)))
         return result, stdout.getvalue() + stderr.getvalue()
 
-    def extract(self) -> tuple[int, str]:
+    def extract(self, *options: str | Path) -> tuple[int, str]:
         return self.run_batch("extract", self.report, self.output, self.source,
                               "--aligned", self.aligned, "--lexicon", self.lexicon,
-                              "--skip", self.skip)
+                              "--skip", self.skip, "--pairs", self.pairs, *options)
 
     def apply(self, items: Sequence[Mapping[str, object]], *options: str) -> tuple[int, str]:
         self.output.write_text(json.dumps(items), encoding="utf-8")
@@ -118,13 +120,87 @@ class BatchIdentityTests(unittest.TestCase):
              "script_text": 'Choice "Yes, I am worthy." 1'}]), encoding="utf-8")
         result, output = self.run_batch("extract", self.report, self.output, self.source,
                                         "--aligned", self.aligned, "--lexicon", self.lexicon,
-                                        "--skip", self.skip, "--english", english)
+                                        "--skip", self.skip, "--english", english,
+                                        "--pairs", self.pairs)
         self.assertEqual(result, 0, output)
         item, = json.loads(self.output.read_text())
         self.assertEqual(item["en"], 'Choice "Yes, I am worthy." 1')
         self.assertEqual(item["pair"], {"half": "female", "other_id": "reused",
                                         "other_es": male_script})
         self.assertEqual(item["protect"], [])
+
+    def test_a_row_naming_its_topic_selects_that_topics_line_only(self) -> None:
+        self.write_records("topics.json", self.dialogue("First", "Primero.")
+                           + self.dialogue("Second", "Segundo."))
+        self.write_alignment([
+            ["DialogueInfo", "reused", "text", "One.", "Primero.", "id", "first"],
+            ["DialogueInfo", "reused", "text", "Two.", "Segundo.", "id", "second"]])
+        self.report.write_text("type\tid\tfield\tcategory\tmatch\tsnippet\n"
+                               "DialogueInfo\treused@second\ttext\tprose\t\t\n"
+                               "DialogueInfo\treused@Third\ttext\tprose\t\t\n",
+                               encoding="utf-8")
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertEqual((item["id"], item["meta"]["topic"], item["es"]),
+                         ("reused", "Second", "Segundo."))
+        self.assertIn("dialogueinfo:reused@third (no record in that topic)", output.lower())
+
+    def test_an_ids_file_may_name_a_topic(self) -> None:
+        self.write_records("topics.json", self.dialogue("First", "Primero.")
+                           + self.dialogue("Second", "Segundo."))
+        self.write_alignment([])
+        ids = self.root / "ids.txt"
+        ids.write_text("DialogueInfo:reused@First\n", encoding="utf-8")
+        result, output = self.extract("--ids", ids)
+        self.assertEqual(result, 0, output)
+        self.assertEqual([i["meta"]["topic"] for i in json.loads(self.output.read_text())],
+                         ["First"])
+
+    def test_a_player_sex_row_skips_a_twin_an_earlier_run_accepted(self) -> None:
+        # Regression (STATUS A358): the bare report id 1582818284250414443F
+        # took the twin ps-p3 had accepted in "Marsus Tullius" along with the
+        # new draft in "pieles de Marsus Tullius".
+        plugin = self.source / "Morrowind (es)" / "31_Dialogue"
+        plugin.mkdir(parents=True)
+        records: list[dict[str, str]] = []
+        for topic in ("Marsus Tullius", "pieles de Marsus Tullius"):
+            records += [{"type": "Dialogue", "id": topic, "dialogue_type": "Topic"},
+                        {"type": "DialogueInfo", "id": "158", "text": "Hola, amigo.",
+                         "next_id": "158F"},
+                        {"type": "DialogueInfo", "id": "158F", "text": "Hola, amiga.",
+                         "prev_id": "158"}]
+        (plugin / "topics.json").write_text(json.dumps(records, ensure_ascii=False),
+                                            encoding="utf-8")
+        self.pairs.write_text(
+            "# plugin\tmale_id\tdialogue\tmale\tfemale\tstate\tnote\n"
+            "Morrowind (es)\t158\tMarsus Tullius\ta\tb\taccepted\tDECISIONS 388\n"
+            "Morrowind (es)\t158\tpieles de Marsus Tullius\ta\tb\tdraft\tDECISIONS 388\n",
+            encoding="utf-8")
+        self.write_alignment([])
+        self.report.write_text("type\tid\tfield\tcategory\tmatch\tsnippet\n"
+                               "DialogueInfo\t158F\ttext\tplayer-sex\tvoc:amigo\t\n",
+                               encoding="utf-8")
+        source = self.source / "Morrowind (es)"
+        result, output = self.run_batch("extract", self.report, self.output, source,
+                                        "--aligned", self.aligned, "--lexicon", self.lexicon,
+                                        "--skip", self.skip, "--pairs", self.pairs,
+                                        "--no-context")
+        self.assertEqual(result, 0, output)
+        self.assertEqual([i["meta"]["topic"] for i in json.loads(self.output.read_text())],
+                         ["pieles de Marsus Tullius"])
+        self.assertIn("1 player-sex items skipped", output)
+        # Another pass's row still takes the accepted twin.
+        self.report.write_text("type\tid\tfield\tcategory\tmatch\tsnippet\n"
+                               "DialogueInfo\t158F@Marsus Tullius\ttext\tprose\t\t\n",
+                               encoding="utf-8")
+        result, output = self.run_batch("extract", self.report, self.output, source,
+                                        "--aligned", self.aligned, "--lexicon", self.lexicon,
+                                        "--skip", self.skip, "--pairs", self.pairs,
+                                        "--no-context")
+        self.assertEqual(result, 0, output)
+        self.assertEqual([i["meta"]["topic"] for i in json.loads(self.output.read_text())],
+                         ["Marsus Tullius"])
 
     def test_extraction_turns_a_stray_category_into_unprotect(self) -> None:
         """A "stray:<topic_es>" row names the link the rewrite is to remove."""
@@ -303,7 +379,7 @@ class ContextBundleTests(unittest.TestCase):
     def extract(self, *options: str) -> tuple[int, str]:
         return self.run_batch("extract", self.report, self.output, self.source,
                               "--aligned", self.aligned, "--lexicon", self.lexicon,
-                              "--skip", self.skip, *options)
+                              "--skip", self.skip, "--pairs", self.pairs, *options)
 
     def test_a_dialogue_item_carries_what_ctx_shows_and_its_journals_beside_it(self) -> None:
         self.quest()

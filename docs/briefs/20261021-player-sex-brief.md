@@ -330,12 +330,12 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.draft.tsv`.
    Before the split, trim the draft: turn a marker into plain words where the
    line has no `link` row for its topic, and revert a swap that is not the
-   player ("mi buen amigo Caius"). After it, `split` may have moved the
-   prev_id of an accepted pair's male line onto a new twin; the gate then says
-   "the male line changed alone" though only its place moved. Sync those
-   pairs (`sync --ids-file` with their ids) after checking that each diff is
-   the prev_id alone. If esm-reverts reports `.prev_id(order)` drift, undo
-   that pair with `unsplit` and hold the line out.
+   player ("mi buen amigo Caius"). `split` records the new hash of an
+   accepted pair whose male line it moves after a new twin, and refuses a
+   male line whose follower the file holds before it ("sits before it in
+   the file"); hold such a line out. If esm-reverts still reports
+   `.prev_id(order)` drift, undo that pair with `unsplit`, hold the line
+   out, and report the tool gap.
 4. Seed `layers/core/tables/phrase-forms.tsv` with a row for each
    `unmapped` form `python3 -m tools.links.phrase_forms check` lists: the
    forms the draft wrote. A dry-run refuses every twin item of a line
@@ -350,17 +350,18 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    every group of lines with the same English in one chunk. Write each
    chunk's rows of the report to its own report file and extract it to
    `tmp/batches/ps-<run>.NNN.json`, so each chunk gets its own journals file.
-   A report row names a bare id, so `batch-extract` takes every topic of a
-   reused INFO id: drop an item from a pair an earlier run accepted (its
-   `meta.topic` is not the run's).
+   The scan's report names the topic of a reused INFO id (`<id>F@<topic>`),
+   and `batch-extract` skips the twin of a pair already accepted and prints
+   how many it skipped.
 6. Write `tmp/runs/ps-<run>.args.json` by hand: `chunks` (the chunk
    paths), `brief` (this file), `what` ("female twins of dialogue lines"),
    `writer` "opus" (a judgment pass, DECISIONS 51), `layer` "core", and a
    `run` block with `name` and `units` (the topics). Launch
    translate-batches with it.
 7. `just run finish tmp/runs/ps-<run>.args.json`, without `--apply`: it
-   collects the disputes, dry-runs each verified file, and writes the ids
-   of the items whose note starts "unsplit:" to
+   collects the disputes, dry-runs each verified file, checks the spelling
+   of the text and Choice items (it exits 1 when that check cannot run),
+   and writes the ids of the items whose note starts "unsplit:" to
    `tmp/runs/ps-<run>.unsplit.txt`. Decide the disputes and patch the
    verified files.
 8. Apply each verified file with `just batch-apply <verified> --layer core`.

@@ -265,6 +265,22 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(spelled[0]['meta'], dict(scope='core', topic='Tema'))
         self.assertEqual(spelled[0]['es_new'], 'nuevo')
 
+    def test_a_spell_batch_that_cannot_run_fails_finish_loudly(self) -> None:
+        # Regression (STATUS A358): spell-batch refused the run's Choice script
+        # items with exit 2, and `finish` printed one line and exited 0.
+        self.ready()
+        for proc in (rl.Proc(2, '', 'spell-batch: batch target must be ...\n'),
+                     rl.Proc(0, 'not json', '')):
+            with self.subTest(code=proc.code):
+                self.runner.spell = proc
+                code, _, err = self.finish()
+                self.assertEqual(code, 1)
+                self.assertIn("the run's spelling is unchecked", err)
+                code, _, err = self.finish('--apply', '--no-checks')
+                self.assertEqual(code, 1)
+                self.assertIn('nothing applied; spell-batch must run', err)
+                self.assertEqual(self.runner.applied(), [])
+
 
 if __name__ == '__main__':
     unittest.main()
