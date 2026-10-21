@@ -128,6 +128,21 @@ class DropTest(unittest.TestCase):
             self.assertTrue((fixture.audio / "n/m/Hlo_1.mp3").exists())
             self.assertIn("n/m/Hlo_1.mp3", fixture.store.provenance())
 
+    def test_a_twin_on_the_male_clip_is_not_a_drop_target(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), pair())
+            with self.assertRaises(ValueError):
+                clips.resolve("1F", fixture.lines())
+
+    def test_drop_leaves_no_empty_folder(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), pair())
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera de aquí!")
+            (fixture.audio / "a").mkdir()
+            lines = fixture.lines()
+            clips.drop("n/m/Hlo_1.mp3", lines, fixture.audio, fixture.store)
+            self.assertEqual(sorted(p.name for p in fixture.audio.iterdir()), ["a"])
+
     def test_an_unknown_line_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             fixture = Fixture(Path(temporary), pair())
@@ -146,6 +161,16 @@ class GateTest(unittest.TestCase):
         found = self.found(pair(), {"n/m/Hlo_1.mp3": {"text": "¡Fuera de aquí!"}})
         self.assertIn("python3 -m tools.voice.clips drop --layer core 1",
                       found[0].line("core"))
+
+    def test_a_twin_on_the_male_clip_is_told_to_get_its_own(self) -> None:
+        # Intent: deleting the male clip would take a right clip from the male
+        # line; the twin's fix is its own clip (DECISIONS 399(3)).
+        found = self.found(pair(), {"n/m/Hlo_1.mp3": {"text": "¡Fuera, forastero!"}})
+        self.assertEqual([m.id for m in found], ["1F"])
+        shown = found[0].line("core")
+        self.assertNotIn("clips drop", shown)
+        self.assertIn("just voice-ui", shown)
+        self.assertIn("n/m/Hlo_1F.mp3", shown)
 
     def test_a_twin_on_its_own_path_is_held_to_its_own_clip(self) -> None:
         provenance = {"n/m/Hlo_1.mp3": {"text": "¡Fuera, forastero!"},

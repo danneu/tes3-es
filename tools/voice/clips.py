@@ -151,9 +151,14 @@ def resolve(target: str, lines: list[Line]) -> str:
     the DialogueInfo with that id. Raises ValueError when no line has it."""
     if "/" in target or "\\" in target or target.lower().endswith((".mp3", ".wav")):
         return clip_key(target)
-    found = {clip_key(line.sound) for line in lines if line.id.lower() == target.lower()}
-    if not found:
+    named = [line for line in lines if line.id.lower() == target.lower()]
+    if not named:
         raise ValueError(f"no voiced DialogueInfo {target}")
+    if any(line.male is not None and align.twin_sound(line.rec, line.male) == "male"
+           for line in named):
+        raise ValueError(f"{target} is a female twin playing its male line's clip; voice "
+                         "it in `just voice-ui`, or drop by the male id or the clip key")
+    found = {clip_key(line.sound) for line in named}
     if len({fold(key) for key in found}) > 1:
         raise ValueError(f"{target} names lines on {len(found)} clips: " + ", ".join(sorted(found)))
     return sorted(found)[0]
@@ -179,6 +184,11 @@ def drop(key: str, lines: list[Line], audio_root: Path, clips: store.Store,
         return Dropped(name or key, file, name is not None, kept, own, others)
     if file is not None:
         file.unlink()
+        for parent in file.parents:
+            if parent == audio_root or not parent.is_relative_to(audio_root) \
+                    or any(parent.iterdir()):
+                break
+            parent.rmdir()
     removed = False
     if name is not None:
         if store.is_candidate_id(candidate):

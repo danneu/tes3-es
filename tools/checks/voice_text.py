@@ -46,13 +46,21 @@ VOICED = re.compile(r'"sound_path"\s*:\s*"[^"]')
 @dataclass(frozen=True)
 class Mismatch:
     """One voiced line whose text is not its clip's; `recorded` None for a
-    twin on its own path with no clip there."""
+    twin on its own path with no clip there. `own` is the twin path of a
+    female twin that plays its male line's clip: deleting that clip would
+    take a right clip from the male line, so the fix is the twin's own."""
     id: str
     clip: str
     text: str
     recorded: str | None
+    own: str = ""
 
     def line(self, layer: str) -> str:
+        if self.own:
+            return (f"voice-text: {self.id} {self.clip}\n  text  {self.text}\n"
+                    f"  clip  {self.recorded}\n  fix: a female twin plays its male line's "
+                    f"clip; voice it in `just voice-ui`, where promoting its clip moves it "
+                    f"to {self.own} (DECISIONS 399(3))")
         if self.recorded is None:
             return (f"voice-text: {self.id} {self.clip}\n  a female twin on its own path with "
                     f"no clip there plays nothing\n  fix: promote its clip in `just voice-ui`, "
@@ -86,8 +94,10 @@ def mismatches(dirs: list[Path], recorded: dict[str, tuple[str, str]]) -> list[M
                 found = recorded.get(key.lower())
                 text = str(rec.get("text") or "")
                 iid = str(rec.get("id") or "")
-                if (before is not None and align.player_sex_copy_of(rec, before) is not None
-                        and align.twin_sound(rec, before) == "own" and found is None):
+                where = ""
+                if before is not None and align.player_sex_copy_of(rec, before) is not None:
+                    where = align.twin_sound(rec, before)
+                if where == "own" and found is None:
                     out.append(Mismatch(iid, key, text, None))
                     continue
                 if found is None:
@@ -95,7 +105,8 @@ def mismatches(dirs: list[Path], recorded: dict[str, tuple[str, str]]) -> list[M
                 if (normalize_voice_text(text) != normalize_voice_text(found[0])
                         and (iid.lower(), key.lower()) not in seen):
                     seen.add((iid.lower(), key.lower()))
-                    out.append(Mismatch(iid, key, text, found[0]))
+                    own = clip_key(align.twin_sound_path(sound)) if where == "male" else ""
+                    out.append(Mismatch(iid, key, text, found[0], own))
     return out
 
 

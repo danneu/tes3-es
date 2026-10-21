@@ -90,7 +90,7 @@ from typing import Any
 
 from tools.layout import tree
 from tools.checks import player_sex
-from tools.tree import align
+from tools.tree import align, markers
 from tools.voice.voice_stale import clip_key
 
 Record = dict[str, Any]
@@ -457,12 +457,22 @@ def lost_links(links: list[str], hits: list[str], drafted: set[str]) -> list[str
 
 
 def drafted_words(layer: str) -> set[str]:
-    """The masculine words in -o/-os of the player-sex-words table."""
+    """The masculine words in -o/-os the player-sex-words table changes."""
     layout = tree()
     paths = [layout.place(item.id, 'player-sex-words') for item in layout.ancestry(layer)
              if layout.has(item.id, 'player-sex-words')]
-    return {w.lower() for swap in player_sex.read_words(paths)
-            for w in GENDERED.findall(swap.masculine)}
+    return changed_words(player_sex.read_words(paths))
+
+
+def changed_words(swaps: list[player_sex.Swap]) -> set[str]:
+    """The words in -o/-os of each row's masculine that its feminine does not
+    keep: "campeón de los cacharros" changes no -o word, so "los" and
+    "cacharros", which stay, lose no link."""
+    out: set[str] = set()
+    for swap in swaps:
+        kept = {w.lower() for w in GENDERED.findall(markers.shown(swap.feminine))}
+        out |= {w.lower() for w in GENDERED.findall(swap.masculine)} - kept
+    return out
 
 
 def clean(text: str) -> str:

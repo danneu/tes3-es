@@ -100,6 +100,16 @@ class LostLinksTest(unittest.TestCase):
     def test_a_masculine_prefix_of_the_feminine_still_links(self) -> None:
         self.assertEqual(scan.lost_links(["sanador"], ["voc:sanador"], set()), [])
 
+    def test_only_the_words_a_row_changes_are_drafted(self) -> None:
+        # Intent: the row "campeón de los cacharros" keeps "los" and
+        # "cacharros", so a topic holding "los" loses no link by it.
+        from tools.checks import player_sex
+        import re
+        swaps = [player_sex.Swap(m, f, re.compile(m)) for m, f in (
+            ("campeón de los cacharros", "campeona de los cacharros"),
+            ("hijo mío", "hija mía"), ("forastero", "@forastera#"))]
+        self.assertEqual(scan.changed_words(swaps), {"hijo", "mío", "forastero"})
+
     def test_a_drafted_word_catches_an_address_the_hits_miss(self) -> None:
         # "Bienvenido, amigo del clan": the hit is "Bienvenido" alone.
         self.assertEqual(scan.lost_links(["amigo del clan"], ["voc:Bienvenido"], {"amigo"}),
