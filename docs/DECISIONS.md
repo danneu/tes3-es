@@ -6136,3 +6136,50 @@ texts are written around.
 Kept: the English stutter "E-e--e-excuse me" ("D-d--d-disculpa"), developer
 separator lines, and the rules list of bk_bm_aevar; `layers/core/keep/typography-keep.tsv`
 lists each. The `typography` gate fails on any other "--" (TOOLING 376).
+
+## 377. Names may run to 38 characters (2026-10-20, amends 25, 157 and 225)
+
+Context: DECISIONS 25 and 225 cap an item name at 31 characters, and
+DECISIONS 157 sets the 31-character rungs for book names. The cap came from
+the original engine and the Construction Set, which cut the English's own
+names ("Belt of Sanguine Impaling Thrus"). The release targets OpenMW only.
+OpenMW 0.51 reads every name field at the length its subrecord has
+(`components/esm3/esmreader.cpp#ESMReader::getHString`, used for FNAM by the
+record loaders; references/openmw commit
+f4bec41444214a7903bebd178389ca22ca13f646). tes3conv writes a name of any
+length, except a faction rank name, a fixed 32-byte field: over 31 it fails
+with "Invalid string length". About 300 names carry an abbreviation for the
+old cap ("Hab.", "Perg.", "Guant.", "H.", "F."), and more drop a preposition,
+"Poción de" or "Cinturón".
+
+In OpenMW a long name widens the tooltip and the HUD and wraps in messages.
+It is clipped, with no ellipsis, in the magic menu list (a window the player
+can resize), the quick-key magic selection and the repair and recharge
+dialogs (both a fixed 330 px wide), and the spell merchant list (425 px)
+(`apps/openmw/mwgui/spellview.cpp#SpellView::layoutWidgets`,
+`files/data/mygui/openmw_magicselection_dialog.layout`,
+`files/data/mygui/openmw_repair.layout`). Containers, barter and the
+inventory show icons, so a name appears there only in the tooltip.
+
+Decision (owner 2026-10-20): (1) A display name may run to 38 characters,
+the estimated width of the fixed 330 px dialogs. Every rule of DECISIONS 25,
+157 and 225 that names 31 now reads 38: the full form is used where it
+fits, and only a longer name is shortened, by the same rungs and in the
+same order (a dropped preposition, "Guant.", "vol."/"cap.", "Perg.", the
+potion family steps). (2) An abbreviation or dropped word made only for the
+old cap is undone where the full name fits in 38. A family still takes its
+longest member's shape. (3) Faction rank names stay at 31: the file format
+fixes them at 32 bytes. (4) Armor side labels keep "izq."/"der." (DECISIONS
+310); that is a style rule, not a width one. (5) Never "d" for "de", never a
+word cut mid-way, never a one-letter abbreviation ("H.", "F.").
+
+Rejected: (1) No cap. The fixed dialogs clip a long name with no ellipsis.
+(2) Keeping 31. The cap no longer serves an engine the release supports,
+and it leaves hundreds of names abbreviated. (3) An in-game test before the
+change, with a throwaway plugin. The owner chose to lift now and check in
+game after; a clipped name found then is shortened by the rungs.
+
+Consequences: the name lint's limit, the type check's fallbacks and the
+`_note` lines that say a name must not be expanded follow the new number.
+A book title line that repeats its name in full (DECISIONS 161) now often
+matches the name exactly.
