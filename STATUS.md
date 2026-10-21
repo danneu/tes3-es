@@ -342,8 +342,12 @@ None open.
 
 - **Player-sex split** (DECISIONS 388; orchestrator). Tooling done
   (TOOLING 389; A324-A327). Brief done (A328). The workflow pilot `ps-p1`
-  is applied (A338, A339: 189 pairs). The rest, topic by topic, waits for
-  the owner's review of the pilot.
+  is applied (A338, A339: 189 pairs), and the tools learned from it
+  (A340: rank names, `SameSex`, `unsplit`). The rest, topic by topic,
+  waits for the owner's review of the pilot. Two lines a `SameSex` filter
+  gives to a female player only say "huérfano" and "amigo" and are fixed
+  in place, not split: 19821293371703031681 and 23507190521698815597
+  (`player_sex_scan` lists them).
 - **The PfP pilot layer plan** (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;

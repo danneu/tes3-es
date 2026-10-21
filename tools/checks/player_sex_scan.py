@@ -137,7 +137,7 @@ FIXED_NOUNS: frozenset[str] = frozenset({
     'templo', 'acuerdo', 'trato', 'pago', 'fuego', 'año', 'años', 'miembro', 'miembros',
     'peligro', 'fastidio', 'misterio', 'orgullo', 'rostro', 'tipo', 'modelo', 'libro',
     'pergamino', 'río', 'ejemplo', 'estorbo', 'fracaso', 'milagro', 'regalo', 'tesoro',
-    'insulto', 'desastre', 'problema', 'gusanillo',
+    'insulto', 'desastre', 'gusanillo',
 })
 NEXT_WORD = re.compile(rf"\s+({W}+)")
 COP2_RE = re.compile(
@@ -496,9 +496,8 @@ def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str], l
             labels = choices(str(rec.get('script_text') or ''))
             hits = hits_2p(text, ranks)
             choice_hits = [h + ' [choice]' for h in hits_1p(' | '.join(labels), ranks)]
-            if not hits and not choice_hits:
-                if hits_2p(text) or hits_1p(' | '.join(labels)):
-                    skipped['only a rank name'] += 1
+            if not hits and not choice_hits and not (hits_2p(text)
+                                                     or hits_1p(' | '.join(labels))):
                 continue
             iid = str(rec.get('id') or '')
             if tests_pc_sex(rec):
@@ -507,6 +506,9 @@ def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str], l
             fixed = fixed_player_sex(rec, female_npcs, npcs)
             if fixed == 0:
                 skipped['male player only (SameSex)'] += 1
+                continue
+            if not hits and not choice_hits:
+                skipped['only a rank name'] += 1
                 continue
             if fixed == 1:
                 skipped['female player only (SameSex), fix in place'] += 1
