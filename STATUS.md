@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A316 | DECISIONS 385(5), one place, one name: the topic "mina de huevos Inanius" becomes "Mina de Huevos Inanius", the cell label, by a case-only `rename_topic.py` (topics.tsv and 3 links.tsv rows follow), and its nine lines take the label's capitals. | 10 | 10 | 0 | 0 | this commit |
 | A315 | DECISIONS 385(6): "sacerdotes disidentes" stays lower case beside a lower-case head noun (the 39 lower-case spans need no edit; no mixed-case span exists), and the three proper-noun rows "Sacerdotes Disidentes"/"Sacerdote Disidente" now say they protect only the faction name. "planta subterránea", line by line against the English: every line naming one canton's underworks already has the label's capitals ("la Planta Subterránea del Cuartel Extranjero", "del Cantón de San Olms", and the Foreign Quarter rumor lines); Danar Uvelas's "allá abajo, en la Planta Subterránea" names no canton and goes lower case; the lines that name a place only by "near St. Olms" or "of Vivec" stay generic. | 4 | 4 | 0 | 0 | this commit |
 | A314 | DECISIONS 385(7), capitals for a unique named thing: the two martial schools read "el Arroz Salado y el Caramillo Dorado" in all eight "artes marciales" lines (undoing A307's lower case), and "Tío Crassius", Curio's byname for himself, takes its capital in the six lines that wrote "tío Crassius". | 14 | 14 | 0 | 0 | this commit |
 | A313 | Follow-up to A302, from the same LanguageTool list (`tmp/scans/patterns-data/lt-grammar.txt`, Y_E_O_U): "o" becomes "u" before a word that sounds "o", quotes or not: "exploradores u hostigadores" (Race:Redguard), "la Bal Molagmer, u "Hombres de piedra de fuego"" (2), "Los Betmeri, u "hombres bestia"" (2); and the Shunari button "No, aún no" ("not yet"). The "e Ienas"/"e Iachesis" hits stay: the names may start with a diphthong, a reading no rule settles. | 6 | 6 | 0 | 0 | this commit |
@@ -336,10 +337,6 @@ earlier owner call go to the owner.
 
 Case calls from `tmp/scans/case.md` D that no rule settles (run A308):
 
-- **"mina de huevos Inanius"** (D6): the topic (English "Inanius egg
-  mine") and 9 lines against the cell "Mina de Huevos Inanius".
-  Recommended: case-only rename to the label and the 9 lines (one place,
-  one name), against DECISIONS 185(1)'s English-first-capital reading.
 - **"Plantación Gro-Bagrat"** (D12): the cell against two lines that
   write the orc particle lower case. Recommended: rename the cell to
   "Plantación gro-Bagrat" with `rename_cell.py`, as the Npc writes
@@ -374,6 +371,7 @@ Case calls from `tmp/scans/case.md` D that no rule settles (run A308):
 
 ### Resolved
 
+- 2026-10-21, "Mina de Huevos Inanius" (case scan D6; DECISIONS 385(5), A316): the topic and its nine lines take the cell label by a case-only rename.
 - 2026-10-21, "planta subterránea" (case scan D4; DECISIONS 385(6), A315): the topic stays; a line naming one canton's underworks takes its label, a generic one stays lower case.
 - 2026-10-21, "Tío Crassius" (case scan D8; DECISIONS 385(7), A314): his self-chosen byname keeps its capital in every line.
 - 2026-10-20, keep-list book names under DECISIONS 377 (A284): the five
