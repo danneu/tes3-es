@@ -3330,3 +3330,61 @@ of wall time, down from 51 (machine load 17 to 37 from other jobs).
 `tools/terms/term_store.py`, `tools/terms/typecheck.py` and
 `tools/checks/spell.py` keep their own copies of the old fold; they are
 not on the critical path.
+
+## 402. Deleting a clip is the voice-text fix; a voiced twin gets its own path (2026-10-21)
+
+Context: DECISIONS 399 rules that when a voiced line and its Spanish clip
+disagree, the text wins: the clip and its provenance entry go, and the line
+plays the English until the owner voices it again. It also gives a voiced
+female twin its own clip once the owner makes one. The voice-text gate
+(TOOLING 397) named a keep row as the way out, and deleting a clip by hand
+meant finding the file under the English tree's spelling, its provenance
+key, its candidate and its cached duration. Nothing let a twin carry a
+sound path other than its male line's: the split's shape check
+(`tools/tree/align.py#player_sex_copy_of`) and the pair gate
+(`tools/checks/player_sex.py#structure`) both required the same path.
+
+Decision: `python3 -m tools.voice.clips drop <id | clip>...`
+(`tools/voice/clips.py#drop`) deletes a clip with everything that would
+bring it back: the file (found with its case folded), the provenance entry,
+the candidate it was promoted from and the `es:` duration in the voice UI's
+cache. It prints every other line that played the clip, since they lose it
+too. The voice-text gate prints that command as the fix for each mismatch
+(`tools/checks/voice_text.py#Mismatch.line`), and the keep file's header
+says a row is for a mismatch the owner chooses to hear. The voice UI's
+"remove Spanish" uses the same function. A female twin that plays its male
+line's clip is the exception: deleting that clip would take a right clip
+from the male line, so the gate tells the owner to voice the twin, and
+`drop` refuses the twin's id (`tools/voice/clips.py#resolve`).
+
+A twin's own path is the male path with `F` before the extension
+(`tools/tree/align.py#twin_sound_path`). `align.twin_sound` says whether a
+twin is on its male line's path, its own, or another; a twin on its own
+path is still the twin for every tool that finds twins by place and shape,
+and the pair gate accepts it. The voice catalog
+(`tools/voice/ui/catalog.py#twin_entry`) lists the twins of each voiced
+male file as one entry right after it, in the same group, with
+`english_path` naming the male file for playback, loudness and cloning; a
+cache version makes an older cache rebuild. Promoting a clip for that entry
+records provenance under the twin path and moves the twins onto it
+(`tools/voice/clips.py#move_twins`); deleting it moves them back. The voice
+UI refuses one clip for twins of the same file that say different things
+(`tools/voice/ui/server.py#refuse_split_twins`). The gate holds a twin on
+its own path to its own clip and fails one with no recorded clip there;
+`voice-stale` compares such a twin too, and `voice-progress` does not count
+a twin clip as a file without an English counterpart
+(`tools/voice/voice_progress.py#unmatched_paths`).
+
+Rejected: (1) A justfile recipe as the only entry point: the gate's output
+must name a command that works today; a recipe can wrap the module later.
+(2) One twin path per twin id: the engine plays a file per sound path, and
+twins of lines that share a vanilla file say the same thing or should, so
+one clip per male file serves them, as one male clip serves every line on
+it. (3) Checking the twin clip's file on disk in the gate: a receipt hashes
+the provenance, not the audio; promotion writes both and `drop` deletes
+both.
+
+Consequences: the 7 clips of DECISIONS 399 are gone and their keep rows
+empty. A voiced twin waits in the voice UI next to its male line until the
+owner voices it; twins whose texts differ on one male file must agree
+before they can share a clip.
