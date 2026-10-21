@@ -3293,3 +3293,40 @@ check that comes to read the dumps or the aligned table must leave
 `BESIDE_ALIGN`; the source test catches only a direct use of the layout
 helpers. A unit test that writes the real tmp/ now races a check; the
 open() trace is the way to find one.
+
+## 401. `lint` folds, matches and resolves with less work (2026-10-21)
+
+Context: once the checks ran side by side (TOOLING 400), the
+wall time of `just check core` was `align` plus `lint`, the longest check
+that waits for it: 17.2 CPU seconds. A profile put 9.5 seconds in 1.0
+million whole-word regex searches from `tools/terms/glossary.py#english_matches`,
+5.8 seconds in `glossary.py#fold` (a Python generator over 17.7 million
+characters, each with a `unicodedata.category` call) and 2.5 seconds in
+46,000 `Path.resolve` calls on the three English dump paths the rows cite,
+plus more in `glossary.py#validate_provenance`.
+
+Decision: (1) `glossary.py#fold` decomposes and lowers as before, then
+drops the nonspacing marks with one `str.translate` over a table that
+fills itself one code point at a time (`glossary.py#_NonspacingMarks`). It
+returns the same string for every code point and every row of the
+aligned table. (2) `glossary.py#english_matches` tests the folded form as
+a substring before running its regex: the regex matches that literal at
+word boundaries, so a text without the substring cannot match. (3)
+`glossary.py#load_widths` resolves each distinct cited path once, and
+`glossary.py#analyze` passes `validate_provenance` a resolver that
+remembers each path for the pass (`glossary.py#resolver`).
+
+Rejected: (1) One alternation regex over every form of a scope: it
+changes which overlapping forms are reported unless each match is
+re-checked, more code for less gain. (2) An ASCII fast path in `fold`:
+Spanish text is rarely ASCII, and the translate table already makes
+every string fast. (3) A process-wide `functools.cache` on
+`Path.resolve`: a long-lived caller (the voice UI, the tests' temporary
+trees) could see a stale answer; the resolver lives for one pass.
+
+Consequences: `lint` takes 6.6 CPU seconds, down from 17.2, with the same
+JSON report and summary lines. `just check core` takes about 31 seconds
+of wall time, down from 51 (machine load 17 to 37 from other jobs).
+`tools/terms/term_store.py`, `tools/terms/typecheck.py` and
+`tools/checks/spell.py` keep their own copies of the old fold; they are
+not on the critical path.
