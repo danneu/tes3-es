@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""The phrase-forms table: the shown form of an explicit link and its topic.
+
+Usage:
+    python3 -m tools.links.phrase_forms check [--layer <id>]
+    python3 -m tools.links.phrase_forms build [--layer <id>] [--out <dir>]
+
+A female twin whose feminine word loses a topic id says `@forastera#`
+(DECISIONS 388(2)), and OpenMW maps the shown form to its topic through a
+`<plugin>.top` file beside the plugin (`Translation::Storage`, references/
+openmw f4bec414, components/translation/translation.cpp). The layer's
+`phrase-forms` table (tools/layout.py) is the tracked source of that file:
+columns phrase, topic, note. The phrase is matched exactly and
+case-sensitively, so "Forastera" at the start of a sentence needs its own
+row; it is unique in the table. The table is inherited down the ancestry,
+parents first, and a phrase a parent already maps cannot be mapped again.
+
+`build` writes the whole table to `<plugin>.top` for every plugin of the
+layer, in the layer's out folder: Windows-1252, `phrase<TAB>topic`, CRLF,
+as the in-game smoke test of 2026-10-20 proved
+(docs/evidence/243/20261016-smoke/). The engine reads every content file's
+`.top` into one map (`loadTranslationData` per content file, `emplace`, so
+the first file wins), so a per-plugin split of the rows would add nothing
+but a way to disagree; each plugin carries every row and works alone. With
+no row, `build` writes no file and removes the layer's old ones.
+
+`check` is the gate. It reports, one line each:
+  misplaced   an `@...#` marker outside the text of a Topic, Greeting or
+              Persuasion line: in a Voice or Journal line, a result
+              script, a Script, a book or any other record. Only the
+              dialogue window parses hypertext; a subtitle or a book would
+              show the marks;
+  not-twin    a marker in a line that is not a female twin (`<id>F`,
+              DECISIONS 388(2): only those lines carry markers);
+  unmapped    a marker whose shown form has no row;
+  dead        a row whose topic is no live Spanish Topic id;
+  bad-row     a row the engine cannot read as written: a form or topic with
+              a tab, "@" or "#", or a character Windows-1252 cannot encode;
+and its unused rows as stale. Summary:
+    phrase-forms: N problems, M stale (K kept)
+Exit 1 on any problem or stale row.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from tools.layout import LayoutError, tree
+from tools.tree import align, markers
+from tools.tree.literals import script_literals
+
+COLUMNS: tuple[str, ...] = ("phrase", "topic", "note")
+ENCODING = "cp1252"
+FORBIDDEN = ("\t", "@", "#", "\r", "\n")
+# The female twin's id suffix (tools/checks/player_sex.py#TWIN_SUFFIX).
+TWIN_SUFFIX = "F"
+
+Record = dict[str, Any]
+
+
+@dataclass(frozen=True)
+class Row:
+    """One phrase form: the shown text, the topic id it opens, why."""
+    phrase: str
+    topic: str
+    note: str
+    path: str
+    line: int
+
+    def where(self) -> str:
+        return f"{os.path.basename(self.path)}:{self.line}"
+
+
+def read(path: str) -> list[Row]:
+    """The rows of one table, in file order; a missing file has none.
+
+    Its own reader, not keeps.read: the phrase is case-sensitive, and
+    keeps.read folds case to find duplicates.
+    """
+    rows: list[Row] = []
+    if not os.path.exists(path):
+        return rows
+    header = False
+    seen: dict[str, int] = {}
+    with open(path, encoding="utf-8") as stream:
+        for number, raw in enumerate(stream, 1):
+            body = raw.rstrip("\n")
+            if not body.strip():
+                continue
+            if body.lstrip().startswith("#"):
+                named = tuple(p.strip() for p in body.lstrip().lstrip("#").split("\t"))
+                header = header or named == COLUMNS
+                continue
+            parts = [p.strip() for p in body.split("\t")]
+            if len(parts) != len(COLUMNS) or not all(parts):
+                raise ValueError(f"{path}:{number}: need " + "<TAB>".join(COLUMNS)
+                                 + ", every field filled")
+            phrase, topic, note = parts
+            if phrase in seen:
+                raise ValueError(f"{path}:{number}: duplicate phrase {phrase!r}, "
+                                 f"already at line {seen[phrase]}")
+            seen[phrase] = number
+            rows.append(Row(phrase, topic, note, path, number))
+    if not header:
+        raise ValueError(f"{path}: no `# " + "<TAB>".join(COLUMNS) + "` header line")
+    return rows
+
+
+def layer_rows(layer: str | None = None) -> list[Row]:
+    """The table along the ancestry, parents first; a phrase twice is an error."""
+    rows: list[Row] = []
+    seen: dict[str, Row] = {}
+    layout = tree()
+    for item in layout.ancestry(layer):
+        if not layout.has(item.id, "phrase-forms"):
+            continue
+        for row in read(str(layout.place(item.id, "phrase-forms"))):
+            if row.phrase in seen:
+                raise ValueError(f"{row.where()}: phrase {row.phrase!r} already "
+                                 f"mapped at {seen[row.phrase].where()}")
+            seen[row.phrase] = row
+            rows.append(row)
+    return rows
+
+
+def forms(layer: str | None = None) -> dict[str, str]:
+    """shown form -> topic id, the map `protect.hyperlinks` resolves through."""
+    return {row.phrase: row.topic for row in layer_rows(layer)}
+
+
+def forms_for_dirs(src_dirs: Iterable[str]) -> dict[str, str]:
+    """The phrase forms of the layer that declares `src_dirs`; none for
+    directories no layer declares (a test's fixture plugins)."""
+    for directory in src_dirs:
+        try:
+            return forms(tree().plugin_layer(directory))
+        except LayoutError:
+            return {}
+    return {}
+
+
+def renamed(path: str, old: str, new: str, dry_run: bool = False) -> int:
+    """Rename the topic `old` to `new` in the table's rows (rename_topic.py
+    keeps the table in step); how many rows changed. Comments stay as written."""
+    if not os.path.exists(path):
+        return 0
+    lines = Path(path).read_text(encoding="utf-8").split("\n")
+    changed = 0
+    for n, body in enumerate(lines):
+        if not body.strip() or body.lstrip().startswith("#"):
+            continue
+        parts = body.split("\t")
+        if len(parts) == len(COLUMNS) and parts[1].strip().lower() == old.lower():
+            parts[1] = new
+            lines[n] = "\t".join(parts)
+            changed += 1
+    if changed and not dry_run:
+        Path(path).write_text("\n".join(lines), encoding="utf-8")
+    return changed
+
+
+def top_bytes(rows: Iterable[tuple[str, str]]) -> bytes:
+    """The `.top` file the engine reads: one `phrase<TAB>topic` per line,
+    CRLF, in Windows-1252 (`Storage::loadDataFromStream` strips the CR and
+    decodes through the game's encoder)."""
+    return "".join(f"{phrase}\t{topic}\r\n" for phrase, topic in rows).encode(ENCODING)
+
+
+def build(layer: str | None, out: Path) -> list[Path]:
+    """Write `<plugin>.top` for each plugin of the layer; the paths written."""
+    rows = [(row.phrase, row.topic) for row in layer_rows(layer)]
+    data = top_bytes(rows)
+    written: list[Path] = []
+    out.mkdir(parents=True, exist_ok=True)
+    for plugin in tree().layer(layer).plugins:
+        path = out / f"{plugin.directory}.top"
+        if rows:
+            path.write_bytes(data)
+            written.append(path)
+        elif path.exists():
+            path.unlink()
+    return written
+
+
+# --- the gate -----------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Problem:
+    kind: str
+    where: str
+    detail: str
+
+    def line(self) -> str:
+        return f"phrase-forms: {self.kind} {self.where} -- {self.detail}"
+
+
+def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, str, bool]]:
+    """(where, text, info id, parsed) for every text of the records that
+    holds a marker. `parsed` is whether the engine parses it as hypertext:
+    only a Topic, Greeting or Persuasion line's text is."""
+    for rec in records:
+        rtype = str(rec.get("type") or "")
+        if rtype == "Script":
+            for literal in script_literals(str(rec.get("text") or "")):
+                if markers.has_marker(literal):
+                    yield f"Script {rec.get('id')}", literal, "", False
+            continue
+        for field, text in align.texts(rec):
+            if markers.has_marker(text):
+                kind = str((rec.get("data") or {}).get("dialogue_type") or "")
+                parsed = rtype == "DialogueInfo" and kind in markers.MARKED_KINDS
+                where = f"{rtype} {rec.get('id')}" + ("" if field == "text" else f" {field}")
+                yield where, text, str(rec.get("id") or "") if parsed else "", parsed
+        if rtype == "DialogueInfo":
+            for literal in script_literals(str(rec.get("script_text") or "")):
+                if markers.has_marker(literal):
+                    yield f"DialogueInfo {rec.get('id')} script_text", literal, "", False
+
+
+def check(rows: list[Row], records: Iterable[Record], live: set[str]
+          ) -> tuple[list[Problem], list[Row]]:
+    """(problems, unused rows) for the table against the records.
+
+    `live` holds the lowercased live Spanish Topic ids.
+    """
+    problems: list[Problem] = []
+    by_phrase = {row.phrase: row for row in rows}
+    used: set[str] = set()
+    for row in rows:
+        for name, value in (("phrase", row.phrase), ("topic", row.topic)):
+            bad = [c for c in FORBIDDEN if c in value]
+            try:
+                value.encode(ENCODING)
+            except UnicodeEncodeError:
+                bad.append("a character outside Windows-1252")
+            if bad:
+                problems.append(Problem("bad-row", row.where(),
+                                        f"{name} {value!r} holds {', '.join(map(repr, bad))}"))
+        if row.topic.lower() not in live:
+            problems.append(Problem("dead", row.where(),
+                                    f"{row.phrase} -> {row.topic}: no live Spanish topic"))
+    for where, text, iid, parsed in marked_texts(records):
+        for _beg, _end, form in markers.explicit(text):
+            if not parsed:
+                problems.append(Problem("misplaced", where,
+                                        f"@{form}# where the engine shows the marks"))
+                continue
+            if not iid.endswith(TWIN_SUFFIX):
+                problems.append(Problem("not-twin", where,
+                                        f"@{form}# outside a female twin (DECISIONS 388(2))"))
+            if form in by_phrase:
+                used.add(form)
+            else:
+                problems.append(Problem("unmapped", where, f"@{form}# has no phrase-forms row"))
+    return problems, [row for row in rows if row.phrase not in used]
+
+
+def plugin_records(layer: str | None) -> Iterator[Record]:
+    """Every record of the layer's ancestry's Spanish plugins."""
+    layout = tree()
+    dirs = [str(d) for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
+    return align.load_src_dirs(dirs)
+
+
+def live_topics(layer: str | None) -> set[str]:
+    from tools.links import topic_graph  # topic_graph reads this module's table
+    layout = tree()
+    dirs = [str(d) for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
+    side, _lines, _topics, _dead = topic_graph.scan_spanish(dirs, structural=False)
+    return set(side.names)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("command", choices=("check", "build"))
+    parser.add_argument("--layer", default="", help="the layer (default: the root layer)")
+    parser.add_argument("--out", type=Path, help="build: the folder (default: the layer's out)")
+    args = parser.parse_args(argv)
+    layer = tree().layer(args.layer).id
+    if args.command == "build":
+        written = build(layer, args.out or tree().out(layer))
+        print(f"phrase-forms: {len(written)} .top files written")
+        return 0
+    rows = layer_rows(layer)
+    problems, stale = check(rows, plugin_records(layer), live_topics(layer))
+    for problem in problems:
+        print(problem.line())
+    for row in stale:
+        print(f"phrase-forms: stale {row.where()} {row.phrase} -> {row.topic} {row.note}")
+    kept = len(rows) - len(stale)
+    print(f"phrase-forms: {len(problems)} problems, {len(stale)} stale ({kept} kept)")
+    return 0 if not problems and not stale else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

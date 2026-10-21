@@ -96,6 +96,10 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # right filters, and neither half changed since the pair was
         # accepted (tools/checks/player_sex.py, DECISIONS 388).
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
+        # Every `@form#` explicit link sits in a female twin's spoken line and
+        # has a phrase-forms row naming a live topic; no row goes unused
+        # (tools/links/phrase_forms.py, DECISIONS 388(2)).
+        'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
         # Every DECISIONS and TOOLING entry is cited in the digest, and every
         # cite names a real entry (tools/checks/digest_check.py).
         'digest': ['just', '_digest', '--json'],
@@ -223,7 +227,9 @@ def affects_structure(check: str, paths: list[str], read_blob: BlobReader,
             return True
         # Any dialogue text can gain or lose a link, and a script's AddTopic
         # teaches a topic, so the manifest checks run on every such change.
-        if check in LINKMAP_CHECKS and (part == 'links' or DIALOGUE_PATH.match(inside)
+        # The phrase forms say which topic an explicit link opens.
+        if check in LINKMAP_CHECKS and (part in ('links', 'phrase-forms')
+                                        or DIALOGUE_PATH.match(inside)
                                         or SCRIPT_PATH.match(inside)):
             return True
         # Every non-text value is compared with the masters (TOOLING 212 as
@@ -375,7 +381,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('cell-refs summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
-    if name in ('cell-parity', 'typography'):
+    if name in ('cell-parity', 'typography', 'phrase-forms'):
         found = re.search(rf'^{name}: (\d+) problems, (\d+) stale \(\d+ kept\)$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:

@@ -1,0 +1,108 @@
+"""The phrase-forms table: its .top file, and its gate going red on each defect."""
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+from fixture_layers import Declared, build, write
+
+from tools import layout
+from tools.links import phrase_forms as pf
+from tools.tree import markers
+
+Record = dict[str, Any]
+SMOKE = Path(__file__).resolve().parent.parent / "docs/evidence/243/20261016-smoke/data"
+
+
+def row(phrase: str, topic: str) -> pf.Row:
+    return pf.Row(phrase, topic, "n", "phrase-forms.tsv", 1)
+
+
+def line(iid: str, text: str, kind: str = "Greeting", script: str = "") -> Record:
+    return {"type": "DialogueInfo", "id": iid, "text": text, "script_text": script,
+            "data": {"dialogue_type": kind}}
+
+
+class TopFileTest(unittest.TestCase):
+    def test_the_bytes_match_the_file_the_smoke_test_proved_in_game(self) -> None:
+        data = pf.top_bytes([("forastera", "forastero"),
+                             ("pequeña sugerencia", "pequeño consejo")])
+        self.assertEqual(data, (SMOKE / "Espanol - Morrowind.top").read_bytes())
+
+    def test_build_writes_one_top_per_plugin_and_removes_them_when_empty(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            tree = build(root, Declared("core", masters=["Morrowind", "Tribunal"],
+                                        plugins=[("Morrowind (es)", "Morrowind"),
+                                                 ("Tribunal (es)", "Tribunal")]))
+            table = write(tree.place("core", "phrase-forms"),
+                          "# phrase\ttopic\tnote\nforastera\tforastero\tn\n")
+            out = root / "out"
+            with layout.override(tree):
+                written = pf.build("core", out)
+                self.assertEqual(sorted(p.name for p in written),
+                                 ["Morrowind (es).top", "Tribunal (es).top"])
+                self.assertEqual((out / "Tribunal (es).top").read_bytes(), b"forastera\tforastero\r\n")
+                table.write_text("# phrase\ttopic\tnote\n", encoding="utf-8")
+                self.assertEqual(pf.build("core", out), [])
+                self.assertEqual(list(out.glob("*.top")), [])
+
+
+class ReadTest(unittest.TestCase):
+    def read(self, body: str) -> list[pf.Row]:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
+            f.write("# phrase\ttopic\tnote\n" + body)
+        self.addCleanup(Path(f.name).unlink)
+        return pf.read(f.name)
+
+    def test_case_tells_phrases_apart_and_a_repeat_is_an_error(self) -> None:
+        rows = self.read("forastera\tforastero\tn\nForastera\tforastero\tn\n")
+        self.assertEqual([r.phrase for r in rows], ["forastera", "Forastera"])
+        with self.assertRaises(ValueError):
+            self.read("forastera\tforastero\tn\nforastera\tforastero\tn\n")
+
+
+class GateTest(unittest.TestCase):
+    LIVE = {"forastero", "mi amigo"}
+
+    def problems(self, rows: list[pf.Row], records: list[Record]) -> list[str]:
+        found, stale = pf.check(rows, records, self.LIVE)
+        return [p.kind for p in found] + ["stale"] * len(stale)
+
+    def test_a_mapped_marker_in_a_female_twin_passes(self) -> None:
+        self.assertEqual(self.problems([row("forastera", "forastero")],
+                                       [line("10F", "Bienvenida, @forastera#.")]), [])
+
+    def test_each_planted_defect_fails(self) -> None:
+        good = row("forastera", "forastero")
+        cases: dict[str, tuple[list[pf.Row], list[Record], list[str]]] = {
+            "voice line": ([good], [line("10F", "¡@forastera#!", "Voice")], ["misplaced", "stale"]),
+            "journal": ([good], [line("10F", "@forastera#", "Journal")], ["misplaced", "stale"]),
+            "book": ([good], [{"type": "Book", "id": "b", "text": "@forastera#"}],
+                     ["misplaced", "stale"]),
+            "result script": ([good], [line("10F", "Hola.", script='Choice "@forastera#" 1')],
+                              ["misplaced", "stale"]),
+            "not a twin": ([good], [line("10", "Bienvenida, @forastera#.")], ["not-twin"]),
+            "no row": ([], [line("10F", "@forastera#")], ["unmapped"]),
+            "dead topic": ([row("forastera", "extranjero")], [line("10F", "@forastera#")], ["dead"]),
+            "unused row": ([good, row("amiga", "mi amigo")], [line("10F", "@forastera#")], ["stale"]),
+            "bad row": ([row("forastera", "forastero"), row("ő", "forastero")],
+                        [line("10F", "@forastera#"), line("11F", "@ő#")], ["bad-row"]),
+        }
+        for name, (rows, records, want) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.problems(rows, records), want)
+
+
+class MarkerTest(unittest.TestCase):
+    def test_markers_parse_as_the_engine_does(self) -> None:
+        text = "Hola, @forastera#. Un # suelto y una @ suelta."
+        self.assertEqual(markers.explicit(text), [(6, 17, "forastera")])
+        self.assertEqual(markers.shown(text), "Hola, forastera. Un # suelto y una @ suelta.")
+        self.assertEqual(list(markers.segments("a@b#c")), [(0, "a"), (4, "c")])
+        self.assertEqual(markers.topic_of("Forastera", {"Forastera": "forastero"}), "forastero")
+        self.assertEqual(markers.topic_of("forastera", {"Forastera": "forastero"}), "forastera")
+
+
+if __name__ == "__main__":
+    unittest.main()

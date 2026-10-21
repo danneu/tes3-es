@@ -1,0 +1,6 @@
+# The shown form of an explicit link `@form#` and the topic it opens
+# (DECISIONS 388(2)), read by tools/links/phrase_forms.py and built into
+# each plugin's .top. The form is matched exactly and case-sensitively:
+# "Forastera" at the start of a sentence needs its own row. Every row must
+# be used by a marker, and every marker needs a row.
+# phrase	topic	note

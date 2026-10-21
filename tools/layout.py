@@ -87,6 +87,9 @@ PARTS: dict[str, Part] = {
     'book-sections': Part('tables/book-sections.tsv'),
     'font-coverage': Part('tables/font-coverage.txt'),
     'font-widths': Part('tables/font-widths.txt'),
+    # The shown form of each explicit `@form#` link and its topic, built into
+    # each plugin's .top (tools/links/phrase_forms.py, DECISIONS 388(2)).
+    'phrase-forms': Part('tables/phrase-forms.tsv', INHERITED),
     # The lines split by player sex and the hashes their halves were
     # accepted with (tools/checks/player_sex.py, DECISIONS 388(1), (5)).
     'player-sex-pairs': Part('tables/player-sex-pairs.tsv'),

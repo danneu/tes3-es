@@ -322,6 +322,13 @@ class ChecksTests(unittest.TestCase):
         failing = "glyphs: x.json Book b U+00AA 'ª'\nglyphs: 1 problems\n"
         self.assertEqual(checks.metrics('glyphs', failing, ''), ({'problems': 1}, False))
 
+    def test_phrase_forms_is_a_gate_in_the_check_set(self) -> None:
+        self.assertEqual(checks.commands_for('core')['phrase-forms'],
+                         ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', 'core'])
+        self.assertEqual(checks.metrics('phrase-forms', 'phrase-forms: 0 problems, 0 stale (2 kept)\n', ''),
+                         ({'problems': 0, 'stale': 0}, True))
+        self.assertFalse(checks.metrics('phrase-forms', 'phrase-forms: 0 problems, 1 stale (2 kept)', '')[1])
+
     def test_player_sex_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['player-sex'],
                          ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', 'core'])
