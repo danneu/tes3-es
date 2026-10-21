@@ -27,10 +27,11 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              three or more hyphens (a separator) is not "--".
   magicka    "Magicka" with a capital where no sentence starts
              (DECISIONS 164).
-  honorific  "Muthsera" with a capital where no sentence starts, and
-             "Serjo" or "Kena" with a capital where no sentence starts and
-             no name follows (DECISIONS 299, 303: lower case as vocatives;
-             "Serjo" before a name keeps the capital).
+  honorific  "Muthsera", "Serjo" or "Kena" with a capital where no
+             sentence starts, alone or before a name, and "Sera" so before
+             a name (DECISIONS 299, 378: titles of address are lower case;
+             a bare "Sera" may be another word). A line start, so a
+             signature, keeps the capital.
 
 The English pairing comes from the layer's aligned table (`just align`) and,
 for script literals, from the English masters' scripts by literal index.
@@ -168,7 +169,7 @@ DASHES = re.compile(r'(?<!-)--(?!-)')
 # end, an opening mark, quote, raya or bracket, a colon, a tag or a break.
 STARTS = re.compile(r'(?:^|[.?!¿¡:"\'(\[—>*]|\\n|\n)\s*$')
 MAGICKA = re.compile(r'\bMagicka\b')
-HONORIFIC = re.compile(r'\bMuthsera\b|\b(?:Serjo|Kena)\b(?! [A-ZÁÉÍÓÚÑ])')
+HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
 def sentence_start(text: str, at: int) -> bool:

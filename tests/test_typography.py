@@ -82,8 +82,20 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('¿Qué pasa, Muthsera?'), ['honorific'])
         self.assertEqual(rules('que el Muthsera Rovone Arvel ha vendido'), ['honorific'])
         self.assertEqual(rules('Sí, Serjo. Disculpe, Kena.'), ['honorific', 'honorific'])
-        self.assertEqual(rules('habla con Serjo Avon Oran, y con Kena Gafrisi.'), [])
         self.assertEqual(rules('Muthsera Velanda firma. ¿Serjo?'), [])
+
+    def test_honorifics_before_a_name(self) -> None:
+        # DECISIONS 378: lower case before a name too, as alone.
+        self.assertEqual(rules('habla con Serjo Avon Oran, y con Kena Gafrisi.'),
+                         ['honorific', 'honorific'])
+        self.assertEqual(rules('Y saluda de mi parte a Sera Synnolian.'), ['honorific'])
+        self.assertEqual(rules('habla con serjo Avon Oran, y con kena Gafrisi.'), [])
+        self.assertEqual(rules('saluda a sera Synnolian. Sera es otra palabra aquí: la Sera.'), [])
+
+    def test_honorifics_at_a_start_or_signature_keep_the_capital(self) -> None:
+        self.assertEqual(rules('Serjo Athyn Sarethi me pidió algo. Sera Synnolian también.'), [])
+        self.assertEqual(rules('—Kena Warfel Tomasin —respondió Yakin.'), [])
+        self.assertEqual(rules('Atentamente,<BR>\r\nSerjo Hlaalu Dram Bero'), [])
 
 
 class LayerTest(unittest.TestCase):
