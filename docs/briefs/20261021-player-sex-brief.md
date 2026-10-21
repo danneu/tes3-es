@@ -86,12 +86,8 @@ with it:
 - "sir" and "brother" to a woman are "señora" and "hermana" (DECISIONS
   243(3), 388(6)), even when the English says "sir";
 - the prophecy titles, where the line calls the player by them: "la
-  Encarnada", "la Elegida" (DECISIONS 388(4)).
-- Pending an owner ruling: "el Nerevarine" for a female player. The pilot
-  (STATUS A329) wrote "podrías ser la Nerevarine", extending 388(4) to the
-  title that does not change form. Until the owner rules, keep "el
-  Nerevarine" in the twin and say "keeps el Nerevarine: pending ruling"
-  in `note`.
+  Encarnada", "la Elegida" (DECISIONS 388(4)), and "la Nerevarine": the
+  word stays and the article agrees (DECISIONS 390(1)).
 
 ## What not to touch
 

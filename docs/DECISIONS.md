@@ -6379,3 +6379,31 @@ TOOLING entry:
 - the placement and id scheme.
 Then the lines are split topic by topic through the translate-batches
 workflow, with a brief that names the markers and the pairs.
+
+## 390. Rulings from the player-sex pilot (2026-10-21, extends 388)
+
+Context: the pilot split of the Urshilaku "habla conmigo" lines (STATUS
+A329) and the brief `docs/briefs/20261021-player-sex-brief.md` raised calls
+388 left open.
+
+Decision: (1) A female player told she may be, or is, the Nerevarine is
+"la Nerevarine": the word stays and the article agrees, as with "la
+Encarnada" (388(4); owner 2026-10-21). (2) A writer may append a
+phrase-forms row during a run, after checking that the row is not already
+there; the gate catches an unused or doubled row. (3) The lines already
+paired by speaker sex (DECISIONS 274) are split too, through the four-way
+chain the tooling supports. (4) A line whose six filter slots are all used
+has no room for PcSex, so it is reworded neutrally under 265, as 388(7)
+says of what cannot be split. (5) A noun whose feminine is disputed or
+changes meaning ("orca") is settled case by case, as a verifier dispute to
+the editor. (6) A faction rank name keeps the rank record's own form in
+both halves, since the record is one for both sexes.
+
+Rejected: (1) "el Nerevarine" as a fixed title: it clashes with
+"Bienvenida" in the same line. (2) A phrase-forms table only the editor
+writes: every form nobody seeded fails the dry run. (3) Neutral rewording
+for the four-way chains: the tooling handles them, and rewording is the
+fallback only where a split is impossible.
+
+Consequences: the brief's "keep el Nerevarine until ruled" note gives way
+to (1). Journals, which cannot be split, keep "el Nerevarine".
