@@ -3141,3 +3141,72 @@ the 4 lines held out of ps-p2 leaves 688666531463814199 at prev_id
 byte for byte. In a scratch copy, the same split gives 0 drift, against 7
 from esm-reverts as it was. The 4 lines can go into a later run; the
 three Hlaalu rows need the dialogue column "unirte a la Casa Hlaalu".
+
+## 396. Draft pairs, identical twins and the gaps of the ps-p3 prep (2026-10-21, extends 389, 392, 394 and 395)
+
+Context: a run of the split commits its draft twins before the writers
+review them (STATUS A341, A344), and many drafts still say what the male
+line says: 256 of the 397 lines ps-p3 split. Nothing told a draft from an
+accepted pair, so nothing stopped `sync` from accepting a twin that was
+never feminized. The ps-p3 prep (STATUS A344) also found six gaps.
+esm-reverts flagged 1882929519273112565F, whose vanilla script writes the
+undefined journal index mv_slavemule 40, though it excused the male line.
+It flagged the item filter of 19449303251641231983 in "Custodia
+sanguínea", an INFO id Bethesda reused in "Artes marciales sanguíneas" and
+"Saber argénteo sanguíneo": the drift was on the male line, not the twin.
+`unsplit` refused an id two rows name and gave no way to choose.
+`sync --dry-run` wrote the table. The workflow's verifier dropped an
+entry's `meta`, which apply needs for a reused id. And the scan's count
+could rise unseen.
+
+Decision: (1) `player-sex-pairs.tsv` gains a `state` column. `split`
+writes `draft`; `sync` writes `accepted`. An accepted twin may not say
+what its male line says, the same shown text and result script
+(`tools/checks/player_sex.py#identical`), unless the row's note starts
+"identical:" and says why; a note that starts so on halves that differ is
+flagged too. `sync` refuses such a pair, and the gate's `identical` kind
+flags an accepted one. A draft is held to every other rule, `changed`
+included. The rows ps-p3's prep added are drafts; every older row is
+accepted. (2) `sync` and `unsplit` take `<id>@<topic>`, which drops the
+rows whose dialogue column names another topic
+(`tools/checks/player_sex.py#select`), and `just run finish` lists an
+"unsplit:" item whose meta names its topic that way
+(`tools/runs/run_loop.py#unsplit_ids`); `sync --dry-run` writes nothing
+(`tools/checks/player_sex.py#run_sync`). (3) esm-reverts excuses a split
+male line's `PcSex` slot when it picks the English partner, so the slot
+cannot tip a tie between two topics that reuse its id, and the female
+twin takes its male line's partner, and with it the male line's excuses
+(`tools/checks/check_esm_reverts.py#check_dialogue`). The partner is still
+the English line with the fewest differences across topics, so the
+"pligrimage" line of TOOLING 395 keeps its partner. (4) `player-sex-scan`
+joins the check set; its candidate count is a ratchet row, so a change
+that adds a line to split fails, and a run that splits lines lowers it
+with `just ratchet`. The scan skips its second hit pass on a line with no
+hit (rank names only remove hits) and the pair search on an English topic
+with no `PcSex` line: 5.4 s to 4.4 s, the same output. (5) `linkmap seed`
+matches a copy's topic against its sibling's rows, so the twin of a
+reused id gets no rows of its own. `linkmap check` already held every
+twin to its male line's `link` rows, through a plain word or a marker
+(TOOLING 276, 389(3)); every twin is aligned as a `player-sex-copy`. (6)
+The translate-batches writer and verifier keep an entry's `meta`, as they
+keep `links_new` and `unprotect`. A note or reason that starts "tooling:"
+names an error a check could have caught.
+
+Rejected: (1) Marking a draft in the note or with a sentinel hash: the
+note carries the identical excuse, and a draft needs its hashes for
+`changed` during the run. (2) Comparing text alone: a pair split only for
+a Choice label ("Sí, soy digno") has the same text and a different script.
+(3) Excusing a draft from `changed` as well: an edit to one half during a
+run is still a half that moved. (4) A same-topic tiebreak for the
+partner: with the slot excused the tie is gone, and a tiebreak could move
+other lines' partners. (5) A new link check for twins: `linkmap check`
+already fails a twin that drops a link (tests/test_linkmap.py).
+
+Consequences: on 2026-10-21, 579 accepted pairs and 397 drafts; 0
+accepted pairs are identical, and 256 drafts are. 1882929519273112565
+and 19449303251641231983 (in its three topics, with the dialogue column)
+now split with 0 gate problems and 0 drift. 14148643117627102 still
+waits for the owner: `variety-keep.txt` names it. A run's step 8 still
+cannot use `finish --apply`, since a draft keeps `changed`. The check set
+costs about 4.4 s more for the scan. A run that undoes pairs raises the
+scan's count and rewrites its ratchet row.
