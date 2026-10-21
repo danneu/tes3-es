@@ -87,6 +87,11 @@ PARTS: dict[str, Part] = {
     'book-sections': Part('tables/book-sections.tsv'),
     'font-coverage': Part('tables/font-coverage.txt'),
     'font-widths': Part('tables/font-widths.txt'),
+    # The lines split by player sex and the hashes their halves were
+    # accepted with (tools/checks/player_sex.py, DECISIONS 388(1), (5)).
+    'player-sex-pairs': Part('tables/player-sex-pairs.tsv'),
+    # The substitutions that draft a female twin from its male line.
+    'player-sex-words': Part('tables/player-sex-words.tsv', INHERITED),
 }
 
 # The docs a tool reads or writes, relative to the repository root, and the

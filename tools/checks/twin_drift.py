@@ -69,6 +69,11 @@ audit's classification:
     and an edit to one half that the other does not follow is reported.
     A row no pair uses is stale. Copies that the English itself filters by
     sex are compared as any twins, as are two copies of one sex.
+  * a line split by player sex (DECISIONS 388): its female twin (match
+    "player-sex-copy") is grouped apart, under its speaker or topic with
+    " [PcSex 1]" appended, so female twins are compared with each other
+    and male lines with male and unsplit ones. That the two halves of one
+    pair move together is tools/checks/player_sex.py's gate.
 
 A group that differs on purpose, where each copy must say something the
 other must not (DECISIONS 258: an item word, a topic id only one plugin
@@ -118,6 +123,9 @@ SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
 KINDS: tuple[str, ...] = ("speaker", "topic", "literal")
 # The `who` of a literal keep row: a literal group spans every speaker.
 ANY_SPEAKER = "any"
+# Appended to the speaker or topic of a group of female twins, which are
+# compared only with each other (DECISIONS 388); a keep row names it too.
+FEMALE_PLAYER = " [PcSex 1]"
 
 GENDER_WORDS = {"el", "la", "lo", "los", "las", "un", "una", "del", "al"}
 
@@ -337,6 +345,7 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
     table: Table = defaultdict(lambda: defaultdict(list))
     spoken: set[tuple[str, str]] = set()
     copies: set[str] = set()
+    twins: set[str] = set()
     for row in read_aligned(aligned, core_only=True):
         if row["type"] != "DialogueInfo" or row["field"] != "text":
             continue
@@ -344,7 +353,14 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
         speaker = who.get(row["id"].lower(), "")
         if not en or not es or bool(speaker) == speakerless:
             continue
-        key = (row["topic"] if speakerless else speaker, en)
+        who_key = row["topic"] if speakerless else speaker
+        if row["match"] == align.MATCH_PLAYER_SEX_COPY:
+            # A female twin (DECISIONS 388) is compared only with the other
+            # female twins of its group: identical English and filters get
+            # identical Spanish, and its PcSex 1 filter is its own.
+            who_key += FEMALE_PLAYER
+            twins.add(row["id"].lower())
+        key = (who_key, en)
         if row["match"] == align.MATCH_SEX_COPY:
             copies.add(row["id"].lower())
         if row["topic"].lower() not in voices:
@@ -352,6 +368,9 @@ def collect(aligned: str, who: dict[str, str], voices: set[str],
         ids = table[key][es]
         if row["id"] not in ids:
             ids.append(row["id"])
+    # The female twin of a speaker-sex copy is a speaker-sex copy too
+    # (the chain Mm, MmF, Fm, FmF): its halves may differ by speaker.
+    copies |= {i for i in twins if i[:-len(align.TWIN_SUFFIX)] in copies}
     return table, spoken, copies
 
 

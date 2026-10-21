@@ -1,0 +1,6 @@
+# Lines split by player sex (DECISIONS 388), read by tools/checks/player_sex.py.
+# plugin: the plugin directory; male_id: the male line, whose female twin is
+# male_id + "F"; dialogue: the topic, only for an INFO id reused in two
+# topics; male, female: the hashes each half was accepted with (`sync`).
+# A half that changes fails the gate until the other follows and `sync` runs.
+# plugin	male_id	dialogue	male	female	note

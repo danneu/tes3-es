@@ -1,0 +1,578 @@
+#!/usr/bin/env python3
+"""Lines split by player sex: the pair table, its gate, and the tools around it.
+
+Usage:
+    python3 -m tools.checks.player_sex check [--layer <id>]
+    python3 -m tools.checks.player_sex sync  [--layer <id>] [<male_id>...]
+    python3 -m tools.checks.player_sex draft [--layer <id>] <in.tsv> <out.tsv>
+    python3 -m tools.checks.player_sex split [--layer <id>] <in.tsv> [--dry-run]
+
+DECISIONS 388 splits a Topic, Greeting, Persuasion or Voice line that
+genders the player into two stored lines. The male line M keeps its id and
+gains a last filter `PcSex Equal 0`; its female twin F has the id M + "F"
+(align.twin_id), the same filter set to 1, and follows M directly, with
+`prev_id` M (placement P2 of docs/plans/20261015-player-sex-split-design.md
+section 5). Everything else that decides when and how the line fires is the
+same in both, and so is the result script but for its shown literals
+(align.player_sex_copy_of).
+
+The layer's `player-sex-pairs` table (tools/layout.py) lists every pair:
+plugin (the plugin directory), male_id, dialogue (the topic, only for an
+INFO id Bethesda reused in two topics; empty otherwise, so a topic rename
+leaves the row alone), male and female (the hashes each half was accepted
+with, `male_hash`, `female_hash`), note. Its own reader: the dialogue column
+may be empty.
+
+`check` is the gate. It reports, one line each:
+  missing     a row whose male line is not in its plugin, or is in two
+              topics while the row names none;
+  kind        a pair in a Journal topic (no filter is evaluated there);
+  twin        a row whose male line is not followed by its twin;
+  filters     the halves' last slots are not PcSex 0 and 1, the slot is
+              past the sixth (the Construction Set's limit), the male line
+              tests PcSex elsewhere too, or the twin's other filters differ;
+  fields      the halves differ in speaker, data, sound, flags or result
+              script beyond its shown literals;
+  order       the chain is broken: F.prev_id is not M, M.next_id is not F,
+              or the line after F does not point back at F;
+  changed     a half's text, script, filters or place changed since the
+              pair was last accepted; the message names the half that moved,
+              so an edit to M that F did not follow is caught;
+  unlisted    a female twin (an id ending in "F") no row names;
+  duplicate   two rows for one line.
+Summary:
+    player-sex: N problems, P pairs
+Exit 1 on any problem.
+
+`sync` accepts the pairs as they stand: it rewrites the hashes of every row
+(or of the rows of the male ids given) whose pair has no problem but
+`changed`, and refuses the others.
+
+`draft` proposes a female text for each male line of a TSV (plugin, male_id,
+dialogue, ...; extra columns are ignored) by the substitutions of the
+layer's `player-sex-words` table (masculine, feminine, note: whole words,
+case-insensitive, the first letter's case kept, longest first). It writes
+the TSV `split` reads, with the male text and the rules used beside the
+draft. The draft is for a writer to correct; nothing applies it but `split`.
+
+`split` reads plugin, male_id, dialogue, text (the reviewed female text,
+escaped as aligned.tsv escapes it) and an optional note, makes each pair in
+the plugins (the male filter, the twin, the chain) and adds its table row
+with fresh hashes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from tools.layout import tree
+from tools.tree import align, keeps, markers
+
+Record = dict[str, Any]
+
+COLUMNS: tuple[str, ...] = ("plugin", "male_id", "dialogue", "male", "female", "note")
+WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
+# The dialogue kinds a line may be split in: the window's spoken kinds and
+# the Voice barks (DECISIONS 388(1), (3)). A journal stage is the first info
+# of its index, with no filter evaluated, so it cannot be split.
+SPLIT_KINDS: frozenset[str] = frozenset({"Topic", "Greeting", "Persuasion", "Voice"})
+# The Construction Set writes a filter slot as one digit and offers six.
+MAX_FILTERS = 6
+SHARED_FIELDS: tuple[str, ...] = align.SIG_FIELDS + ("data", "sound_path", "flags")
+HASH_LENGTH = 12
+
+
+@dataclass
+class PairRow:
+    """One row of the pair table."""
+    plugin: str
+    male_id: str
+    dialogue: str
+    male: str
+    female: str
+    note: str
+    line: int = 0
+
+    def where(self) -> str:
+        return f"player-sex-pairs.tsv:{self.line}" if self.line else "new row"
+
+    def shown(self) -> str:
+        return f"{self.plugin} {self.male_id}" + (f"@{self.dialogue}" if self.dialogue else "")
+
+    def fields(self) -> list[str]:
+        return [self.plugin, self.male_id, self.dialogue, self.male, self.female, self.note]
+
+
+@dataclass
+class Table:
+    """The pair table: its comment lines (header included) and rows."""
+    path: str
+    head: list[str]
+    rows: list[PairRow]
+
+
+HEAD = [
+    "# Lines split by player sex (DECISIONS 388), read by tools/checks/player_sex.py.",
+    "# plugin: the plugin directory; male_id: the male line, whose female twin is",
+    "# male_id + \"F\"; dialogue: the topic, only for an INFO id reused in two",
+    "# topics; male, female: the hashes each half was accepted with (`sync`).",
+    "# A half that changes fails the gate until the other follows and `sync` runs.",
+    "# " + "\t".join(COLUMNS),
+]
+
+
+def read_table(path: str) -> Table:
+    """The pair table; a missing file has no rows."""
+    if not os.path.exists(path):
+        return Table(path, list(HEAD), [])
+    head: list[str] = []
+    rows: list[PairRow] = []
+    header = False
+    with open(path, encoding="utf-8") as stream:
+        for number, raw in enumerate(stream, 1):
+            body = raw.rstrip("\n")
+            if not body.strip():
+                continue
+            if body.lstrip().startswith("#"):
+                head.append(body)
+                named = tuple(p.strip() for p in body.lstrip().lstrip("#").split("\t"))
+                header = header or named == COLUMNS
+                continue
+            parts = [p.strip() for p in body.split("\t")]
+            if len(parts) != len(COLUMNS):
+                raise ValueError(f"{path}:{number}: need " + "<TAB>".join(COLUMNS))
+            for name, value in zip(COLUMNS, parts):
+                if not value and name != "dialogue":
+                    raise ValueError(f"{path}:{number}: {name} is required")
+            rows.append(PairRow(*parts, line=number))
+    if not header:
+        raise ValueError(f"{path}: no `# " + "<TAB>".join(COLUMNS) + "` header line")
+    return Table(path, head, rows)
+
+
+def write_table(table: Table) -> None:
+    lines = table.head + ["\t".join(row.fields()) for row in table.rows]
+    Path(table.path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+# --- the halves ---------------------------------------------------------------
+
+def digest(value: Any) -> str:
+    data = json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()[:HASH_LENGTH]
+
+
+def male_hash(rec: Record, topic: str) -> str:
+    """What a female twin follows in its male line: the text, the result
+    script, every filter and condition, and its place (topic and prev_id)."""
+    return digest([topic.lower(), rec.get("prev_id") or "", rec.get("text") or "",
+                   rec.get("script_text") or "", rec.get("filters") or []]
+                  + [rec.get(f) for f in SHARED_FIELDS])
+
+
+def female_hash(rec: Record) -> str:
+    """What a female twin says: its text and its result script."""
+    return digest([rec.get("text") or "", rec.get("script_text") or ""])
+
+
+@dataclass
+class Located:
+    """One live DialogueInfo of a plugin directory, where it sits."""
+    plugin: str
+    topic: str
+    kind: str
+    path: str
+    records: list[Record]
+    pos: int
+
+    @property
+    def rec(self) -> Record:
+        return self.records[self.pos]
+
+    def after(self, steps: int = 1) -> Record | None:
+        n = self.pos + steps
+        if n < len(self.records) and self.records[n].get("type") == "DialogueInfo":
+            return self.records[n]
+        return None
+
+
+@dataclass
+class Index:
+    """The layer's own dialogue, by plugin and lowercased INFO id."""
+    infos: dict[tuple[str, str], list[Located]] = field(default_factory=lambda: defaultdict(list))
+    files: dict[str, list[Record]] = field(default_factory=dict)
+
+    def find(self, plugin: str, iid: str, dialogue: str = "") -> list[Located]:
+        found = self.infos.get((plugin, iid.lower()), [])
+        if dialogue:
+            found = [f for f in found if f.topic.lower() == dialogue.lower()]
+        return found
+
+
+def dialogue_files(directory: Path) -> Iterator[Path]:
+    for group in sorted(directory.iterdir()):
+        if group.is_dir() and group.name.endswith("_Dialogue"):
+            yield from sorted(group.glob("*.json"))
+
+
+def index_dirs(dirs: Iterable[Path]) -> Index:
+    index = Index()
+    for directory in dirs:
+        plugin = directory.name
+        for path in dialogue_files(directory):
+            records: list[Record] = align.read_json(str(path))
+            index.files[str(path)] = records
+            topic, kind = "", ""
+            for pos, rec in enumerate(records):
+                if rec.get("type") == "Dialogue":
+                    topic, kind = str(rec.get("id") or ""), str(rec.get("dialogue_type") or "")
+                elif rec.get("type") == "DialogueInfo" and not align.deleted(rec):
+                    index.infos[(plugin, str(rec.get("id") or "").lower())].append(
+                        Located(plugin, topic, kind, str(path), records, pos))
+    return index
+
+
+def layer_index(layer: str | None) -> Index:
+    return index_dirs(tree().plugin_dirs(layer))
+
+
+# --- the gate -----------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Problem:
+    kind: str
+    where: str
+    detail: str
+
+    def line(self) -> str:
+        return f"player-sex: {self.kind} {self.where} -- {self.detail}"
+
+
+def structure(male: Located) -> list[tuple[str, str]]:
+    """(kind, detail) for every way a pair breaks the split's shape."""
+    out: list[tuple[str, str]] = []
+    rec = male.rec
+    if male.kind not in SPLIT_KINDS:
+        out.append(("kind", f"a {male.kind or 'topicless'} line cannot be split by player sex"))
+    twin = male.after()
+    want = align.twin_id(str(rec.get("id") or ""))
+    if twin is None or str(twin.get("id") or "") != want:
+        out.append(("twin", f"the line after it is not its twin {want}"))
+        return out
+    filters, twin_filters = rec.get("filters") or [], twin.get("filters") or []
+    if align.pc_sex(rec) != 0 or align.pc_sex(twin) != 1:
+        out.append(("filters", "the last slots must be PcSex Equal 0 (male) and 1 (female)"))
+    elif len(filters) > MAX_FILTERS:
+        out.append(("filters", f"{len(filters)} filters, more than the {MAX_FILTERS} slots"))
+    elif any(f.get("function") == align.PC_SEX for f in filters[:-1]):
+        out.append(("filters", "the male line already tests PcSex"))
+    elif filters[:-1] != twin_filters[:-1]:
+        out.append(("filters", "the halves' other filters differ"))
+    differ = [f for f in SHARED_FIELDS if rec.get(f) != twin.get(f)]
+    if differ:
+        out.append(("fields", "the halves differ in " + ", ".join(differ)))
+    elif not out and align.player_sex_copy_of(twin, rec) is None:
+        out.append(("fields", "the result scripts differ beyond their shown literals"))
+    following = male.after(2)
+    if twin.get("prev_id") != rec.get("id") or rec.get("next_id") != twin.get("id"):
+        out.append(("order", "M.next_id and F.prev_id must name each other"))
+    elif following is not None and (following.get("prev_id") != twin.get("id")
+                                    or twin.get("next_id") != following.get("id")):
+        out.append(("order", f"the line after the twin ({following.get('id')}) "
+                             "and the twin must name each other"))
+    return out
+
+
+def resolve(row: PairRow, index: Index) -> tuple[Located | None, str]:
+    """The row's male line, or why it has none."""
+    found = index.find(row.plugin, row.male_id, row.dialogue)
+    if not found:
+        return None, "no such line in its plugin"
+    if len(found) > 1:
+        topics = ", ".join(sorted({f.topic for f in found}))
+        return None, f"the id sits in {topics}; name the topic in the dialogue column"
+    return found[0], ""
+
+
+def changed(row: PairRow, male: Located) -> str:
+    """Which half moved since the row was accepted, or ""."""
+    twin = male.after()
+    assert twin is not None
+    moved = [name for name, recorded, current in
+             (("male", row.male, male_hash(male.rec, male.topic)),
+              ("female", row.female, female_hash(twin)))
+             if recorded != current]
+    if moved == ["male"]:
+        return "the male line changed alone; make the twin follow, then sync"
+    if moved == ["female"]:
+        return "the female twin changed alone; check it against the male line, then sync"
+    if moved:
+        return "both halves changed; sync once they agree"
+    return ""
+
+
+def check(table: Table, index: Index) -> list[Problem]:
+    problems: list[Problem] = []
+    listed: set[tuple[str, str]] = set()
+    for row in table.rows:
+        male, why = resolve(row, index)
+        if male is None:
+            problems.append(Problem("missing", f"{row.where()} {row.shown()}", why))
+            continue
+        key = (row.plugin, male.path + "#" + str(male.pos))
+        if key in listed:
+            problems.append(Problem("duplicate", f"{row.where()} {row.shown()}",
+                                    "another row names this line"))
+            continue
+        listed.add(key)
+        broken = structure(male)
+        for kind, detail in broken:
+            problems.append(Problem(kind, f"{row.where()} {row.shown()}", detail))
+        if not any(kind == "twin" for kind, _ in broken):
+            moved = changed(row, male)
+            if moved:
+                problems.append(Problem("changed", f"{row.where()} {row.shown()}", moved))
+    for (plugin, iid), places in sorted(index.infos.items()):
+        if not iid.endswith(align.TWIN_SUFFIX.lower()):
+            continue
+        for place in places:
+            stem = iid[:-len(align.TWIN_SUFFIX)]
+            before = place.records[place.pos - 1] if place.pos else None
+            if (before is not None and str(before.get("id") or "").lower() == stem
+                    and (plugin, place.path + "#" + str(place.pos - 1)) in listed):
+                continue
+            problems.append(Problem("unlisted", f"{plugin} {place.rec.get('id')}@{place.topic}",
+                                    "a female twin no row names (or not right after its male line)"))
+    return problems
+
+
+def sync(table: Table, index: Index, only: set[str]) -> list[Problem]:
+    """Accept the pairs as they stand; the problems that refused a row."""
+    refused: list[Problem] = []
+    for row in table.rows:
+        if only and row.male_id.lower() not in only:
+            continue
+        male, why = resolve(row, index)
+        if male is None:
+            refused.append(Problem("missing", f"{row.where()} {row.shown()}", why))
+            continue
+        broken = structure(male)
+        if broken:
+            refused.extend(Problem(kind, f"{row.where()} {row.shown()}", detail)
+                           for kind, detail in broken)
+            continue
+        twin = male.after()
+        assert twin is not None
+        row.male, row.female = male_hash(male.rec, male.topic), female_hash(twin)
+    return refused
+
+
+# --- drafts -------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Swap:
+    masculine: str
+    feminine: str
+    pattern: re.Pattern[str]
+
+
+def read_words(paths: Iterable[Path]) -> list[Swap]:
+    """The substitution rows along the ancestry, longest masculine first."""
+    swaps: list[Swap] = []
+    for path in paths:
+        for row in keeps.read(str(path), WORD_COLUMNS).rows.values():
+            masculine, feminine = row.values
+            pattern = re.compile(r"(?<![\w@])" + re.escape(masculine) + r"(?![\w#])", re.I)
+            swaps.append(Swap(masculine, feminine, pattern))
+    return sorted(swaps, key=lambda s: (-len(s.masculine), s.masculine.lower()))
+
+
+def draft(text: str, swaps: list[Swap], linked: bool) -> tuple[str, list[str]]:
+    """(the drafted female text, the rules applied).
+
+    A feminine form may carry an explicit link (`@forastera#`); in a line
+    the engine does not parse for links (`linked` false, a Voice bark) the
+    marks are dropped. A rule never applies inside a marker it wrote.
+    """
+    used: list[str] = []
+    out = text
+    for swap in swaps:
+        def one(m: re.Match[str], swap: Swap = swap) -> str:
+            word = swap.feminine if linked else markers.shown(swap.feminine)
+            head = m.group(0)[:1]
+            if head.isupper():
+                # Keep the first letter's case, past a leading "@".
+                at = 1 if word.startswith("@") else 0
+                word = word[:at] + word[at:at + 1].upper() + word[at + 1:]
+            return word
+        protected = markers.explicit(out)
+        pieces: list[str] = []
+        pos = 0
+        hit = False
+        for beg, end, _form in protected + [(len(out), len(out), "")]:
+            plain = out[pos:beg]
+            new = swap.pattern.sub(one, plain)
+            hit = hit or new != plain
+            pieces.append(new + out[beg:end])
+            pos = end
+        if hit:
+            used.append(f"{swap.masculine}>{swap.feminine}")
+            out = "".join(pieces)
+    return out, used
+
+
+def draft_rows(rows: list[list[str]], index: Index, swaps: list[Swap]) -> list[list[str]]:
+    """The `split` TSV for the given (plugin, male_id, dialogue) rows."""
+    out: list[list[str]] = []
+    for row in rows:
+        plugin, male_id, dialogue = (row + ["", "", ""])[:3]
+        found = index.find(plugin, male_id, dialogue)
+        if len(found) != 1:
+            raise ValueError(f"{plugin} {male_id}: {len(found)} lines match")
+        male = found[0]
+        text = str(male.rec.get("text") or "")
+        proposal, used = draft(text, swaps, male.kind in markers.MARKED_KINDS)
+        out.append([plugin, male_id, dialogue, align.esc(proposal), "",
+                    align.esc(text), ", ".join(used)])
+    return out
+
+
+# --- split --------------------------------------------------------------------
+
+def unesc(text: str) -> str:
+    return re.sub(r"\\(.)", lambda m: {"n": "\n", "r": "\r", "t": "\t"}.get(m.group(1), m.group(1)),
+                  text)
+
+
+def pc_filter(index: int, value: int) -> Record:
+    return {"index": index, "filter_type": "Function", "function": align.PC_SEX,
+            "comparison": "Equal", "id": "", "value": {"type": "Integer", "data": value}}
+
+
+def make_pair(male: Located, text: str) -> Record:
+    """Split one male line in place; the twin record it inserted."""
+    rec = male.rec
+    if any(f.get("function") == align.PC_SEX for f in rec.get("filters") or []):
+        raise ValueError(f"{rec.get('id')}: already tests PcSex")
+    if male.after() is not None and str(male.after().get("id")) == align.twin_id(str(rec["id"])):
+        raise ValueError(f"{rec.get('id')}: already split")
+    slot = len(rec.get("filters") or [])
+    if slot >= MAX_FILTERS:
+        raise ValueError(f"{rec.get('id')}: no free filter slot")
+    following = male.after()
+    twin = copy.deepcopy(rec)
+    rec["filters"] = list(rec.get("filters") or []) + [pc_filter(slot, 0)]
+    twin["filters"] = list(twin.get("filters") or []) + [pc_filter(slot, 1)]
+    twin["id"] = align.twin_id(str(rec["id"]))
+    twin["prev_id"] = rec["id"]
+    twin["next_id"] = rec.get("next_id") or ""
+    twin["text"] = text
+    rec["next_id"] = twin["id"]
+    if following is not None:
+        following["prev_id"] = twin["id"]
+        twin["next_id"] = following["id"]
+    male.records.insert(male.pos + 1, twin)
+    return twin
+
+
+def split(table: Table, index: Index, rows: list[list[str]]) -> list[str]:
+    """Make each pair; the paths of the files changed."""
+    changed_files: list[str] = []
+    for row in rows:
+        plugin, male_id, dialogue, text = (row + ["", "", "", ""])[:4]
+        note = row[4] if len(row) > 4 and row[4] else "DECISIONS 388"
+        found = index.find(plugin, male_id, dialogue)
+        if len(found) != 1:
+            raise ValueError(f"{plugin} {male_id}: {len(found)} lines match")
+        male = found[0]
+        if not text.strip():
+            raise ValueError(f"{plugin} {male_id}: no female text")
+        twin = make_pair(male, unesc(text))
+        # The twin moved every later line of its file down one place.
+        for places in index.infos.values():
+            for place in places:
+                if place.path == male.path and place.pos > male.pos:
+                    place.pos += 1
+        table.rows.append(PairRow(plugin, str(male.rec["id"]), dialogue,
+                                  male_hash(male.rec, male.topic), female_hash(twin), note))
+        if male.path not in changed_files:
+            changed_files.append(male.path)
+    return changed_files
+
+
+def write_json(path: str, records: list[Record]) -> None:
+    with open(path, "w", encoding="utf-8") as stream:
+        json.dump(records, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+
+
+def read_tsv(path: str) -> list[list[str]]:
+    rows: list[list[str]] = []
+    with open(path, encoding="utf-8") as stream:
+        for raw in stream:
+            body = raw.rstrip("\n")
+            if body.strip() and not body.lstrip().startswith("#"):
+                rows.append(body.split("\t"))
+    return rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("command", choices=("check", "sync", "draft", "split"))
+    parser.add_argument("args", nargs="*")
+    parser.add_argument("--layer", default="", help="the layer (default: the root layer)")
+    parser.add_argument("--dry-run", action="store_true", help="split: change nothing")
+    args = parser.parse_args(argv)
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    table = read_table(str(layout.place(layer, "player-sex-pairs")))
+    index = layer_index(layer)
+    if args.command == "check":
+        problems = check(table, index)
+        for problem in problems:
+            print(problem.line())
+        print(f"player-sex: {len(problems)} problems, {len(table.rows)} pairs")
+        return 1 if problems else 0
+    if args.command == "sync":
+        refused = sync(table, index, {a.lower() for a in args.args})
+        for problem in refused:
+            print(problem.line())
+        write_table(table)
+        print(f"player-sex: synced, {len(refused)} refused")
+        return 1 if refused else 0
+    if args.command == "draft":
+        if len(args.args) != 2:
+            parser.error("draft needs <in.tsv> <out.tsv>")
+        paths = [layout.place(item.id, "player-sex-words") for item in layout.ancestry(layer)
+                 if layout.has(item.id, "player-sex-words")]
+        out = draft_rows(read_tsv(args.args[0]), index, read_words(paths))
+        head = "# plugin\tmale_id\tdialogue\ttext\tnote\tmale_text\trules\n"
+        Path(args.args[1]).write_text(head + "".join("\t".join(r) + "\n" for r in out),
+                                      encoding="utf-8")
+        print(f"player-sex: {len(out)} drafts -> {args.args[1]}")
+        return 0
+    if len(args.args) != 1:
+        parser.error("split needs <in.tsv>")
+    changed_files = split(table, index, read_tsv(args.args[0]))
+    if not args.dry_run:
+        for path in changed_files:
+            write_json(path, index.files[path])
+        write_table(table)
+    print(f"player-sex: {len(changed_files)} files"
+          + (" would change" if args.dry_run else " changed"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

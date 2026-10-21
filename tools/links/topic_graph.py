@@ -262,10 +262,11 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
         kind: str | None = None
         sig: align.Topic | None = None
         before: Record | None = None  # the previous live info of the topic
-        for rec in records:
+        before_prev: Record | None = None  # and the one before it
+        for rec, signed in zip(records, align.unsplit(records)):
             t = rec.get("type")
             if t == "Dialogue":
-                before = None
+                before = before_prev = None
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
                 sig = (current, kind, [])
@@ -282,7 +283,7 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
                     continue
                 if sig is not None:
                     sig[2].append((str(rec.get("id") or "").lower(),
-                                   align.info_sig(rec) if structural else "",
+                                   align.info_sig(signed) if structural else "",
                                    str(rec.get("speaker_id") or ""),
                                    str(rec.get("script_text") or "")))
                 who = topic_collisions.speaker(rec)
@@ -290,8 +291,8 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
                     side.add_response(current, who)
                 if kind in topic_collisions.LINE_TYPES:
                     lines.append(Line(rec, current,
-                                      align.sex_copy_of(rec, before) or ""))
-                before = rec
+                                      align.sex_copy_of(rec, before, before_prev) or ""))
+                before_prev, before = before, rec
     return side, lines, es_topics, dead
 
 
@@ -307,7 +308,7 @@ def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[st
         if row.get("type") != "DialogueInfo" or row.get("field") != "text":
             continue
         i, topic = row["id"].lower(), row.get("topic", "").lower()
-        if row.get("match") == align.MATCH_SEX_COPY:
+        if row.get("match") in align.COPY_MATCHES:
             copies.add(i)
         by_key.setdefault((i, topic), row["en"])
         if i in by_id and by_id[i] != row["en"]:

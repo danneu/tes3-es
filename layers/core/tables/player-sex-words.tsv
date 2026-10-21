@@ -1,0 +1,24 @@
+# Substitutions that draft a female twin from its male line (DECISIONS
+# 388(5)), read by `python3 -m tools.checks.player_sex draft`. A draft is a
+# proposal for the writer, never applied by itself; this list has no stale
+# rule. Matching is whole-word and case-insensitive, longest first, and the
+# first letter keeps its case. A feminine form that loses a topic id carries
+# the explicit link (`@forastera#`), which needs a row in phrase-forms.tsv;
+# in a Voice line the draft drops the marks.
+# masculine	feminine	note
+bienvenido	bienvenida	Greetings: "Bienvenido, forastero".
+forastero	@forastera#	The topic "forastero": the female form keeps the link through phrase-forms.tsv (DECISIONS 388(2)).
+mi amigo	@mi amiga#	The topic "mi amigo" (DECISIONS 388(2)).
+amigo	amiga	A vocative "amigo" outside the topic "mi amigo".
+eres el Elegido	@eres la Elegida#	The topic "eres el elegido"; DECISIONS 388(4) gives the title "la Elegida".
+el Elegido	la Elegida	DECISIONS 388(4).
+el Encarnado	la Encarnada	DECISIONS 388(4).
+ser curado	@ser curada#	The topic "ser curado" (DECISIONS 388(2)).
+curado	curada	"estás curado".
+señor	señora	"sir" to a woman is "señora" (DECISIONS 243(3), 388(6)).
+hermano	hermana	"brother" to a woman is "hermana" (DECISIONS 243(3), 388(6)).
+extranjero	extranjera	An address to the player.
+tú mismo	tú misma	"yourself".
+ti mismo	ti misma	"yourself".
+herido	herida	"estás herido".
+cansado	cansada	"pareces cansado".

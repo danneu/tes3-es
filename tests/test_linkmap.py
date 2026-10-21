@@ -316,6 +316,28 @@ class CheckTest(Fixture):
         self.rewrite("g1f", "Nada, amiga.")
         self.assertEqual(self.check(), [("unreachable", "g1f", "contrabando", "")])
 
+    def player_split(self, female_text: str) -> None:
+        """g1 split by player sex (DECISIONS 388): g1 with PcSex 0, g1F with 1."""
+        en = "Smuggling here, sir, you know."
+        self.english.extend(topic("Greeting 1", "Greeting",
+                                  info("g1", "Greeting", en, "npc")))
+        def pc(value: int) -> list[Record]:
+            return [{"index": 0, "filter_type": "Function", "function": "PcSex",
+                     "comparison": "Equal", "id": "", "value": {"type": "Integer", "data": value}}]
+        male = info("g1", "Greeting", "El contrabando, señor, ya vas viendo.", "npc",
+                    prev_id="", next_id="g1F", filters=pc(0))
+        female = dict(male, id="g1F", prev_id="g1", next_id="", text=female_text, filters=pc(1))
+        self.spanish["Greeting 1"] = topic("Greeting 1", "Greeting", male, female)
+        self.rows.append(("g1", "Greeting 1", en, "id"))
+        self.rows.append(("g1F", "Greeting 1", en, "player-sex-copy"))
+
+    def test_a_female_twin_shares_its_male_lines_rows(self) -> None:
+        self.player_split("El contrabando, señora, ya vas viendo.")
+        self.assertEqual({r.id for r in self.seed()}, {"g1"})
+        self.assertEqual(self.check(), [])
+        self.rewrite("g1F", "Nada, señora.")
+        self.assertEqual(self.check(), [("unreachable", "g1F", "contrabando", "")])
+
     def test_a_line_not_aligned_as_a_copy_needs_its_own_rows(self) -> None:
         self.split("id")
         self.assertEqual({r.id for r in self.seed()}, {"g1", "g1f"})

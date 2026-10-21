@@ -223,6 +223,35 @@ class DialogueTests(unittest.TestCase):
         female = info('1f', '1', data=dict(info('1')['data'], speaker_sex='Female'), text='Hola, señora.')
         self.assertEqual(run_dialogue(en, [topic('t'), male, female]), [])
 
+    @staticmethod
+    def pc(value: int, slot: int = 0) -> Record:
+        return {'index': slot, 'filter_type': 'Function', 'function': 'PcSex', 'comparison': 'Equal',
+                'id': '', 'value': {'type': 'Integer', 'data': value}}
+
+    def test_player_sex_split_pair_is_excused(self) -> None:
+        en = [topic('t'), info('1', next_id='2'), info('2', '1')]
+        male = info('1', filters=[self.pc(0)], next_id='1F')
+        female = info('1F', '1', filters=[self.pc(1)], next_id='2', text='Hola, forastera.')
+        self.assertEqual(run_dialogue(en, [topic('t'), male, female, info('2', '1F')]), [])
+
+    def test_player_sex_split_of_a_speaker_sex_pair_is_excused(self) -> None:
+        en = [topic('t'), info('1')]
+        male, fem = (dict(info('1')['data'], speaker_sex=s) for s in ('Male', 'Female'))
+        chain = [info('1', data=male, filters=[self.pc(0)]),
+                 info('1F', '1', data=male, filters=[self.pc(1)]),
+                 info('9', '1F', data=fem, filters=[self.pc(0)]),
+                 info('9F', '9', data=fem, filters=[self.pc(1)])]
+        self.assertEqual(run_dialogue(en, [topic('t')] + chain), [])
+
+    def test_a_pc_sex_filter_without_its_twin_is_flagged(self) -> None:
+        cases = {'no twin': [info('1', filters=[self.pc(0)])],
+                 'twin out of place': [info('1', filters=[self.pc(0)]), info('2', '1'),
+                                       info('1F', '1', filters=[self.pc(1)])]}
+        for name, es in cases.items():
+            with self.subTest(name):
+                found = run_dialogue([topic('t'), info('1'), info('2', '1')], [topic('t')] + es)
+                self.assertIn(('DialogueInfo', '1', '.filters'), fields(found))
+
     def test_lone_speaker_sex_change_is_flagged(self) -> None:
         male = info('1', data=dict(info('1')['data'], speaker_sex='Male'))
         found = run_dialogue([topic('t'), info('1')], [topic('t'), male])

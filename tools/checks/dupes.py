@@ -192,7 +192,9 @@ def replay(files: list[ContentFile]) -> Replay:
             masters_done = True
             snapshot_english(state)
         current: TopicState | None = None
-        for rec in records:
+        # A split male line is compared as it was before the split
+        # (align.unsplit, DECISIONS 388); its female twin is new content.
+        for rec in align.unsplit(records):
             rtype = rec.get("type")
             if rtype == "Dialogue":
                 key = str(rec.get("id") or "").lower()

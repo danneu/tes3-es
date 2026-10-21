@@ -92,6 +92,10 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # One speaker saying one English line two ways (tools/checks/twin_drift.py);
         # ratcheted at 0, deliberate groups in the layer's twins keep file.
         'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
+        # Every line split by player sex has its twin in place, with the
+        # right filters, and neither half changed since the pair was
+        # accepted (tools/checks/player_sex.py, DECISIONS 388).
+        'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
         # Every DECISIONS and TOOLING entry is cited in the digest, and every
         # cite names a real entry (tools/checks/digest_check.py).
         'digest': ['just', '_digest', '--json'],
@@ -454,6 +458,13 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     if name == 'doc-paths':
         count = one_count(r'^doc-paths: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
+    if name == 'player-sex':
+        found = re.search(r'^player-sex: (\d+) problems, (\d+) pairs$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if found is None:
+            raise ValueError('player-sex summary line not found')
+        problems, pairs = int(found.group(1)), int(found.group(2))
+        return {'problems': problems, 'pairs': pairs}, problems == 0
     if name == 'glyphs':
         count = one_count(r'^glyphs: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0

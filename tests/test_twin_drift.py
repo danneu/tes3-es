@@ -173,6 +173,40 @@ class SpeakerlessTests(unittest.TestCase):
         self.assertEqual(len(said), 1)
 
 
+class PlayerSexTwinTests(unittest.TestCase):
+    """A female twin of a line split by player sex (DECISIONS 388) is grouped
+    apart: compared with the other female twins, never with male lines."""
+
+    EN = "Welcome, sir."
+
+    def groups(self, rows: list[str], who: dict[str, str]) -> list[twin_drift.Group]:
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(HEADER + "".join(rows))
+        self.addCleanup(os.unlink, f.name)
+        return twin_drift.groups(f.name, who, set())
+
+    @staticmethod
+    def twin(iid: str, es: str) -> str:
+        return row(iid, PlayerSexTwinTests.EN, es).replace("\tid\t", "\tplayer-sex-copy\t")
+
+    def test_a_twin_may_differ_from_its_male_line(self) -> None:
+        found = self.groups([row("1", self.EN, "Bienvenido, señor."),
+                             self.twin("1F", "Bienvenida, señora."),
+                             row("2", self.EN, "Bienvenido, señor.")],
+                            {"1": "x", "1f": "x", "2": "x"})
+        self.assertEqual(found, [])
+
+    def test_two_twins_of_one_english_must_agree(self) -> None:
+        found = self.groups([row("1", self.EN, "Bienvenido, señor."),
+                             self.twin("1F", "Bienvenida, señora."),
+                             row("2", self.EN, "Bienvenido, señor."),
+                             self.twin("2F", "Te doy la bienvenida, señora.")],
+                            {"1": "x", "1f": "x", "2": "x", "2f": "x"})
+        self.assertEqual([(g[0], sorted(g[2])) for g in found],
+                         [("x [PcSex 1]", ["Bienvenida, señora.", "Te doy la bienvenida, señora."])])
+
+
 class SexCopyTests(unittest.TestCase):
     """The Male and Female halves of a line split by speaker sex (DECISIONS
     274) may word the speaker differently; copies of one sex must still

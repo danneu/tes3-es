@@ -152,10 +152,11 @@ def scan_src(dirs):
     for records in align.src_files(dirs):
         cur, kind, sig = None, None, None
         before = None  # the previous live info of the topic
-        for rec in records:
+        before_prev = None  # and the one before it, for align.sex_copy_of
+        for rec, signed in zip(records, align.unsplit(records)):
             t = rec.get("type")
             if t == "Dialogue":
-                before = None
+                before = before_prev = None
                 cur, kind = str(rec.get("id") or ""), rec.get("dialogue_type")
                 sig = (cur, kind, [])
                 es_topics.append(sig)  # align.scan's shape: deleted ones too
@@ -170,7 +171,7 @@ def scan_src(dirs):
                 if align.deleted(rec):
                     continue
                 sig[2].append((str(rec.get("id") or "").lower(),
-                               align.info_sig(rec),
+                               align.info_sig(signed),
                                str(rec.get("speaker_id") or ""),
                                str(rec.get("script_text") or "")))
                 who = speaker(rec)
@@ -179,8 +180,8 @@ def scan_src(dirs):
                 if kind in LINE_TYPES:
                     lines.append((str(rec.get("id") or ""), cur, who,
                                   str(rec.get("text") or ""),
-                                  align.sex_copy_of(rec, before) or ""))
-                before = rec
+                                  align.sex_copy_of(rec, before, before_prev) or ""))
+                before_prev, before = before, rec
     return topics, lines, es_topics, dead
 
 
@@ -404,7 +405,7 @@ def read_english(aligned: str | os.PathLike[str],
     for d in rows:
         if d.get("type") != "DialogueInfo" or d.get("field") != "text":
             continue
-        if copies is not None and d.get("match") == align.MATCH_SEX_COPY:
+        if copies is not None and d.get("match") in align.COPY_MATCHES:
             copies.add(d["id"].lower())
         i, topic = d["id"].lower(), d.get("topic", "").lower()
         if (i, topic) in by_key and by_key[(i, topic)] != d["en"]:

@@ -5,7 +5,7 @@ DECISIONS 348(3): the plugins carry only the translation. Every non-text
 value equals the last master that defines it (Morrowind.esm, Tribunal.esm,
 Bloodmoon.esm load in that order and every ESP loads after them), except
 what translating requires: renamed topics and cells with their DELETED
-stubs, speaker-sex splits, and journal flags. Those three are structural
+stubs, speaker-sex and player-sex splits, and journal flags. Those three are structural
 excuses below; anything else needs a row in the layer's `esm-drift-keep` file citing its
 DECISIONS entry. A finding that equals an earlier master's value is also
 counted as a "revert", the class DECISIONS 200 first gated (TOOLING 212).
@@ -30,7 +30,8 @@ What is compared:
              (the arguments of ShowMap, AddTopic and Choice are text), and
              quest_state on Topic infos; the merged order of each topic
              against the English order; an info with no English partner
-             that is not a Female copy; a Journal index a script writes
+             that is not a Female copy or a female twin (the `PcSex 0` a split
+             adds to its male line is excused); a Journal index a script writes
              that no journal defines.
 
 Usage: python3 -m tools.checks.check_esm_reverts [--json] [--layer ID] [--keep FILE] [plugin-dir ...]
@@ -50,6 +51,8 @@ import re
 import sys
 from dataclasses import dataclass, field
 from typing import Any, Iterable
+
+from tools.tree import align
 
 KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
 
@@ -486,7 +489,16 @@ def norm_filters(fs: list[Record]) -> list[Any]:
     return [dict(f, id=str(f.get("id", "")).lower()) for f in fs or [] if f.get("filter_type") not in CELL_FILTERS]
 
 
-def info_diff(rec: Record, last: Record, sex_split: bool) -> list[tuple[str, Any, Any]]:
+def info_diff(rec: Record, last: Record, sex_split: bool,
+              player_split: bool = False) -> list[tuple[str, Any, Any]]:
+    """The non-text fields where `rec` differs from the master's `last`.
+
+    `sex_split` excuses the speaker sex of a line split by speaker sex
+    (DECISIONS 274); `player_split` the `PcSex 0` a line split by player
+    sex adds in its last slot (DECISIONS 388, align.is_split_male).
+    """
+    if player_split:
+        rec = dict(rec, filters=list(rec.get("filters") or [])[:-1])
     out: list[tuple[str, Any, Any]] = []
     for f in INFO_IDS:
         if str(rec.get(f, "")).lower() != str(last.get(f, "")).lower():
@@ -511,12 +523,22 @@ def copy_of(rec: Record, by_id: dict[str, Record]) -> Record | None:
     """The original a Female copy follows (DECISIONS 274): it is chained
     after the original or after another copy of it, speaks for Female
     speakers, and equals the original in every other non-text field."""
+    prev = by_id.get(str(rec.get("prev_id") or ""))
+    if prev is not None:
+        # The female twin of a line split by player sex (DECISIONS 388)
+        # copies the line right before it.
+        twin = align.player_sex_copy_of(rec, prev)
+        if twin is not None:
+            return prev
     if rec.get("data", {}).get("speaker_sex") != "Female":
         return None
     seen: set[str] = set()
-    prev = by_id.get(str(rec.get("prev_id") or ""))
     while prev is not None and prev["id"] not in seen:
         seen.add(prev["id"])
+        before = by_id.get(str(prev.get("prev_id") or ""))
+        if align.player_sex_copy_of(prev, before) is not None:
+            prev = before  # a female twin in the chain is no sibling
+            continue
         if prev.get("data", {}).get("speaker_sex") == "Male":
             return prev if not info_diff(rec, prev, True) else None
         if prev.get("data", {}).get("speaker_sex") != "Female":
@@ -571,11 +593,16 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
         by_id = {r["id"]: r for r in layer.records if r.get("type") == "DialogueInfo"}
         has_copy: set[str] = set()
         copies: dict[str, Record] = {}
-        for rec in layer.records:
+        player_split: set[str] = set()
+        for n, rec in enumerate(layer.records):
+            following = layer.records[n + 1] if n + 1 < len(layer.records) else None
+            if rec.get("type") == "DialogueInfo" and align.is_split_male(rec, following):
+                player_split.add(rec["id"])
             if rec.get("type") == "DialogueInfo" and id(rec) not in partner:
                 orig = copy_of(rec, by_id)
                 if orig is not None:
-                    has_copy.add(orig["id"])
+                    if align.player_sex_copy_of(rec, orig) is None:
+                        has_copy.add(orig["id"])
                     copies[rec["id"]] = orig
         topic = ""
         for rec in layer.records:
@@ -596,7 +623,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 out.append(Finding("DialogueInfo", rec["id"], "<info>", topic, "no English partner"))
                 continue
             split = rec["id"] in has_copy and rec.get("data", {}).get("speaker_sex") == "Male"
-            for path, a, b in info_diff(rec, p[1], split):
+            for path, a, b in info_diff(rec, p[1], split, rec["id"] in player_split):
                 out.append(Finding("DialogueInfo", rec["id"], path, show(a), show(b)))
     # Script records' journal writes the master's script does not make
     master_scripts = {str(r.get("id", "")).lower(): r for layer in masters for r in layer.records

@@ -322,6 +322,16 @@ class ChecksTests(unittest.TestCase):
         failing = "glyphs: x.json Book b U+00AA 'ª'\nglyphs: 1 problems\n"
         self.assertEqual(checks.metrics('glyphs', failing, ''), ({'problems': 1}, False))
 
+    def test_player_sex_is_a_gate_in_the_check_set(self) -> None:
+        self.assertEqual(checks.commands_for('core')['player-sex'],
+                         ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', 'core'])
+        self.assertEqual(checks.metrics('player-sex', 'player-sex: 0 problems, 4 pairs\n', ''),
+                         ({'problems': 0, 'pairs': 4}, True))
+        failing = 'player-sex: changed x -- the male line changed alone\nplayer-sex: 1 problems, 4 pairs\n'
+        self.assertFalse(checks.metrics('player-sex', failing, '')[1])
+        with self.assertRaises(ValueError):
+            checks.metrics('player-sex', 'player-sex: done', '')
+
     def test_typography_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['typography'],
                          ['python3', '-m', 'tools.checks.typography', '--layer', 'core'])

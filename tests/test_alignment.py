@@ -291,6 +291,82 @@ class AlignmentTests(unittest.TestCase):
                 self.assertNotIn("copy", ids)
                 self.assertEqual(self.coverage_ids(), {"copy"})
 
+    @staticmethod
+    def indexed(info: dict[str, Any]) -> dict[str, Any]:
+        return dict(info, filters=[dict(f, index=n) for n, f in enumerate(info["filters"])])
+
+    @staticmethod
+    def pc(info: dict[str, Any], value: int) -> dict[str, Any]:
+        """`info` with the player-sex split's `PcSex Equal value` in a new last slot."""
+        filters = [dict(f, index=n) for n, f in enumerate(info["filters"])]
+        filters.append({"index": len(filters), "filter_type": "Function", "function": "PcSex",
+                        "comparison": "Equal", "id": "", "value": {"type": "Integer", "data": value}})
+        return dict(info, filters=filters)
+
+    def player_split_layer(self, spanish_male_id: str) -> None:
+        """English `orig`, `next`; Spanish M (`spanish_male_id`) split by player sex."""
+        topic = {"type": "Dialogue", "id": "Greeting 1", "dialogue_type": "Greeting"}
+        english = [topic, self.indexed(self.info("orig", "Welcome, outlander.", "Any", nxt="next")),
+                   self.info("next", "Hello.", "Any", prev="orig")]
+        male = self.pc(self.info(spanish_male_id, "Bienvenido, forastero.", "Any",
+                                 nxt=spanish_male_id + "F"), 0)
+        female = self.pc(self.info(spanish_male_id + "F", "Bienvenida, @forastera#.", "Any",
+                                   prev=spanish_male_id, nxt="next"), 1)
+        spanish = [topic, male, female,
+                   self.info("next", "Hola.", "Any", prev=spanish_male_id + "F")]
+        self.layer("core", None, spanish, english)
+
+    def test_a_female_twin_translates_the_english_of_its_male_line(self) -> None:
+        for male_id, male_match in (("orig", "id"), ("regenerated", "topic+filters")):
+            with self.subTest(male_match):
+                self.specs = []
+                self.player_split_layer(male_id)
+                rows = {r["id"]: r for r in self.rows()}
+                self.assertEqual(rows[male_id]["match"], male_match)
+                self.assertEqual(rows[male_id]["en"], "Welcome, outlander.")
+                twin = rows[male_id.lower() + "f"]
+                self.assertEqual(twin["en"], "Welcome, outlander.")
+                self.assertEqual(twin["match"], "player-sex-copy")
+                self.assertEqual(self.coverage_ids(), set())
+
+    def test_a_line_split_by_speaker_and_player_sex_aligns_all_four(self) -> None:
+        topic = {"type": "Dialogue", "id": "my trade", "dialogue_type": "Topic"}
+        english = [topic, self.info("orig", "I am a priest.", "Any")]
+        spanish = [dict(topic, id="mi oficio"),
+                   self.pc(self.info("orig", "Soy sacerdote, amigo.", "Male", nxt="origF"), 0),
+                   self.pc(self.info("origF", "Soy sacerdote, amiga.", "Male",
+                                     prev="orig", nxt="copy"), 1),
+                   self.pc(self.info("copy", "Soy sacerdotisa, amigo.", "Female",
+                                     prev="origF", nxt="copyF"), 0),
+                   self.pc(self.info("copyF", "Soy sacerdotisa, amiga.", "Female",
+                                     prev="copy"), 1)]
+        self.layer("core", None, spanish, english)
+        rows = {r["id"]: r for r in self.rows()}
+        self.assertEqual({i: r["match"] for i, r in rows.items()},
+                         {"orig": "id", "origf": "player-sex-copy", "copy": "sex-copy",
+                          "copyf": "player-sex-copy"})
+        self.assertEqual({r["en"] for r in rows.values()}, {"I am a priest."})
+        self.assertEqual(self.coverage_ids(), set())
+
+    def test_a_twin_out_of_shape_has_no_english(self) -> None:
+        topic = {"type": "Dialogue", "id": "Greeting 1", "dialogue_type": "Greeting"}
+        male = self.pc(self.info("orig", "Bienvenido.", "Any", nxt="origF"), 0)
+        cases = {
+            "male not filtered": (self.info("orig", "Bienvenido.", "Any", nxt="origF"),
+                                  self.pc(self.info("origF", "Bienvenida.", "Any", prev="orig"), 1)),
+            "wrong id": (male, self.pc(self.info("orig2", "Bienvenida.", "Any", prev="orig"), 1)),
+            "same value": (male, self.pc(self.info("origF", "Bienvenida.", "Any", prev="orig"), 0)),
+            "other script": (male, self.pc(self.info("origF", "Bienvenida.", "Any", prev="orig",
+                                                     script_text="Goodbye"), 1)),
+        }
+        for name, (first, second) in cases.items():
+            with self.subTest(name):
+                self.specs = []
+                english = [topic, self.info("orig", "Welcome.", "Any")]
+                self.layer("core", None, [topic, first, second], english)
+                ids = {r["id"] for r in self.rows()}
+                self.assertNotIn(second["id"].lower(), ids)
+
     def test_conflicting_copies_survive_with_all_exact_source_locations(self) -> None:
         core = self.layer("core", None, [self.book()], [self.book("Book", "Text")])
         core.extra["copy"] = {"same.json": [self.book()],

@@ -18,8 +18,9 @@ same record id, "topic+filters" when it came from the DialogueInfo fallback
 below, "sex-copy" for a Spanish-only entry that is the Female (or Male)
 copy of the entry right before it in its topic's chain, with identical
 filters but the speaker sex, and so translates that entry's English
-(`sex_copy_of`, DECISIONS 274). Readers that only want the text can ignore
-the column.
+(`sex_copy_of`, DECISIONS 274), and "player-sex-copy" for the female twin
+of a line split by player sex (`player_sex_copy_of`, DECISIONS 388).
+Readers that only want the text can ignore the column.
 
 `topic` is the Dialogue topic a DialogueInfo lives under, empty for every
 other type. A DialogueInfo id is unique only inside its topic: Bethesda
@@ -87,7 +88,7 @@ from typing import TYPE_CHECKING, TypedDict, Any
 
 from tools.tree.aligned import AlignedRow
 from tools.tree.atomic import atomic_text
-from tools.tree.literals import script_literals
+from tools.tree.literals import script_literals, sub_script_literals
 
 if TYPE_CHECKING:
     from tools.layout import Tree
@@ -314,7 +315,113 @@ def _without_sex(rec: dict[str, Any]) -> str:
                          rec.get("sound_path") or ""], sort_keys=True)
 
 
-def sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str | None:
+# A line split by player sex (DECISIONS 388): the male half M keeps its id
+# and gains a last filter `PcSex Equal 0`; the female twin, id M + "F",
+# follows it directly with the same filter set to 1 and `prev_id` M.
+PC_SEX = "PcSex"
+TWIN_SUFFIX = "F"
+MATCH_PLAYER_SEX_COPY = "player-sex-copy"
+# The matches of a Spanish-only copy that shares its sibling's link rows
+# (TOOLING 276): a speaker-sex copy and a female twin.
+COPY_MATCHES = (MATCH_SEX_COPY, MATCH_PLAYER_SEX_COPY)
+
+
+def twin_id(male_id: str) -> str:
+    """The id of the female twin of the male line `male_id`."""
+    return male_id + TWIN_SUFFIX
+
+
+def pc_sex(rec: dict[str, Any]) -> int | None:
+    """The value of a `PcSex Equal <n>` filter in the record's last slot."""
+    filters = rec.get("filters") or []
+    if not filters:
+        return None
+    last = filters[-1]
+    value = last.get("value") or {}
+    if (last.get("filter_type") == "Function" and last.get("function") == PC_SEX
+            and last.get("comparison") == "Equal" and value.get("type") == "Integer"
+            and last.get("index") == len(filters) - 1):
+        return value.get("data")
+    return None
+
+
+def is_split_male(rec: dict[str, Any], following: dict[str, Any] | None) -> bool:
+    """Whether `rec` is the male half of a player-sex split: its female twin
+    is the very next record, and its last filter is the split's `PcSex 0`."""
+    return (following is not None and following.get("type") == "DialogueInfo"
+            and str(following.get("id") or "") == twin_id(str(rec.get("id") or ""))
+            and pc_sex(rec) == 0)
+
+
+def unsplit(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The records with each split male line as it was before the split.
+
+    The structural signatures (`info_sig`, `entry_shape`) pair a Spanish
+    line with its English by its filters when its id was regenerated; the
+    `PcSex 0` the split adds to M is not in the English, so the signers read
+    M without it. A female twin keeps its `PcSex 1`: it has no English of
+    its own and is paired through `sex_copy_of`.
+    """
+    out: list[dict[str, Any]] = []
+    for n, rec in enumerate(records):
+        following = records[n + 1] if n + 1 < len(records) else None
+        if rec.get("type") == "DialogueInfo" and is_split_male(rec, following):
+            rec = dict(rec, filters=list(rec["filters"][:-1]))
+        out.append(rec)
+    return out
+
+
+def _shared_with_twin(rec: dict[str, Any]) -> str:
+    """What the halves of a player-sex split must share: everything that
+    decides when and how the line fires but its PcSex value, and its result
+    script with the shown literals (Choice labels, messages) blanked."""
+    script = sub_script_literals(str(rec.get("script_text") or ""), lambda _s: "")
+    return json.dumps([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+                      + [rec.get("data"), (rec.get("filters") or [])[:-1], script,
+                         rec.get("sound_path") or ""], sort_keys=True)
+
+
+def player_sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str | None:
+    """The id of the male line `rec` is the female twin of, or None.
+
+    By place, id and filters alone (DECISIONS 388): `rec` follows `prev`
+    in the chain, its id is `twin_id(prev)`, the two carry `PcSex` 1 and 0
+    in the last slot, and they share everything else that decides when and
+    how the line fires (`_shared_with_twin`).
+    """
+    if prev is None or rec.get("prev_id") != prev.get("id"):
+        return None
+    if str(rec.get("id") or "") != twin_id(str(prev.get("id") or "")):
+        return None
+    if pc_sex(rec) != 1 or pc_sex(prev) != 0:
+        return None
+    if _shared_with_twin(rec) != _shared_with_twin(prev):
+        return None
+    return str(prev.get("id"))
+
+
+def sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None,
+                before_prev: dict[str, Any] | None = None) -> str | None:
+    """The id of the entry `rec` copies by speaker or player sex, or None.
+
+    A female twin of a player-sex split copies the line right before it
+    (`player_sex_copy_of`). A speaker-sex copy (DECISIONS 274) copies its
+    Male sibling: the line right before it, or, when that line is itself a
+    female twin, the one before the twin (`before_prev`), so a line split
+    both ways chains Mm, MmF, Fm, FmF (design 20261015 section 5).
+    """
+    twin = player_sex_copy_of(rec, prev)
+    if twin is not None:
+        return twin
+    if (prev is not None and before_prev is not None
+            and player_sex_copy_of(prev, before_prev) is not None):
+        if rec.get("prev_id") != prev.get("id"):
+            return None
+        return speaker_sex_copy_of(dict(rec, prev_id=before_prev.get("id")), before_prev)
+    return speaker_sex_copy_of(rec, prev)
+
+
+def speaker_sex_copy_of(rec: dict[str, Any], prev: dict[str, Any] | None) -> str | None:
     """The id of the entry `rec` is the speaker-sex copy of, or None.
 
     Spanish marks gender where English does not, so a line whose English
@@ -352,7 +459,7 @@ def scan(files):
     index, topics, in_topic = {}, [], {}
     for records in files:
         cur = None
-        for rec in records:
+        for rec in unsplit(records):
             rtype = rec.get("type")
             if rtype == "Dialogue":
                 cur = (str(rec.get("id") or ""), rec.get("dialogue_type"), [])
@@ -453,7 +560,7 @@ def topic_meta(files: Iterable[SourceFile],
         master_name = master(path)
         shapes: list[str] | None = None
         tokens: collections.Counter[str] | None = None
-        for rec in records:
+        for rec in unsplit(records):
             rtype = rec.get("type")
             if rtype == "Dialogue":
                 shapes, tokens = [], collections.Counter()
@@ -972,6 +1079,35 @@ def script_coverage(coverage: Coverage, en_files: list[SourceFile],
             coverage.used_english(("Script", sid, ""), "text")
 
 
+def copy_source(rec: dict[str, Any], ti: int,
+                es_infos: dict[tuple[int, str], dict[str, Any]]
+                ) -> tuple[str | None, str]:
+    """(the id whose English a Spanish-only copy translates, its match).
+
+    Follows the copies back to the first line that is no copy, so the female
+    twin of a speaker-sex copy (FmF of the chain Mm, MmF, Fm, FmF) reaches
+    Mm. The match is `MATCH_PLAYER_SEX_COPY` when `rec` itself is a female
+    twin, `MATCH_SEX_COPY` otherwise.
+    """
+    def prev_of(info: dict[str, Any]) -> dict[str, Any] | None:
+        return es_infos.get((ti, str(info.get("prev_id") or "").lower()))
+
+    how = MATCH_SEX_COPY
+    current, sibling = rec, None
+    for step in range(4):  # Mm, MmF, Fm, FmF: at most three copies deep
+        prev = prev_of(current)
+        found = sex_copy_of(current, prev, prev_of(prev) if prev else None)
+        if found is None:
+            break
+        if step == 0 and player_sex_copy_of(current, prev) is not None:
+            how = MATCH_PLAYER_SEX_COPY
+        sibling = found
+        current = es_infos.get((ti, found.lower()))
+        if current is None:
+            break
+    return sibling, how
+
+
 def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFile],
                 parent_fields: FieldView, coverage: Coverage | None = None, *,
                 master: Callable[[str], str], registry: Registry
@@ -1034,7 +1170,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 en_fields = en_in.get((j, en_id))
                 how = MATCH_FALLBACK
             if en_fields is None:
-                sibling = sex_copy_of(rec, es_infos.get((ti, str(rec.get("prev_id") or ""))))
+                sibling, how_copy = copy_source(rec, ti, es_infos)
                 if sibling is not None:
                     en_id = sibling
                     en_fields = en_in.get((j, sibling))
@@ -1042,7 +1178,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                         en_id = fallback[(ti, sibling)]
                         en_fields = en_in.get((j, en_id))
                     if en_fields is not None:
-                        how = MATCH_SEX_COPY
+                        how = how_copy
                     else:
                         en_id = k[1]
             if en_fields is not None and j is not None:
