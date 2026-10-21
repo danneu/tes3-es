@@ -6283,3 +6283,50 @@ before a word that begins with an "o" sound, and "e" for "y" before an
 Rejected: (1) "honorable ejecución" by the journal majority; it copies the
 English order. (2) Lower-case "Caramillo dorado" to match one stray
 "Arroz salado"; both name one school each.
+
+## 386. Names are held to the pixel width of the list that shows them (2026-10-21, amends 377)
+
+Context: DECISIONS 377 let a name run to 38 characters, an estimate of
+what the fixed 330 px dialogs hold, and planned an in-game check after.
+A measurement replaced the estimate (references/openmw commit f4bec41444214a7903bebd178389ca22ca13f646, MyGUI 3.4.3). OpenMW draws
+the shipped font (`layers/core/assets/Fonts/`) at 16 px with no kerning, and
+a line is the sum of the glyph advances. At GUI scale 1.0 the repair and
+recharge lists leave 277 px for a name and the quick-key magic selection
+273 px (`files/data/mygui/openmw_repair.layout`,
+`apps/openmw/mwgui/quickkeysmenu.cpp#MagicSelectionDialog::MagicSelectionDialog`);
+the spell merchant list is wider and every spell it sells is in the
+quick-key list too. That is about 34 average characters, not 38: release
+0.0.4 carries 33 names that clip, 20 of them scrolls. A name that appears in
+none of these lists (a constant-effect ring, a key, a potion, an ability)
+shows only in tooltips, the HUD and messages, which widen or wrap; 38 cut
+those for no reason, such as the Sanguine wisdom rings.
+
+Decision (owner 2026-10-21): (1) A name that can appear in a clipping list
+must fit the narrowest one it can appear in, measured in pixels in the
+shipped font: 273 px for spells, powers and items enchanted cast-when-used
+or cast-once, 277 px for weapons with a condition, armor and cast-on-strike
+items. Where 377 and the rules it amends name 38, they now read this
+budget. (2) A name no clipping list shows has no length limit; its full
+form is used. (3) The budget covers the name alone, not the " (N)" count
+the quick-key list adds to a stack. (4) A family no longer takes its
+longest member's shape for width: only a name over its budget is
+shortened, by the rungs of 377(1). (5) 377(3) to (5) stand: faction ranks
+stay at 31, "izq."/"der." stay, and never "d", a cut word or a
+one-letter abbreviation.
+
+Rejected: (1) Raising the cap to 40. It still cut keys
+of 41 to 43 characters that no list clips, and it let more clipped names
+through. (2) Reserving room for the stack count: about 46 scrolls would
+shorten instead of 19, for a count the inventory icon also shows. (3)
+Keeping the family rule: one 299 px scroll would put all 134 scrolls back
+to "Perg.", and about 250 names in all would be abbreviated though they fit.
+(4) Budgeting the magic menu: the player resizes it, and at the default
+36 % of a 1920 px view it holds about 570 px.
+
+Consequences: the lint measures names in pixels (TOOLING entry to follow).
+The 33 names over budget are shortened, and names shortened only for 38
+outside the lists regain their full form: the Sanguine wisdom rings and
+belts, the keys, and the potion families that dropped "Poción de". A family
+can now mix full and shortened members, such as "Pergamino" and "Perg.".
+The in-game look at 0.0.4 checks the clipped names and those within 8 px
+of their budget, the measurement's margin of error.
