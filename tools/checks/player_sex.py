@@ -35,7 +35,13 @@ review them, and many drafts still say what the male line says.
               past the sixth (the Construction Set's limit), the male line
               tests PcSex elsewhere too, or the twin's other filters differ;
   fields      the halves differ in speaker, data, sound, flags or result
-              script beyond its shown literals;
+              script beyond its shown literals; a voiced twin may sit on
+              its own sound path instead (align.twin_sound, DECISIONS
+              399(3));
+  race        the twin puts an article or adjective on %PCRace ("una
+              %PCRace", "%PCRace lista"): a race name prints in its one
+              masculine form, so nothing agrees across it (DECISIONS
+              398(1), `race_agreement`);
   order       the chain is broken: F.prev_id is not M, M.next_id is not F,
               another line of M's topic names M as its prev_id, or a later
               plugin would reorder the pair (later_conflicts);
@@ -80,7 +86,10 @@ dialogue, ...; extra columns are ignored) by the substitutions of the
 layer's `player-sex-words` table (masculine, feminine, note: whole words,
 case-insensitive, the first letter's case kept, longest first). It writes
 the TSV `split` reads, with the male text and the rules used beside the
-draft. The draft is for a writer to correct; nothing applies it but `split`.
+draft; the rules column also names, as "left:<hit>", each hit of the scan
+(tools/checks/player_sex_scan.py#hits_2p) the draft still holds, a word the
+table has no row for. The draft is for a writer to correct; nothing applies
+it but `split`.
 
 `split` reads plugin, male_id, dialogue, text (the reviewed female text,
 escaped as aligned.tsv escapes it) and an optional note, makes each pair in
@@ -456,6 +465,40 @@ def sameness(row: PairRow, male: Located) -> str:
     return ""
 
 
+# The words that agree with a noun right before it: articles, determiners
+# and the short adjectives that drop their ending ("buen", "mal").
+RACE_DETERMINERS: frozenset[str] = frozenset({
+    "un", "una", "unos", "unas", "el", "la", "los", "las", "este", "esta", "estos", "estas",
+    "ese", "esa", "esos", "esas", "aquel", "aquella", "otro", "otra", "otros", "otras",
+    "ningún", "ninguno", "ninguna", "algún", "alguno", "alguna", "buen", "buena", "mal",
+    "mala", "gran", "todo", "toda", "nuestro", "nuestra", "vuestro", "vuestra", "tanto",
+    "tanta", "mucho", "mucha", "cierto", "cierta", "del", "al"})
+# Words in -o or -a next to %PCRace that agree with nothing: prepositions,
+# adverbs and pronouns.
+RACE_FUNCTION: frozenset[str] = frozenset({
+    "para", "como", "contra", "hasta", "nada", "ahora", "cada", "algo", "eso", "esto",
+    "aquello", "nunca", "pero", "tampoco", "luego", "solo", "sola"})
+RACE_BEFORE = re.compile(r"(?<![\w%])(\w+)\s+(?=%PCRace\b)", re.IGNORECASE)
+RACE_AFTER = re.compile(r"(?<=%PCRace)\s+(\w+)\b", re.IGNORECASE)
+
+
+def race_agreement(text: str) -> list[str]:
+    """The words of `text` that agree with %PCRace: a determiner right
+    before it, or a word in -o, -a, -os, -as right before or after it that
+    is not one of RACE_FUNCTION ("maldito %PCRace", "%PCRace lista")."""
+    out: list[str] = []
+    if "%pcrace" not in text.lower():
+        return out
+    for before, pattern in ((True, RACE_BEFORE), (False, RACE_AFTER)):
+        for m in pattern.finditer(text):
+            word = m.group(1).lower()
+            if word in RACE_FUNCTION:
+                continue
+            if (before and word in RACE_DETERMINERS) or re.search(r"[oa]s?$", word):
+                out.append(f"{m.group(1)} %PCRace" if before else f"%PCRace {m.group(1)}")
+    return out
+
+
 def check(table: Table, index: Index) -> list[Problem]:
     problems: list[Problem] = []
     listed: set[tuple[str, str]] = set()
@@ -474,6 +517,11 @@ def check(table: Table, index: Index) -> list[Problem]:
         for kind, detail in broken:
             problems.append(Problem(kind, f"{row.where()} {row.shown()}", detail))
         if not any(kind == "twin" for kind, _ in broken):
+            twin = male.after()
+            for found in race_agreement(str((twin or {}).get("text") or "")):
+                problems.append(Problem("race", f"{row.where()} {row.shown()}",
+                                        f"\"{found}\" agrees with %PCRace, which prints one "
+                                        "masculine name; reword it (DECISIONS 398(1))"))
             moved = changed(row, male)
             if moved:
                 problems.append(Problem("changed", f"{row.where()} {row.shown()}", moved))
@@ -610,8 +658,16 @@ def draft_rows(rows: list[list[str]], index: Index, swaps: list[Swap]) -> list[l
         text = str(male.rec.get("text") or "")
         proposal, used = draft(text, swaps, male.kind in markers.MARKED_KINDS)
         out.append([plugin, male_id, dialogue, align.esc(proposal), "",
-                    align.esc(text), ", ".join(used)])
+                    align.esc(text), ", ".join(used + left_hits(proposal))])
     return out
+
+
+def left_hits(proposal: str) -> list[str]:
+    """The scan's hits the draft left in place, as "left:<hit>": a word the
+    words table has no row for ("hijo mío" before it had one), which the
+    writer must change by hand and the table may want."""
+    from tools.checks.player_sex_scan import hits_2p
+    return ["left:" + hit for hit in hits_2p(markers.shown(proposal))]
 
 
 # --- split --------------------------------------------------------------------

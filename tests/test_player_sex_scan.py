@@ -45,6 +45,35 @@ def same_sex(value: int, **rec: object) -> dict[str, object]:
                          "value": {"type": "Integer", "data": value}}], **rec}
 
 
+class SoloAndTitleTest(unittest.TestCase):
+    """The shapes the ps-p3 writers found unflagged (STATUS A348)."""
+
+    def test_alone_agreeing_with_the_player_hits(self) -> None:
+        for text in ("Se ve que sabes cuidarte solo. Antes de que te inscriba...",
+                     "Si tienes monedas de sobra, puedes aprender solo.",
+                     "En vez de eso, vas a morir solo.",
+                     "Ya puedes irte solo, ¿no?",
+                     "Tendrás que arreglártelas solo!"):
+            self.assertTrue([h for h in scan.hits_2p(text) if h.startswith("solo:")], text)
+
+    def test_only_and_someone_elses_alone_do_not_hit(self) -> None:
+        for text in ("Vienes solo a charlar.",
+                     "Cúrate y déjame solo.",
+                     "Mis guardias saben cuidarse solos.",
+                     "No podría arreglármelas solo.",
+                     "Estoy bastante solo.",
+                     "Este asunto no va a resolverse solo, y no lo haré yo."):
+            self.assertEqual([h for h in scan.hits_2p(text) if h.startswith("solo:")], [], text)
+
+    def test_the_players_title_hits_in_any_person_but_the_givers_own(self) -> None:
+        for text in ("¡Saludos, mi campeón de los cacharros!",
+                     "Este comportamiento es impropio del campeón de los cacharros, %PCName.",
+                     "¡Aquí y ahora te bautizo campeón de los cacharros!"):
+            self.assertIn("title:campeón de los cacharros", scan.hits_2p(text), text)
+        self.assertEqual(scan.hits_2p("Tendré que seguir siendo mi propio campeón de los "
+                                      "cacharros."), [])
+
+
 class FixedPlayerSexTest(unittest.TestCase):
     NPCS = {"alven salas", "habasi"}
     FEMALE = {"habasi"}

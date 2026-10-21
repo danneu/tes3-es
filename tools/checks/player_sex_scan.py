@@ -18,7 +18,16 @@ layer layout; the hit rules are the same:
   voc     a masculine vocative set off by punctuation (", amigo.",
           "¡Bienvenido", "Sí, señor");
   mismo   "tú mismo", "ti mismo", "tú solo";
+  solo    "solo" for "alone" closing a clause after a verb the player
+          does: an enclitic "te" ("sabes cuidarte solo.") or a
+          second-person modal and an infinitive ("puedes aprender solo.",
+          "vas a morir solo.");
+  title   a title the game gives the player, wherever the line names it
+          ("campeón de los cacharros", PLAYER_TITLES): it is said of the
+          player in the third person as often as to her;
   pc1     the player's first person in a Choice label ("Sí, soy digno").
+The solo and title rules are this scan's, not T58's: the ps-p3 writers
+found their lines unflagged (STATUS A348).
 Two refinements over T58 drop hits that do not gender the player:
   - a bare predicate that is a whole faction rank name ("cuando seas
     consejero", "para ser hermano de la Casa"): the rank record serves
@@ -164,6 +173,26 @@ BIENV_RE = re.compile(rf"(?<!{W})(?P<w>bienvenido)(?!{W})", re.IGNORECASE)
 MISMO_RE = re.compile(
     rf"(?<!{W})(?P<w>(?:tú|ti|usted)\s+mismo|contigo\s+mismo|tú\s+solo(?=\s*[,.!?;]))(?!{W})",
     re.IGNORECASE)
+# "solo" for "alone" agreeing with the player, closing a clause: after an
+# enclitic second-person "te" ("cuidarte solo"), or after a second-person
+# modal and an infinitive ("puedes aprender solo", "vas a morir solo").
+# "solo" for "only" never closes a clause, so the punctuation keeps it out.
+SOLO_MODALS = (r"puedes|podrás|podrías|sabes|sabrás|vas\s+a|irás\s+a|tienes\s+que|"
+               r"tendrás\s+que|tendrías\s+que|debes|deberás|deberías|quieres|querrás|"
+               r"intenta|trata\s+de|aprende\s+a|aprenderás\s+a")
+INFINITIVE = r"[aeiáéí]r"
+CLITICS = r"(?:te|me|nos|l[aeo]s?|se)?(?:l[aeo]s?)?"
+SOLO_RE = re.compile(
+    rf"(?<!{W})(?P<w>(?:(?:{SOLO_MODALS})\s+{W}*?{INFINITIVE}{CLITICS}|{W}*?{INFINITIVE}te(?:l[aeo]s?)?)"
+    rf"\s+solos?)(?=\s*[,.!?;…])", re.IGNORECASE)
+# The titles the game gives the player. Each names her wherever it occurs,
+# in the third person too ("es impropio del campeón de los cacharros"),
+# but not after "propio": the giver keeps it himself ("seguir siendo mi
+# propio campeón de los cacharros").
+PLAYER_TITLES: tuple[str, ...] = ("campeón de los cacharros",)
+TITLE_RE = re.compile(
+    r"(?<!" + W + r")(?<!propio )(?P<w>" + "|".join(re.escape(t) for t in PLAYER_TITLES)
+    + r")(?!" + W + r")", re.IGNORECASE)
 PC1 = (r"soy|estoy|estaba|estuve|fui|he\s+sido|he\s+estado|seré|estaré|sería|"
        r"me\s+siento|me\s+sentí|me\s+he\s+vuelto|me\s+quedo|me\s+quedé|quedé|"
        r"me\s+encuentro|me\s+encontré|me\s+vi|me\s+veo|parezco|sigo|llegué|"
@@ -234,6 +263,15 @@ def hits_2p(text: str, ranks: frozenset[str] = frozenset()) -> list[str]:
             out.append('voc:' + m.group('w'))
     for m in MISMO_RE.finditer(text):
         out.append('mismo:' + m.group('w'))
+    low = text.lower()
+    # A substring test first: most lines hold neither, and the scan runs
+    # the rules over every line.
+    if 'solo' in low:
+        for m in SOLO_RE.finditer(text):
+            out.append('solo:' + SPACES.sub(' ', m.group('w')))
+    if any(title in low for title in PLAYER_TITLES):
+        for m in TITLE_RE.finditer(text):
+            out.append('title:' + m.group('w'))
     return out
 
 

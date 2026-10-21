@@ -411,6 +411,32 @@ class CrossPluginChainTests(unittest.TestCase):
                                      [[PLUGIN, "10", "", "Hola, forastera."]])
 
 
+class RaceAgreementTests(unittest.TestCase):
+    """DECISIONS 398(1): nothing agrees across %PCRace in a female twin."""
+
+    def test_an_article_or_adjective_on_the_race_is_found(self) -> None:
+        self.assertEqual(player_sex.race_agreement("eres una %PCRace de recursos"),
+                         ["una %PCRace"])
+        self.assertEqual(player_sex.race_agreement("Pareces un %PCRace listo."),
+                         ["un %PCRace", "%PCRace listo"])
+        self.assertEqual(player_sex.race_agreement("¡Maldita %PCRace!"), ["Maldita %PCRace"])
+
+    def test_the_race_as_a_form_of_address_is_fine(self) -> None:
+        for text in ("Es obvio que tienes recursos, %PCRace.", "me crees tonta, %PCRace",
+                     "para %PCRace como tú", "%PCRace, lista ya", "la gente %PCRace que viene"):
+            self.assertEqual(player_sex.race_agreement(text), [], text)
+
+    def test_the_gate_reports_it_on_the_twin_only(self) -> None:
+        gate = PairGateTests("test_split_makes_the_p2_shape_and_passes")
+        gate.setUp()
+        self.addCleanup(gate.doCleanups)
+        gate.edit("10", text="Pareces un %PCRace listo.")
+        gate.edit("10F", text="Pareces una %PCRace lista.")
+        self.assertEqual(sorted({kind for kind in gate.kinds()}), ["changed", "race"])
+        gate.edit("10F", text="Pareces capaz, %PCRace.")
+        self.assertNotIn("race", gate.kinds())
+
+
 class DraftTests(unittest.TestCase):
     SWAPS = [("bienvenido", "bienvenida"), ("forastero", "@forastera#"),
              ("señor", "señora"), ("mi amigo", "@mi amiga#"), ("amigo", "amiga")]
@@ -428,6 +454,22 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(text, "Bienvenida, @forastera#. @Forastera#, @mi amiga#, señores no.")
         self.assertIn("mi amigo>@mi amiga#", used)
         self.assertNotIn("amigo>amiga", used)
+
+    def test_a_draft_names_the_scan_hits_it_left(self) -> None:
+        # Intent: the twins of 223464930179589062 kept "hijo mío" because the
+        # table had no row; the writer and the table owner must see that.
+        index = PairGateTests("test_split_makes_the_p2_shape_and_passes")
+        index.setUp()
+        self.addCleanup(index.doCleanups)
+        index.edit("20", text="No estás bien, hijo mío.")
+        rows = player_sex.draft_rows([[PLUGIN, "20", ""]], index.index(), self.swaps())
+        self.assertIn("left:voc:hijo mío", rows[0][6])
+
+    def test_the_layer_table_drafts_the_vocative_hijo_mio(self) -> None:
+        from tools.layout import tree
+        swaps = player_sex.read_words([tree().place("core", "player-sex-words")])
+        text, _ = player_sex.draft("No estás bien, hijo mío. Tu hijo no.", swaps, linked=True)
+        self.assertEqual(text, "No estás bien, hija mía. Tu hijo no.")
 
     def test_a_voice_draft_carries_no_marks(self) -> None:
         text, _ = player_sex.draft("¡Forastero!", self.swaps(), linked=False)
