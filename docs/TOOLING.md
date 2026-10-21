@@ -3517,3 +3517,52 @@ Consequences: the dump readers took 53.0 CPU-s against 62.4 (STATUS
 A356), with every metric, ratchet row, log and report byte-identical. A
 new check that reads an English dump calls `english.load`, not
 `json.load`.
+
+## 407. The voice-progress rewrite keeps README's spacing; `unsplit` drops a twin's own clip (2026-10-21)
+
+Context: two voice tools left things behind. First, `just voice-ui` runs
+`tools/voice/voice_progress.py` after every promote, and the tool rebuilt
+the whole marked block of README.md as the start marker, the image line and
+the end marker with no blank line between them. README.md has a blank line
+after the start marker, so every promote changed README.md, even when the
+numbers had not moved. Second, `python3 -m tools.checks.player_sex unsplit`
+deletes a female twin, but a voiced twin may have its own clip at the male
+clip path plus `F` (TOOLING 402). That clip and its provenance entry stayed
+behind with no line to play them.
+
+Decision: (1) `tools/voice/voice_progress.py#splice` replaces only the
+content between the markers and keeps the whitespace around it, blank lines
+included; empty markers get the line on a line of its own.
+`progress_line` renders just the image line, and `update_readme` writes
+nothing when the splice gives the same text. A test round-trips the current
+README.md byte for byte with the image path `main` computes.
+(2) `unsplit` records each removed pair's twin clip key
+(`tools/checks/player_sex.py#twin_clip`, from `align.twin_sound_path` of the
+male line's sound). After the files are written,
+`tools/checks/player_sex.py#drop_twin_clips` deletes each such clip with
+`tools/voice/clips.py#drop` (the file, its provenance entry, its promoted
+candidate and its cached duration), and the command prints "dropped twin
+clip <key>". A clip that a live line still plays stays, and the output
+names the line ("kept twin clip <key>, still played by <id>"): twins of
+male lines that share one recording share one twin clip, as the five twins
+of n/f/bIdl_NF007 would. `--dry-run` reports "would drop" and changes
+nothing. The voice modules are imported only on this path, so the
+`player-sex` gate does not load them.
+
+Rejected: (1) Removing the blank line from README.md: a Markdown formatter
+or a hand edit can bring it back, and the tool would fight it again; the
+tool should not own the spacing. (2) A second delete routine in
+`player_sex`: `clips drop` already knows the file's case-folded spelling,
+the provenance key, the candidate and the cache, and two copies would
+drift. (3) Dropping the clip only when the twin sat on its own path: a clip
+can stand there while the twin still plays the male clip (a promote that
+failed halfway, a hand edit), and nothing plays it once the twin is gone.
+(4) Calling `clips drop` with the voiced lines of the layer: `drop` moves
+twins that sit on the clip back to the male path, which is wrong for a
+twin that is not being undone; the clip is kept for it instead.
+
+Consequences: a promote that leaves the numbers alone no longer touches
+README.md, and a promote that moves them changes only the image line and
+the SVG. An "unsplit:" pair of a run leaves no orphan clip or provenance
+entry, so `voice-progress` and the voice UI do not count a clip no line
+uses.
