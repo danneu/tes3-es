@@ -6535,3 +6535,34 @@ which nothing in the English says. (2) "misión de sanadora seglar" in
 two against four. (3) "No pareces una más de estos cultistas" in (3): a
 feminine partitive on a masculine group, the shape 393 rejected; the
 reword drops only the "another".
+
+## 413. A female twin shares its male line's keep rows; the sermon and Trebonius split (2026-10-21, extends 312, 388)
+
+Context: Dagoth Gares's sermon (14148643117627102, topic "Dagoth Ur")
+says "si eres digno" to the player, so 388 gives it a female twin. It is
+in `variety-keep.txt`, which keeps its "compartisteis", and no script
+edits such a record; its twin, a record of its own, failed `variety` on
+the same word (STATUS A344). Trebonius's "Eres el nuevo archimago"
+(2047130459593218715) could not split while our file held the line that
+follows it in the game before it (TOOLING 409). The owner ruled on both
+on 2026-10-21.
+
+Decision: (1) A female twin shares its male line's rows in
+`variety-keep.txt` and `spell-nofix.txt`: the two halves are one line in
+two forms, so the register or misspelling a row keeps is kept in both.
+No row for a twin is added by hand. (2) The owner approves, one id at a
+time, a script split of a listed line; the first is the sermon. Its twin
+changes only "digno" to "digna": "un amigo fiel" is Dagoth Ur and stays.
+(3) 145448221388318435 moves after its prev_id in our Trebonius file, the
+order the engine already gives it, so 2047130459593218715 can split; its
+twin follows 393(4) for the rank name "archimago".
+
+Rejected: (1) A hand row per twin in the keep lists: every split of a
+listed line would wait on the owner for a row that only repeats the male
+line's. (2) Leaving the sermon masculine: a female player would read
+"si eres digno" in one of the few lines that judge her worth. (3)
+Leaving Trebonius held: the move changes no merged order.
+
+Consequences: run ps-p5 splits both lines; the sermon's twin text is
+final in the split TSV, since `batch-extract` gives no writer a listed
+line.
