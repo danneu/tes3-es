@@ -156,7 +156,8 @@ break: "forastera" does not contain "forastero", and the same goes for
   of the word (the match length is the keyword length,
   `keywordsearch.cpp:62`). It is not useful here.
 - Side finding: the Bloodmoon topic id `Imperial @ley#` (topics.tsv row for
-  "Imperial law"; `layers/core/plugins/Bloodmoon (es)/24_Dialogue/0746_Imperial_ley.json`)
+  "Imperial law"; since STATUS A280 renamed to "ley imperial",
+  `layers/core/plugins/Bloodmoon (es)/24_Dialogue/0746_ley_imperial.json`)
   contains the markers itself. No text can link it: any `@ley#` in a line is
   cut out as an explicit link to "ley". The id appears in nothing in `layers/core/plugins/`
   except its own record. This deserves a separate look; it does not block
