@@ -562,6 +562,42 @@
     "flags": "",
     "id": "2394055021218723078",
     "prev_id": "19248100042098815377",
+    "next_id": "2394055021218723078F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "turedus talanian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy %Name, jefe de la guardia mercenaria del maestro Aryon. Velar por la prosperidad de Tel Vos y del pueblo de Vos es mi oficio. Y, por lo que veo, el tuyo es la aventura. Si eres aventurero, ¿te interesaría un pequeño trabajo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Turedus Talanian"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2394055021218723078F",
+    "prev_id": "2394055021218723078",
     "next_id": "32612754536689238",
     "data": {
       "dialogue_type": "Greeting",
@@ -578,14 +614,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Soy %Name, jefe de la guardia mercenaria del maestro Aryon. Velar por la prosperidad de Tel Vos y del pueblo de Vos es mi oficio. Y, por lo que veo, el tuyo es la aventura. Si eres aventurero, ¿te interesaría un pequeño trabajo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Turedus Talanian"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "32612754536689238",
-    "prev_id": "2394055021218723078",
+    "prev_id": "2394055021218723078F",
     "next_id": "2819329572163369535",
     "data": {
       "dialogue_type": "Greeting",
@@ -646,7 +694,7 @@
     "flags": "",
     "id": "289451319721329870",
     "prev_id": "2819329572163369535",
-    "next_id": "2647830024823227260",
+    "next_id": "289451319721329870F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -684,6 +732,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sjorvar Horse-Mouth; SameFaction = 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "289451319721329870F",
+    "prev_id": "289451319721329870",
+    "next_id": "2647830024823227260",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sjorvar horse-mouth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. %Name es mi nombre, %Class es mi oficio. Con gusto comparto un pequeño consejo o las tradiciones de Morrowind con un compañero de los Espadas. ¿O prefieres ponerte al día con los últimos rumores?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sjorvar Horse-Mouth; SameFaction = 1;"
@@ -692,7 +809,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2647830024823227260",
-    "prev_id": "289451319721329870",
+    "prev_id": "289451319721329870F",
     "next_id": "19725136393170829521",
     "data": {
       "dialogue_type": "Greeting",
@@ -729,7 +846,7 @@
     "flags": "",
     "id": "19725136393170829521",
     "prev_id": "2647830024823227260",
-    "next_id": "93911819622916161",
+    "next_id": "19725136393170829521F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -767,6 +884,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Gildan"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19725136393170829521F",
+    "prev_id": "19725136393170829521",
+    "next_id": "93911819622916161",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gildan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un pequeño consejo o las tradiciones de Morrowind con un compañero de los Espadas. ¿O prefieres ponerte al día con los últimos rumores?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Gildan"
@@ -775,7 +961,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "93911819622916161",
-    "prev_id": "19725136393170829521",
+    "prev_id": "19725136393170829521F",
     "next_id": "1965551382166116918",
     "data": {
       "dialogue_type": "Greeting",
@@ -823,7 +1009,7 @@
     "flags": "",
     "id": "1965551382166116918",
     "prev_id": "93911819622916161",
-    "next_id": "8849190131515611309",
+    "next_id": "1965551382166116918F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -861,6 +1047,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Surane Leoriane"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1965551382166116918F",
+    "prev_id": "1965551382166116918",
+    "next_id": "8849190131515611309",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "surane leoriane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un pequeño consejo o las tradiciones de Morrowind con un compañero de los Espadas. ¿O prefieres ponerte al día con los últimos rumores?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Surane Leoriane"
@@ -869,7 +1124,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8849190131515611309",
-    "prev_id": "1965551382166116918",
+    "prev_id": "1965551382166116918F",
     "next_id": "223762283268926844",
     "data": {
       "dialogue_type": "Greeting",
@@ -906,7 +1161,7 @@
     "flags": "",
     "id": "223762283268926844",
     "prev_id": "8849190131515611309",
-    "next_id": "1337032320136417008",
+    "next_id": "223762283268926844F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -944,6 +1199,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Nine-Toes"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223762283268926844F",
+    "prev_id": "223762283268926844",
+    "next_id": "1337032320136417008",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nine_toes",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un pequeño consejo o las tradiciones de Morrowind con un compañero de los Espadas. ¿O prefieres ponerte al día con los últimos rumores?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Nine-Toes"
@@ -952,7 +1276,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1337032320136417008",
-    "prev_id": "223762283268926844",
+    "prev_id": "223762283268926844F",
     "next_id": "346831545293641012",
     "data": {
       "dialogue_type": "Greeting",
@@ -989,7 +1313,7 @@
     "flags": "",
     "id": "346831545293641012",
     "prev_id": "1337032320136417008",
-    "next_id": "440925581111718415",
+    "next_id": "346831545293641012F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1027,6 +1351,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tyermallin"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "346831545293641012F",
+    "prev_id": "346831545293641012",
+    "next_id": "440925581111718415",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tyermaillin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un pequeño consejo o las tradiciones de Morrowind con un compañero de los Espadas. ¿O prefieres ponerte al día con los últimos rumores?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Tyermallin"
@@ -1035,7 +1428,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "440925581111718415",
-    "prev_id": "346831545293641012",
+    "prev_id": "346831545293641012F",
     "next_id": "202916396438628896",
     "data": {
       "dialogue_type": "Greeting",
@@ -1072,7 +1465,7 @@
     "flags": "",
     "id": "202916396438628896",
     "prev_id": "440925581111718415",
-    "next_id": "2638925987740827613",
+    "next_id": "202916396438628896F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1110,6 +1503,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Rithleen"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "202916396438628896F",
+    "prev_id": "202916396438628896",
+    "next_id": "2638925987740827613",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rithleen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un pequeño consejo o las tradiciones de Morrowind con un compañero de los Espadas. ¿O prefieres ponerte al día con los últimos rumores?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Rithleen"
@@ -1118,7 +1580,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2638925987740827613",
-    "prev_id": "202916396438628896",
+    "prev_id": "202916396438628896F",
     "next_id": "417616056169485215",
     "data": {
       "dialogue_type": "Greeting",
@@ -1155,7 +1617,7 @@
     "flags": "",
     "id": "417616056169485215",
     "prev_id": "2638925987740827613",
-    "next_id": "709011187276459990",
+    "next_id": "417616056169485215F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1193,6 +1655,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Rithleen"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "417616056169485215F",
+    "prev_id": "417616056169485215",
+    "next_id": "709011187276459990",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "elone",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. Me llamo %Name y mi oficio es %Class. Con gusto comparto un pequeño consejo o las tradiciones de Morrowind con un compañero de los Espadas. ¿O prefieres ponerte al día con los últimos rumores?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Rithleen"
@@ -1201,7 +1732,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "709011187276459990",
-    "prev_id": "417616056169485215",
+    "prev_id": "417616056169485215F",
     "next_id": "14007870565525408",
     "data": {
       "dialogue_type": "Greeting",
@@ -1238,7 +1769,7 @@
     "flags": "",
     "id": "14007870565525408",
     "prev_id": "709011187276459990",
-    "next_id": "1257230016477518492",
+    "next_id": "14007870565525408F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -1254,14 +1785,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Hola, %PCName. Bienvenido al Templo de Ald'ruhn. Decidí estudiar para el sacerdocio. Gracias a ti.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ienas Sarandas;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14007870565525408F",
+    "prev_id": "14007870565525408",
+    "next_id": "1257230016477518492",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ienas sarandas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Ald-ruhn, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, %PCName. Bienvenida al Templo de Ald'ruhn. Decidí estudiar para el sacerdocio. Gracias a ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Ienas Sarandas;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1257230016477518492",
-    "prev_id": "14007870565525408",
+    "prev_id": "14007870565525408F",
     "next_id": "9188219402660627392",
     "data": {
       "dialogue_type": "Greeting",
@@ -1629,7 +2208,7 @@
     "flags": "",
     "id": "2915120557314599517",
     "prev_id": "11198177183109011497",
-    "next_id": "28949221712991116603",
+    "next_id": "2915120557314599517F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -1656,6 +2235,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2915120557314599517F",
+    "prev_id": "2915120557314599517",
+    "next_id": "28949221712991116603",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCName. Bienvenida a la humilde tienda de Tiras Sadus, mercader y proveedor de mercancía general de calidad. ¿Te hablo de mi oficio? ¿O te interesaría hacer un pequeño trabajo para mí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Tiras Sadus;"
@@ -1664,8 +2301,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28949221712991116603",
-    "prev_id": "2915120557314599517",
-    "next_id": "5074126063062632704",
+    "prev_id": "2915120557314599517F",
+    "next_id": "28949221712991116603F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -1692,6 +2329,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Tiras Sadus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28949221712991116603F",
+    "prev_id": "28949221712991116603",
+    "next_id": "5074126063062632704",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiras sadus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida de nuevo. Echa un vistazo tú misma. Revisa lo que ofrezco. ¿O te hablo de mi oficio? ¿O quizás... te interesaría hacer un pequeño trabajo para mí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Tiras Sadus;"
@@ -1700,7 +2395,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5074126063062632704",
-    "prev_id": "28949221712991116603",
+    "prev_id": "28949221712991116603F",
     "next_id": "7880254142531930604",
     "data": {
       "dialogue_type": "Greeting",
@@ -1989,7 +2684,7 @@
     "flags": "",
     "id": "169571984737676950",
     "prev_id": "1882228456148144493",
-    "next_id": "13162238831432121284",
+    "next_id": "169571984737676950F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2016,6 +2711,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "169571984737676950F",
+    "prev_id": "169571984737676950",
+    "next_id": "13162238831432121284",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida de nuevo, %PCName. Si ves algo que quieras, avísame.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Savile Imayn"
@@ -2024,8 +2777,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13162238831432121284",
-    "prev_id": "169571984737676950",
-    "next_id": "785113791011226478",
+    "prev_id": "169571984737676950F",
+    "next_id": "13162238831432121284F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2041,14 +2794,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Bienvenido, forastero. ¿Vienes a comerciar? ¿O hay algo que quieras discutir?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13162238831432121284F",
+    "prev_id": "13162238831432121284",
+    "next_id": "785113791011226478",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kurapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, @forastera#. ¿Vienes a comerciar? ¿O hay algo que quieras discutir?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "785113791011226478",
-    "prev_id": "13162238831432121284",
+    "prev_id": "13162238831432121284F",
     "next_id": "89118641342614358",
     "data": {
       "dialogue_type": "Greeting",
@@ -2347,7 +3148,7 @@
     "flags": "",
     "id": "226127509625010191",
     "prev_id": "218541500069228263",
-    "next_id": "308952045362506783",
+    "next_id": "226127509625010191F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2374,6 +3175,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlanders; PCCrime >=100;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "226127509625010191F",
+    "prev_id": "226127509625010191",
+    "next_id": "308952045362506783",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entre los tuyos tienes fama de ladrón. Los ladrones no nos sirven de nada, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlanders; PCCrime >=100;"
@@ -2382,7 +3241,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "308952045362506783",
-    "prev_id": "226127509625010191",
+    "prev_id": "226127509625010191F",
     "next_id": "298231960258120297",
     "data": {
       "dialogue_type": "Greeting",
@@ -2479,6 +3338,42 @@
     "flags": "",
     "id": "2839730592492923122",
     "prev_id": "5834271623047515232",
+    "next_id": "2839730592492923122F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Guard",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ocúpate de tus asuntos. Pero te tengo vigilado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2839730592492923122F",
+    "prev_id": "2839730592492923122",
     "next_id": "636913111012028406",
     "data": {
       "dialogue_type": "Greeting",
@@ -2495,14 +3390,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Ocúpate de tus asuntos. Pero te tengo vigilado.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "636913111012028406",
-    "prev_id": "2839730592492923122",
+    "prev_id": "2839730592492923122F",
     "next_id": "216151629987998390",
     "data": {
       "dialogue_type": "Greeting",
@@ -2995,7 +3902,7 @@
     "flags": "",
     "id": "69457839300032685",
     "prev_id": "1398131742360023293",
-    "next_id": "13480237132727724150",
+    "next_id": "69457839300032685F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 60,
@@ -3022,6 +3929,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "69457839300032685F",
+    "prev_id": "69457839300032685",
+    "next_id": "13480237132727724150",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El @forastera# triunfa, ¿eh, Nerevarine? Primero eres un forajido y luego un héroe. No seas tímido. Aprovéchalo mientras dure.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3030,8 +3995,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13480237132727724150",
-    "prev_id": "69457839300032685",
-    "next_id": "15394260820452947",
+    "prev_id": "69457839300032685F",
+    "next_id": "13480237132727724150F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 30,
@@ -3058,6 +4023,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13480237132727724150F",
+    "prev_id": "13480237132727724150",
+    "next_id": "15394260820452947",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El @forastera# triunfa, ¿eh, Nerevarine? Primero eres un forajido y luego un héroe. No seas tímido. Aprovéchalo mientras dure.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition 10"
@@ -3066,7 +4089,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15394260820452947",
-    "prev_id": "13480237132727724150",
+    "prev_id": "13480237132727724150F",
     "next_id": "21517154101711411297",
     "data": {
       "dialogue_type": "Greeting",
@@ -3911,6 +4934,64 @@
     "flags": "",
     "id": "220444499162916029",
     "prev_id": "27760312092948620127",
+    "next_id": "220444499162916029F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Redoran",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCName. Falso Encarnado. Agente del emperador. Forajido. Descreído. La Casa Redoran sabe cómo tratar a los forasteros como tú.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Redoran; Samefaction = 0; Journal \"A2_6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "220444499162916029F",
+    "prev_id": "220444499162916029",
     "next_id": "22604184531985211752",
     "data": {
       "dialogue_type": "Greeting",
@@ -3949,6 +5030,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Redoran; Samefaction = 0; Journal \"A2_6_Incarnate\" >= 50"
@@ -3957,7 +5049,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22604184531985211752",
-    "prev_id": "220444499162916029",
+    "prev_id": "220444499162916029F",
     "next_id": "8010271431137827579",
     "data": {
       "dialogue_type": "Greeting",

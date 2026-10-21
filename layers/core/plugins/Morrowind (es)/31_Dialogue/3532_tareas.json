@@ -356,6 +356,64 @@
     "flags": "",
     "id": "302282965540839548",
     "prev_id": "2022786072039829140",
+    "next_id": "302282965540839548F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Un guardia Hlaalu se robó un casco del Fundador de una de nuestras tumbas. ¿Estarías dispuesto a recuperar este casco del Fundador de manos de los impíos Hlaalu?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_FindDalobar",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Courier",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "302282965540839548F",
+    "prev_id": "302282965540839548",
     "next_id": "2073414532732426400",
     "data": {
       "dialogue_type": "Topic",
@@ -394,6 +452,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -402,7 +471,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2073414532732426400",
-    "prev_id": "302282965540839548",
+    "prev_id": "302282965540839548F",
     "next_id": "30051117202506019436",
     "data": {
       "dialogue_type": "Topic",
@@ -595,6 +664,53 @@
     "flags": "",
     "id": "13848608238057368",
     "prev_id": "31490634401216",
+    "next_id": "13848608238057368F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que eres digno del título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_VenimHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13848608238057368F",
+    "prev_id": "13848608238057368",
     "next_id": "3264025540281619986",
     "data": {
       "dialogue_type": "Topic",
@@ -622,6 +738,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank"
@@ -630,7 +757,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3264025540281619986",
-    "prev_id": "13848608238057368",
+    "prev_id": "13848608238057368F",
     "next_id": "42726710987518585",
     "data": {
       "dialogue_type": "Topic",
@@ -689,6 +816,75 @@
     "flags": "",
     "id": "42726710987518585",
     "prev_id": "3264025540281619986",
+    "next_id": "42726710987518585F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Tendré más tareas para ti cuando seas consejero de la Casa Redoran. ¿Ya consultaste qué necesitas para tu ascenso? Tal vez deberías hablar con Faral Retheran en Vivec. Oí que buscaba a alguien que le hiciera unos encargos.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Stronghold",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_ArobarKidnap",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CalderaDisrupt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "42726710987518585F",
+    "prev_id": "42726710987518585",
     "next_id": "1975635751737631429",
     "data": {
       "dialogue_type": "Topic",
@@ -738,6 +934,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -746,7 +953,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1975635751737631429",
-    "prev_id": "42726710987518585",
+    "prev_id": "42726710987518585F",
     "next_id": "12006133752972016106",
     "data": {
       "dialogue_type": "Topic",
@@ -910,6 +1117,64 @@
     "flags": "",
     "id": "327319471486016137",
     "prev_id": "27759162131210123700",
+    "next_id": "327319471486016137F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "athyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "Por desgracia, no tengo tareas para alguien de tu rango. Puede que ya estés listo para el ascenso. Si tienes necesidad de más tareas, habla con Faral Retheran en Vivec o con Theldyn Virith en Ald Velothi.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MadMilk",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Shurinbaal",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "327319471486016137F",
+    "prev_id": "327319471486016137",
     "next_id": "32710193792988428951",
     "data": {
       "dialogue_type": "Topic",
@@ -948,6 +1213,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -956,7 +1232,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32710193792988428951",
-    "prev_id": "327319471486016137",
+    "prev_id": "327319471486016137F",
     "next_id": "31124246251162310327",
     "data": {
       "dialogue_type": "Topic",
@@ -1838,7 +2114,7 @@
     "flags": "",
     "id": "285766392810625159",
     "prev_id": "2864222003214338764",
-    "next_id": "2369014829158617836",
+    "next_id": "285766392810625159F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1865,6 +2141,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "285766392810625159F",
+    "prev_id": "285766392810625159",
+    "next_id": "2369014829158617836",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "faral retheran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "No tengo tareas para ti, %PCRank. Vuelve a hablar conmigo cuando seas hermana de la Casa Redoran.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_CowardDisgrace",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1873,7 +2207,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2369014829158617836",
-    "prev_id": "285766392810625159",
+    "prev_id": "285766392810625159F",
     "next_id": "564053211407626175",
     "data": {
       "dialogue_type": "Topic",
@@ -4245,6 +4579,53 @@
     "flags": "",
     "id": "108410125782612181",
     "prev_id": "25546219352335011233",
+    "next_id": "108410125782612181F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranis athrys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "No tengo tareas para un %PCRank... Pero quizá ya estés preparado para el ascenso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "108410125782612181F",
+    "prev_id": "108410125782612181",
     "next_id": "8815193872095518737",
     "data": {
       "dialogue_type": "Topic",
@@ -4272,6 +4653,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4280,7 +4672,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8815193872095518737",
-    "prev_id": "108410125782612181",
+    "prev_id": "108410125782612181F",
     "next_id": "61526702184014481",
     "data": {
       "dialogue_type": "Topic",
@@ -4485,7 +4877,7 @@
     "flags": "",
     "id": "12952263732722719692",
     "prev_id": "25152716866532525",
-    "next_id": "2219728847161718649",
+    "next_id": "12952263732722719692F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4512,6 +4904,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12952263732722719692F",
+    "prev_id": "12952263732722719692",
+    "next_id": "2219728847161718649",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Ajira sabe muchos secretos, pero todavía no son para el amiga %PCName. Habla otra vez con Ajira cuando seas brujo. Puede que Ranis Athrys, la de aquí, tenga tareas para ti, pero a Ajira no le cae muy bien Ranis. ¿Quizá deberías hablar con Edwinna Elbert, la buena amiga de Ajira, en el Gremio de Magos de Ald'ruhn?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_StolenReport",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4520,7 +4970,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2219728847161718649",
-    "prev_id": "12952263732722719692",
+    "prev_id": "12952263732722719692F",
     "next_id": "31535256745725028",
     "data": {
       "dialogue_type": "Topic",
@@ -5291,6 +5741,42 @@
     "flags": "",
     "id": "234912026478963047",
     "prev_id": "1737211599267764273",
+    "next_id": "234912026478963047F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Soy viejo y pronto me retiraré. Eres uno de los %PCRanks más prometedores. Si quieres sustituirme como archicanónigo del Templo, debes completar las Peregrinaciones de las Cuatro Esquinas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "234912026478963047F",
+    "prev_id": "234912026478963047",
     "next_id": "104011181937304444",
     "data": {
       "dialogue_type": "Topic",
@@ -5307,14 +5793,26 @@
     "player_faction": "Temple",
     "sound_path": "",
     "text": "Soy viejo y pronto me retiraré. Eres uno de los %PCRanks más prometedores. Si quieres sustituirme como archicanónigo del Templo, debes completar las Peregrinaciones de las Cuatro Esquinas.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "104011181937304444",
-    "prev_id": "234912026478963047",
+    "prev_id": "234912026478963047F",
     "next_id": "134178603177567156",
     "data": {
       "dialogue_type": "Topic",
@@ -5411,6 +5909,75 @@
     "flags": "",
     "id": "4578113391906210120",
     "prev_id": "1898685711897722123",
+    "next_id": "4578113391906210120F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve a hablar conmigo cuando hayas demostrado tu valía en el Templo. Tengo una cosa más que pedirte, pero aún no estás preparado. Hasta entonces, habla con Uvoo Llaren en la Puerta Espiritual o con Endryn Llethan en Vivec.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_MaarGan",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_Compassion",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_FalseIncarnate",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4578113391906210120F",
+    "prev_id": "4578113391906210120",
     "next_id": "927315892463416137",
     "data": {
       "dialogue_type": "Topic",
@@ -5460,6 +6027,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5468,7 +6046,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "927315892463416137",
-    "prev_id": "4578113391906210120",
+    "prev_id": "4578113391906210120F",
     "next_id": "1927114635208003098",
     "data": {
       "dialogue_type": "Topic",
@@ -5756,6 +6334,53 @@
     "flags": "",
     "id": "1204330962313544360",
     "prev_id": "182988728210013082",
+    "next_id": "1204330962313544360F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve a hablar conmigo cuando seas clérigo del Templo. Hasta entonces, puedes preguntarle a Tharer Rotheloth en Molag Mar o a Tuls Valen en el Templo de Ald'ruhn.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SanctusShrine",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1204330962313544360F",
+    "prev_id": "1204330962313544360",
     "next_id": "1899412737145098819",
     "data": {
       "dialogue_type": "Topic",
@@ -5783,6 +6408,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -5791,7 +6427,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1899412737145098819",
-    "prev_id": "1204330962313544360",
+    "prev_id": "1204330962313544360F",
     "next_id": "11116221791966312945",
     "data": {
       "dialogue_type": "Topic",
@@ -6029,6 +6665,53 @@
     "flags": "",
     "id": "3166028114633116257",
     "prev_id": "1867717951272543449",
+    "next_id": "3166028114633116257F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Para demostrar que eres sabio y valiente, debes hacer el peregrinaje al Monte Kand.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_CuringTouch",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3166028114633116257F",
+    "prev_id": "3166028114633116257",
     "next_id": "27047142271220331569",
     "data": {
       "dialogue_type": "Topic",
@@ -6056,6 +6739,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6064,7 +6758,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27047142271220331569",
-    "prev_id": "3166028114633116257",
+    "prev_id": "3166028114633116257F",
     "next_id": "468713038296028112",
     "data": {
       "dialogue_type": "Topic",

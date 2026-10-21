@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A338 | Player-sex workflow pilot `ps-p1`, prepared (DECISIONS 388, 390; the brief's steps 1-6): 196 lines of Greeting 2, 4, 6 and 7 (whole), Greeting 5 (its 71 "forastero" lost-link lines), Voice Hit and Idle, and the Topics "tareas", "hermano necesitado", "Maleficio negro" and "n'wah debe morir". Held out: the Spanish clip, the six-filter line and the speaker-sex pairs of those topics; Dagoth Ur's "Eres un testarudo, Nerevar" (Hit) and the two "para ser forastero" lines about sera Synnolian (Greeting 5), which do not describe the player. Each pair is made from the mechanical draft (`player_sex draft`, then `split`), so the twins' text is not reviewed Spanish yet; the draft's `@mi amiga#` in Greeting 2 (no "mi amigo" link) is plain "mi amiga". phrase-forms rows "Forastera" and "ser curada". The chunks are `tmp/batches/ps-p1.000-004.json`, the args `tmp/runs/ps-p1.args.json`; apply, `player_sex sync` and the removal of "unsplit:" pairs follow the run. | 11 | 0 | 0 | 0 | this commit |
 | A337 | The unit tests that run git in a throwaway repository (`tests/test_run_loop.py`, `tests/test_rename_topic.py`, and the commit-gate tests) run it with no GIT_* variable and no global or system config (`tests/fixture_layers.py#isolated_git_env`); a regression test runs them with GIT_DIR and GIT_INDEX_FILE aimed at a sentinel repository and requires it untouched. | 0 | 0 | 0 | 0 | this commit |
 | A336 | The commit gate orders saved receipts by their mtime, as `--ratchet` does: a run-loop receipt is named after its run, so name order put it first and the gate's refusal cited it as the newest. | 0 | 0 | 0 | 0 | this commit |
 | A335 | Spell skips `nix develop` when the current shell's hunspell and DICPATH are the store paths the flake pins (`tools/checks/spell_env.py`, the dev shell's values cached in tmp/ by the sha of flake.nix, flake.lock and nix/); otherwise it enters the dev shell as before. Same report; saves the dev-shell entry, 0.4-1 s per run on a clean tree and up to 7 s on a dirty one, where nix first copies the checkout into the store. | 0 | 0 | 0 | 0 | this commit |
@@ -338,8 +339,9 @@ None open.
 ### Open for the orchestrator
 
 - **Player-sex split** (DECISIONS 388; orchestrator). Tooling done
-  (TOOLING 389; A324-A327). Next: a brief in `docs/briefs/` and a pilot of
-  one topic through translate-batches, then the rest topic by topic.
+  (TOOLING 389; A324-A327). Brief done (A328). Next: run the workflow
+  pilot prepared in A338 (`tmp/runs/ps-p1.args.json`), then the rest topic
+  by topic.
 - **The PfP pilot layer plan** (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;

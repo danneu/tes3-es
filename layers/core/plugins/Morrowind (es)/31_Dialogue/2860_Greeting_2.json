@@ -530,6 +530,86 @@
     "flags": "",
     "id": "29730146331941318055",
     "prev_id": "1059811772497023760",
+    "next_id": "29730146331941318055F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fathasa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Asesino! ¡Asesino de niños! ¡Fuera de aquí, criatura inmunda!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "VA_VampRich",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "VA_VampRich",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "sanvyn llethri",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29730146331941318055F",
+    "prev_id": "29730146331941318055",
     "next_id": "9806271031984225130",
     "data": {
       "dialogue_type": "Greeting",
@@ -590,6 +670,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -598,7 +689,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9806271031984225130",
-    "prev_id": "29730146331941318055",
+    "prev_id": "29730146331941318055F",
     "next_id": "14947169611632517274",
     "data": {
       "dialogue_type": "Greeting",
@@ -1204,7 +1295,7 @@
     "flags": "",
     "id": "2611018385464224428",
     "prev_id": "866915373304815535",
-    "next_id": "4048140942163818175",
+    "next_id": "2611018385464224428F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1264,6 +1355,97 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2611018385464224428F",
+    "prev_id": "2611018385464224428",
+    "next_id": "4048140942163818175",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Irarak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, mi amiga de las sombras. Bienvenida a la Progenie de Lord Irarak.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "VampClan",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1272,7 +1454,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4048140942163818175",
-    "prev_id": "2611018385464224428",
+    "prev_id": "2611018385464224428F",
     "next_id": "10287422524627363",
     "data": {
       "dialogue_type": "Greeting",
@@ -1331,7 +1513,7 @@
     "flags": "",
     "id": "10287422524627363",
     "prev_id": "4048140942163818175",
-    "next_id": "3217114731291464558",
+    "next_id": "10287422524627363F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1358,6 +1540,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10287422524627363F",
+    "prev_id": "10287422524627363",
+    "next_id": "3217114731291464558",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Tumba Ancestral Ginith",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres otro de la especie del maestro. Bienvenida, oscuro. Bienvenida a la guarida de Lord Irarak.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1366,7 +1606,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3217114731291464558",
-    "prev_id": "10287422524627363",
+    "prev_id": "10287422524627363F",
     "next_id": "18312298182980820012",
     "data": {
       "dialogue_type": "Greeting",
@@ -2985,6 +3225,64 @@
     "flags": "",
     "id": "22154188692129820500",
     "prev_id": "1901771442409431438",
+    "next_id": "22154188692129820500F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te tengo miedo, vampiro. ¡Fuera de aquí, demonio!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Level",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";default NON-DUNMER;PC Vampire; Level>=10; \r\nModFight 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22154188692129820500F",
+    "prev_id": "22154188692129820500",
     "next_id": "11657146863060720256",
     "data": {
       "dialogue_type": "Greeting",
@@ -3023,6 +3321,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";default NON-DUNMER;PC Vampire; Level>=10; \r\nModFight 50\r\nGoodbye"
@@ -3031,7 +3340,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11657146863060720256",
-    "prev_id": "22154188692129820500",
+    "prev_id": "22154188692129820500F",
     "next_id": "263042661832839078",
     "data": {
       "dialogue_type": "Greeting",

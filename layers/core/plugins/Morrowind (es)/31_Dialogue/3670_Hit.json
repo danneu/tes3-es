@@ -1330,6 +1330,42 @@
     "flags": "",
     "id": "1036919431253816350",
     "prev_id": "2635011801629517287",
+    "next_id": "1036919431253816350F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\misc\\Hit_DU008.mp3",
+    "text": "Estúpido...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1036919431253816350F",
+    "prev_id": "1036919431253816350",
     "next_id": "5464179351556710777",
     "data": {
       "dialogue_type": "Voice",
@@ -1346,14 +1382,26 @@
     "player_faction": "",
     "sound_path": "vo\\misc\\Hit_DU008.mp3",
     "text": "Estúpido...",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "5464179351556710777",
-    "prev_id": "1036919431253816350",
+    "prev_id": "1036919431253816350F",
     "next_id": "152879321092719507",
     "data": {
       "dialogue_type": "Voice",
@@ -1810,7 +1858,7 @@
     "flags": "",
     "id": "77491842048649098",
     "prev_id": "228059491249086035",
-    "next_id": "394910091186532313",
+    "next_id": "77491842048649098F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -1837,6 +1885,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "77491842048649098F",
+    "prev_id": "77491842048649098",
+    "next_id": "394910091186532313",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Breton",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\b\\m\\Flw_BM002.mp3",
+    "text": "Cuidado con eso, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "FriendHit",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1845,7 +1951,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "394910091186532313",
-    "prev_id": "77491842048649098",
+    "prev_id": "77491842048649098F",
     "next_id": "654812088837919874",
     "data": {
       "dialogue_type": "Voice",
@@ -2098,7 +2204,7 @@
     "flags": "",
     "id": "11498119352634815121",
     "prev_id": "20921225785922999",
-    "next_id": "2947819748410319534",
+    "next_id": "11498119352634815121F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2125,6 +2231,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11498119352634815121F",
+    "prev_id": "11498119352634815121",
+    "next_id": "2947819748410319534",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\d\\m\\Flw_DM003.mp3",
+    "text": "¡Cuidado con eso, amiga!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "FriendHit",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2133,7 +2297,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2947819748410319534",
-    "prev_id": "11498119352634815121",
+    "prev_id": "11498119352634815121F",
     "next_id": "2787820037918618054",
     "data": {
       "dialogue_type": "Voice",
@@ -2674,7 +2838,7 @@
     "flags": "",
     "id": "163701318065035245",
     "prev_id": "108437057534631706",
-    "next_id": "28872162271800829883",
+    "next_id": "163701318065035245F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2701,6 +2865,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "163701318065035245F",
+    "prev_id": "163701318065035245",
+    "next_id": "28872162271800829883",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Imperial",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\i\\m\\Flw_IM002.mp3",
+    "text": "¡Cuidado con eso, amiga!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "FriendHit",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2709,7 +2931,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28872162271800829883",
-    "prev_id": "163701318065035245",
+    "prev_id": "163701318065035245F",
     "next_id": "318401190246553305",
     "data": {
       "dialogue_type": "Voice",
@@ -2962,7 +3184,7 @@
     "flags": "",
     "id": "7164287263112412191",
     "prev_id": "22693263392604812634",
-    "next_id": "2406525088199716419",
+    "next_id": "7164287263112412191F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -2989,6 +3211,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7164287263112412191F",
+    "prev_id": "7164287263112412191",
+    "next_id": "2406525088199716419",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Khajiit",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\k\\m\\Flw_KM002.mp3",
+    "text": "¡Cuidado con eso, amiga!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "FriendHit",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2997,7 +3277,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2406525088199716419",
-    "prev_id": "7164287263112412191",
+    "prev_id": "7164287263112412191F",
     "next_id": "2239921569955629513",
     "data": {
       "dialogue_type": "Voice",
@@ -3826,7 +4106,7 @@
     "flags": "",
     "id": "1003011564978527009",
     "prev_id": "26705195131221210392",
-    "next_id": "12209179712650517781",
+    "next_id": "1003011564978527009F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -3853,6 +4133,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1003011564978527009F",
+    "prev_id": "1003011564978527009",
+    "next_id": "12209179712650517781",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Redguard",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\r\\m\\Flw_RM002.mp3",
+    "text": "¡Eh! ¡Cuidado, amiga!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "FriendHit",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -3861,7 +4199,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12209179712650517781",
-    "prev_id": "1003011564978527009",
+    "prev_id": "1003011564978527009F",
     "next_id": "14345149121399331234",
     "data": {
       "dialogue_type": "Voice",
@@ -4114,7 +4452,7 @@
     "flags": "",
     "id": "537818275403135",
     "prev_id": "2115189551104919933",
-    "next_id": "19597240171217520114",
+    "next_id": "537818275403135F",
     "data": {
       "dialogue_type": "Voice",
       "disposition": 0,
@@ -4141,6 +4479,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "537818275403135F",
+    "prev_id": "537818275403135",
+    "next_id": "19597240171217520114",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Wood Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "Vo\\w\\m\\Flw_WM002.mp3",
+    "text": "¡Cuidado con eso, amiga!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "FriendHit",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4149,7 +4545,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19597240171217520114",
-    "prev_id": "537818275403135",
+    "prev_id": "537818275403135F",
     "next_id": "20206124451563432626",
     "data": {
       "dialogue_type": "Voice",
@@ -12905,6 +13301,64 @@
     "flags": "",
     "id": "2182274270324714",
     "prev_id": "31762118303174922962",
+    "next_id": "2182274270324714F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "vo\\d\\f\\Hit_DF005.mp3",
+    "text": "Estúpido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "HealthPercent",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Health Percent>=50;Random>=80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2182274270324714F",
+    "prev_id": "2182274270324714",
     "next_id": "2971320602038625522",
     "data": {
       "dialogue_type": "Voice",
@@ -12943,6 +13397,17 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Health Percent>=50;Random>=80"
@@ -12951,7 +13416,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2971320602038625522",
-    "prev_id": "2182274270324714",
+    "prev_id": "2182274270324714F",
     "next_id": "74135533779825642",
     "data": {
       "dialogue_type": "Voice",

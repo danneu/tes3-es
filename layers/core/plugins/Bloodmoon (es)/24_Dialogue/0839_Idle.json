@@ -7652,6 +7652,53 @@
     "flags": "",
     "id": "14924285751118420971",
     "prev_id": "2445043123276514407",
+    "next_id": "14924285751118420971F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Thirsk",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF007.mp3",
+    "text": "¡Oye! Guapo... No, bobo, tú no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14924285751118420971F",
+    "prev_id": "14924285751118420971",
     "next_id": "2315068242752329783",
     "data": {
       "dialogue_type": "Voice",
@@ -7679,6 +7726,17 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7687,7 +7745,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2315068242752329783",
-    "prev_id": "14924285751118420971",
+    "prev_id": "14924285751118420971F",
     "next_id": "26689130932217523201",
     "data": {
       "dialogue_type": "Voice",
@@ -10892,6 +10950,53 @@
     "flags": "",
     "id": "1029810192297995015",
     "prev_id": "2263620316789017024",
+    "next_id": "1029810192297995015F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Solstheim",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF007.mp3",
+    "text": "¡Oye! Guapo... No, tonto, tú no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1029810192297995015F",
+    "prev_id": "1029810192297995015",
     "next_id": "2994216798252631785",
     "data": {
       "dialogue_type": "Voice",
@@ -10919,6 +11024,17 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -10927,7 +11043,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2994216798252631785",
-    "prev_id": "1029810192297995015",
+    "prev_id": "1029810192297995015F",
     "next_id": "10957391599420385",
     "data": {
       "dialogue_type": "Voice",
@@ -14169,6 +14285,53 @@
     "flags": "",
     "id": "2772883881716124891",
     "prev_id": "1004368631158820704",
+    "next_id": "2772883881716124891F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF007.mp3",
+    "text": "¡Oye! Guapo... No, bobo, tú no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2772883881716124891F",
+    "prev_id": "2772883881716124891",
     "next_id": "1313280322586813202",
     "data": {
       "dialogue_type": "Voice",
@@ -14196,6 +14359,17 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -14204,7 +14378,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1313280322586813202",
-    "prev_id": "2772883881716124891",
+    "prev_id": "2772883881716124891F",
+    "next_id": "1313280322586813202F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF008.mp3",
+    "text": "En tus sueños, muchachito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1313280322586813202F",
+    "prev_id": "1313280322586813202",
     "next_id": "251421011351226771",
     "data": {
       "dialogue_type": "Voice",
@@ -14232,6 +14453,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -14240,7 +14472,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "251421011351226771",
-    "prev_id": "1313280322586813202",
+    "prev_id": "1313280322586813202F",
     "next_id": "6839263412293717544",
     "data": {
       "dialogue_type": "Voice",
@@ -17410,6 +17642,53 @@
     "flags": "",
     "id": "3669565796822569",
     "prev_id": "3122726492767324657",
+    "next_id": "3669565796822569F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF007.mp3",
+    "text": "¡Oye, guapo!... No, bobo, tú no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3669565796822569F",
+    "prev_id": "3669565796822569",
     "next_id": "7552292902476020780",
     "data": {
       "dialogue_type": "Voice",
@@ -17437,6 +17716,17 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -17445,7 +17735,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7552292902476020780",
-    "prev_id": "3669565796822569",
+    "prev_id": "3669565796822569F",
+    "next_id": "7552292902476020780F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Roca del Cuervo",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF008.mp3",
+    "text": "En tus sueños, muchachito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7552292902476020780F",
+    "prev_id": "7552292902476020780",
     "next_id": "422711959165672106",
     "data": {
       "dialogue_type": "Voice",
@@ -17473,6 +17810,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -17481,7 +17829,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "422711959165672106",
-    "prev_id": "7552292902476020780",
+    "prev_id": "7552292902476020780F",
     "next_id": "321537212583311400",
     "data": {
       "dialogue_type": "Voice",
@@ -20987,6 +21335,53 @@
     "flags": "",
     "id": "14132267598728175",
     "prev_id": "123131355723129966",
+    "next_id": "14132267598728175F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF007.mp3",
+    "text": "¡Oye! Guapo... No, bobo, tú no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14132267598728175F",
+    "prev_id": "14132267598728175",
     "next_id": "21385156682203531782",
     "data": {
       "dialogue_type": "Voice",
@@ -21014,6 +21409,17 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -21022,7 +21428,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21385156682203531782",
-    "prev_id": "14132267598728175",
+    "prev_id": "14132267598728175F",
+    "next_id": "21385156682203531782F",
+    "data": {
+      "dialogue_type": "Voice",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Female",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Nord",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Fuerte Frostmoth",
+    "player_faction": "",
+    "sound_path": "vo\\n\\f\\bIdl_NF008.mp3",
+    "text": "En tus sueños, muchachito.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "LessEqual",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21385156682203531782F",
+    "prev_id": "21385156682203531782",
     "next_id": "170902162238826117",
     "data": {
       "dialogue_type": "Voice",
@@ -21050,6 +21503,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -21058,7 +21522,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "170902162238826117",
-    "prev_id": "21385156682203531782",
+    "prev_id": "21385156682203531782F",
     "next_id": "1154610438998821663",
     "data": {
       "dialogue_type": "Voice",

@@ -403,7 +403,7 @@
     "flags": "",
     "id": "26986201291334113901",
     "prev_id": "228931628465102747",
-    "next_id": "26174279231781421424",
+    "next_id": "26986201291334113901F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -430,6 +430,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26986201291334113901F",
+    "prev_id": "26986201291334113901",
+    "next_id": "26174279231781421424",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "niras farys",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida al Templo de Sadrith Mora, @forastera#. Disculparás el mobiliario improvisado. Hospitalidad Telvanni. Pero te aseguro que nuestro compromiso con Almsivi no tiene nada de segunda clase, ni tampoco nuestro compromiso con la fe y el servicio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -438,7 +496,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26174279231781421424",
-    "prev_id": "26986201291334113901",
+    "prev_id": "26986201291334113901F",
     "next_id": "590147993235026774",
     "data": {
       "dialogue_type": "Greeting",
@@ -4444,7 +4502,7 @@
     "flags": "",
     "id": "3248123946238428844",
     "prev_id": "2294423195206109401",
-    "next_id": "1777644392230631746",
+    "next_id": "3248123946238428844F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4471,6 +4529,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3248123946238428844F",
+    "prev_id": "3248123946238428844",
+    "next_id": "1777644392230631746",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mollimo of cloudrest",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Buen trabajo, @forastera#. Gracias.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Trerayna_bounty",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4479,8 +4595,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1777644392230631746",
-    "prev_id": "3248123946238428844",
-    "next_id": "167454861923720499",
+    "prev_id": "3248123946238428844F",
+    "next_id": "1777644392230631746F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4518,6 +4634,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "journal MS_Trerayna_bounty 50\r\nplayer->additem gold_001 1000\r\nsetalarm 90\r\nmodDisposition 20\r\ntherana->modDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1777644392230631746F",
+    "prev_id": "1777644392230631746",
+    "next_id": "167454861923720499",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mollimo of cloudrest",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien hecho, @forastera#. Ya puedo decirle a mi señora que Trerayna Dalen dejó de ser un problema. Mencionaré tu nombre... por si sirve de algo. Aquí tienes tu oro. Y mi agradecimiento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Trerayna_bounty",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "trerayna dalen",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "journal MS_Trerayna_bounty 50\r\nplayer->additem gold_001 1000\r\nsetalarm 90\r\nmodDisposition 20\r\ntherana->modDisposition 20"
@@ -4526,7 +4711,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "167454861923720499",
-    "prev_id": "1777644392230631746",
+    "prev_id": "1777644392230631746F",
     "next_id": "163321774985725901",
     "data": {
       "dialogue_type": "Greeting",
@@ -4563,7 +4748,7 @@
     "flags": "",
     "id": "163321774985725901",
     "prev_id": "167454861923720499",
-    "next_id": "337716432242717313",
+    "next_id": "163321774985725901F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4579,14 +4764,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. ¿Te gustaría ganar algo de oro? Ocúpate de Trerayna Dalen por mí. Es una molestia sin importancia, pero la maestra Therana no me deja salir de la torre para ocuparme de ella. No te dejes engañar por sus matones: la armadura impresiona, pero dentro no hay gran cosa. Mata a Trerayna Dalen y te pagaré 1000 de oro.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "journal MS_Trerayna_bounty 1\r\nsetalarm 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "163321774985725901F",
+    "prev_id": "163321774985725901",
+    "next_id": "337716432242717313",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mollimo of cloudrest",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. ¿Te gustaría ganar algo de oro? Ocúpate de Trerayna Dalen por mí. Es una molestia sin importancia, pero la maestra Therana no me deja salir de la torre para ocuparme de ella. No te dejes engañar por sus matones: la armadura impresiona, pero dentro no hay gran cosa. Mata a Trerayna Dalen y te pagaré 1000 de oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "journal MS_Trerayna_bounty 1\r\nsetalarm 0"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "337716432242717313",
-    "prev_id": "163321774985725901",
+    "prev_id": "163321774985725901F",
     "next_id": "27253033315828933",
     "data": {
       "dialogue_type": "Greeting",
@@ -6081,7 +6314,7 @@
     "flags": "",
     "id": "13448259751593812891",
     "prev_id": "1365523187211914282",
-    "next_id": "163582786617182101",
+    "next_id": "13448259751593812891F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -6119,6 +6352,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13448259751593812891F",
+    "prev_id": "13448259751593812891",
+    "next_id": "163582786617182101",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "novor drethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Déjame con mi duelo, @forastera#.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_DissaplaMine",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "teres arothan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -5\r\nGoodbye"
@@ -6127,7 +6429,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "163582786617182101",
-    "prev_id": "13448259751593812891",
+    "prev_id": "13448259751593812891F",
     "next_id": "154163203096242550",
     "data": {
       "dialogue_type": "Greeting",
@@ -7185,7 +7487,7 @@
     "flags": "",
     "id": "16189125972792115582",
     "prev_id": "16579142372886815287",
-    "next_id": "17393214661126032276",
+    "next_id": "16189125972792115582F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -7223,6 +7525,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16189125972792115582F",
+    "prev_id": "16189125972792115582",
+    "next_id": "17393214661126032276",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrisskar flat-foot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parece que te vendría bien un amiga, @forastera#. Tal vez pueda serlo yo. Me gustaría que aceptaras ayudarme a recuperar algo de oro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "fargoth",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Lookout",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7231,7 +7602,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17393214661126032276",
-    "prev_id": "16189125972792115582",
+    "prev_id": "16189125972792115582F",
     "next_id": "2118616547893417897",
     "data": {
       "dialogue_type": "Greeting",
@@ -21174,6 +21545,53 @@
     "flags": "",
     "id": "277482426553458961",
     "prev_id": "87998466306489044",
+    "next_id": "277482426553458961F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assemmus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "277482426553458961F",
+    "prev_id": "277482426553458961",
     "next_id": "23310542220091751",
     "data": {
       "dialogue_type": "Greeting",
@@ -21189,6 +21607,53 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
+    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23310542220091751",
+    "prev_id": "277482426553458961F",
+    "next_id": "23310542220091751F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addut-lamanu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
     "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
     "filters": [
       {
@@ -21201,6 +21666,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
@@ -21208,8 +21684,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "23310542220091751",
-    "prev_id": "277482426553458961",
+    "id": "23310542220091751F",
+    "prev_id": "23310542220091751",
     "next_id": "11698499850312324",
     "data": {
       "dialogue_type": "Greeting",
@@ -21225,6 +21701,53 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
+    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11698499850312324",
+    "prev_id": "23310542220091751F",
+    "next_id": "11698499850312324F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yantus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
     "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
     "filters": [
       {
@@ -21237,6 +21760,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
@@ -21244,8 +21778,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "11698499850312324",
-    "prev_id": "23310542220091751",
+    "id": "11698499850312324F",
+    "prev_id": "11698499850312324",
     "next_id": "1135218866142721227",
     "data": {
       "dialogue_type": "Greeting",
@@ -21261,6 +21795,53 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
+    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1135218866142721227",
+    "prev_id": "11698499850312324F",
+    "next_id": "1135218866142721227F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulibabi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
     "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
     "filters": [
       {
@@ -21273,6 +21854,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
@@ -21280,8 +21872,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1135218866142721227",
-    "prev_id": "11698499850312324",
+    "id": "1135218866142721227F",
+    "prev_id": "1135218866142721227",
     "next_id": "27055209162560410476",
     "data": {
       "dialogue_type": "Greeting",
@@ -21297,6 +21889,53 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
+    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27055209162560410476",
+    "prev_id": "1135218866142721227F",
+    "next_id": "27055209162560410476F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "massarapal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
     "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
     "filters": [
       {
@@ -21309,6 +21948,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
@@ -21316,8 +21966,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "27055209162560410476",
-    "prev_id": "1135218866142721227",
+    "id": "27055209162560410476F",
+    "prev_id": "27055209162560410476",
     "next_id": "27303293021679326192",
     "data": {
       "dialogue_type": "Greeting",
@@ -21333,6 +21983,53 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
+    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27303293021679326192",
+    "prev_id": "27055209162560410476F",
+    "next_id": "27303293021679326192F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kummu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
     "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
     "filters": [
       {
@@ -21345,6 +22042,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
@@ -21352,8 +22060,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "27303293021679326192",
-    "prev_id": "27055209162560410476",
+    "id": "27303293021679326192F",
+    "prev_id": "27303293021679326192",
     "next_id": "10572119932210619986",
     "data": {
       "dialogue_type": "Greeting",
@@ -21369,6 +22077,53 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
+    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10572119932210619986",
+    "prev_id": "27303293021679326192F",
+    "next_id": "10572119932210619986F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
     "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
     "filters": [
       {
@@ -21381,6 +22136,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
@@ -21388,8 +22154,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "10572119932210619986",
-    "prev_id": "27303293021679326192",
+    "id": "10572119932210619986F",
+    "prev_id": "10572119932210619986",
     "next_id": "1200719711274888337",
     "data": {
       "dialogue_type": "Greeting",
@@ -21405,6 +22171,53 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
+    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1200719711274888337",
+    "prev_id": "10572119932210619986F",
+    "next_id": "1200719711274888337F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zebba",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
     "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
     "filters": [
       {
@@ -21417,6 +22230,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
@@ -21424,8 +22248,8 @@
   {
     "type": "DialogueInfo",
     "flags": "",
-    "id": "1200719711274888337",
-    "prev_id": "10572119932210619986",
+    "id": "1200719711274888337F",
+    "prev_id": "1200719711274888337",
     "next_id": "167224762009818324",
     "data": {
       "dialogue_type": "Greeting",
@@ -21441,7 +22265,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el forastero que afirma ser el Nerevarine? Me temo que aquí no eres bienvenido.",
+    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -21453,6 +22277,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus; Journal \"A2_6_Incarnate\" >= 50;"
@@ -21461,8 +22296,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "167224762009818324",
-    "prev_id": "1200719711274888337",
-    "next_id": "24475115131460128349",
+    "prev_id": "1200719711274888337F",
+    "next_id": "167224762009818324F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21478,15 +22313,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. Aquí no eres bienvenido, me temo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "167224762009818324F",
+    "prev_id": "167224762009818324",
+    "next_id": "24475115131460128349",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zebba",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. Aquí no eres bienvenida, me temo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "24475115131460128349",
-    "prev_id": "167224762009818324",
-    "next_id": "252320618306471586",
+    "prev_id": "167224762009818324F",
+    "next_id": "24475115131460128349F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21502,15 +22385,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. Aquí no eres bienvenido, me temo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24475115131460128349F",
+    "prev_id": "24475115131460128349",
+    "next_id": "252320618306471586",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assemmus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. Aquí no eres bienvenida, me temo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "252320618306471586",
-    "prev_id": "24475115131460128349",
-    "next_id": "4182127221228115240",
+    "prev_id": "24475115131460128349F",
+    "next_id": "252320618306471586F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21526,15 +22457,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. Aquí no eres bienvenido, me temo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "252320618306471586F",
+    "prev_id": "252320618306471586",
+    "next_id": "4182127221228115240",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addut-lamanu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. Aquí no eres bienvenida, me temo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "4182127221228115240",
-    "prev_id": "252320618306471586",
-    "next_id": "26069197322417013554",
+    "prev_id": "252320618306471586F",
+    "next_id": "4182127221228115240F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21550,15 +22529,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. Aquí no eres bienvenido, me temo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4182127221228115240F",
+    "prev_id": "4182127221228115240",
+    "next_id": "26069197322417013554",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yantus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. Aquí no eres bienvenida, me temo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "26069197322417013554",
-    "prev_id": "4182127221228115240",
-    "next_id": "126102972272746826",
+    "prev_id": "4182127221228115240F",
+    "next_id": "26069197322417013554F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21574,15 +22601,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. Aquí no eres bienvenido, me temo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26069197322417013554F",
+    "prev_id": "26069197322417013554",
+    "next_id": "126102972272746826",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulibabi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. Aquí no eres bienvenida, me temo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "126102972272746826",
-    "prev_id": "26069197322417013554",
-    "next_id": "6787254852758315006",
+    "prev_id": "26069197322417013554F",
+    "next_id": "126102972272746826F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21598,15 +22673,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. Aquí no eres bienvenido, me temo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "126102972272746826F",
+    "prev_id": "126102972272746826",
+    "next_id": "6787254852758315006",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "massarapal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. Aquí no eres bienvenida, me temo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "6787254852758315006",
-    "prev_id": "126102972272746826",
-    "next_id": "1047729076192822555",
+    "prev_id": "126102972272746826F",
+    "next_id": "6787254852758315006F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21622,15 +22745,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. Aquí no eres bienvenido, me temo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6787254852758315006F",
+    "prev_id": "6787254852758315006",
+    "next_id": "1047729076192822555",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "assaba-bentus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. Aquí no eres bienvenida, me temo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1047729076192822555",
-    "prev_id": "6787254852758315006",
-    "next_id": "20677245321738228044",
+    "prev_id": "6787254852758315006F",
+    "next_id": "1047729076192822555F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -21646,14 +22817,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Forastero. Aquí no eres bienvenido, me temo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1047729076192822555F",
+    "prev_id": "1047729076192822555",
+    "next_id": "20677245321738228044",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kummu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Forastera#. Aquí no eres bienvenida, me temo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Massarapal, Ulibabi, Yantus, Addut-Lamanu, Assemmus, Zebba; Kummu; Assaba-Bentus;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "20677245321738228044",
-    "prev_id": "1047729076192822555",
+    "prev_id": "1047729076192822555F",
     "next_id": "21239569178141597",
     "data": {
       "dialogue_type": "Greeting",
@@ -23511,7 +24730,7 @@
     "flags": "",
     "id": "1345210451189387784",
     "prev_id": "29700274431503618163",
-    "next_id": "25322166491928327993",
+    "next_id": "1345210451189387784F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -23538,6 +24757,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1345210451189387784F",
+    "prev_id": "1345210451189387784",
+    "next_id": "25322166491928327993",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy Vedam Dren, duque de Vvardenfell. Bienvenida a Ebonheart, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -23546,7 +24823,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25322166491928327993",
-    "prev_id": "1345210451189387784",
+    "prev_id": "1345210451189387784F",
     "next_id": "26650322462068421343",
     "data": {
       "dialogue_type": "Greeting",
@@ -32443,7 +33720,7 @@
     "flags": "",
     "id": "15276145531315115170",
     "prev_id": "7681385823393735",
-    "next_id": "1451629229826455",
+    "next_id": "15276145531315115170F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -32481,6 +33758,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15276145531315115170F",
+    "prev_id": "15276145531315115170",
+    "next_id": "1451629229826455",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído hablar de ti, sí. Eres el @forastera# que desea ser el adalid Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -32489,7 +33835,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1451629229826455",
-    "prev_id": "15276145531315115170",
+    "prev_id": "15276145531315115170F",
     "next_id": "215347874538122507",
     "data": {
       "dialogue_type": "Greeting",
@@ -32880,7 +34226,7 @@
     "flags": "",
     "id": "1704523960919123817",
     "prev_id": "206172848414691294",
-    "next_id": "50401422765730119",
+    "next_id": "1704523960919123817F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -32907,6 +34253,64 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1704523960919123817F",
+    "prev_id": "1704523960919123817",
+    "next_id": "50401422765730119",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bolvyn venim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No he cambiado de parecer sobre ti, @forastera#.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B5_VenimHort",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -32915,8 +34319,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "50401422765730119",
-    "prev_id": "1704523960919123817",
-    "next_id": "1446567462492916340",
+    "prev_id": "1704523960919123817F",
+    "next_id": "50401422765730119F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -32932,14 +34336,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "A menos que tengas algún negocio importante que discutir, forastero, te sugiero que te vayas.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "50401422765730119F",
+    "prev_id": "50401422765730119",
+    "next_id": "1446567462492916340",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bolvyn venim",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A menos que tengas algún negocio importante que discutir, @forastera#, te sugiero que te vayas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1446567462492916340",
-    "prev_id": "50401422765730119",
+    "prev_id": "50401422765730119F",
     "next_id": "1126525205295920139",
     "data": {
       "dialogue_type": "Greeting",
@@ -33308,7 +34760,7 @@
     "flags": "",
     "id": "147772607268076770",
     "prev_id": "4397304071082930209",
-    "next_id": "243544492493229685",
+    "next_id": "147772607268076770F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -33324,14 +34776,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Qué quieres, forastero? No tengo tiempo ni paciencia para responder todas tus preguntas infantiles. ¿Cómo esperas que cumpla con mis tareas para con la Casa Redoran si no dejas de interrumpirme? Mi tiempo es valioso y no pienso desperdiciarlo en charlas ociosas. ¿Y bien? Habla. Y rápido, o tendré que darte una lección sobre las virtudes de la brevedad.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "147772607268076770F",
+    "prev_id": "147772607268076770",
+    "next_id": "243544492493229685",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miner arobar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres, @forastera#? No tengo tiempo ni paciencia para responder todas tus preguntas infantiles. ¿Cómo esperas que cumpla con mis tareas para con la Casa Redoran si no dejas de interrumpirme? Mi tiempo es valioso y no pienso desperdiciarlo en charlas ociosas. ¿Y bien? Habla. Y rápido, o tendré que darte una lección sobre las virtudes de la brevedad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "243544492493229685",
-    "prev_id": "147772607268076770",
+    "prev_id": "147772607268076770F",
     "next_id": "2106397451101832648",
     "data": {
       "dialogue_type": "Greeting",
@@ -33415,7 +34915,7 @@
     "flags": "",
     "id": "2530832191279625607",
     "prev_id": "2106397451101832648",
-    "next_id": "1283390072652632255",
+    "next_id": "2530832191279625607F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -33464,6 +34964,86 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2530832191279625607F",
+    "prev_id": "2530832191279625607",
+    "next_id": "1283390072652632255",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "¿Te envió Athyn Sarethi a conseguir mi respaldo en el Consejo? Te apoyaré, aunque seas un @forastera#, si ayudas a limpiar de bestias el Feudo Morvayn.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_MadMilk",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "HR_MorvaynManor",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HR_Shurinbaal",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -33472,7 +35052,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1283390072652632255",
-    "prev_id": "2530832191279625607",
+    "prev_id": "2530832191279625607F",
     "next_id": "592057222664812245",
     "data": {
       "dialogue_type": "Greeting",
@@ -34340,7 +35920,7 @@
     "flags": "",
     "id": "3011421896325136161",
     "prev_id": "16251322258068901",
-    "next_id": "1600927008466417657",
+    "next_id": "3011421896325136161F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -34356,14 +35936,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Qué puedo hacer por ti esta vez, forastero?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3011421896325136161F",
+    "prev_id": "3011421896325136161",
+    "next_id": "1600927008466417657",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garisa llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué puedo hacer por ti esta vez, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1600927008466417657",
-    "prev_id": "3011421896325136161",
+    "prev_id": "3011421896325136161F",
     "next_id": "50302689757242478",
     "data": {
       "dialogue_type": "Greeting",
@@ -39702,6 +41330,53 @@
     "flags": "",
     "id": "11397209781241726043",
     "prev_id": "22210161132494120808",
+    "next_id": "11397209781241726043F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "trebonius artorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "¿Vienes a disputarme el puesto en el Gremio? ¿Crees que tienes lo que hace falta para ser archimago?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Bethamez",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11397209781241726043F",
+    "prev_id": "11397209781241726043",
     "next_id": "22951339818121385",
     "data": {
       "dialogue_type": "Greeting",
@@ -39729,6 +41404,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -39737,7 +41423,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22951339818121385",
-    "prev_id": "11397209781241726043",
+    "prev_id": "11397209781241726043F",
     "next_id": "31963224991260227016",
     "data": {
       "dialogue_type": "Greeting",
@@ -41930,7 +43616,7 @@
     "flags": "",
     "id": "518019333166316223",
     "prev_id": "20486297913023010416",
-    "next_id": "4982146111857330742",
+    "next_id": "518019333166316223F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -41957,6 +43643,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ParalyzedBarbarian\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "518019333166316223F",
+    "prev_id": "518019333166316223",
+    "next_id": "4982146111857330742",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hisin deep-raed",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Bueno, haz tu magia, @forastera#! ¡Lanza tu hechizo de curar enfermedad! ¿O encontraste una poción de curar enfermedad común?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_ParalyzedBarbarian",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_ParalyzedBarbarian\" 10"
@@ -41965,7 +43709,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4982146111857330742",
-    "prev_id": "518019333166316223",
+    "prev_id": "518019333166316223F",
     "next_id": "2055393164851876",
     "data": {
       "dialogue_type": "Greeting",
@@ -45762,7 +47506,7 @@
     "flags": "",
     "id": "280272775482936053",
     "prev_id": "183417041261652726",
-    "next_id": "21032743266676044",
+    "next_id": "280272775482936053F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -45789,6 +47533,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "280272775482936053F",
+    "prev_id": "280272775482936053",
+    "next_id": "21032743266676044",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "daren adryn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lárgate, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45797,7 +47599,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21032743266676044",
-    "prev_id": "280272775482936053",
+    "prev_id": "280272775482936053F",
     "next_id": "1173875372438513081",
     "data": {
       "dialogue_type": "Greeting",
@@ -46590,7 +48392,7 @@
     "flags": "",
     "id": "269403021924703206",
     "prev_id": "5874294311950918765",
-    "next_id": "165941115545818798",
+    "next_id": "269403021924703206F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -46606,14 +48408,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Bienvenido, forastero. Tengo unos cuantos objetos humildes a la venta. ¿O tal vez hay algo que quieras discutir?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "269403021924703206F",
+    "prev_id": "269403021924703206",
+    "next_id": "165941115545818798",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kurapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, @forastera#. Tengo unos cuantos objetos humildes a la venta. ¿O tal vez hay algo que quieras discutir?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "165941115545818798",
-    "prev_id": "269403021924703206",
+    "prev_id": "269403021924703206F",
     "next_id": "2431021911282905739",
     "data": {
       "dialogue_type": "Greeting",
@@ -46722,7 +48572,7 @@
     "flags": "",
     "id": "1353126091131056580",
     "prev_id": "215332699164163571",
-    "next_id": "115367971188439383",
+    "next_id": "1353126091131056580F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -46749,6 +48599,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yenammu; Journal \"A2-6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1353126091131056580F",
+    "prev_id": "1353126091131056580",
+    "next_id": "115367971188439383",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yenammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si has venido a robar, no tenemos nada, @forastera#. Si has venido a luchar, entonces mátanos y acabemos con esto. Pero si eres el Nerevarine, por favor, encuentra un lugar seguro para los Ahemmusa.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yenammu; Journal \"A2-6_Incarnate\" >= 50"
@@ -46757,8 +48665,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "115367971188439383",
-    "prev_id": "1353126091131056580",
-    "next_id": "1636110886913210662",
+    "prev_id": "1353126091131056580F",
+    "next_id": "115367971188439383F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -46774,14 +48682,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Si has venido a robar, no tenemos nada, forastero. Si has venido a pelear, mátanos y acaba de una vez.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yenammu"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "115367971188439383F",
+    "prev_id": "115367971188439383",
+    "next_id": "1636110886913210662",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yenammu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si has venido a robar, no tenemos nada, @forastera#. Si has venido a pelear, mátanos y acaba de una vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Yenammu"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1636110886913210662",
-    "prev_id": "115367971188439383",
+    "prev_id": "115367971188439383F",
     "next_id": "1484424243130328434",
     "data": {
       "dialogue_type": "Greeting",
@@ -46926,7 +48882,7 @@
     "flags": "",
     "id": "374027839291778493",
     "prev_id": "5327449130541191",
-    "next_id": "5560163461787810206",
+    "next_id": "374027839291778493F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -46942,14 +48898,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Sí, forastero. Soy Dutadalk, gulakhan de los ashlanders Ahemmusa. ¿A qué has venido? ¿Qué quieres?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Dutadalk"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "374027839291778493F",
+    "prev_id": "374027839291778493",
+    "next_id": "5560163461787810206",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dutadalk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, @forastera#. Soy Dutadalk, gulakhan de los ashlanders Ahemmusa. ¿A qué has venido? ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Dutadalk"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "5560163461787810206",
-    "prev_id": "374027839291778493",
+    "prev_id": "374027839291778493F",
     "next_id": "29463630253516661",
     "data": {
       "dialogue_type": "Greeting",
@@ -47094,7 +49098,7 @@
     "flags": "",
     "id": "1743232448879574",
     "prev_id": "5648275402320519348",
-    "next_id": "32258218472613196",
+    "next_id": "1743232448879574F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -47110,14 +49114,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Sí, forastero. Soy Kausi, gulakhan de los ashlanders Ahemmusa. ¿A qué has venido? ¿Qué quieres?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Kausi"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1743232448879574F",
+    "prev_id": "1743232448879574",
+    "next_id": "32258218472613196",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kausi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, @forastera#. Soy Kausi, gulakhan de los ashlanders Ahemmusa. ¿A qué has venido? ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Kausi"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "32258218472613196",
-    "prev_id": "1743232448879574",
+    "prev_id": "1743232448879574F",
     "next_id": "2468413727272181637",
     "data": {
       "dialogue_type": "Greeting",
@@ -48019,7 +50071,7 @@
     "flags": "",
     "id": "2607198432649116351",
     "prev_id": "17295306441310815843",
-    "next_id": "309431658019337535",
+    "next_id": "2607198432649116351F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -48035,14 +50087,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Por qué nos molestas, forastero? No tenemos nada que valga la pena llevarse. ¿Por qué no nos dejas en paz?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Sinnammu Mirpal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2607198432649116351F",
+    "prev_id": "2607198432649116351",
+    "next_id": "309431658019337535",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sinnammu mirpal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Por qué nos molestas, @forastera#? No tenemos nada que valga la pena llevarse. ¿Por qué no nos dejas en paz?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Sinnammu Mirpal"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "309431658019337535",
-    "prev_id": "2607198432649116351",
+    "prev_id": "2607198432649116351F",
     "next_id": "18927327222771928392",
     "data": {
       "dialogue_type": "Greeting",
@@ -48186,7 +50286,7 @@
     "flags": "",
     "id": "5694209881436330373",
     "prev_id": "2037410989620211590",
-    "next_id": "32294125062989011833",
+    "next_id": "5694209881436330373F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -48224,6 +50324,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Ulath-Pal; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5694209881436330373F",
+    "prev_id": "5694209881436330373",
+    "next_id": "32294125062989011833",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulath-pal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Ulath-Pal; Journal \"A2_6_Incarnate\" >= 30"
@@ -48232,8 +50401,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32294125062989011833",
-    "prev_id": "5694209881436330373",
-    "next_id": "1155322431145319896",
+    "prev_id": "5694209881436330373F",
+    "next_id": "32294125062989011833F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -48260,6 +50429,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Ulath-Pal; Journal \"A2_6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32294125062989011833F",
+    "prev_id": "32294125062989011833",
+    "next_id": "1155322431145319896",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulath-pal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres estúpido, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Ulath-Pal; Journal \"A2_6_Incarnate\" >= 50"
@@ -48268,8 +50495,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1155322431145319896",
-    "prev_id": "32294125062989011833",
-    "next_id": "230086892108508816",
+    "prev_id": "32294125062989011833F",
+    "next_id": "1155322431145319896F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -48296,6 +50523,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Ulath-Pal"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1155322431145319896F",
+    "prev_id": "1155322431145319896",
+    "next_id": "230086892108508816",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulath-pal",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Ulath-Pal"
@@ -48304,7 +50589,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "230086892108508816",
-    "prev_id": "1155322431145319896",
+    "prev_id": "1155322431145319896F",
     "next_id": "230461277511921321",
     "data": {
       "dialogue_type": "Greeting",
@@ -48365,7 +50650,7 @@
     "flags": "",
     "id": "668101162827127557",
     "prev_id": "230461277511921321",
-    "next_id": "1949828723555590",
+    "next_id": "668101162827127557F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -48403,6 +50688,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"A2_6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "668101162827127557F",
+    "prev_id": "668101162827127557",
+    "next_id": "1949828723555590",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy Manirai, mujer sabia de los Erabenimsun. Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Necesitas mis servicios? ¿O buscas mi consejo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Manirai; Journal \"A2_6_Incarnate\" >= 50"
@@ -48411,7 +50765,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1949828723555590",
-    "prev_id": "668101162827127557",
+    "prev_id": "668101162827127557F",
     "next_id": "1304532501181064316",
     "data": {
       "dialogue_type": "Greeting",
@@ -48484,7 +50838,7 @@
     "flags": "",
     "id": "16436118122580231910",
     "prev_id": "1304532501181064316",
-    "next_id": "3667256551761315932",
+    "next_id": "16436118122580231910F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -48511,6 +50865,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai; Journal \"A2_6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16436118122580231910F",
+    "prev_id": "16436118122580231910",
+    "next_id": "3667256551761315932",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí, @forastera#? ¿Necesitas mis servicios? ¿O buscas mi consejo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Manirai; Journal \"A2_6_Incarnate\" >= 50"
@@ -48519,7 +50931,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3667256551761315932",
-    "prev_id": "16436118122580231910",
+    "prev_id": "16436118122580231910F",
     "next_id": "1706256901996523988",
     "data": {
       "dialogue_type": "Greeting",
@@ -48556,7 +50968,7 @@
     "flags": "",
     "id": "1706256901996523988",
     "prev_id": "3667256551761315932",
-    "next_id": "218896561928926306",
+    "next_id": "1706256901996523988F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -48572,14 +50984,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Sí, forastero? ¿Necesitas mis servicios? ¿O buscas mi consejo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Manirai"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1706256901996523988F",
+    "prev_id": "1706256901996523988",
+    "next_id": "218896561928926306",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manirai",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Sí, @forastera#? ¿Necesitas mis servicios? ¿O buscas mi consejo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; Manirai"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "218896561928926306",
-    "prev_id": "1706256901996523988",
+    "prev_id": "1706256901996523988F",
     "next_id": "2404923525139765568",
     "data": {
       "dialogue_type": "Greeting",
@@ -50473,7 +52933,7 @@
     "flags": "",
     "id": "148639109257516828",
     "prev_id": "12815140581303027076",
-    "next_id": "809612342257112796",
+    "next_id": "148639109257516828F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -50522,6 +52982,86 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "148639109257516828F",
+    "prev_id": "148639109257516828",
+    "next_id": "809612342257112796",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "favel gobor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cállate y no te metas, @forastera#. Estamos hablando con el lagarto asqueroso, no contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -50530,8 +53070,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "809612342257112796",
-    "prev_id": "148639109257516828",
-    "next_id": "283052203297354647",
+    "prev_id": "148639109257516828F",
+    "next_id": "809612342257112796F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -50558,6 +53098,64 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "809612342257112796F",
+    "prev_id": "809612342257112796",
+    "next_id": "283052203297354647",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "favel gobor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, @forastera#. Ya quedó claro. Lo dejaremos en paz. Lárgate de aquí antes de que cambie de opinión.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -50566,7 +53164,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "283052203297354647",
-    "prev_id": "809612342257112796",
+    "prev_id": "809612342257112796F",
     "next_id": "17200176381474717936",
     "data": {
       "dialogue_type": "Greeting",
@@ -52638,7 +55236,7 @@
     "flags": "",
     "id": "22194207702261424617",
     "prev_id": "619023238327319455",
-    "next_id": "26300264280671364",
+    "next_id": "22194207702261424617F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -52665,6 +55263,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22194207702261424617F",
+    "prev_id": "22194207702261424617",
+    "next_id": "26300264280671364",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "%PCName. Gracias por tu informe. Estoy muy contento de que te hayas curada. Por desgracia, tengo malas noticias. Me han llamado de regreso a la Ciudad Imperial. Serás ascendido a operativo y dirigirás a los Espadas aquí en Vvardenfell hasta que vuelva. Solo he esperado aquí para darte tus últimas órdenes antes de irme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -52673,7 +55329,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26300264280671364",
-    "prev_id": "22194207702261424617",
+    "prev_id": "22194207702261424617F",
     "next_id": "22306643140317622",
     "data": {
       "dialogue_type": "Greeting",
@@ -53649,7 +56305,7 @@
     "flags": "",
     "id": "2849015945193005033",
     "prev_id": "25624233786251540",
-    "next_id": "320763559347430317",
+    "next_id": "2849015945193005033F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -53676,6 +56332,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2_1_Meet Sul-Matuul\" >= 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2849015945193005033F",
+    "prev_id": "2849015945193005033",
+    "next_id": "320763559347430317",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces, @forastera#. ¿Has completado el ritual de iniciación?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sul-Matuul; Journal \"A2_1_Meet Sul-Matuul\" >= 40"
@@ -53684,7 +56398,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "320763559347430317",
-    "prev_id": "2849015945193005033",
+    "prev_id": "2849015945193005033F",
     "next_id": "1164377641566427798",
     "data": {
       "dialogue_type": "Greeting",
@@ -54077,7 +56791,7 @@
     "flags": "",
     "id": "178746771563025110",
     "prev_id": "1462927218622519719",
-    "next_id": "212361274617362418",
+    "next_id": "178746771563025110F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -54093,14 +56807,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Habla conmigo, forastero. Hazlo con respeto y te escucharé.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "178746771563025110F",
+    "prev_id": "178746771563025110",
+    "next_id": "212361274617362418",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla conmigo, @forastera#. Hazlo con respeto y te escucharé.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Zabamund"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "212361274617362418",
-    "prev_id": "178746771563025110",
+    "prev_id": "178746771563025110F",
     "next_id": "703640742548211491",
     "data": {
       "dialogue_type": "Greeting",
@@ -54444,7 +57206,7 @@
     "flags": "",
     "id": "1365821533309003650",
     "prev_id": "8685108082063114644",
-    "next_id": "30101315881454120295",
+    "next_id": "1365821533309003650F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -54482,6 +57244,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1365821533309003650F",
+    "prev_id": "1365821533309003650",
+    "next_id": "30101315881454120295",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. Me han hablado de ti, @forastera#. O, debería decir, @amiga del clan#. Eres duro de mollera. E ignorante. Pero quizás no es tu culpa. Mi señora ashkhan dice que me preguntarás sobre las profecías Nerevarine. También dice que te pondré a prueba frente a las profecías Nerevarine. Debo hacer lo que dice mi señora ashkhan. Entonces, haz tus preguntas, y te pondré a prueba.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -54490,7 +57321,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30101315881454120295",
-    "prev_id": "1365821533309003650",
+    "prev_id": "1365821533309003650F",
     "next_id": "19729146972287111305",
     "data": {
       "dialogue_type": "Greeting",
@@ -54527,7 +57358,7 @@
     "flags": "",
     "id": "19729146972287111305",
     "prev_id": "30101315881454120295",
-    "next_id": "22405317832522917109",
+    "next_id": "19729146972287111305F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -54554,6 +57385,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19729146972287111305F",
+    "prev_id": "19729146972287111305",
+    "next_id": "22405317832522917109",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te equivocaste de lugar, @forastera#. Vete. Ahora.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -54562,7 +57451,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22405317832522917109",
-    "prev_id": "19729146972287111305",
+    "prev_id": "19729146972287111305F",
     "next_id": "1856071151271028892",
     "data": {
       "dialogue_type": "Greeting",
@@ -54599,7 +57488,7 @@
     "flags": "",
     "id": "1856071151271028892",
     "prev_id": "22405317832522917109",
-    "next_id": "3129422684258721217",
+    "next_id": "1856071151271028892F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -54637,6 +57526,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1856071151271028892F",
+    "prev_id": "1856071151271028892",
+    "next_id": "3129422684258721217",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Conque tú eres %PCName. El @forastera# que afirma cumplir las profecías Nerevarine. Nuestra hospitalidad es tuya, @forastera#. Pero tienes que decirnos... ¿cómo puede un @forastera# ser el Nerevarine?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"A2_6_Incarnate\" >= 30"
@@ -54645,8 +57603,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3129422684258721217",
-    "prev_id": "1856071151271028892",
-    "next_id": "155329431114328190",
+    "prev_id": "1856071151271028892F",
+    "next_id": "3129422684258721217F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -54673,6 +57631,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3129422684258721217F",
+    "prev_id": "3129422684258721217",
+    "next_id": "155329431114328190",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, @forastera#. Los Zainab son de mano abierta: su hospitalidad siempre está a disposición de los viajeros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad"
@@ -54681,7 +57697,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "155329431114328190",
-    "prev_id": "3129422684258721217",
+    "prev_id": "3129422684258721217F",
     "next_id": "18472169041472523010",
     "data": {
       "dialogue_type": "Greeting",
@@ -54718,7 +57734,7 @@
     "flags": "",
     "id": "18472169041472523010",
     "prev_id": "155329431114328190",
-    "next_id": "303822666572021756",
+    "next_id": "18472169041472523010F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -54745,6 +57761,64 @@
           "type": "Integer",
           "data": 22
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 22;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18472169041472523010F",
+    "prev_id": "18472169041472523010",
+    "next_id": "303822666572021756",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, @forastera#. ¿Has vuelto con mi prometida Telvanni?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 22
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 22;"
@@ -54753,8 +57827,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "303822666572021756",
-    "prev_id": "18472169041472523010",
-    "next_id": "591817508560517830",
+    "prev_id": "18472169041472523010F",
+    "next_id": "303822666572021756F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -54781,6 +57855,64 @@
           "type": "Integer",
           "data": 15
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 15;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "303822666572021756F",
+    "prev_id": "303822666572021756",
+    "next_id": "591817508560517830",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te subestimé, @forastera#. En verdad, has demostrado ser digno de que el ashkhan de los Zainab te nombre Nerevarine.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashkhan Kaushad; Journal \"B3_ZainabBride\" >= 15;"
@@ -54789,7 +57921,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "591817508560517830",
-    "prev_id": "303822666572021756",
+    "prev_id": "303822666572021756F",
     "next_id": "59329895274144225",
     "data": {
       "dialogue_type": "Greeting",
@@ -54898,7 +58030,7 @@
     "flags": "",
     "id": "27377179803114418038",
     "prev_id": "586631081465613580",
-    "next_id": "106915879287913997",
+    "next_id": "27377179803114418038F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -54914,14 +58046,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Bienvenido, forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashkhan Kaushad"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27377179803114418038F",
+    "prev_id": "27377179803114418038",
+    "next_id": "106915879287913997",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kaushad",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Ashkhan Kaushad"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "106915879287913997",
-    "prev_id": "27377179803114418038",
+    "prev_id": "27377179803114418038F",
     "next_id": "2099173394134409",
     "data": {
       "dialogue_type": "Greeting",
@@ -55137,7 +58317,7 @@
     "flags": "",
     "id": "1207979091483517033",
     "prev_id": "1061828934461282",
-    "next_id": "2441282410748113",
+    "next_id": "1207979091483517033F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -55175,6 +58355,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1207979091483517033F",
+    "prev_id": "1207979091483517033",
+    "next_id": "2441282410748113",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahaz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
@@ -55183,8 +58432,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2441282410748113",
-    "prev_id": "1207979091483517033",
-    "next_id": "232637612805216219",
+    "prev_id": "1207979091483517033F",
+    "next_id": "2441282410748113F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -55222,6 +58471,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2441282410748113F",
+    "prev_id": "2441282410748113",
+    "next_id": "232637612805216219",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ashu-ahhe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
@@ -55230,8 +58548,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "232637612805216219",
-    "prev_id": "2441282410748113",
-    "next_id": "909216515570411270",
+    "prev_id": "2441282410748113F",
+    "next_id": "232637612805216219F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -55269,6 +58587,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "232637612805216219F",
+    "prev_id": "232637612805216219",
+    "next_id": "909216515570411270",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranabi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
@@ -55277,8 +58664,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "909216515570411270",
-    "prev_id": "232637612805216219",
-    "next_id": "25416189171988832089",
+    "prev_id": "232637612805216219F",
+    "next_id": "909216515570411270F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -55316,6 +58703,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "909216515570411270F",
+    "prev_id": "909216515570411270",
+    "next_id": "25416189171988832089",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kushishi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
@@ -55324,8 +58780,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25416189171988832089",
-    "prev_id": "909216515570411270",
-    "next_id": "1555720098423230726",
+    "prev_id": "909216515570411270F",
+    "next_id": "25416189171988832089F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -55363,6 +58819,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25416189171988832089F",
+    "prev_id": "25416189171988832089",
+    "next_id": "1555720098423230726",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hirarend",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
@@ -55371,8 +58896,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1555720098423230726",
-    "prev_id": "25416189171988832089",
-    "next_id": "111731338051807907",
+    "prev_id": "25416189171988832089F",
+    "next_id": "1555720098423230726F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -55410,6 +58935,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1555720098423230726F",
+    "prev_id": "1555720098423230726",
+    "next_id": "111731338051807907",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
@@ -55418,8 +59012,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "111731338051807907",
-    "prev_id": "1555720098423230726",
-    "next_id": "2061325151857824508",
+    "prev_id": "1555720098423230726F",
+    "next_id": "111731338051807907F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -55457,6 +59051,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "111731338051807907F",
+    "prev_id": "111731338051807907",
+    "next_id": "2061325151857824508",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salattanat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30"
@@ -55465,7 +59128,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2061325151857824508",
-    "prev_id": "111731338051807907",
+    "prev_id": "111731338051807907F",
     "next_id": "2405228462313912603",
     "data": {
       "dialogue_type": "Greeting",
@@ -56138,7 +59801,7 @@
     "flags": "",
     "id": "576813003288019635",
     "prev_id": "18368283253155626648",
-    "next_id": "11447223148135038",
+    "next_id": "576813003288019635F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -56165,6 +59828,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "576813003288019635F",
+    "prev_id": "576813003288019635",
+    "next_id": "11447223148135038",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahaz",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No escuchas, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
@@ -56173,8 +59894,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11447223148135038",
-    "prev_id": "576813003288019635",
-    "next_id": "166802445196091405",
+    "prev_id": "576813003288019635F",
+    "next_id": "11447223148135038F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -56201,6 +59922,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11447223148135038F",
+    "prev_id": "11447223148135038",
+    "next_id": "166802445196091405",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ashu-ahhe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No escuchas, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
@@ -56209,8 +59988,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "166802445196091405",
-    "prev_id": "11447223148135038",
-    "next_id": "3952247141857728015",
+    "prev_id": "11447223148135038F",
+    "next_id": "166802445196091405F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -56237,6 +60016,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166802445196091405F",
+    "prev_id": "166802445196091405",
+    "next_id": "3952247141857728015",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ranabi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No escuchas, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
@@ -56245,8 +60082,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3952247141857728015",
-    "prev_id": "166802445196091405",
-    "next_id": "711125703948211178",
+    "prev_id": "166802445196091405F",
+    "next_id": "3952247141857728015F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -56273,6 +60110,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3952247141857728015F",
+    "prev_id": "3952247141857728015",
+    "next_id": "711125703948211178",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "kushishi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No escuchas, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
@@ -56281,8 +60176,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "711125703948211178",
-    "prev_id": "3952247141857728015",
-    "next_id": "13593312383032325874",
+    "prev_id": "3952247141857728015F",
+    "next_id": "711125703948211178F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -56309,6 +60204,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "711125703948211178F",
+    "prev_id": "711125703948211178",
+    "next_id": "13593312383032325874",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hirarend",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No escuchas, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
@@ -56317,8 +60270,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13593312383032325874",
-    "prev_id": "711125703948211178",
-    "next_id": "2668267842573817784",
+    "prev_id": "711125703948211178F",
+    "next_id": "13593312383032325874F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -56345,6 +60298,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13593312383032325874F",
+    "prev_id": "13593312383032325874",
+    "next_id": "2668267842573817784",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ainab",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No escuchas, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
@@ -56353,8 +60364,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2668267842573817784",
-    "prev_id": "13593312383032325874",
-    "next_id": "1329724492313056520",
+    "prev_id": "13593312383032325874F",
+    "next_id": "2668267842573817784F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -56381,6 +60392,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2668267842573817784F",
+    "prev_id": "2668267842573817784",
+    "next_id": "1329724492313056520",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salattanat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No escuchas, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Karpal, Ahaz, Ashu-Ahhe, Ranabi, Kushishi, Hirarend, Ainab, Salattanat; Journal \"A2_6_Incarnate\" >= 30\r\nModDisposition -10"
@@ -56389,7 +60458,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1329724492313056520",
-    "prev_id": "2668267842573817784",
+    "prev_id": "2668267842573817784F",
     "next_id": "252616350126647642",
     "data": {
       "dialogue_type": "Greeting",
@@ -56905,7 +60974,7 @@
     "flags": "",
     "id": "9171252541147517753",
     "prev_id": "3077421310107809253",
-    "next_id": "25788167082621214351",
+    "next_id": "9171252541147517753F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -56921,14 +60990,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Déjame en paz, forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9171252541147517753F",
+    "prev_id": "9171252541147517753",
+    "next_id": "25788167082621214351",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tavynu tedran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Déjame en paz, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Goodbye"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "25788167082621214351",
-    "prev_id": "9171252541147517753",
+    "prev_id": "9171252541147517753F",
     "next_id": "32634114542901820325",
     "data": {
       "dialogue_type": "Greeting",

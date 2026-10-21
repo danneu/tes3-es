@@ -46,7 +46,7 @@
     "flags": "",
     "id": "235016256970316832",
     "prev_id": "210147641289913738",
-    "next_id": "111524160126505711",
+    "next_id": "235016256970316832F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "235016256970316832F",
+    "prev_id": "235016256970316832",
+    "next_id": "111524160126505711",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tralas rendas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien hecho, @forastera#. Que la sabiduría y la alabanza sean contigo. Culmina tu peregrinaje leyendo la inscripción de la roca.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_MaarGan",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "111524160126505711",
-    "prev_id": "235016256970316832",
+    "prev_id": "235016256970316832F",
     "next_id": "97994012156422586",
     "data": {
       "dialogue_type": "Greeting",
@@ -585,6 +643,53 @@
     "flags": "",
     "id": "2475714417414921439",
     "prev_id": "19063289312659430776",
+    "next_id": "2475714417414921439F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué pasa, %PCRank? ¿Vienes a buscar trabajos o ya estás preparado para tu ascenso?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2475714417414921439F",
+    "prev_id": "2475714417414921439",
     "next_id": "1747624039121546856",
     "data": {
       "dialogue_type": "Greeting",
@@ -612,6 +717,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -620,7 +736,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1747624039121546856",
-    "prev_id": "2475714417414921439",
+    "prev_id": "2475714417414921439F",
     "next_id": "168714871487932258",
     "data": {
       "dialogue_type": "Greeting",
@@ -657,7 +773,7 @@
     "flags": "",
     "id": "168714871487932258",
     "prev_id": "1747624039121546856",
-    "next_id": "394225076107921698",
+    "next_id": "168714871487932258F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -684,6 +800,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "168714871487932258F",
+    "prev_id": "168714871487932258",
+    "next_id": "394225076107921698",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mehra drora",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, hijo mío. ¿Deseas unirte al Templo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -692,7 +866,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "394225076107921698",
-    "prev_id": "168714871487932258",
+    "prev_id": "168714871487932258F",
     "next_id": "1780510111095210260",
     "data": {
       "dialogue_type": "Greeting",
@@ -741,7 +915,7 @@
     "flags": "",
     "id": "253658236484515",
     "prev_id": "1780510111095210260",
-    "next_id": "1278371803083124313",
+    "next_id": "253658236484515F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -768,6 +942,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "253658236484515F",
+    "prev_id": "253658236484515",
+    "next_id": "1278371803083124313",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, hijo mío. ¿Deseas unirte al Templo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -776,7 +1008,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1278371803083124313",
-    "prev_id": "253658236484515",
+    "prev_id": "253658236484515F",
     "next_id": "1922626285304825312",
     "data": {
       "dialogue_type": "Greeting",
@@ -837,7 +1069,7 @@
     "flags": "",
     "id": "138471225627324116",
     "prev_id": "1922626285304825312",
-    "next_id": "118372162282528541",
+    "next_id": "138471225627324116F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -853,14 +1085,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Bienvenido, %PCName. ¿Qué te trae a la Morag Tong?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "138471225627324116F",
+    "prev_id": "138471225627324116",
+    "next_id": "118372162282528541",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCName. ¿Qué te trae a la Morag Tong?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "118372162282528541",
-    "prev_id": "138471225627324116",
+    "prev_id": "138471225627324116F",
     "next_id": "3156425473249593367",
     "data": {
       "dialogue_type": "Greeting",
@@ -957,7 +1237,7 @@
     "flags": "",
     "id": "151792128178328940",
     "prev_id": "38812432087227664",
-    "next_id": "2879641831985415670",
+    "next_id": "151792128178328940F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -973,14 +1253,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Hola, forastero. ¿Vienes a comprar esclavos? La esclavitud es perfectamente legal por aquí, ya sabes. ¿Te ayudo a encontrar a alguien en particular? ¿Buscabas que te indicara dónde hay servicios?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "151792128178328940F",
+    "prev_id": "151792128178328940",
+    "next_id": "2879641831985415670",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brallion",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, @forastera#. ¿Vienes a comprar esclavos? La esclavitud es perfectamente legal por aquí, ya sabes. ¿Te ayudo a encontrar a alguien en particular? ¿Buscabas que te indicara dónde hay servicios?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2879641831985415670",
-    "prev_id": "151792128178328940",
+    "prev_id": "151792128178328940F",
     "next_id": "2446115673121142750",
     "data": {
       "dialogue_type": "Greeting",
@@ -1088,7 +1416,7 @@
     "flags": "",
     "id": "3167944341043520045",
     "prev_id": "2820031501325924396",
-    "next_id": "246142351970125790",
+    "next_id": "3167944341043520045F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1104,15 +1432,63 @@
     "player_faction": "Imperial Cult",
     "sound_path": "",
     "text": "Bienvenido, %PCRank %PCName. ¿Te hablo de nuestros servicios? O, si puedes dedicar más tiempo y esfuerzo, ¿te gustaría hacerte sirviente seglar?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";imperial cult; rank adept [rank 5]; PC layman [rank 0]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3167944341043520045F",
+    "prev_id": "3167944341043520045",
+    "next_id": "246142351970125790",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": 3,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "Imperial Cult",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. ¿Te hablo de nuestros servicios? O, si puedes dedicar más tiempo y esfuerzo, ¿te gustaría hacerte sirviente seglar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";imperial cult; rank adept [rank 5]; PC layman [rank 0]"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "246142351970125790",
-    "prev_id": "3167944341043520045",
-    "next_id": "135323138334058449",
+    "prev_id": "3167944341043520045F",
+    "next_id": "246142351970125790F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1128,14 +1504,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Bienvenido. ¿Te hablo del Culto Imperial? Te invitamos a hacerte miembro seglar.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";imperial cult; rank adept [rank 5]"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "246142351970125790F",
+    "prev_id": "246142351970125790",
+    "next_id": "135323138334058449",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": 3,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida. ¿Te hablo del Culto Imperial? Te invitamos a hacerte miembro seglar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";imperial cult; rank adept [rank 5]"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "135323138334058449",
-    "prev_id": "246142351970125790",
+    "prev_id": "246142351970125790F",
     "next_id": "2680230101858621045",
     "data": {
       "dialogue_type": "Greeting",
@@ -1183,7 +1607,7 @@
     "flags": "",
     "id": "2680230101858621045",
     "prev_id": "135323138334058449",
-    "next_id": "27903275203097321078",
+    "next_id": "2680230101858621045F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1210,6 +1634,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2680230101858621045F",
+    "prev_id": "2680230101858621045",
+    "next_id": "27903275203097321078",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCName. Nos honras con tu presencia.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1218,8 +1700,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27903275203097321078",
-    "prev_id": "2680230101858621045",
-    "next_id": "24701341962156574",
+    "prev_id": "2680230101858621045F",
+    "next_id": "27903275203097321078F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1246,6 +1728,64 @@
           "type": "Integer",
           "data": 45
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27903275203097321078F",
+    "prev_id": "27903275203097321078",
+    "next_id": "24701341962156574",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, invitado de honor. Mi yurta y mi hogar son tuyos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1254,8 +1794,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24701341962156574",
-    "prev_id": "27903275203097321078",
-    "next_id": "282361461032531752",
+    "prev_id": "27903275203097321078F",
+    "next_id": "24701341962156574F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1282,6 +1822,64 @@
           "type": "Integer",
           "data": 13
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24701341962156574F",
+    "prev_id": "24701341962156574",
+    "next_id": "282361461032531752",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Matas a un miembro de mi tribu y vienes a decirme \"habla conmigo\", @forastera#. Eres un necio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
@@ -1290,8 +1888,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "282361461032531752",
-    "prev_id": "24701341962156574",
-    "next_id": "5163206891718830094",
+    "prev_id": "24701341962156574F",
+    "next_id": "282361461032531752F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1318,6 +1916,64 @@
           "type": "Integer",
           "data": 11
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "282361461032531752F",
+    "prev_id": "282361461032531752",
+    "next_id": "5163206891718830094",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Matas a un miembro de mi tribu y vienes a decirme \"habla conmigo\", @forastera#. Eres un necio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
@@ -1326,8 +1982,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5163206891718830094",
-    "prev_id": "282361461032531752",
-    "next_id": "46104006318083458",
+    "prev_id": "282361461032531752F",
+    "next_id": "5163206891718830094F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1354,6 +2010,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5163206891718830094F",
+    "prev_id": "5163206891718830094",
+    "next_id": "46104006318083458",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vienes a hablar? Entonces habla conmigo, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1362,8 +2076,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "46104006318083458",
-    "prev_id": "5163206891718830094",
-    "next_id": "5856306951826118985",
+    "prev_id": "5163206891718830094F",
+    "next_id": "46104006318083458F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1379,14 +2093,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Habla conmigo, forastero. Escucharé tus palabras.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "46104006318083458F",
+    "prev_id": "46104006318083458",
+    "next_id": "5856306951826118985",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla conmigo, @forastera#. Escucharé tus palabras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "5856306951826118985",
-    "prev_id": "46104006318083458",
+    "prev_id": "46104006318083458F",
     "next_id": "269475248127377938",
     "data": {
       "dialogue_type": "Greeting",
@@ -1481,7 +2243,7 @@
     "flags": "",
     "id": "3920186732213331935",
     "prev_id": "269475248127377938",
-    "next_id": "13461100581785211428",
+    "next_id": "3920186732213331935F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1519,6 +2281,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3920186732213331935F",
+    "prev_id": "3920186732213331935",
+    "next_id": "13461100581785211428",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, %PCName, Nerevarine Zainab. Hemos oído que nuestro jefe te hace un gran honor. ¿Cómo puedo ayudarte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1527,7 +2358,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13461100581785211428",
-    "prev_id": "3920186732213331935",
+    "prev_id": "3920186732213331935F",
     "next_id": "774318286171811680",
     "data": {
       "dialogue_type": "Greeting",
@@ -1777,7 +2608,7 @@
     "flags": "",
     "id": "29860737160857199",
     "prev_id": "138774431398225",
-    "next_id": "2443225763508024020",
+    "next_id": "29860737160857199F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1793,14 +2624,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Qué quieres esta vez, forastero?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29860737160857199F",
+    "prev_id": "29860737160857199",
+    "next_id": "2443225763508024020",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres esta vez, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2443225763508024020",
-    "prev_id": "29860737160857199",
+    "prev_id": "29860737160857199F",
     "next_id": "2224123934324487052",
     "data": {
       "dialogue_type": "Greeting",
@@ -2050,7 +2929,7 @@
     "flags": "",
     "id": "1155776531938025942",
     "prev_id": "2562167361630629356",
-    "next_id": "2807617681879228487",
+    "next_id": "1155776531938025942F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2077,6 +2956,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1155776531938025942F",
+    "prev_id": "1155776531938025942",
+    "next_id": "2807617681879228487",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, @forastera#. ¿A qué vienes? ¿Buscas un sanador? ¿O quieres ver a nuestro mercader?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Ahemmusa Camp"
@@ -2085,8 +3022,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2807617681879228487",
-    "prev_id": "1155776531938025942",
-    "next_id": "17242203252219719904",
+    "prev_id": "1155776531938025942F",
+    "next_id": "2807617681879228487F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2102,14 +3039,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Qué quieres, forastero?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Ahemmusa Camp"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2807617681879228487F",
+    "prev_id": "2807617681879228487",
+    "next_id": "17242203252219719904",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Ahemmusa",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Ashlander, Ahemmusa Camp"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "17242203252219719904",
-    "prev_id": "2807617681879228487",
+    "prev_id": "2807617681879228487F",
     "next_id": "20560205602327720443",
     "data": {
       "dialogue_type": "Greeting",
@@ -2193,7 +3178,7 @@
     "flags": "",
     "id": "1627329735355217245",
     "prev_id": "20560205602327720443",
-    "next_id": "199502631743821034",
+    "next_id": "1627329735355217245F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2231,6 +3216,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Erabenimsun Camp; Journal \"A2_6_Incarnate\" >= 50; \r\nmodDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1627329735355217245F",
+    "prev_id": "1627329735355217245",
+    "next_id": "199502631743821034",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres el @forastera#. El que se cree el Nerevarine. Lárgate. No queremos tener nada que ver contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Erabenimsun Camp; Journal \"A2_6_Incarnate\" >= 50; \r\nmodDisposition -10\r\nGoodbye"
@@ -2239,7 +3293,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "199502631743821034",
-    "prev_id": "1627329735355217245",
+    "prev_id": "1627329735355217245F",
+    "next_id": "199502631743821034F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estúpido...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Erabenimsun Camp; Journal \"A2_6_Incarnate\" >= 50; \r\nModFight 90\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199502631743821034F",
+    "prev_id": "199502631743821034",
     "next_id": "572620131877213189",
     "data": {
       "dialogue_type": "Greeting",
@@ -2267,6 +3368,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Erabenimsun Camp; Journal \"A2_6_Incarnate\" >= 50; \r\nModFight 90\r\nGoodbye"
@@ -2275,8 +3387,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "572620131877213189",
-    "prev_id": "199502631743821034",
-    "next_id": "28448376431223813",
+    "prev_id": "199502631743821034F",
+    "next_id": "572620131877213189F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2314,6 +3426,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Erabenimsun Camp; Journal \"A2_6_Incarnate\" >= 50; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "572620131877213189F",
+    "prev_id": "572620131877213189",
+    "next_id": "28448376431223813",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lárgate, @forastera#. Viniste de muy lejos a un mal lugar, y todo para nada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Erabenimsun Camp; Journal \"A2_6_Incarnate\" >= 50; \r\nModDisposition -10"
@@ -2322,8 +3503,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28448376431223813",
-    "prev_id": "572620131877213189",
-    "next_id": "160221253111885155",
+    "prev_id": "572620131877213189F",
+    "next_id": "28448376431223813F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2350,6 +3531,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Erabenimsun Camp; Journal \"A2_6_Incarnate\" >= 50; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28448376431223813F",
+    "prev_id": "28448376431223813",
+    "next_id": "160221253111885155",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya te lo dije, @forastera#. Lárgate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Erabenimsun Camp; Journal \"A2_6_Incarnate\" >= 50; \r\nModDisposition -10"
@@ -2358,8 +3597,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "160221253111885155",
-    "prev_id": "28448376431223813",
-    "next_id": "1822032390240994843",
+    "prev_id": "28448376431223813F",
+    "next_id": "160221253111885155F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2386,6 +3625,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Erabenimsun Camp; \r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "160221253111885155F",
+    "prev_id": "160221253111885155",
+    "next_id": "1822032390240994843",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tienes modales, @forastera#. Te dije que te largaras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "TalkedToPc",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Erabenimsun Camp; \r\nModDisposition -10"
@@ -2394,8 +3691,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1822032390240994843",
-    "prev_id": "160221253111885155",
-    "next_id": "210086926547218504",
+    "prev_id": "160221253111885155F",
+    "next_id": "1822032390240994843F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2411,15 +3708,63 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Me cansan tus tonterías, forastero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Erabenimsun Camp; \r\nModFight 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1822032390240994843F",
+    "prev_id": "1822032390240994843",
+    "next_id": "210086926547218504",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Erabenimsun",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me cansan tus tonterías, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Ashlander, Erabenimsun Camp; \r\nModFight 30\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "210086926547218504",
-    "prev_id": "1822032390240994843",
-    "next_id": "",
+    "prev_id": "1822032390240994843F",
+    "next_id": "210086926547218504F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2435,7 +3780,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Qué quieres, forastero?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "210086926547218504F",
+    "prev_id": "210086926547218504",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Qué quieres, @forastera#?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]
