@@ -47815,6 +47815,1923 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "house-redoran.faction",
+      "english": {
+        "canonical": "House Redoran",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Great House Redoran, in prose and names."
+      },
+      "spanish": {
+        "preferred": "Casa Redoran",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "House Redoran"
+        ],
+        "forward_spanish_forms": [
+          "Casa Redoran"
+        ]
+      },
+      "rationale": "Organization name with its capital (DECISIONS 30). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "house-redoran.faction",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "13472218821134525522",
+          "field": "text",
+          "topic": "monopolio del Gremio de Magos",
+          "reason": "\"the House Redoran Councilors\" are \"los consejeros Redoran\": the House name as the adjective of the office, the way the corpus writes \"consejero Hlaalu\".",
+          "status": "accepted"
+        },
+        {
+          "term_id": "house-redoran.faction",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "28229117762658021605",
+          "field": "text",
+          "topic": "HT_DrakePride",
+          "reason": "English slip in the journal title: HT_DrakePride is a Telvanni quest (Master Neloth's errand), so the Spanish title says \"Casa Telvanni\"; the slip misdirects the player (DIGEST \"Scope\", English slips).",
+          "status": "accepted"
+        },
+        {
+          "term_id": "house-redoran.faction",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "582296111211724270",
+          "field": "text",
+          "topic": "B6_YnglingHort",
+          "reason": "English slip: Yngling Half-Troll is a Hlaalu councilor and B6_YnglingHort is the Hlaalu Hortator quest, so the Spanish says \"adalid de la Casa Hlaalu\" (DIGEST \"Scope\", English slips).",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "house-hlaalu.faction",
+      "english": {
+        "canonical": "House Hlaalu",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Great House Hlaalu, in prose and names."
+      },
+      "spanish": {
+        "preferred": "Casa Hlaalu",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "House Hlaalu"
+        ],
+        "forward_spanish_forms": [
+          "Casa Hlaalu"
+        ]
+      },
+      "rationale": "Organization name with its capital (DECISIONS 30). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "house-hlaalu.faction",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "9559114171550926813",
+          "field": "text",
+          "topic": "Tesorería Hlaalu",
+          "reason": "\"the House Hlaalu Treasury\" is \"la Tesorería Hlaalu\", the natural order prose gives a canton building (DIGEST \"Cells\").",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "house-telvanni.faction",
+      "english": {
+        "canonical": "House Telvanni",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Great House Telvanni, in prose and names."
+      },
+      "spanish": {
+        "preferred": "Casa Telvanni",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "House Telvanni"
+        ],
+        "forward_spanish_forms": [
+          "Casa Telvanni"
+        ]
+      },
+      "rationale": "Organization name with its capital (DECISIONS 30). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "house-dagoth.faction",
+      "english": {
+        "canonical": "House Dagoth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Great House Dagoth, in prose and names."
+      },
+      "spanish": {
+        "preferred": "Casa Dagoth",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "House Dagoth"
+        ],
+        "forward_spanish_forms": [
+          "Casa Dagoth"
+        ]
+      },
+      "rationale": "Organization name with its capital (DECISIONS 30). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "house-indoril.faction",
+      "english": {
+        "canonical": "House Indoril",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Great House Indoril, in prose and names."
+      },
+      "spanish": {
+        "preferred": "Casa Indoril",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "House Indoril"
+        ],
+        "forward_spanish_forms": [
+          "Casa Indoril"
+        ]
+      },
+      "rationale": "Organization name with its capital (DECISIONS 30). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "house-indoril.faction",
+          "direction": "forward",
+          "scope": "core",
+          "type": "Book",
+          "id": "bk_poisonsong5",
+          "field": "text",
+          "topic": "",
+          "reason": "\"Raised after the War as House Indoril\" is said of a person: \"Me criaron después de la Guerra como un Indoril\", a member of the House, not the House itself.",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "imperial-cult.faction",
+      "english": {
+        "canonical": "Imperial Cult",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial Cult, the faction; a generic 'imperial cult' stays lower case in Spanish."
+      },
+      "spanish": {
+        "preferred": "Culto Imperial",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Imperial Cult"
+        ],
+        "forward_spanish_forms": [
+          "Culto Imperial"
+        ]
+      },
+      "rationale": "Capitals where it names the organization (DECISIONS 384(1), 26). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        26,
+        384
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mages-guild.faction",
+      "english": {
+        "canonical": "Mages Guild",
+        "aliases": [
+          "Guild of Mages"
+        ],
+        "inflections": [],
+        "sense": "The Mages Guild faction."
+      },
+      "spanish": {
+        "preferred": "Gremio de Magos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mages Guild",
+          "Guild of Mages"
+        ],
+        "forward_spanish_forms": [
+          "Gremio de Magos"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "mages-guild.faction",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "144202246544019733",
+          "field": "text",
+          "topic": "MT_WritBemis",
+          "reason": "English slip in the quest name: MT_WritBemis is a Morag Tong writ, and the Spanish title says \"Morag Tong: Mandato contra Mathyn Bemis\" like the other writs.",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fighters-guild.faction",
+      "english": {
+        "canonical": "Fighters Guild",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Fighters Guild faction."
+      },
+      "spanish": {
+        "preferred": "Gremio de Luchadores",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fighters Guild"
+        ],
+        "forward_spanish_forms": [
+          "Gremio de Luchadores"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "thieves-guild.faction",
+      "english": {
+        "canonical": "Thieves Guild",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Thieves Guild faction."
+      },
+      "spanish": {
+        "preferred": "Gremio de Ladrones",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Thieves Guild"
+        ],
+        "forward_spanish_forms": [
+          "Gremio de Ladrones"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "red-mountain.place",
+      "english": {
+        "canonical": "Red Mountain",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The volcano and its region."
+      },
+      "spanish": {
+        "preferred": "Montaña Roja",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Red Mountain"
+        ],
+        "forward_spanish_forms": [
+          "Montaña Roja"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sixth-house.faction",
+      "english": {
+        "canonical": "Sixth House",
+        "aliases": [],
+        "inflections": [],
+        "sense": "House Dagoth's cult name."
+      },
+      "spanish": {
+        "preferred": "Sexta Casa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sixth House"
+        ],
+        "forward_spanish_forms": [
+          "Sexta Casa"
+        ]
+      },
+      "rationale": "Kept from the upstream as a translated proper noun (GUIDELINES 'Names'). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "great-houses.faction",
+      "english": {
+        "canonical": "Great Houses",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Great Houses of Morrowind together."
+      },
+      "spanish": {
+        "preferred": "Grandes Casas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Great Houses"
+        ],
+        "forward_spanish_forms": [
+          "Grandes Casas"
+        ]
+      },
+      "rationale": "A decided name with capitals (DECISIONS 49(5)). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        49
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "imperial-legion.faction",
+      "english": {
+        "canonical": "Imperial Legion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial Legion faction."
+      },
+      "spanish": {
+        "preferred": "Legión Imperial",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Imperial Legion"
+        ],
+        "forward_spanish_forms": [
+          "Legión Imperial"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fort-frostmoth.place",
+      "english": {
+        "canonical": "Fort Frostmoth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Legion fort Frostmoth; its cells start 'Fuerte Frostmoth'."
+      },
+      "spanish": {
+        "preferred": "Fuerte Frostmoth",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fort Frostmoth"
+        ],
+        "forward_spanish_forms": [
+          "Fuerte Frostmoth"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fort-moonmoth.place",
+      "english": {
+        "canonical": "Fort Moonmoth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Legion fort Moonmoth; its cells start 'Fuerte Moonmoth'."
+      },
+      "spanish": {
+        "preferred": "Fuerte Moonmoth",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fort Moonmoth"
+        ],
+        "forward_spanish_forms": [
+          "Fuerte Moonmoth"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fort-pelagiad.place",
+      "english": {
+        "canonical": "Fort Pelagiad",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Legion fort Pelagiad; its cells start 'Fuerte Pelagiad'."
+      },
+      "spanish": {
+        "preferred": "Fuerte Pelagiad",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fort Pelagiad"
+        ],
+        "forward_spanish_forms": [
+          "Fuerte Pelagiad"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fort-buckmoth.place",
+      "english": {
+        "canonical": "Fort Buckmoth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Legion fort Buckmoth; its cells start 'Fuerte Buckmoth'."
+      },
+      "spanish": {
+        "preferred": "Fuerte Buckmoth",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fort Buckmoth"
+        ],
+        "forward_spanish_forms": [
+          "Fuerte Buckmoth"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fort-darius.place",
+      "english": {
+        "canonical": "Fort Darius",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Legion fort Darius; its cells start 'Fuerte Darius'."
+      },
+      "spanish": {
+        "preferred": "Fuerte Darius",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fort Darius"
+        ],
+        "forward_spanish_forms": [
+          "Fuerte Darius"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tribunal-temple.faction",
+      "english": {
+        "canonical": "Tribunal Temple",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Temple of the Tribunal."
+      },
+      "spanish": {
+        "preferred": "Templo del Tribunal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tribunal Temple"
+        ],
+        "forward_spanish_forms": [
+          "Templo del Tribunal"
+        ]
+      },
+      "rationale": "'Templo' only for the Tribunal Temple (DIGEST 'Terms', phrases). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ascadian-isles.region",
+      "english": {
+        "canonical": "Ascadian Isles",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vvardenfell region Ascadian Isles."
+      },
+      "spanish": {
+        "preferred": "Islas Ascadian",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ascadian Isles"
+        ],
+        "forward_spanish_forms": [
+          "Islas Ascadian"
+        ]
+      },
+      "rationale": "Region names keep their capitals (GUIDELINES 'Names'). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bitter-coast.region",
+      "english": {
+        "canonical": "Bitter Coast",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vvardenfell region Bitter Coast."
+      },
+      "spanish": {
+        "preferred": "Costa Amarga",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bitter Coast"
+        ],
+        "forward_spanish_forms": [
+          "Costa Amarga"
+        ]
+      },
+      "rationale": "Region names keep their capitals (GUIDELINES 'Names'). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "west-gash.region",
+      "english": {
+        "canonical": "West Gash",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vvardenfell region West Gash."
+      },
+      "spanish": {
+        "preferred": "Cuchilla del Oeste",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "West Gash"
+        ],
+        "forward_spanish_forms": [
+          "Cuchilla del Oeste"
+        ]
+      },
+      "rationale": "Region names keep their capitals (GUIDELINES 'Names'). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "azuras-coast.region",
+      "english": {
+        "canonical": "Azura's Coast",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vvardenfell region Azura's Coast."
+      },
+      "spanish": {
+        "preferred": "Costa de Azura",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Azura's Coast"
+        ],
+        "forward_spanish_forms": [
+          "Costa de Azura"
+        ]
+      },
+      "rationale": "Region names keep their capitals (GUIDELINES 'Names'). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "black-marsh.place",
+      "english": {
+        "canonical": "Black Marsh",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The province Black Marsh."
+      },
+      "spanish": {
+        "preferred": "Pantano Negro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Black Marsh"
+        ],
+        "forward_spanish_forms": [
+          "Pantano Negro"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "high-rock.place",
+      "english": {
+        "canonical": "High Rock",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The province High Rock."
+      },
+      "spanish": {
+        "preferred": "Roca Alta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "High Rock"
+        ],
+        "forward_spanish_forms": [
+          "Roca Alta"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "raven-rock.place",
+      "english": {
+        "canonical": "Raven Rock",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Solstheim colony and its cells."
+      },
+      "spanish": {
+        "preferred": "Roca del Cuervo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Raven Rock"
+        ],
+        "forward_spanish_forms": [
+          "Roca del Cuervo"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "high-fane.place",
+      "english": {
+        "canonical": "High Fane",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Temple's High Fane in Vivec."
+      },
+      "spanish": {
+        "preferred": "Gran Catedral",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "High Fane"
+        ],
+        "forward_spanish_forms": [
+          "Gran Catedral"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "moon-and-star.item",
+      "english": {
+        "canonical": "Moon-and-Star",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Nerevar's ring."
+      },
+      "spanish": {
+        "preferred": "Luna-y-Estrella",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Moon-and-Star"
+        ],
+        "forward_spanish_forms": [
+          "Luna-y-Estrella"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wolverine-hall.place",
+      "english": {
+        "canonical": "Wolverine Hall",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial fort at Sadrith Mora and its cells."
+      },
+      "spanish": {
+        "preferred": "Pabellón del Carcayú",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wolverine Hall"
+        ],
+        "forward_spanish_forms": [
+          "Pabellón del Carcayú"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ministry-of-truth.place",
+      "english": {
+        "canonical": "Ministry of Truth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Ministry of Truth in Vivec."
+      },
+      "spanish": {
+        "preferred": "Ministerio de la Verdad",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ministry of Truth"
+        ],
+        "forward_spanish_forms": [
+          "Ministerio de la Verdad"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nine-divines.god",
+      "english": {
+        "canonical": "Nine Divines",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial pantheon."
+      },
+      "spanish": {
+        "preferred": "Nueve Divinos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nine Divines"
+        ],
+        "forward_spanish_forms": [
+          "Nueve Divinos"
+        ]
+      },
+      "rationale": "A decided name with capitals (DECISIONS 49(5)). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        49
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "great-bazaar.place",
+      "english": {
+        "canonical": "Great Bazaar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Mournhold market and its cell."
+      },
+      "spanish": {
+        "preferred": "Gran Bazar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Great Bazaar"
+        ],
+        "forward_spanish_forms": [
+          "Gran Bazar"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "st-olms.place",
+      "english": {
+        "canonical": "St. Olms",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vivec canton of St. Olms."
+      },
+      "spanish": {
+        "preferred": "San Olms",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "St. Olms"
+        ],
+        "forward_spanish_forms": [
+          "San Olms"
+        ]
+      },
+      "rationale": "San keeps its capital (DECISIONS 30). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "st-delyn.place",
+      "english": {
+        "canonical": "St. Delyn",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vivec canton of St. Delyn."
+      },
+      "spanish": {
+        "preferred": "San Delyn",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "St. Delyn"
+        ],
+        "forward_spanish_forms": [
+          "San Delyn"
+        ]
+      },
+      "rationale": "San keeps its capital (DECISIONS 30). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dren-plantation.place",
+      "english": {
+        "canonical": "Dren Plantation",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Orvas Dren's plantation and its cells."
+      },
+      "spanish": {
+        "preferred": "Plantación Dren",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dren Plantation"
+        ],
+        "forward_spanish_forms": [
+          "Plantación Dren"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hall-of-wisdom.place",
+      "english": {
+        "canonical": "Hall of Wisdom",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vivec hall; the sign names its cell (DECISIONS 215)."
+      },
+      "spanish": {
+        "preferred": "Sala de la Sabiduría",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hall of Wisdom"
+        ],
+        "forward_spanish_forms": [
+          "Sala de la Sabiduría"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        215
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hall-of-justice.place",
+      "english": {
+        "canonical": "Hall of Justice",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vivec hall; the sign names its cell (DECISIONS 215)."
+      },
+      "spanish": {
+        "preferred": "Sala de la Justicia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hall of Justice"
+        ],
+        "forward_spanish_forms": [
+          "Sala de la Justicia"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        215
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "royal-palace.place",
+      "english": {
+        "canonical": "Royal Palace",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Mournhold Royal Palace and its cells."
+      },
+      "spanish": {
+        "preferred": "Palacio Real",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Royal Palace"
+        ],
+        "forward_spanish_forms": [
+          "Palacio Real"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mount-kand.place",
+      "english": {
+        "canonical": "Mount Kand",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The mountain and its cell."
+      },
+      "spanish": {
+        "preferred": "Monte Kand",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mount Kand"
+        ],
+        "forward_spanish_forms": [
+          "Monte Kand"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hlaalu-compound.place",
+      "english": {
+        "canonical": "Hlaalu Compound",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vivec Hlaalu compound and its cells."
+      },
+      "spanish": {
+        "preferred": "Complejo Hlaalu",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hlaalu Compound"
+        ],
+        "forward_spanish_forms": [
+          "Complejo Hlaalu"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "koal-cave.place",
+      "english": {
+        "canonical": "Koal Cave",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The cave and its cell."
+      },
+      "spanish": {
+        "preferred": "Cueva Koal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Koal Cave"
+        ],
+        "forward_spanish_forms": [
+          "Cueva Koal"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        108
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "honorable-execution.phrase",
+      "english": {
+        "canonical": "honorable execution",
+        "aliases": [],
+        "inflections": [
+          "honorable executions"
+        ],
+        "sense": "The Morag Tong writ formula."
+      },
+      "spanish": {
+        "preferred": "ejecución honorable",
+        "inflections": [
+          "ejecuciones honorables"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "honorable execution",
+          "honorable executions"
+        ],
+        "forward_spanish_forms": [
+          "ejecución honorable",
+          "ejecuciones honorables"
+        ]
+      },
+      "rationale": "The noun first; the fronted 'honorable ejecución' was the calque (DECISIONS 40). The writ book names keep 'Mandato honorable de ejecución' (DECISIONS 157). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        40
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "troll.creature",
+      "english": {
+        "canonical": "troll",
+        "aliases": [],
+        "inflections": [
+          "trolls"
+        ],
+        "sense": "The creature, in prose and names (\"Sangre de troll\", \"Medio-Troll\")."
+      },
+      "spanish": {
+        "preferred": "troll",
+        "inflections": [
+          "trolls"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "troll",
+          "trolls"
+        ],
+        "forward_spanish_forms": [
+          "troll",
+          "trolls"
+        ]
+      },
+      "rationale": "The loan as every name writes it; the RAE's 'trol' was not adopted, and 'troles' was a stray (release consistency scan). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        384
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "snow-elves.creature",
+      "english": {
+        "canonical": "snow elves",
+        "aliases": [
+          "snow elf"
+        ],
+        "inflections": [],
+        "sense": "The Falmer, as the Skaal name them."
+      },
+      "spanish": {
+        "preferred": "elfos de las nieves",
+        "inflections": [
+          "elfo de las nieves"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "snow elves",
+          "snow elf"
+        ],
+        "forward_spanish_forms": [
+          "elfos de las nieves",
+          "elfo de las nieves"
+        ]
+      },
+      "rationale": "The shape of 'lobo/oso de las nieves' (DIGEST 'Terms', phrases). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        384
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "eydis-fire-eye.npc",
+      "english": {
+        "canonical": "Eydis Fire-Eye",
+        "aliases": [
+          "Eydis Fire Eye"
+        ],
+        "inflections": [],
+        "sense": "The Balmora Fighters Guild steward."
+      },
+      "spanish": {
+        "preferred": "Eydis Ojo-de-Fuego",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Eydis Fire-Eye",
+          "Eydis Fire Eye"
+        ],
+        "forward_spanish_forms": [
+          "Eydis Ojo-de-Fuego"
+        ]
+      },
+      "rationale": "A Nord byname as a hyphenated compound (DECISIONS 155). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        155
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sjoring-hard-heart.npc",
+      "english": {
+        "canonical": "Sjoring Hard-Heart",
+        "aliases": [
+          "Sjoring Hard Heart"
+        ],
+        "inflections": [],
+        "sense": "The Fighters Guild master."
+      },
+      "spanish": {
+        "preferred": "Sjoring Corazón-de-Piedra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sjoring Hard-Heart",
+          "Sjoring Hard Heart"
+        ],
+        "forward_spanish_forms": [
+          "Sjoring Corazón-de-Piedra"
+        ]
+      },
+      "rationale": "A Nord byname as a hyphenated compound (DECISIONS 155). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        155
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "silt-strider.creature",
+      "english": {
+        "canonical": "silt strider",
+        "aliases": [],
+        "inflections": [
+          "silt striders"
+        ],
+        "sense": "The giant insect used for travel, in prose and the Creature name."
+      },
+      "spanish": {
+        "preferred": "zancador de ciénagas",
+        "inflections": [
+          "zancadores de ciénagas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "silt strider",
+          "silt striders"
+        ],
+        "forward_spanish_forms": [
+          "zancador de ciénagas",
+          "zancadores de ciénagas"
+        ]
+      },
+      "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        384
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "imperial-city.place",
+      "english": {
+        "canonical": "Imperial City",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The capital of Cyrodiil."
+      },
+      "spanish": {
+        "preferred": "Ciudad Imperial",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Imperial City"
+        ],
+        "forward_spanish_forms": [
+          "Ciudad Imperial"
+        ]
+      },
+      "rationale": "A race word capitalized inside a place name is protected by the phrase (DECISIONS 30). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        30
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "divine-intervention.spell",
+      "english": {
+        "canonical": "Divine Intervention",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The spell, its scrolls and the topic \"Intervención divina\"."
+      },
+      "spanish": {
+        "preferred": "Intervención divina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Divine Intervention"
+        ],
+        "forward_spanish_forms": [
+          "Intervención divina"
+        ]
+      },
+      "rationale": "Sentence case like the topic (DECISIONS 185(1)). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        185
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
