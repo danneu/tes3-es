@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -700,10 +701,15 @@ def inspect(layout: Tree, out: Path,
 
 
 def unit_tests(root: Path) -> int:
-    """The unit tests, as the hook runs them before the checks."""
+    """The unit tests, as the hook runs them before the checks.
+
+    Without the GIT_* variables git sets for a hook: a test that runs git in
+    a throwaway repository would otherwise write to this repository's index
+    through GIT_INDEX_FILE."""
     print('Checks: python3 -m unittest discover -s tests', flush=True)
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
     return subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'],
-                          cwd=root).returncode
+                          cwd=root, env=env).returncode
 
 
 def main(argv: list[str] | None = None) -> int:

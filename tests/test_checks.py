@@ -528,6 +528,21 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(staged, [self.rel(accented)])
         self.assertEqual(checks.kind(self.tree, staged[0]), 'data')
 
+    def test_the_unit_tests_run_without_the_hooks_git_variables(self) -> None:
+        # A hook runs with GIT_INDEX_FILE set; a test that ran `git add` in a
+        # throwaway repository staged its files in this one's index.
+        seen: list[dict[str, str]] = []
+
+        def fake(*_args: Any, **kwargs: Any) -> subprocess.CompletedProcess[bytes]:
+            seen.append(kwargs['env'])
+            return subprocess.CompletedProcess([], 0)
+        with patch.dict(os.environ, {'GIT_INDEX_FILE': '/x/index', 'GIT_DIR': '/x'}), \
+                patch.object(checks.subprocess, 'run', fake), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(checks.unit_tests(self.root), 0)
+        self.assertFalse([k for k in seen[0] if k.startswith('GIT_')])
+        self.assertIn('PATH', seen[0])
+
     def test_a_keep_file_or_a_log_edit_invalidates_a_saved_receipt(self) -> None:
         # plan/261020-0900/PO9: the basis follows the layout module.
         keep = self.tree.place('core', 'dupes-keep')
