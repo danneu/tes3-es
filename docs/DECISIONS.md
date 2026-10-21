@@ -6183,3 +6183,26 @@ Consequences: the name lint's limit, the type check's fallbacks and the
 `_note` lines that say a name must not be expanded follow the new number.
 A book title line that repeats its name in full (DECISIONS 161) now often
 matches the name exactly.
+
+## 378. Honorifics are lower case before a name (2026-10-20, amends 303(2))
+
+Context: DECISIONS 303(2) wrote "Serjo" with a capital before a name, as
+the 18 uses outside the Poison Song series did, and kept "serjo" and "kena"
+lower case only as vocatives. DECISIONS 299 lowers "muthsera". So the same
+word took two cases by position: "Disculpe, kena" but "Serjo Salyn
+Sarethi". The release sweep of 2026-10-20 counted about 23 lines with a
+capital honorific mid-sentence before a name, in books, dialogue and one
+script. Spanish writes a title of address in lower case ("el señor
+García", "sir Lancelot"), and the project already does so for "sera".
+
+Decision (owner 2026-10-20): (1) "serjo", "kena", "muthsera" and "sera"
+are lower case before a name as well as alone: "serjo Salyn Sarethi",
+"kena Ulliah". (2) A sentence start and a signature line keep the
+capital, as any word does there. (3) The `typography` gate's honorific
+rule (TOOLING 376) covers the before-a-name case too.
+
+Rejected: keeping the capital before a name (303(2)). It splits one word
+into two cases by position and copies the English title case.
+
+Consequences: the lines are changed (STATUS, the honorifics run); a
+capital change does not touch the recorded voice.
