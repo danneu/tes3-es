@@ -225,35 +225,6 @@ earlier owner call go to the owner.
   names within 8 px of their budget, the measurement's margin of error
   (`tmp/width/research.md`; e.g. `gauntlet_fists_l_unique` and
   `adamantium_shortsword_db` at exactly 277 px).
-- **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
-  lines that gender the player: a female DialogueInfo with the PcSex filter
-  right before each masculine line, a pair list, and a lint so one half of a
-  pair cannot change without the other. First solve the lost topic link:
-  the feminine word often no longer contains the topic id ("forastera" vs
-  the topic "forastero"). Journals, script MessageBoxes and game settings
-  cannot be split and need another answer. The female version says
-  "señora"/"hermana" where the English says "sir"/"brother" to either sex.
-  Research: `docs/evidence/243/20260923-t58-gender-research.md`. Design:
-  `docs/plans/20261015-player-sex-split-design.md`.
-  - Step 0, the female-form smoke test, passed on 2026-10-20 (owner, OpenMW
-    on macOS, a female Khajiit, the kit in
-    `docs/evidence/243/20261016-smoke/` with its `.top` copied as
-    `Morrowind (es).top`). Ra'Virr's greeting showed no `@` or `#`;
-    `forastera` and `pequeña sugerencia` were links and `forasterx` plain
-    text; clicking `forastera` opened `forastero`; `forastero` and
-    `pequeño consejo` joined his topic list. So OpenMW reads a `.top`
-    named after a plugin with spaces and parentheses, maps a form to its
-    topic, keeps an accented row intact, and teaches the topic.
-  - Next, the design's four questions, each with a recommendation:
-    1. Lost links: `@word#` with a `.top` file (recommended) or a silent
-       AddTopic. The first supersedes 243(2) with a new entry.
-    2. Scope: split the Voice lines too (recommended) or leave their 562
-       masculine.
-    3. Prophecy titles for a female player: "la Encarnada" / "la Elegida"
-       (recommended) or a fixed masculine title.
-    4. Storage: a stored female copy gated against the masculine line plus
-       a substitution table (recommended), or a copy generated at build
-       time.
 - **Licence and redistribution note** (no entry yet; owner). Settle a
   licence and write a redistribution note before any public release; 0.0.3
   is private, for testers. It must cover the upstream Spanish plugins that
@@ -350,6 +321,12 @@ None open.
 
 ### Open for the orchestrator
 
+- **Player-sex split** (DECISIONS 388; orchestrator). The owner answered
+  the design's four questions on 2026-10-21 (all as recommended). Next: the
+  tooling, as one TOOLING entry (pair gate and sync, the `.top` table and
+  its build and release copy, marker rules in every text tool, placement
+  and ids; `docs/plans/20261015-player-sex-split-design.md` sections 5-6),
+  then a brief and the split topic by topic through translate-batches.
 - **The PfP pilot layer plan** (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;

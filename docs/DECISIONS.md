@@ -6330,3 +6330,52 @@ belts, the keys, and the potion families that dropped "Poción de". A family
 can now mix full and shortened members, such as "Pergamino" and "Perg.".
 The in-game look at 0.0.4 checks the clipped names and those within 8 px
 of their budget, the measurement's margin of error.
+
+## 388. Lines that gender the player are split by player sex (2026-10-21, supersedes 243(1) and (2))
+
+Context: DECISIONS 243 kept every word addressing the player masculine and
+deferred the split by player sex until the lost-link problem was solved: a
+female line's word often no longer contains the topic id ("forastera"
+against the topic "forastero"). The design
+(`docs/plans/20261015-player-sex-split-design.md`) found an engine answer
+243 never weighed: OpenMW reads an explicit link `@word#` and maps the shown
+word to a topic through a `<plugin>.top` file. The owner's smoke test on
+2026-10-20 (`docs/evidence/243/20261016-smoke/`) showed it working in game:
+"forastera" painted as a link, opened "forastero" and taught it.
+
+Decision (owner 2026-10-21): (1) A Topic, Greeting, Persuasion or Voice line
+that genders the player gets a female twin: the masculine line takes the
+PcSex filter for a male player, and the female line follows it. (2) Where
+the feminine word loses a topic id, the female line carries `@word#`, and a
+`.top` file built from a tracked table maps the word to its topic. Only
+those lines carry markers, and never a Voice line, journal, script or book.
+(3) Voice lines are split too; the female twin plays the same sound file. A
+line with a Spanish clip keeps its text until the clip is regenerated. (4)
+A female player is "la Encarnada" and "la Elegida" where a line addresses
+or describes her by a prophecy title. The prophecy texts themselves keep
+their wording. (5) The female twins are stored records, written and reviewed
+like any line. A gate fails when one half of a pair changes without the
+other, and a substitution table drafts the first version. (6) 243(3)
+stands: "sir" and "brother" to a woman are "señora" and "hermana". (7)
+What cannot be split (journals, script messages, game settings, the lines
+whose filters leave no room) keeps the default of 243(1) and the neutral
+wording of 265.
+
+Rejected: (1) A silent AddTopic in the female line: the word cannot be
+clicked, so a woman sees no link where a man does. (2) Leaving Voice
+masculine: barks would say "forastero" to a woman whose dialogue says
+"forastera". (3) A fixed masculine title, "el Elegido" for everyone. It
+clashes with "forastera" in the same line. (4) Female lines generated at
+build time by word swaps: swaps miss agreement ("el amigo" to "la amiga",
+adjectives), and no one reviews the result.
+
+Consequences: a player who installs the plugins without the `.top` file
+sees the marked words as plain text, and those lines teach no topic. The
+release ships the file beside the plugins. The tooling comes first, in one
+TOOLING entry:
+- the pair gate and its sync;
+- the `.top` table and its build;
+- the marker rules in every text tool;
+- the placement and id scheme.
+Then the lines are split topic by topic through the translate-batches
+workflow, with a brief that names the markers and the pairs.
