@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A319 | DECISIONS 377(2) follow-up: the snow wolf greaves are "Grebas de lobo de las nieves" (28 characters), the shape of the rest of the set ("Botas/Casco/Coraza de lobo de las nieves"); the dropped "de" was made for the old 31 cap. | 1 | 1 | 0 | 0 | this commit |
 | A318 | DECISIONS 385(9): the topic "caza-esclavos" (English "slavehunters") becomes "cazaesclavos" through `rename_topic.py` (topics.tsv and 2 links.tsv rows follow; the old id is no English topic, so no stub), and the ten spans in eight lines say "cazaesclavos", so every line that linked the topic still does. One spell-allow row. | 9 | 9 | 0 | 0 | this commit |
 | A317 | DECISIONS 385(8): the cell "Plantación Gro-Bagrat" becomes "Plantación gro-Bagrat", the orc particle in lower case as the Npc writes it, so the two prose lines that already say so match it. `rename_cell.py` refuses a case-only rename (it compares names as the engine does, without case), so the three references were edited directly: the Cell name, its path grid and the one door destination in cell 3,-8; the file moves to its new name. | 3 | 3 | 0 | 0 | this commit |
 | A316 | DECISIONS 385(5), one place, one name: the topic "mina de huevos Inanius" becomes "Mina de Huevos Inanius", the cell label, by a case-only `rename_topic.py` (topics.tsv and 3 links.tsv rows follow), and its nine lines take the label's capitals. | 10 | 10 | 0 | 0 | this commit |
