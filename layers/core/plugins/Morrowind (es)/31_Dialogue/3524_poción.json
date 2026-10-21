@@ -260,7 +260,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Qué? ¿Te acobardaste? ¿Crees que haya alguien más que pueda curarte el corprus? Muy bien. Vete, y vuelve cuando estés preparado para tomarte la poción.",
+    "text": "¿Qué? ¿Te acobardaste? ¿Crees que haya alguien más que pueda curarte el corprus? Muy bien. Vete, y vuelve cuando estés preparada para tomarte la poción.",
     "filters": [
       {
         "index": 0,
@@ -376,7 +376,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No, lo siento. Te la tomas aquí, ante mis ojos, o no te la doy. Vete, y vuelve cuando estés preparado para tomarte la poción.",
+    "text": "No, lo siento. Te la tomas aquí, ante mis ojos, o no te la doy. Vete, y vuelve cuando estés preparada para tomarte la poción.",
     "filters": [
       {
         "index": 0,
@@ -506,7 +506,7 @@
         }
       }
     ],
-    "script_text": ";Divayth Fyr; Journal \"A2_3_CorprusCure\" >= 46\r\nChoice \"Sí, dame la poción.\" 1 \"No, no estoy preparado.\" 2 \"No, dame la poción, pero deja que la use como me plazca.\" 3"
+    "script_text": ";Divayth Fyr; Journal \"A2_3_CorprusCure\" >= 46\r\nChoice \"Sí, dame la poción.\" 1 \"No, no estoy preparada.\" 2 \"No, dame la poción, pero deja que la use como me plazca.\" 3"
   },
   {
     "type": "DialogueInfo",
@@ -622,7 +622,7 @@
         }
       }
     ],
-    "script_text": ";Divayth Fyr; Journal \"A2_3_CorprusCure\" >= 25; item Dwemer Boots of Flying = 1; \r\nPlayer->RemoveItem \"Dwemer_Boots of Flying\" 1\r\nChoice \"Sí, dame la poción.\" 1 \"No, no estoy preparado.\" 2 \"No, dame la poción, pero deja que la use como me plazca.\" 3"
+    "script_text": ";Divayth Fyr; Journal \"A2_3_CorprusCure\" >= 25; item Dwemer Boots of Flying = 1; \r\nPlayer->RemoveItem \"Dwemer_Boots of Flying\" 1\r\nChoice \"Sí, dame la poción.\" 1 \"No, no estoy preparada.\" 2 \"No, dame la poción, pero deja que la use como me plazca.\" 3"
   },
   {
     "type": "DialogueInfo",
