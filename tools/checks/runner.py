@@ -262,10 +262,13 @@ def gate(receipts: Iterable[tuple[Path, JsonObject]], tree_now: str, outside: Js
 
 
 def full_receipts(layout: Tree, layer: str) -> Iterator[tuple[Path, JsonObject]]:
-    """The layer's saved receipts, newest first (directory names are UTC
-    timestamps); an unreadable one is skipped."""
+    """The layer's saved receipts, newest first by the receipt's mtime, as
+    `newest` orders them (a run-loop receipt is named after its run, not a
+    timestamp); an unreadable one is skipped."""
     base = receipts(layout, layer)
-    for directory in sorted((p for p in base.glob('*') if p.is_dir()), reverse=True):
+    found = [p for p in base.glob('*') if (p / 'receipt.json').is_file()]
+    for directory in sorted(found, key=lambda p: (p / 'receipt.json').stat().st_mtime,
+                            reverse=True):
         try:
             yield directory, json.loads((directory / 'receipt.json').read_text())
         except (OSError, ValueError):

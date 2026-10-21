@@ -583,6 +583,15 @@ class CommitGateRepositoryTests(unittest.TestCase):
         self.git('add', added.relative_to(self.root).as_posix())
         self.assertEqual(self.hook(), (0, ''))
 
+    def test_receipts_come_newest_first_whatever_their_names(self) -> None:
+        # The run loop names a receipt after its run (tools/runs/run_loop.py).
+        base = checks.receipts(self.tree, 'core')
+        for n, name in enumerate(('zz-run', '20260101T000000Z')):
+            write(base / name / 'receipt.json', '{}')
+            os.utime(base / name / 'receipt.json', (1000 + n, 1000 + n))
+        self.assertEqual([d.name for d, _r in checks.full_receipts(self.tree, 'core')],
+                         ['20260101T000000Z', 'zz-run'])
+
     def test_a_changed_master_refuses(self) -> None:
         self.check()
         self.assertEqual(self.hook()[0], 0)
