@@ -6468,3 +6468,41 @@ Consequences: the unsplit lines that put an article or adjective on
 %PCRace ("no eras más que un %PCRace recién salido del cascarón", "No
 eres un %PCRace digno de confianza", "Pareces un %PCRace listo") are
 reworded the same way when their run comes. No check flags that shape yet.
+
+## 399. A clip that does not say its line's text is deleted; voiced twins get their own clip (2026-10-21, extends 341 and 388(3))
+
+Context: the `voice-text` gate (TOOLING 397) found 8 voiced lines whose
+text differs from the text their Spanish clip was made from (7 clips; two
+Hello lines share n/m/Hlo_NM022). Six clips say the same thing in other
+words ("Cúbrete" for "Tápate"); two stray from the English ("Deberían
+colgarte" for "They should hang the lot of you", and an invented line for
+"On or off the boat. Oh, for the marshes of home"). The gate holds them
+in `voice-text-keep.tsv` for now. A female twin also plays its male line's
+clip, so a voiced twin cannot say other words than its male line.
+
+Decision (the owner, 2026-10-21): (1) The owner makes and picks every
+clip; agents never generate audio. (2) When a voiced line and its clip
+disagree, the text wins: delete the clip and its provenance entry, keep
+the text, and update any record that needs it. The line plays the
+original English recording until the owner voices it again, and `just
+voice-ui` lists it as a line to voice. This is the fix the gate names; a
+keep row is not. The 8 lines are the first. Agents still do not edit the
+text of a line that has a clip (341) without the owner. (3) A voiced
+female twin keeps its male line's sound path, and so its words, until the
+owner makes its own clip. A tool then moves it to its own path, the male
+path with an `F` suffix (vo/n/m/Hlo_NM022F.mp3), and the gate holds it to
+that clip. In `voice-ui` the twin sits in its speaker's voice group, next
+to its male line: the speaker is the same NPC, only the words change.
+
+Rejected: (1) Changing the 6 lines' text to their clips' wording: the
+reviewed text is the source, and the owner remakes audio anyway. (2)
+Keeping stale clips listed for regeneration: the player would hear words
+the subtitle does not say. (3) Giving a twin its own path before its clip
+exists: no vanilla file stands behind the new path, so a woman would hear
+nothing.
+
+Consequences: a tooling job deletes the 7 clips with their provenance
+entries, empties `voice-text-keep.tsv`, makes the gate name the deletion,
+checks that `voice-ui` lists every voiced line without a clip, and builds
+the twin path switch and grouping. The split's Voice and Hello lines wait
+for (3).
