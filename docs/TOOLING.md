@@ -2820,3 +2820,26 @@ It reads the pinned references (`just fetch-references`).
 
 Rejected: a special case in the hook's path classifier for l10n. It would
 run the checks but leave the receipt basis blind to the YAML.
+
+## 382. `coverage` pairs the Scripts that show text (2026-10-21)
+
+Context: the release scans of 2026-10-20 (`tmp/scans/sample.md`) found
+nine English scripts the player meets with no Spanish override, among them
+the werewolf cure's message, the Karstaag door refusals and "Read book" on
+the Sovngarde book. `coverage` read Scripts as no text, and the aligned
+table has no Script rows, so no gate saw them.
+
+Decision: `coverage` treats an English Script that shows the player text
+(a MessageBox, Choice or Say literal, read by `tools/tree/literals.py`) as
+one more live field (`tools/tree/align.py#script_coverage`). A live
+Spanish Script of the same id pairs it; otherwise it is an `en-only` gap.
+A dead or debug script is excused by an `en Script <id> *` row in
+`coverage-keep.tsv` that says why.
+
+Rejected: adding Script to `align.FIELDS`. Whole script bodies would enter
+`aligned.tsv` and every reader of it.
+
+Consequences: pairing is by record, not by literal, so an override that
+still carries English literals passes; `spell` and `typography` judge the
+wording. The literal reader moved out of `spell.py` into
+`tools/tree/literals.py` so align can use it without an import cycle.
