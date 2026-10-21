@@ -282,6 +282,21 @@ class ChecksTests(unittest.TestCase):
                              else ('align',), job.name)
         self.assertLessEqual(checks.BESIDE_ALIGN, set(checks.commands_for('core')))
         self.assertNotIn('align', checks.BESIDE_ALIGN)
+        # The checks run without the cyclic collector; the unit tests keep it.
+        for job in jobs:
+            self.assertEqual(job.env is not None and job.env.get(checks.NO_GC),
+                             None if job.name == checks.UNIT else '1', job.name)
+
+    def test_the_no_gc_variable_turns_the_collector_off_in_tools(self) -> None:
+        probe = 'import gc, tools; print(gc.isenabled())'
+        for value, enabled in (('1', 'False'), (None, 'True'), ('0', 'True')):
+            env = {k: v for k, v in os.environ.items() if k != checks.NO_GC}
+            if value is not None:
+                env[checks.NO_GC] = value
+            with self.subTest(value=value):
+                out = subprocess.run([sys.executable, '-c', probe], cwd=ROOT, env=env,
+                                     capture_output=True, text=True, check=True).stdout
+                self.assertEqual(out.strip(), enabled)
 
     def test_the_checks_beside_align_read_nothing_it_writes(self) -> None:
         # A check beside `align` must not read the English dumps or the

@@ -134,6 +134,11 @@ def commands_for(layer: str) -> dict[str, list[str]]:
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'l10n', 'player-sex', 'voice-text',
     'phrase-forms', 'digest', 'doc-paths'})
+# The environment variable that turns off Python's cyclic garbage collector
+# in a check's processes (tools/__init__.py): a check builds one large heap
+# and exits, and the collector re-walking it cost 15 to 40% of its CPU.
+# The unit tests keep the collector.
+NO_GC = 'TES3ES_NO_GC'
 # The heaviest single check's peak memory: the runner starts no more checks
 # at once than half the machine's memory holds at this peak.
 PEAK_BYTES = 5 * 2**29  # 2.5 GiB
@@ -761,12 +766,16 @@ def logs(out: Path, name: str) -> tuple[Path, Path]:
 def jobs_for(active: dict[str, list[str]], tests: list[str] | None) -> list[Job]:
     """The run's jobs: `align` first, the unit tests (without git's hook
     variables, `without_git_env`) and the `BESIDE_ALIGN` checks beside it,
-    every other check after it, each group in `active` order."""
+    every other check after it, each group in `active` order. The checks
+    run without the cyclic garbage collector (`NO_GC`)."""
     first = [name for name in active if name == 'align']
-    jobs = [Job(name, active[name], None, ()) for name in first]
+    checks = dict(os.environ, **{NO_GC: '1'})
+    jobs = [Job(name, active[name], checks, ()) for name in first]
     if tests is not None:
-        jobs.append(Job(UNIT, tests, without_git_env(), ()))
-    jobs += [Job(name, command, None, () if name in BESIDE_ALIGN else tuple(first))
+        tested = without_git_env()
+        tested.pop(NO_GC, None)
+        jobs.append(Job(UNIT, tests, tested, ()))
+    jobs += [Job(name, command, checks, () if name in BESIDE_ALIGN else tuple(first))
              for name, command in active.items() if name != 'align']
     return jobs
 
