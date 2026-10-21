@@ -3,7 +3,8 @@
 
 Usage:
     python3 -m tools.checks.player_sex check [--layer <id>]
-    python3 -m tools.checks.player_sex sync  [--layer <id>] [<male_id>...]
+    python3 -m tools.checks.player_sex sync  [--layer <id>] [<male_id>...] [--ids-file <path>]
+    python3 -m tools.checks.player_sex unsplit [--layer <id>] [<id>...] [--ids-file <path>]
     python3 -m tools.checks.player_sex draft [--layer <id>] <in.tsv> <out.tsv>
     python3 -m tools.checks.player_sex split [--layer <id>] <in.tsv> [--dry-run]
 
@@ -46,7 +47,17 @@ Exit 1 on any problem.
 
 `sync` accepts the pairs as they stand: it rewrites the hashes of every row
 (or of the rows of the male ids given) whose pair has no problem but
-`changed`, and refuses the others.
+`changed`, and refuses the others and any id given that names no row.
+
+`unsplit` undoes the pairs of the ids given (a male id, or its twin's): it
+deletes the twin, drops the male line's last `PcSex` slot (align.unsplit),
+points the line after the twin back at the male line, and deletes the row.
+The male line comes back as it was before `split`. It prints the explicit
+link forms the deleted twin carried; `python3 -m tools.links.phrase_forms
+check` then names the rows no other line uses.
+
+Both take the ids as arguments or from `--ids-file` (one id per line; blank
+lines and "#" comments are skipped).
 
 `draft` proposes a female text for each male line of a TSV (plugin, male_id,
 dialogue, ...; extra columns are ignored) by the substitutions of the
@@ -360,6 +371,9 @@ def check(table: Table, index: Index) -> list[Problem]:
 def sync(table: Table, index: Index, only: set[str]) -> list[Problem]:
     """Accept the pairs as they stand; the problems that refused a row."""
     refused: list[Problem] = []
+    named = {row.male_id.lower() for row in table.rows}
+    refused.extend(Problem("missing", iid, "no row names this male id")
+                   for iid in sorted(only - named))
     for row in table.rows:
         if only and row.male_id.lower() not in only:
             continue
@@ -511,6 +525,85 @@ def split(table: Table, index: Index, rows: list[list[str]]) -> list[str]:
     return changed_files
 
 
+# --- unsplit ------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Undone:
+    """One pair `unsplit` removed: where it was, and the explicit link forms
+    its twin carried."""
+    row: PairRow
+    topic: str
+    forms: list[str]
+
+
+def row_for(table: Table, iid: str) -> PairRow:
+    """The one row a male id, or its twin's id, names."""
+    want = iid.lower()
+    rows = [r for r in table.rows if r.male_id.lower() == want]
+    suffix = align.TWIN_SUFFIX.lower()
+    if not rows and want.endswith(suffix):
+        rows = [r for r in table.rows if r.male_id.lower() == want[:-len(suffix)]]
+    if len(rows) != 1:
+        raise ValueError(f"{iid}: {len(rows)} rows name it" + ("" if rows else
+                         " (not split, or already undone)"))
+    return rows[0]
+
+
+def unsplit_pair(index: Index, male: Located) -> Record:
+    """Undo one split in place, the inverse of make_pair; the deleted twin."""
+    rec = male.rec
+    twin, following = male.after(), male.after(2)
+    iid = str(rec.get("id") or "")
+    if not align.is_split_male(rec, twin) or twin is None or align.pc_sex(twin) != 1:
+        raise ValueError(f"{iid}: not followed by its twin with PcSex 0 and 1")
+    if twin.get("prev_id") != rec.get("id") or rec.get("next_id") != twin.get("id"):
+        raise ValueError(f"{iid}: M.next_id and F.prev_id do not name each other")
+    if following is not None and following.get("prev_id") != twin.get("id"):
+        raise ValueError(f"{iid}: the line after the twin does not point back at it")
+    restored = align.unsplit([rec, twin])[0]
+    restored["next_id"] = twin.get("next_id") or ""
+    male.records[male.pos] = restored
+    if following is not None:
+        following["prev_id"] = restored["id"]
+    del male.records[male.pos + 1]
+    for places in index.infos.values():
+        places[:] = [p for p in places if not (p.path == male.path and p.pos == male.pos + 1)]
+        for place in places:
+            if place.path == male.path and place.pos > male.pos + 1:
+                place.pos -= 1
+    return twin
+
+
+def unsplit(table: Table, index: Index, ids: list[str]) -> tuple[list[str], list[Undone]]:
+    """Undo the pairs of `ids`; the paths of the files changed, and the pairs.
+
+    Refuses the whole list (nothing changed) when an id names no single row
+    or line, so a typo cannot leave half a run undone.
+    """
+    targets: list[tuple[PairRow, Located]] = []
+    for iid in ids:
+        row = row_for(table, iid)
+        male, why = resolve(row, index)
+        if male is None:
+            raise ValueError(f"{iid}: {why}")
+        if any(row is seen for seen, _ in targets):
+            raise ValueError(f"{iid}: named twice")
+        targets.append((row, male))
+    changed_files: list[str] = []
+    undone: list[Undone] = []
+    for row, _ in targets:
+        # Positions moved under earlier undos in the same file: look again.
+        male, _why = resolve(row, index)
+        assert male is not None
+        twin = unsplit_pair(index, male)
+        table.rows.remove(row)
+        forms = [form for _beg, _end, form in markers.explicit(str(twin.get("text") or ""))]
+        undone.append(Undone(row, male.topic, forms))
+        if male.path not in changed_files:
+            changed_files.append(male.path)
+    return changed_files, undone
+
+
 def write_json(path: str, records: list[Record]) -> None:
     with open(path, "w", encoding="utf-8") as stream:
         json.dump(records, stream, indent=2, ensure_ascii=False)
@@ -527,13 +620,32 @@ def read_tsv(path: str) -> list[list[str]]:
     return rows
 
 
+def read_ids(path: str) -> list[str]:
+    """The ids of an ids file: one per line, "#" comments and blanks skipped."""
+    ids: list[str] = []
+    with open(path, encoding="utf-8") as stream:
+        for raw in stream:
+            body = raw.split("#", 1)[0].strip()
+            if body:
+                ids.append(body)
+    return ids
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("command", choices=("check", "sync", "draft", "split"))
+    parser.add_argument("command", choices=("check", "sync", "draft", "split", "unsplit"))
     parser.add_argument("args", nargs="*")
     parser.add_argument("--layer", default="", help="the layer (default: the root layer)")
-    parser.add_argument("--dry-run", action="store_true", help="split: change nothing")
+    parser.add_argument("--dry-run", action="store_true", help="split, unsplit: change nothing")
+    parser.add_argument("--ids-file", help="sync, unsplit: also the ids of this file")
     args = parser.parse_args(argv)
+    ids = list(args.args)
+    if args.ids_file:
+        if args.command not in ("sync", "unsplit"):
+            parser.error("--ids-file is for sync and unsplit")
+        ids += read_ids(args.ids_file)
+        if not ids:
+            parser.error(f"{args.ids_file} names no id")
     layout = tree()
     layer = layout.layer(args.layer).id
     table = read_table(str(layout.place(layer, "player-sex-pairs")))
@@ -545,7 +657,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"player-sex: {len(problems)} problems, {len(table.rows)} pairs")
         return 1 if problems else 0
     if args.command == "sync":
-        refused = sync(table, index, {a.lower() for a in args.args})
+        refused = sync(table, index, {a.lower() for a in ids})
         for problem in refused:
             print(problem.line())
         write_table(table)
@@ -561,6 +673,24 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.args[1]).write_text(head + "".join("\t".join(r) + "\n" for r in out),
                                       encoding="utf-8")
         print(f"player-sex: {len(out)} drafts -> {args.args[1]}")
+        return 0
+    if args.command == "unsplit":
+        if not ids:
+            parser.error("unsplit needs ids")
+        try:
+            changed_files, undone = unsplit(table, index, ids)
+        except ValueError as error:
+            print(f"player-sex: {error}; nothing changed", file=sys.stderr)
+            return 1
+        for pair in undone:
+            print(f"player-sex: unsplit {pair.row.shown()} in {pair.topic}"
+                  + (f" (its twin marked: {', '.join(pair.forms)})" if pair.forms else ""))
+        if not args.dry_run:
+            for path in changed_files:
+                write_json(path, index.files[path])
+            write_table(table)
+        print(f"player-sex: {len(undone)} pairs undone, {len(changed_files)} files"
+              + (" would change" if args.dry_run else " changed"))
         return 0
     if len(args.args) != 1:
         parser.error("split needs <in.tsv>")

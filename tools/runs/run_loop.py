@@ -18,6 +18,8 @@ the workflow input as it is, plus a `run` block that only `finish` reads.
 - the disputes, written to tmp/runs/<name>.disputes.json for the review
 - a fresh dry-run of every verified file
 - the proposed text's spelling
+- the ids of the items whose note starts "unsplit:", written to
+  tmp/runs/<name>.unsplit.txt when there are any (the player-sex pass)
 - a draft STATUS run-log row
 With `--apply` it also applies each verified file and runs the check set.
 It writes no state; running it twice gives the same report.
@@ -246,7 +248,26 @@ def spell_report(chunks: Sequence[Chunk], root: Path, name: str, layer: str,
             for row in report['unknown']]
 
 
-def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk]) -> str:
+UNSPLIT = 'unsplit:'
+
+
+def unsplit_ids(root: Path, chunks: Sequence[Chunk]) -> list[str]:
+    """The ids of the verified items whose note starts "unsplit:": female
+    twins of the player-sex pass whose pair is to be undone
+    (`player_sex unsplit`), in run order."""
+    ids: list[str] = []
+    for c in chunks:
+        path = root / c.verified
+        if not path.is_file():
+            continue
+        items: list[JsonObject] = json.loads(path.read_text(encoding='utf-8'))
+        ids += [str(i.get('id')) for i in items
+                if str(i.get('note') or '').lstrip().lower().startswith(UNSPLIT)]
+    return ids
+
+
+def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk],
+              unsplit: int = 0) -> str:
     """A STATUS.md run-log row; the scope cell is a start, not the record."""
     run: JsonObject = workflow.get('run', {})
     units: list[str] = run.get('units', [])
@@ -256,9 +277,11 @@ def draft_row(label: str, workflow: JsonObject, chunks: Sequence[Chunk]) -> str:
     disputed = sum(len(r.get('disputed', [])) for r in results)
     span = f'{units[0]} .. {units[-1]}' if units else run.get('name', '')
     scope = (f'{span} on {workflow.get("brief")}; {len(units)} units, '
-             f'{len(run.get("extracted", []))} extracted, '
+             + (f'{len(run["extracted"])} extracted, ' if 'extracted' in run else '')
+             + f'{len(chunks)} chunks, '
              f'{sum(c.changed for c in chunks)} changed, '
-             f'{sum(c.noops for c in chunks)} already matching')
+             f'{sum(c.noops for c in chunks)} already matching'
+             + (f', {unsplit} unsplit' if unsplit else ''))
     return (f'| {label} | {scope} | {len(units)} | {accepted} | {corrected} '
             f'| {disputed} | this commit |')
 
@@ -313,8 +336,13 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
 
     for line in spell_report(ready, root, name, layer, runner):
         print(f'spell: {line}')
+    unsplit = unsplit_ids(root, chunks)
+    if unsplit:
+        listed = root / 'tmp/runs' / f'{name}.unsplit.txt'
+        listed.write_text(''.join(i + '\n' for i in unsplit), encoding='utf-8')
+        print(f'unsplit: {len(unsplit)} pairs to undo -> {listed.relative_to(root)}')
     print('draft run-log row:')
-    print(draft_row(args.run or name, workflow, chunks))
+    print(draft_row(args.run or name, workflow, chunks, len(unsplit)))
 
     if not args.apply:
         return 1 if blocked else 0

@@ -369,16 +369,22 @@ def english_twins(aligned: Mapping[FieldIdentity, str]) -> TwinGroups:
 
 def twins_of(rtype: str, rid: str, topic: str | None, en: str,
              groups: Mapping[str, Sequence[DialogueIdentity]],
-             said: Mapping[DialogueIdentity, Sequence[str]]) -> list[Twin]:
-    """Other entries with the same English, keeping topic and copy identity."""
+             said: Mapping[DialogueIdentity, Sequence[str]],
+             ids: Mapping[DialogueIdentity, str] | None = None) -> list[Twin]:
+    """Other entries with the same English, keeping topic and copy identity.
+
+    The groups key ids lowercased; `ids` gives each its stored spelling, so
+    a female twin shows as "<M>F", not "<M>f".
+    """
     if rtype != "DialogueInfo" or not en.strip():
         return []
     out: list[Twin] = []
     for other, other_topic in groups.get(en, ()):
         if (other, other_topic) == (rid.lower(), str(topic or "").lower()):
             continue
+        shown = (ids or {}).get((other, other_topic), other)
         for es in said.get((other, other_topic), [""]):
-            out.append({"id": other, "topic": other_topic, "es": es})
+            out.append({"id": shown, "topic": other_topic, "es": es})
     return out
 
 
@@ -533,6 +539,7 @@ def extract(args: argparse.Namespace) -> int:
     tree = ctx.Src()
     vocab = tree.vocab
     said: dict[DialogueIdentity, list[str]] = {}
+    said_ids: dict[DialogueIdentity, str] = {}
     topic_type = None
     for path, topic_id, rec in load_src(args.src_dirs):
         tree.add(path, rec)
@@ -542,6 +549,7 @@ def extract(args: argparse.Namespace) -> int:
             said_key = (str(rec.get("id") or "").lower(),
                         str(topic_id or "").lower())
             texts = said.setdefault(said_key, [])
+            said_ids[said_key] = str(rec.get("id") or "")
             text = rec.get("text") or ""
             if text not in texts:
                 texts.append(text)
@@ -608,7 +616,8 @@ def extract(args: argparse.Namespace) -> int:
                 "es": es,
                 "flags": order_flags(pairs, es, rtype, field, lexicon),
                 "protect": guarded,
-                "twins": twins_of(rtype, rid, topics[key][0], en, same_en, said),
+                "twins": twins_of(rtype, rid, topics[key][0], en, same_en, said,
+                                  said_ids),
                 "meta": meta,
             }
             if line:

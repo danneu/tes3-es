@@ -81,6 +81,21 @@ class BatchIdentityTests(unittest.TestCase):
         self.assertEqual(by_topic["Second"]["twins"],
                          [{"id": "reused", "topic": "first", "es": "Primero."}])
 
+    def test_a_twin_keeps_its_stored_id_spelling(self) -> None:
+        # The pilot ps-p1 showed female twins as "<M>f": the twins came from
+        # the aligned table's lowercased keys.
+        self.write_records("topics.json", self.dialogue("First", "Hola, amigo.") + [
+            {"type": "DialogueInfo", "id": "reusedF", "text": "Hola, amiga."}])
+        self.write_alignment([
+            ["DialogueInfo", "reused", "text", "Hello, friend.", "Hola, amigo.", "id", "first"],
+            ["DialogueInfo", "reusedF", "text", "Hello, friend.", "Hola, amiga.",
+             "player-sex-copy", "first"],
+        ])
+        result, output = self.extract()
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertEqual(item["twins"], [{"id": "reusedF", "topic": "first", "es": "Hola, amiga."}])
+
     def test_extraction_turns_a_stray_category_into_unprotect(self) -> None:
         """A "stray:<topic_es>" row names the link the rewrite is to remove."""
         self.report.write_text(

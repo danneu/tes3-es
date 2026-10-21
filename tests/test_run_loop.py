@@ -237,8 +237,18 @@ class RunLoopTests(unittest.TestCase):
         self.ready(disputed=1)
         self.runner.dry[self.chunks[1].replace('.json', '.verified.json')] = rl.Proc(0, DRY.format(0, 1), '')
         _, out, _ = self.finish('--run', '53')
-        self.assertIn('| 53 | mw-mq-04 .. mw-mq-05 on docs/briefs/b.md; 2 units, 2 extracted, 1 changed, '
-                      '1 already matching | 2 | 6 | 2 | 2 | this commit |', out)
+        self.assertIn('| 53 | mw-mq-04 .. mw-mq-05 on docs/briefs/b.md; 2 units, 2 extracted, '
+                      '2 chunks, 1 changed, 1 already matching | 2 | 6 | 2 | 2 | this commit |', out)
+
+    def test_unsplit_notes_are_counted_and_listed(self) -> None:
+        self.ready()
+        self.write(self.chunks[0].replace('.json', '.verified.json'), [
+            dict(type='DialogueInfo', id='7F', field='text', es_new='viejo',
+                 note='unsplit: a rank name, DECISIONS 390(6)'),
+            dict(type='DialogueInfo', id='8F', field='text', es_new='nueva', note='')])
+        _, out, _ = self.finish()
+        self.assertIn('2 chunks, 2 changed, 0 already matching, 1 unsplit |', out)
+        self.assertEqual((self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt').read_text(), '7F\n')
 
     def test_spell_gets_meta_from_the_chunk(self) -> None:
         self.ready()

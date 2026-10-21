@@ -164,6 +164,85 @@ class PairGateTests(unittest.TestCase):
             player_sex.split(self.table, self.index(), [[PLUGIN, "10", "", "x"]])
 
 
+class UnsplitTests(unittest.TestCase):
+    """`unsplit` is the inverse of `split`: the male line comes back byte for byte."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.dir = self.root / PLUGIN
+        (self.dir / "31_Dialogue").mkdir(parents=True)
+        self.file = self.dir / "31_Dialogue" / "0001_Greeting_1.json"
+        self.original: list[Record] = [
+            {"type": "Dialogue", "flags": "", "id": "Greeting 1", "dialogue_type": "Greeting"},
+            info("10", "Bienvenido, forastero.", nxt="20"),
+            info("20", "Hola, amigo.", prev="10", nxt="30", filters=[]),
+            info("30", "Adiós.", prev="20")]
+        self.file.write_text(json.dumps(self.original, ensure_ascii=False), encoding="utf-8")
+        self.table = player_sex.Table(str(self.root / "pairs.tsv"), list(player_sex.HEAD), [])
+        index = self.index()
+        self.save(index, player_sex.split(self.table, index, [
+            [PLUGIN, "10", "", "Bienvenida, @forastera#."], [PLUGIN, "20", "", "Hola, amiga."]]))
+
+    def index(self) -> player_sex.Index:
+        return player_sex.index_dirs([self.dir])
+
+    @staticmethod
+    def save(index: player_sex.Index, paths: list[str]) -> None:
+        for path in paths:
+            player_sex.write_json(path, index.files[path])
+
+    def records(self) -> list[Record]:
+        return json.loads(self.file.read_text(encoding="utf-8"))
+
+    def undo(self, *ids: str) -> list[player_sex.Undone]:
+        index = self.index()
+        paths, undone = player_sex.unsplit(self.table, index, list(ids))
+        self.save(index, paths)
+        return undone
+
+    def test_undoing_every_pair_restores_the_file_byte_for_byte(self) -> None:
+        undone = self.undo("10", "20F")
+        self.assertEqual(json.dumps(self.records()), json.dumps(self.original))
+        self.assertEqual(self.table.rows, [])
+        self.assertEqual([u.forms for u in undone], [["forastera"], []])
+
+    def test_undoing_one_pair_leaves_its_neighbour_split_and_valid(self) -> None:
+        self.undo("20")
+        records = self.records()
+        self.assertEqual([r["id"] for r in records[1:]], ["10", "10F", "20", "30"])
+        self.assertEqual(json.dumps(records[3]),
+                         json.dumps(dict(self.original[2], prev_id="10F")))
+        self.assertEqual([r.male_id for r in self.table.rows], ["10"])
+        self.assertEqual(player_sex.check(self.table, self.index()), [])
+        self.undo("10")
+        self.assertEqual(json.dumps(self.records()), json.dumps(self.original))
+
+    def test_an_unknown_id_refuses_the_whole_list(self) -> None:
+        index = self.index()
+        with self.assertRaises(ValueError):
+            player_sex.unsplit(self.table, index, ["10", "99"])
+        self.assertEqual(len(self.table.rows), 2)
+        self.assertEqual(index.files[str(self.file)], self.records())
+
+    def test_a_broken_pair_is_refused(self) -> None:
+        records = self.records()
+        records[3]["prev_id"] = "10"   # 20 no longer points at the twin 10F
+        self.file.write_text(json.dumps(records), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            player_sex.unsplit(self.table, self.index(), ["10"])
+
+    def test_sync_reports_an_id_no_row_names(self) -> None:
+        refused = player_sex.sync(self.table, self.index(), {"10", "99"})
+        self.assertEqual([(p.kind, p.where) for p in refused], [("missing", "99")])
+
+    def test_an_ids_file_skips_comments_and_blanks(self) -> None:
+        path = self.root / "ids.txt"
+        path.write_text("10\n\n# undone by hand\n20F  # a twin id\n", encoding="utf-8")
+        self.assertEqual(player_sex.read_ids(str(path)), ["10", "20F"])
+
+
 class DraftTests(unittest.TestCase):
     SWAPS = [("bienvenido", "bienvenida"), ("forastero", "@forastera#"),
              ("señor", "señora"), ("mi amigo", "@mi amiga#"), ("amigo", "amiga")]

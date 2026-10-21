@@ -8,7 +8,11 @@ line M keeps its id and fires for a male player, and the twin `<M>F`
 follows it and fires for a female player. Your job is the twin's text.
 
 Read `GUIDELINES.md` first. This brief says what to change in this pass;
-the guidelines say what every line must respect.
+the guidelines say what every line must respect. DECISIONS 393 settles
+cases the first run raised: a bait line the player is meant to take for
+herself, a question about "an outlander" that challenges her own claim, a
+bark that does not name Nerevar, and a feminine word that would agree
+with a rank name kept masculine.
 
 ## The batch
 
@@ -33,8 +37,8 @@ read-only: the male line is never in a batch, and no item may change it.
   scope, flagged or not.
 - `twins` lists the other lines with the very same English. The male half
   appears there; it is not a twin to unify with. Other female twins with
-  the same English (their ids end in "F" or "f") should read the same as
-  yours unless the context differs.
+  the same English (their ids end in "F") should read the same as yours
+  unless the context differs.
 - `en` is the male line's English. The English is the same for both
   halves.
 
@@ -102,7 +106,8 @@ with it:
   Seven Visions keeps its wording, even where the speaker applies it to
   the player.
 - A faction rank name, which is a record name shared with `%PCRank`. It
-  keeps the rank record's form.
+  keeps the rank record's form (DECISIONS 390(6)); a word that would agree
+  with it is reworded away (393(4)).
 - Placeholders (`%PCName`, `%PCRace`, `%PCRank` and the rest), markup,
   cell names in `protect`, deliberate flavor.
 
@@ -272,17 +277,19 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
 2. Screen the list, and delete from both files the rows that stay out of
    this run: `clip` "es" (the text waits for the clip), `filters` 6 (no
    slot for PcSex), `speaker_sex` "pair" (a four-way chain, held for a
-   ruling), and plain false hits.
+   ruling), and plain false hits. The scan's summary lists the lines a
+   `SameSex` filter already gives to a female player only; those are
+   fixed in place, not split.
 3. Make the twins with the draft:
    `python3 -m tools.checks.player_sex draft tmp/core/ps/<run>.tsv tmp/core/ps/<run>.draft.tsv`,
    then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.draft.tsv`.
-4. Seed `layers/core/tables/phrase-forms.tsv`: a row for each `unmapped`
-   form `python3 -m tools.links.phrase_forms check` lists (the forms the
-   draft wrote), and a row for the lower-case and the capitalized feminine
-   form of each topic in the run's `lost_links` column, which the draft
-   may not have written. A dry-run refuses every twin item of a line whose
-   marker has no row, even an item that changed another word, so the
-   rows must exist before the writers start.
+4. Seed `layers/core/tables/phrase-forms.tsv` with a row for each
+   `unmapped` form `python3 -m tools.links.phrase_forms check` lists: the
+   forms the draft wrote. A dry-run refuses every twin item of a line
+   whose marker has no row, so these rows must exist before the writers
+   start. Seed no other form: a writer appends any form the draft did not
+   write (DECISIONS 390(2)), and the gate fails an unused row, so a
+   pre-seeded form only leaves a row to prune.
 5. `just align` again (the twins take their male lines' English), then
    `just batch-extract tmp/core/ps/<run>.report.tsv tmp/batches/ps-<run>.json --layer core --chunk 40`.
 6. Write `tmp/runs/ps-<run>.args.json` by hand: `chunks` (the chunk
@@ -291,13 +298,19 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    `run` block with `name` and `units` (the topics). Launch
    translate-batches with it.
 7. `just run finish tmp/runs/ps-<run>.args.json`, without `--apply`: it
-   collects the disputes and dry-runs each verified file. Decide the
-   disputes and patch the verified files.
-8. Apply each verified file with `just batch-apply <verified> --layer core`,
-   then accept the pairs with `python3 -m tools.checks.player_sex sync`.
+   collects the disputes, dry-runs each verified file, and writes the ids
+   of the items whose note starts "unsplit:" to
+   `tmp/runs/ps-<run>.unsplit.txt`. Decide the disputes and patch the
+   verified files.
+8. Apply each verified file with `just batch-apply <verified> --layer core`.
    Do not use `finish --apply`: its check set runs before the sync, so the
    `player-sex` gate reports every edited twin as changed.
-9. Remove the pairs the writers marked "unsplit:" (the twin, the male
-   line's PcSex slot, the prev/next chain and the table row), and the
-   phrase-forms rows `phrase_forms check` reports stale. Then
-   `just check core`, a STATUS run row, and one commit.
+9. Undo the "unsplit:" pairs:
+   `python3 -m tools.checks.player_sex unsplit --ids-file tmp/runs/ps-<run>.unsplit.txt`
+   (it takes a male id or its twin's). It deletes each twin, the male
+   line's PcSex slot and the table row, and mends the prev/next chain.
+   Then accept the rest: `python3 -m tools.checks.player_sex sync
+   --ids-file <the run's male ids, minus the undone ones>`; an id that
+   names no row is refused. Remove the phrase-forms rows `phrase_forms
+   check` reports unused. Then `just check core`, a STATUS run row, and
+   one commit.

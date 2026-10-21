@@ -19,9 +19,22 @@ layer layout; the hit rules are the same:
           "¡Bienvenido", "Sí, señor");
   mismo   "tú mismo", "ti mismo", "tú solo";
   pc1     the player's first person in a Choice label ("Sí, soy digno").
+Two refinements over T58 drop hits that do not gender the player:
+  - a bare predicate that is a whole faction rank name ("cuando seas
+    consejero", "para ser hermano de la Casa"): the rank record serves
+    both sexes and keeps its form (DECISIONS 390(6)). The names come from
+    the Faction records of the layer's ancestry. A vocative and a
+    predicate with an article ("eres el archimago", which 393(4) rewords)
+    still hit;
+  - after an article, a noun of one gender only ("eres un peligro"), or a
+    word agreeing with such a noun right after it ("eres el único caso"):
+    FIXED_NOUNS.
 A line is left out when it already tests PcSex (a split male line and its
-twin included), or when its English is the unfiltered half of a vanilla
-pair split by PcSex. The heuristic is about 99% precise and misses about a
+twin included), when its English is the unfiltered half of a vanilla pair
+split by PcSex, or when a `SameSex` filter and the speaker's known sex fix
+the player's sex (fixed_player_sex). A line that fires for a female player
+only is fixed in place, not split; the summary lists those ids. The
+heuristic is about 99% precise and misses about a
 tenth of the lines (third-person mentions, verbless "¿Listo?"), so a writer
 changes every word that genders the player, flagged or not.
 
@@ -115,6 +128,18 @@ STOP: frozenset[str] = frozenset({
 })
 # Words the copula rule takes even though they are on STOP.
 KEEP_AFTER_COP: frozenset[str] = frozenset({'nuevo', 'solo', 'mismo', 'seguro', 'cuidado'})
+# Masculine nouns with no feminine for a person: after an article they name a
+# thing ("eres un peligro", "sigues el río"), and an adjective before one
+# agrees with it, not with the player ("eres el único caso").
+FIXED_NOUNS: frozenset[str] = frozenset({
+    'poco', 'rato', 'momento', 'tanto', 'caso', 'modo', 'tiempo', 'mundo', 'camino',
+    'trabajo', 'pueblo', 'rumbo', 'barco', 'suelo', 'paso', 'lado', 'bando', 'culto',
+    'templo', 'acuerdo', 'trato', 'pago', 'fuego', 'año', 'años', 'miembro', 'miembros',
+    'peligro', 'fastidio', 'misterio', 'orgullo', 'rostro', 'tipo', 'modelo', 'libro',
+    'pergamino', 'río', 'ejemplo', 'estorbo', 'fracaso', 'milagro', 'regalo', 'tesoro',
+    'insulto', 'desastre', 'problema', 'gusanillo',
+})
+NEXT_WORD = re.compile(rf"\s+({W}+)")
 COP2_RE = re.compile(
     rf"(?<!{W})(?P<verb>{COP2})\s+{DEGREE}(?P<art>un\s+|el\s+|uno\s+de\s+los\s+)?"
     rf"(?P<w>{W}+?(?:o|os))(?!{W})", re.IGNORECASE)
@@ -158,14 +183,34 @@ def ok_word(word: str, art: str | None, after_cop: bool) -> bool:
     if len(w) < 3 or GERUND.search(w):
         return False
     if art:  # "eres un X": the article alone genders the player
-        return w not in {'poco', 'rato', 'momento', 'tanto'}
+        return w not in FIXED_NOUNS
     if w in STOP and not (after_cop and w in KEEP_AFTER_COP):
         return False
     return True
 
 
-def hits_2p(text: str) -> list[str]:
-    """The hits of a line said to the player."""
+def is_rank(text: str, at: int, ranks: frozenset[str]) -> bool:
+    """Whether a whole rank name (lowercased in `ranks`) starts at `at`."""
+    rest = text[at:].lower()
+    return any(rest.startswith(rank) and not re.match(W, rest[len(rank):len(rank) + 1])
+               for rank in ranks)
+
+
+def predicate(m: re.Match[str], text: str, ranks: frozenset[str], after_cop: bool) -> bool:
+    """Whether a copula hit genders the player: its word passes ok_word, an
+    article's noun is not one of FIXED_NOUNS, and a bare word is not a rank."""
+    art = m.groupdict().get('art')
+    if not ok_word(m.group('w'), art, after_cop):
+        return False
+    if art:
+        after = NEXT_WORD.match(text, m.end())
+        return not (after and after.group(1).lower() in FIXED_NOUNS)
+    return not is_rank(text, m.start('w'), ranks)
+
+
+def hits_2p(text: str, ranks: frozenset[str] = frozenset()) -> list[str]:
+    """The hits of a line said to the player; `ranks` are the lowercased
+    faction rank names."""
     out: list[str] = []
     for m in COP2_RE.finditer(text):
         verb = SPACES.sub(' ', m.group('verb').lower())
@@ -177,10 +222,10 @@ def hits_2p(text: str) -> list[str]:
         if verb.startswith('para') and word in {
                 'honesto', 'sincero', 'franco', 'preciso', 'justo', 'exacto', 'buenos'}:
             continue  # "para ser honesto": the speaker's aside
-        if ok_word(m.group('w'), m.group('art'), True):
+        if predicate(m, text, ranks, True):
             out.append('cop2:' + SPACES.sub(' ', m.group(0)))
     for m in USTED_RE.finditer(text):
-        if ok_word(m.group('w'), None, True):
+        if predicate(m, text, ranks, True):
             out.append('usted:' + SPACES.sub(' ', m.group(0)))
     for m in VOC_RE.finditer(text):
         out.append('voc:' + m.group('w'))
@@ -192,11 +237,11 @@ def hits_2p(text: str) -> list[str]:
     return out
 
 
-def hits_1p(text: str) -> list[str]:
+def hits_1p(text: str, ranks: frozenset[str] = frozenset()) -> list[str]:
     """The hits of a line the player says (a Choice label)."""
     out: list[str] = []
     for m in PC1_RE.finditer(text):
-        if ok_word(m.group('w'), m.group('art'), True):
+        if predicate(m, text, ranks, True):
             out.append('pc1:' + SPACES.sub(' ', m.group(0)))
     return out
 
@@ -212,6 +257,65 @@ def choices(script: str) -> list[str]:
 
 def tests_pc_sex(rec: Record) -> bool:
     return any(f.get('function') == align.PC_SEX for f in rec.get('filters') or [])
+
+
+SAME_SEX = 'SameSex'
+
+
+def fixed_player_sex(rec: Record, female_npcs: set[str], npcs: set[str]) -> int | None:
+    """The player sex a line fires for, 0 male or 1 female, when a `SameSex`
+    filter and the speaker's known sex fix it; None otherwise.
+
+    The speaker's sex is the line's speaker_sex condition, or the FEMALE
+    flag of its speaker NPC (`npcs` and `female_npcs`, lowercased ids).
+    """
+    same = None
+    for f in rec.get('filters') or []:
+        value = f.get('value') or {}
+        if f.get('function') != SAME_SEX or value.get('type') != 'Integer':
+            continue
+        if f.get('comparison') == 'Equal':
+            same = value.get('data') == 1
+        elif f.get('comparison') == 'NotEqual':
+            same = value.get('data') != 1
+    if same is None:
+        return None
+    sex = str((rec.get('data') or {}).get('speaker_sex') or '')
+    speaker = str(rec.get('speaker_id') or '').lower()
+    if sex in align.SEXES:
+        female = sex == 'Female'
+    elif speaker in npcs:
+        female = speaker in female_npcs
+    else:
+        return None
+    return int(female == same)
+
+
+def read_npcs(dirs: list[Path]) -> tuple[set[str], set[str]]:
+    """(every NPC id, the female ones), lowercased, from the plugin dirs."""
+    npcs: set[str] = set()
+    female: set[str] = set()
+    for directory in dirs:
+        for path in sorted(directory.glob('*_Npc.json')):
+            for rec in align.read_json(str(path)):
+                if rec.get('type') == 'Npc':
+                    iid = str(rec.get('id') or '').lower()
+                    npcs.add(iid)
+                    female.discard(iid)
+                    if 'FEMALE' in str(rec.get('npc_flags') or ''):
+                        female.add(iid)
+    return npcs, female
+
+
+def read_ranks(dirs: list[Path]) -> frozenset[str]:
+    """The lowercased rank names of the Faction records in the plugin dirs."""
+    ranks: set[str] = set()
+    for directory in dirs:
+        for path in sorted(directory.glob('*_Faction.json')):
+            for rec in align.read_json(str(path)):
+                if rec.get('type') == 'Faction':
+                    ranks.update(str(n).lower() for n in rec.get('rank_names') or [] if n)
+    return frozenset(ranks)
 
 
 def conditions(rec: Record, drop_sex: bool) -> str:
@@ -355,8 +459,14 @@ class Candidate:
                 ' | '.join(self.choices), clean(self.english), clean(self.spanish)]
 
 
-def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str]]:
+def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str], list[str]]:
+    """The candidates, the counts of lines left out, and the ids of the
+    lines that fire for a female player only."""
     layout = tree()
+    ancestry = [d for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
+    ranks = read_ranks(ancestry)
+    npcs, female_npcs = read_npcs(ancestry)
+    female_only: list[str] = []
     english = read_english([layout.english(m) for m in layout.layer(layer).masters])
     aligned = read_aligned(layout.aligned(layer))
     links = read_links(layout.place(layer, 'links'))
@@ -384,13 +494,23 @@ def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str]]:
                 continue
             text = str(rec.get('text') or '')
             labels = choices(str(rec.get('script_text') or ''))
-            hits = hits_2p(text)
-            choice_hits = [h + ' [choice]' for h in hits_1p(' | '.join(labels))]
+            hits = hits_2p(text, ranks)
+            choice_hits = [h + ' [choice]' for h in hits_1p(' | '.join(labels), ranks)]
             if not hits and not choice_hits:
+                if hits_2p(text) or hits_1p(' | '.join(labels)):
+                    skipped['only a rank name'] += 1
                 continue
             iid = str(rec.get('id') or '')
             if tests_pc_sex(rec):
                 skipped['already tests PcSex'] += 1
+                continue
+            fixed = fixed_player_sex(rec, female_npcs, npcs)
+            if fixed == 0:
+                skipped['male player only (SameSex)'] += 1
+                continue
+            if fixed == 1:
+                skipped['female player only (SameSex), fix in place'] += 1
+                female_only.append(f'{plugin} {iid}')
                 continue
             en = aligned.get((iid.lower(), topic.lower()), '')
             if english.is_paired(iid, en):
@@ -410,7 +530,7 @@ def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str]]:
                 'pair' if speaker_pair else '',
                 lost_links(line_links, hits, drafted) if kind != 'Voice' else [],
                 hits, labels if choice_hits else [], choice_hits, en, text))
-    return out, skipped
+    return out, skipped, female_only
 
 
 def report_rows(cands: list[Candidate]) -> list[list[str]]:
@@ -437,7 +557,7 @@ def main(argv: list[str] | None = None) -> int:
     layout = tree()
     layer = layout.layer(args.layer).id
     topics = {t.strip().lower() for t in args.topics.split(',') if t.strip()}
-    cands, skipped = scan(layer, topics)
+    cands, skipped, female_only = scan(layer, topics)
     out = args.out or layout.tmp(layer) / 'player-sex-candidates.tsv'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text('# ' + '\t'.join(COLUMNS) + '\n'
@@ -465,6 +585,8 @@ def main(argv: list[str] | None = None) -> int:
           + ', '.join(f'{t} {n}' for t, n in
                       Counter(t for c in lost for t in c.lost_links).most_common()))
     print('  left out: ' + (', '.join(f'{k} {n}' for k, n in skipped.items()) or 'none'))
+    if female_only:
+        print('  female player only, to fix in place: ' + ', '.join(female_only))
     return 0
 
 
