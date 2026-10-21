@@ -7560,7 +7560,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Parece que te vendría bien un amiga, @forastera#. Tal vez pueda serlo yo. Me gustaría que aceptaras ayudarme a recuperar algo de oro.",
+    "text": "Parece que te vendría bien un amigo, @forastera#. Tal vez pueda serlo yo. Me gustaría que aceptaras ayudarme a recuperar algo de oro.",
     "filters": [
       {
         "index": 0,
@@ -21607,7 +21607,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "text": "¿Eres la @forastera# que afirma ser la Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -21701,7 +21701,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "text": "¿Eres la @forastera# que afirma ser la Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -21795,7 +21795,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "text": "¿Eres la @forastera# que afirma ser la Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -21889,7 +21889,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "text": "¿Eres la @forastera# que afirma ser la Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -21983,7 +21983,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "text": "¿Eres la @forastera# que afirma ser la Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -22077,7 +22077,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "text": "¿Eres la @forastera# que afirma ser la Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -22171,7 +22171,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "text": "¿Eres la @forastera# que afirma ser la Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -22265,7 +22265,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Eres el @forastera# que afirma ser el Nerevarine? Me temo que aquí no eres bienvenida.",
+    "text": "¿Eres la @forastera# que afirma ser la Nerevarine? Me temo que aquí no eres bienvenida.",
     "filters": [
       {
         "index": 0,
@@ -33793,7 +33793,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He oído hablar de ti, sí. Eres el @forastera# que desea ser el adalid Telvanni.",
+    "text": "He oído hablar de ti, sí. Eres la @forastera# que desea ser la adalid Telvanni.",
     "filters": [
       {
         "index": 0,
@@ -34999,7 +34999,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "¿Te envió Athyn Sarethi a conseguir mi respaldo en el Consejo? Te apoyaré, aunque seas un @forastera#, si ayudas a limpiar de bestias el Feudo Morvayn.",
+    "text": "¿Te envió Athyn Sarethi a conseguir mi respaldo en el Consejo? Te apoyaré, aunque seas una @forastera#, si ayudas a limpiar de bestias el Feudo Morvayn.",
     "filters": [
       {
         "index": 3,
@@ -41330,53 +41330,6 @@
     "flags": "",
     "id": "11397209781241726043",
     "prev_id": "22210161132494120808",
-    "next_id": "11397209781241726043F",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": 8
-    },
-    "speaker_id": "trebonius artorius",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "Mages Guild",
-    "sound_path": "",
-    "text": "¿Vienes a disputarme el puesto en el Gremio? ¿Crees que tienes lo que hace falta para ser archimago?",
-    "filters": [
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "MG_Bethamez",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "11397209781241726043F",
-    "prev_id": "11397209781241726043",
     "next_id": "22951339818121385",
     "data": {
       "dialogue_type": "Greeting",
@@ -41404,17 +41357,6 @@
           "type": "Integer",
           "data": 100
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -41423,7 +41365,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22951339818121385",
-    "prev_id": "11397209781241726043F",
+    "prev_id": "11397209781241726043",
     "next_id": "31963224991260227016",
     "data": {
       "dialogue_type": "Greeting",
@@ -48634,7 +48576,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Si has venido a robar, no tenemos nada, @forastera#. Si has venido a luchar, entonces mátanos y acabemos con esto. Pero si eres el Nerevarine, por favor, encuentra un lugar seguro para los Ahemmusa.",
+    "text": "Si has venido a robar, no tenemos nada, @forastera#. Si has venido a luchar, entonces mátanos y acabemos con esto. Pero si eres la Nerevarine, por favor, encuentra un lugar seguro para los Ahemmusa.",
     "filters": [
       {
         "index": 0,
@@ -50359,7 +50301,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "text": "Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,
@@ -50464,7 +50406,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres estúpido, @forastera#.",
+    "text": "Eres estúpida, @forastera#.",
     "filters": [
       {
         "index": 0,
@@ -50723,7 +50665,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Soy Manirai, mujer sabia de los Erabenimsun. Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Necesitas mis servicios? ¿O buscas mi consejo?",
+    "text": "Soy Manirai, mujer sabia de los Erabenimsun. Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Necesitas mis servicios? ¿O buscas mi consejo?",
     "filters": [
       {
         "index": 0,
@@ -55298,7 +55240,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "%PCName. Gracias por tu informe. Estoy muy contento de que te hayas curada. Por desgracia, tengo malas noticias. Me han llamado de regreso a la Ciudad Imperial. Serás ascendido a operativo y dirigirás a los Espadas aquí en Vvardenfell hasta que vuelva. Solo he esperado aquí para darte tus últimas órdenes antes de irme.",
+    "text": "%PCName. Gracias por tu informe. Estoy muy contento de que te hayas curado. Por desgracia, tengo malas noticias. Me han llamado de regreso a la Ciudad Imperial. Serás @ascendida a operativo# y dirigirás a los Espadas aquí en Vvardenfell hasta que vuelva. Solo he esperado aquí para darte tus últimas órdenes antes de irme.",
     "filters": [
       {
         "index": 0,
@@ -57279,7 +57221,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Veamos. Me han hablado de ti, @forastera#. O, debería decir, @amiga del clan#. Eres duro de mollera. E ignorante. Pero quizás no es tu culpa. Mi señora ashkhan dice que me preguntarás sobre las profecías Nerevarine. También dice que te pondré a prueba frente a las profecías Nerevarine. Debo hacer lo que dice mi señora ashkhan. Entonces, haz tus preguntas, y te pondré a prueba.",
+    "text": "Veamos. Me han hablado de ti, @forastera#. O, debería decir, @amiga del clan#. Eres dura de mollera. E ignorante. Pero quizás no es tu culpa. Mi señor ashkhan dice que me preguntarás sobre las profecías Nerevarine. También dice que te pondré a prueba frente a las profecías Nerevarine. Debo hacer lo que dice mi señor ashkhan. Entonces, haz tus preguntas, y te pondré a prueba.",
     "filters": [
       {
         "index": 0,
@@ -57561,7 +57503,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Conque tú eres %PCName. El @forastera# que afirma cumplir las profecías Nerevarine. Nuestra hospitalidad es tuya, @forastera#. Pero tienes que decirnos... ¿cómo puede un @forastera# ser el Nerevarine?",
+    "text": "Conque tú eres %PCName. La @forastera# que afirma cumplir las profecías Nerevarine. Nuestra hospitalidad es tuya, @forastera#. Pero tienes que decirnos... ¿cómo puede una @forastera# ser la Nerevarine?",
     "filters": [
       {
         "index": 0,
@@ -57890,7 +57832,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te subestimé, @forastera#. En verdad, has demostrado ser digno de que el ashkhan de los Zainab te nombre Nerevarine.",
+    "text": "Te subestimé, @forastera#. En verdad, has demostrado ser digna de que el ashkhan de los Zainab te nombre Nerevarine.",
     "filters": [
       {
         "index": 0,
@@ -58390,7 +58332,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "text": "Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,
@@ -58506,7 +58448,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "text": "Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,
@@ -58622,7 +58564,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "text": "Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,
@@ -58738,7 +58680,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "text": "Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,
@@ -58854,7 +58796,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "text": "Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,
@@ -58970,7 +58912,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "text": "Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,
@@ -59086,7 +59028,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres el @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
+    "text": "Eres la @forastera# que afirma cumplir las profecías Nerevarine. ¿Qué quieres?",
     "filters": [
       {
         "index": 0,

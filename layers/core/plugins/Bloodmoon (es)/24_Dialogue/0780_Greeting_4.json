@@ -46,53 +46,6 @@
     "flags": "",
     "id": "64112221151328222",
     "prev_id": "3137517782452216666",
-    "next_id": "64112221151328222F",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "Roca del Cuervo",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "¡Tienes la enfermedad de plaga! Cúrate eso pronto, %PCName. Eres el único caso que he visto en esta isla.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcBlightDisease",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "64112221151328222F",
-    "prev_id": "64112221151328222",
     "next_id": "8352326641972922837",
     "data": {
       "dialogue_type": "Greeting",
@@ -120,17 +73,6 @@
           "type": "Integer",
           "data": 1
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -139,7 +81,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8352326641972922837",
-    "prev_id": "64112221151328222F",
+    "prev_id": "64112221151328222",
     "next_id": "13274327042421813297",
     "data": {
       "dialogue_type": "Greeting",

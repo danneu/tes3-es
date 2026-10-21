@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A339 | Player-sex workflow pilot `ps-p1`, applied (DECISIONS 388, 390; the brief's steps 7-9): translate-batches on `docs/briefs/20261021-player-sex-brief.md`, Opus writers and verifiers, 5 chunks, 196 female twins. The writers fixed the draft's half-feminized twins ("Bienvenida, hija mía", "Bienvenida, oscura", "la/una @forastera#", "una forajida", "aquejada", "la Nerevarine" per 390(1)) and kept what is not the player masculine ("Mi señor ashkhan", "Soy sanador", "te hayas curado", generic plurals). 94 twins changed from the draft, 102 already right. Seven pairs marked "unsplit:" are undone (twin, PcSex slot, chain, table row): the speaker-sex pair 2332118487701510594, two lines with no gendered word (1437410127118847631, 64112221151328222) and four whose only gendered word is a rank name kept under 390(6) ("archimago", "consejero", "hermano de la Casa", "clérigo"). 189 pairs stand, synced. Disputes (editor): 1856071151271028892F takes "¿cómo puede una @forastera# ser la Nerevarine?", since the question is about the player; the five "Hey! Good-looking... No, chump, not you" barks keep "Guapa... No, boba/tonta, tú no", since the gag needs the player to think the call was for her. Five unused phrase-forms rows pruned (Ser curada, archimaga, Archimaga, Ascendida a operativo, falsa Encarnada). Also fixes `.claude/workflows/translate-batches.js`: backticks inside a template literal ended it early and the script did not parse. | 11 | 189 | 0 | 6 | this commit |
 | A338 | Player-sex workflow pilot `ps-p1`, prepared (DECISIONS 388, 390; the brief's steps 1-6): 196 lines of Greeting 2, 4, 6 and 7 (whole), Greeting 5 (its 71 "forastero" lost-link lines), Voice Hit and Idle, and the Topics "tareas", "hermano necesitado", "Maleficio negro" and "n'wah debe morir". Held out: the Spanish clip, the six-filter line and the speaker-sex pairs of those topics; Dagoth Ur's "Eres un testarudo, Nerevar" (Hit) and the two "para ser forastero" lines about sera Synnolian (Greeting 5), which do not describe the player. Each pair is made from the mechanical draft (`player_sex draft`, then `split`), so the twins' text is not reviewed Spanish yet; the draft's `@mi amiga#` in Greeting 2 (no "mi amigo" link) is plain "mi amiga". phrase-forms rows "Forastera" and "ser curada". The chunks are `tmp/batches/ps-p1.000-004.json`, the args `tmp/runs/ps-p1.args.json`; apply, `player_sex sync` and the removal of "unsplit:" pairs follow the run. | 11 | 0 | 0 | 0 | this commit |
 | A337 | The unit tests that run git in a throwaway repository (`tests/test_run_loop.py`, `tests/test_rename_topic.py`, and the commit-gate tests) run it with no GIT_* variable and no global or system config (`tests/fixture_layers.py#isolated_git_env`); a regression test runs them with GIT_DIR and GIT_INDEX_FILE aimed at a sentinel repository and requires it untouched. | 0 | 0 | 0 | 0 | this commit |
 | A336 | The commit gate orders saved receipts by their mtime, as `--ratchet` does: a run-loop receipt is named after its run, so name order put it first and the gate's refusal cited it as the newest. | 0 | 0 | 0 | 0 | this commit |
@@ -339,9 +340,9 @@ None open.
 ### Open for the orchestrator
 
 - **Player-sex split** (DECISIONS 388; orchestrator). Tooling done
-  (TOOLING 389; A324-A327). Brief done (A328). Next: run the workflow
-  pilot prepared in A338 (`tmp/runs/ps-p1.args.json`), then the rest topic
-  by topic.
+  (TOOLING 389; A324-A327). Brief done (A328). The workflow pilot `ps-p1`
+  is applied (A338, A339: 189 pairs). The rest, topic by topic, waits for
+  the owner's review of the pilot.
 - **The PfP pilot layer plan** (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;

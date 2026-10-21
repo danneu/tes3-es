@@ -429,7 +429,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Un guardia Hlaalu se robó un casco del Fundador de una de nuestras tumbas. ¿Estarías dispuesto a recuperar este casco del Fundador de manos de los impíos Hlaalu?",
+    "text": "Un guardia Hlaalu se robó un casco del Fundador de una de nuestras tumbas. ¿Estarías dispuesta a recuperar este casco del Fundador de manos de los impíos Hlaalu?",
     "filters": [
       {
         "index": 3,
@@ -726,7 +726,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que eres digno del título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
+    "text": "Derrotaste a Bolvyn Venim en un duelo honorable. Has demostrado que eres digna del título de %NextPCRank. Felicidades, %PCName, %NextPCRank de la Casa Redoran.",
     "filters": [
       {
         "index": 3,
@@ -816,75 +816,6 @@
     "flags": "",
     "id": "42726710987518585",
     "prev_id": "3264025540281619986",
-    "next_id": "42726710987518585F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 40,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "athyn sarethi",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "Redoran",
-    "sound_path": "",
-    "text": "Tendré más tareas para ti cuando seas consejero de la Casa Redoran. ¿Ya consultaste qué necesitas para tu ascenso? Tal vez deberías hablar con Faral Retheran en Vivec. Oí que buscaba a alguien que le hiciera unos encargos.",
-    "filters": [
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "HR_Stronghold",
-        "value": {
-          "type": "Integer",
-          "data": 200
-        }
-      },
-      {
-        "index": 4,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "HR_ArobarKidnap",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
-      },
-      {
-        "index": 5,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "HR_CalderaDisrupt",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
-      },
-      {
-        "index": 3,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "42726710987518585F",
-    "prev_id": "42726710987518585",
     "next_id": "1975635751737631429",
     "data": {
       "dialogue_type": "Topic",
@@ -934,17 +865,6 @@
           "type": "Integer",
           "data": 100
         }
-      },
-      {
-        "index": 3,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -953,7 +873,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1975635751737631429",
-    "prev_id": "42726710987518585F",
+    "prev_id": "42726710987518585",
     "next_id": "12006133752972016106",
     "data": {
       "dialogue_type": "Topic",
@@ -1190,7 +1110,7 @@
     "speaker_cell": "",
     "player_faction": "Redoran",
     "sound_path": "",
-    "text": "Por desgracia, no tengo tareas para alguien de tu rango. Puede que ya estés listo para el ascenso. Si tienes necesidad de más tareas, habla con Faral Retheran en Vivec o con Theldyn Virith en Ald Velothi.",
+    "text": "Por desgracia, no tengo tareas para alguien de tu rango. Puede que ya estés lista para el ascenso. Si tienes necesidad de más tareas, habla con Faral Retheran en Vivec o con Theldyn Virith en Ald Velothi.",
     "filters": [
       {
         "index": 3,
@@ -2114,7 +2034,7 @@
     "flags": "",
     "id": "285766392810625159",
     "prev_id": "2864222003214338764",
-    "next_id": "285766392810625159F",
+    "next_id": "2369014829158617836",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -2141,64 +2061,6 @@
           "type": "Integer",
           "data": 100
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "285766392810625159F",
-    "prev_id": "285766392810625159",
-    "next_id": "2369014829158617836",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 30,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "faral retheran",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "Redoran",
-    "sound_path": "",
-    "text": "No tengo tareas para ti, %PCRank. Vuelve a hablar conmigo cuando seas hermana de la Casa Redoran.",
-    "filters": [
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "HR_CowardDisgrace",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -2207,7 +2069,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2369014829158617836",
-    "prev_id": "285766392810625159F",
+    "prev_id": "285766392810625159",
     "next_id": "564053211407626175",
     "data": {
       "dialogue_type": "Topic",
@@ -4641,7 +4503,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "No tengo tareas para un %PCRank... Pero quizá ya estés preparado para el ascenso.",
+    "text": "No tengo tareas para un %PCRank... Pero quizá ya estés preparada para el ascenso.",
     "filters": [
       {
         "index": 0,
@@ -4939,7 +4801,7 @@
     "speaker_cell": "",
     "player_faction": "Mages Guild",
     "sound_path": "",
-    "text": "Ajira sabe muchos secretos, pero todavía no son para el amiga %PCName. Habla otra vez con Ajira cuando seas brujo. Puede que Ranis Athrys, la de aquí, tenga tareas para ti, pero a Ajira no le cae muy bien Ranis. ¿Quizá deberías hablar con Edwinna Elbert, la buena amiga de Ajira, en el Gremio de Magos de Ald'ruhn?",
+    "text": "Ajira sabe muchos secretos, pero todavía no son para la amiga %PCName. Habla otra vez con Ajira cuando seas brujo. Puede que Ranis Athrys, la de aquí, tenga tareas para ti, pero a Ajira no le cae muy bien Ranis. ¿Quizá deberías hablar con Edwinna Elbert, la buena amiga de Ajira, en el Gremio de Magos de Ald'ruhn?",
     "filters": [
       {
         "index": 3,
@@ -5792,7 +5654,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Soy viejo y pronto me retiraré. Eres uno de los %PCRanks más prometedores. Si quieres sustituirme como archicanónigo del Templo, debes completar las Peregrinaciones de las Cuatro Esquinas.",
+    "text": "Soy viejo y pronto me retiraré. Eres una de los %PCRanks más prometedores. Si quieres sustituirme como archicanónigo del Templo, debes completar las Peregrinaciones de las Cuatro Esquinas.",
     "filters": [
       {
         "index": 0,
@@ -5993,7 +5855,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vuelve a hablar conmigo cuando hayas demostrado tu valía en el Templo. Tengo una cosa más que pedirte, pero aún no estás preparado. Hasta entonces, habla con Uvoo Llaren en la Puerta Espiritual o con Endryn Llethan en Vivec.",
+    "text": "Vuelve a hablar conmigo cuando hayas demostrado tu valía en el Templo. Tengo una cosa más que pedirte, pero aún no estás preparada. Hasta entonces, habla con Uvoo Llaren en la Puerta Espiritual o con Endryn Llethan en Vivec.",
     "filters": [
       {
         "index": 3,
@@ -6334,53 +6196,6 @@
     "flags": "",
     "id": "1204330962313544360",
     "prev_id": "182988728210013082",
-    "next_id": "1204330962313544360F",
-    "data": {
-      "dialogue_type": "Topic",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "endryn llethan",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Vuelve a hablar conmigo cuando seas clérigo del Templo. Hasta entonces, puedes preguntarle a Tharer Rotheloth en Molag Mar o a Tuls Valen en el Templo de Ald'ruhn.",
-    "filters": [
-      {
-        "index": 3,
-        "filter_type": "Journal",
-        "function": "JournalType",
-        "comparison": "GreaterEqual",
-        "id": "TT_SanctusShrine",
-        "value": {
-          "type": "Integer",
-          "data": 100
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ""
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "1204330962313544360F",
-    "prev_id": "1204330962313544360",
     "next_id": "1899412737145098819",
     "data": {
       "dialogue_type": "Topic",
@@ -6408,17 +6223,6 @@
           "type": "Integer",
           "data": 100
         }
-      },
-      {
-        "index": 1,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ""
@@ -6427,7 +6231,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1899412737145098819",
-    "prev_id": "1204330962313544360F",
+    "prev_id": "1204330962313544360",
     "next_id": "11116221791966312945",
     "data": {
       "dialogue_type": "Topic",
@@ -6727,7 +6531,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Para demostrar que eres sabio y valiente, debes hacer el peregrinaje al Monte Kand.",
+    "text": "Para demostrar que eres sabia y valiente, debes hacer el peregrinaje al Monte Kand.",
     "filters": [
       {
         "index": 3,
