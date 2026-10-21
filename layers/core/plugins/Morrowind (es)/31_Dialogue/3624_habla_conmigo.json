@@ -82,7 +82,7 @@
     "flags": "",
     "id": "2129928033354418847",
     "prev_id": "120655551313566153",
-    "next_id": "309420080919814091",
+    "next_id": "2129928033354418847F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 25
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Zabamund;; Journal \"A2-1 Meet Sul-Matuul\" >= 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2129928033354418847F",
+    "prev_id": "2129928033354418847",
+    "next_id": "309420080919814091",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida, @amiga del clan#. Nibani Maesa me ha dicho que cree que podrías ser la Nerevarine, y que ha prometido darte consejo. Hay pocas cosas que puedan sorprenderme. Pero Nibani Maesa no es ninguna tonta. La encontrarás en su yurta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Zabamund;; Journal \"A2-1 Meet Sul-Matuul\" >= 25"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "309420080919814091",
-    "prev_id": "2129928033354418847",
+    "prev_id": "2129928033354418847F",
     "next_id": "72852577064901398",
     "data": {
       "dialogue_type": "Topic",
@@ -154,7 +212,7 @@
     "flags": "",
     "id": "72852577064901398",
     "prev_id": "309420080919814091",
-    "next_id": "12839311162559810643",
+    "next_id": "72852577064901398F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -181,6 +239,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72852577064901398F",
+    "prev_id": "72852577064901398",
+    "next_id": "12839311162559810643",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tienes posición entre nosotros, @forastera#. Pero hablas bien, y con respeto. Así que te lo explicaré. Va contra nuestras costumbres que un forastero hable con un ashkhan o una mujer sabia. Te diré también que Sul-Matuul no siente ningún aprecio por los forasteros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Zabamund"
@@ -189,8 +305,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12839311162559810643",
-    "prev_id": "72852577064901398",
-    "next_id": "1268026341476313657",
+    "prev_id": "72852577064901398F",
+    "next_id": "12839311162559810643F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -217,6 +333,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Zabamund"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12839311162559810643F",
+    "prev_id": "12839311162559810643",
+    "next_id": "1268026341476313657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "zabamund",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sul-Matuul no hablará contigo. Nibani Maesa no hablará contigo. No tienes posición entre nosotros, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Zabamund"
@@ -225,7 +399,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1268026341476313657",
-    "prev_id": "12839311162559810643",
+    "prev_id": "12839311162559810643F",
     "next_id": "12662879480129537",
     "data": {
       "dialogue_type": "Topic",
@@ -262,7 +436,7 @@
     "flags": "",
     "id": "12662879480129537",
     "prev_id": "1268026341476313657",
-    "next_id": "667947163098915493",
+    "next_id": "12662879480129537F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -311,6 +485,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12662879480129537F",
+    "prev_id": "12662879480129537",
+    "next_id": "667947163098915493",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo nada que decirte, asesina. Mis armas hablarán por mí. ¿Deseas desafiarme?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 13
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sul-matuul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
@@ -319,8 +573,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "667947163098915493",
-    "prev_id": "12662879480129537",
-    "next_id": "13613240802517322486",
+    "prev_id": "12662879480129537F",
+    "next_id": "667947163098915493F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -369,6 +623,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "667947163098915493F",
+    "prev_id": "667947163098915493",
+    "next_id": "13613240802517322486",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tengo nada que decirte, asesina. Mis armas hablarán por mí. ¿Deseas desafiarme?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sul-matuul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp;; Journal \"A2-1 Meet Sul-Matuul\" = 11; Journal \"A2-1 Meet Sul-Matuul\" 13;\r\nModDisposition -10"
@@ -377,8 +711,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13613240802517322486",
-    "prev_id": "667947163098915493",
-    "next_id": "11106304122896126996",
+    "prev_id": "667947163098915493F",
+    "next_id": "13613240802517322486F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -427,6 +761,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp,"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13613240802517322486F",
+    "prev_id": "13613240802517322486",
+    "next_id": "11106304122896126996",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "@Amiga del clan#. Bienvenida. Si has venido para hablar con Nibani Maesa, la encontrarás en su yurta.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sul-matuul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp,"
@@ -435,8 +849,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11106304122896126996",
-    "prev_id": "13613240802517322486",
-    "next_id": "2569628312617723240",
+    "prev_id": "13613240802517322486F",
+    "next_id": "11106304122896126996F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -485,6 +899,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp,"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11106304122896126996F",
+    "prev_id": "11106304122896126996",
+    "next_id": "2569628312617723240",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veamos. Has hablado con Sul-Matuul y ahora eres amiga de nuestro clan. Nunca cesarán los milagros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sul-matuul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp,"
@@ -493,8 +987,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2569628312617723240",
-    "prev_id": "11106304122896126996",
-    "next_id": "1870814686109712489",
+    "prev_id": "11106304122896126996F",
+    "next_id": "2569628312617723240F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -543,6 +1037,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp,"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2569628312617723240F",
+    "prev_id": "2569628312617723240",
+    "next_id": "1870814686109712489",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hemos oído que Zabamund te ha enviado a Sul-Matuul para hablar de las profecías Nerevarine. Muy extraño, @forastera#.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sul-matuul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp,"
@@ -551,8 +1125,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1870814686109712489",
-    "prev_id": "2569628312617723240",
-    "next_id": "5829289932009013477",
+    "prev_id": "2569628312617723240F",
+    "next_id": "1870814686109712489F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -601,6 +1175,86 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp, 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1870814686109712489F",
+    "prev_id": "1870814686109712489",
+    "next_id": "5829289932009013477",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres @forastera#. ¿Y deseas hablar de las profecías Nerevarine? Eres educada y cortés, para ser @forastera#, y no creo que tengas la intención de ofender. ¿Pero por qué deberían importarte las profecías Nerevarine?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sul-matuul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp, 1"
@@ -609,7 +1263,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5829289932009013477",
-    "prev_id": "1870814686109712489",
+    "prev_id": "1870814686109712489F",
     "next_id": "91209810266328352",
     "data": {
       "dialogue_type": "Topic",
@@ -679,7 +1333,7 @@
     "flags": "",
     "id": "91209810266328352",
     "prev_id": "5829289932009013477",
-    "next_id": "25234166183211457",
+    "next_id": "91209810266328352F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -739,6 +1393,97 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Urshilaku Camp, 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "91209810266328352F",
+    "prev_id": "91209810266328352",
+    "next_id": "25234166183211457",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Urshilaku",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si no te han mandado llamar, no hablarás con ellos. Eres @forastera#, y Sul-Matuul es nuestro jefe, y Nibani Maesa es nuestra mujer sabia. No hablarán contigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sul-matuul",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "nibani maesa",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ashlander, Urshilaku Camp, 2"
@@ -747,7 +1492,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25234166183211457",
-    "prev_id": "91209810266328352",
+    "prev_id": "91209810266328352F",
     "next_id": "1441631215305195630",
     "data": {
       "dialogue_type": "Topic",
