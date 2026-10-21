@@ -73,9 +73,14 @@ build layer="": (bsa layer)
         {{split}} join "$dir" "$tmp/$name.json"
         "{{tes3conv}}" "$tmp/$name.json" "$out/$name.esp"
     done < <({{layout}} plugins "$L")
+    # One <plugin>.top per plugin from the phrase-forms table, for the
+    # explicit @word# links of DECISIONS 388 (none when the table is empty).
+    python3 -m tools.links.phrase_forms build --layer "$L"
     if [ -n "$OPENMW_DATA" ]; then
         echo "install: $OPENMW_DATA"
         cp "$out"/*.esp "$out"/*.bsa "$OPENMW_DATA/"
+        shopt -s nullglob; tops=("$out"/*.top); shopt -u nullglob
+        [ ${#tops[@]} -eq 0 ] || cp "${tops[@]}" "$OPENMW_DATA/"
     fi
 
 # Grep a layer's unpacked text for a phrase seen in game
@@ -417,6 +422,8 @@ release layer="": (build layer)
     mkdir -p "$folder"
     while IFS= read -r plugin; do
         cp "$out/$plugin" "$folder/"
+        top="$out/${plugin%.esp}.top"
+        if [ -f "$top" ]; then cp "$top" "$folder/"; fi
     done < <({{layout}} content "$L")
     (cd "$art" && git ls-files -z Bookart Fonts Sound Textures l10n) \
         | rsync -a --from0 --files-from=- "$art/" "$folder/"

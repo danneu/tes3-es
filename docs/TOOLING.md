@@ -2897,3 +2897,57 @@ which the dev shell lacks, so the regeneration test skips there; the table
 test runs everywhere. Budgets assume GUI scale 1.0 and the default font
 size; the measurement's margin is about 8 px, which the in-game look
 checks.
+
+## 389. Tooling for lines split by player sex (2026-10-21)
+
+Context: DECISIONS 388 splits each line that genders the player into a
+stored male line and a female twin, and carries a lost topic link with
+`@word#` and a `.top` file. The smoke test of 2026-10-20 proved the engine
+side with `Espanol - Morrowind.top` (`docs/evidence/243/20261016-smoke/`).
+The tools read raw text, did not know the split's shape, and had no gate
+keeping two halves together.
+
+Decision: (1) Placement P2: the male line M keeps its id and gains `PcSex`
+equal 0 in a new last filter slot; its twin `<M>F` follows it directly with
+the slot set to 1. Vanilla INFO ids are all digits, so the suffix cannot
+collide, and tes3conv round-trips it. (2) `layers/core/tables/player-sex-pairs.tsv`
+lists the pairs, and the `player-sex` gate
+(`tools/checks/player_sex.py`) checks them: the twin in place, the filter
+slots, the halves equal but for text and shown literals, the prev/next
+chain, no unlisted twin, and a hash per half recorded at acceptance, so an
+edit to one half alone fails and names that half. `sync` accepts a
+reviewed pair; `split` makes pairs from reviewed text; `draft` proposes a
+twin from `player-sex-words.tsv` and never applies it. (3) `align.py` signs
+a split male line without its added filter (`align.unsplit`), knowing it by
+its twin's id right after it, so the lines paired with their English by
+filters stay paired; a twin takes its male line's English (match
+`player-sex-copy`). esm-reverts excuses the filter and the twin; dupes,
+topic-graph and topic-collisions sign the same way; linkmap shares the
+male line's rows with the twin (TOOLING 276); twin-drift groups twins apart.
+(4) `layers/core/tables/phrase-forms.tsv` (phrase, topic, note) is written
+by `just build` into one `.top` per plugin (cp1252, tab, CRLF), and
+`just release` ships it. The `phrase-forms` gate fails a marker outside a
+female twin's Topic, Greeting or Persuasion line, a marker with no row, a
+row whose topic is not live, a row that cannot be encoded, and an unused
+row. (5) `tools/tree/markers.py` is the one marker parser: the link tools
+follow `parseHyperText` (an explicit link opens its mapped topic, and the
+keyword walk runs only between markers); spell, variety, typography,
+glyphs and lint read the shown text; ctx prints the other half and each
+explicit link; batch-extract gives a half its `pair`, and batch-apply
+refuses a misplaced marker. (6) `voice_stale` skips a twin, which plays its
+male line's clip.
+
+Rejected: (1) Gating F against a substitution of M, as the design had it:
+388(5) makes the substitution a draft only. (2) Stripping every PcSex
+filter from signatures: vanilla carries 91, and twins would unpair their
+male line. (3) Keying the signature strip from the pair table: the twin id
+is enough, and align stays free of the table. (4) A plugin column in
+phrase-forms: the engine merges every content file's `.top`, first file
+wins, so each plugin carries every row and works alone. (5) The DECISIONS
+274 comparison through `twins-sex-words.tsv`: no word list predicts a
+twin's free wording.
+
+Consequences: the check set gains `player-sex` and `phrase-forms`. No line
+is split yet, and both tables are empty. The real `.top` name, with
+parentheses ("Morrowind (es).top"), is unproven in game until the first
+split ships. A player without the `.top` sees marked words as plain text.

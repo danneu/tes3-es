@@ -228,7 +228,9 @@ earlier owner call go to the owner.
   the 33 names that clipped in 0.0.4 in their new forms (A320) and the
   names within 8 px of their budget, the measurement's margin of error
   (`tmp/width/research.md`; e.g. `gauntlet_fists_l_unique` and
-  `adamantium_shortsword_db` at exactly 277 px).
+  `adamantium_shortsword_db` at exactly 277 px). Once the first split ships, also
+  check that OpenMW loads `Morrowind (es).top` (TOOLING 389): a marked word
+  such as "forastera" is a link that opens its topic.
 - **Licence and redistribution note** (no entry yet; owner). Settle a
   licence and write a redistribution note before any public release; 0.0.3
   is private, for testers. It must cover the upstream Spanish plugins that
@@ -325,12 +327,9 @@ None open.
 
 ### Open for the orchestrator
 
-- **Player-sex split** (DECISIONS 388; orchestrator). The owner answered
-  the design's four questions on 2026-10-21 (all as recommended). Next: the
-  tooling, as one TOOLING entry (pair gate and sync, the `.top` table and
-  its build and release copy, marker rules in every text tool, placement
-  and ids; `docs/plans/20261015-player-sex-split-design.md` sections 5-6),
-  then a brief and the split topic by topic through translate-batches.
+- **Player-sex split** (DECISIONS 388; orchestrator). Tooling done
+  (TOOLING 389; A324-A327). Next: a brief in `docs/briefs/` and a pilot of
+  one topic through translate-batches, then the rest topic by topic.
 - **The PfP pilot layer plan** (no entry yet).
 - **FU1**: remove the scripts/pass6/checks.sh stub and `just run-checks`
   after one release (TOOLING 369;
