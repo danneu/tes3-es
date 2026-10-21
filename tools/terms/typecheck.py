@@ -32,8 +32,8 @@ def fold(s):
 
 # English kind keywords -> the Spanish words that render them. Every form
 # listed is one the upstream already uses for that kind, including the
-# abbreviations it falls back on when a name would pass the 31-character
-# limit the engine shows ("Perg." for Pergamino, "Guant." for Guantelete).
+# abbreviations a name falls back on when it would pass its length limit
+# (DECISIONS 377; "Perg." for Pergamino, "Guant." for Guantelete).
 # Forms are matched as whole words, so "perg" matches "Perg." but not
 # "Pergamino"; both are listed where both occur.
 KINDS = [
@@ -81,9 +81,10 @@ KINDS = [
 CONTAINER_KINDS = {"chest", "crate", "barrel", "sack", "urn"}
 WEARABLE_TYPES = {"Armor", "Clothing"}
 
-# Alchemy names graded by quality drop "Poción" when the effect name already
-# fills the 31 characters the engine shows ("Standard Fortify Health Potion"
-# -> "Fortalecer Salud Normal"; with the kind word it would be 33).
+# Alchemy names graded by quality drop "Poción" for a whole family when its
+# longest member would pass the name limit with it (DECISIONS 225, 377:
+# "Bargain Fortify Intelligence" is "Fortalecer inteligencia asequible", and
+# "Poción de" would take it to 43).
 GRADES = re.compile(r"^(bargain|cheap|standard|quality|exclusive|fresh)\b")
 
 # Records where the English name itself is wrong, so the Spanish rightly

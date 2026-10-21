@@ -147,6 +147,42 @@ class TermsCheckerTest(unittest.TestCase):
                 self.assertEqual([hit.term_id for hit in report.findings],
                                  [glossary.ELIDED_DE_ID] * issues)
 
+    def test_a_name_fits_38_characters_and_a_rank_31(self) -> None:
+        # DECISIONS 377: names run to 38 characters; faction ranks keep 31,
+        # the file format's fixed field. Prose and cell names are free.
+        self.collection("core", [])
+        for spanish, kind, field, issues in (
+                ("x" * 38, "MiscItem", "name", 0),
+                ("x" * 39, "MiscItem", "name", 1),
+                ("x" * 31, "Faction", "rank_names[3]", 0),
+                ("x" * 32, "Faction", "rank_names[3]", 1),
+                ("x" * 39, "MiscItem", "text", 0),
+                ("x" * 39, "Cell", "name", 0)):
+            with self.subTest(length=len(spanish), field=field, kind=kind):
+                row = self.row("Key", spanish, kind=kind, field=field)
+                report = self.report([row])
+                self.assertEqual([hit.term_id for hit in report.findings],
+                                 [glossary.NAME_LENGTH_ID] * issues)
+                self.assertEqual(report.count("divergence", "shape"), issues)
+
+    def test_a_name_never_shortens_a_word_to_one_letter(self) -> None:
+        # DECISIONS 377(5): "H." and "F." are not abbreviations a name may
+        # use; an initial the English writes too is a person's initial.
+        self.collection("core", [])
+        for english, spanish, field, issues in (
+                ("Fortify Blunt Weapons Skill", "Fortalecer H. arma contundente", "name", 1),
+                ("Absorb Willpower", "Absorber F. voluntad", "name", 1),
+                ("Ashes of G. Lyngas", "Cenizas de G. Lyngas", "name", 0),
+                ("Ashes of Lyngas", "Cenizas de G. Lyngas", "name", 1),
+                ("Brief History", "Breve hist. del Imperio", "name", 0),
+                ("Right Bracer", "Brazal der.", "name", 0),
+                ("A line", "Dijo H. que sí", "text", 0)):
+            with self.subTest(spanish=spanish, field=field):
+                row = self.row(english, spanish, kind="Spell", field=field)
+                report = self.report([row])
+                self.assertEqual([hit.term_id for hit in report.findings],
+                                 [glossary.ONE_LETTER_ID] * issues)
+
     def test_enabled_alias_enforces_the_same_definition(self) -> None:
         helmet = term("helmet", "Helm", "Casco")
         helmet["english"]["aliases"] = ["Helmet"]
@@ -473,7 +509,7 @@ class TermsCheckerTest(unittest.TestCase):
         self.collection("core", [ring])
         records = [{"type": "Clothing", "id": key, "name": name} for key, name in
                    (("active", "Aro azul"), ("retired", "Viejo azul"), ("spell", "Aro azul"),
-                    ("variety", "Aro azul"), ("long", "Aro " + "x" * 26))]
+                    ("variety", "Aro azul"), ("long", "Aro " + "x" * 33))]
         records += [{"type": "Cell", "id": "id-name", "name": "Aro azul"}]
         path = self.source(records)
         self.table([self.row("Blue Ring", str(record["name"]), kind=str(record["type"]),

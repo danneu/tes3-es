@@ -35,12 +35,22 @@ from tools.tree.aligned import AlignedRow, read_aligned, require_unique
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
-NAME_LIMIT = 31
-# A lone "d" standing for "de" in a name: the 31-character rule shortens a
-# name by dropping a preposition or article, never by eliding "de"
-# (DECISIONS 25, 225). An apostrophe on either side is a proper name's "d'".
+# A display name may run to 38 characters, the width of OpenMW's fixed
+# 330 px dialogs; a faction rank name stays at 31, because the file format
+# gives it a fixed 32-byte field (DECISIONS 377).
+NAME_LIMIT = 38
+RANK_LIMIT = 31
+# A lone "d" standing for "de" in a name: the length rule shortens a name by
+# dropping a preposition or article, never by eliding "de" (DECISIONS 25,
+# 225, 377). An apostrophe on either side is a proper name's "d'".
 ELIDED_DE = re.compile(r"(?<![\w'’])d(?![\w'’])")
 ELIDED_DE_ID = "name-shape.elided-de"
+NAME_LENGTH_ID = "name-shape.length"
+# A one-letter abbreviation ("H.", "F.") is never a way to shorten a name
+# (DECISIONS 377(5)); an initial the English name also writes ("G. Lyngas")
+# is a person's initial, not an abbreviation.
+ONE_LETTER = re.compile(r"(?<![\w.])(\w)\.")
+ONE_LETTER_ID = "name-shape.one-letter"
 UNESCAPE = re.compile(r"\\[nrt]")
 ExceptionKey = tuple[str, str, str, str, str, str, str]
 # A sense rule: (defining layer, term id, rule kind, pattern or "").
@@ -63,6 +73,18 @@ def word_re(term: str) -> re.Pattern[str]:
 
 def is_name(field_name: str) -> bool:
     return field_name == "name" or field_name.startswith("rank_names")
+
+
+def name_limit(field_name: str) -> int:
+    """The most characters a name field may hold (DECISIONS 377)."""
+    return RANK_LIMIT if field_name.startswith("rank_names") else NAME_LIMIT
+
+
+def one_letter_abbreviations(english: str, spanish: str) -> list[str]:
+    """One-letter abbreviations in a Spanish name that the English lacks."""
+    initials = {match.group(0) for match in ONE_LETTER.finditer(english)}
+    return [match.group(0) for match in ONE_LETTER.finditer(spanish)
+            if match.group(0) not in initials]
 
 
 def exception_key(term_id: str, direction: str, scope: str, record_type: str,
@@ -377,14 +399,32 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
                              reservation["required_english_forms"][0],
                              reservation["required_english_forms"], ambiguous)
     for row in rows:
-        if is_name(row["field"]) and ELIDED_DE.search(unescape(row["es"])):
-            # A shape rule, not a term: its own direction keeps it out of the
-            # term divergences `fix` rewrites, while `runner.py#metrics`
-            # still counts it among the name issues.
+        if not is_name(row["field"]):
+            continue
+        # Shape rules, not terms: their own direction keeps them out of the
+        # term divergences `fix` rewrites, while `runner.py#metrics` still
+        # counts them among the name issues.
+        spanish = unescape(row["es"])
+        if ELIDED_DE.search(spanish):
             report.findings.append(Diagnostic(
                 "divergence", "shape", ELIDED_DE_ID, "d", "de", row, "",
-                'A name shortened past 31 characters drops a preposition or '
-                'article; it never writes "d" for "de".', [25, 225]))
+                'A name shortened to fit its length limit drops a preposition '
+                'or article; it never writes "d" for "de".', [25, 225, 377]))
+        if row["type"] in ID_NAMED:
+            # A cell name is an identifier too (DECISIONS 377 leaves it alone).
+            continue
+        limit = name_limit(row["field"])
+        if len(row["es"]) > limit:
+            report.findings.append(Diagnostic(
+                "divergence", "shape", NAME_LENGTH_ID, str(len(row["es"])),
+                f"<= {limit}", row, "",
+                f"A name runs to {NAME_LIMIT} characters and a faction rank to "
+                f"{RANK_LIMIT}; a longer one is shortened by the rungs of "
+                "DECISIONS 377.", [377]))
+        for abbreviation in one_letter_abbreviations(unescape(row["en"]), spanish):
+            report.findings.append(Diagnostic(
+                "divergence", "shape", ONE_LETTER_ID, abbreviation, "the full word",
+                row, "", "A name never shortens a word to one letter.", [377]))
     report.used_exceptions = len(used)
     report.stale_exceptions = [allowed[key] for key in sorted(allowed.keys() - used)]
     report.stale_rules = [rules[key] for key in sorted(rules.keys() - used_rules)]
@@ -422,8 +462,11 @@ def check(aligned: str, explain: bool = False,
           f"{report.rule_allowances} allowed by sense rules, "
           f"{report.stale()} stale, "
           f"{report.count('non-enforcement')} non-enforcement", file=sys.stderr)
-    print(f'check: {report.count("divergence", "shape")} names with "d" for "de"',
-          file=sys.stderr)
+    shapes = collections.Counter(item.term_id for item in report.findings
+                                 if item.direction == "shape")
+    print(f'check: {shapes[ELIDED_DE_ID]} names with "d" for "de", '
+          f"{shapes[NAME_LENGTH_ID]} over the length limit, "
+          f"{shapes[ONE_LETTER_ID]} with a one-letter abbreviation", file=sys.stderr)
     return report
 
 
@@ -542,10 +585,10 @@ def fix(aligned: str, src_dirs: list[str], dry: bool = False,
             unresolved += 1
             print(f"fix: {row['type']}:{row['id']}: no approved rule", file=sys.stderr)
             continue
-        if len(want) > NAME_LIMIT:
+        if len(want) > name_limit(row["field"]):
             too_long += 1
-            print(f"fix: {row['type']}:{row['id']}: {len(want)} characters, over {NAME_LIMIT}",
-                  file=sys.stderr)
+            print(f"fix: {row['type']}:{row['id']}: {len(want)} characters, "
+                  f"over {name_limit(row['field'])}", file=sys.stderr)
             continue
         if not row["es_sources"]:
             raise ValueError("fix: missing exact Spanish source provenance; regenerate alignment")
