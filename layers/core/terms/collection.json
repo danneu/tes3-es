@@ -700,7 +700,7 @@
         "alternatives": [
           {
             "form": "Cinto",
-            "reason": "DECISIONS 20 and 377: only for the uniform Sanguine belt set, whose longest member passes the 38-character cap with Cinturón; not a default prose synonym."
+            "reason": "DECISIONS 20: the Sanguine belt quest lines and journals still say \"cinto\"; the item names say Cinturón since DECISIONS 386 lifted the length limit for names no list clips. Not a default prose synonym."
           },
           {
             "form": "Cintos",
@@ -5846,7 +5846,7 @@
         "sense": "Legacy entry; scope and qualifications are recorded in the original note. Follows Gateway Inn; exactly 31 characters."
       },
       "spanish": {
-        "preferred": "Llave esclavo de la Posada del Portal",
+        "preferred": "Llave de esclavo de la Posada del Portal",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -5857,7 +5857,7 @@
           "Gateway Inn Slave Key"
         ],
         "forward_spanish_forms": [
-          "Llave esclavo de la Posada del Portal"
+          "Llave de esclavo de la Posada del Portal"
         ]
       },
       "rationale": "Follows Gateway Inn; exactly 31 characters. DECISIONS 377 lifts the name cap to 38 characters, so the short form this describes is undone where the full form fits.",
@@ -5866,11 +5866,16 @@
         {
           "form": "Llave esclavo posada del portal",
           "reason": "the short form the old 31-character cap forced; DECISIONS 377 lifts the cap to 38"
+        },
+        {
+          "form": "Llave esclavo de la Posada del Portal",
+          "reason": "a short form made only for the 38-character cap; a name no clipping list shows has no length limit (DECISIONS 386)"
         }
       ],
       "decision_refs": [
         29,
-        377
+        377,
+        386
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -32703,9 +32708,14 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Cinto de armadura media sanguínea",
+        "preferred": "Cinturón de armadura media sanguínea",
         "inflections": [],
-        "alternatives": [],
+        "alternatives": [
+          {
+            "form": "Cinto de armadura media sanguínea",
+            "reason": "DECISIONS 20: the quest lines and journals call the belt \"cinto\"; the item name says Cinturón since DECISIONS 386."
+          }
+        ],
         "unclassified": []
       },
       "matching": {
@@ -32714,6 +32724,7 @@
           "Belt of Sanguine Balanced Armor"
         ],
         "forward_spanish_forms": [
+          "Cinturón de armadura media sanguínea",
           "Cinto de armadura media sanguínea"
         ]
       },
@@ -32731,7 +32742,8 @@
       ],
       "decision_refs": [
         156,
-        377
+        377,
+        386
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -32876,9 +32888,14 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Cinto de empalamiento sanguíneo",
+        "preferred": "Cinturón de empalamiento sanguíneo",
         "inflections": [],
-        "alternatives": [],
+        "alternatives": [
+          {
+            "form": "Cinto de empalamiento sanguíneo",
+            "reason": "DECISIONS 20: the quest lines and journals call the belt \"cinto\"; the item name says Cinturón since DECISIONS 386."
+          }
+        ],
         "unclassified": []
       },
       "matching": {
@@ -32887,6 +32904,7 @@
           "Belt of Sanguine Impaling Thrus"
         ],
         "forward_spanish_forms": [
+          "Cinturón de empalamiento sanguíneo",
           "Cinto de empalamiento sanguíneo"
         ]
       },
@@ -32899,7 +32917,8 @@
         }
       ],
       "decision_refs": [
-        156
+        156,
+        386
       ],
       "historical_decision_refs": [],
       "reservations": [],
@@ -32918,9 +32937,14 @@
         "sense": "Clothing name."
       },
       "spanish": {
-        "preferred": "Cinto de artes marciales sanguíneas",
+        "preferred": "Cinturón de artes marciales sanguíneas",
         "inflections": [],
-        "alternatives": [],
+        "alternatives": [
+          {
+            "form": "Cinto de artes marciales sanguíneas",
+            "reason": "DECISIONS 20: the quest lines and journals call the belt \"cinto\"; the item name says Cinturón since DECISIONS 386."
+          }
+        ],
         "unclassified": []
       },
       "matching": {
@@ -32929,6 +32953,7 @@
           "Belt of Sanguine Martial Craft"
         ],
         "forward_spanish_forms": [
+          "Cinturón de artes marciales sanguíneas",
           "Cinto de artes marciales sanguíneas"
         ]
       },
@@ -32946,7 +32971,8 @@
       ],
       "decision_refs": [
         156,
-        377
+        377,
+        386
       ],
       "historical_decision_refs": [],
       "reservations": [],
