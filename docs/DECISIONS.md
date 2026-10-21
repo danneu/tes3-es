@@ -6506,3 +6506,32 @@ entries, empties `voice-text-keep.tsv`, makes the gate name the deletion,
 checks that `voice-ui` lists every voiced line without a clip, and builds
 the twin path switch and grouping. The split's Voice and Hello lines wait
 for (3).
+
+## 408. Rulings from the player-sex run ps-p4 (2026-10-21, extends 393 and 398)
+
+Context: the run ps-p4 (STATUS A358) raised four disputes on three
+questions that the brief `docs/briefs/20261021-player-sex-brief.md` does
+not settle; the editor decided them under 390(5).
+
+Decision: (1) An "another" that names someone still to come is a third
+person, not a comparison, and stays masculine. Mastrius's "Another will
+come to free me", after "I should have known you were an imperfect
+servant!", stays "Otro vendrá a sacarme de este lugar"
+(343621443375821492F). 398(2) covers a comparison that counts her among
+the people compared; the one who will come is not her. (2) A noun that
+names a kind of task after "de" keeps its form; the same noun said of
+her after "como" agrees with her. "Another lay healer mission" is
+"otra misión de sanador seglar" in all six twins (2772221606846127364F,
+25709104522193123755F and the run's four others), like "misión de
+asistente"; "tu cometido como sanadora seglar" is about her. (3) A twin
+that would put "una" before a masculine group is reworded, as 393
+Rejected (3) refuses "una de los": "You don't look like another one of
+these cultists" becomes "No pareces ser de estos cultistas"
+(1341351932062032129F).
+
+Rejected: (1) "Otra vendrá" in (1): it makes the next rescuer a woman,
+which nothing in the English says. (2) "misión de sanadora seglar" in
+(2): it reads the mission type as her description, and it split the run
+two against four. (3) "No pareces una más de estos cultistas" in (3): a
+feminine partitive on a masculine group, the shape 393 rejected; the
+reword drops only the "another".
