@@ -2803,3 +2803,20 @@ rule. (3) Gating line breaks; 25 books and GameSettings rewrap on purpose.
 Consequences: `LORD_BYNAMES` copies two proper-noun rows by hand and must
 follow that table. The ten "%faction" Service Refusal lines are keep rows
 (DECISIONS 347(3)).
+
+## 381. The l10n files are checked at commit (2026-10-20, amends 146 and 376)
+
+Context: `tools/layout.py#UNCHECKED` listed the l10n folder, so a commit
+that staged only `layers/core/assets/l10n` ran no check: not `typography`
+or `glyphs`, which read those strings (TOOLING 376 named the gap), and not
+`just l10n` (TOOLING 146), which was not in the check set at all. The
+receipt basis hashed only JSON, so an l10n edit did not stale a stored
+receipt either.
+
+Decision: the l10n folder leaves UNCHECKED; `Tree.inputs` hashes `.yaml`
+as well as `.json`; `l10n` joins `tools/checks/runner.py#commands_for`,
+failing on errors and recording warnings; a layer without l10n passes.
+It reads the pinned references (`just fetch-references`).
+
+Rejected: a special case in the hook's path classifier for l10n. It would
+run the checks but leave the receipt basis blind to the YAML.
