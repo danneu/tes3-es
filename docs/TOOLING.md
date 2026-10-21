@@ -2993,3 +2993,25 @@ Consequences: the loop costs about 125 to 145 CPU seconds; the hook about
 that tree, and MW_DATA set at commit time. `kind()` and the staged
 selection are gone. A message-only amend passes, since the tree is
 unchanged. `just clean` deletes the receipts.
+
+## 392. `player_sex_scan` lists the lines to split (2026-10-21)
+
+Context: the split of DECISIONS 388 runs through the translate-batches
+workflow and needs a candidate list a later session can regenerate. The
+T58 research script (`docs/evidence/243/`) read paths that no longer exist.
+
+Decision: `tools/checks/player_sex_scan.py` ports the T58 heuristic to the
+layer layout and writes `tmp/core/player-sex-candidates.tsv`; `--topics`
+narrows it, and `--report` writes the twins' ids in the batch-extract
+report shape. Its first columns are what `player_sex draft` reads. It
+counts a lost link as a `link` row in `links.tsv` whose topic holds a
+gendered word of a hit or of `player-sex-words.tsv`, an upper bound.
+
+Rejected: a tracked candidate table. It shrinks as pairs land, so a copy
+would only go stale.
+
+Consequences: on 2026-10-21 it lists 2041 lines in 398 topics (Topic 867,
+Greeting 607, Voice 562, Persuasion 5), 366 of them with a possible lost
+link. It has no `--skip`; a screened-out line is removed from the tmp
+files by hand, and an unwanted pair is removed by hand (the brief's step
+9).
