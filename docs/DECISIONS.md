@@ -6220,3 +6220,31 @@ gate's honorific rule covers it.
 
 Rejected: keeping the capital before a name. One word would again take
 two cases by position.
+
+## 384. Rulings from the release scans (2026-10-21)
+
+Context: five read-only scans on 2026-10-20 (`tmp/scans/`, triage in
+`tmp/scans/triage.md`) compared records with each other and with the
+English, where the earlier sweeps had checked written rules. Most findings
+apply a rule already in force; these needed a ruling first.
+
+Decision: (1) "Culto Imperial" takes capitals wherever it names the
+organization, as DECISIONS 26 and its proper-noun row say (owner
+2026-10-20). Prose had drifted to "culto imperial" in about 360 lines and
+the topic id was lower case; both follow the rule. A generic use (any
+imperial cult) stays lower case. (2) Monosyllables follow the 2010
+Ortografía: "rio", "guio", "crio", "crie", "hui", "fie" take no accent, as
+"se rio" already does 24 times; this extends the "solo" rule. (3) Sewers
+are "alcantarillas", the word of the cell labels ("Alcantarillado") and the
+usual LatAm word; "cloacas" goes, and the topic "cloacas y ruinas" with
+it. (4) A topic id that mistranslates its English is renamed by the
+English sense: "compartir un querer" ("share a care", a worry) and
+"amuleto de padre" ("amuleto paterno", which fits every line). (5) A
+courtesy "le" to a man addressed as usted ("ayudarle, Majestad") stays:
+the RAE accepts it, and DECISIONS 47 targets the third-person direct
+object.
+
+Rejected: (1) "culto imperial" by majority; the majority came from drift,
+not a ruling, and it would split the faction from "Legión Imperial". (2)
+"cloacas" with the cells renamed; the cells are the fixed reference
+(DECISIONS 108).
