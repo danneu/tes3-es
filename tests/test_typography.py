@@ -89,6 +89,10 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('habla con Serjo Avon Oran, y con Kena Gafrisi.'),
                          ['honorific', 'honorific'])
         self.assertEqual(rules('Y saluda de mi parte a Sera Synnolian.'), ['honorific'])
+        # DECISIONS 379: "sedura" follows the same rule.
+        self.assertEqual(rules('Va dirigida a Sedura Iachilla Xyr. Sí, Sedura.'),
+                         ['honorific', 'honorific'])
+        self.assertEqual(rules('Mi señor, sedura kena Telvanni Hordalf Xyr. —Sedura, antes.'), [])
         self.assertEqual(rules('habla con serjo Avon Oran, y con kena Gafrisi.'), [])
         self.assertEqual(rules('saluda a sera Synnolian. Sera es otra palabra aquí: la Sera.'), [])
 
