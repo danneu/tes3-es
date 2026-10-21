@@ -60,7 +60,9 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         'typecheck': ['just', '_typecheck', layer],
         'build': ['just', 'build', layer],
-        'spell': ['nix', 'develop', '-c', 'just', 'spell', layer],
+        # In the flake's dev shell, entered only when the current shell's
+        # hunspell or DICPATH differ from it (tools/checks/spell_env.py).
+        'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
         'variety': ['just', 'variety', layer],
         # Every character the default font draws is in the shipped font's
         # cmap and .omwfont Codes (tools/checks/glyphs.py, TOOLING 374).
