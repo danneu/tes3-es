@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A308 | The case scan's owner calls (`tmp/scans/case.md` D2-D12) that a rule settles: the Skaal village is its cell label "Poblado Skaal" in all 17 lines that named it lower case (one place, one name, as "El asedio del Poblado Skaal" in DECISIONS 333; bk_BM_Aevar by Edit); "Hypha facia" on the ingredient and two containers, a binomial whose topic and prose already write it lower case, with the proper-nouns row "Facia" removed and one "e hypha facia" line; the topic "Mina de Huevos" (English "Eggmine") becomes "Mina de huevos" by a case-only `rename_topic.py` (DECISIONS 185(1)), the proper-nouns row still protecting the "X, Mina de Huevos" labels; the creature "Aparición del Portal" and the book "Escritura del Feudo Rethan" keep the inn's and the place's capitals, with their terms (gateway-haunt.legacy, rethan-manor-land-deed.book) and two `case-exceptions.tsv` rows. D7 needed nothing: the three "mujer sabia" mismatches are a quest title in sentence case and two lines whose English says no "wise woman". D2 (the class "Guía del Gremio") stays. Left for the owner: D4, D6, D8, D12, under "Open owner calls". | 24 | 24 | 0 | 0 | this commit |
 | A307 | Prose and name capitals from the case scan (`tmp/scans/case.md` B, C, E): places quoted by their cell label (DECISIONS 333) "Libros Raros de Jobasha" (25), "Ocho Platos" (8), "Seis Peces", "Club Sin Nombre", "La Cabeza del Lagarto", "Mina de Huevos Shurdan-Raplay/Mudan-Mul", "la taberna El Fin del Mundo"; the banners that copy their cell, "Las Flores de Oro", "Club de la Sucia Muriel" (with its 7 prose lines), "El Fin del Mundo", "Sala del Vidriero", and the Sanctus shrine and its spell "Santuario Sagrado"; "Canal Puzle" on the activator, 4 lines and its term row (puzzle-canal.legacy, now citing 333); three `case-exceptions.tsv` name rows where `sentence_case.py` would lower them. Topic and record forms in prose: "Arena robot" (16, DECISIONS 83), "Venta de la propiedad" (10), "anillo de detectar encantamiento" (5), "acechador corprus" mid-sentence (9), "enfermedad de corprus", "cavernas mortuorias Urshilaku", "Hoja de palma-lo" (the term's form). Lower case by rule: "malos daedra" and "buenos daedra" in running prose (about 50 spans; the topic is "Malos daedra"), "la guerra del Primer Consejo" (as "la batalla de la Montaña Roja", DECISIONS 356(6); bk_vivecs_plan by Edit), "Fuerza de voluntad" in five effect descriptions (DECISIONS 186). Capitals by rule: "las Grandes Casas" (5, DECISIONS 49), "fuertes de la Legión" (8), "respaldo en el Consejo" (9) and "unirse al Consejo" (the House councils, DECISIONS 30), "Antiguos Pergaminos" (6), "las Ashlands" (9), the Ghostfence in "comercio de ébano". "Caramillo dorado" in all eight martial-arts lines, as "el Arroz salado" beside it. Left as they are, the English being generic: "una hermandad oscura de magos vampíricos", "tu hermandad oscura", "lámparas gemelas" (the slaves' password and a compliment), "un mar interior" (a sermon image), "su ciudad mecánica y oculta", "el final de los tiempos", the family "vallado espiritual" of the Ancestors books, "las órdenes de los caballeros imperiales", "el maestro del gremio" (a rank, lower case). | 186 | 186 | 0 | 0 | this commit |
 | A306 | Case-only topic renames from the 2026-10-20 case scan (`tmp/scans/case.md` A1-A3 and "Malos Daedra"), each by `rename_topic.py` (topics.tsv and links.tsv rows follow; DECISIONS 185(1), 356): 71 ids take sentence case after the English id's first capital, or the item, creature or spell record's own name: the items and diseases ("Acechador corprus", "Brandy añejo", "Cota de malla de ébano", "Espada de hielo del monarca", "Guardia rojo", "corazón de ghoul", ...), the fifteen Sanguine topics ("Saber sublime sanguíneo", "Puño córneo sanguíneo", ...), and the record-less ids ("Falsos dioses", "Dioses vivientes", "Tumba ancestral", "Pandilla del dardo negro", "eres el elegido", "tres señales", "Malos daedra", ...). "Dioses vivientes" was the scan's low-confidence row: the English uses "Living Gods" as a description ("The Tribunal are Living Gods", "three Living Gods"), not a byname, and prose wrote it lower case 16 times. Prose that capitalized inside these names follows: "dardos del juicio" (8, DECISIONS 103), "Maja y mortero" (2), "anillo en la oscuridad" (4), "Pandilla del dardo negro" (5, DECISIONS 78(9)), "de saber sublime sanguíneo" (2), "de puño córneo sanguíneo". The cell labels "Tumba Ancestral X" keep their title case. | 93 | 93 | 0 | 0 | this commit |
 | A305 | "Culto Imperial" in capitals wherever it names the organization (DECISIONS 384(1), 26): 377 prose spans in 82 files ("el/del/al Culto Imperial", every one the faction), plus "Gremio de Magos, Culto Imperial o Legión Imperial"; the topics "culto imperial", "doctrina del culto imperial" and "rangos del culto imperial" take the capitals by case-only `rename_topic.py` runs (topics.tsv and 302 links.tsv rows follow). Generic uses stay lower case: "los cultos imperiales" in the books and "¿Será algún nuevo culto imperial ...?" (bookskill_security5, English "some new Imperial Cult"), which loses its capital. No term row owned the lower-case form. | 383 | 383 | 0 | 0 | this commit |
@@ -323,6 +324,25 @@ earlier owner call go to the owner.
     Dragón", "Salve bajo el Draque"), the coin's word, itself the dragon;
     and Ennbjof's "old reaver" is "viejo asolador", the reaver.npc word, not
     raider's "saqueador".
+
+### From the release scans (2026-10-21)
+
+Case calls from `tmp/scans/case.md` D that no rule settles (run A308):
+
+- **"planta subterránea"** (D4): the topic (English "underworks", lower
+  case) against the cells "Vivec, X, Planta Subterránea". Recommended:
+  keep the topic; a line naming one canton's underworks takes the label,
+  a generic one stays lower case; needs a line-by-line pass.
+- **"mina de huevos Inanius"** (D6): the topic (English "Inanius egg
+  mine") and 9 lines against the cell "Mina de Huevos Inanius".
+  Recommended: case-only rename to the label and the 9 lines (one place,
+  one name), against DECISIONS 185(1)'s English-first-capital reading.
+- **"Tío Crassius"** (D8): 13 capital, 6 lower. Recommended: capital, as a
+  self-chosen byname standing for his name (DIGEST "Names", D185).
+- **"Plantación Gro-Bagrat"** (D12): the cell against two lines that
+  write the orc particle lower case. Recommended: rename the cell to
+  "Plantación gro-Bagrat" with `rename_cell.py`, as the Npc writes
+  "gro-Bagrat".
 
 ### Open for the orchestrator
 
