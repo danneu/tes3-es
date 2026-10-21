@@ -39,6 +39,17 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
   gold       a digit sum of "monedas de oro" or "piezas de oro": a sum of
              gold is "N de oro" (DECISIONS 60, 151); a sum written in words
              is narrative and passes.
+  months     a month name in other capitals than the sMonth GameSettings
+             ("Caída de la escarcha"), where the English of the field names
+             a month, or is unknown (DECISIONS 143). The English decides
+             because "lucero del alba" is also the weapon "morningstar".
+  lord       a "Lord" or "Lady" the logs lower: after an article ("el Lord
+             Brinne", DIGEST "Names": titles take no article), before a
+             bare Great House name (the house rank "un lord Redoran"), or
+             in a compound ("lord-mago", DECISIONS 298(4)) where no sentence
+             starts (DECISIONS 46, 319, 343). The bynames of the
+             proper-noun table ("el Lord Loco", "el Lord y el Mago") pass;
+             a possessive keeps the title ("mi Lord Dagoth").
 
 The English pairing comes from the layer's aligned table (`just align`) and,
 for script literals, from the English masters' scripts by literal index.
@@ -66,7 +77,7 @@ from tools.tree import keeps
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
-                          'magicka', 'honorific', 'numbers', 'gold')
+                          'magicka', 'honorific', 'numbers', 'gold', 'months', 'lord')
 
 
 @dataclass(frozen=True)
@@ -186,6 +197,23 @@ NUMBERS = re.compile(r'(?<![\w.,])(?:\d{1,3}(?:[.,]\d{3})+|\d{5,}|\d \d{3}(?! \d
 GOLD = re.compile(r'(?<![\w.,])\d[\d ]*\s(?:monedas|piezas) de oro\b', re.IGNORECASE)
 
 
+# The month names as the sMonth GameSettings write them (DECISIONS 143), and
+# the English months that make a case variant a month and not a word.
+MONTHS: tuple[str, ...] = (
+    'Lucero del Alba', 'Aurora del Sol', 'Primera Semilla', 'Mano de la Lluvia',
+    'Segunda Semilla', 'Año Medio', 'Apogeo del Sol', 'Última Semilla', 'Fuego del Hogar',
+    'Caída de la Escarcha', 'Ocaso del Sol', 'Estrella Vespertina')
+MONTH = re.compile(r'\b(?:' + '|'.join(re.escape(m) for m in MONTHS) + r')\b', re.IGNORECASE)
+ENGLISH_MONTH = re.compile(r"\b(?:Morning Star|Sun's Dawn|First Seed|Rain's Hand|Second Seed|"
+                           r"Mid ?Year|Sun's Height|Last Seed|Hearth ?[Ff]ire|Frost ?[Ff]all|"
+                           r"Sun's Dusk|Evening Star)\b")
+# Bynames of the proper-noun table that put an article before "Lord".
+LORD_BYNAMES = re.compile(r'\b(?:[Ee]l|al|del) Lord(?: Loco\b|,? y el Mago\b)')
+LORD = re.compile(r'\b(?:el|la|los|las|al|del|un|una)\s+(?:nuev[oa]\s+)?(?:Lord|Lady)\b'
+                  r'|\b(?:Lord|Lady)\s+(?:Hlaalu|Redoran|Telvanni|Indoril|Dres)\b(?!\s+[A-ZÁÉÍÓÚ])'
+                  r'|\b(?:Lord|Lady)-[a-záéíóúñ]')
+
+
 def untagged(text: str) -> str:
     """The text with every tag blanked, offsets kept (colour codes are no numbers)."""
     return TAG.sub(lambda m: ' ' * len(m.group(0)), text)
@@ -225,6 +253,13 @@ def problems_of(text: Text) -> list[Problem]:
         add('numbers', m.start())
     for m in GOLD.finditer(bare):
         add('gold', m.start())
+    if text.en is None or ENGLISH_MONTH.search(text.en):
+        for m in MONTH.finditer(bare):
+            if m.group(0) not in MONTHS:
+                add('months', m.start())
+    lords = LORD_BYNAMES.sub(lambda m: ' ' * len(m.group(0)), bare)
+    for at in mid_sentence(LORD, lords):
+        add('lord', at)
     return found
 
 

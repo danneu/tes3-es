@@ -110,6 +110,24 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Te doy 500 monedas de oro y 20 piezas de oro.'), ['gold'] * 2)
         self.assertEqual(rules('Te doy 500 de oro; cincuenta monedas de oro.'), [])
 
+    def test_months(self) -> None:
+        # DECISIONS 143: the sMonth capitals, where the English names a month.
+        self.assertEqual(rules('el 3 de Caída de la escarcha', "3 Frostfall"), ['months'])
+        self.assertEqual(rules('el 3 de caída de la escarcha', None), ['months'])
+        self.assertEqual(rules('el 3 de Caída de la Escarcha', "3 Frostfall"), [])
+        self.assertEqual(rules('la maza y el lucero del alba', 'the mace and the morningstar'), [])
+        self.assertEqual(rules('el tamaño medio', None), [])
+
+    def test_lord(self) -> None:
+        self.assertEqual(rules('mata a Raynasa Rethan, la nueva Lord Hlaalu.'), ['lord'])
+        self.assertEqual(rules('que ofendió a un Lord Redoran. Y el Lord Brinne.'),
+                         ['lord', 'lord'])
+        self.assertEqual(rules('la torre del Lord-mago Telvanni, consejero y Lord-mago.'),
+                         ['lord', 'lord'])
+        self.assertEqual(rules('Habla con Lord Brinne, el lord Telvanni de mayor rango. '
+                               'Sirve al Lord Loco y a la Madre, el Lord y el Mago; mi Lord Dagoth; '
+                               'la reencarnación de Lord Indoril Nerevar.'), [])
+
     def test_honorifics_at_a_start_or_signature_keep_the_capital(self) -> None:
         self.assertEqual(rules('Serjo Athyn Sarethi me pidió algo. Sera Synnolian también.'), [])
         self.assertEqual(rules('—Kena Warfel Tomasin —respondió Yakin.'), [])
