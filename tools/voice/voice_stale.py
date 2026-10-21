@@ -3,6 +3,10 @@
 A layer's voice provenance file records, per clip path (e.g. "a/m/Atk_AM009.mp3"),
 the Spanish text the clip was synthesized from. A dialogue record whose
 current text differs from that has a stale clip that must be regenerated.
+
+The female twin of a line split by player sex plays its male line's clip
+(DECISIONS 388(3)), so its feminine text is no sign of a stale clip: only
+the male line is compared (align.player_sex_copy_of).
 """
 from __future__ import annotations
 
@@ -12,6 +16,7 @@ import json
 import sys
 from pathlib import Path
 
+from tools.tree import align
 from tools.voice.ui.catalog import normalize_voice_text
 
 
@@ -51,8 +56,13 @@ def main() -> int:
         for file in sorted(glob.glob(str(Path(src_dir) / "*Dialogue" / "*.json"))):
             with open(file, encoding="utf-8") as stream:
                 records = json.load(stream)
+            before: dict[str, object] | None = None
             for record in records:
+                prev, before = before, (record if record.get("type") == "DialogueInfo"
+                                        else None)
                 if record.get("type") != "DialogueInfo" or not record.get("sound_path"):
+                    continue
+                if align.player_sex_copy_of(record, prev) is not None:
                     continue
                 key = clip_key(record["sound_path"])
                 if key.lower() not in by_key:
