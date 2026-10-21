@@ -676,6 +676,53 @@
     "flags": "",
     "id": "32921431866025811",
     "prev_id": "1839519325453729967",
+    "next_id": "32921431866025811F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No llegaste a tiempo? ¡Confié en ti, %PCName!... No puedo tenerte empleado si no puedo confiar en que cumplas con lo que se te encarga. Estás despedido, y seguramente yo lo estaré dentro de poco.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_9",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_9 110\r\nPCExpell\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32921431866025811F",
+    "prev_id": "32921431866025811",
     "next_id": "21238661021026194",
     "data": {
       "dialogue_type": "Topic",
@@ -703,6 +750,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal CO_9 110\r\nPCExpell\r\nGoodbye"
@@ -711,7 +769,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21238661021026194",
-    "prev_id": "32921431866025811",
+    "prev_id": "32921431866025811F",
     "next_id": "314538031285730073",
     "data": {
       "dialogue_type": "Topic",

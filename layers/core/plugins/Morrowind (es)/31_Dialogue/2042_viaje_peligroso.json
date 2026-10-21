@@ -165,6 +165,42 @@
     "flags": "",
     "id": "30315275591875210745",
     "prev_id": "17343287881318820021",
+    "next_id": "30315275591875210745F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "paur maston",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dicen que el camino hasta allá está plagado de criaturas peligrosas, y me temo que no puedo ir solo. ¿Estarías dispuesto a escoltarme? Tengo poco con que pagarte las molestias, pero cuando nos encontremos con Vanjirra, ella podrá darte una buena gratificación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_TraderMissed\" 20\r\nChoice \"Puedo acompañarte a Molag Mar.\" 1 \"Lo siento, no tengo tiempo para eso ahora.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30315275591875210745F",
+    "prev_id": "30315275591875210745",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -181,7 +217,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Dicen que el camino hasta allá está plagado de criaturas peligrosas, y me temo que no puedo ir solo. ¿Estarías dispuesto a escoltarme? Tengo poco con que pagarte las molestias, pero cuando nos encontremos con Vanjirra, ella podrá darte una buena gratificación.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"MV_TraderMissed\" 20\r\nChoice \"Puedo acompañarte a Molag Mar.\" 1 \"Lo siento, no tengo tiempo para eso ahora.\" 2"
   }
 ]

@@ -82,6 +82,64 @@
     "flags": "",
     "id": "2315126544231858736",
     "prev_id": "604422173542215240",
+    "next_id": "2315126544231858736F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bashuk gra-bat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, ese Bugrol siempre se mete en líos. Yo no. Yo soy demasiado lista. Él se esconde bien, pero yo busco mejor. Lo encontraré junto a un árbol y una roca y otra roca. Sin problema. Se sentirá mejor si le llevas esta nota, si es que logras encontrarlo. Seguro que no buscas tan bien como yo. Ni de cerca, seguro. Pero inténtalo, campeón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_Bugrol",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->addItem \"bk_NoteFromBashuk\" 1\r\nJournal \"MV_Bugrol\" 35\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2315126544231858736F",
+    "prev_id": "2315126544231858736",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -119,6 +177,17 @@
         "value": {
           "type": "Integer",
           "data": 35
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

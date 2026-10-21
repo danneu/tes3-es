@@ -57,6 +57,53 @@
     "flags": "",
     "id": "16186293623195022348",
     "prev_id": "1757918561868227321",
+    "next_id": "16186293623195022348F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "high_pockets",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, maldita sea. No eres más que un bueno para nada, un cobarde con leche en las venas, igual que ese nórdico. Lárgate de mi vista, gusano.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_HolyElf\" 110\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16186293623195022348F",
+    "prev_id": "16186293623195022348",
     "next_id": "2999317871869811513",
     "data": {
       "dialogue_type": "Topic",
@@ -84,6 +131,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MS_HolyElf\" 110\r\nGoodbye"
@@ -92,7 +150,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2999317871869811513",
-    "prev_id": "16186293623195022348",
+    "prev_id": "16186293623195022348F",
     "next_id": "500427238323199752",
     "data": {
       "dialogue_type": "Topic",

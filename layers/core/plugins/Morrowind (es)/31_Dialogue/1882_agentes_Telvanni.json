@@ -370,6 +370,97 @@
     "flags": "",
     "id": "105593384169091353",
     "prev_id": "1827940543214918372",
+    "next_id": "105593384169091353F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te encargaste de los cuatro? Bien. Eso les dará mucho gusto a algunos de la Compañía Minera de Caldera. Y aquí tienes 400 septims. La Compañía Minera de Caldera paga bien. Y cuando estés preparado para más órdenes, házmelo saber.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Alynu Aralen",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Sathasa Nerothren",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "Fothyna Herothran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "alveleg",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Telvanni_agents",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->additem gold_001 400\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 5\r\nJournal FG_Telvanni_agents 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "105593384169091353F",
+    "prev_id": "105593384169091353",
     "next_id": "31478163532504625740",
     "data": {
       "dialogue_type": "Topic",
@@ -441,6 +532,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->additem gold_001 400\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 5\r\nJournal FG_Telvanni_agents 100"
@@ -449,7 +551,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31478163532504625740",
-    "prev_id": "105593384169091353",
+    "prev_id": "105593384169091353F",
     "next_id": "2938412444569225844",
     "data": {
       "dialogue_type": "Topic",

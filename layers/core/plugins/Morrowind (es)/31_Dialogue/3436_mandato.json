@@ -117,7 +117,7 @@
     "flags": "",
     "id": "152723220189968765",
     "prev_id": "830813900183335002",
-    "next_id": "9648131022500619177",
+    "next_id": "152723220189968765F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -177,6 +177,97 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "152723220189968765F",
+    "prev_id": "152723220189968765",
+    "next_id": "9648131022500619177",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 7,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Morag Tong",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Por los problemas recientes en Vvardenfell, las Casas han negociado varios mandatos. Tengo mandatos para el general Larrius Varro, Baladas Demnevanni, Dram Bero y la maestra Therana, si quieres tomar alguno tú misma, %PCRank.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritNavil",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritBemis",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritBrilnosu",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -185,7 +276,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9648131022500619177",
-    "prev_id": "152723220189968765",
+    "prev_id": "152723220189968765F",
     "next_id": "79044441657018691",
     "data": {
       "dialogue_type": "Topic",

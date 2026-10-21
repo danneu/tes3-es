@@ -91,7 +91,13 @@ with it:
   243(3), 388(6)), even when the English says "sir";
 - the prophecy titles, where the line calls the player by them: "la
   Encarnada", "la Elegida" (DECISIONS 388(4)), and "la Nerevarine": the
-  word stays and the article agrees (DECISIONS 390(1)).
+  word stays and the article agrees (DECISIONS 390(1));
+- the title the game gives the player, "campeón de los cacharros" ->
+  "campeona de los cacharros", in any person (the term
+  `champion-of-clutter.title` lists the feminine form);
+- a comparison that counts the player among the people compared: "otra
+  mercader tan perspicaz como tú" for "another trader as sharp as you"
+  (DECISIONS 398(2)). A third person she is not one of stays masculine.
 
 ## What not to touch
 
@@ -126,7 +132,12 @@ with it:
 - "miembro", which has one form for both sexes: "un miembro joven" stays
   as it is.
 - Placeholders (`%PCName`, `%PCRace`, `%PCRank` and the rest), markup,
-  cell names in `protect`, deliberate flavor.
+  cell names in `protect`, deliberate flavor. Nothing agrees across
+  `%PCRace`, which prints one masculine race name: a twin that would put an
+  article or adjective on it ("una %PCRace", "%PCRace lista") is reworded,
+  most simply with the race as a form of address ("es obvio que tienes
+  recursos, %PCRace."; DECISIONS 398(1)). The `player-sex` gate fails such a
+  twin.
 
 Voiced lines whose sound file has a Spanish clip never reach a batch: the
 clip says the male text, so their twins wait for a new clip (DECISIONS
@@ -317,6 +328,14 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
 3. Make the twins with the draft:
    `python3 -m tools.checks.player_sex draft tmp/core/ps/<run>.tsv tmp/core/ps/<run>.draft.tsv`,
    then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.draft.tsv`.
+   Before the split, trim the draft: turn a marker into plain words where the
+   line has no `link` row for its topic, and revert a swap that is not the
+   player ("mi buen amigo Caius"). After it, `split` may have moved the
+   prev_id of an accepted pair's male line onto a new twin; the gate then says
+   "the male line changed alone" though only its place moved. Sync those
+   pairs (`sync --ids-file` with their ids) after checking that each diff is
+   the prev_id alone. If esm-reverts reports `.prev_id(order)` drift, undo
+   that pair with `unsplit` and hold the line out.
 4. Seed `layers/core/tables/phrase-forms.tsv` with a row for each
    `unmapped` form `python3 -m tools.links.phrase_forms check` lists: the
    forms the draft wrote. A dry-run refuses every twin item of a line
@@ -325,7 +344,15 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    write (DECISIONS 390(2)), and the gate fails an unused row, so a
    pre-seeded form only leaves a row to prune.
 5. `just align` again (the twins take their male lines' English), then
-   `just batch-extract tmp/core/ps/<run>.report.tsv tmp/batches/ps-<run>.json --layer core --chunk 40`.
+   `just batch-extract tmp/core/ps/<run>.report.tsv tmp/batches/ps-<run>.json --layer core`.
+   Cut the chunks by hand rather than with `--chunk 40`, which cuts through
+   groups: about 40 items each, in run order, every Topic topic whole and
+   every group of lines with the same English in one chunk. Write each
+   chunk's rows of the report to its own report file and extract it to
+   `tmp/batches/ps-<run>.NNN.json`, so each chunk gets its own journals file.
+   A report row names a bare id, so `batch-extract` takes every topic of a
+   reused INFO id: drop an item from a pair an earlier run accepted (its
+   `meta.topic` is not the run's).
 6. Write `tmp/runs/ps-<run>.args.json` by hand: `chunks` (the chunk
    paths), `brief` (this file), `what` ("female twins of dialogue lines"),
    `writer` "opus" (a judgment pass, DECISIONS 51), `layer` "core", and a
@@ -346,7 +373,9 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    the table row, and mends the prev/next chain.
    Then accept the rest: `python3 -m tools.checks.player_sex sync
    --ids-file <the run's male ids, minus the undone ones>`; an id that
-   names no row is refused. `split` marks each row `draft` and `sync`
+   names no row is refused, and so is a bare id two rows name, so the
+   male-ids file writes `<id>@<topic>` for such an id, also when an earlier
+   run split it in another topic. `split` marks each row `draft` and `sync`
    marks it `accepted`; it refuses a twin that still says what its male
    line says (text and result script) unless the row's note starts
    "identical:" and says why, and the gate holds every accepted pair to

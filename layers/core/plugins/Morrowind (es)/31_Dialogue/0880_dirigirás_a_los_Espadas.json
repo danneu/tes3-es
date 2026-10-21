@@ -10,6 +10,53 @@
     "flags": "",
     "id": "2569266611020420362",
     "prev_id": "",
+    "next_id": "2569266611020420362F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es sencillo. Cada agente tiene su propia asignación e informa directamente a Cyrodiil. Te han ascendido a operativo sobre todo para preservar tu independencia. No eres tonto. Al Imperio le quedan pocos días. Cuando el emperador muera, se desatarán los nueve infiernos. Olvídate de la Ciudad Imperial. Piensa localmente. Preocúpate por la Sexta Casa y Dagoth Ur. Y por las disputas entre las Grandes Casas y los colonos. El resto de las tonterías políticas no da ni para un plato de scuttle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_3_CorprusCure",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2569266611020420362F",
+    "prev_id": "2569266611020420362",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -36,6 +83,17 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

@@ -334,6 +334,42 @@
     "flags": "",
     "id": "16921231431380068",
     "prev_id": "28775234722882523330",
+    "next_id": "16921231431380068F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "No. ¿Por qué iba a apoyar al Gremio de Ladrones? ¿Quién te dijo eso? Lárgate de aquí, ladrón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16921231431380068F",
+    "prev_id": "16921231431380068",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -350,7 +386,19 @@
     "player_faction": "Thieves Guild",
     "sound_path": "",
     "text": "No. ¿Por qué iba a apoyar al Gremio de Ladrones? ¿Quién te dijo eso? Lárgate de aquí, ladrón.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

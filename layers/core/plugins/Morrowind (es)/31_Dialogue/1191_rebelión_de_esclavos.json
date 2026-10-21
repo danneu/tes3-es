@@ -154,6 +154,53 @@
     "flags": "",
     "id": "11801246712219815016",
     "prev_id": "2238726501446923625",
+    "next_id": "11801246712219815016F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eleedal_lei",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me sorprende que estés dispuesto a escuchar... ¿Nos ayudarás? Era hechicero en el Pantano Negro, pero no puedo lanzar hechizos con estas esposas de esclavo puestas. ¿Buscarás la llave de nuestras esposas de esclavo y nos liberarás? Puede que haya una llave aquí, pero aún no la hemos encontrado. Estoy seguro de que hay una llave en Tel Branora.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Acceder a liberarlos.\" 4 \"Ordenarles que vuelvan a sus tareas.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11801246712219815016F",
+    "prev_id": "11801246712219815016",
     "next_id": "16952255022479118023",
     "data": {
       "dialogue_type": "Topic",
@@ -181,6 +228,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Acceder a liberarlos.\" 4 \"Ordenarles que vuelvan a sus tareas.\" 5"
@@ -189,7 +247,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16952255022479118023",
-    "prev_id": "11801246712219815016",
+    "prev_id": "11801246712219815016F",
     "next_id": "249031216323516666",
     "data": {
       "dialogue_type": "Topic",

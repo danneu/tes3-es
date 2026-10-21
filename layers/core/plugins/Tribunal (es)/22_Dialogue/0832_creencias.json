@@ -10,7 +10,7 @@
     "flags": "",
     "id": "31054217662323819692",
     "prev_id": "",
-    "next_id": "224847952593319451",
+    "next_id": "31054217662323819692F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -26,14 +26,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Nuestras creencias son muy sencillas, querido amigo. Los dioses del sagrado Tribunal, antaño colmados de gloria, ya no son lo que fueron. Igual que las mareas y las lunas de Tamriel, todos los poderes cósmicos crecen y menguan. Pero la muerte de un dios levanta olas por todas las tierras. La partida de los Tres será el preludio del fin de esta era y del comienzo de la siguiente. Los seguidores del Final de los Tiempos nos estamos preparando para cuando llegue ese momento.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31054217662323819692F",
+    "prev_id": "31054217662323819692",
+    "next_id": "224847952593319451",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno romari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestras creencias son muy sencillas, querido amiga. Los dioses del sagrado Tribunal, antaño colmados de gloria, ya no son lo que fueron. Igual que las mareas y las lunas de Tamriel, todos los poderes cósmicos crecen y menguan. Pero la muerte de un dios levanta olas por todas las tierras. La partida de los Tres será el preludio del fin de esta era y del comienzo de la siguiente. Los seguidores del Final de los Tiempos nos estamos preparando para cuando llegue ese momento.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "224847952593319451",
-    "prev_id": "31054217662323819692",
+    "prev_id": "31054217662323819692F",
     "next_id": "561418860136416777",
     "data": {
       "dialogue_type": "Topic",

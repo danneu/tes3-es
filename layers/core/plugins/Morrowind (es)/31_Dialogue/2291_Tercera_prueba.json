@@ -10,7 +10,7 @@
     "flags": "",
     "id": "601830823562520650",
     "prev_id": "",
-    "next_id": "1492864292180021985",
+    "next_id": "601830823562520650F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "601830823562520650F",
+    "prev_id": "601830823562520650",
+    "next_id": "1492864292180021985",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y bien? ¿Te has enfrentado a la tercera prueba en la Caverna del Encarnado? Dime lo que viste y oíste allí. [Él escucha atentamente, sin mostrar sus sentimientos.] Es como dice Nibani Maesa. Quizás eres la Elegida. Ya veremos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1492864292180021985",
-    "prev_id": "601830823562520650",
+    "prev_id": "601830823562520650F",
     "next_id": "3079029978897331836",
     "data": {
       "dialogue_type": "Topic",

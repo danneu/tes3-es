@@ -10,7 +10,7 @@
     "flags": "",
     "id": "13699262521609031449",
     "prev_id": "",
-    "next_id": "13029261261931418583",
+    "next_id": "13699262521609031449F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -70,6 +70,97 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13699262521609031449F",
+    "prev_id": "13699262521609031449",
+    "next_id": "13029261261931418583",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dro'zhirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dro'zhirr cree que le debes dinero, amiga. Más te vale traérmelo pronto. Dro'zhirr sabe que esas joyas valían por lo menos 150 septims. ¡Ahora ve por mi dinero!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_BanditVictim",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 150
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "expensive_amulet_aeta",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "expensive_ring_aeta",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -10\r\nGoodbye"
@@ -78,7 +169,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13029261261931418583",
-    "prev_id": "13699262521609031449",
+    "prev_id": "13699262521609031449F",
     "next_id": "12874167382123131938",
     "data": {
       "dialogue_type": "Topic",

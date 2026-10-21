@@ -10,6 +10,64 @@
     "flags": "",
     "id": "24751243121729526233",
     "prev_id": "",
+    "next_id": "24751243121729526233F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La Ciudad de Vivec, en honor a Vivec, un dios viviente de Morrowind, es el asentamiento más grande de Vvardenfell y una de las mayores ciudades del Este. Toma el zancador de ciénagas de Balmora a Vivec; es rápido, barato y seguro. O, si te sientes aventurero, sigue el camino al sur desde Balmora, pasa por Pelagiad y cruza las Islas Ascadian hasta Vivec. Ten cuidado. Es fácil perder el camino o toparte con bestias cuando viajas de noche o con mal tiempo. Viaja de día para evitar perderte. O que te maten.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ShowMap Vivec\r\n;caius cosades"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24751243121729526233F",
+    "prev_id": "24751243121729526233",
     "next_id": "13484212942199514461",
     "data": {
       "dialogue_type": "Topic",
@@ -48,6 +106,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ShowMap Vivec\r\n;caius cosades"
@@ -56,7 +125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13484212942199514461",
-    "prev_id": "24751243121729526233",
+    "prev_id": "24751243121729526233F",
     "next_id": "222701831725519877",
     "data": {
       "dialogue_type": "Topic",

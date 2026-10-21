@@ -187,7 +187,7 @@
     "flags": "",
     "id": "217772183310916781",
     "prev_id": "14986323301312031738",
-    "next_id": "",
+    "next_id": "217772183310916781F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -213,6 +213,64 @@
         "value": {
           "type": "Integer",
           "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_Deed\" 20\r\nChoice \"Conseguiré ese contrato para ti.\" 1 \"No puedo ayudarte.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "217772183310916781F",
+    "prev_id": "217772183310916781",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "alusaron",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Claro que me gustaría ese contrato! Mmm... ¿Te gustaría ayudarme, amiga? Si le robaras ese contrato a Ralen Tilvur, no podría completar bien el pedido. Y cuando su cliente venga a recogerlo, ¡yo estaré preparado con el pedido correcto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "EB_Deed",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

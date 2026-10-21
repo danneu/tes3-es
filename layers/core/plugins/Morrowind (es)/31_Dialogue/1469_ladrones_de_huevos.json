@@ -450,6 +450,75 @@
     "flags": "",
     "id": "6773155293010824296",
     "prev_id": "10950204911061327418",
+    "next_id": "6773155293010824296F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Acabaste con los dos? Bien. Aquí tienes tu pago: 100 septims. Y nos quedaron unas pociones de sobra de un asalto reciente. Toma estas. Te vendrán bien. Solo dime cuando estés preparado para más órdenes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Egg_Poachers",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Sevilo Othan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Daynila Valas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->additem gold_001 100\r\nplayer->additem p_restore_fatigue_q 4\r\nJournal FG_Egg_Poachers 100\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6773155293010824296F",
+    "prev_id": "6773155293010824296",
     "next_id": "28231161621266572",
     "data": {
       "dialogue_type": "Topic",
@@ -499,6 +568,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->additem gold_001 100\r\nplayer->additem p_restore_fatigue_q 4\r\nJournal FG_Egg_Poachers 100\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 5"
@@ -507,7 +587,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28231161621266572",
-    "prev_id": "6773155293010824296",
+    "prev_id": "6773155293010824296F",
     "next_id": "125817805126429526",
     "data": {
       "dialogue_type": "Topic",

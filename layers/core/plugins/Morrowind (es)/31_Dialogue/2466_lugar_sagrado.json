@@ -82,6 +82,53 @@
     "flags": "",
     "id": "10773261372655418704",
     "prev_id": "1917126767292224824",
+    "next_id": "10773261372655418704F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nevrasa dralor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Bueno, seguro que con el tiempo los encontraré. Cuídate, viajero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_WanderingPilgrim\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10773261372655418704F",
+    "prev_id": "10773261372655418704",
     "next_id": "184785664582518059",
     "data": {
       "dialogue_type": "Topic",
@@ -109,6 +156,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_WanderingPilgrim\" 40"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "184785664582518059",
-    "prev_id": "10773261372655418704",
+    "prev_id": "10773261372655418704F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

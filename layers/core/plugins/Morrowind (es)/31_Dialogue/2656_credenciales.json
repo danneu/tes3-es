@@ -129,6 +129,53 @@
     "flags": "",
     "id": "2402513262108015818",
     "prev_id": "192943017239243846",
+    "next_id": "2402513262108015818F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tiram gadar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, espero que estés satisfecho.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2402513262108015818F",
+    "prev_id": "2402513262108015818",
     "next_id": "1642030319173911384",
     "data": {
       "dialogue_type": "Topic",
@@ -156,6 +203,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -164,7 +222,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1642030319173911384",
-    "prev_id": "2402513262108015818",
+    "prev_id": "2402513262108015818F",
     "next_id": "203723323198619587",
     "data": {
       "dialogue_type": "Topic",

@@ -46,7 +46,7 @@
     "flags": "",
     "id": "18847342643332070",
     "prev_id": "2748533315676598",
-    "next_id": "513094071019314152",
+    "next_id": "18847342643332070F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Imperial Legion\"\r\nPlayer->additem, \"imperial_chain_cuirass\", 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18847342643332070F",
+    "prev_id": "18847342643332070",
+    "next_id": "513094071019314152",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres un %NextPCRank de la Legión Imperial. Bienvenida, %PCName. Tendrás que andar de uniforme, así que toma esta coraza de malla. Más te vale llevar puesta alguna coraza de la Legión cuando estés ante un miembro de rango superior. Obedece mis órdenes y las de los demás caballeros, y tu ascenso en las filas será rápido si cumples los requisitos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCJoinFaction \"Imperial Legion\"\r\nPlayer->additem, \"imperial_chain_cuirass\", 1"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "513094071019314152",
-    "prev_id": "18847342643332070",
+    "prev_id": "18847342643332070F",
     "next_id": "1481222609501624278",
     "data": {
       "dialogue_type": "Topic",

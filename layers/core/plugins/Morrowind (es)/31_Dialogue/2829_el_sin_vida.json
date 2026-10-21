@@ -10,7 +10,7 @@
     "flags": "",
     "id": "27244228822679317120",
     "prev_id": "",
-    "next_id": "",
+    "next_id": "27244228822679317120F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -47,6 +47,75 @@
         "value": {
           "type": "Integer",
           "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_VampireCure\" 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27244228822679317120F",
+    "prev_id": "27244228822679317120",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "derar hlervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, conozco el vampirismo, y los de tu especie me parecen dignos de compasión. Pero aquí no tengo nada que pueda ayudarte. Puede que mi lord Molag Bal te cure de tu aflicción, pero yo no conozco los caprichos de mi lord. Habla tú misma con el gran Molag Bal, demonio de sangre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_VampireCure",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

@@ -46,6 +46,53 @@
     "flags": "",
     "id": "3208032034350723826",
     "prev_id": "195281316563177139",
+    "next_id": "3208032034350723826F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Fjol",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una sabia elección, viajero. Como te decía, son tiempos peligrosos. Ahora más te vale seguir tu camino.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_Bastard\" 105\r\nPlayer->RemoveItem \"Gold_001\" 100\r\nAddItem \"Gold_001\" 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3208032034350723826F",
+    "prev_id": "3208032034350723826",
     "next_id": "178153472462823046",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +120,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_Bastard\" 105\r\nPlayer->RemoveItem \"Gold_001\" 100\r\nAddItem \"Gold_001\" 100\r\nGoodbye"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "178153472462823046",
-    "prev_id": "3208032034350723826",
+    "prev_id": "3208032034350723826F",
     "next_id": "1915129571230053201",
     "data": {
       "dialogue_type": "Topic",

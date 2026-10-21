@@ -381,6 +381,53 @@
     "flags": "",
     "id": "13992215541127214764",
     "prev_id": "2485811621343320211",
+    "next_id": "13992215541127214764F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "big helende",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Felen Maryon tiene un bastón de ébano que quiero para nosotros. Pero es un mago poderoso, así que no será fácil conseguirlo. Lo más probable es que te mate. Es el único trabajo que me queda para ti, así que si no lo quieres, tendrás que buscar trabajos en otra parte. Ni siquiera te lo ofrecería, pero es lo único que tengo. Tú decides.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_EbonyStaff",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"TG_EbonyStaff\" 10\r\nChoice \"Estoy interesado.\" 1 \"Creo que paso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13992215541127214764F",
+    "prev_id": "13992215541127214764",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -407,6 +454,17 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

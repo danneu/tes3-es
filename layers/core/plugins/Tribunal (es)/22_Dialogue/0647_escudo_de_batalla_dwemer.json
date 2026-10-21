@@ -46,7 +46,7 @@
     "flags": "",
     "id": "18687117602807516221",
     "prev_id": "154498032044427625",
-    "next_id": "",
+    "next_id": "18687117602807516221F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -83,6 +83,75 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->RemoveItem \"dwemer_shield_battle_unique\" 1\r\nplayer->AddItem \"dwemer_shield\" 1\r\nplayer->AddItem \"BLADEPIECE_03\" 1\r\nJournal TR_Blade 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18687117602807516221F",
+    "prev_id": "18687117602807516221",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Smith",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmmm... una construcción rara, sin duda. Déjame ver... Justo lo que pensaba. Estas dos piezas no van juntas. Parece un escudo dwemer común y corriente con esta otra pieza pegada. Espero que no hayas pagado mucho por ese escudo, amiga. No tiene nada de especial, por lo que veo. La otra pieza sí es interesante. De origen dwemer, pero no se parece a nada que haya visto antes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "dwemer_shield_battle_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

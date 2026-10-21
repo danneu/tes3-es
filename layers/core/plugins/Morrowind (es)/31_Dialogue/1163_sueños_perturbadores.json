@@ -586,7 +586,7 @@
     "flags": "",
     "id": "141846805108466748",
     "prev_id": "18570152562529728154",
-    "next_id": "",
+    "next_id": "141846805108466748F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -602,7 +602,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Me preocupas, %PCName. No te estará faltando un tornillo, ¿verdad? Un consejo. En Morrowind, si tienes sueños perturbadores, el Templo dice que estás loco. Y te quiere encerrar. Y si tienes sueños perturbadores y crees que SIGNIFICAN algo, entonces el Templo cree que eres profeta o brujo. Y también te quiere encerrar. Así que hazme caso y guárdatelo para ti.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "141846805108466748F",
+    "prev_id": "141846805108466748",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me preocupas, %PCName. No te estará faltando un tornillo, ¿verdad? Un consejo. En Morrowind, si tienes sueños perturbadores, el Templo dice que estás loco. Y te quiere encerrar. Y si tienes sueños perturbadores y crees que SIGNIFICAN algo, entonces el Templo cree que eres profeta o bruja. Y también te quiere encerrar. Así que hazme caso y guárdatelo para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

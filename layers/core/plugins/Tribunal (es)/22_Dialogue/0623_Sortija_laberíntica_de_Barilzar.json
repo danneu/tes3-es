@@ -82,7 +82,7 @@
     "flags": "",
     "id": "198562236865099935",
     "prev_id": "28219213341782518072",
-    "next_id": "2687330619119982650",
+    "next_id": "198562236865099935F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem mazed_band 1\r\nplayer->addspell \"almalexia's light\" 1\r\nJournal TR_MazedBand 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "198562236865099935F",
+    "prev_id": "198562236865099935",
+    "next_id": "2687330619119982650",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "almalexia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No te preocupes demasiado por estos asuntos, amiga %PCName. Usaré el anillo como uso todo lo demás... para servir al Templo y a todo Morrowind. Conocerte ha sido una grata sorpresa. He visto en ti algo que no veía desde hace mucho tiempo. Te bendigo con mi Luz. Que te sea de provecho. Volveremos a hablar pronto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->RemoveItem mazed_band 1\r\nplayer->addspell \"almalexia's light\" 1\r\nJournal TR_MazedBand 100"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2687330619119982650",
-    "prev_id": "198562236865099935",
+    "prev_id": "198562236865099935F",
     "next_id": "21100155581954422183",
     "data": {
       "dialogue_type": "Topic",

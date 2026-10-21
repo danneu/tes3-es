@@ -46,7 +46,7 @@
     "flags": "",
     "id": "31548172053232221820",
     "prev_id": "189687051648326022",
-    "next_id": "4398001642310675",
+    "next_id": "31548172053232221820F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -84,6 +84,75 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31548172053232221820F",
+    "prev_id": "31548172053232221820",
+    "next_id": "4398001642310675",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bivale teneran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No traes las camisas, amiga? Veo que juraste por Zenithar entregarlas. Más te vale recuperarlas y traérmelas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_TraderLate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "exquisite_shirt_01_rasha",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -92,7 +161,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4398001642310675",
-    "prev_id": "31548172053232221820",
+    "prev_id": "31548172053232221820F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

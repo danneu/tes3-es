@@ -93,6 +93,53 @@
     "flags": "",
     "id": "1995922121184619591",
     "prev_id": "165673581115367045",
+    "next_id": "1995922121184619591F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "aeta wave-breaker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Vaya! Siento que estés demasiado ocupado para ayudar a quien lo necesita. ¡Adiós, entonces!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BanditVictim\" 40\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1995922121184619591F",
+    "prev_id": "1995922121184619591",
     "next_id": "23322234183080623390",
     "data": {
       "dialogue_type": "Topic",
@@ -120,6 +167,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_BanditVictim\" 40\r\nGoodbye"
@@ -128,7 +186,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23322234183080623390",
-    "prev_id": "1995922121184619591",
+    "prev_id": "1995922121184619591F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

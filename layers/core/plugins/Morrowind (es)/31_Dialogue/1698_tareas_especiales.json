@@ -93,6 +93,53 @@
     "flags": "",
     "id": "332412359395920681",
     "prev_id": "4848318301798911634",
+    "next_id": "332412359395920681F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 8
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Tienes el talento y el empuje para ser el nuevo gran maestro.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_DB_AldSotha",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "332412359395920681F",
+    "prev_id": "332412359395920681",
     "next_id": "19521436150109305",
     "data": {
       "dialogue_type": "Topic",
@@ -120,6 +167,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -128,7 +186,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19521436150109305",
-    "prev_id": "332412359395920681",
+    "prev_id": "332412359395920681F",
     "next_id": "313041359859053936",
     "data": {
       "dialogue_type": "Topic",

@@ -58,7 +58,7 @@
     "flags": "",
     "id": "23929253112412716672",
     "prev_id": "29572749993216105",
-    "next_id": "1536810099154727656",
+    "next_id": "23929253112412716672F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -74,14 +74,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estas criaturas son aborrecibles para los skaal. El Creador las maldijo por las atrocidades que cometieron en vida. Aléjate de estos horrores, amigo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23929253112412716672F",
+    "prev_id": "23929253112412716672",
+    "next_id": "1536810099154727656",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estas criaturas son aborrecibles para los skaal. El Creador las maldijo por las atrocidades que cometieron en vida. Aléjate de estos horrores, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1536810099154727656",
-    "prev_id": "23929253112412716672",
+    "prev_id": "23929253112412716672F",
     "next_id": "3560155239463158",
     "data": {
       "dialogue_type": "Topic",

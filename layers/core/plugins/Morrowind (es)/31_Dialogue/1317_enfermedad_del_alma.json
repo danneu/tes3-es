@@ -629,6 +629,64 @@
     "flags": "",
     "id": "3170158051694216720",
     "prev_id": "26532294224732903",
+    "next_id": "3170158051694216720F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Vivec",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sé que dicen que Dagoth Ur era el origen de toda la enfermedad del alma y las pesadillas. Y sé que mataste a Dagoth Ur. Pero ¿estás seguro de que matar a Dagoth Ur hará que se acaben todas las pesadillas y la locura?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3170158051694216720F",
+    "prev_id": "3170158051694216720",
     "next_id": "2394027416248224871",
     "data": {
       "dialogue_type": "Topic",
@@ -667,6 +725,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -675,7 +744,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2394027416248224871",
-    "prev_id": "3170158051694216720",
+    "prev_id": "3170158051694216720F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

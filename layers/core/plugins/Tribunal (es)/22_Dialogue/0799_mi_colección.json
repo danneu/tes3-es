@@ -10,7 +10,7 @@
     "flags": "",
     "id": "12230316112533715009",
     "prev_id": "",
-    "next_id": "28531253592137214386",
+    "next_id": "12230316112533715009F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12230316112533715009F",
+    "prev_id": "12230316112533715009",
+    "next_id": "28531253592137214386",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por todo tu trabajo, campeona de los cacharros. Mi colección nunca se había visto tan animada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_ClutterCollector",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28531253592137214386",
-    "prev_id": "12230316112533715009",
+    "prev_id": "12230316112533715009F",
     "next_id": "40071989683323455",
     "data": {
       "dialogue_type": "Topic",
@@ -231,7 +289,7 @@
     "flags": "",
     "id": "2798217038967119171",
     "prev_id": "40071989683323455F",
-    "next_id": "31344168842390013365",
+    "next_id": "2798217038967119171F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -258,6 +316,64 @@
           "type": "Integer",
           "data": 12
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2798217038967119171F",
+    "prev_id": "2798217038967119171",
+    "next_id": "31344168842390013365",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sabía que te llevaría tiempo. ¡Es una misión digna del único e inigualable campeona de los cacharros!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -266,7 +382,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31344168842390013365",
-    "prev_id": "2798217038967119171",
+    "prev_id": "2798217038967119171F",
     "next_id": "26345184372301521199",
     "data": {
       "dialogue_type": "Topic",
@@ -339,7 +455,7 @@
     "flags": "",
     "id": "272436464101254065",
     "prev_id": "26345184372301521199",
-    "next_id": "3000259744186758",
+    "next_id": "272436464101254065F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -366,6 +482,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_ClutterCollector\" 80\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272436464101254065F",
+    "prev_id": "272436464101254065",
+    "next_id": "3000259744186758",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya, qué lástima. Me veo obligado a retirarte el título de campeona de los cacharros. Ahora déjame solo, por favor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MS_ClutterCollector\" 80\r\nGoodbye"
@@ -374,7 +548,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3000259744186758",
-    "prev_id": "272436464101254065",
+    "prev_id": "272436464101254065F",
     "next_id": "28233143272924773",
     "data": {
       "dialogue_type": "Topic",
@@ -502,7 +676,7 @@
     "flags": "",
     "id": "1573509749913884",
     "prev_id": "28233143272924773",
-    "next_id": "170724131641123497",
+    "next_id": "1573509749913884F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -529,6 +703,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1573509749913884F",
+    "prev_id": "1573509749913884",
+    "next_id": "170724131641123497",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este comportamiento es impropio del campeona de los cacharros, %PCName. Por favor, no me mientas más y tráeme esos objetos lo antes posible.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -537,7 +769,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "170724131641123497",
-    "prev_id": "1573509749913884",
+    "prev_id": "1573509749913884F",
     "next_id": "795174012645719690",
     "data": {
       "dialogue_type": "Topic",
@@ -704,7 +936,7 @@
     "flags": "",
     "id": "1261529702124236700",
     "prev_id": "859684972650120470F",
-    "next_id": "230111106818823547",
+    "next_id": "1261529702124236700F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -731,6 +963,64 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_ClutterCollector\" 90\r\nModDisposition -20\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1261529702124236700F",
+    "prev_id": "1261529702124236700",
+    "next_id": "230111106818823547",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vaya, qué lástima. Me veo obligado a retirarte el título de campeona de los cacharros. Ahora déjame solo, por favor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MS_ClutterCollector\" 90\r\nModDisposition -20\r\nGoodbye"
@@ -739,7 +1029,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "230111106818823547",
-    "prev_id": "1261529702124236700",
+    "prev_id": "1261529702124236700F",
     "next_id": "279238275314724978",
     "data": {
       "dialogue_type": "Topic",
@@ -776,7 +1066,7 @@
     "flags": "",
     "id": "279238275314724978",
     "prev_id": "230111106818823547",
-    "next_id": "7404306341912913226",
+    "next_id": "279238275314724978F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -825,6 +1115,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_ClutterCollector\" 10\r\nPlayer->RemoveItem \"misc_clothbolt_02\" 1\r\nPlayer->RemoveItem \"misc_imp_silverware_pitcher\" 1\r\nPlayer->AddItem \"Gold_001\" 300\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "279238275314724978F",
+    "prev_id": "279238275314724978",
+    "next_id": "7404306341912913226",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Pero qué maravilla! Es justo lo que quería. Muchas gracias, %PCName. ¡Aquí y ahora te bautizo campeona de los cacharros! Toma este dinero como muestra de mi gratitud. Vuelve a verme y quizá tenga más trabajo para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_clothbolt_02",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_imp_silverware_pitcher",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MS_ClutterCollector\" 10\r\nPlayer->RemoveItem \"misc_clothbolt_02\" 1\r\nPlayer->RemoveItem \"misc_imp_silverware_pitcher\" 1\r\nPlayer->AddItem \"Gold_001\" 300\r\nModDisposition 10"
@@ -833,7 +1203,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7404306341912913226",
-    "prev_id": "279238275314724978",
+    "prev_id": "279238275314724978F",
     "next_id": "27565137991632925745",
     "data": {
       "dialogue_type": "Topic",
@@ -1050,7 +1420,7 @@
     "flags": "",
     "id": "17171242501019714215",
     "prev_id": "18422305512844922943",
-    "next_id": "",
+    "next_id": "17171242501019714215F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -1076,6 +1446,64 @@
         "value": {
           "type": "Integer",
           "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Me encantaría ayudarte.\" 1 \"Tengo trabajos más importantes que hacer, que andar buscando cacharros.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17171242501019714215F",
+    "prev_id": "17171242501019714215",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aunque mis estantes llenos de cacharros de Morrowind son impresionantes, todavía no son definitivos. Busco a un aventurero valiente y recio que quiera ser mi campeona de los cacharros, recorrer el mundo y traerme los objetos que me faltan para completar mi colección. ¿Te interesa? Desde luego, te recompensaré bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_ClutterCollector",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

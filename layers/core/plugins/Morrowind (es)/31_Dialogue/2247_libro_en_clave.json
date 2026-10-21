@@ -380,7 +380,7 @@
     "flags": "",
     "id": "19824177531142629010",
     "prev_id": "26462204504029542",
-    "next_id": "44036011015630500",
+    "next_id": "19824177531142629010F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -407,6 +407,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "RemoveItem \"bk_sottildescodebook\" 1\r\nPlayer->AddItem \"bk_sottildescodebook\" 1\r\nJournal FG_Sottilde 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19824177531142629010F",
+    "prev_id": "19824177531142629010",
+    "next_id": "44036011015630500",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sottilde",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, amiga. Ya sabes lo del libro en clave. No quiero problemas contigo, así que llévatelo. Pero no le digas a nadie que te lo di.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_Sottilde",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "RemoveItem \"bk_sottildescodebook\" 1\r\nPlayer->AddItem \"bk_sottildescodebook\" 1\r\nJournal FG_Sottilde 50"
@@ -415,7 +473,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "44036011015630500",
-    "prev_id": "19824177531142629010",
+    "prev_id": "19824177531142629010F",
     "next_id": "1358346142809518772",
     "data": {
       "dialogue_type": "Topic",

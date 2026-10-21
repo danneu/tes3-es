@@ -309,7 +309,7 @@
     "flags": "",
     "id": "31773183631688524119",
     "prev_id": "4445103832368417351",
-    "next_id": "213420615857117002",
+    "next_id": "31773183631688524119F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -325,14 +325,62 @@
     "player_faction": "Telvanni",
     "sound_path": "",
     "text": "Sí, busco cinco porciones de cieno. Muchos alquimistas lo venden y también puedes recogerlo tú mismo de la esponja de cieno. Cuando tengas las cinco porciones, tráemelas.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HT_Muck 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31773183631688524119F",
+    "prev_id": "31773183631688524119",
+    "next_id": "213420615857117002",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "raven omayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Telvanni",
+    "sound_path": "",
+    "text": "Sí, busco cinco porciones de cieno. Muchos alquimistas lo venden y también puedes recogerlo tú misma de la esponja de cieno. Cuando tengas las cinco porciones, tráemelas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal HT_Muck 10"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "213420615857117002",
-    "prev_id": "31773183631688524119",
+    "prev_id": "31773183631688524119F",
     "next_id": "110973153244938996",
     "data": {
       "dialogue_type": "Topic",

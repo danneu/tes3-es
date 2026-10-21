@@ -34,7 +34,7 @@
     "flags": "",
     "id": "1396224021218415248",
     "prev_id": "31196115712516019343",
-    "next_id": "290772171403513699",
+    "next_id": "1396224021218415248F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -50,14 +50,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "En el idioma nórdico les llaman \"lucha-desnudos\", porque se empeñan en ir con el pecho descubierto hasta en la peor ventisca. Están locos de remate, amigo, y solo les importan el salvajismo y la matanza. Dicen que les atrae tanto la muerte que hacen su hogar en algunos de los túmulos funerarios de Solstheim. También he oído rumores de una especie de \"madre\" berserker, pero nadie que la haya visto ha vivido para contarlo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1396224021218415248F",
+    "prev_id": "1396224021218415248",
+    "next_id": "290772171403513699",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bm_reinhardt",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En el idioma nórdico les llaman \"lucha-desnudos\", porque se empeñan en ir con el pecho descubierto hasta en la peor ventisca. Están locos de remate, amiga, y solo les importan el salvajismo y la matanza. Dicen que les atrae tanto la muerte que hacen su hogar en algunos de los túmulos funerarios de Solstheim. También he oído rumores de una especie de \"madre\" berserker, pero nadie que la haya visto ha vivido para contarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "290772171403513699",
-    "prev_id": "1396224021218415248",
+    "prev_id": "1396224021218415248F",
     "next_id": "14375304282006331520",
     "data": {
       "dialogue_type": "Topic",

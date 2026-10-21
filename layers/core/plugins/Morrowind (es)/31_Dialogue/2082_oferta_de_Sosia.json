@@ -82,7 +82,7 @@
     "flags": "",
     "id": "13867582706920928",
     "prev_id": "30647273571651030033",
-    "next_id": "25615172011894832380",
+    "next_id": "13867582706920928F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -109,6 +109,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Estoy contigo.\" 4 \"Creo a Sosia.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13867582706920928F",
+    "prev_id": "13867582706920928",
+    "next_id": "25615172011894832380",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlormar wine-sot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Pues no pienso esperar otros tres días para tener mi maldita hacha mientras la tiene en las manos esa condenada bruja! ¿Vas a ayudarme, amiga, o te crees las mentiras que le salen de la boca a esa bruja?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_AbusedHealer",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Estoy contigo.\" 4 \"Creo a Sosia.\" 5"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25615172011894832380",
-    "prev_id": "13867582706920928",
+    "prev_id": "13867582706920928F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

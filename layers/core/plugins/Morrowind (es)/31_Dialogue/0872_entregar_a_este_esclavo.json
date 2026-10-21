@@ -386,7 +386,7 @@
     "flags": "",
     "id": "1882929519273112565",
     "prev_id": "398516357382115214F",
-    "next_id": "208023411785713753",
+    "next_id": "1882929519273112565F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -413,6 +413,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SlaveMule\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1882929519273112565F",
+    "prev_id": "1882929519273112565",
+    "next_id": "208023411785713753",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? Qué lástima. Entonces tendré que llevarla yo mismo. Tú te lo pierdes, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_SlaveMule\" 40"
@@ -421,7 +479,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "208023411785713753",
-    "prev_id": "1882929519273112565",
+    "prev_id": "1882929519273112565F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

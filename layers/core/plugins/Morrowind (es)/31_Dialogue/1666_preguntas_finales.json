@@ -622,6 +622,53 @@
     "flags": "",
     "id": "161812158673301622",
     "prev_id": "42011261613880933",
+    "next_id": "161812158673301622F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth_ur_1",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Seguirás el modelo del Tribunal? Es una ambición insulsa y sin empuje. Mira lo que ha hecho el Tribunal. Han sacrificado el honor y la dignidad de la raza dunmer y han entregado nuestra antigua tierra a los perros mestizos del Imperio. Puede que tus intenciones sean buenas, pero te falta visión. No eres digno del Corazón.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Dagoth Ur: CHOICE 8; \r\nChoice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161812158673301622F",
+    "prev_id": "161812158673301622",
     "next_id": "52072529196855721",
     "data": {
       "dialogue_type": "Topic",
@@ -649,6 +696,17 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Dagoth Ur: CHOICE 8; \r\nChoice \"Continúa.\" 3"
@@ -657,7 +715,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "52072529196855721",
-    "prev_id": "161812158673301622",
+    "prev_id": "161812158673301622F",
     "next_id": "382730072399829283",
     "data": {
       "dialogue_type": "Topic",

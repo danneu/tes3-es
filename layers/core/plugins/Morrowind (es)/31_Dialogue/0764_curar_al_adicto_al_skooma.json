@@ -118,7 +118,7 @@
     "flags": "",
     "id": "265023107688328478",
     "prev_id": "16722134891007325831",
-    "next_id": "676128101359116282",
+    "next_id": "265023107688328478F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -134,14 +134,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¡Ja! ¿Y tú te dices amigo de Ahnassi? Entonces J'Dhannar te maldice, y J'Dhannar maldice a esta compañera desleal. ¿Ahnassi ME llama cobarde y necio, a mí, que soy su esposo y a quien debe respetar? ¿Y me deja mendigando y muriéndome de hambre? ELLA es la necia, y tú también eres un necio. ¡NO hay cura para el adicto al skooma! ¡Todo el mundo lo sabe! ¡Nadie conoce la vergüenza de J'Dhannar mejor que J'Dhannar! Pero J'Dhannar está indefenso. ¿Qué puede hacer J'Dhannar? Nada. Solo mendigar y pasar hambre y llorar y morir...",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";J'Dhannar; \r\nJournal Romance_Ahnassi 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "265023107688328478F",
+    "prev_id": "265023107688328478",
+    "next_id": "676128101359116282",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "j'dhannar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ja! ¿Y tú te dices amiga de Ahnassi? Entonces J'Dhannar te maldice, y J'Dhannar maldice a esta compañera desleal. ¿Ahnassi ME llama cobarde y necio, a mí, que soy su esposo y a quien debe respetar? ¿Y me deja mendigando y muriéndome de hambre? ELLA es la necia, y tú también eres un necio. ¡NO hay cura para el adicto al skooma! ¡Todo el mundo lo sabe! ¡Nadie conoce la vergüenza de J'Dhannar mejor que J'Dhannar! Pero J'Dhannar está indefenso. ¿Qué puede hacer J'Dhannar? Nada. Solo mendigar y pasar hambre y llorar y morir...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";J'Dhannar; \r\nJournal Romance_Ahnassi 70"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "676128101359116282",
-    "prev_id": "265023107688328478",
+    "prev_id": "265023107688328478F",
     "next_id": "2824118597265937182",
     "data": {
       "dialogue_type": "Topic",

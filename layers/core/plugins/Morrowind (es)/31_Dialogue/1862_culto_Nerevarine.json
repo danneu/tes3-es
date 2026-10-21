@@ -405,6 +405,53 @@
     "flags": "",
     "id": "68816306670122859",
     "prev_id": "5662240352721728034",
+    "next_id": "68816306670122859F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sharn gra-muzgob",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora TÚ eres el experto en el culto Nerevarine, ¿eh, Nerevarine?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "C3_DestroyDagoth",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "68816306670122859F",
+    "prev_id": "68816306670122859",
     "next_id": "23175310173091111047",
     "data": {
       "dialogue_type": "Topic",
@@ -432,6 +479,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -440,7 +498,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23175310173091111047",
-    "prev_id": "68816306670122859",
+    "prev_id": "68816306670122859F",
     "next_id": "2436419953283993854",
     "data": {
       "dialogue_type": "Topic",

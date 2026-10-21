@@ -178,7 +178,7 @@
     "flags": "",
     "id": "2050092191358225426",
     "prev_id": "306157451255212482",
-    "next_id": "3257112214972510846",
+    "next_id": "2050092191358225426F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -205,6 +205,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_DBAttack 60\r\nStartScript MHTransportScript\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2050092191358225426F",
+    "prev_id": "2050092191358225426",
+    "next_id": "3257112214972510846",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "asciene rane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Cielos! Entiendo que quieras aclarar todo eso. Eso sí, son asuntos peligrosos. No puedo decir que me alegre mandarte a semejante locura, pero si lo tienes decidido, supongo que puedo complacerte. Si necesitas regresar a Vvardenfell, habla con Effe-Tei en el Palacio Real. Cuídate, amiga. Con esa gente no se juega. Te enviaré allá en cuanto terminemos de hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TR_DBAttack 60\r\nStartScript MHTransportScript\r\nGoodbye"
@@ -213,7 +271,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3257112214972510846",
-    "prev_id": "2050092191358225426",
+    "prev_id": "2050092191358225426F",
     "next_id": "220725735686512751",
     "data": {
       "dialogue_type": "Topic",

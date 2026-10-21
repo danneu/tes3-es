@@ -46,6 +46,53 @@
     "flags": "",
     "id": "343621443375821492",
     "prev_id": "315389227486817344",
+    "next_id": "343621443375821492F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "mastrius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Llegas hasta aquí y no me dejas completar el hechizo? ¡Necio! ¡Debilucho! ¡Debí imaginar que eras un sirviente imperfecto! Lárgate. Déjame con mi miseria. Otro vendrá a sacarme de este lugar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCurse\" 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "343621443375821492F",
+    "prev_id": "343621443375821492",
     "next_id": "6541224493213219367",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +120,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampCurse\" 80"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6541224493213219367",
-    "prev_id": "343621443375821492",
+    "prev_id": "343621443375821492F",
     "next_id": "12020956056429542",
     "data": {
       "dialogue_type": "Topic",

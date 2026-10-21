@@ -640,7 +640,7 @@
     "flags": "",
     "id": "4032322352203425689",
     "prev_id": "5693128532095431954",
-    "next_id": "557913319151817236",
+    "next_id": "4032322352203425689F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -667,6 +667,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "set \"galms seles\".known to 2\r\nJournal \"MS_Bouncer_Galms\" 50\r\nset hession.HessKnown to 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4032322352203425689F",
+    "prev_id": "4032322352203425689",
+    "next_id": "557913319151817236",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galms seles",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Maldición! ¿Quién te lo dijo? Vamos, amiga, no seas tan duro conmigo, solo quería sacar unas monedas de oro extra. Mira, si dejas que me quede, te prometo jugar limpio con todos. Tienes mi palabra. Si alguien se queja de que hago trampa, que se lo diga a Hession y me largo de aquí al instante. Gracias, %PCName. Te debo una. Si quieres jugar al juego de conchas, solo tienes que avisarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "set \"galms seles\".known to 2\r\nJournal \"MS_Bouncer_Galms\" 50\r\nset hession.HessKnown to 1"
@@ -675,7 +733,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "557913319151817236",
-    "prev_id": "4032322352203425689",
+    "prev_id": "4032322352203425689F",
     "next_id": "395829840473829223",
     "data": {
       "dialogue_type": "Topic",

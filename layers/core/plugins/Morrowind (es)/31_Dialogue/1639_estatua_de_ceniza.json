@@ -178,6 +178,53 @@
     "flags": "",
     "id": "3621182032662764",
     "prev_id": "32759239242722917952",
+    "next_id": "3621182032662764F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lloros sarano",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "No entiendo por qué no quieres que se destruya esta estatua. ¿Estás seguro de que no te domina la influencia corruptora de la estatua de ceniza?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3621182032662764F",
+    "prev_id": "3621182032662764",
     "next_id": "19829245811768924111",
     "data": {
       "dialogue_type": "Topic",
@@ -205,6 +252,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -213,7 +271,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19829245811768924111",
-    "prev_id": "3621182032662764",
+    "prev_id": "3621182032662764F",
     "next_id": "235552196622624711",
     "data": {
       "dialogue_type": "Topic",

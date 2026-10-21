@@ -212,6 +212,53 @@
     "flags": "",
     "id": "19449303251641231983",
     "prev_id": "28132165522812625",
+    "next_id": "19449303251641231983F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Morag Tong",
+    "sound_path": "",
+    "text": "Conque encontraste el guante de custodia sanguínea, otro de los Hilos de la Tejedora de Telarañas. ¿Estás preparado para devolverlo a las manos negras de Mephala?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sanguinelglovesafekeeping",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, aquí está.\" 1 \"No\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19449303251641231983F",
+    "prev_id": "19449303251641231983",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -235,6 +282,17 @@
         "function": "ItemType",
         "comparison": "GreaterEqual",
         "id": "sanguinelglovesafekeeping",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
         "value": {
           "type": "Integer",
           "data": 1

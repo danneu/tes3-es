@@ -34,7 +34,7 @@
     "flags": "",
     "id": "99259811639323932",
     "prev_id": "25655816301214215",
-    "next_id": "1098044641198410150",
+    "next_id": "99259811639323932F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -94,6 +94,97 @@
           "type": "Integer",
           "data": 110
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampCult\" 130\r\nModDisposition -30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "99259811639323932F",
+    "prev_id": "99259811639323932",
+    "next_id": "1098044641198410150",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "volrina quarra",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dejaste con vida al \"Lord\"? Ya no eres bienvenida aquí, criatura inmunda. Vete, o morirás aquí mismo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Irarak",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "VampClan",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "VA_VampCult",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampCult\" 130\r\nModDisposition -30"
@@ -102,7 +193,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1098044641198410150",
-    "prev_id": "99259811639323932",
+    "prev_id": "99259811639323932F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

@@ -46,6 +46,75 @@
     "flags": "",
     "id": "2135214248297262719",
     "prev_id": "2113023985170697284",
+    "next_id": "2135214248297262719F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Ashlanders",
+    "speaker_cell": "Campamento Zainab",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es el campeón más poderoso y el ashkhan más grande de todas las tribus ashlander. Un gran hombre. Deberías hablar con él. Es muy curioso: siempre habla con mercaderes y viajeros sobre las noticias del mundo. Adelante. Nuestro gran jefe no se anda con ceremonias. Puedes entrar en su yurta si vas limpio y eres cortés.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "kaushad",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "NotId",
+        "function": "NotIdType",
+        "comparison": "Equal",
+        "id": "sonummu zabamat",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ashlander, Zainab Camp; Journal \"A2_6_Incarnate\" >= 30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2135214248297262719F",
+    "prev_id": "2135214248297262719",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -94,6 +163,17 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

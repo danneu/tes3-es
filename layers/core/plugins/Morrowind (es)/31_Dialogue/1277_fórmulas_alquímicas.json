@@ -190,7 +190,7 @@
     "flags": "",
     "id": "13262233511688727387",
     "prev_id": "16433110821500729598",
-    "next_id": "26010153641561725387",
+    "next_id": "13262233511688727387F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -217,6 +217,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10\r\nJournal HH_IndEsp1 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13262233511688727387F",
+    "prev_id": "13262233511688727387",
+    "next_id": "26010153641561725387",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No debías matar a Aurane Frernis. Aunque eso elimine la competencia, la Casa Hlaalu perderá honor. Hasta puede que esto provoque al duque o al Imperio. Procura hacer negocios como yo te digo, %PCRank. No especules hasta que sepas valerte por ti misma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "aurane frernis",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -10\r\nJournal HH_IndEsp1 200"
@@ -225,7 +283,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26010153641561725387",
-    "prev_id": "13262233511688727387",
+    "prev_id": "13262233511688727387F",
     "next_id": "2047413617178820585",
     "data": {
       "dialogue_type": "Topic",

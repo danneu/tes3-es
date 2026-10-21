@@ -70,7 +70,7 @@
     "flags": "",
     "id": "22530221132130119402",
     "prev_id": "14517298183156827494",
-    "next_id": "",
+    "next_id": "22530221132130119402F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -96,6 +96,64 @@
         "value": {
           "type": "Integer",
           "data": 55
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_ShowPower 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22530221132130119402F",
+    "prev_id": "22530221132130119402",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno romari",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es un ritual glorioso, amiga %PCName. Nuestros seguidores se purifican de todos sus problemas, de todas sus cargas en esta tierra. Se adelantan hacia los antepasados, difunden nuestra palabra y se preparan para el día en que todos nos unamos a ellos en la lucha contra las hordas daédricas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_ShowPower",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

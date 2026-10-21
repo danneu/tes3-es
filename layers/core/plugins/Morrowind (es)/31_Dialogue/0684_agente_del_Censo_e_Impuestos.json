@@ -46,7 +46,7 @@
     "flags": "",
     "id": "1234593522213711061",
     "prev_id": "28811203441048816615",
-    "next_id": "16608427191415567",
+    "next_id": "1234593522213711061F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 80,
@@ -84,6 +84,75 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 60"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1234593522213711061F",
+    "prev_id": "1234593522213711061",
+    "next_id": "16608427191415567",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "addhiranirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Addhiranirr todavía piensa que eres un imbécil por venderla a un agente del Censo e Impuestos, pero eres amiga de Caius, así que Addhiranirr te hablará del culto Nerevarine y del culto de la Sexta Casa.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 53
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "A1_6_AddhiranirrInformant",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal, \"A1_6_AddhiranirrInformant\", 60"
@@ -92,7 +161,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16608427191415567",
-    "prev_id": "1234593522213711061",
+    "prev_id": "1234593522213711061F",
     "next_id": "8622962508027069",
     "data": {
       "dialogue_type": "Topic",

@@ -402,7 +402,7 @@
     "flags": "",
     "id": "15839273953247718242",
     "prev_id": "34119639678313906",
-    "next_id": "3614114532609917037",
+    "next_id": "15839273953247718242F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -418,14 +418,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Bienvenido a las famosas minas de ébano de Caldera. ¿Y tú qué hiciste para acabar aquí?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Caldera;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15839273953247718242F",
+    "prev_id": "15839273953247718242",
+    "next_id": "3614114532609917037",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Slave",
+    "speaker_faction": "",
+    "speaker_cell": "Caldera, Mina",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bienvenida a las famosas minas de ébano de Caldera. ¿Y tú qué hiciste para acabar aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Caldera;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "3614114532609917037",
-    "prev_id": "15839273953247718242",
+    "prev_id": "15839273953247718242F",
     "next_id": "19815313942751812619",
     "data": {
       "dialogue_type": "Topic",

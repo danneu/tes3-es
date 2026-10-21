@@ -223,7 +223,7 @@
     "flags": "",
     "id": "31457142301331832716",
     "prev_id": "1122615968128723072",
-    "next_id": "1025348241675312570",
+    "next_id": "31457142301331832716F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -250,6 +250,64 @@
           "type": "Integer",
           "data": 110
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31457142301331832716F",
+    "prev_id": "31457142301331832716",
+    "next_id": "1025348241675312570",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Dovor Oren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tendrás que encargarte de ella tú misma, %PCName. Creo que la encontrarás en algún rincón del Bazar, perdiendo el tiempo, como siempre.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Warlords",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -258,7 +316,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1025348241675312570",
-    "prev_id": "31457142301331832716",
+    "prev_id": "31457142301331832716F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

@@ -198,7 +198,7 @@
     "flags": "",
     "id": "174063592164725394",
     "prev_id": "2044011974223826608",
-    "next_id": "276876021965916192",
+    "next_id": "174063592164725394F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -247,6 +247,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"VA_VampChild\" 66\r\nplayer->additem \"p_sinyaramen_unique\" 1\r\nremoveitem \"p_sinyaramen_unique\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "174063592164725394F",
+    "prev_id": "174063592164725394",
+    "next_id": "276876021965916192",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tusamircil",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí tienes. Aunque no sé dónde lo vas a encontrar. Se apareció por aquí la semana pasada y dijo que volvería pronto. Pero ¿quién sabe? Podrían pasar meses antes de que regrese. Mejor búscalo tú misma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "extravagant_ring_aund_uni",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "VA_VampChild",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"VA_VampChild\" 66\r\nplayer->additem \"p_sinyaramen_unique\" 1\r\nremoveitem \"p_sinyaramen_unique\" 1"
@@ -255,7 +335,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "276876021965916192",
-    "prev_id": "174063592164725394",
+    "prev_id": "174063592164725394F",
     "next_id": "1318722250291721515",
     "data": {
       "dialogue_type": "Topic",

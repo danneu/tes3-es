@@ -774,6 +774,53 @@
     "flags": "",
     "id": "279621127316324062",
     "prev_id": "20170129991823218315",
+    "next_id": "279621127316324062F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Tienius Delitian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Primero queremos que preguntes por ahí y averigües quién escribe estas mentiras. Después, que lo encuentres y lo convenzas de dejar de publicarlas. El modo de convencerlo queda a tu criterio. Y SERÁS discreto, por supuesto. No queremos dar la impresión de que amenazamos la venerable tradición imperial de fomentar la libertad de expresión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Me encargaré de ello.\" 4 \"No me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "279621127316324062F",
+    "prev_id": "279621127316324062",
     "next_id": "1358122562330626321",
     "data": {
       "dialogue_type": "Topic",
@@ -801,6 +848,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Me encargaré de ello.\" 4 \"No me interesa.\" 2"
@@ -809,7 +867,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1358122562330626321",
-    "prev_id": "279621127316324062",
+    "prev_id": "279621127316324062F",
     "next_id": "408145912531815071",
     "data": {
       "dialogue_type": "Topic",

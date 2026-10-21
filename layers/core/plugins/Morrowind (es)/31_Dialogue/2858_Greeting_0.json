@@ -341,6 +341,53 @@
     "flags": "",
     "id": "58028831233554797",
     "prev_id": "67239647320757300",
+    "next_id": "58028831233554797F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Guard",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te has ganado una orden de ejecución por tus crímenes, forajido. ¡Que los dioses se apiaden de tu alma!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcCrimeLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5000
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58028831233554797F",
+    "prev_id": "58028831233554797",
     "next_id": "1553958902285827759",
     "data": {
       "dialogue_type": "Greeting",
@@ -368,6 +415,17 @@
           "type": "Integer",
           "data": 5000
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -376,7 +434,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1553958902285827759",
-    "prev_id": "58028831233554797",
+    "prev_id": "58028831233554797F",
     "next_id": "2768210666929210763",
     "data": {
       "dialogue_type": "Greeting",
@@ -485,6 +543,53 @@
     "flags": "",
     "id": "17814103293101015617",
     "prev_id": "20172142971264027114",
+    "next_id": "17814103293101015617F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Guard",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Pues paga con sangre, forajido!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";SetDisposition 0  ;commented out, should not fight here or set disp\r\n;SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17814103293101015617F",
+    "prev_id": "17814103293101015617",
     "next_id": "1838726766581023787",
     "data": {
       "dialogue_type": "Greeting",
@@ -512,6 +617,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";SetDisposition 0  ;commented out, should not fight here or set disp\r\n;SetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -520,7 +636,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1838726766581023787",
-    "prev_id": "17814103293101015617",
+    "prev_id": "17814103293101015617F",
     "next_id": "1361519830289551916",
     "data": {
       "dialogue_type": "Greeting",

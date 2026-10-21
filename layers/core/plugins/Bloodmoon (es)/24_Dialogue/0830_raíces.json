@@ -475,7 +475,7 @@
     "flags": "",
     "id": "2839827963054421235",
     "prev_id": "10415180002764717303",
-    "next_id": "7073105673216315388",
+    "next_id": "2839827963054421235F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -502,6 +502,64 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_10 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2839827963054421235F",
+    "prev_id": "2839827963054421235",
+    "next_id": "7073105673216315388",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "East Empire Company",
+    "speaker_cell": "Roca del Cuervo, Mina",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Raíces? Con esas sí que tuvimos problemas. Nos causaron el bloqueo de todo un pasillo de la mina y no hubo manera de cortarlas todas. Decidimos que no valía la pena el esfuerzo y lo dejamos. Puedes verlo tú misma; están hasta el fondo, por el pasillo del norte.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_10",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal CO_10 50"
@@ -510,7 +568,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7073105673216315388",
-    "prev_id": "2839827963054421235",
+    "prev_id": "2839827963054421235F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

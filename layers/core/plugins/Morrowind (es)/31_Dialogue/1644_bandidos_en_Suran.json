@@ -154,6 +154,64 @@
     "flags": "",
     "id": "1322216635833813904",
     "prev_id": "3002462667846489",
+    "next_id": "1322216635833813904F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Está muerto Avon Oran? Qué terrible. Bueno, entonces no hay contrato. Tengo otras órdenes para ti cuando estés preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "avon oran",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_SuranBandits",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_SuranBandits 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1322216635833813904F",
+    "prev_id": "1322216635833813904",
     "next_id": "286002297927618676",
     "data": {
       "dialogue_type": "Topic",
@@ -192,6 +250,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal FG_SuranBandits 110"
@@ -200,7 +269,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "286002297927618676",
-    "prev_id": "1322216635833813904",
+    "prev_id": "1322216635833813904F",
     "next_id": "2079521272787732564",
     "data": {
       "dialogue_type": "Topic",

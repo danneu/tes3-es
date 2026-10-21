@@ -165,6 +165,53 @@
     "flags": "",
     "id": "6104246921143712024",
     "prev_id": "2842720965105466049",
+    "next_id": "6104246921143712024F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urshamusa rapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estas siete últimas noches he soñado con un guar blanco. Sé que es un animal que los dioses han enviado para ayudar a mi tribu. La enfermedad nos hace sufrir mucho y mi magia no cura ese mal. Encuéntranos a ese guar blanco, viajero. Deja que te lleve hasta una nueva esperanza para mi pueblo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_WhiteGuar\" 20\r\nChoice \"Trataré de encontrar al guar blanco.\" 1 \"Lo siento. No puedo ayudarte.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6104246921143712024F",
+    "prev_id": "6104246921143712024",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -191,6 +238,17 @@
         "value": {
           "type": "Integer",
           "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

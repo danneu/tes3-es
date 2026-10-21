@@ -691,6 +691,53 @@
     "flags": "",
     "id": "931832367131021901",
     "prev_id": "2844133711727116111",
+    "next_id": "931832367131021901F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo último que supe es que sigues expulsado del Gremio de Magos. Ten paciencia: aquí en Vvardenfell el Gremio no se apresura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "931832367131021901F",
+    "prev_id": "931832367131021901",
     "next_id": "53477085949629571",
     "data": {
       "dialogue_type": "Topic",
@@ -718,6 +765,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -726,7 +784,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "53477085949629571",
-    "prev_id": "931832367131021901",
+    "prev_id": "931832367131021901F",
     "next_id": "24025323462159116859",
     "data": {
       "dialogue_type": "Topic",

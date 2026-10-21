@@ -93,6 +93,42 @@
     "flags": "",
     "id": "10647113671221732508",
     "prev_id": "1423714398605014472",
+    "next_id": "10647113671221732508F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás seguro de que no sobrevivió nadie? No quiero ni pensar que dejamos a alguien allá afuera para morir congelado con este frío.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10647113671221732508F",
+    "prev_id": "10647113671221732508",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -109,7 +145,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Estás seguro de que no sobrevivió nadie? No quiero ni pensar que dejamos a alguien allá afuera para morir congelado con este frío.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]
