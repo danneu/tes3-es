@@ -911,6 +911,53 @@
     "flags": "",
     "id": "2750251442208031984",
     "prev_id": "25769227381620713852",
+    "next_id": "2750251442208031984F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Plaza Brindisi Dorom",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vas armado? ¡Bien! ¡Ayuda a la guardia! ¡Destruye estos artefactos!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MournholdAttack",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2750251442208031984F",
+    "prev_id": "2750251442208031984",
     "next_id": "166752136261372630",
     "data": {
       "dialogue_type": "Greeting",
@@ -938,6 +985,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "goodbye"
@@ -946,7 +1004,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "166752136261372630",
-    "prev_id": "2750251442208031984",
+    "prev_id": "2750251442208031984F",
     "next_id": "2509716915230410303",
     "data": {
       "dialogue_type": "Greeting",
@@ -1723,7 +1781,7 @@
     "flags": "",
     "id": "77834044598821259",
     "prev_id": "987224391161826740",
-    "next_id": "25094314473257210993",
+    "next_id": "77834044598821259F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1750,6 +1808,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "77834044598821259F",
+    "prev_id": "77834044598821259",
+    "next_id": "25094314473257210993",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parece que estás destinado a grandes cosas en Morrowind, mi amiga. Me alegra que haya otro de quien la gente pueda hablar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1758,7 +1874,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25094314473257210993",
-    "prev_id": "77834044598821259",
+    "prev_id": "77834044598821259F",
     "next_id": "376830472581719445",
     "data": {
       "dialogue_type": "Greeting",
@@ -1817,7 +1933,7 @@
     "flags": "",
     "id": "376830472581719445",
     "prev_id": "25094314473257210993",
-    "next_id": "170085781136126647",
+    "next_id": "376830472581719445F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1877,6 +1993,97 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "376830472581719445F",
+    "prev_id": "376830472581719445",
+    "next_id": "170085781136126647",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola de nuevo, amiga %PCName. Parece que andas metido en muchas cosas. ¿Qué puedo hacer por ti?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1885,7 +2092,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "170085781136126647",
-    "prev_id": "376830472581719445",
+    "prev_id": "376830472581719445F",
     "next_id": "31442153534624987",
     "data": {
       "dialogue_type": "Greeting",
@@ -2016,7 +2223,7 @@
     "flags": "",
     "id": "16236260881569729375",
     "prev_id": "2639423835774413431",
-    "next_id": "3153951762727716917",
+    "next_id": "16236260881569729375F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2043,6 +2250,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16236260881569729375F",
+    "prev_id": "16236260881569729375",
+    "next_id": "3153951762727716917",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Vaya, hola! ¡Regresó mi protector! ¿Qué puedo hacer por ti, mi amiga?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2051,7 +2316,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3153951762727716917",
-    "prev_id": "16236260881569729375",
+    "prev_id": "16236260881569729375F",
     "next_id": "11784322952904929896",
     "data": {
       "dialogue_type": "Greeting",
@@ -2135,7 +2400,7 @@
     "flags": "",
     "id": "3124715213454712040",
     "prev_id": "11784322952904929896",
-    "next_id": "8086903206583467",
+    "next_id": "3124715213454712040F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2162,6 +2427,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3124715213454712040F",
+    "prev_id": "3124715213454712040",
+    "next_id": "8086903206583467",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Corren tiempos aterradores, mi amiga %PCName. ¿Qué necesitas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "TR_Bamz",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2170,7 +2493,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8086903206583467",
-    "prev_id": "3124715213454712040",
+    "prev_id": "3124715213454712040F",
     "next_id": "7549132101964414265",
     "data": {
       "dialogue_type": "Greeting",
@@ -2386,7 +2709,7 @@
     "flags": "",
     "id": "272714451765025852",
     "prev_id": "14414800273383779",
-    "next_id": "46682916266061132",
+    "next_id": "272714451765025852F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -2424,6 +2747,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272714451765025852F",
+    "prev_id": "272714451765025852",
+    "next_id": "46682916266061132",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "karrod",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Habla con mi rey Helseth, mi amiga. Podremos hablar más cuando termines tus asuntos con él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "KarrodBeaten",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -2432,7 +2824,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "46682916266061132",
-    "prev_id": "272714451765025852",
+    "prev_id": "272714451765025852F",
     "next_id": "1664768421354719114",
     "data": {
       "dialogue_type": "Greeting",
@@ -2754,6 +3146,75 @@
     "flags": "",
     "id": "1060915791226967812",
     "prev_id": "1973305802614219175",
+    "next_id": "1060915791226967812F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Vienes a luchar contra mi campeón? ¿Estás preparado para enfrentarte a Karrod?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "KarrodFightStart",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1060915791226967812F",
+    "prev_id": "1060915791226967812",
     "next_id": "2456069213170710951",
     "data": {
       "dialogue_type": "Greeting",
@@ -2803,6 +3264,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2811,7 +3283,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2456069213170710951",
-    "prev_id": "1060915791226967812",
+    "prev_id": "1060915791226967812F",
     "next_id": "113559063167310419",
     "data": {
       "dialogue_type": "Greeting",
@@ -4360,6 +4832,53 @@
     "flags": "",
     "id": "58802741427947025",
     "prev_id": "1461824651463326415",
+    "next_id": "58802741427947025F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí... ¿Qué quieres? Oí que te hiciste cargo de los asuntos del sepulcro. Habla con Drin. Parece que le caes bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_ShrineDead",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "58802741427947025F",
+    "prev_id": "58802741427947025",
     "next_id": "1201522481203689679",
     "data": {
       "dialogue_type": "Greeting",
@@ -4387,6 +4906,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4395,7 +4925,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1201522481203689679",
-    "prev_id": "58802741427947025",
+    "prev_id": "58802741427947025F",
     "next_id": "20078199952732320244",
     "data": {
       "dialogue_type": "Greeting",
@@ -4586,7 +5116,7 @@
     "flags": "",
     "id": "6294200742210021097",
     "prev_id": "61719362674813124",
-    "next_id": "933264661939224907",
+    "next_id": "6294200742210021097F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -4613,6 +5143,64 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6294200742210021097F",
+    "prev_id": "6294200742210021097",
+    "next_id": "933264661939224907",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "asciene rane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hola, amiga. ¿Otra vez buscas transporte a Mournhold?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_DBAttack",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4621,7 +5209,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "933264661939224907",
-    "prev_id": "6294200742210021097",
+    "prev_id": "6294200742210021097F",
     "next_id": "30574862084628886",
     "data": {
       "dialogue_type": "Greeting",
@@ -5180,7 +5768,7 @@
     "flags": "",
     "id": "102718341511914935",
     "prev_id": "17364105782712117012",
-    "next_id": "27661591012577050",
+    "next_id": "102718341511914935F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -5196,14 +5784,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Saludos, amigo. ¿Qué puedo hacer por ti?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "102718341511914935F",
+    "prev_id": "102718341511914935",
+    "next_id": "27661591012577050",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "asciene rane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Saludos, amiga. ¿Qué puedo hacer por ti?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "27661591012577050",
-    "prev_id": "102718341511914935",
+    "prev_id": "102718341511914935F",
     "next_id": "18560219622285116229",
     "data": {
       "dialogue_type": "Greeting",
@@ -5456,6 +6092,53 @@
     "flags": "",
     "id": "13529158561765110907",
     "prev_id": "9903305412148016881",
+    "next_id": "13529158561765110907F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ilnori_faustus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No seas pesado. No tengo tiempo que perder en cháchara con gente de tu clase.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_JobHunt",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13529158561765110907F",
+    "prev_id": "13529158561765110907",
     "next_id": "12692233882245831534",
     "data": {
       "dialogue_type": "Greeting",
@@ -5483,6 +6166,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "goodbye"
@@ -5491,7 +6185,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12692233882245831534",
-    "prev_id": "13529158561765110907",
+    "prev_id": "13529158561765110907F",
     "next_id": "2456347492827431491",
     "data": {
       "dialogue_type": "Greeting",
@@ -6437,6 +7131,64 @@
     "flags": "",
     "id": "2646028729211589912",
     "prev_id": "1277445542840811834",
+    "next_id": "2646028729211589912F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "holmar",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "*Hipo*... ¿Qué fue eso? ¿Quién...? *hipo* ¿Quién anda ahí? *hipo* Dame otro trago, maldito bastar... *hipo*. Ey... Ey, esto ha de ser por ese condenado elfo *hipo* del bosque que acabo de echar de aquí, ¿verdad? *hipo* Jejeje *hipo* Estúpidos elfitos del bosque. Vuelves, *hipo* vuelves por otra ronda, ¿eh?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_HolyElf",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Less",
+        "id": "high_pockets",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2646028729211589912F",
+    "prev_id": "2646028729211589912",
     "next_id": "1429622655126785090",
     "data": {
       "dialogue_type": "Greeting",
@@ -6475,6 +7227,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -6483,7 +7246,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1429622655126785090",
-    "prev_id": "2646028729211589912",
+    "prev_id": "2646028729211589912F",
     "next_id": "47451147260824883",
     "data": {
       "dialogue_type": "Greeting",
@@ -11012,7 +11775,7 @@
     "flags": "",
     "id": "2440524691302411705",
     "prev_id": "14013195752834829293",
-    "next_id": "105087379250297681",
+    "next_id": "2440524691302411705F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -11039,6 +11802,64 @@
           "type": "Integer",
           "data": 35
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2440524691302411705F",
+    "prev_id": "2440524691302411705",
+    "next_id": "105087379250297681",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ahnia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Asquerosa, %PCRace! ¡Esa nota es de Ahnia!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_ScrollSales",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -11047,7 +11868,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "105087379250297681",
-    "prev_id": "2440524691302411705",
+    "prev_id": "2440524691302411705F",
     "next_id": "23509291942433711542",
     "data": {
       "dialogue_type": "Greeting",
@@ -11192,7 +12013,7 @@
     "flags": "",
     "id": "1455111586611428077",
     "prev_id": "16686290282034517056",
-    "next_id": "31749253212027211739",
+    "next_id": "1455111586611428077F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -11219,6 +12040,64 @@
           "type": "Integer",
           "data": 120
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1455111586611428077F",
+    "prev_id": "1455111586611428077",
+    "next_id": "31749253212027211739",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, %PCName. ¡Mi buen amiga!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_MatchMaker",
+        "value": {
+          "type": "Integer",
+          "data": 120
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -11227,7 +12106,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31749253212027211739",
-    "prev_id": "1455111586611428077",
+    "prev_id": "1455111586611428077F",
     "next_id": "30470164849174353",
     "data": {
       "dialogue_type": "Greeting",
@@ -12508,6 +13387,64 @@
     "flags": "",
     "id": "30739236861568771",
     "prev_id": "214552522318496910",
+    "next_id": "30739236861568771F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Golena Sadri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te conozco... ¡Eres uno de ELLOS! ¡No me engañas! ¡Nunca le pondrás las manos encima! ¡Está a salvo de gente como tú! ¡De todos los ladrones! Aquí no hay nada para ti; lárgate. ¡LÁRGATE!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_Thief",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "Elbert Nermarc",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MS_Thief 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30739236861568771F",
+    "prev_id": "30739236861568771",
     "next_id": "623939681339114545",
     "data": {
       "dialogue_type": "Greeting",
@@ -12546,6 +13483,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MS_Thief 10\r\nGoodbye"
@@ -12554,7 +13502,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "623939681339114545",
-    "prev_id": "30739236861568771",
+    "prev_id": "30739236861568771F",
     "next_id": "2003325200122538095",
     "data": {
       "dialogue_type": "Greeting",
@@ -14778,6 +15726,53 @@
     "flags": "",
     "id": "24842220411470110770",
     "prev_id": "29995202412433911250",
+    "next_id": "24842220411470110770F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Donus Serethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Asesino! ¡Toma esto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Ravani Llethan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24842220411470110770F",
+    "prev_id": "24842220411470110770",
     "next_id": "17873100002161121481",
     "data": {
       "dialogue_type": "Greeting",
@@ -14805,6 +15800,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
@@ -14813,7 +15819,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17873100002161121481",
-    "prev_id": "24842220411470110770",
+    "prev_id": "24842220411470110770F",
     "next_id": "2301911551723727400",
     "data": {
       "dialogue_type": "Greeting",
@@ -15006,6 +16012,53 @@
     "flags": "",
     "id": "15176234116536601",
     "prev_id": "8727270421565426951",
+    "next_id": "15176234116536601F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Anrel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Asesino! ¡Toma esto!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Ravani Llethan",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15176234116536601F",
+    "prev_id": "15176234116536601",
     "next_id": "7363080922429670",
     "data": {
       "dialogue_type": "Greeting",
@@ -15033,6 +16086,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nSetDisposition 0\r\nStartCombat Player\r\nGoodbye"
@@ -15041,7 +16105,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7363080922429670",
-    "prev_id": "15176234116536601",
+    "prev_id": "15176234116536601F",
     "next_id": "25821258491375217",
     "data": {
       "dialogue_type": "Greeting",
@@ -15771,6 +16835,42 @@
     "flags": "",
     "id": "10211196672491415240",
     "prev_id": "5151192022486220489",
+    "next_id": "10211196672491415240F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ancestor_ghost_Variner",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Viajero! ¡Escucha! ¡Tengo un mensaje que debo darte!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10211196672491415240F",
+    "prev_id": "10211196672491415240",
     "next_id": "3133810475316110755",
     "data": {
       "dialogue_type": "Greeting",
@@ -15787,14 +16887,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¡Viajero! ¡Escucha! ¡Tengo un mensaje que debo darte!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "3133810475316110755",
-    "prev_id": "10211196672491415240",
+    "prev_id": "10211196672491415240F",
     "next_id": "30716727199044607",
     "data": {
       "dialogue_type": "Greeting",
@@ -18202,6 +19314,42 @@
     "flags": "",
     "id": "13568231434823734",
     "prev_id": "8854321772821820559",
+    "next_id": "13568231434823734F",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lich_relvel",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Debilucho! ¿Te atreves a cruzar mi umbral? Entonces tú serás el primero en caer, antes de que el ejército de no-muertos arrase esta tierra como una plaga y la limpie de tu carne. ¡Muere, mortal!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "StartCombat Player\r\nSetFight 100\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13568231434823734F",
+    "prev_id": "13568231434823734",
     "next_id": "",
     "data": {
       "dialogue_type": "Greeting",
@@ -18218,7 +19366,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¡Debilucho! ¿Te atreves a cruzar mi umbral? Entonces tú serás el primero en caer, antes de que el ejército de no-muertos arrase esta tierra como una plaga y la limpie de tu carne. ¡Muere, mortal!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "StartCombat Player\r\nSetFight 100\r\nGoodbye"
   }
 ]

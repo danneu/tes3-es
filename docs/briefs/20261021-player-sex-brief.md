@@ -330,12 +330,23 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.draft.tsv`.
    Before the split, trim the draft: turn a marker into plain words where the
    line has no `link` row for its topic, and revert a swap that is not the
-   player ("mi buen amigo Caius"). `split` records the new hash of an
+   player ("mi buen amigo Caius"; the speaker's own "cansado"). The draft
+   swaps a noun but not its article ("como a un hermana"); fix the
+   article. `split` records the new hash of an
    accepted pair whose male line it moves after a new twin, and refuses a
    male line whose follower the file holds before it ("sits before it in
    the file"); hold such a line out. If esm-reverts still reports
    `.prev_id(order)` drift, undo that pair with `unsplit`, hold the line
-   out, and report the tool gap.
+   out, and report the tool gap. `split` also refuses a line that
+   `variety-keep.txt` or `spell-nofix.txt` names (TOOLING 412); hold it out
+   and ask the owner. A twin shares its male line's rows there, so only
+   the owner can approve such a split, one id at a time (DECISIONS 413).
+   Split an approved line in its own call, with its final twin text in a
+   one-row TSV and `--allow-protected <id>`, and `sync` it in the prep:
+   `batch-extract` skips a listed line, so no writer sees it. A draft
+   that leaves an article or adjective on `%PCRace` fails the
+   `player-sex` gate's `race` rule; give it a provisional reword
+   (398(1)) before the split, and the writer reviews it.
 4. Seed `layers/core/tables/phrase-forms.tsv` with a row for each
    `unmapped` form `python3 -m tools.links.phrase_forms check` lists: the
    forms the draft wrote. A dry-run refuses every twin item of a line

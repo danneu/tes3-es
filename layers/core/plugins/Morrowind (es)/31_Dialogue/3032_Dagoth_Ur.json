@@ -2248,7 +2248,7 @@
     "flags": "",
     "id": "14148643117627102",
     "prev_id": "2055925951363514623",
-    "next_id": "272538181106332984",
+    "next_id": "14148643117627102F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2264,14 +2264,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Dagoth Ur es el señor despertado de la Sexta Casa, venido para derrocar a los falsos dioses, echar a los extranjeros y restaurar la antigua gloria de Morrowind. Te pide que vengas a la Montaña Roja. Por la amistad y el honor que una vez compartisteis, te concedería consejo y poder, con solo que le jurases de nuevo esa amistad. El camino a la Montaña Roja es largo y está lleno de peligros, pero si eres digno, allí encontrarás sabiduría, un amigo fiel y todo el poder que necesites para encauzar el rumbo del mundo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_2_6thHouse\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14148643117627102F",
+    "prev_id": "14148643117627102",
+    "next_id": "272538181106332984",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dagoth gares",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dagoth Ur es el señor despertado de la Sexta Casa, venido para derrocar a los falsos dioses, echar a los extranjeros y restaurar la antigua gloria de Morrowind. Te pide que vengas a la Montaña Roja. Por la amistad y el honor que una vez compartisteis, te concedería consejo y poder, con solo que le jurases de nuevo esa amistad. El camino a la Montaña Roja es largo y está lleno de peligros, pero si eres digna, allí encontrarás sabiduría, un amigo fiel y todo el poder que necesites para encauzar el rumbo del mundo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"A2_2_6thHouse\" 40"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "272538181106332984",
-    "prev_id": "14148643117627102",
+    "prev_id": "14148643117627102F",
     "next_id": "870214545525920274",
     "data": {
       "dialogue_type": "Topic",
