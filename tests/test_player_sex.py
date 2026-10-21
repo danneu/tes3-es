@@ -300,6 +300,8 @@ class UnsplitTests(unittest.TestCase):
                                           [[PLUGIN, "10", "Greeting 2", "Hola, forastera."]]))
         with self.assertRaisesRegex(ValueError, "2 rows name it; name its topic"):
             player_sex.unsplit(self.table, self.index(), ["10"])
+        self.assertEqual([r.male_id for r in player_sex.select(self.table, "20@Greeting 1")],
+                         ["20"])  # an id in one topic has no dialogue column
         undone = self.undo("10F@greeting 2")
         self.assertEqual([(u.row.male_id, u.topic) for u in undone], [("10", "Greeting 2")])
         self.assertEqual([(r.male_id, r.dialogue) for r in self.table.rows],

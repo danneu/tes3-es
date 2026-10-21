@@ -492,8 +492,9 @@ def check(table: Table, index: Index) -> list[Problem]:
 
 def select(table: Table, spec: str) -> list[PairRow]:
     """The rows an id names: a male id or its twin's, optionally followed by
-    `@<topic>`, which keeps the rows whose dialogue column names that topic
-    (the column is filled exactly for an INFO id reused in two topics)."""
+    `@<topic>`, which drops the rows whose dialogue column names another
+    topic (the column is filled exactly for an INFO id reused in two
+    topics, so an id in one topic keeps its row)."""
     iid, _at, topic = spec.partition("@")
     want = iid.strip().lower()
     rows = [r for r in table.rows if r.male_id.lower() == want]
@@ -501,7 +502,7 @@ def select(table: Table, spec: str) -> list[PairRow]:
     if not rows and want.endswith(suffix):
         rows = [r for r in table.rows if r.male_id.lower() == want[:-len(suffix)]]
     if topic.strip():
-        rows = [r for r in rows if r.dialogue.lower() == topic.strip().lower()]
+        rows = [r for r in rows if r.dialogue.lower() in ("", topic.strip().lower())]
     return rows
 
 

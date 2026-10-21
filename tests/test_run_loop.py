@@ -245,10 +245,13 @@ class RunLoopTests(unittest.TestCase):
         self.write(self.chunks[0].replace('.json', '.verified.json'), [
             dict(type='DialogueInfo', id='7F', field='text', es_new='viejo',
                  note='unsplit: a rank name, DECISIONS 390(6)'),
-            dict(type='DialogueInfo', id='8F', field='text', es_new='nueva', note='')])
+            dict(type='DialogueInfo', id='8F', field='text', es_new='nueva',
+                 note='unsplit: not the player', meta=dict(topic='unirte a la Casa Hlaalu'))])
         _, out, _ = self.finish()
-        self.assertIn('2 chunks, 2 changed, 0 already matching, 1 unsplit |', out)
-        self.assertEqual((self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt').read_text(), '7F\n')
+        self.assertIn('2 chunks, 2 changed, 0 already matching, 2 unsplit |', out)
+        # A reused INFO id names its topic, or `player_sex unsplit` refuses it.
+        self.assertEqual((self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt').read_text(),
+                         '7F\n8F@unirte a la Casa Hlaalu\n')
 
     def test_spell_gets_meta_from_the_chunk(self) -> None:
         self.ready()

@@ -254,15 +254,21 @@ UNSPLIT = 'unsplit:'
 def unsplit_ids(root: Path, chunks: Sequence[Chunk]) -> list[str]:
     """The ids of the verified items whose note starts "unsplit:": female
     twins of the player-sex pass whose pair is to be undone
-    (`player_sex unsplit`), in run order."""
+    (`player_sex unsplit`), in run order. An item whose meta names its topic
+    (an INFO id reused in two topics) is listed as `<id>@<topic>`, so
+    `unsplit` undoes only that topic's pair."""
     ids: list[str] = []
     for c in chunks:
         path = root / c.verified
         if not path.is_file():
             continue
         items: list[JsonObject] = json.loads(path.read_text(encoding='utf-8'))
-        ids += [str(i.get('id')) for i in items
-                if str(i.get('note') or '').lstrip().lower().startswith(UNSPLIT)]
+        for i in items:
+            if not str(i.get('note') or '').lstrip().lower().startswith(UNSPLIT):
+                continue
+            meta = i.get('meta')
+            topic = str(meta.get('topic') or '') if isinstance(meta, dict) else ''
+            ids.append(str(i.get('id')) + (f'@{topic}' if topic else ''))
     return ids
 
 
