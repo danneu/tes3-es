@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""The lines a player-sex split pass works on: Spanish that genders the player.
+
+Usage:
+    python3 -m tools.checks.player_sex_scan [--layer <id>] [--out <tsv>]
+            [--topics <topic>[,<topic>...]] [--report <tsv>]
+
+DECISIONS 388 splits a Topic, Greeting, Persuasion or Voice line that
+genders the player into a male line and a female twin. This scan finds the
+lines still to split. It is the T58 heuristic
+(docs/evidence/243/20260923-t58-candidates.py, its method in
+docs/evidence/243/20260923-t58-gender-research.md section 3) ported to the
+layer layout; the hit rules are the same:
+  cop2    a second-person copula or perception verb, optional degree
+          words, then a word in -o/-os ("estás herido", "eres un
+          forastero", "procura ser curado");
+  usted   the same with "usted";
+  voc     a masculine vocative set off by punctuation (", amigo.",
+          "¡Bienvenido", "Sí, señor");
+  mismo   "tú mismo", "ti mismo", "tú solo";
+  pc1     the player's first person in a Choice label ("Sí, soy digno").
+A line is left out when it already tests PcSex (a split male line and its
+twin included), or when its English is the unfiltered half of a vanilla
+pair split by PcSex. The heuristic is about 99% precise and misses about a
+tenth of the lines (third-person mentions, verbless "¿Listo?"), so a writer
+changes every word that genders the player, flagged or not.
+
+The output is a TSV whose first three columns are what
+`python3 -m tools.checks.player_sex draft` reads:
+  plugin      the plugin directory
+  male_id     the line
+  dialogue    its topic, only for an INFO id reused in two topics
+  topic       the topic it sits in
+  kind        Topic, Greeting, Persuasion or Voice
+  filters     how many filter slots it uses; 6 leaves no room for PcSex
+  sound       "voiced" when it has a sound file
+  clip        "es" when that sound file has a Spanish clip
+              (the layer's voice provenance): its text waits for the clip
+  speaker_sex "pair" when the line is a half of a speaker-sex pair
+              (DECISIONS 274), which a split turns into a chain of four
+  lost_links  the topics the line links (links.tsv `link` rows) through a
+              gendered hit word: the feminine word loses them, so the twin
+              needs an explicit link `@form#` and a phrase-forms row
+  hits        the heuristic's hits, "; "-separated
+  choices     the Choice labels of the result script, " | "-separated
+  english     the aligned English
+  spanish     the current Spanish
+`--topics` keeps only the lines of those topics (case-insensitive).
+`--report` also writes the twins' ids (`<male_id>F`) as a batch-extract
+report (type, id, field, category, match, snippet), for after the split:
+one row per text hit, and one per script_text when a Choice label hits.
+
+Needs `just align` (the English dumps and the aligned table). Prints the
+counts by kind, voiced, clip, full filters, speaker-sex pairs and lost links.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from tools.layout import tree
+from tools.checks import player_sex
+from tools.tree import align
+from tools.voice.voice_stale import clip_key
+
+Record = dict[str, Any]
+
+SPLIT_KINDS: frozenset[str] = frozenset({"Topic", "Greeting", "Persuasion", "Voice"})
+MAX_FILTERS = 6
+
+# --- the T58 heuristic, unchanged -------------------------------------------
+
+W = r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ']"
+DEGREE = (r"(?:(?:muy|tan|bastante|más|menos|demasiado|algo|un\s+poco|realmente|"
+          r"verdaderamente|ya|aún|todavía|no|nada|lo\s+suficientemente|suficientemente|"
+          r"tan\s+solo|sumamente|bien|mal|casi|siempre|nunca|también|tampoco|"
+          r"completamente|totalmente|muy\s+bien)\s+){0,2}")
+COP2 = (r"eres|estás|estas|seas|estés|fuiste|fueras|fueses|eras|estabas|estuviste|"
+        r"serás|estarás|serías|estarías|has\s+sido|has\s+estado|hayas\s+sido|"
+        r"hayas\s+estado|habrás\s+sido|habías\s+sido|pareces|parecías|pareciste|"
+        r"te\s+ves|te\s+veías|te\s+verás|quedas|quedaste|te\s+quedes|te\s+quedas|"
+        r"te\s+quedaste|te\s+sientes|te\s+sentirás|te\s+has\s+vuelto|te\s+volviste|"
+        r"te\s+hiciste|te\s+has\s+hecho|resultas|resultaste|te\s+consideras|"
+        r"te\s+crees|luces|andas|vas|vienes|llegaste|regresaste|vuelves|volviste|"
+        r"sigues|seguirás|te\s+mantienes|te\s+encuentras|te\s+hallas|"
+        r"mantente|quédate|estate|sé|te\s+veo|te\s+vi|te\s+noto|te\s+encuentro|"
+        r"te\s+quiero|te\s+queremos|te\s+dejo|te\s+dejaré|te\s+considero|"
+        r"te\s+creía|te\s+creo|te\s+tenía\s+por|te\s+hacía|te\s+imaginaba|"
+        r"te\s+declaro|te\s+nombro|te\s+mantendré|te\s+tengo|"
+        r"(?:puedes|podrías|podrás|debes|deberías|procura|quieres|querrás|vas\s+a|"
+        r"tienes\s+que|tendrás\s+que|necesitas|intenta|trata\s+de|para|antes\s+de)\s+"
+        r"(?:ser|estar|quedar|parecer|sentirte|verte|mostrarte|quedarte|mantenerte)")
+STOP: frozenset[str] = frozenset({
+    'todo', 'todos', 'mucho', 'muchos', 'poco', 'pocos', 'algo', 'como', 'cuando',
+    'pero', 'luego', 'pronto', 'tanto', 'cuanto', 'demasiado', 'dentro', 'bajo',
+    'junto', 'lejos', 'caso', 'modo', 'tiempo', 'medio', 'cierto', 'claro',
+    'rato', 'seguido', 'otro', 'otros', 'nosotros', 'vosotros', 'ellos', 'esto',
+    'eso', 'aquello', 'mismo', 'solo', 'sólo', 'nuestro', 'nuestros', 'vuestro',
+    'suyo', 'tuyo', 'mío', 'tuyos', 'suyos', 'míos', 'nuevo', 'largo', 'fuego',
+    'cuidado', 'pago', 'trato', 'acuerdo', 'algún', 'dos', 'cinco', 'cuatro',
+    'ocho', 'año', 'años', 'momento', 'mundo', 'camino', 'trabajo', 'pueblo',
+    'rumbo', 'barco', 'suelo', 'paso', 'lado', 'bando', 'culto', 'templo',
+    'afuera', 'adentro', 'abajo', 'arriba', 'derecho', 'directo', 'primero',
+    'después', 'atrás', 'tampoco', 'también', 'apenas', 'mejor', 'menos',
+    'cómo', 'cuánto', 'cuántos', 'dónde', 'miembro', 'miembros', 'testigo',
+    'ustedes',
+})
+# Words the copula rule takes even though they are on STOP.
+KEEP_AFTER_COP: frozenset[str] = frozenset({'nuevo', 'solo', 'mismo', 'seguro', 'cuidado'})
+COP2_RE = re.compile(
+    rf"(?<!{W})(?P<verb>{COP2})\s+{DEGREE}(?P<art>un\s+|el\s+|uno\s+de\s+los\s+)?"
+    rf"(?P<w>{W}+?(?:o|os))(?!{W})", re.IGNORECASE)
+USTED_RE = re.compile(
+    rf"(?<!{W})(?:usted\s+(?:es|está|estaba|era|fue|ha\s+sido|parece|será|sea|esté)|"
+    rf"(?:es|está|estaba|era|fue|ha\s+sido|parece|será|sea|esté)\s+usted)\s+{DEGREE}"
+    rf"(?:un\s+|el\s+)?(?P<w>{W}+?(?:o|os))(?!{W})", re.IGNORECASE)
+VOC_WORDS = (r"amigo(?:\s+mío)?|mi\s+(?:buen\s+|querido\s+|joven\s+)?amigo|extranjero|forastero|"
+             r"muchacho|muchachito|chico|chiquillo|hijo(?:\s+mío)?|hermano|viajero|"
+             r"querido|mi\s+querido|señor|mi\s+señor|caballero|compañero|mozo|niño|"
+             r"jovencito|pequeño|buen\s+hombre|bienvenido|maldito|bastardo|"
+             r"estúpido|tonto|necio|desgraciado|mentiroso|asqueroso|sucio|loco|"
+             r"ladrón|asesino|traidor|villano|bribón|forajido|intruso|"
+             r"sirviente|esclavo|mortal\s+estúpido|infiel|impuro|hereje|"
+             rf"cabrón|canalla\s+maldito|perro|gusano|maldito\s+{W}+|"
+             r"querido\s+amigo|héroe|campeón|señoría|guapo|valiente")
+VOC_RE = re.compile(
+    rf"(?:^|[,;:¡¿.!?…—-]\s*|\bOh\s+|\bAh\s+|\bHola\s+|\bSaludos\s+|\bAdiós\s+)"
+    rf"(?P<w>{VOC_WORDS})(?=\s*(?:[,.!?…;:]|%PCName|%PCRace|$))",
+    re.IGNORECASE)
+BIENV_RE = re.compile(rf"(?<!{W})(?P<w>bienvenido)(?!{W})", re.IGNORECASE)
+MISMO_RE = re.compile(
+    rf"(?<!{W})(?P<w>(?:tú|ti|usted)\s+mismo|contigo\s+mismo|tú\s+solo(?=\s*[,.!?;]))(?!{W})",
+    re.IGNORECASE)
+PC1 = (r"soy|estoy|estaba|estuve|fui|he\s+sido|he\s+estado|seré|estaré|sería|"
+       r"me\s+siento|me\s+sentí|me\s+he\s+vuelto|me\s+quedo|me\s+quedé|quedé|"
+       r"me\s+encuentro|me\s+encontré|me\s+vi|me\s+veo|parezco|sigo|llegué|"
+       r"regresé|volví|me\s+consideran|me\s+consideraron|me\s+declaró|"
+       r"me\s+declararon|me\s+nombró|me\s+nombraron|me\s+han\s+nombrado|me\s+dejó|me\s+dejaron|"
+       r"me\s+quieren|me\s+creen|me\s+creían")
+PC1_RE = re.compile(
+    rf"(?<!{W})(?P<verb>{PC1})\s+{DEGREE}(?P<art>un\s+|el\s+|uno\s+de\s+los\s+)?"
+    rf"(?P<w>{W}+?(?:o|os))(?!{W})", re.IGNORECASE)
+GERUND = re.compile(r"(?:ando|iendo|endo|yendo)$", re.IGNORECASE)
+CHOICE_RE = re.compile(r'"([^"]*)"')
+SPACES = re.compile(r"\s+")
+
+
+def ok_word(word: str, art: str | None, after_cop: bool) -> bool:
+    w = word.lower()
+    if len(w) < 3 or GERUND.search(w):
+        return False
+    if art:  # "eres un X": the article alone genders the player
+        return w not in {'poco', 'rato', 'momento', 'tanto'}
+    if w in STOP and not (after_cop and w in KEEP_AFTER_COP):
+        return False
+    return True
+
+
+def hits_2p(text: str) -> list[str]:
+    """The hits of a line said to the player."""
+    out: list[str] = []
+    for m in COP2_RE.finditer(text):
+        verb = SPACES.sub(' ', m.group('verb').lower())
+        word = m.group('w').lower()
+        if verb == 'sé' and word in {'mucho', 'poco', 'todo', 'algo', 'nada'}:
+            continue
+        if word == 'solo' and not re.match(r'\s*[,.!?;]', text[m.end():]):
+            continue  # "vienes solo a charlar": only, not alone
+        if verb.startswith('para') and word in {
+                'honesto', 'sincero', 'franco', 'preciso', 'justo', 'exacto', 'buenos'}:
+            continue  # "para ser honesto": the speaker's aside
+        if ok_word(m.group('w'), m.group('art'), True):
+            out.append('cop2:' + SPACES.sub(' ', m.group(0)))
+    for m in USTED_RE.finditer(text):
+        if ok_word(m.group('w'), None, True):
+            out.append('usted:' + SPACES.sub(' ', m.group(0)))
+    for m in VOC_RE.finditer(text):
+        out.append('voc:' + m.group('w'))
+    for m in BIENV_RE.finditer(text):
+        if not any(h.startswith('voc:') and 'bienvenido' in h.lower() for h in out):
+            out.append('voc:' + m.group('w'))
+    for m in MISMO_RE.finditer(text):
+        out.append('mismo:' + m.group('w'))
+    return out
+
+
+def hits_1p(text: str) -> list[str]:
+    """The hits of a line the player says (a Choice label)."""
+    out: list[str] = []
+    for m in PC1_RE.finditer(text):
+        if ok_word(m.group('w'), m.group('art'), True):
+            out.append('pc1:' + SPACES.sub(' ', m.group(0)))
+    return out
+
+
+def choices(script: str) -> list[str]:
+    """The Choice labels of a result script."""
+    if not re.search(r'(?i)\bchoice\b', script):
+        return []
+    return CHOICE_RE.findall(script)
+
+
+# --- exclusions ----------------------------------------------------------------
+
+def tests_pc_sex(rec: Record) -> bool:
+    return any(f.get('function') == align.PC_SEX for f in rec.get('filters') or [])
+
+
+def conditions(rec: Record, drop_sex: bool) -> str:
+    """When an English line fires, with or without its PcSex filter."""
+    kept = [f for f in rec.get('filters') or []
+            if not (drop_sex and f.get('function') == align.PC_SEX)]
+    keyed = sorted(str((f.get('filter_type'), f.get('function'), f.get('comparison'),
+                        f.get('id'), json.dumps(f.get('value'), sort_keys=True)))
+                   for f in kept)
+    data = rec.get('data') or {}
+    return json.dumps([[rec.get(k, '') for k in align.SIG_FIELDS],
+                       data.get('speaker_rank'), data.get('player_rank'), keyed])
+
+
+@dataclass
+class English:
+    """The English DialogueInfos by id, and the halves of vanilla sex pairs."""
+    by_id: dict[str, list[tuple[str, Record]]]
+    paired: set[tuple[str, str]]
+
+    def is_paired(self, iid: str, aligned_en: str) -> bool:
+        """Whether the English of `iid` is a half of a vanilla PcSex pair."""
+        found = self.by_id.get(iid, [])
+        match = next(((t, r) for t, r in found
+                      if aligned_en and str(r.get('text') or '').strip() == aligned_en.strip()),
+                     found[-1] if found else None)
+        return match is not None and (match[0], iid) in self.paired
+
+
+def read_english(masters: list[Path]) -> English:
+    by_id: dict[str, list[tuple[str, Record]]] = defaultdict(list)
+    by_topic: dict[str, list[Record]] = defaultdict(list)
+    for path in masters:
+        topic = ''
+        for rec in align.read_json(str(path)):
+            if rec.get('type') == 'Dialogue':
+                topic = str(rec.get('id') or '').lower()
+            elif rec.get('type') == 'DialogueInfo':
+                by_id[str(rec.get('id'))].append((topic, rec))
+                by_topic[topic].append(rec)
+    paired: set[tuple[str, str]] = set()
+    for topic, recs in by_topic.items():
+        female = {conditions(r, True) for r in recs if tests_pc_sex(r)}
+        for r in recs:
+            if tests_pc_sex(r) or conditions(r, False) in female:
+                paired.add((topic, str(r.get('id'))))
+    return English(dict(by_id), paired)
+
+
+def read_aligned(path: Path) -> dict[tuple[str, str], str]:
+    """(lowercased id, lowercased Spanish topic) -> the English text."""
+    out: dict[tuple[str, str], str] = {}
+    csv.field_size_limit(sys.maxsize)
+    with path.open(encoding='utf-8', newline='') as stream:
+        for row in csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE):
+            if row['type'] == 'DialogueInfo' and row['field'] == 'text':
+                out[(row['id'].lower(), (row.get('topic') or '').lower())] = row['en']
+    return out
+
+
+def read_links(path: Path) -> dict[tuple[str, str], list[str]]:
+    """(lowercased id, lowercased dialogue or "") -> the `link` topics."""
+    out: dict[tuple[str, str], list[str]] = defaultdict(list)
+    with path.open(encoding='utf-8') as stream:
+        for raw in stream:
+            if raw.startswith('#') or not raw.strip():
+                continue
+            parts = raw.rstrip('\n').split('\t')
+            if len(parts) >= 4 and parts[0] == 'link':
+                out[(parts[1].lower(), parts[2].lower())].append(parts[3])
+    return out
+
+
+def read_clips(path: Path) -> set[str]:
+    """The lowercased clip keys that have a Spanish clip."""
+    if not path.is_file():
+        return set()
+    with path.open(encoding='utf-8') as stream:
+        data: dict[str, dict[str, object]] = json.load(stream)
+    return {key.lower() for key, entry in data.items() if 'text' in entry}
+
+
+GENDERED = re.compile(rf"(?<!{W})({W}+?(?:o|os))(?!{W})", re.IGNORECASE)
+
+
+def lost_links(links: list[str], hits: list[str], drafted: set[str]) -> list[str]:
+    """The `link` topics that hold a gendered word (-o, -os) of a hit or
+    one the layer's player-sex-words table drafts (`drafted`, lowercased).
+
+    The feminine of such a word ends in -a, so it no longer contains the
+    id; a masculine id that is a prefix of the feminine ("sanador",
+    "señor") keeps linking and is not counted. The table's words catch an
+    address the hits miss ("Bienvenido, amigo del clan"). An upper bound:
+    the word may also sit in a topic the line links about someone else.
+    """
+    words = {w.lower() for hit in hits for w in GENDERED.findall(hit.split(':', 1)[1])}
+    return [topic for topic in links
+            if (words | drafted) & {w.lower() for w in GENDERED.findall(topic)}]
+
+
+def drafted_words(layer: str) -> set[str]:
+    """The masculine words in -o/-os of the player-sex-words table."""
+    layout = tree()
+    paths = [layout.place(item.id, 'player-sex-words') for item in layout.ancestry(layer)
+             if layout.has(item.id, 'player-sex-words')]
+    return {w.lower() for swap in player_sex.read_words(paths)
+            for w in GENDERED.findall(swap.masculine)}
+
+
+def clean(text: str) -> str:
+    return re.sub(r'[\t\r\n]+', ' ', text or '')
+
+
+COLUMNS: tuple[str, ...] = (
+    'plugin', 'male_id', 'dialogue', 'topic', 'kind', 'filters', 'sound', 'clip',
+    'speaker_sex', 'lost_links', 'hits', 'choices', 'english', 'spanish')
+
+
+@dataclass
+class Candidate:
+    plugin: str
+    male_id: str
+    dialogue: str
+    topic: str
+    kind: str
+    filters: int
+    sound: str
+    clip: str
+    speaker_sex: str
+    lost_links: list[str]
+    hits: list[str]
+    choices: list[str]
+    choice_hits: list[str]
+    english: str
+    spanish: str
+
+    def row(self) -> list[str]:
+        return [self.plugin, self.male_id, self.dialogue, self.topic, self.kind,
+                str(self.filters), self.sound, self.clip, self.speaker_sex,
+                ', '.join(self.lost_links), '; '.join(self.hits + self.choice_hits),
+                ' | '.join(self.choices), clean(self.english), clean(self.spanish)]
+
+
+def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str]]:
+    layout = tree()
+    english = read_english([layout.english(m) for m in layout.layer(layer).masters])
+    aligned = read_aligned(layout.aligned(layer))
+    links = read_links(layout.place(layer, 'links'))
+    clips = read_clips(layout.place(layer, 'voice-provenance'))
+    drafted = drafted_words(layer)
+    out: list[Candidate] = []
+    skipped: Counter[str] = Counter()
+    for directory in layout.plugin_dirs(layer):
+        plugin = directory.name
+        lines: list[tuple[str, list[Record], int]] = []
+        seen: Counter[str] = Counter()
+        for path in sorted(directory.glob('*_Dialogue/*.json')):
+            records: list[Record] = align.read_json(str(path))
+            topic = ''
+            for pos, rec in enumerate(records):
+                if rec.get('type') == 'Dialogue':
+                    topic = str(rec.get('id') or '')
+                elif rec.get('type') == 'DialogueInfo' and not align.deleted(rec):
+                    lines.append((topic, records, pos))
+                    seen[str(rec.get('id') or '').lower()] += 1
+        for topic, records, pos in lines:
+            rec = records[pos]
+            kind = str((rec.get('data') or {}).get('dialogue_type') or '')
+            if kind not in SPLIT_KINDS or (topics and topic.lower() not in topics):
+                continue
+            text = str(rec.get('text') or '')
+            labels = choices(str(rec.get('script_text') or ''))
+            hits = hits_2p(text)
+            choice_hits = [h + ' [choice]' for h in hits_1p(' | '.join(labels))]
+            if not hits and not choice_hits:
+                continue
+            iid = str(rec.get('id') or '')
+            if tests_pc_sex(rec):
+                skipped['already tests PcSex'] += 1
+                continue
+            en = aligned.get((iid.lower(), topic.lower()), '')
+            if english.is_paired(iid, en):
+                skipped['English half of a vanilla PcSex pair'] += 1
+                continue
+            prev = records[pos - 1] if pos else None
+            nxt = records[pos + 1] if pos + 1 < len(records) else None
+            speaker_pair = (align.speaker_sex_copy_of(rec, prev) is not None
+                            or (nxt is not None and align.speaker_sex_copy_of(nxt, rec) is not None))
+            reused = seen[iid.lower()] > 1
+            line_links = links.get((iid.lower(), topic.lower() if reused else ''), [])
+            sound = str(rec.get('sound_path') or '')
+            out.append(Candidate(
+                plugin, iid, topic if reused else '', topic, kind,
+                len(rec.get('filters') or []), 'voiced' if sound else '',
+                'es' if sound and clip_key(sound).lower() in clips else '',
+                'pair' if speaker_pair else '',
+                lost_links(line_links, hits, drafted) if kind != 'Voice' else [],
+                hits, labels if choice_hits else [], choice_hits, en, text))
+    return out, skipped
+
+
+def report_rows(cands: list[Candidate]) -> list[list[str]]:
+    """The twins' batch-extract report: one row per hit, on the twin's id."""
+    rows: list[list[str]] = []
+    for c in cands:
+        twin = align.twin_id(c.male_id)
+        for hit in c.hits:
+            rows.append(['DialogueInfo', twin, 'text', 'player-sex', hit, clean(c.spanish)[:120]])
+        for hit in c.choice_hits:
+            rows.append(['DialogueInfo', twin, 'script_text', 'player-sex', hit,
+                         ' | '.join(c.choices)[:120]])
+    return rows
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    parser.add_argument('--out', type=Path, help='the TSV (default: the layer tmp folder, '
+                                                 'player-sex-candidates.tsv)')
+    parser.add_argument('--topics', default='', help='only these topics, comma-separated')
+    parser.add_argument('--report', type=Path, help="also write the twins' batch-extract report")
+    args = parser.parse_args(argv)
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    topics = {t.strip().lower() for t in args.topics.split(',') if t.strip()}
+    cands, skipped = scan(layer, topics)
+    out = args.out or layout.tmp(layer) / 'player-sex-candidates.tsv'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text('# ' + '\t'.join(COLUMNS) + '\n'
+                   + ''.join('\t'.join(c.row()) + '\n' for c in cands), encoding='utf-8')
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text('type\tid\tfield\tcategory\tmatch\tsnippet\n'
+                               + ''.join('\t'.join(r) + '\n' for r in report_rows(cands)),
+                               encoding='utf-8')
+    kinds = Counter(c.kind for c in cands)
+    print(f"player-sex-scan: {len(cands)} candidates in "
+          f"{len({(c.plugin, c.topic.lower()) for c in cands})} topics -> {out}")
+    print('  by kind: ' + ', '.join(f'{k} {n}' for k, n in kinds.most_common()))
+    print('  by plugin: ' + ', '.join(f'{k} {n}' for k, n in
+                                      Counter(c.plugin for c in cands).most_common()))
+    print(f"  voiced {sum(1 for c in cands if c.sound)}, Spanish clip "
+          f"{sum(1 for c in cands if c.clip)}, six filters "
+          f"{sum(1 for c in cands if c.filters >= MAX_FILTERS)}, speaker-sex pair "
+          f"{sum(1 for c in cands if c.speaker_sex)}, Choice label "
+          f"{sum(1 for c in cands if c.choice_hits)}")
+    lost = [c for c in cands if c.lost_links]
+    print(f"  lost links: {len(lost)} lines ("
+          + ', '.join(f'{k} {n}' for k, n in Counter(c.kind for c in lost).most_common())
+          + '); topics: '
+          + ', '.join(f'{t} {n}' for t, n in
+                      Counter(t for c in lost for t in c.lost_links).most_common()))
+    print('  left out: ' + (', '.join(f'{k} {n}' for k, n in skipped.items()) or 'none'))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

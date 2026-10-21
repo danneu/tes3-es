@@ -1,0 +1,295 @@
+# Player-sex split: rewrite brief
+
+Shared instructions for the agents that write and verify a batch of the
+player-sex split (DECISIONS 388, TOOLING 389). A Spanish line that
+addresses or describes the player has to pick a gender, and today every
+such line is masculine. The split gives the line a female twin: the male
+line M keeps its id and fires for a male player, and the twin `<M>F`
+follows it and fires for a female player. Your job is the twin's text.
+
+Read `GUIDELINES.md` first. This brief says what to change in this pass;
+the guidelines say what every line must respect.
+
+## The batch
+
+Each item is one field of a female twin: its `text`, or its `script_text`
+when a Choice label genders the player. The id ends in "F". Before the run
+the orchestrator made each twin from its male line and filled its text
+with a mechanical draft (`player-sex-words.tsv`). So `es` is that draft,
+not reviewed Spanish: it may miss words, and it may feminize a word that
+is not about the player.
+
+Beside the usual fields (`en`, `es`, `flags`, `protect`, `twins`, `meta`,
+`context`, `links`), every item carries `pair`:
+
+    "pair": {"half": "female", "other_id": "<M>", "other_es": "<M's text>"}
+
+`other_es` is the male line as it stands. It is your reference and it is
+read-only: the male line is never in a batch, and no item may change it.
+
+- `flags` are the scan's hits on the male line ("player-sex:voc:forastero",
+  "player-sex:cop2:estás herido"). They are hints. The scan misses about
+  one line in ten, so every word in the line that genders the player is in
+  scope, flagged or not.
+- `twins` lists the other lines with the very same English. The male half
+  appears there; it is not a twin to unify with. Other female twins with
+  the same English (their ids end in "F" or "f") should read the same as
+  yours unless the context differs.
+- `en` is the male line's English. The English is the same for both
+  halves.
+
+## Which lines the split is for
+
+A line qualifies when it addresses or describes the player, and Spanish
+has to mark the gender where English does not:
+
+- a vocative: "Bienvenido, forastero", "Sí, señor", "No tengo nada que
+  decirte, asesino";
+- a predicate about the player: "estás herido", "eres un forastero",
+  "pareces cansado", "procura ser curado", "tú mismo";
+- a third-person mention that means the player: "el forastero que ayudó a
+  los Urshilaku";
+- the player's own words in a Choice label: "Sí, soy digno".
+
+These stay masculine:
+
+- the speaker describing themself (a speaker-sex matter, DECISIONS 274,
+  not this pass);
+- anyone else: a third person who is not the player, a generic rule
+  ("Va contra nuestras costumbres que un forastero hable con un ashkhan"),
+  a plural group ("los forasteros");
+- words that address Nerevar as Nerevar: Dagoth Ur's "Luna-y-Estrella"
+  lines;
+- a speaker who mistakes the player for someone else (Tymvaul's mother
+  calling the player "hijo").
+
+If the whole line is one of these, the twin should not exist. Return
+`es_new` equal to `pair.other_es` exactly, with a note that starts
+"unsplit:" and says why. The orchestrator removes those pairs.
+
+## What to change in the twin
+
+Change every word that genders the player, and the whole chain that agrees
+with it:
+
+- articles and determiners: "un forastero" -> "una forastera", "el
+  elegido" -> "la elegida", "uno de los nuestros" -> "una de las
+  nuestras", "todo un héroe" -> "toda una heroína";
+- adjectives and participles: "estás herido" -> "estás herida", "eres
+  educado y cortés" -> "eres educada y cortés", "bienvenido" ->
+  "bienvenida";
+- "mismo", "solo" (as "alone", not "only"), "listo", "seguro" and the like
+  when they describe the player;
+- nouns with a feminine form: amigo/amiga, hermano/hermana,
+  hijo/hija, muchacho/muchacha, compañero/compañera, viajero/viajera,
+  extranjero/extranjera, forastero/forastera, héroe/heroína;
+- "sir" and "brother" to a woman are "señora" and "hermana" (DECISIONS
+  243(3), 388(6)), even when the English says "sir";
+- the prophecy titles, where the line calls the player by them: "la
+  Encarnada", "la Elegida" (DECISIONS 388(4)). A title that does not
+  change form takes the feminine article: "podrías ser la Nerevarine".
+
+## What not to touch
+
+- The male line. Not in this batch, not in a note's suggestion that you
+  then apply.
+- Anything in the twin that is not about the player's gender. The twin
+  must equal the male line apart from gender, or the halves drift. If
+  `other_es` has a defect of another kind (a calque, a typo, a wrong
+  meaning), leave it in the twin as well and describe it in `note`; a
+  later pass fixes both halves together.
+- The prophecy texts. A quoted verse of the Nerevarine prophecies or the
+  Seven Visions keeps its wording, even where the speaker applies it to
+  the player.
+- A faction rank name, which is a record name shared with `%PCRank`. It
+  keeps the rank record's form.
+- Placeholders (`%PCName`, `%PCRace`, `%PCRank` and the rest), markup,
+  cell names in `protect`, deliberate flavor.
+
+Voiced lines whose sound file has a Spanish clip never reach a batch: the
+clip says the male text, so their twins wait for a new clip (DECISIONS
+388(3)). A Voice twin in a batch plays the English audio and gets a
+feminine subtitle like any other line.
+
+## Natural wording
+
+Write the twin as a Mexican writer would address a woman, not as a word
+swap. The feminine is usually the masculine with each agreeing word
+changed. Where a swap reads badly, adjust the clause around it, inside
+these limits: keep the male line's meaning, register and sentence order,
+and change nothing a male player would read differently. "Bienvenida,
+forastera" is right; a rewording that avoids the gender ("Te damos la
+bienvenida") is not this pass: the point of the split is that a woman is
+addressed as a woman.
+
+## Topic links
+
+Each dialogue item carries `links`, the line's declared hyperlinks from
+`layers/core/links.tsv`:
+
+    "links": {"link": ["contrabando"], "accident": [["guar", "guarda"]],
+              "en": [["smuggling", "en-drop", "<note>"]]}
+
+A female twin shares its male line's rows (TOOLING 276, 389), so `links`
+is the male line's.
+
+- `link`: topics the line links on purpose. Every one must still link in
+  `es_new`. Any wording does: the engine links a topic id wherever a word
+  starts with it after a space, quote or bracket, case-insensitive, so
+  "sanadora" still links "sanador". Keep the id's letters and accents.
+- `accident`: topics the line links by accident, through the word given.
+  An accident may disappear freely; do not keep a word to keep it.
+- `en`: English links the Spanish deliberately does not carry, with the
+  reason. Read them; they need no action.
+- `protect` now lists only cell names (and names that are both). Keep them
+  verbatim.
+
+`just ctx DialogueInfo <id>` prints the same `links` and `protect` for one
+line, beside the speaker, filters and neighbours.
+
+A new link is never added silently. If `es_new` makes the engine link a
+topic that is not in `link`, through a word that is not in `accident`
+(for example a new "guarda" or "guardar" for the topic "guar", "lanzado"
+for "lanza", "maravilla" for "Mara"), either reword or declare it in the
+item:
+
+    "links_new": {"link": [["Contrabando", "the line is about smuggling"]],
+                  "accident": [["guar", "guardar"]]}
+
+`link` entries are a topic or [topic, note]; a new link the English line
+does not make needs the note. `accident` entries are [topic, word] or
+[topic, word, note], the word lowercased and run on to the end of the word
+it sits in. To remove a `link` on purpose (the line should not teach that
+topic), name it in `"unprotect": ["topic"]`, and say why in the note.
+
+Copy `links_new` and `unprotect` into the output item next to `es_new`;
+`batch.py apply` reads them there, refuses the whole batch when a `link`
+no longer links, when a new link is undeclared or when a declared row is
+not one the new text makes, and on success writes the rows into
+`links.tsv` itself. The dry-run prints each planned row change as
+"links.tsv: - <row>" or "+ <row>".
+
+### Explicit links `@word#` (this pass only)
+
+A feminine word often no longer contains the topic id the masculine one
+was: "forastera" does not start with "forastero", "amiga del clan" does
+not contain "amigo del clan". The twin then carries the word as an
+explicit link, `@forastera#`. The engine shows "forastera", and the
+layer's `phrase-forms.tsv` maps the shown form to the topic, so the word
+links and teaches "forastero" exactly as the male line does (DECISIONS
+388(2); `tools/tree/markers.py`).
+
+- Use a marker only where the feminine wording loses a topic in `link`:
+  the id no longer starts a word of `es_new`. "sanadora" keeps
+  "sanador", and "señora" keeps "señor": no marker.
+- Mark every occurrence that replaces a word the male line links, so the
+  twin paints the same words as the male line. A masculine word you keep
+  (a generic "un forastero") still links by itself and takes no marker.
+- The marker spans the whole shown form, letter for letter and case
+  included: `@forastera#`, `@Forastera#` at a sentence start, `@amiga
+  del clan#`, `@eres la Elegida#` (the topic "eres el elegido"), `@ser
+  curada#` (the topic "ser curado"). Punctuation stays outside it.
+- Only in a female twin, and only in a Topic, Greeting or Persuasion line.
+  Never in a Voice line (`meta.dialogue_type` Voice): its subtitle would
+  show the marks. Write the plain feminine word there. Never in a Choice
+  label or any other script literal.
+- An accident lost to the feminine needs nothing: no marker.
+- Every shown form needs a row in `layers/core/tables/phrase-forms.tsv`
+  (phrase, topic, note), or the dry-run fails with "unreachable ... an
+  explicit link names it only through phrase-forms.tsv". The orchestrator
+  adds the rows for every form the draft wrote before the run. If you need
+  a form that has no row (a new capital, a phrase the draft did not make),
+  append exactly one row for it with a single shell append (`printf
+  '%s\t%s\t%s\n' '<form>' '<topic id>' '<why>' >> layers/core/tables/phrase-forms.tsv`),
+  never edit or remove another row, and say so in `note` ("phrase-form:
+  Forastera -> forastero"). The topic is the Spanish topic id as `links`
+  writes it. Unused rows are removed after the run.
+
+## Choice labels
+
+An item whose field is `script_text` carries the whole result script.
+Only the quoted Choice, MessageBox and Say strings are shown, and only
+those change; every other character must stay byte-identical, since the
+engine compiles it. A label in the player's first person follows the same
+rules: "Sí, soy digno." -> "Sí, soy digna.". The labels' follow-up lines
+are selected by the Choice number and are shared by both halves; a
+follow-up that genders the player is a candidate of its own.
+
+## Output
+
+Write `<chunk>.out.json`, a JSON list of `{"type", "id", "field",
+"es_new", "note"}`, one entry per input item and in the same order, with
+python3 (`json.dump(..., ensure_ascii=False)`), never a heredoc. `es_new`
+is the full field text of the twin, markers included. Add `links_new` or
+`unprotect` only as the Topic links section says. `note` is empty unless
+something deliberately stays masculine ("keeps "un forastero": a generic
+rule"), a word sense was hard, the male line has a defect you left in
+both halves, you appended a phrase-forms row, or the line should not be
+split ("unsplit: ...").
+
+Run `just batch-apply-dry core <chunk>.out.json` and make it pass.
+
+## Verifying
+
+The verifier checks each twin against `pair.other_es`, word by word:
+
+1. Every difference is forced by gender. Any other change (a better word,
+   a fixed typo, a reordering) is a defect: revert it and move it to the
+   note.
+2. Every masculine form that refers to the player is feminine, and so is
+   its whole agreement chain: article, determiner, adjective, participle,
+   "mismo", "solo" as "alone", "uno de los" -> "una de las". Read the
+   English to settle who a word refers to; read the neighbours and the
+   journals in `context` when a line's addressee is unclear.
+3. Nothing that is not the player turned feminine: a generic rule, a
+   plural group, the speaker, a third person, a quoted prophecy verse.
+4. "sir"/"brother" -> "señora"/"hermana", and the prophecy titles take
+   their feminine forms.
+5. Each marker: it replaces a word that loses a `link` topic; it spans
+   the shown form exactly; its form has a phrase-forms row whose topic is
+   that `link` topic; it is not in a Voice line or a script. A `link`
+   topic with no marker still links in plain text.
+6. Twins with the same English agree, and the Spanish reads naturally to a
+   Mexican reader.
+
+A dispute is a real judgment call: whether a line addresses the player at
+all, a title the rules above do not settle, or a word whose feminine
+changes its meaning ("orco"/"orca" for a female orc).
+
+## Running the pass (orchestrator)
+
+`just run prepare` builds its chunks from the prose plan, so this pass
+prepares a run by hand. A run is one or more topics; split topic by topic.
+
+1. `just align`, then the candidates of the run's topics:
+   `python3 -m tools.checks.player_sex_scan --topics "<topic>,<topic>" --out tmp/core/ps/<run>.tsv --report tmp/core/ps/<run>.report.tsv`.
+   The script's docstring (`tools/checks/player_sex_scan.py`) defines
+   every column. Running it without `--topics` lists every line still to
+   split, with the counts.
+2. Screen the list, and delete from both files the rows that stay out of
+   this run: `clip` "es" (the text waits for the clip), `filters` 6 (no
+   slot for PcSex), `speaker_sex` "pair" (a four-way chain, held for a
+   ruling), and plain false hits.
+3. Make the twins with the draft:
+   `python3 -m tools.checks.player_sex draft tmp/core/ps/<run>.tsv tmp/core/ps/<run>.draft.tsv`,
+   then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.draft.tsv`.
+4. `python3 -m tools.links.phrase_forms check` lists each `unmapped` form
+   the draft wrote. Add a row for each to `layers/core/tables/phrase-forms.tsv`.
+5. `just align` again (the twins take their male lines' English), then
+   `just batch-extract tmp/core/ps/<run>.report.tsv tmp/batches/ps-<run>.json --layer core --chunk 40`.
+6. Write `tmp/runs/ps-<run>.args.json` by hand: `chunks` (the chunk
+   paths), `brief` (this file), `what` ("female twins of dialogue lines"),
+   `writer` "opus" (a judgment pass, DECISIONS 51), `layer` "core", and a
+   `run` block with `name` and `units` (the topics). Launch
+   translate-batches with it.
+7. `just run finish tmp/runs/ps-<run>.args.json`, without `--apply`: it
+   collects the disputes and dry-runs each verified file. Decide the
+   disputes and patch the verified files.
+8. Apply each verified file with `just batch-apply <verified> --layer core`,
+   then accept the pairs with `python3 -m tools.checks.player_sex sync`.
+   Do not use `finish --apply`: its check set runs before the sync, so the
+   `player-sex` gate reports every edited twin as changed.
+9. Remove the pairs the writers marked "unsplit:" (the twin, the male
+   line's PcSex slot, the prev/next chain and the table row), and the
+   phrase-forms rows `phrase_forms check` reports stale. Then
+   `just check core`, a STATUS run row, and one commit.
