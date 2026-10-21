@@ -3432,3 +3432,34 @@ Consequences: the scan's count rose with the new rules, and its ratchet
 row with it; the Champion of Clutter lines and the "solo" lines join the
 next split run. A twin with "una %PCRace" or "%PCRace lista" fails the
 gate.
+
+## 404. A batch script item is not link-checked and carries its English script (2026-10-21)
+
+Context: in the run ps-p3 (STATUS A348) the writers of feminine Choice
+labels had to `unprotect` a topic the label lost ("amigo" -> "amiga"),
+because `tools/edit/batch.py#check_item` ran its whole-word topic check on
+a DialogueInfo's result script as on a journal entry body. OpenMW never
+hyperlinks a Choice: commit f4bec414, apps/openmw/mwgui/dialogue.cpp,
+`DialogueWindow::updateHistory` runs the keyword search over the history
+texts only, and writes each Choice with its own hot style, one link that
+selects the answer. A MessageBox is a message box. The verifiers of those
+items also got an empty "en", since the aligned table holds no scripts,
+and a `pair.other_es` that held the male line's text, not its script.
+
+Decision: `check_item` skips the topic check for a script field
+(`batch.py#is_script`), and `extract` gives a script item an empty
+`protect`. `tools/edit/ctx.py#Src.pair_of` takes the item's field and
+returns the other half's result script for a script item. For a
+DialogueInfo script item with no English, `extract` reads the English
+result script from the English master dumps (`batch.py#english_scripts`,
+`--english`, default the layer's masters), by the male line's id for a
+twin; an id Bethesda reused with two different scripts gets none. The dumps
+are read only when a batch holds such an item.
+
+Rejected: (1) Adding scripts to the aligned table: every reader of that
+table would grow for a field only this pass needs. (2) Keeping the check
+and listing Choice topics in `unprotect` at extract: it still tells the
+writer a label links, which it does not.
+
+Consequences: a writer feminizes a Choice label without `unprotect`, and
+the verifier sees the English labels and the male labels to compare.
