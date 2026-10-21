@@ -240,7 +240,7 @@ only". `just digest` fails when an entry has no cite here.
 - `coverage` reads a missing record as untranslated; it gates every live field of either language, and every English Script that shows the player text needs a Spanish override or a `coverage-keep.tsv` row saying why it is dead. (T177, D178, D202, T382)
 - `esm-reverts` checks every non-text value against the masters (drift and stale 0, rows in `esm-drift-keep.tsv`); `cell-stubs` requires 0 missing and 0 orphan deleted RefNums. (T212, T354, T355)
 - `cell_refs.py` checks that every cell argument names a live cell, reading a bare multi-word argument by its first word only where the engine compiles it, and checks the English records left running; `rename_cell.py --repair` fixes dead names. `cell_parity.py` compares each Spanish cell value with its English per role, every live copy of a key, keyed through `topics.tsv`. (T223, T226, T240, T241, T245, T251, T252, T254, T257, T259, T271)
-- `twin_drift.py` counts drift by speaker and speakerless by topic (Voice-only groups reported, not ratcheted), at 0; exempt groups go in `twins-keep.tsv` with a variant count; sex-split halves may differ only per `twins-sex-words.tsv`; the %Faction article is agreement only across factions. (T229, T234, T260, T261, T272, T281)
+- `twin_drift.py` counts drift by speaker and speakerless by topic (Voice-only groups reported, not ratcheted), at 0; exempt groups go in `twins-keep.tsv` with a variant count; sex-split halves may differ only per `twins-sex-words.tsv`; the %Faction article is agreement only across factions. MessageBox, Choice and Say literals group by their English alone, ratcheted at 0, with `literal any` keep rows. (T229, T234, T260, T261, T272, T281, T383)
 
 ## Release
 

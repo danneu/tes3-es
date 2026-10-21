@@ -2843,3 +2843,28 @@ Consequences: pairing is by record, not by literal, so an override that
 still carries English literals passes; `spell` and `typography` judge the
 wording. The literal reader moved out of `spell.py` into
 `tools/tree/literals.py` so align can use it without an import cycle.
+
+## 383. `twins` groups script literals by their English (2026-10-21)
+
+Context: the release scans of 2026-10-20 (`tmp/scans/faithfulness.md`)
+found identical English Choice and MessageBox strings rendered several
+ways: "raise the gold" five ways, "dispuesto" against "ansioso" for
+"willing", Wraithguard shortened to "Guardamano". `twin_drift.py` compared
+dialogue text only (TOOLING 229).
+
+Decision: `twins` also groups every MessageBox, Choice and Say literal, in
+Scripts and in result scripts, by its English string alone, whoever says
+it. Each Spanish literal is paired by position, and only when both records
+show the same number of literals. The group count is ratcheted at 0
+(`ratchet.tsv`, `twins literals`). Only gender agreement is excused on its
+own; a group that must differ takes a `literal any <en> <variants> <note>`
+row in `twins-keep.tsv`.
+
+Rejected: (1) Grouping per speaker or topic: 110 groups, and it split
+infos reused across topics. (2) Exempting barks.
+
+Consequences: the two "Nevermind" rows let records use either wording of
+DECISIONS 339. Records whose Spanish id has no English record (about 300,
+regenerated or Spanish-only info ids) or whose literal count differs go
+unchecked; pairing them would need align to export the English id it
+matched.
