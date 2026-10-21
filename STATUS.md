@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A296 | Editor's review of the sweep: "lord-mago" is lower case again (15667164162493410640, 1066620337269786260) and the `lord` rule flags a "Lord-" compound mid-sentence, undoing A295's revert. DECISIONS 46 already lowers a rank word after a hyphen, and DIGEST "Names" cites "Lord-mago" as the error a hyphen used to cause; the line now says so. Both A295 owner calls close without the owner: the "%faction" Service Refusal lines stay (DECISIONS 347(3); the filter guarantees the faction and its keep rows stand). | 2 | 2 | 0 | 0 | this commit |
 | A295 | Two corrections to this sweep. "Lord-mago" goes back to its capital in 15667164162493410640 and 1066620337269786260 and the `lord` rule no longer judges a compound: A290 lowered it after DECISIONS 298(4) ("lord-hechicero"), but DIGEST "Names" gives "Lord-mago" as the form, so the case is an owner call below. A293 said `l10n` needs the references "like `glyphs`"; `glyphs` reads only the shipped font. | 2 | 2 | 0 | 0 | this commit |
 | A294 | Release sweep, small fixes: the Nordic Trollbone set says "Coraza nórdica / Casco nórdico / Escudo nórdico de hueso de troll" (31-32 characters), the "troll" the rest of the tree writes ("Sangre de troll", "Medio-Troll"); no term row names the set. The cell "Ald-ruhn, Dravasa Andrethi's House" needs nothing: its file is the DELETED stub of the English cell (DECISIONS 162), and the live clone is already "Ald-ruhn, Casa de Dravasa Andrethi", the door's destination. | 3 | 3 | 0 | 0 | this commit |
 | A293 | The l10n hook gap (TOOLING 146, 369): `tools/layout.py#UNCHECKED` no longer holds the l10n files, so a commit staging only l10n runs the full set, `typography` and `glyphs` included, and `Tree.inputs` hashes the YAML, so such an edit stales a receipt; `just l10n` (key parity, order, YAML, ICU placeholders) joins `tools/checks/runner.py#commands_for` as the check `l10n`, gating errors and recording warnings (12 today). It needs the pinned references (`just fetch-references`; corrected in A295). Needs a TOOLING line. | 0 | 0 | 0 | 0 | this commit |
@@ -185,21 +186,6 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **"Lord-mago" or "lord-mago"** (DECISIONS 46, 298(4); owner, A295).
-  DIGEST "Names" (from 46) writes "Lord-mago"; 298(4) lowers
-  "lord-hechicero" mid-sentence. The tree has "Lord-mago" twice
-  (15667164162493410640, 1066620337269786260), "el lord-mago" once
-  (98124658712627730) and "lord-hechicero" in 11 records. Recommended:
-  lower case, as 298(4) and "Lord" being a common noun inside a rank;
-  then the `lord` rule of `typography` can flag "Lord-" mid-sentence.
-  Rejected: "Lord-hechicero", which reverses 298(4).
-- **"%faction" in Service Refusal** (DECISIONS 86, 347(3); owner,
-  A292). Ten faction-filtered lines render "Faction members only,
-  %PCRace." as "Solo para miembros del/de la %faction, %PCRace.", a
-  placeholder the English lacks; they pass `typography` by keep rows.
-  Recommended: keep them, since the filter guarantees the faction and the
-  article agrees; rejected: "Solo para miembros de la facción, %PCRace."
-  If the owner rejects them, the rows go stale once the lines change.
 - **In-game look at 0.0.4** (DECISIONS 377; owner, deferred 2026-10-20).
   The owner checks the longest names (38 characters) where OpenMW clips
   with no ellipsis: the repair and recharge dialogs, the quick-key magic

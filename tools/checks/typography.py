@@ -45,13 +45,11 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              because "lucero del alba" is also the weapon "morningstar".
   lord       a "Lord" or "Lady" the logs lower: after an article ("el Lord
              Brinne", DIGEST "Names": titles take no article), before a
-             bare Great House name (the house rank "un lord Redoran"),
-             where no sentence starts (DECISIONS 46, 319, 343). Two bynames
-             of the proper-noun table, "el Lord Loco" and "el Lord y el
-             Mago", pass (LORD_BYNAMES copies them); a possessive keeps the
-             title ("mi Lord Dagoth"). A compound ("Lord-mago",
-             "lord-hechicero") is not judged: DIGEST "Names" and DECISIONS
-             298(4) disagree on its case.
+             bare Great House name (the house rank "un lord Redoran"), or
+             in a compound ("lord-mago", DECISIONS 298(4)) where no sentence
+             starts (DECISIONS 46, 319, 343). The bynames of the
+             proper-noun table ("el Lord Loco", "el Lord y el Mago") pass;
+             a possessive keeps the title ("mi Lord Dagoth").
   placeholders  the placeholder tokens ("%PCName", "%s", "%.0f") differ
              from the English of the field in kind or count, case aside
              (DECISIONS 86: a dropped placeholder is restored, never
@@ -223,8 +221,9 @@ ENGLISH_MONTH = re.compile(r"\b(?:Morning Star|Sun's Dawn|First Seed|Rain's Hand
                            r"Sun's Dusk|Evening Star)\b")
 # Bynames of the proper-noun table that put an article before "Lord".
 LORD_BYNAMES = re.compile(r'\b(?:[Ee]l|al|del) Lord(?: Loco\b|,? y el Mago\b)')
-LORD = re.compile(r'\b(?:el|la|los|las|al|del|un|una)\s+(?:nuev[oa]\s+)?(?:Lord|Lady)\b(?!-)'
-                  r'|\b(?:Lord|Lady)\s+(?:Hlaalu|Redoran|Telvanni|Indoril|Dres)\b(?!\s+[A-ZÁÉÍÓÚ])')
+LORD = re.compile(r'\b(?:el|la|los|las|al|del|un|una)\s+(?:nuev[oa]\s+)?(?:Lord|Lady)\b'
+                  r'|\b(?:Lord|Lady)\s+(?:Hlaalu|Redoran|Telvanni|Indoril|Dres)\b(?!\s+[A-ZÁÉÍÓÚ])'
+                  r'|\b(?:Lord|Lady)-[a-záéíóúñ]')
 
 
 # The engine's tokens, shared with the batch apply (tools/edit/batch.py): a
