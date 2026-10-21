@@ -508,6 +508,75 @@
     "flags": "",
     "id": "44223006522931235",
     "prev_id": "1457411711895630236",
+    "next_id": "44223006522931235F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. Quizás aún no estás preparado. Pero te tengo que dar la misión de todas formas. Solo tienes que tener cuidado. Antes de partir, asegúrate de conseguir pociones sanadoras, equipo nuevo, algo de entrenamiento, lo que creas que más necesites. ¡Recuerda! Si te metes en líos, retrocede, descansa y vuelve con fuerzas. No corras riesgos. Creo que será una misión difícil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "44223006522931235F",
+    "prev_id": "44223006522931235",
     "next_id": "148482385536758819",
     "data": {
       "dialogue_type": "Topic",
@@ -557,6 +626,17 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Continúa.\" 3"
@@ -565,7 +645,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "148482385536758819",
-    "prev_id": "44223006522931235",
+    "prev_id": "44223006522931235F",
+    "next_id": "148482385536758819F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. Quizás aún no estás preparado. ¿Por qué no sales a hacer uno que otro trabajo por cuenta propia? Y gasta todo lo que ganes en entrenamiento y equipamiento. Vuelve cuando estés preparado y te asignaré tu siguiente misión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_2_6thHouse\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "148482385536758819F",
+    "prev_id": "148482385536758819",
     "next_id": "16743230223029527310",
     "data": {
       "dialogue_type": "Topic",
@@ -615,6 +764,17 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"A2_2_6thHouse\" 2"
@@ -623,7 +783,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16743230223029527310",
-    "prev_id": "148482385536758819",
+    "prev_id": "148482385536758819F",
     "next_id": "20963322832865117216",
     "data": {
       "dialogue_type": "Topic",
@@ -671,6 +831,53 @@
     "flags": "",
     "id": "20963322832865117216",
     "prev_id": "16743230223029527310",
+    "next_id": "20963322832865117216F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me alegro de verte de vuelta. Confío en que hayas trabajado en tus habilidades y tu equipamiento. Como dije antes, tengo una asignación muy complicada para ti. ¿Crees que estás preparado?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "A2_2_6thHouse",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Estoy preparado.\" 4 \"Estoy dispuesto, pero cauteloso.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20963322832865117216F",
+    "prev_id": "20963322832865117216",
     "next_id": "324762905050632661",
     "data": {
       "dialogue_type": "Topic",
@@ -698,6 +905,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Estoy preparado.\" 4 \"Estoy dispuesto, pero cauteloso.\" 5"
@@ -706,7 +924,76 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "324762905050632661",
-    "prev_id": "20963322832865117216",
+    "prev_id": "20963322832865117216F",
+    "next_id": "324762905050632661F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Yo también soy cauteloso. Por eso te recomiendo que te tomes tu tiempo para mejorar tus habilidades. Haz unos cuantos trabajos para los gremios, vende algo del botín y mejora tu equipamiento. Aquí tienes 400 draques que te pueden ser de utilidad. Y cuando estés preparado, vuelve a verme y te asignaré tu siguiente misión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"A2_2_6thHouse\" 1\r\nPlayer->AddItem Gold_001 400"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "324762905050632661F",
+    "prev_id": "324762905050632661",
     "next_id": "2259272482394510942",
     "data": {
       "dialogue_type": "Topic",
@@ -756,6 +1043,17 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"A2_2_6thHouse\" 1\r\nPlayer->AddItem Gold_001 400"
@@ -764,7 +1062,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2259272482394510942",
-    "prev_id": "324762905050632661",
+    "prev_id": "324762905050632661F",
     "next_id": "5309111512283917301",
     "data": {
       "dialogue_type": "Topic",
@@ -823,6 +1121,64 @@
     "flags": "",
     "id": "5309111512283917301",
     "prev_id": "2259272482394510942",
+    "next_id": "5309111512283917301F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmm. No te confíes. Aunque resulta que estoy de acuerdo: estás preparado. Pero por si acaso, voy a darte 400 draques. Antes de partir, asegúrate de conseguir pociones sanadoras, equipo nuevo, algo de entrenamiento, lo que creas que más necesites. Y recuerda: si te metes en problemas, retrocede, descansa y vuelve con fuerzas. No seas arrogante. Creo que será una misión difícil.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5309111512283917301F",
+    "prev_id": "5309111512283917301",
     "next_id": "4770290302917730510",
     "data": {
       "dialogue_type": "Topic",
@@ -861,6 +1217,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Continúa.\" 3"
@@ -869,7 +1236,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4770290302917730510",
-    "prev_id": "5309111512283917301",
+    "prev_id": "5309111512283917301F",
+    "next_id": "4770290302917730510F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has hablado con Sul-Matuul y Nibani Maesa, y, por lo que dicen, parece que de verdad podrías ser el Nerevarine. Es increíble. Aunque tendré que acostumbrarme a la idea. Voy a intentar hacerle llegar noticias a Mehra Milo. Quizás ella pueda averiguar si los Sacerdotes Disidentes tienen alguna de las profecías perdidas. Pero mientras tanto, tengo una asignación muy difícil para ti. ¿Crees que estás preparado?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_1_MeetSulMatuul",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \" Estoy preparado para cualquier cosa.\" 1 \" Estoy dispuesto, pero cauteloso.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4770290302917730510F",
+    "prev_id": "4770290302917730510",
     "next_id": "91563777669810271",
     "data": {
       "dialogue_type": "Topic",
@@ -897,6 +1311,17 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \" Estoy preparado para cualquier cosa.\" 1 \" Estoy dispuesto, pero cauteloso.\" 2"
@@ -905,7 +1330,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "91563777669810271",
-    "prev_id": "4770290302917730510",
+    "prev_id": "4770290302917730510F",
     "next_id": "23637233682388825458",
     "data": {
       "dialogue_type": "Topic",
@@ -2197,6 +2622,75 @@
     "flags": "",
     "id": "297749082693230546",
     "prev_id": "1769827919139593749",
+    "next_id": "297749082693230546F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Y estas son las notas de Sharn sobre el culto Nerevarine? Excelente. Te asciendo a aprendiz de los Espadas, %PCName. Me gustaría tener algo de tiempo para pensar cómo se adapta esto a los planes del emperador para ti. Así que si tienes ganas de emprender alguna pequeña aventura por cuenta propia, adelante. Pero cuando estés preparado, tendré nuevas órdenes para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_a1_4_sharnsnotes",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_4_MuzgobInformant",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->RemoveItem, \"bk_A1_4_SharnsNotes\", 1\r\nModDisposition, 10\r\nJournal, \"A1_4_MuzgobInformant\", 30\r\nPCRaiseRank"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "297749082693230546F",
+    "prev_id": "297749082693230546",
     "next_id": "1786930145923411366",
     "data": {
       "dialogue_type": "Topic",
@@ -2246,6 +2740,17 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->RemoveItem, \"bk_A1_4_SharnsNotes\", 1\r\nModDisposition, 10\r\nJournal, \"A1_4_MuzgobInformant\", 30\r\nPCRaiseRank"
@@ -2254,7 +2759,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1786930145923411366",
-    "prev_id": "297749082693230546",
+    "prev_id": "297749082693230546F",
     "next_id": "23588256493054024115",
     "data": {
       "dialogue_type": "Topic",
@@ -2504,6 +3009,64 @@
     "flags": "",
     "id": "1211138301695024876",
     "prev_id": "1490057142559718427",
+    "next_id": "1211138301695024876F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás preparado para que te dé tus órdenes? Bien. Quiero que hables con Hasphat Antabolis en el Gremio de Luchadores de Balmora... ¡¿QUÉ?! ¿MATASTE a Hasphat Antabolis? ¡LARGO DE AQUÍ! ¡Y no vuelvas! ¡No me IMPORTA lo que quiera el emperador! ¡No me IMPORTAN tus excusas! ¡FUERA DE AQUÍ! \r\n\r\n[Este camino hacia tu destino está bloqueado.]",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 18
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "hasphat antabolis",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetDisposition 0\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1211138301695024876F",
+    "prev_id": "1211138301695024876",
     "next_id": "14520215453172227671",
     "data": {
       "dialogue_type": "Topic",
@@ -2542,6 +3105,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetDisposition 0\r\nGoodbye"
@@ -2550,8 +3124,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14520215453172227671",
-    "prev_id": "1211138301695024876",
-    "next_id": "16539151961972116834",
+    "prev_id": "1211138301695024876F",
+    "next_id": "14520215453172227671F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -2589,6 +3163,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_2_AntabolisInformant\", 1\r\nStartScript Sleepers"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14520215453172227671F",
+    "prev_id": "14520215453172227671",
+    "next_id": "16539151961972116834",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por cierto... Hasphat es un estudioso de la historia de Morrowind. Aprovecha la oportunidad de instruirte un poco. Y tengo unos cuantos libros de historia aquí dentro. Sírvete tú misma. Te dejo leerlos. No tiene sentido ser parte de la historia si eres demasiado ignorante para entenderla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 18
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal, \"A1_2_AntabolisInformant\", 1\r\nStartScript Sleepers"
@@ -2597,7 +3240,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16539151961972116834",
-    "prev_id": "14520215453172227671",
+    "prev_id": "14520215453172227671F",
+    "next_id": "16539151961972116834F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás preparado para las órdenes? Bien. Ve a hablar con Hasphat Antabolis en el Gremio de Luchadores de Balmora. Pregúntale qué sabe del culto secreto Nerevarine y el de la Sexta Casa. Tendrás que hacerle primero un favor. Probablemente un favor desagradable. Pero hazlo. Entonces consigue la información de Antabolis y vuelve a informarme.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 18
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16539151961972116834F",
+    "prev_id": "16539151961972116834",
     "next_id": "2064717508185713751",
     "data": {
       "dialogue_type": "Topic",
@@ -2625,6 +3315,17 @@
           "type": "Integer",
           "data": 18
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Continúa.\" 1"
@@ -2633,7 +3334,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2064717508185713751",
-    "prev_id": "16539151961972116834",
+    "prev_id": "16539151961972116834F",
+    "next_id": "2064717508185713751F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno... basta con verte para saber que eres un aventurero con experiencia. Esa puede ser tu identidad tapadera. Por aquí los aventureros por cuenta propia abundan más que las pulgas en un guar. Querrás mantenerte activo en ese oficio, solo para evitar llamar la atención no deseada. Veamos. Tengo órdenes para ti en cuanto estés preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_1_FindSpymaster\", 22"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2064717508185713751F",
+    "prev_id": "2064717508185713751",
     "next_id": "17112260851298720525",
     "data": {
       "dialogue_type": "Topic",
@@ -2672,6 +3431,17 @@
           "type": "Integer",
           "data": 14
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal, \"A1_1_FindSpymaster\", 22"
@@ -2680,7 +3450,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17112260851298720525",
-    "prev_id": "2064717508185713751",
+    "prev_id": "2064717508185713751F",
+    "next_id": "17112260851298720525F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Como dije, peregrino. Ve y consigue un equipo decente. Y necesitas una identidad que te sirva de tapadera; \"aventurero por cuenta propia\". Puedes unirte al Gremio de Luchadores, al Gremio de Magos, al Culto Imperial o a la Legión Imperial, ascender en los rangos, ganar habilidad y experiencia. O ve por cuenta propia, busca trabajo por cuenta propia, o problemas. Entonces, cuando estés preparado, vuelve, y tendré órdenes para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 18
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17112260851298720525F",
+    "prev_id": "17112260851298720525",
     "next_id": "2090431221919117613",
     "data": {
       "dialogue_type": "Topic",
@@ -2719,6 +3547,17 @@
           "type": "Integer",
           "data": 18
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2727,7 +3566,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2090431221919117613",
-    "prev_id": "17112260851298720525",
+    "prev_id": "17112260851298720525F",
+    "next_id": "2090431221919117613F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo primero, peregrino. Eres nuevo. Y lo pareces. Aquí tienes 200 draques. Ve y consigue un arma decente. O armadura. O un hechizo. Y lo segundo... necesitas una identidad tapadera. Por aquí, una profesión común es \"aventurero por cuenta propia\". Prueba en el Gremio de Luchadores, Gremio de Magos, Culto Imperial o Legión Imperial, asciende en los rangos, gana habilidad y experiencia. O ve por tu cuenta, busca trabajo por cuenta propia, o problemas. Entonces, cuando estés preparado, vuelve y tendré órdenes para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_1_FindSpymaster",
+        "value": {
+          "type": "Integer",
+          "data": 14
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal, \"A1_1_FindSpymaster\", 18\r\nplayer->additem gold_001 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2090431221919117613F",
+    "prev_id": "2090431221919117613",
     "next_id": "24348136862388510457",
     "data": {
       "dialogue_type": "Topic",
@@ -2766,6 +3663,17 @@
           "type": "Integer",
           "data": 14
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal, \"A1_1_FindSpymaster\", 18\r\nplayer->additem gold_001 200"
@@ -2774,7 +3682,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24348136862388510457",
-    "prev_id": "2090431221919117613",
+    "prev_id": "2090431221919117613F",
     "next_id": "1506122032762213967",
     "data": {
       "dialogue_type": "Topic",
@@ -2835,6 +3743,53 @@
     "flags": "",
     "id": "12062700090844276",
     "prev_id": "1506122032762213967",
+    "next_id": "12062700090844276F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 6,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Fighters Guild",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del Gremio de Luchadores por romper las reglas. Tendrás que expiar tus culpas antes de que pueda darte órdenes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12062700090844276F",
+    "prev_id": "12062700090844276",
     "next_id": "142514973160017662",
     "data": {
       "dialogue_type": "Topic",
@@ -2862,6 +3817,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -2870,7 +3836,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "142514973160017662",
-    "prev_id": "12062700090844276",
+    "prev_id": "12062700090844276F",
     "next_id": "2947815097119619743",
     "data": {
       "dialogue_type": "Topic",
@@ -4332,6 +5298,53 @@
     "flags": "",
     "id": "31736303682969428548",
     "prev_id": "1875411721122089040",
+    "next_id": "31736303682969428548F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Tengo un pequeño encargo para ti. El Imperio le encomienda al Gremio de Luchadores mantener abastecidos los fuertes de la Legión y las minas. ¿Estarías dispuesto a llevar un cargamento de flin a la Mina de Elith-Pal?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_SuranBandits",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31736303682969428548F",
+    "prev_id": "31736303682969428548",
     "next_id": "27476264621113224297",
     "data": {
       "dialogue_type": "Topic",
@@ -4359,6 +5372,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4367,7 +5391,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27476264621113224297",
-    "prev_id": "31736303682969428548",
+    "prev_id": "31736303682969428548F",
     "next_id": "32664295793242122409",
     "data": {
       "dialogue_type": "Topic",
@@ -4895,6 +5919,53 @@
     "flags": "",
     "id": "19651266562534313346",
     "prev_id": "121111175044661847",
+    "next_id": "19651266562534313346F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "No tengo más órdenes para ti. Prueba con los caballeros protectores de cada uno de los fuertes de la Legión y, cuando estés preparado, con el caballero del Dragón Imperial, Varus Vatinius, en Ebonheart.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_TalosTreason",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19651266562534313346F",
+    "prev_id": "19651266562534313346",
     "next_id": "27675235816582962",
     "data": {
       "dialogue_type": "Topic",
@@ -4922,6 +5993,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4930,7 +6012,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27675235816582962",
-    "prev_id": "19651266562534313346",
+    "prev_id": "19651266562534313346F",
     "next_id": "1678614083236592942",
     "data": {
       "dialogue_type": "Topic",
@@ -6223,6 +7305,42 @@
     "flags": "",
     "id": "14776268311511532191",
     "prev_id": "255104849150502170",
+    "next_id": "14776268311511532191F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Legion",
+    "speaker_cell": "Ebonheart",
+    "player_faction": "Imperial Legion",
+    "sound_path": "",
+    "text": "¡Pero tú eres el caballero del Dragón Imperial! No necesitas recibir órdenes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14776268311511532191F",
+    "prev_id": "14776268311511532191",
     "next_id": "243872450548217434",
     "data": {
       "dialogue_type": "Topic",
@@ -6239,14 +7357,26 @@
     "player_faction": "Imperial Legion",
     "sound_path": "",
     "text": "¡Pero tú eres el caballero del Dragón Imperial! No necesitas recibir órdenes.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "243872450548217434",
-    "prev_id": "14776268311511532191",
+    "prev_id": "14776268311511532191F",
     "next_id": "3463236541192520475",
     "data": {
       "dialogue_type": "Topic",

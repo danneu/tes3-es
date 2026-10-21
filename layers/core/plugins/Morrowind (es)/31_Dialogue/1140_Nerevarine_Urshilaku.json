@@ -151,6 +151,53 @@
     "flags": "",
     "id": "45823035250529325",
     "prev_id": "15192301459513027",
+    "next_id": "45823035250529325F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nibani maesa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes ir con el ashkhan Sul-Matuul para ser nombrado Nerevarine Urshilaku. Confío en que te dará su aprobación, pero estoy segura de que antes querrá decirte algunas cosas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "45823035250529325F",
+    "prev_id": "45823035250529325",
     "next_id": "14409236331790110459",
     "data": {
       "dialogue_type": "Topic",
@@ -178,6 +225,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -186,7 +244,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14409236331790110459",
-    "prev_id": "45823035250529325",
+    "prev_id": "45823035250529325F",
     "next_id": "31000125462503519757",
     "data": {
       "dialogue_type": "Topic",

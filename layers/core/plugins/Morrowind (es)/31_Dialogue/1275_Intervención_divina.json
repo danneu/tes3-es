@@ -364,7 +364,7 @@
     "flags": "",
     "id": "493197851392013947",
     "prev_id": "19859151573141413527",
-    "next_id": "105418323257312223",
+    "next_id": "493197851392013947F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -402,6 +402,75 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC25_JonHawker_free 5\r\nplayer->removeitem sc_divineintervention 1\r\nplayer->additem \"Zenithar's_Warning\" 1\r\nplayer->additem \"Zenithar's_Wiles\" 1\r\nplayer->modReputation 1\r\ndisable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "493197851392013947F",
+    "prev_id": "493197851392013947",
+    "next_id": "105418323257312223",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Jon Hawker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, amiga. Y adiós. Pero antes de irme, deja que te dé un obsequio. Se lo llevaron todo, pero logré mantener escondidos estos guantes. Siempre les tuve cariño, y a quien los hizo también. Úsalos con salud y en recuerdo mío.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC25_JonHawker_free 5\r\nplayer->removeitem sc_divineintervention 1\r\nplayer->additem \"Zenithar's_Warning\" 1\r\nplayer->additem \"Zenithar's_Wiles\" 1\r\nplayer->modReputation 1\r\ndisable"
@@ -410,7 +479,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "105418323257312223",
-    "prev_id": "493197851392013947",
+    "prev_id": "493197851392013947F",
     "next_id": "27024195352719422090",
     "data": {
       "dialogue_type": "Topic",
@@ -541,7 +610,7 @@
     "flags": "",
     "id": "29621537671216868",
     "prev_id": "73212269203227534",
-    "next_id": "2516522342224081737",
+    "next_id": "29621537671216868F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -579,6 +648,75 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC25_JonHawker_free 5\r\nplayer->additem \"Zenithar's_Warning\" 1\r\nplayer->additem \"Zenithar's_Wiles\" 1\r\nplayer->removeitem sc_divineintervention 1\r\nplayer->modReputation 1\r\ndisable"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29621537671216868F",
+    "prev_id": "29621537671216868",
+    "next_id": "2516522342224081737",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Jon Hawker",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, amiga. Y adiós. Pero antes de irme, deja que te dé un obsequio. Se lo llevaron todo, pero logré mantener escondidos estos guantes. Siempre les tuve cariño, y a quien los hizo también. Úsalos con salud y en recuerdo mío.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "sc_divineintervention",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC25_JonHawker_free 5\r\nplayer->additem \"Zenithar's_Warning\" 1\r\nplayer->additem \"Zenithar's_Wiles\" 1\r\nplayer->removeitem sc_divineintervention 1\r\nplayer->modReputation 1\r\ndisable"
@@ -587,7 +725,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2516522342224081737",
-    "prev_id": "29621537671216868",
+    "prev_id": "29621537671216868F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

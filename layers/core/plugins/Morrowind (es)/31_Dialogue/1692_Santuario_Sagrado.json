@@ -10,6 +10,64 @@
     "flags": "",
     "id": "18264120082043913475",
     "prev_id": "",
+    "next_id": "18264120082043913475F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que eres un Falso Encarnado. Aún no estoy convencido, pero ya no confío en ti.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18264120082043913475F",
+    "prev_id": "18264120082043913475",
     "next_id": "14276934815485651",
     "data": {
       "dialogue_type": "Topic",
@@ -48,6 +106,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -56,7 +125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14276934815485651",
-    "prev_id": "18264120082043913475",
+    "prev_id": "18264120082043913475F",
     "next_id": "21708170632605020008",
     "data": {
       "dialogue_type": "Topic",
@@ -165,6 +234,53 @@
     "flags": "",
     "id": "60769063282655868",
     "prev_id": "32543167861531928609",
+    "next_id": "60769063282655868F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Rompiste tu voto de silencio, %PCRank %PCName. Es decepcionante. Quizá no estés hecho para el Templo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SanctusShrine",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_SanctusShrine 110\r\nModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60769063282655868F",
+    "prev_id": "60769063282655868",
     "next_id": "126512307697242",
     "data": {
       "dialogue_type": "Topic",
@@ -192,6 +308,17 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_SanctusShrine 110\r\nModDisposition -5"
@@ -200,7 +327,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "126512307697242",
-    "prev_id": "60769063282655868",
+    "prev_id": "60769063282655868F",
     "next_id": "3189322204757623647",
     "data": {
       "dialogue_type": "Topic",
@@ -309,6 +436,42 @@
     "flags": "",
     "id": "370914584915329295",
     "prev_id": "181922508205576825",
+    "next_id": "370914584915329295F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "endryn llethan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para hacer el peregrinaje, tengo que hacerte jurar silencio. Si hablas con alguien antes de llegar al santuario, habrás roto tu voto. Antes de jurar, quizá quieras comprar unas pociones de levitación o de caminar sobre el agua. No es fácil llegar al Santuario Sagrado, en Dagon Fel, y las aguas pueden ser peligrosas. Avísame cuando estés preparado para hacer el voto de silencio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_SanctusShrine 10\r\nChoice \"Hago voto de silencio.\" 1 \"Espero.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "370914584915329295F",
+    "prev_id": "370914584915329295",
     "next_id": "186591732139393916",
     "data": {
       "dialogue_type": "Topic",
@@ -325,14 +488,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Para hacer el peregrinaje, tengo que hacerte jurar silencio. Si hablas con alguien antes de llegar al santuario, habrás roto tu voto. Antes de jurar, quizá quieras comprar unas pociones de levitación o de caminar sobre el agua. No es fácil llegar al Santuario Sagrado, en Dagon Fel, y las aguas pueden ser peligrosas. Avísame cuando estés preparado para hacer el voto de silencio.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal TT_SanctusShrine 10\r\nChoice \"Hago voto de silencio.\" 1 \"Espero.\" 2"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "186591732139393916",
-    "prev_id": "370914584915329295",
+    "prev_id": "370914584915329295F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

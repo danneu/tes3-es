@@ -82,6 +82,64 @@
     "flags": "",
     "id": "2355541851345424085",
     "prev_id": "173076926231895779",
+    "next_id": "2355541851345424085F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, el primer trabajo se echó a perder, %PCName. Me enteré de que a Drarayne Thelas le pasó algo desafortunado. ¿Estás preparado para más órdenes?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "drarayne thelas",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_RatHunt 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2355541851345424085F",
+    "prev_id": "2355541851345424085",
     "next_id": "1373217258705328919",
     "data": {
       "dialogue_type": "Topic",
@@ -120,6 +178,17 @@
           "type": "Integer",
           "data": 110
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal FG_RatHunt 110"
@@ -128,7 +197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1373217258705328919",
-    "prev_id": "2355541851345424085",
+    "prev_id": "2355541851345424085F",
     "next_id": "5260646322063696",
     "data": {
       "dialogue_type": "Topic",
@@ -344,6 +413,53 @@
     "flags": "",
     "id": "298932640111666",
     "prev_id": "689727192777426648",
+    "next_id": "298932640111666F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Entonces mataste a las ratas, %PCName? No está mal... viniendo de ti. ¿Estás preparado para más órdenes?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_RatHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_RatHunt 105"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "298932640111666F",
+    "prev_id": "298932640111666",
     "next_id": "234178531192911823",
     "data": {
       "dialogue_type": "Topic",
@@ -371,6 +487,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal FG_RatHunt 105"
@@ -379,7 +506,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "234178531192911823",
-    "prev_id": "298932640111666",
+    "prev_id": "298932640111666F",
     "next_id": "235269291210662028",
     "data": {
       "dialogue_type": "Topic",

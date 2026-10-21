@@ -201,6 +201,53 @@
     "flags": "",
     "id": "2892831394170643924",
     "prev_id": "3088141102055721713",
+    "next_id": "2892831394170643924F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neminda",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Redoran",
+    "sound_path": "",
+    "text": "¿Ya te encargaste del cangrejo de fango de Drulene Falen? Buen trabajo, %PCName. Vuelve a hablar conmigo cuando estés preparado para más tareas.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "mudcrab_hrmudcrabnest",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HR_MudcrabNest 100\r\nModPCFacRep 5 Redoran\r\nModDisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2892831394170643924F",
+    "prev_id": "2892831394170643924",
     "next_id": "13375185002423811333",
     "data": {
       "dialogue_type": "Topic",
@@ -228,6 +275,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HR_MudcrabNest 100\r\nModPCFacRep 5 Redoran\r\nModDisposition 5"
@@ -236,7 +294,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13375185002423811333",
-    "prev_id": "2892831394170643924",
+    "prev_id": "2892831394170643924F",
     "next_id": "2047626408579814131",
     "data": {
       "dialogue_type": "Topic",
@@ -369,7 +427,7 @@
     "flags": "",
     "id": "2049483771994314491",
     "prev_id": "3126295132301722776",
-    "next_id": "12139205032757013447",
+    "next_id": "2049483771994314491F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -396,6 +454,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí\" 1 \"No\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2049483771994314491F",
+    "prev_id": "2049483771994314491",
+    "next_id": "12139205032757013447",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drulene falen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mataste al cangrejo de fango que molestaba a mis guars? ¡Gracias al Tribunal! Puede que al final no tenga que volver a Tear... Te ves cansada, %PCName. ¿Te ofrezco un poco de Palma-lo?",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "mudcrab_hrmudcrabnest",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí\" 1 \"No\" 2"
@@ -404,7 +520,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12139205032757013447",
-    "prev_id": "2049483771994314491",
+    "prev_id": "2049483771994314491F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

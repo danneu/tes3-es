@@ -561,6 +561,53 @@
     "flags": "",
     "id": "1856324162712123337",
     "prev_id": "1652913482890628649",
+    "next_id": "1856324162712123337F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Es el sexto volumen de \"Antiguos relatos de los dwemer\", de Marobar Sul. La mayoría de los \"Antiguos relatos\" no son en realidad de origen dwemer, pero este puede ser una excepción. Habla de una especie de gólem o centurión. ¿Estarías dispuesto a \"tomar prestado\" este libro para mí?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Potion",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí.\" 3 \"No.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1856324162712123337F",
+    "prev_id": "1856324162712123337",
     "next_id": "4493228852761410466",
     "data": {
       "dialogue_type": "Topic",
@@ -588,6 +635,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí.\" 3 \"No.\" 4"
@@ -596,7 +654,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4493228852761410466",
-    "prev_id": "1856324162712123337",
+    "prev_id": "1856324162712123337F",
     "next_id": "22591291781434814289",
     "data": {
       "dialogue_type": "Topic",
@@ -680,6 +738,53 @@
     "flags": "",
     "id": "123721910514845403",
     "prev_id": "22591291781434814289",
+    "next_id": "123721910514845403F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sirilonwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Qué lástima, %PCRank. Pensé que estarías dispuesto a ayudar a un compañero del Gremio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "123721910514845403F",
+    "prev_id": "123721910514845403",
     "next_id": "436019758954820477",
     "data": {
       "dialogue_type": "Topic",
@@ -707,6 +812,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -10"
@@ -715,7 +831,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "436019758954820477",
-    "prev_id": "123721910514845403",
+    "prev_id": "123721910514845403F",
     "next_id": "85223887638232106",
     "data": {
       "dialogue_type": "Topic",

@@ -151,6 +151,64 @@
     "flags": "",
     "id": "144639881200232761",
     "prev_id": "23862210483012817555",
+    "next_id": "144639881200232761F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Cult",
+    "sound_path": "",
+    "text": "Te doy la bienvenida y te lo agradezco. Vuelve a hablar conmigo cuando estés preparado para prestar tu primer servicio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC25_JonHawker",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC24_OracleQuest 1\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "144639881200232761F",
+    "prev_id": "144639881200232761",
     "next_id": "137919204904826733",
     "data": {
       "dialogue_type": "Topic",
@@ -189,6 +247,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC24_OracleQuest 1\r\nGoodbye"
@@ -197,7 +266,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "137919204904826733",
-    "prev_id": "144639881200232761",
+    "prev_id": "144639881200232761F",
     "next_id": "75269684659829701",
     "data": {
       "dialogue_type": "Topic",
@@ -339,6 +408,64 @@
     "flags": "",
     "id": "113162436914361914",
     "prev_id": "2393117867133330418",
+    "next_id": "113162436914361914F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 3
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Imperial Cult",
+    "sound_path": "",
+    "text": "Te lo advierto. Las Búsquedas del oráculo son peligrosas. Puede que te enfrentes a adversarios de mucha más habilidad, poder y experiencia que tú. Donde la fuerza y la sabiduría pueden fallar, la cautela y la astucia pueden vencer. Pero correrás graves riesgos, y puede que todavía no estés a la altura. A pesar de esta advertencia, ¿aún deseas hacer el juramento de servirme en mis Búsquedas del oráculo?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC25_JonHawker",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Estoy resuelto a jurar, y desafiar los riesgos.\" 4 \"Tendré cuidado. Déjame intentarlo.\" 5 \"Esperaré hasta que sea más fuerte.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "113162436914361914F",
+    "prev_id": "113162436914361914",
     "next_id": "17541100572329623431",
     "data": {
       "dialogue_type": "Topic",
@@ -377,6 +504,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Estoy resuelto a jurar, y desafiar los riesgos.\" 4 \"Tendré cuidado. Déjame intentarlo.\" 5 \"Esperaré hasta que sea más fuerte.\" 6"
@@ -385,7 +523,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17541100572329623431",
-    "prev_id": "113162436914361914",
+    "prev_id": "113162436914361914F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

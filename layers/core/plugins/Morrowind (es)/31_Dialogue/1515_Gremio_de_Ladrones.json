@@ -411,7 +411,7 @@
     "flags": "",
     "id": "6024184862763024602",
     "prev_id": "1078430072942122995",
-    "next_id": "4552588072723760",
+    "next_id": "6024184862763024602F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -427,14 +427,62 @@
     "player_faction": "Thieves Guild",
     "sound_path": "",
     "text": "Bienvenido, %PCRank %PCName. No sé quién anda por aquí ahora mismo, pero echa un vistazo. Y para los últimos chismes tampoco soy yo la mejor fuente. Habla con los que han estado allá afuera; ellos sí saben lo que está pasando.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Drelasa Ramothran; samefaction"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6024184862763024602F",
+    "prev_id": "6024184862763024602",
+    "next_id": "4552588072723760",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drelasa ramothran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Thieves Guild",
+    "sound_path": "",
+    "text": "Bienvenida, %PCRank %PCName. No sé quién anda por aquí ahora mismo, pero echa un vistazo. Y para los últimos chismes tampoco soy yo la mejor fuente. Habla con los que han estado allá afuera; ellos sí saben lo que está pasando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";Drelasa Ramothran; samefaction"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "4552588072723760",
-    "prev_id": "6024184862763024602",
+    "prev_id": "6024184862763024602F",
     "next_id": "233406698260232286",
     "data": {
       "dialogue_type": "Topic",

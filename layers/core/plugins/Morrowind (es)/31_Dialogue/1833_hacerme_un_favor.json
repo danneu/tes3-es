@@ -10,7 +10,7 @@
     "flags": "",
     "id": "486931633131216969",
     "prev_id": "",
-    "next_id": "2780525891654228653",
+    "next_id": "486931633131216969F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "486931633131216969F",
+    "prev_id": "486931633131216969",
+    "next_id": "2780525891654228653",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por entregar ese cargamento, amiga. No voy a olvidar tu ayuda.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_ThiefTrader",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2780525891654228653",
-    "prev_id": "486931633131216969",
+    "prev_id": "486931633131216969F",
     "next_id": "4946198561330522126",
     "data": {
       "dialogue_type": "Topic",
@@ -223,6 +281,42 @@
     "flags": "",
     "id": "3025081672668520201",
     "prev_id": "18539173202809929520",
+    "next_id": "3025081672668520201F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "lucan ostorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Este es el trato: tengo que llevar estas armas a Yak gro-Skandar en Ald'ruhn lo antes posible. Se suponía que iba a encontrarse aquí conmigo, pero todavía no aparece. Supongo que no coincidimos. Si estás dispuesto a entregárselas en la Rata en el Puchero, te lo agradecería, y creo que podría soltarte 100 septims. Claro que te pediría jurar por Zenithar... que Él nos colme de botín, que entregarás mis mercancías o, este, que te enfrentarás a su furia celestial.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_ThiefTrader\" 10\r\nChoice \"Juro por Zenithar que entregaré tus mercancías.\" 1 \"No haré juramento alguno.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3025081672668520201F",
+    "prev_id": "3025081672668520201",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -239,7 +333,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Este es el trato: tengo que llevar estas armas a Yak gro-Skandar en Ald'ruhn lo antes posible. Se suponía que iba a encontrarse aquí conmigo, pero todavía no aparece. Supongo que no coincidimos. Si estás dispuesto a entregárselas en la Rata en el Puchero, te lo agradecería, y creo que podría soltarte 100 septims. Claro que te pediría jurar por Zenithar... que Él nos colme de botín, que entregarás mis mercancías o, este, que te enfrentarás a su furia celestial.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"MV_ThiefTrader\" 10\r\nChoice \"Juro por Zenithar que entregaré tus mercancías.\" 1 \"No haré juramento alguno.\" 2"
   }
 ]

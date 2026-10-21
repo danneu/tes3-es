@@ -310,6 +310,42 @@
     "flags": "",
     "id": "270059039198191411",
     "prev_id": "162847754169226431",
+    "next_id": "270059039198191411F",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 45,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si andas buscando pelea, necio, es probable que la encuentres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "270059039198191411F",
+    "prev_id": "270059039198191411",
     "next_id": "216632521053433412",
     "data": {
       "dialogue_type": "Persuasion",
@@ -326,14 +362,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Si andas buscando pelea, necio, es probable que la encuentres.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "216632521053433412",
-    "prev_id": "270059039198191411",
+    "prev_id": "270059039198191411F",
     "next_id": "119418049200625696",
     "data": {
       "dialogue_type": "Persuasion",

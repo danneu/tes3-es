@@ -142,7 +142,7 @@
     "flags": "",
     "id": "199125112316114851",
     "prev_id": "2357887331113424888",
-    "next_id": "14994101652128814575",
+    "next_id": "199125112316114851F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -169,6 +169,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "player->additem apparatus_j_alembic_01 1\r\njournal blades_tyermaillin 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "199125112316114851F",
+    "prev_id": "199125112316114851",
+    "next_id": "14994101652128814575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 0
+    },
+    "speaker_id": "tyermaillin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Blades",
+    "sound_path": "",
+    "text": "El entrenamiento básico de habilidades es barato. Te hacemos descuentos mientras más alto sea tu rango entre los Espadas, y mantenemos los precios bajos. Pero el entrenamiento avanzado nunca es barato, ni siquiera con nosotros. Mira. Para que empieces con algo, toma mi viejo alambique. Quizá consigas algo de oro por él, o úsalo tú misma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "LessEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "player->additem apparatus_j_alembic_01 1\r\njournal blades_tyermaillin 1"
@@ -177,7 +235,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14994101652128814575",
-    "prev_id": "199125112316114851",
+    "prev_id": "199125112316114851F",
     "next_id": "2322012302362129478",
     "data": {
       "dialogue_type": "Topic",

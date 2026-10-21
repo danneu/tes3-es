@@ -237,6 +237,64 @@
     "flags": "",
     "id": "25957384358973147",
     "prev_id": "26624166663096021116",
+    "next_id": "25957384358973147F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿De veras es tan terco? Está bien. No tengo tiempo para esto. Necesitamos entrar ahí y terminar nuestro trabajo. Tienes mi permiso para golpearlo un poco. Solo con los puños; nada de armas ni de hechizos. ¿Quedó claro? Quiero que entienda que aquí no es bienvenido; no lo quiero muerto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_2",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcHandToHand",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Yo no soy demasiado bueno en el combate cuerpo a cuerpo.\" 1 \"¿No puedo simplemente matarlo?\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25957384358973147F",
+    "prev_id": "25957384358973147",
     "next_id": "28483252262924224766",
     "data": {
       "dialogue_type": "Topic",
@@ -275,6 +333,17 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Yo no soy demasiado bueno en el combate cuerpo a cuerpo.\" 1 \"¿No puedo simplemente matarlo?\" 2"
@@ -283,7 +352,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28483252262924224766",
-    "prev_id": "25957384358973147",
+    "prev_id": "25957384358973147F",
     "next_id": "7999157941800219278",
     "data": {
       "dialogue_type": "Topic",

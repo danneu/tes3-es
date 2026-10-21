@@ -1225,7 +1225,7 @@
     "flags": "",
     "id": "260420140237076255",
     "prev_id": "3275253052964319925",
-    "next_id": "21977287891209022767",
+    "next_id": "260420140237076255F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1252,6 +1252,64 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260420140237076255F",
+    "prev_id": "260420140237076255",
+    "next_id": "21977287891209022767",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] Eres extranjera. Muchos extranjeros no logran entender a nuestros dioses vivientes. ¿Hablas en sentido figurado? ¿En metáforas? ¿De alguna... manera poética? ¿Eres seguidor de algún culto occidental extraño? Te pido disculpas... pero lo que dices no tiene ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1260,7 +1318,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21977287891209022767",
-    "prev_id": "260420140237076255",
+    "prev_id": "260420140237076255F",
     "next_id": "859022382304413877",
     "data": {
       "dialogue_type": "Topic",
@@ -1333,7 +1391,7 @@
     "flags": "",
     "id": "273302711157818806",
     "prev_id": "859022382304413877",
-    "next_id": "18011325692587612722",
+    "next_id": "273302711157818806F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1360,6 +1418,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "273302711157818806F",
+    "prev_id": "273302711157818806",
+    "next_id": "18011325692587612722",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] Eres extranjera. Muchos extranjeros no logran entender a nuestros dioses vivientes. ¿Hablas en sentido figurado? ¿En metáforas? ¿De alguna... manera poética? ¿Eres seguidor de algún culto occidental extraño? Te pido disculpas... pero lo que dices no tiene ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1368,7 +1484,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18011325692587612722",
-    "prev_id": "273302711157818806",
+    "prev_id": "273302711157818806F",
     "next_id": "15737167691727718177",
     "data": {
       "dialogue_type": "Topic",
@@ -1441,7 +1557,7 @@
     "flags": "",
     "id": "171474340393822257",
     "prev_id": "15737167691727718177",
-    "next_id": "20893143212411811961",
+    "next_id": "171474340393822257F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1468,6 +1584,64 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "171474340393822257F",
+    "prev_id": "171474340393822257",
+    "next_id": "20893143212411811961",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] Eres extranjera. Muchos extranjeros no logran entender a nuestros dioses vivientes. ¿Hablas en sentido figurado? ¿En metáforas? ¿De alguna... manera poética? ¿Eres seguidor de algún culto occidental extraño? Te pido disculpas... pero lo que dices no tiene ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1476,7 +1650,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20893143212411811961",
-    "prev_id": "171474340393822257",
+    "prev_id": "171474340393822257F",
     "next_id": "31026257472124920356",
     "data": {
       "dialogue_type": "Topic",
@@ -1549,7 +1723,7 @@
     "flags": "",
     "id": "2578570632817810139",
     "prev_id": "31026257472124920356",
-    "next_id": "349877621101730320",
+    "next_id": "2578570632817810139F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1576,6 +1750,64 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2578570632817810139F",
+    "prev_id": "2578570632817810139",
+    "next_id": "349877621101730320",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] Eres extranjera. Muchos extranjeros no logran entender a nuestros dioses vivientes. ¿Hablas en sentido figurado? ¿En metáforas? ¿De alguna... manera poética? ¿Eres seguidor de algún culto occidental extraño? Te pido disculpas... pero lo que dices no tiene ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1584,7 +1816,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "349877621101730320",
-    "prev_id": "2578570632817810139",
+    "prev_id": "2578570632817810139F",
     "next_id": "1990915359206984149",
     "data": {
       "dialogue_type": "Topic",
@@ -1657,7 +1889,7 @@
     "flags": "",
     "id": "2729525686204243135",
     "prev_id": "1990915359206984149",
-    "next_id": "261582437228651242",
+    "next_id": "2729525686204243135F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1684,6 +1916,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2729525686204243135F",
+    "prev_id": "2729525686204243135",
+    "next_id": "261582437228651242",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] Eres extranjera. Muchos extranjeros no logran entender a nuestros dioses vivientes. ¿Hablas en sentido figurado? ¿En metáforas? ¿De alguna... manera poética? ¿Eres seguidor de algún culto occidental extraño? Te pido disculpas... pero lo que dices no tiene ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1692,7 +1982,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "261582437228651242",
-    "prev_id": "2729525686204243135",
+    "prev_id": "2729525686204243135F",
     "next_id": "7557270652705913761",
     "data": {
       "dialogue_type": "Topic",
@@ -1765,7 +2055,7 @@
     "flags": "",
     "id": "16776109131954426319",
     "prev_id": "7557270652705913761",
-    "next_id": "223464930179589062",
+    "next_id": "16776109131954426319F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1792,6 +2082,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16776109131954426319F",
+    "prev_id": "16776109131954426319",
+    "next_id": "223464930179589062",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "fedris hler",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Desconcertado.] Eres extranjera. Muchos extranjeros no logran entender a nuestros dioses vivientes. ¿Hablas en sentido figurado? ¿En metáforas? ¿De alguna... manera poética? ¿Eres seguidor de algún culto occidental extraño? Te pido disculpas... pero lo que dices no tiene ningún sentido.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1800,7 +2148,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "223464930179589062",
-    "prev_id": "16776109131954426319",
+    "prev_id": "16776109131954426319F",
+    "next_id": "223464930179589062F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con suavidad.] No estás bien, hijo mío. No sabes lo que dices. Te habrás confundido. Si has matado a alguien, me temo que es asunto de los ordenanzas. Pero, claro, nadie puede matar a un dios viviente. Quizá si rezas en un santuario se te despeje la mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223464930179589062F",
+    "prev_id": "223464930179589062",
     "next_id": "2731487016700143",
     "data": {
       "dialogue_type": "Topic",
@@ -1828,6 +2223,17 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1836,7 +2242,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2731487016700143",
-    "prev_id": "223464930179589062",
+    "prev_id": "223464930179589062F",
+    "next_id": "2731487016700143F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con suavidad.] No estás bien, hijo mío. No sabes lo que dices. Te habrás confundido. Si has matado a alguien, me temo que es asunto de los ordenanzas. Pero, claro, nadie puede matar a un dios viviente. Quizá si rezas en un santuario se te despeje la mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2731487016700143F",
+    "prev_id": "2731487016700143",
     "next_id": "14498203941578711222",
     "data": {
       "dialogue_type": "Topic",
@@ -1864,6 +2317,17 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1872,7 +2336,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14498203941578711222",
-    "prev_id": "2731487016700143",
+    "prev_id": "2731487016700143F",
+    "next_id": "14498203941578711222F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con suavidad.] No estás bien, hijo mío. No sabes lo que dices. Te habrás confundido. Si has matado a alguien, me temo que es asunto de los ordenanzas. Pero, claro, nadie puede matar a un dios viviente. Quizá si rezas en un santuario se te despeje la mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14498203941578711222F",
+    "prev_id": "14498203941578711222",
     "next_id": "72117162207747823",
     "data": {
       "dialogue_type": "Topic",
@@ -1900,6 +2411,17 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1908,7 +2430,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "72117162207747823",
-    "prev_id": "14498203941578711222",
+    "prev_id": "14498203941578711222F",
+    "next_id": "72117162207747823F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con suavidad.] No estás bien, hijo mío. No sabes lo que dices. Te habrás confundido. Si has matado a alguien, me temo que es asunto de los ordenanzas. Pero, claro, nadie puede matar a un dios viviente. Quizá si rezas en un santuario se te despeje la mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "72117162207747823F",
+    "prev_id": "72117162207747823",
     "next_id": "11073114003170826341",
     "data": {
       "dialogue_type": "Topic",
@@ -1936,6 +2505,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1944,7 +2524,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11073114003170826341",
-    "prev_id": "72117162207747823",
+    "prev_id": "72117162207747823F",
+    "next_id": "11073114003170826341F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con suavidad.] No estás bien, hijo mío. No sabes lo que dices. Te habrás confundido. Si has matado a alguien, me temo que es asunto de los ordenanzas. Pero, claro, nadie puede matar a un dios viviente. Quizá si rezas en un santuario se te despeje la mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11073114003170826341F",
+    "prev_id": "11073114003170826341",
     "next_id": "854273532984418724",
     "data": {
       "dialogue_type": "Topic",
@@ -1972,6 +2599,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -1980,7 +2618,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "854273532984418724",
-    "prev_id": "11073114003170826341",
+    "prev_id": "11073114003170826341F",
+    "next_id": "854273532984418724F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Mournhold, Templo",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Con suavidad.] No estás bien, hijo mío. No sabes lo que dices. Te habrás confundido. Si has matado a alguien, me temo que es asunto de los ordenanzas. Pero, claro, nadie puede matar a un dios viviente. Quizá si rezas en un santuario se te despeje la mente.",
+    "filters": [
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "854273532984418724F",
+    "prev_id": "854273532984418724",
     "next_id": "7221100682663725929",
     "data": {
       "dialogue_type": "Topic",
@@ -2008,6 +2693,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10\r\ngoodbye"
@@ -2016,7 +2712,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7221100682663725929",
-    "prev_id": "854273532984418724",
+    "prev_id": "854273532984418724F",
     "next_id": "2404318862651819657",
     "data": {
       "dialogue_type": "Topic",

@@ -248,6 +248,53 @@
     "flags": "",
     "id": "2347828951792628035",
     "prev_id": "500220261356731622",
+    "next_id": "2347828951792628035F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya está curada Lette? Sin duda mereces el elogio del Tribunal. Quizá disfrutes este libro. Aunque es a todas luces herético, guarda una joya de verdad en su lección sobre la curación y la resistencia. ¿Estás preparado para más tareas?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_CuringTouch",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_CuringTouch 100\r\nPlayer->AddItem BookSkill_Restoration4 1\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2347828951792628035F",
+    "prev_id": "2347828951792628035",
     "next_id": "7104251811572923309",
     "data": {
       "dialogue_type": "Topic",
@@ -275,6 +322,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_CuringTouch 100\r\nPlayer->AddItem BookSkill_Restoration4 1\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10"
@@ -283,7 +341,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "7104251811572923309",
-    "prev_id": "2347828951792628035",
+    "prev_id": "2347828951792628035F",
     "next_id": "12690201451259720024",
     "data": {
       "dialogue_type": "Topic",

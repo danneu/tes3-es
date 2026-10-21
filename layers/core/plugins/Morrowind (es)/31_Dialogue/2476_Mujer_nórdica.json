@@ -46,7 +46,7 @@
     "flags": "",
     "id": "3190416226829188",
     "prev_id": "12081556374155920",
-    "next_id": "30730297309815675",
+    "next_id": "3190416226829188F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_BanditVictim\" 50\r\nRemoveItem \"expensive_amulet_aeta\" 1\r\nRemoveItem \"expensive_ring_aeta\" 1\r\nPlayer->AddItem \"expensive_amulet_aeta\" 1\r\nPlayer->AddItem \"expensive_ring_aeta\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3190416226829188F",
+    "prev_id": "3190416226829188",
+    "next_id": "30730297309815675",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dro'zhirr",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hmmm... Un trato interesante. Si la mujer te paga lo que promete, será mucho más de lo que nuestros socios le darían a Dro'zhirr por las joyas. Me parece un trato justo, amiga. Pero asegúrate de volver con mi parte. Dro'zhirr tiene amigos a los que no les gustaría saber que alguien lo engañó.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_BanditVictim\" 50\r\nRemoveItem \"expensive_amulet_aeta\" 1\r\nRemoveItem \"expensive_ring_aeta\" 1\r\nPlayer->AddItem \"expensive_amulet_aeta\" 1\r\nPlayer->AddItem \"expensive_ring_aeta\" 1"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30730297309815675",
-    "prev_id": "3190416226829188",
+    "prev_id": "3190416226829188F",
     "next_id": "1333416029989022865",
     "data": {
       "dialogue_type": "Topic",

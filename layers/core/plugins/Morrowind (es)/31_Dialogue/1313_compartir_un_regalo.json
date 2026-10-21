@@ -140,6 +140,53 @@
     "flags": "",
     "id": "144732820620126011",
     "prev_id": "24327213582633913942",
+    "next_id": "144732820620126011F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ahnassi tiene otra sorpresa? ¿Estás preparado? ¿Has oído hablar de la Venda negra de Elvul, un guante mágico que ciega y confunde a los arqueros? Ahnassi no sabe nada de magia, pero ha oído que es un guante maravilloso, muy hermoso, muy valioso. Pero tan triste. Está en la cómoda de Rufinus Alleius, en las viviendas de la Comisión Imperial de Ebonheart. Mucha Guardia Imperial. Muy dura, muy peligrosa. Tan triste...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 87
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; Agility >= 90; \r\nChoice \"Continúa.\" 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "144732820620126011F",
+    "prev_id": "144732820620126011",
     "next_id": "18259244012205711974",
     "data": {
       "dialogue_type": "Topic",
@@ -167,6 +214,17 @@
           "type": "Integer",
           "data": 87
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 85; Agility >= 90; \r\nChoice \"Continúa.\" 5"
@@ -175,7 +233,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18259244012205711974",
-    "prev_id": "144732820620126011",
+    "prev_id": "144732820620126011F",
     "next_id": "26858293782045022526",
     "data": {
       "dialogue_type": "Topic",
@@ -375,6 +433,53 @@
     "flags": "",
     "id": "12064128402121312652",
     "prev_id": "13269293143072630372",
+    "next_id": "12064128402121312652F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ahnassi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Ahnassi tiene un secreto! ¿Sabes qué es una túnica reflejafuegos? Pues Ahnassi no lo sabe, pero sabe que es MUY valiosa. Y... ¡un amigo le contó a Ahnassi dónde está! ¡En la torre Telvanni de Vivec! ¡En el Complejo Telvanni! Ese mago, Mavon Drenim, no se la pone, ¡así que la guarda en el armario de la ropa! Como eres tan listo, Ahnassi sabe que conseguirás esa túnica reflejafuegos. Y que se la traerás para enseñarle a Ahnassi lo listo que eres.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "Romance_Ahnassi",
+        "value": {
+          "type": "Integer",
+          "data": 83
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 82; Agility >= 85; \r\nJournal Romance_Ahnassi 85"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12064128402121312652F",
+    "prev_id": "12064128402121312652",
     "next_id": "1345620136626220872",
     "data": {
       "dialogue_type": "Topic",
@@ -402,6 +507,17 @@
           "type": "Integer",
           "data": 83
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Ahnassi; Journal Romance_Ahnassi >= 82; Agility >= 85; \r\nJournal Romance_Ahnassi 85"
@@ -410,7 +526,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1345620136626220872",
-    "prev_id": "12064128402121312652",
+    "prev_id": "12064128402121312652F",
     "next_id": "760513461937517880",
     "data": {
       "dialogue_type": "Topic",

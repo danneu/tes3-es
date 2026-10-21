@@ -46,6 +46,64 @@
     "flags": "",
     "id": "1173741311581521573",
     "prev_id": "798323345313624614",
+    "next_id": "1173741311581521573F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy impresionado, %PCName. Nadie había derrotado nunca a Karrod en combate, y desde luego no esperaba que tú fueras el primero. No dejas de sorprenderme. Me has demostrado tu valía y también tu lealtad. Toma esto como muestra de mi fe en nuestra amistad. Era la daga ceremonial de mi padre, y ahora pasa a tus manos. No deshonres su memoria, %PCName. Y ahora, vamos a discutir mis planes para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "KarrodBeaten",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"glass dagger_symmachus_unique\" 1\r\nRemoveItem \"glass dagger_symmachus_unique\" 1\r\nStartScript HelsMoveScript\r\nJournal TR_Champion 80"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1173741311581521573F",
+    "prev_id": "1173741311581521573",
     "next_id": "4313101192259611857",
     "data": {
       "dialogue_type": "Topic",
@@ -84,6 +142,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->AddItem \"glass dagger_symmachus_unique\" 1\r\nRemoveItem \"glass dagger_symmachus_unique\" 1\r\nStartScript HelsMoveScript\r\nJournal TR_Champion 80"
@@ -92,7 +161,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4313101192259611857",
-    "prev_id": "1173741311581521573",
+    "prev_id": "1173741311581521573F",
     "next_id": "27324325721467821148",
     "data": {
       "dialogue_type": "Topic",
@@ -151,6 +220,86 @@
     "flags": "",
     "id": "27324325721467821148",
     "prev_id": "4313101192259611857",
+    "next_id": "27324325721467821148F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Veo que estás listo para luchar contra mi campeón, pero vienes con tu mercenario. Aunque entiendo lo que vale una buena espada a tu lado, este ha de ser un combate personal. Por favor, escolta a tu compañero fuera del Salón del Trono. Ahí afuera estará a salvo. Cuando vuelvas, podremos empezar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Champion",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "MercenaryNear",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "KarrodFightStart",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27324325721467821148F",
+    "prev_id": "27324325721467821148",
     "next_id": "1984117833729425226",
     "data": {
       "dialogue_type": "Topic",
@@ -211,6 +360,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -219,7 +379,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1984117833729425226",
-    "prev_id": "27324325721467821148",
+    "prev_id": "27324325721467821148F",
     "next_id": "163431296471108958",
     "data": {
       "dialogue_type": "Topic",

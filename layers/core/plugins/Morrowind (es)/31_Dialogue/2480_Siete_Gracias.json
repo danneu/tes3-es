@@ -93,6 +93,75 @@
     "flags": "",
     "id": "865231401234484357",
     "prev_id": "31232196492080230716",
+    "next_id": "865231401234484357F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Sí, terminaste las peregrinaciones de las Siete Gracias. Te felicito por ello. Ya estás preparado para tareas más exigentes y para tu ascenso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "completedGraces",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SevenGraces",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_SevenGraces 100\r\nModPCFacRep 20 \"Temple\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "865231401234484357F",
+    "prev_id": "865231401234484357",
     "next_id": "11300140492729029260",
     "data": {
       "dialogue_type": "Topic",
@@ -142,6 +211,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_SevenGraces 100\r\nModPCFacRep 20 \"Temple\""
@@ -150,7 +230,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11300140492729029260",
-    "prev_id": "865231401234484357",
+    "prev_id": "865231401234484357F",
+    "next_id": "11300140492729029260F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Sí, terminaste las peregrinaciones de las Siete Gracias. Te felicito por ello. Ya estás preparado para tareas más exigentes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "completedGraces",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_SevenGraces",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_SevenGraces 100\r\nModPCFacRep 20 \"Temple\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11300140492729029260F",
+    "prev_id": "11300140492729029260",
     "next_id": "1488680881899826057",
     "data": {
       "dialogue_type": "Topic",
@@ -189,6 +327,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_SevenGraces 100\r\nModPCFacRep 20 \"Temple\""
@@ -197,7 +346,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1488680881899826057",
-    "prev_id": "11300140492729029260",
+    "prev_id": "11300140492729029260F",
     "next_id": "35207929259296856",
     "data": {
       "dialogue_type": "Topic",

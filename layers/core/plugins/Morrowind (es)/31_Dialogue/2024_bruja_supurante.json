@@ -151,7 +151,7 @@
     "flags": "",
     "id": "8649317322736618533",
     "prev_id": "967013834339425374",
-    "next_id": "29712207392309926898",
+    "next_id": "8649317322736618533F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -200,6 +200,86 @@
           "type": "Integer",
           "data": 60
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8649317322736618533F",
+    "prev_id": "8649317322736618533",
+    "next_id": "29712207392309926898",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlormar wine-sot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Adelante, amiga, tenemos que encontrar a esa bruja antes de que se largue otra vez. Siento cómo la Partidora de nubes me llama para que la rescate de las garras del mal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_AbusedHealer",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "NotEqual",
+        "id": "MV_AbusedHealer",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_AbusedHealer",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -208,7 +288,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29712207392309926898",
-    "prev_id": "8649317322736618533",
+    "prev_id": "8649317322736618533F",
     "next_id": "30533140152978823634",
     "data": {
       "dialogue_type": "Topic",
@@ -245,7 +325,7 @@
     "flags": "",
     "id": "30533140152978823634",
     "prev_id": "29712207392309926898",
-    "next_id": "2763820566258111868",
+    "next_id": "30533140152978823634F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -272,6 +352,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_AbusedHealer\" 30\r\n\"Hlormar Wine-Sot\"->AiFollow Player 0,0,0,0,0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30533140152978823634F",
+    "prev_id": "30533140152978823634",
+    "next_id": "2763820566258111868",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlormar wine-sot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Sabía que llevabas la sed de sangre por dentro, amiga! Creo que sigue acampada donde la dejé, allá al noroeste, aunque puede que me equivoque, que el hechizo me dejó algo aturdido, vaya que sí. Tú conoces esta zona mejor que yo, ¡ve delante! ¡Esta bruja va a lamentar el día en que conoció a Hlormar Borracho-de-Vino!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_AbusedHealer\" 30\r\n\"Hlormar Wine-Sot\"->AiFollow Player 0,0,0,0,0"
@@ -280,8 +418,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2763820566258111868",
-    "prev_id": "30533140152978823634",
-    "next_id": "",
+    "prev_id": "30533140152978823634F",
+    "next_id": "2763820566258111868F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -307,6 +445,64 @@
         "value": {
           "type": "Integer",
           "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hlormar Wine-Sot\r\nJournal \"MV_AbusedHealer\" 10\r\nChoice \"Te ayudaré a encontrarla.\" 2 \"Tengo muchas otras cosas que hacer.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2763820566258111868F",
+    "prev_id": "2763820566258111868",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlormar wine-sot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una bruja tenía que ser. Iba camino de Caldera cuando la conocí. No era de aquí, como yo, y las conversaciones nos aligeraron la carga del viaje. Era bastante amable y, bueno, ya sabes, acampamos juntos. Pero esa noche dejó salir a la bruja que llevaba dentro. Me lanzó un hechizo. ¡No podía ni parpadear! Me robó todo, hasta la ropa gastada, pero sobre todo se llevó mi preciada hacha, la Partidora de nubes. ¡Ven conmigo, amiga! ¡Vamos a encontrarla y a sacarle las entrañas entre los dos!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MV_AbusedHealer",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

@@ -70,7 +70,7 @@
     "flags": "",
     "id": "264327967365330698",
     "prev_id": "278420003126820238",
-    "next_id": "29441273042461020174",
+    "next_id": "264327967365330698F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 70,
@@ -97,6 +97,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "264327967365330698F",
+    "prev_id": "264327967365330698",
+    "next_id": "29441273042461020174",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 70,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "jobasha",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres amiga de los abolicionistas y amiga de Jobasha.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_JobashaAbolitionist",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -105,7 +163,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29441273042461020174",
-    "prev_id": "264327967365330698",
+    "prev_id": "264327967365330698F",
     "next_id": "1940228560120810761",
     "data": {
       "dialogue_type": "Topic",

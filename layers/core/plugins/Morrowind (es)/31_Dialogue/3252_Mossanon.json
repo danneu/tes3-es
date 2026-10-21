@@ -619,6 +619,53 @@
     "flags": "",
     "id": "1177891452800019244",
     "prev_id": "2401223727219914245",
+    "next_id": "1177891452800019244F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Canctunian Ponius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Era un escribano excelente, todo un alto elfo: bien hablado, diligente, ordenado, bueno con los números, de confianza... hasta hace poco. Creo que todos notamos un cambio en su comportamiento, pero no le dimos importancia. En particular, notamos un claro aumento de sus ausencias de la oficina. Nos hemos resistido a discutir el tema con los demás empleados, por razones obvias. Pero quizás, si eres discreto y persuasivo, puedas averiguar algo conversando con ellos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC14_Ponius 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1177891452800019244F",
+    "prev_id": "1177891452800019244",
     "next_id": "327658385150881291",
     "data": {
       "dialogue_type": "Topic",
@@ -646,6 +693,17 @@
           "type": "Integer",
           "data": 45
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC14_Ponius 20"
@@ -654,7 +712,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "327658385150881291",
-    "prev_id": "1177891452800019244",
+    "prev_id": "1177891452800019244F",
     "next_id": "1088530982139922822",
     "data": {
       "dialogue_type": "Topic",

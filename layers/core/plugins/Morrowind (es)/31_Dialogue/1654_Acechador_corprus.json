@@ -389,6 +389,53 @@
     "flags": "",
     "id": "425214413154137902",
     "prev_id": "9144905415397421",
+    "next_id": "425214413154137902F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Logramos atraparlo en el piso de arriba, pero nadie quiere arriesgarse a contraer una enfermedad por acercarse a él. Normalmente el maestro Aryon se ocuparía de él, pero últimamente ha estado muy ocupado. ¿Quieres decir que estás preparado para el reto?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, lo estoy.\" 1, \"No, lo siento.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "425214413154137902F",
+    "prev_id": "425214413154137902",
     "next_id": "19927665081193853",
     "data": {
       "dialogue_type": "Topic",
@@ -416,6 +463,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, lo estoy.\" 1, \"No, lo siento.\" 2"
@@ -424,7 +482,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19927665081193853",
-    "prev_id": "425214413154137902",
+    "prev_id": "425214413154137902F",
     "next_id": "153364783038426293",
     "data": {
       "dialogue_type": "Topic",

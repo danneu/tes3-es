@@ -129,7 +129,7 @@
     "flags": "",
     "id": "187571815286328362",
     "prev_id": "3178757569999592",
-    "next_id": "86035866257745690",
+    "next_id": "187571815286328362F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -167,6 +167,75 @@
           "type": "Integer",
           "data": 75
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "187571815286328362F",
+    "prev_id": "187571815286328362",
+    "next_id": "86035866257745690",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "rolf long-tooth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De nosotros depende completar el Ristaag, mi amiga. No debemos decepcionar a nuestros hermanos skaal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 55
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_BearHunt1",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -175,7 +244,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "86035866257745690",
-    "prev_id": "187571815286328362",
+    "prev_id": "187571815286328362F",
     "next_id": "1863361863266012890",
     "data": {
       "dialogue_type": "Topic",
@@ -721,7 +790,7 @@
     "flags": "",
     "id": "212221359119662936",
     "prev_id": "2526574592875611269",
-    "next_id": "",
+    "next_id": "212221359119662936F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -747,6 +816,64 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal BM_Ceremony1 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "212221359119662936F",
+    "prev_id": "212221359119662936",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Es una ceremonia para bendecir y purificar, y los skaal la celebramos en contadas ocasiones. Vivimos tiempos aterradores, mi amiga. Ha habido augurios funestos que me preocupan. Corazón-Colmillo ha desaparecido, y me temo que hoy el aliento del Creador no fluye libremente entre los skaal. Debemos completar la ceremonia, pero antes necesito que recuperes el Tótem de la garra y el colmillo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Ceremony1",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

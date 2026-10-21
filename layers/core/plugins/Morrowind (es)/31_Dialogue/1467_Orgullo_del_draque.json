@@ -153,6 +153,53 @@
     "flags": "",
     "id": "28327282662566813983",
     "prev_id": "153227411508118960",
+    "next_id": "28327282662566813983F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "neloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Se parece muchísimo. ¿Estás seguro? No me mientas, %PCName.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28327282662566813983F",
+    "prev_id": "28327282662566813983",
     "next_id": "3199888722703229870",
     "data": {
       "dialogue_type": "Topic",
@@ -180,6 +227,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -5"
@@ -188,7 +246,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3199888722703229870",
-    "prev_id": "28327282662566813983",
+    "prev_id": "28327282662566813983F",
     "next_id": "864630441314367005",
     "data": {
       "dialogue_type": "Topic",

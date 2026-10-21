@@ -226,6 +226,42 @@
     "flags": "",
     "id": "208882328010498750",
     "prev_id": "13288348632198840",
+    "next_id": "208882328010498750F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eydis fire-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Es sencillo, %PCName. Los ciudadanos nos dan tareas y oro, y yo te paso algunas a ti. Cuando estés preparado para el ascenso, ven a preguntarme y te diré si lo estás o no.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "208882328010498750F",
+    "prev_id": "208882328010498750",
     "next_id": "2435795662798020478",
     "data": {
       "dialogue_type": "Topic",
@@ -242,14 +278,26 @@
     "player_faction": "Fighters Guild",
     "sound_path": "",
     "text": "Es sencillo, %PCName. Los ciudadanos nos dan tareas y oro, y yo te paso algunas a ti. Cuando estés preparado para el ascenso, ven a preguntarme y te diré si lo estás o no.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2435795662798020478",
-    "prev_id": "208882328010498750",
+    "prev_id": "208882328010498750F",
     "next_id": "2544328329273407542",
     "data": {
       "dialogue_type": "Topic",

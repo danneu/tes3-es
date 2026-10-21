@@ -10,6 +10,53 @@
     "flags": "",
     "id": "2440671552688132695",
     "prev_id": "",
+    "next_id": "2440671552688132695F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Al vino de bayas de la tierra aquí le dicen shein. El shein es un estimulante fuerte, pero al tomarlo se pierde el juicio. Puede que ganes mucha resistencia, pero no serás muy listo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";publican; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2440671552688132695F",
+    "prev_id": "2440671552688132695",
     "next_id": "2016824446218189699",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";publican; trader;"
@@ -45,7 +103,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2016824446218189699",
-    "prev_id": "2440671552688132695",
+    "prev_id": "2440671552688132695F",
+    "next_id": "2016824446218189699F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Trader",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Al vino de bayas de la tierra aquí le dicen shein. El shein es un estimulante fuerte, pero al tomarlo se pierde el juicio. Puede que ganes mucha resistencia, pero no serás muy listo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";publican; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2016824446218189699F",
+    "prev_id": "2016824446218189699",
     "next_id": "111326353188989276",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +178,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";publican; trader;"
@@ -81,7 +197,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "111326353188989276",
-    "prev_id": "2016824446218189699",
+    "prev_id": "2016824446218189699F",
+    "next_id": "111326353188989276F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Publican",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Al vino de bayas de la tierra aquí le dicen shein. El shein es un estimulante fuerte, pero al tomarlo se pierde el juicio. Puede que ganes mucha resistencia, pero no serás muy listo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";publican; trader;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "111326353188989276F",
+    "prev_id": "111326353188989276",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -108,6 +271,17 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

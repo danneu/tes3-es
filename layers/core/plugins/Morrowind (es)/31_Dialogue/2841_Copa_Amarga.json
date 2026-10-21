@@ -331,6 +331,64 @@
     "flags": "",
     "id": "2860023908295722419",
     "prev_id": "14744287973221728391",
+    "next_id": "2860023908295722419F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Necio! ¡¿La usaste?! Bueno, tampoco puedo culparte. Eso sí, adiós al intento de soborno. Pero las cosas todavía podrían salir a nuestro favor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_BitterBribe",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TG_BitterBribe 110\r\nModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2860023908295722419F",
+    "prev_id": "2860023908295722419",
     "next_id": "14173313601480630406",
     "data": {
       "dialogue_type": "Topic",
@@ -369,6 +427,17 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TG_BitterBribe 110\r\nModDisposition -5"
@@ -377,7 +446,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "14173313601480630406",
-    "prev_id": "2860023908295722419",
+    "prev_id": "2860023908295722419F",
+    "next_id": "14173313601480630406F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Necio! ¡¿La usaste?! Bueno, tampoco puedo culparte. Eso sí, adiós al intento de soborno. Pero las cosas todavía podrían salir a nuestro favor.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TG_BitterBribe",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TG_BitterBribe 110\r\nModDisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "14173313601480630406F",
+    "prev_id": "14173313601480630406",
     "next_id": "158212426355315409",
     "data": {
       "dialogue_type": "Topic",
@@ -416,6 +543,17 @@
           "type": "Integer",
           "data": 25
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TG_BitterBribe 110\r\nModDisposition -5"
@@ -424,7 +562,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "158212426355315409",
-    "prev_id": "14173313601480630406",
+    "prev_id": "14173313601480630406F",
     "next_id": "204069051240527734",
     "data": {
       "dialogue_type": "Topic",

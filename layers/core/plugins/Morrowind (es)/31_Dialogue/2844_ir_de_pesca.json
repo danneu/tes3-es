@@ -10,6 +10,53 @@
     "flags": "",
     "id": "2785832256428816452",
     "prev_id": "",
+    "next_id": "2785832256428816452F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Blatta Hateria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estoy preparada para llevarte a Holamayan en cuanto estés preparado para viajar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_Milo_hola_go",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2785832256428816452F",
+    "prev_id": "2785832256428816452",
     "next_id": "20264181701033523878",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "20264181701033523878",
-    "prev_id": "2785832256428816452",
+    "prev_id": "2785832256428816452F",
+    "next_id": "20264181701033523878F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Blatta Hateria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, ven a verme cuando estés preparado para partir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20264181701033523878F",
+    "prev_id": "20264181701033523878",
     "next_id": "2819428756258831443",
     "data": {
       "dialogue_type": "Topic",
@@ -84,6 +200,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -92,7 +219,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2819428756258831443",
-    "prev_id": "20264181701033523878",
+    "prev_id": "20264181701033523878F",
+    "next_id": "2819428756258831443F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Blatta Hateria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Estoy lista para llevarte a Holamayan cuando estés preparado para viajar. Y aquí estaré para ofrecerte ese servicio siempre que lo necesites.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal A2_4_Milo_hola_go 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2819428756258831443F",
+    "prev_id": "2819428756258831443",
     "next_id": "2403323401419630561",
     "data": {
       "dialogue_type": "Topic",
@@ -131,6 +316,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal A2_4_Milo_hola_go 1"
@@ -139,7 +335,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2403323401419630561",
-    "prev_id": "2819428756258831443",
+    "prev_id": "2819428756258831443F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

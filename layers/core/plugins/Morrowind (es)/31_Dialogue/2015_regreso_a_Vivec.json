@@ -10,6 +10,64 @@
     "flags": "",
     "id": "166801710719804332",
     "prev_id": "",
+    "next_id": "166801710719804332F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vevrana aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cuando estés preparado, aquí estaré, esperando.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Vevrana Aryon; Journal \"A2_4_MiloGone\" >= 20; 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166801710719804332F",
+    "prev_id": "166801710719804332",
     "next_id": "2799136892859529576",
     "data": {
       "dialogue_type": "Topic",
@@ -48,6 +106,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Vevrana Aryon; Journal \"A2_4_MiloGone\" >= 20; 2"
@@ -56,7 +125,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2799136892859529576",
-    "prev_id": "166801710719804332",
+    "prev_id": "166801710719804332F",
+    "next_id": "2799136892859529576F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vevrana aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces estoy lista para llevarte a Ebonheart cuando estés preparado para viajar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Vevrana Aryon; Journal \"A2_4_MiloGone\" >= 20; 1;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2799136892859529576F",
+    "prev_id": "2799136892859529576",
     "next_id": "4809240791970322821",
     "data": {
       "dialogue_type": "Topic",
@@ -95,6 +222,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Vevrana Aryon; Journal \"A2_4_MiloGone\" >= 20; 1;"
@@ -103,7 +241,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4809240791970322821",
-    "prev_id": "2799136892859529576",
+    "prev_id": "2799136892859529576F",
+    "next_id": "4809240791970322821F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vevrana aryon",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu regreso a Vivec será en barco y desembarcarás en los Muelles del Oeste de Ebonheart. ¿Estás preparado?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_4_MiloGone",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Vevrana Aryon; Journal \"A2_4_MiloGone\" >= 20\r\nChoice \"Sí\" 1 \"Aún no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "4809240791970322821F",
+    "prev_id": "4809240791970322821",
     "next_id": "202972562615025726",
     "data": {
       "dialogue_type": "Topic",
@@ -131,6 +316,17 @@
           "type": "Integer",
           "data": 20
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Vevrana Aryon; Journal \"A2_4_MiloGone\" >= 20\r\nChoice \"Sí\" 1 \"Aún no.\" 2"
@@ -139,7 +335,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "202972562615025726",
-    "prev_id": "4809240791970322821",
+    "prev_id": "4809240791970322821F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

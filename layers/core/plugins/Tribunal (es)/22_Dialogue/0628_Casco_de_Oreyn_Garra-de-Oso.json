@@ -328,6 +328,64 @@
     "flags": "",
     "id": "23093205851355327638",
     "prev_id": "22797216421192210724",
+    "next_id": "23093205851355327638F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debo admitir que esta pieza apenas la conozco. Tendré que investigarla un poco más. ¿Estarías dispuesto a venderla? ¿O tal vez a donarla? Puedo ofrecerte 30 000 de oro si decides venderla.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "helmbearclaw",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Vende el objeto.\" 1 \"Quédate con el objeto.\" 2 \"Dona el objeto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23093205851355327638F",
+    "prev_id": "23093205851355327638",
     "next_id": "8207512440813297",
     "data": {
       "dialogue_type": "Topic",
@@ -366,6 +424,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Vende el objeto.\" 1 \"Quédate con el objeto.\" 2 \"Dona el objeto.\" 3"
@@ -374,7 +443,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8207512440813297",
-    "prev_id": "23093205851355327638",
+    "prev_id": "23093205851355327638F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

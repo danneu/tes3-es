@@ -226,7 +226,7 @@
     "flags": "",
     "id": "15361222941753127625",
     "prev_id": "12993130321037930670",
-    "next_id": "11379118941493716842",
+    "next_id": "15361222941753127625F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -242,14 +242,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Tus palabras no me convencen. Sí, dices que esta ley es injusta, pero ¿cómo voy a confiar en un Telvanni? Si me demuestras que tú mismo eres honorable y justo, volveré a escuchar tus palabras.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15361222941753127625F",
+    "prev_id": "15361222941753127625",
+    "next_id": "11379118941493716842",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlaren ramoran",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus palabras no me convencen. Sí, dices que esta ley es injusta, pero ¿cómo voy a confiar en un Telvanni? Si me demuestras que tú misma eres honorable y justo, volveré a escuchar tus palabras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "11379118941493716842",
-    "prev_id": "15361222941753127625",
+    "prev_id": "15361222941753127625F",
     "next_id": "32501136892082331421",
     "data": {
       "dialogue_type": "Topic",
@@ -274,7 +322,7 @@
     "flags": "",
     "id": "32501136892082331421",
     "prev_id": "11379118941493716842",
-    "next_id": "",
+    "next_id": "32501136892082331421F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -290,7 +338,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Disculpa la interrupción, pero por lo que he oído, no eres amigo de la Casa Redoran. Si no confío en ti, no escucharé tus palabras.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32501136892082331421F",
+    "prev_id": "32501136892082331421",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "brara morvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Disculpa la interrupción, pero por lo que he oído, no eres amiga de la Casa Redoran. Si no confío en ti, no escucharé tus palabras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

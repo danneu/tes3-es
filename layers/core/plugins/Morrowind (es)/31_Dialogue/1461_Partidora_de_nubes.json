@@ -129,7 +129,7 @@
     "flags": "",
     "id": "307149423293015607",
     "prev_id": "971224391425227064",
-    "next_id": "9126137691851022437",
+    "next_id": "307149423293015607F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -156,6 +156,64 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hlormar Wine-Sot\r\nAiWander 0 0 0 0 0 0\r\nJournal \"MV_AbusedHealer\" 80\r\nModDisposition -100\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "307149423293015607F",
+    "prev_id": "307149423293015607",
+    "next_id": "9126137691851022437",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlormar wine-sot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has tomado una decisión muy, pero muy mala, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Hlormar Wine-Sot\r\nAiWander 0 0 0 0 0 0\r\nJournal \"MV_AbusedHealer\" 80\r\nModDisposition -100\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -164,8 +222,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9126137691851022437",
-    "prev_id": "307149423293015607",
-    "next_id": "17661150863116919945",
+    "prev_id": "307149423293015607F",
+    "next_id": "9126137691851022437F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -192,6 +250,64 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Hlormar Wine-Sot\r\nPlayer->RemoveItem \"cloudcleaver_unique\" 1\r\nAddItem \"cloudcleaver_unique\" 1\r\nPlayer->ModStrength 2\r\nAiWander 0,0,60,30,10,0,0,0,0,0,0\r\nMessageBox \"Tu Fuerza ha aumentado en 2.\"\r\nJournal \"MV_abusedhealer\" 85"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9126137691851022437F",
+    "prev_id": "9126137691851022437",
+    "next_id": "17661150863116919945",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hlormar wine-sot",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, gracias, amiga. Vi cómo admirabas la manera en que peleé contra esa vieja bruja, incluso sin una hoja afilada en la mano. No tengo dinero ni tesoros con que agradecerte la ayuda, pero puedo darte unos cuantos consejos para que seas más fuerte en la pelea.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Hlormar Wine-Sot\r\nPlayer->RemoveItem \"cloudcleaver_unique\" 1\r\nAddItem \"cloudcleaver_unique\" 1\r\nPlayer->ModStrength 2\r\nAiWander 0,0,60,30,10,0,0,0,0,0,0\r\nMessageBox \"Tu Fuerza ha aumentado en 2.\"\r\nJournal \"MV_abusedhealer\" 85"
@@ -200,7 +316,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17661150863116919945",
-    "prev_id": "9126137691851022437",
+    "prev_id": "9126137691851022437F",
     "next_id": "30762243651249824115",
     "data": {
       "dialogue_type": "Topic",
@@ -344,7 +460,7 @@
     "flags": "",
     "id": "75769062165320288",
     "prev_id": "117453099256346415",
-    "next_id": "58882709432450534",
+    "next_id": "75769062165320288F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -371,6 +487,64 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sosia Caristiana\r\nJournal \"MV_AbusedHealer\" 75\r\nplayer->additem \"P_Restore_Health_E\" 1\r\nplayer->additem \"P_Restore_Fatigue_Q\" 1\r\nplayer->additem \"P_Fortify_Health_Q\" 1\r\nremoveitem \"P_Restore_Health_E\" 1\r\nremoveitem \"P_Restore_Fatigue_Q\" 1\r\nremoveitem \"P_Fortify_Health_Q\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "75769062165320288F",
+    "prev_id": "75769062165320288",
+    "next_id": "58882709432450534",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sosia caristiana",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La obsesión de Hlormar por esa hacha lo llevó a la muerte. La dejaré en manos de alguien que sepa usarla bien. Gracias por la ayuda, amiga. Creo que ese exaltado me habría matado si no hubieras intervenido. Toma, llévate estas pociones como regalo, y búscame si alguna vez necesitas mis servicios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_AbusedHealer",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sosia Caristiana\r\nJournal \"MV_AbusedHealer\" 75\r\nplayer->additem \"P_Restore_Health_E\" 1\r\nplayer->additem \"P_Restore_Fatigue_Q\" 1\r\nplayer->additem \"P_Fortify_Health_Q\" 1\r\nremoveitem \"P_Restore_Health_E\" 1\r\nremoveitem \"P_Restore_Fatigue_Q\" 1\r\nremoveitem \"P_Fortify_Health_Q\" 1"
@@ -379,7 +553,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "58882709432450534",
-    "prev_id": "75769062165320288",
+    "prev_id": "75769062165320288F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

@@ -10,6 +10,42 @@
     "flags": "",
     "id": "2588527531239919989",
     "prev_id": "",
+    "next_id": "2588527531239919989F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "flaenia amiulusus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2588527531239919989F",
+    "prev_id": "2588527531239919989",
     "next_id": "125361080989081345",
     "data": {
       "dialogue_type": "Topic",
@@ -26,14 +62,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "125361080989081345",
-    "prev_id": "2588527531239919989",
+    "prev_id": "2588527531239919989F",
+    "next_id": "125361080989081345F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "angoril",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "125361080989081345F",
+    "prev_id": "125361080989081345",
     "next_id": "284171667986210487",
     "data": {
       "dialogue_type": "Topic",
@@ -50,14 +134,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "284171667986210487",
-    "prev_id": "125361080989081345",
+    "prev_id": "125361080989081345F",
+    "next_id": "284171667986210487F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dumbuk gro-bolak",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "284171667986210487F",
+    "prev_id": "284171667986210487",
     "next_id": "229532060756988184",
     "data": {
       "dialogue_type": "Topic",
@@ -74,14 +206,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "229532060756988184",
-    "prev_id": "284171667986210487",
+    "prev_id": "284171667986210487F",
+    "next_id": "229532060756988184F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "snorri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "229532060756988184F",
+    "prev_id": "229532060756988184",
     "next_id": "6507218652457231978",
     "data": {
       "dialogue_type": "Topic",
@@ -98,14 +278,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "6507218652457231978",
-    "prev_id": "229532060756988184",
+    "prev_id": "229532060756988184F",
+    "next_id": "6507218652457231978F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "miles gloriosus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6507218652457231978F",
+    "prev_id": "6507218652457231978",
     "next_id": "20512563859552777",
     "data": {
       "dialogue_type": "Topic",
@@ -122,14 +350,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "20512563859552777",
-    "prev_id": "6507218652457231978",
+    "prev_id": "6507218652457231978F",
+    "next_id": "20512563859552777F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "garothmuk gro-muzgub",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20512563859552777F",
+    "prev_id": "20512563859552777",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -146,7 +422,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No tiene ciencia. Consíguete un martillo de armero y ponte a dar golpes. Claro que no vas a golpear literalmente el filo de una espada con el martillo. A menos que seas un bárbaro. El \"martillo de armero\" no es más que un lote completo, un juego portátil para mantener la armadura y las armas en campaña. Y mi consejo es que le pagues a un herrero las reparaciones, a menos que tengas buena mano como armero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ";smith; warrior; crusader; knight; master-at-arms; drillmaster;"
   }
 ]

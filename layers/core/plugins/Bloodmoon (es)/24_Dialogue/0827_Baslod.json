@@ -129,6 +129,53 @@
     "flags": "",
     "id": "223453039296044114",
     "prev_id": "3144981641630825073",
+    "next_id": "223453039296044114F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Creo que te habrá dejado algunas armas en lo alto de la torre de la oficina minera de la colonia: un arco y una flecha con un veneno muy potente. Yo, por mi parte, aporté un pergamino que puede ayudar a que la flecha dé en el blanco y a que nadie te vea. Para no correr riesgos, te sugiero que te quedes en la torre. Cuando estés listo, prepara el arco para indicarle a Baslod que ataque. Él alejará a los guardias, y entonces golpeas tú. Con el asesinato de Falco, la colonia se vendrá abajo en muy poco tiempo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_12a 10\r\nStartScript ColonyAssassin"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "223453039296044114F",
+    "prev_id": "223453039296044114",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -155,6 +202,17 @@
         "value": {
           "type": "Integer",
           "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

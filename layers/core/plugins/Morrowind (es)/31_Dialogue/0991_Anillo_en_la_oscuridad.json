@@ -46,6 +46,86 @@
     "flags": "",
     "id": "12934243098927089",
     "prev_id": "9896327551850022158",
+    "next_id": "12934243098927089F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo has hecho bien, y tengo claro que estabas destinado a quedarte el anillo, a guardarlo bien y a usarlo al servicio de los Nueve. Felicidades. Vuelve a hablar conmigo cuando estés preparado para emprender otra de las Búsquedas del oráculo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC25_JonHawker",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ring_wind_unique",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC25_JonHawker_free",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC25_JonHawker 50\r\nModPCFacRep, 10, \"Imperial Cult\"\r\nplayer->modReputation 1\r\nmodDisposition 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12934243098927089F",
+    "prev_id": "12934243098927089",
     "next_id": "1621797703272931133",
     "data": {
       "dialogue_type": "Topic",
@@ -106,6 +186,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC25_JonHawker 50\r\nModPCFacRep, 10, \"Imperial Cult\"\r\nplayer->modReputation 1\r\nmodDisposition 10\r\nGoodbye"
@@ -114,7 +205,87 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1621797703272931133",
-    "prev_id": "12934243098927089",
+    "prev_id": "12934243098927089F",
+    "next_id": "1621797703272931133F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Qué extraño! Y estos símbolos de Zenithar: llevan encantamientos notables, sorprendentemente apropiados para el dios al que honran. Me pregunto... ¿te habrá puesto a prueba un avatar del mismísimo dios Zenithar? Extraño. Muy extraño. Pero lo has hecho bien, y tengo claro que estabas destinado a quedarte el anillo, a guardarlo bien y a usarlo al servicio de los Nueve. ¡Felicidades! Vuelve a hablar conmigo cuando estés preparado para emprender otra de las Búsquedas del oráculo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC25_JonHawker",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ring_wind_unique",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC25_JonHawker_free",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC25_JonHawker 50\r\nModPCFacRep, 10, \"Imperial Cult\"\r\nplayer->modReputation 2\r\nmodDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1621797703272931133F",
+    "prev_id": "1621797703272931133",
     "next_id": "186405935283923376",
     "data": {
       "dialogue_type": "Topic",
@@ -175,6 +346,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC25_JonHawker 50\r\nModPCFacRep, 10, \"Imperial Cult\"\r\nplayer->modReputation 2\r\nmodDisposition 10"
@@ -183,7 +365,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "186405935283923376",
-    "prev_id": "1621797703272931133",
+    "prev_id": "1621797703272931133F",
     "next_id": "17084184652631026127",
     "data": {
       "dialogue_type": "Topic",
@@ -242,6 +424,75 @@
     "flags": "",
     "id": "17084184652631026127",
     "prev_id": "186405935283923376",
+    "next_id": "17084184652631026127F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Lalatia Varian",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo has hecho bien, y tengo claro que estabas destinado a quedarte el anillo, a guardarlo bien y a usarlo al servicio de los Nueve. Felicidades. Vuelve a hablar conmigo cuando estés preparado para emprender otra de las Búsquedas del oráculo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC25_JonHawker",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "ring_wind_unique",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal IC25_JonHawker 50\r\nModPCFacRep, 10, \"Imperial Cult\"\r\nplayer->modReputation 1\r\nmodDisposition 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17084184652631026127F",
+    "prev_id": "17084184652631026127",
     "next_id": "25464265042993915866",
     "data": {
       "dialogue_type": "Topic",
@@ -291,6 +542,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal IC25_JonHawker 50\r\nModPCFacRep, 10, \"Imperial Cult\"\r\nplayer->modReputation 1\r\nmodDisposition 10\r\nGoodbye"
@@ -299,7 +561,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25464265042993915866",
-    "prev_id": "17084184652631026127",
+    "prev_id": "17084184652631026127F",
     "next_id": "18440295322599226346",
     "data": {
       "dialogue_type": "Topic",

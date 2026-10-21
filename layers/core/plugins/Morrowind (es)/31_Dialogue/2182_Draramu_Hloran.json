@@ -106,7 +106,7 @@
     "flags": "",
     "id": "8784309361493614233",
     "prev_id": "374758521394322560",
-    "next_id": "",
+    "next_id": "8784309361493614233F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -122,7 +122,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Sí, la conozco, aunque eso no es asunto tuyo. Deberías irte de aquí, desconocido. No eres bienvenido.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8784309361493614233F",
+    "prev_id": "8784309361493614233",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "maranique jolvanne",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, la conozco, aunque eso no es asunto tuyo. Deberías irte de aquí, desconocido. No eres bienvenida.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

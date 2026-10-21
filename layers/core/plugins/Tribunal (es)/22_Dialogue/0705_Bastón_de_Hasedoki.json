@@ -375,6 +375,53 @@
     "flags": "",
     "id": "1253018739295811326",
     "prev_id": "1397718221718915710",
+    "next_id": "1253018739295811326F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me pregunto si las historias serán ciertas o no. ¿De verdad está el alma de Hasedoki en este bastón? Sea como sea, ¿estás dispuesto a desprenderte de él? Puedo ofrecerte 30 000 de oro por él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "staffhasedoki",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Vende el objeto.\" 1 \"Quédate con el objeto.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1253018739295811326F",
+    "prev_id": "1253018739295811326",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -398,6 +445,17 @@
         "function": "VariableCompare",
         "comparison": "Equal",
         "id": "staffhasedoki",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
         "value": {
           "type": "Integer",
           "data": 1

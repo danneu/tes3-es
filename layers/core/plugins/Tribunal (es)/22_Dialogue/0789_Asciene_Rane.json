@@ -34,7 +34,7 @@
     "flags": "",
     "id": "23404284612240822214",
     "prev_id": "1392327964637821771",
-    "next_id": "",
+    "next_id": "23404284612240822214F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -50,7 +50,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Soy Asciene Rane. ¿En qué puedo ayudarte, amigo?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23404284612240822214F",
+    "prev_id": "23404284612240822214",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "asciene rane",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Soy Asciene Rane. ¿En qué puedo ayudarte, amiga?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   }
 ]

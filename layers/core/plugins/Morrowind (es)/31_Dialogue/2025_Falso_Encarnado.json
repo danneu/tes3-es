@@ -10,6 +10,64 @@
     "flags": "",
     "id": "9395619710993525",
     "prev_id": "",
+    "next_id": "9395619710993525F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He oído que TÚ eres un Falso Encarnado. Aún no estoy convencido, pero ya no confío en ti. Al igual que Elvil Vidron, si tu afirmación es cierta, debes demostrárselo al archicanónigo Saryoni, en Vivec.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9395619710993525F",
+    "prev_id": "9395619710993525",
     "next_id": "473725358266963269",
     "data": {
       "dialogue_type": "Topic",
@@ -48,6 +106,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -56,7 +125,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "473725358266963269",
-    "prev_id": "9395619710993525",
+    "prev_id": "9395619710993525F",
     "next_id": "2878448875288597",
     "data": {
       "dialogue_type": "Topic",
@@ -212,6 +281,53 @@
     "flags": "",
     "id": "2740730168508410302",
     "prev_id": "29734213442724123767",
+    "next_id": "2740730168508410302F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tuls valen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Elvil Vidron hará penitencia por sus errores, pero me alegra que no lo hayas matado. Acepta, por favor, estas pociones de curación como gratificación por la sabiduría que mostraste en este asunto. ¿Estás preparado para más tareas?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_FalseIncarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_FalseIncarnate 100\r\nPlayer->AddItem \"p_restore_health_e\" 3\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2740730168508410302F",
+    "prev_id": "2740730168508410302",
     "next_id": "9522118712685313498",
     "data": {
       "dialogue_type": "Topic",
@@ -239,6 +355,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_FalseIncarnate 100\r\nPlayer->AddItem \"p_restore_health_e\" 3\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 10"
@@ -247,7 +374,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "9522118712685313498",
-    "prev_id": "2740730168508410302",
+    "prev_id": "2740730168508410302F",
     "next_id": "28513173801072011314",
     "data": {
       "dialogue_type": "Topic",

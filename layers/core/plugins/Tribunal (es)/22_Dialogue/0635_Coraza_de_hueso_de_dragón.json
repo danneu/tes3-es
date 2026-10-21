@@ -104,6 +104,53 @@
     "flags": "",
     "id": "1812317778826125554",
     "prev_id": "1620752211395211985",
+    "next_id": "1812317778826125554F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás completamente seguro? Ah, en fin. Quizá más adelante podamos volver a tratarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1812317778826125554F",
+    "prev_id": "1812317778826125554",
     "next_id": "10840207492056521025",
     "data": {
       "dialogue_type": "Topic",
@@ -131,6 +178,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -139,7 +197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10840207492056521025",
-    "prev_id": "1812317778826125554",
+    "prev_id": "1812317778826125554F",
     "next_id": "1601212990146329935",
     "data": {
       "dialogue_type": "Topic",
@@ -328,6 +386,64 @@
     "flags": "",
     "id": "1103713501842919912",
     "prev_id": "3223786942819515408",
+    "next_id": "1103713501842919912F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, la definición misma de un artefacto. Ya no las hacen como antes, ¿eh, %PCName? Entonces, ¿estás dispuesto a desprenderte de ella? Puedo ofrecerte 30 000 de oro por ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "dragonbone",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Blade",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Vende el objeto.\" 1 \"Quédate con el objeto\" 2 \"Dona el objeto.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1103713501842919912F",
+    "prev_id": "1103713501842919912",
     "next_id": "221977255122787904",
     "data": {
       "dialogue_type": "Topic",
@@ -366,6 +482,17 @@
           "type": "Integer",
           "data": 40
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Vende el objeto.\" 1 \"Quédate con el objeto\" 2 \"Dona el objeto.\" 3"
@@ -374,7 +501,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "221977255122787904",
-    "prev_id": "1103713501842919912",
+    "prev_id": "1103713501842919912F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

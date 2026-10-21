@@ -1437,7 +1437,7 @@
     "flags": "",
     "id": "20350132152822620378",
     "prev_id": "14370276011277725792",
-    "next_id": "315151280209596330",
+    "next_id": "20350132152822620378F",
     "data": {
       "dialogue_type": "Persuasion",
       "disposition": 0,
@@ -1464,6 +1464,64 @@
           "type": "Integer",
           "data": 110
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20350132152822620378F",
+    "prev_id": "20350132152822620378",
+    "next_id": "315151280209596330",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entiendo que tienes una deuda por pagar, amiga. Algo de unas alhajas extraviadas. No trato con quien no cumple un acuerdo. Para vivir fuera de la ley hace falta cierta honradez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_BanditVictim",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1472,8 +1530,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "315151280209596330",
-    "prev_id": "20350132152822620378",
-    "next_id": "2350820932343717228",
+    "prev_id": "20350132152822620378F",
+    "next_id": "315151280209596330F",
     "data": {
       "dialogue_type": "Persuasion",
       "disposition": 0,
@@ -1500,6 +1558,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "315151280209596330F",
+    "prev_id": "315151280209596330",
+    "next_id": "2350820932343717228",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Thieves Guild",
+    "speaker_cell": "Caldera",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entiendo que tienes una deuda por pagar, amiga. Algo de unas alhajas extraviadas. No trato con quien no cumple un acuerdo. Para vivir fuera de la ley hace falta cierta honradez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_BanditVictim",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1508,7 +1624,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2350820932343717228",
-    "prev_id": "315151280209596330",
+    "prev_id": "315151280209596330F",
     "next_id": "27431251821030328588",
     "data": {
       "dialogue_type": "Persuasion",

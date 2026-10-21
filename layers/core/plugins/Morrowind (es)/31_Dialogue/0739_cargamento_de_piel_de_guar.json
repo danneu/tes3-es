@@ -46,7 +46,7 @@
     "flags": "",
     "id": "139545371908222455",
     "prev_id": "8083108423229214523",
-    "next_id": "11082198441326114665",
+    "next_id": "139545371908222455F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "AddTopic \"pieles de Marsus Tullius\"\r\nJournal \"MV_InnocentAshlanders\" 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "139545371908222455F",
+    "prev_id": "139545371908222455",
+    "next_id": "11082198441326114665",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "marsus tullius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Eran de los rebaños Erabenimsun? ¡No tenía idea! Espero que les hayas dado mis disculpas, amiga. No tengo nada contra esa gente ni quiero tenerlo. Supongo que tendré que conseguir otro guar, entonces. Te diría que fueras a ver a mi padre por tu gratificación, pero él era quien pagaba este viaje. Sin esas pieles, no creo que pueda pagarte. Gracias otra vez.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MV_InnocentAshlanders",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "AddTopic \"pieles de Marsus Tullius\"\r\nJournal \"MV_InnocentAshlanders\" 110"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11082198441326114665",
-    "prev_id": "139545371908222455",
+    "prev_id": "139545371908222455F",
     "next_id": "11577176101811226318",
     "data": {
       "dialogue_type": "Topic",
@@ -331,7 +389,7 @@
     "flags": "",
     "id": "27523249782809726636",
     "prev_id": "568031035161126426",
-    "next_id": "10978552115465249",
+    "next_id": "27523249782809726636F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -358,6 +416,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_InnocentAshlanders\" 85\r\nRemoveItem \"Ingred_Guar_Hide_Marsus\" 5\r\nHairan->RemoveItem \"Ingred_Guar_Hide_Marsus\" 5\r\nPlayer->AddItem \"Ingred_Guar_Hide_Marsus\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27523249782809726636F",
+    "prev_id": "27523249782809726636",
+    "next_id": "10978552115465249",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinti",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, %PCName. Hazle saber a este mercader que, si vuelve a poner un pie en nuestras tierras, no seremos tan generosos con él, sea amigo tuyo o no. Viaja con velocidad, mi amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_InnocentAshlanders\" 85\r\nRemoveItem \"Ingred_Guar_Hide_Marsus\" 5\r\nHairan->RemoveItem \"Ingred_Guar_Hide_Marsus\" 5\r\nPlayer->AddItem \"Ingred_Guar_Hide_Marsus\" 10"
@@ -366,8 +482,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10978552115465249",
-    "prev_id": "27523249782809726636",
-    "next_id": "12375534273582296",
+    "prev_id": "27523249782809726636F",
+    "next_id": "10978552115465249F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -394,6 +510,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_InnocentAshlanders\" 80\r\nRemoveItem \"Herder's Belt\" 1\r\nPlayer->AddItem \"Herder's Belt\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10978552115465249F",
+    "prev_id": "10978552115465249",
+    "next_id": "12375534273582296",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tinti",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si esa es tu decisión, %PCName, que así sea. Ten, toma esto como muestra de nuestra amistad. Espero que volvamos a vernos. Viaja con los vientos, mi amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_InnocentAshlanders\" 80\r\nRemoveItem \"Herder's Belt\" 1\r\nPlayer->AddItem \"Herder's Belt\" 1"
@@ -402,7 +576,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12375534273582296",
-    "prev_id": "10978552115465249",
+    "prev_id": "10978552115465249F",
     "next_id": "19728522333519971",
     "data": {
       "dialogue_type": "Topic",
@@ -580,7 +754,7 @@
     "flags": "",
     "id": "18488254321437729617",
     "prev_id": "2158532528900332511",
-    "next_id": "2575881562722713761",
+    "next_id": "18488254321437729617F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -607,6 +781,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_InnocentAshlanders\" 85\r\nRemoveItem \"Ingred_Guar_Hide_Marsus\" 5\r\nTinti->RemoveItem \"Ingred_Guar_Hide_Marsus\" 5\r\nPlayer->AddItem \"Ingred_Guar_Hide_Marsus\" 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18488254321437729617F",
+    "prev_id": "18488254321437729617",
+    "next_id": "2575881562722713761",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hairan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, %PCName. Hazle saber a este mercader que, si vuelve a poner un pie en nuestras tierras, no seremos tan generosos con él, sea amigo tuyo o no. Viaja con velocidad, mi amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_InnocentAshlanders\" 85\r\nRemoveItem \"Ingred_Guar_Hide_Marsus\" 5\r\nTinti->RemoveItem \"Ingred_Guar_Hide_Marsus\" 5\r\nPlayer->AddItem \"Ingred_Guar_Hide_Marsus\" 10"
@@ -615,8 +847,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2575881562722713761",
-    "prev_id": "18488254321437729617",
-    "next_id": "24627443908314285",
+    "prev_id": "18488254321437729617F",
+    "next_id": "2575881562722713761F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -643,6 +875,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_InnocentAshlanders\" 80\r\nRemoveItem \"Herder's Belt\" 1\r\nPlayer->AddItem \"Herder's Belt\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2575881562722713761F",
+    "prev_id": "2575881562722713761",
+    "next_id": "24627443908314285",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hairan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si esa es tu decisión, %PCName, que así sea. Ten, toma esto como muestra de nuestra amistad. Espero que volvamos a vernos. Viaja con los vientos, mi amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_InnocentAshlanders\" 80\r\nRemoveItem \"Herder's Belt\" 1\r\nPlayer->AddItem \"Herder's Belt\" 1"
@@ -651,7 +941,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24627443908314285",
-    "prev_id": "2575881562722713761",
+    "prev_id": "2575881562722713761F",
     "next_id": "2661929332129984516",
     "data": {
       "dialogue_type": "Topic",

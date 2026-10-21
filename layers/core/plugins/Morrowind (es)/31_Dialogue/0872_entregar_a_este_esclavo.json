@@ -292,7 +292,7 @@
     "flags": "",
     "id": "398516357382115214",
     "prev_id": "18926178251516316180",
-    "next_id": "1882929519273112565",
+    "next_id": "398516357382115214F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -319,6 +319,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_SlaveMule\" 30\r\nAddTopic \"Relam Arinith\"\r\n\"Rabinna\"->AiFollowCell Player \"Balmora, Casa de Vorar Helas\" 0, 22, 19, 5, 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "398516357382115214F",
+    "prev_id": "398516357382115214",
+    "next_id": "1882929519273112565",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Relam Arinith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. A Helas lo encontrarás en Balmora, en la parte este de la ciudad. Solo dile que te manda Relam Arinith. Ten cuidado con este esclavo, amiga. Vale más de lo que te imaginas. Rabinna no parecerá gran cosa, pero lo que cuenta es lo de dentro. ¿Me entiendes?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_SlaveMule\" 30\r\nAddTopic \"Relam Arinith\"\r\n\"Rabinna\"->AiFollowCell Player \"Balmora, Casa de Vorar Helas\" 0, 22, 19, 5, 0"
@@ -327,7 +385,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1882929519273112565",
-    "prev_id": "398516357382115214",
+    "prev_id": "398516357382115214F",
     "next_id": "208023411785713753",
     "data": {
       "dialogue_type": "Topic",

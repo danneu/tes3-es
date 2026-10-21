@@ -386,6 +386,64 @@
     "flags": "",
     "id": "243892399810131409",
     "prev_id": "30948127551818925322",
+    "next_id": "243892399810131409F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si encantas un objeto tú mismo, solo puedes encantar objetos con efectos de hechizo que conozcas, y que lo consigas o no depende de tu habilidad de encantar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "243892399810131409F",
+    "prev_id": "243892399810131409",
     "next_id": "273678786306699443",
     "data": {
       "dialogue_type": "Topic",
@@ -401,7 +459,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Si encantas un objeto tú mismo, solo puedes encantar objetos con efectos de hechizo que conozcas, y que lo consigas o no depende de tu habilidad de encantar.",
+    "text": "Si encantas un objeto tú misma, solo puedes encantar objetos con efectos de hechizo que conozcas, y que lo consigas o no depende de tu habilidad de encantar.",
     "filters": [
       {
         "index": 0,
@@ -424,6 +482,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;"
@@ -432,8 +501,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "273678786306699443",
-    "prev_id": "243892399810131409",
-    "next_id": "171832974755957275",
+    "prev_id": "243892399810131409F",
+    "next_id": "273678786306699443F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -471,6 +540,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "273678786306699443F",
+    "prev_id": "273678786306699443",
+    "next_id": "171832974755957275",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si encantas un objeto tú misma, solo puedes encantar objetos con efectos de hechizo que conozcas, y que lo consigas o no depende de tu habilidad de encantar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;"
@@ -479,8 +617,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "171832974755957275",
-    "prev_id": "273678786306699443",
-    "next_id": "2467029664521017120",
+    "prev_id": "273678786306699443F",
+    "next_id": "171832974755957275F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -518,6 +656,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "171832974755957275F",
+    "prev_id": "171832974755957275",
+    "next_id": "2467029664521017120",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para encantar un objeto tú misma, usa una gema de alma con poder suficiente para sostener los encantamientos que quieras añadir. Y ten algo de habilidad para encantar, o fallarás y desperdiciarás la gema de alma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;"
@@ -526,8 +733,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2467029664521017120",
-    "prev_id": "171832974755957275",
-    "next_id": "234968216285729093",
+    "prev_id": "171832974755957275F",
+    "next_id": "2467029664521017120F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -565,6 +772,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2467029664521017120F",
+    "prev_id": "2467029664521017120",
+    "next_id": "234968216285729093",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Para encantar un objeto tú misma, usa una gema de alma con poder suficiente para sostener los encantamientos que quieras añadir. Y ten algo de habilidad para encantar, o fallarás y desperdiciarás la gema de alma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;"
@@ -573,7 +849,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "234968216285729093",
-    "prev_id": "2467029664521017120",
+    "prev_id": "2467029664521017120F",
     "next_id": "2470698081627526022",
     "data": {
       "dialogue_type": "Topic",
@@ -762,7 +1038,7 @@
     "flags": "",
     "id": "187230087287803962",
     "prev_id": "10423231401101424940",
-    "next_id": "1883230673758614623",
+    "next_id": "187230087287803962F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -789,6 +1065,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "187230087287803962F",
+    "prev_id": "187230087287803962",
+    "next_id": "1883230673758614623",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter Service",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encantar objetos tú misma, con tu propia habilidad, o acudir a un encantador, que pone la suya para hacer el objeto y cobra caro por el servicio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;"
@@ -797,8 +1131,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1883230673758614623",
-    "prev_id": "187230087287803962",
-    "next_id": "791026209136784356",
+    "prev_id": "187230087287803962F",
+    "next_id": "1883230673758614623F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -825,6 +1159,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1883230673758614623F",
+    "prev_id": "1883230673758614623",
+    "next_id": "791026209136784356",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Enchanter",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encantar objetos tú misma, con tu propia habilidad, o acudir a un encantador, que pone la suya para hacer el objeto y cobra caro por el servicio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;"
@@ -833,8 +1225,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "791026209136784356",
-    "prev_id": "1883230673758614623",
-    "next_id": "1383815432958015468",
+    "prev_id": "1883230673758614623F",
+    "next_id": "791026209136784356F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -872,6 +1264,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "791026209136784356F",
+    "prev_id": "791026209136784356",
+    "next_id": "1383815432958015468",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres que un encantador te encante un objeto, llévaselo junto con una gema de alma que le dé poder. Para encantarlo tú misma necesitarás una gema de alma con poder suficiente para sostener los encantamientos que quieras añadir. Y ten algo de habilidad para encantar, o fallarás y desperdiciarás la gema de alma. Cuando lo encantas tú misma, solo puedes encantarlo con efectos de hechizo que conozcas, y que lo consigas o no depende de tu habilidad de encantar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;"
@@ -880,8 +1341,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1383815432958015468",
-    "prev_id": "791026209136784356",
-    "next_id": "23639214012752310949",
+    "prev_id": "791026209136784356F",
+    "next_id": "1383815432958015468F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -908,6 +1369,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1383815432958015468F",
+    "prev_id": "1383815432958015468",
+    "next_id": "23639214012752310949",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si quieres que un encantador te encante un objeto, llévaselo junto con una gema de alma que le dé poder. Para encantarlo tú misma necesitarás una gema de alma con poder suficiente para sostener los encantamientos que quieras añadir. Y ten algo de habilidad para encantar, o fallarás y desperdiciarás la gema de alma. Cuando lo encantas tú misma, solo puedes encantarlo con efectos de hechizo que conozcas, y que lo consigas o no depende de tu habilidad de encantar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;"
@@ -916,7 +1435,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "23639214012752310949",
-    "prev_id": "1383815432958015468",
+    "prev_id": "1383815432958015468F",
     "next_id": "72242525167206804",
     "data": {
       "dialogue_type": "Topic",
@@ -1000,7 +1519,7 @@
     "flags": "",
     "id": "11903260852215612762",
     "prev_id": "72242525167206804",
-    "next_id": "2066294423191916718",
+    "next_id": "11903260852215612762F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1027,6 +1546,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;\r\nchoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11903260852215612762F",
+    "prev_id": "11903260852215612762",
+    "next_id": "2066294423191916718",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Savant",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encantar objetos tú misma, con tu propia habilidad, o acudir a un encantador, que pone la suya para hacer el objeto y cobra caro por el servicio. Para encantar un objeto necesitas el objeto que vas a encantar y una gema de alma con un alma dentro. Una gema de alma tiene que contener un alma; si no, no sirve para encantar. Cada objeto admite una cantidad distinta de encantamientos, y unas gemas de alma son más poderosas que otras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; bard, bookseller, savant; enchanters;\r\nchoice \"Continúa.\" 1"
@@ -1035,8 +1612,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2066294423191916718",
-    "prev_id": "11903260852215612762",
-    "next_id": "",
+    "prev_id": "11903260852215612762F",
+    "next_id": "2066294423191916718F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -1052,7 +1629,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Puedes encantar objetos tú mismo, con tu propia habilidad, o acudir a un encantador, que pone la suya para hacer el objeto y cobra caro por el servicio. Para encantar un objeto necesitas el objeto que vas a encantar y una gema de alma con un alma dentro. Una gema de alma tiene que contener un alma; si no, no sirve para encantar. Cada objeto admite una cantidad distinta de encantamientos, y unas gemas de alma son más poderosas que otras.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; bard, bookseller, savant; enchanters;\r\nchoice \"Continúa.\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2066294423191916718F",
+    "prev_id": "2066294423191916718",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "artisa arelas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes encantar objetos tú misma, con tu propia habilidad, o acudir a un encantador, que pone la suya para hacer el objeto y cobra caro por el servicio. Para encantar un objeto necesitas el objeto que vas a encantar y una gema de alma con un alma dentro. Una gema de alma tiene que contener un alma; si no, no sirve para encantar. Cada objeto admite una cantidad distinta de encantamientos, y unas gemas de alma son más poderosas que otras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "; bard, bookseller, savant; enchanters;\r\nchoice \"Continúa.\" 1"
   }
 ]

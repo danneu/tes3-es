@@ -214,6 +214,53 @@
     "flags": "",
     "id": "276295148148942754",
     "prev_id": "25753238636428",
+    "next_id": "276295148148942754F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manat shimmabadas",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando estés preparado para pagar el rescate.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "276295148148942754F",
+    "prev_id": "276295148148942754",
     "next_id": "21279210302246322895",
     "data": {
       "dialogue_type": "Topic",
@@ -241,6 +288,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -249,7 +307,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21279210302246322895",
-    "prev_id": "276295148148942754",
+    "prev_id": "276295148148942754F",
     "next_id": "1271227115311616258",
     "data": {
       "dialogue_type": "Topic",

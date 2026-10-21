@@ -93,6 +93,53 @@
     "flags": "",
     "id": "16828257892525722321",
     "prev_id": "2449526353749510483",
+    "next_id": "16828257892525722321F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tus cuádruples tareas son para con la Fe, la Familia, los maestros y todo lo que es bueno. Realiza búsquedas sagradas y consigue esplendor para el Templo. Nunca transgredas contra tus hermanos o hermanas, en pensamiento u obra, pues todos somos un solo cuerpo. Si de alguna manera fracasas manteniendo estos ideales, debes hablar con un maestro o el patriarca para ser purificado por tus malas obras. ¿Aún quieres unirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, soy digno.\" 1 \"No\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16828257892525722321F",
+    "prev_id": "16828257892525722321",
     "next_id": "259773258536220260",
     "data": {
       "dialogue_type": "Topic",
@@ -120,6 +167,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, soy digno.\" 1 \"No\" 4"
@@ -128,7 +186,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "259773258536220260",
-    "prev_id": "16828257892525722321",
+    "prev_id": "16828257892525722321F",
     "next_id": "4756214621579618501",
     "data": {
       "dialogue_type": "Topic",
@@ -201,6 +259,64 @@
     "flags": "",
     "id": "27979233641117932546",
     "prev_id": "4756214621579618501",
+    "next_id": "27979233641117932546F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Afirmas cumplir las falsas profecías del \"Encarnado\" y el \"Nerevarine\", pero en realidad eres un agente a sueldo del Servicio de Inteligencia imperial. Eres un forajido y un fraude. Y aun así tienes la osadía de pedir unirte al Templo. ¡Lárgate!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B8_MeetVivec",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "27979233641117932546F",
+    "prev_id": "27979233641117932546",
     "next_id": "2165230551159431977",
     "data": {
       "dialogue_type": "Topic",
@@ -239,6 +355,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -247,7 +374,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2165230551159431977",
-    "prev_id": "27979233641117932546",
+    "prev_id": "27979233641117932546F",
     "next_id": "11604232702047821458",
     "data": {
       "dialogue_type": "Topic",
@@ -295,6 +422,53 @@
     "flags": "",
     "id": "11604232702047821458",
     "prev_id": "2165230551159431977",
+    "next_id": "11604232702047821458F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 8,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Temple",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del Templo. Si deshonras las cuádruples tareas solo una vez, lo consideramos como una lección. Con la expiación, puedes volver a ser un miembro. ¿Deseas expiar tus culpas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, por favor, perdóname.\" 3 \"No\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11604232702047821458F",
+    "prev_id": "11604232702047821458",
     "next_id": "1481013823654411721",
     "data": {
       "dialogue_type": "Topic",
@@ -322,6 +496,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, por favor, perdóname.\" 3 \"No\" 4"
@@ -330,7 +515,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1481013823654411721",
-    "prev_id": "11604232702047821458",
+    "prev_id": "11604232702047821458F",
     "next_id": "738119648426720221",
     "data": {
       "dialogue_type": "Topic",

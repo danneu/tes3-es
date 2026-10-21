@@ -466,6 +466,75 @@
     "flags": "",
     "id": "2426176451479913065",
     "prev_id": "14850115581371211982",
+    "next_id": "2426176451479913065F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Entiendo. Entonces, por ahora no tenemos nada más que discutir. No me disculparé por lo que el Templo ha hecho contra ti ni contra los Sacerdotes Disidentes. Pero sí creo que ya es hora de que cesen esas hostilidades. Lamento que, por el momento, los ordenanzas no estén del todo bajo mi control, así que no puedo garantizar que no te hagan daño. Pero si cambias de opinión y estás dispuesto a reunirte con Vivec, por favor vuelve a verme cuando quieras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Nerevarine",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; CHOICE 5;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2426176451479913065F",
+    "prev_id": "2426176451479913065",
     "next_id": "246461430041054536",
     "data": {
       "dialogue_type": "Topic",
@@ -515,6 +584,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Tholer Saryoni; Journal \"B8_All_Hortator\" >= 50; Journal \"B8_All_Nerevarine\" >= 50; CHOICE 5;"
@@ -523,7 +603,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "246461430041054536",
-    "prev_id": "2426176451479913065",
+    "prev_id": "2426176451479913065F",
     "next_id": "31552175137823012",
     "data": {
       "dialogue_type": "Topic",
@@ -629,6 +709,86 @@
     "flags": "",
     "id": "2271520319176686029",
     "prev_id": "31552175137823012",
+    "next_id": "2271520319176686029F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo siento. Entiendo. Entonces, por ahora no tenemos nada más que discutir. No me disculparé por lo que el Templo ha hecho contra ti ni contra los Sacerdotes Disidentes. Pero sí creo que ya es hora de que cesen esas hostilidades. Lamento que, por el momento, los ordenanzas no estén del todo bajo mi control, así que no puedo garantizar que no te hagan daño. Pero si cambias de opinión y estás dispuesto a reunirte con Vivec, por favor vuelve a verme cuando quieras.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; ;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; CHOICE 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2271520319176686029F",
+    "prev_id": "2271520319176686029",
     "next_id": "8324178951345231004",
     "data": {
       "dialogue_type": "Topic",
@@ -689,6 +849,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Tholer Saryoni; ;Journal A2_6_Incarnate >= 50, PC Reputation >= 50; PC Level >= 20; CHOICE 5"
@@ -697,7 +868,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8324178951345231004",
-    "prev_id": "2271520319176686029",
+    "prev_id": "2271520319176686029F",
     "next_id": "1639989341758330774",
     "data": {
       "dialogue_type": "Topic",
@@ -894,6 +1065,53 @@
     "flags": "",
     "id": "18439160708791703",
     "prev_id": "2043824236701111823",
+    "next_id": "18439160708791703F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tholer saryoni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "La doctrina del Templo sobre el Nerevarine es clara. Las profecías Nerevarine son supersticiones malignas, basadas en mentiras y delirios. No podemos tolerar los ataques contra el Templo. La fe del pueblo en el Tribunal es lo único que nos protege de las huestes de Dagoth Ur. Y tu relación con el servicio de inteligencia del emperador vuelve sospechosas tus motivaciones y tu integridad. Creemos que eres un Falso Encarnado y un peligro para el Templo y para el pueblo dunmer, y nuestros ordenanzas te tratarán como a un enemigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Tholer Saryoni; Journal \"A2_6_Incarnate\" >= 50;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18439160708791703F",
+    "prev_id": "18439160708791703",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -920,6 +1138,17 @@
         "value": {
           "type": "Integer",
           "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

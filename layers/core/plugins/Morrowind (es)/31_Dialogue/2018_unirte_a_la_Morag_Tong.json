@@ -46,6 +46,64 @@
     "flags": "",
     "id": "1709420591376330367",
     "prev_id": "634827443204810172",
+    "next_id": "1709420591376330367F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "eno hlaalu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ha muerto Feruren Oran? Entonces te doy la bienvenida a la Morag Tong, %PCName. Cualquier maestro de la Morag Tong puede decirte qué mandatos hay disponibles y si eres candidato al ascenso. Cuando hayas demostrado tu valía, tendré tareas especiales para ti.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "feruren oran",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MT_WritOran",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MT_WritOran 100\r\nStartScript TopicsWebspinner"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1709420591376330367F",
+    "prev_id": "1709420591376330367",
     "next_id": "825911412645628441",
     "data": {
       "dialogue_type": "Topic",
@@ -84,6 +142,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MT_WritOran 100\r\nStartScript TopicsWebspinner"
@@ -92,7 +161,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "825911412645628441",
-    "prev_id": "1709420591376330367",
+    "prev_id": "1709420591376330367F",
     "next_id": "205646955323927419",
     "data": {
       "dialogue_type": "Topic",
@@ -548,6 +617,64 @@
     "flags": "",
     "id": "2799159172401615208",
     "prev_id": "176203207021511884",
+    "next_id": "2799159172401615208F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "huleeya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, puede que seas digno. Tu primera prueba es encontrar al gran maestro Eno Hlaalu. Por tradición vive en los túneles secretos bajo el Coliseo aquí en Vivec. Solo el gran maestro puede permitir que se unan extranjeros como nosotros.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcReputation",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_7HuleeyaInformant",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2799159172401615208F",
+    "prev_id": "2799159172401615208",
     "next_id": "6058107993067310164",
     "data": {
       "dialogue_type": "Topic",
@@ -586,6 +713,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -594,7 +732,43 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6058107993067310164",
-    "prev_id": "2799159172401615208",
+    "prev_id": "2799159172401615208F",
+    "next_id": "6058107993067310164F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "huleeya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Quizás, pero no creo que estés preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6058107993067310164F",
+    "prev_id": "6058107993067310164",
     "next_id": "1158419943357823083",
     "data": {
       "dialogue_type": "Topic",
@@ -611,14 +785,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Quizás, pero no creo que estés preparado.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1158419943357823083",
-    "prev_id": "6058107993067310164",
+    "prev_id": "6058107993067310164F",
     "next_id": "835710542790813512",
     "data": {
       "dialogue_type": "Topic",

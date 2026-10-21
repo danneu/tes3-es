@@ -380,6 +380,53 @@
     "flags": "",
     "id": "161339535169252721",
     "prev_id": "413322904195818531",
+    "next_id": "161339535169252721F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "abassel asserbassalit",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando estés preparado para comerciar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "161339535169252721F",
+    "prev_id": "161339535169252721",
     "next_id": "1555068822039125648",
     "data": {
       "dialogue_type": "Topic",
@@ -407,6 +454,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -415,7 +473,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1555068822039125648",
-    "prev_id": "161339535169252721",
+    "prev_id": "161339535169252721F",
     "next_id": "16527235661184427383",
     "data": {
       "dialogue_type": "Topic",
@@ -452,6 +510,53 @@
     "flags": "",
     "id": "16527235661184427383",
     "prev_id": "1555068822039125648",
+    "next_id": "16527235661184427383F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "abassel asserbassalit",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Conque esta peregrina vale algo? Te la doy por 500 draques, pero parece que andas corto de oro. Vuelve cuando tengas más.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Less",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 500
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "16527235661184427383F",
+    "prev_id": "16527235661184427383",
     "next_id": "17311293131827315369",
     "data": {
       "dialogue_type": "Topic",
@@ -479,6 +584,17 @@
           "type": "Integer",
           "data": 500
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -487,8 +603,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17311293131827315369",
-    "prev_id": "16527235661184427383",
-    "next_id": "2142583812286213357",
+    "prev_id": "16527235661184427383F",
+    "next_id": "17311293131827315369F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -504,14 +620,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No, extranjero. Nos quedaremos con esta peregrina.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "17311293131827315369F",
+    "prev_id": "17311293131827315369",
+    "next_id": "2142583812286213357",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "abassel asserbassalit",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, extranjera. Nos quedaremos con esta peregrina.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2142583812286213357",
-    "prev_id": "17311293131827315369",
+    "prev_id": "17311293131827315369F",
     "next_id": "810755786704315",
     "data": {
       "dialogue_type": "Topic",

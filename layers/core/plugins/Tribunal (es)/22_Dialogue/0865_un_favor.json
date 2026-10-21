@@ -10,6 +10,53 @@
     "flags": "",
     "id": "1427024818124768213",
     "prev_id": "266351095457551500",
+    "next_id": "1427024818124768213F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De VERDAD me crees tonto, %PCRace. ¡Como si TÚ pudieras juntar una armadura daédrica completa! Seguro te crees muy gracioso, ¿verdad? ¡Pues yo te voy a enseñar a reírte de mí! Tú espera, %PCName. ¡¡¡Te vas a enterar cuando menos lo esperes!!!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 16
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MS_Natural 10\r\nStartScript GaenorTimer\r\nsetdisposition 10\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1427024818124768213F",
+    "prev_id": "1427024818124768213",
     "next_id": "21620292953016531237",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 16
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MS_Natural 10\r\nStartScript GaenorTimer\r\nsetdisposition 10\r\nGoodbye"
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21620292953016531237",
-    "prev_id": "1427024818124768213",
+    "prev_id": "1427024818124768213F",
     "next_id": "1077923272908815004",
     "data": {
       "dialogue_type": "Topic",
@@ -746,6 +804,53 @@
     "flags": "",
     "id": "1749437732779125280",
     "prev_id": "184559762346714804",
+    "next_id": "1749437732779125280F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Gaenor",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás seguro de eso? O sea, con solo verte, es obvio que eres un %PCRace de recursos. Me imagino que ni te darías cuenta de que ese oro te falta. Piénsalo un segundo más. Piensa en lo mucho que significaría para mí, en la enorme ayuda que sería.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Bueno, de acuerdo. Toma.\" 1 \"No, de verdad que no.\" 7\r\nmoddisposition -5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1749437732779125280F",
+    "prev_id": "1749437732779125280",
     "next_id": "2076874752574127188",
     "data": {
       "dialogue_type": "Topic",
@@ -773,6 +878,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Bueno, de acuerdo. Toma.\" 1 \"No, de verdad que no.\" 7\r\nmoddisposition -5"
@@ -781,7 +897,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2076874752574127188",
-    "prev_id": "1749437732779125280",
+    "prev_id": "1749437732779125280F",
     "next_id": "1821522740927813172",
     "data": {
       "dialogue_type": "Topic",

@@ -345,6 +345,42 @@
     "flags": "",
     "id": "22754182092948811901",
     "prev_id": "31378228401272131660",
+    "next_id": "22754182092948811901F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 5
+    },
+    "speaker_id": "uvoo llaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Temple",
+    "sound_path": "",
+    "text": "Mendel Eves llevaba el hacha de San Felms el Osado. Era un Boyante Armiger valiente y honorable, pero cayó luchando en las laderas del noreste de la Montaña Roja, en la guarida de un vampiro de ceniza conocida como Tureynulal. Tengo necesidad de que alguien recupere el hacha de San Felms... Pero quizá aún no estés preparado para esta tarea. Entrena el cuerpo y la mente, %PCName. Cuando te sientas preparado, ve a Tureynulal.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_FelmsCleaver 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "22754182092948811901F",
+    "prev_id": "22754182092948811901",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -361,7 +397,19 @@
     "player_faction": "Temple",
     "sound_path": "",
     "text": "Mendel Eves llevaba el hacha de San Felms el Osado. Era un Boyante Armiger valiente y honorable, pero cayó luchando en las laderas del noreste de la Montaña Roja, en la guarida de un vampiro de ceniza conocida como Tureynulal. Tengo necesidad de que alguien recupere el hacha de San Felms... Pero quizá aún no estés preparado para esta tarea. Entrena el cuerpo y la mente, %PCName. Cuando te sientas preparado, ve a Tureynulal.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal TT_FelmsCleaver 10"
   }
 ]

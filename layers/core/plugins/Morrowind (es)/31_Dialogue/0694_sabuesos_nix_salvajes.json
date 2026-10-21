@@ -57,6 +57,53 @@
     "flags": "",
     "id": "81527746255832217",
     "prev_id": "2777819940300101513",
+    "next_id": "81527746255832217F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falanu indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás dispuesto a hacerlo? ¡Muchísimas gracias! Estoy segura de que no llegó muy lejos, porque parece que los sabuesos lo hirieron. Si no recuerdo mal, huyó hacia el oeste, pero con tanta confusión, no puedo asegurarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "81527746255832217F",
+    "prev_id": "81527746255832217",
     "next_id": "30613310891028119849",
     "data": {
       "dialogue_type": "Topic",
@@ -84,6 +131,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_MissingCompanion\" 30"
@@ -92,7 +150,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30613310891028119849",
-    "prev_id": "81527746255832217",
+    "prev_id": "81527746255832217F",
+    "next_id": "30613310891028119849F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falanu indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, ojalá encuentre el camino de vuelta y los sabuesos nix no vuelvan por mí. Ten cuidado, viajero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 31"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30613310891028119849F",
+    "prev_id": "30613310891028119849",
     "next_id": "275542387028617392",
     "data": {
       "dialogue_type": "Topic",
@@ -120,6 +225,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_MissingCompanion\" 31"
@@ -128,7 +244,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "275542387028617392",
-    "prev_id": "30613310891028119849",
+    "prev_id": "30613310891028119849F",
     "next_id": "22671212642489019125",
     "data": {
       "dialogue_type": "Topic",
@@ -248,6 +364,53 @@
     "flags": "",
     "id": "2819427968237309956",
     "prev_id": "2015026164306208821",
+    "next_id": "2819427968237309956F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "drerel indaren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sigue tu camino, entonces. Puedo encontrarla yo solo, si hace falta. Podrías haber ayudado, viajero. ¡Ruega a tus dioses que, si alguna vez necesitas ayuda, encuentres a alguien más caritativo que tú!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_MissingCompanion\" 36"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2819427968237309956F",
+    "prev_id": "2819427968237309956",
     "next_id": "3073219652969714991",
     "data": {
       "dialogue_type": "Topic",
@@ -275,6 +438,17 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_MissingCompanion\" 36"
@@ -283,7 +457,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3073219652969714991",
-    "prev_id": "2819427968237309956",
+    "prev_id": "2819427968237309956F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

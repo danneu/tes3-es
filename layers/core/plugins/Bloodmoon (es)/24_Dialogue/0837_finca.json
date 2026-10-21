@@ -428,6 +428,64 @@
     "flags": "",
     "id": "28621107031892616859",
     "prev_id": "627215194579317186",
+    "next_id": "28621107031892616859F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Aldam Berendus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Ahora necesito que estés completamente seguro de que este es el lugar correcto. No quiero que después te arrepientas. ¿SEGURO que quieres que la construyamos aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_Estate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "torch",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Sí.\" 7 \"No.\" 8"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28621107031892616859F",
+    "prev_id": "28621107031892616859",
     "next_id": "774714209102545718",
     "data": {
       "dialogue_type": "Topic",
@@ -466,6 +524,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Sí.\" 7 \"No.\" 8"
@@ -474,7 +543,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "774714209102545718",
-    "prev_id": "28621107031892616859",
+    "prev_id": "28621107031892616859F",
+    "next_id": "774714209102545718F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Aldam Berendus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Ahora necesito que estés completamente seguro de que este es el lugar correcto. No quiero que después te arrepientas. ¿SEGURO que quieres que la construyamos aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_Estate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "torch",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Sí.\" 5 \"No.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "774714209102545718F",
+    "prev_id": "774714209102545718",
     "next_id": "21649286151468627523",
     "data": {
       "dialogue_type": "Topic",
@@ -513,6 +640,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Sí.\" 5 \"No.\" 6"
@@ -521,7 +659,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21649286151468627523",
-    "prev_id": "774714209102545718",
+    "prev_id": "774714209102545718F",
+    "next_id": "21649286151468627523F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Aldam Berendus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Ahora necesito que estés completamente seguro de que este es el lugar correcto. No quiero que después te arrepientas. ¿SEGURO que quieres que la construyamos aquí?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_Estate",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "torch",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Sí.\" 3 \"No.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21649286151468627523F",
+    "prev_id": "21649286151468627523",
     "next_id": "17250207262566115700",
     "data": {
       "dialogue_type": "Topic",
@@ -560,6 +756,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Sí.\" 3 \"No.\" 4"
@@ -568,7 +775,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17250207262566115700",
-    "prev_id": "21649286151468627523",
+    "prev_id": "21649286151468627523F",
     "next_id": "196391944447381766",
     "data": {
       "dialogue_type": "Topic",

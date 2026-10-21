@@ -273,6 +273,42 @@
     "flags": "",
     "id": "29136216602360511543",
     "prev_id": "2990915352848125483",
+    "next_id": "29136216602360511543F",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres generoso, %PCName. Y tienes buen juicio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29136216602360511543F",
+    "prev_id": "29136216602360511543",
     "next_id": "11847247013115832744",
     "data": {
       "dialogue_type": "Persuasion",
@@ -289,14 +325,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Eres generoso, %PCName. Y tienes buen juicio.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "11847247013115832744",
-    "prev_id": "29136216602360511543",
+    "prev_id": "29136216602360511543F",
     "next_id": "236181368916747631",
     "data": {
       "dialogue_type": "Persuasion",

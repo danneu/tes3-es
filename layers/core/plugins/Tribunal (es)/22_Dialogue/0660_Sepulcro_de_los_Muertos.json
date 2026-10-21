@@ -270,6 +270,64 @@
     "flags": "",
     "id": "107141459517701826",
     "prev_id": "41691954313812196",
+    "next_id": "107141459517701826F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dejaste morir a Urvel Dulni? Necio... pero al menos lograste que se purificara el sepulcro. De todos modos, no era el mejor de los sacerdotes. Debías servir, prestar servicio a nuestra señora, no hacer que mataran a uno de sus seguidores. Aun así, la señora exige que se te recompense por las molestias. Alabada sea su sabiduría. Toma esto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "urvel dulni",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ShrineCleanse",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_ShrineDead 115\r\nPlayer->AddItem gold_001 5000"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "107141459517701826F",
+    "prev_id": "107141459517701826",
     "next_id": "13790295892982513564",
     "data": {
       "dialogue_type": "Topic",
@@ -308,6 +366,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TR_ShrineDead 115\r\nPlayer->AddItem gold_001 5000"
@@ -316,7 +385,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13790295892982513564",
-    "prev_id": "107141459517701826",
+    "prev_id": "107141459517701826F",
+    "next_id": "13790295892982513564F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gavas drin",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dejaste morir a Urvel Dulni? ¡Necio! Esto no le va a gustar a la señora. Y tampoco purificaste el sepulcro. Patético. Debías prestar servicio a nuestra señora, y fracasaste estrepitosamente. Patético y muy propio de ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "urvel dulni",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ShrineCleanse",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_ShrineDead 110"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13790295892982513564F",
+    "prev_id": "13790295892982513564",
     "next_id": "1763220796186996848",
     "data": {
       "dialogue_type": "Topic",
@@ -355,6 +482,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TR_ShrineDead 110"
@@ -363,7 +501,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1763220796186996848",
-    "prev_id": "13790295892982513564",
+    "prev_id": "13790295892982513564F",
     "next_id": "4693090097092182",
     "data": {
       "dialogue_type": "Topic",

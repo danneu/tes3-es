@@ -137,6 +137,53 @@
     "flags": "",
     "id": "40071989683323455",
     "prev_id": "28531253592137214386",
+    "next_id": "40071989683323455F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "En serio, campeón, no deberías mentir así. Me llenas de esperanza solo para hacerla trizas un segundo después. Ve a buscar la vajilla de los dwemer, y no vuelvas hasta que la tengas.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "40071989683323455F",
+    "prev_id": "40071989683323455",
     "next_id": "2798217038967119171",
     "data": {
       "dialogue_type": "Topic",
@@ -164,6 +211,17 @@
           "type": "Integer",
           "data": 11
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -10"
@@ -172,7 +230,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2798217038967119171",
-    "prev_id": "40071989683323455",
+    "prev_id": "40071989683323455F",
     "next_id": "31344168842390013365",
     "data": {
       "dialogue_type": "Topic",
@@ -552,6 +610,53 @@
     "flags": "",
     "id": "859684972650120470",
     "prev_id": "795174012645719690",
+    "next_id": "859684972650120470F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "detritus caria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Maravilloso! Si te fijas en el estante del rincón del fondo, verás que salta a la vista la ausencia de cierta vasija de barro rojo. Es alta, con líneas verticales que le bajan por el costado, y tiene casi la misma forma que la vasija de vidrio azul de al lado. También necesito un juego completo de cubiertos imperiales de plata: tenedor, cuchillo y cuchara. Y por último, me hace falta un plato de metal común, amarillo y con un sol dibujado en el centro. Encuéntramelos, campeón, y te recompensaré bien.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_ClutterCollector\" 20\r\nModDisposition 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "859684972650120470F",
+    "prev_id": "859684972650120470",
     "next_id": "1261529702124236700",
     "data": {
       "dialogue_type": "Topic",
@@ -579,6 +684,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MS_ClutterCollector\" 20\r\nModDisposition 10"
@@ -587,7 +703,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1261529702124236700",
-    "prev_id": "859684972650120470",
+    "prev_id": "859684972650120470F",
     "next_id": "230111106818823547",
     "data": {
       "dialogue_type": "Topic",

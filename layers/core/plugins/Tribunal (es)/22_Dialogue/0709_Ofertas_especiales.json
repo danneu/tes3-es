@@ -660,7 +660,7 @@
     "flags": "",
     "id": "15406415992732204",
     "prev_id": "22247732277411517",
-    "next_id": "212682139210132517",
+    "next_id": "15406415992732204F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -698,6 +698,75 @@
           "type": "Integer",
           "data": 66
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Me lo quedo.\" 1 \"No gracias.\" 2 \"¿Por qué es tan barato?\" 3\r\nStartScript GetPCGold"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15406415992732204F",
+    "prev_id": "15406415992732204",
+    "next_id": "212682139210132517",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ten-Tongues_Weerhat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Solo para ti, amiga: tengo aquí una gran oferta, un pergamino de fuego infernal. Te lo dejo por apenas 60 draques. ¿Te interesa?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_ScrollSales",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Greater",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 66
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Me lo quedo.\" 1 \"No gracias.\" 2 \"¿Por qué es tan barato?\" 3\r\nStartScript GetPCGold"
@@ -706,7 +775,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "212682139210132517",
-    "prev_id": "15406415992732204",
+    "prev_id": "15406415992732204F",
     "next_id": "10847193102899811858",
     "data": {
       "dialogue_type": "Topic",
@@ -754,7 +823,7 @@
     "flags": "",
     "id": "10847193102899811858",
     "prev_id": "212682139210132517",
-    "next_id": "17567202471447812467",
+    "next_id": "10847193102899811858F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 60,
@@ -781,6 +850,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Me lo quedo.\" 5 \"No gracias.\" 2 \"¿Por qué es tan barato?\" 3\r\nStartScript GetPCGold"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10847193102899811858F",
+    "prev_id": "10847193102899811858",
+    "next_id": "17567202471447812467",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 60,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Ten-Tongues_Weerhat",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Hoy es tu día de suerte, amiga! Tengo aquí mismo un pergamino del aliento de Illnea, nuevecito. ¿Lo quieres?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_ScrollSales",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Me lo quedo.\" 5 \"No gracias.\" 2 \"¿Por qué es tan barato?\" 3\r\nStartScript GetPCGold"
@@ -789,7 +916,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "17567202471447812467",
-    "prev_id": "10847193102899811858",
+    "prev_id": "10847193102899811858F",
     "next_id": "2661891033107710170",
     "data": {
       "dialogue_type": "Topic",

@@ -57,7 +57,7 @@
     "flags": "",
     "id": "8044179522658327573",
     "prev_id": "302408608291157915",
-    "next_id": "718620172143564504",
+    "next_id": "8044179522658327573F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -95,6 +95,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";5 Witches and warlocks; Journal \"B2_AhemmusaSafe\" >=  20; Journal \"B2_AhemmusaSafe\" <=  30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8044179522658327573F",
+    "prev_id": "8044179522658327573",
+    "next_id": "718620172143564504",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Warlock",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no. Hlireni Indavel dice que tú y los salvajes no quieren bailar. Y nosotros somos simples invitados, así que hacemos lo que dice la anfitriona. Pero si cambias de opinión y quieres medirte conmigo, adelante. Solo recuerda: lo que vale para ti vale también para los ashlanders, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";5 Witches and warlocks; Journal \"B2_AhemmusaSafe\" >=  20; Journal \"B2_AhemmusaSafe\" <=  30;"
@@ -103,8 +172,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "718620172143564504",
-    "prev_id": "8044179522658327573",
-    "next_id": "2247430606930426749",
+    "prev_id": "8044179522658327573F",
+    "next_id": "718620172143564504F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -142,6 +211,75 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";5 Witches and warlocks; Journal \"B2_AhemmusaSafe\" >=  20; Journal \"B2_AhemmusaSafe\" <=  30;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "718620172143564504F",
+    "prev_id": "718620172143564504",
+    "next_id": "2247430606930426749",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Witch",
+    "speaker_faction": "",
+    "speaker_cell": "Ald Daedroth",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No, no. Hlireni Indavel dice que tú y los salvajes no quieren bailar. Y nosotros somos simples invitados, así que hacemos lo que dice la anfitriona. Pero si cambias de opinión y quieres medirte conmigo, adelante. Solo recuerda: lo que vale para ti vale también para los ashlanders, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "LessEqual",
+        "id": "B2_AhemmusaSafe",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";5 Witches and warlocks; Journal \"B2_AhemmusaSafe\" >=  20; Journal \"B2_AhemmusaSafe\" <=  30;"
@@ -150,7 +288,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2247430606930426749",
-    "prev_id": "718620172143564504",
+    "prev_id": "718620172143564504F",
     "next_id": "21518129672410719076",
     "data": {
       "dialogue_type": "Topic",

@@ -198,6 +198,75 @@
     "flags": "",
     "id": "13254119051640113484",
     "prev_id": "1985028150171727364",
+    "next_id": "13254119051640113484F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Ya estás preparado para que te acompañe al campamento Zainab?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 45
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 47
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "followNow",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; followNow = 0; \r\nChoice, \"Sí, por favor, acompáñame al campamento Zainab.\" 5, \"No, deberías esperar aquí por ahora.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13254119051640113484F",
+    "prev_id": "13254119051640113484",
     "next_id": "35796573207898805",
     "data": {
       "dialogue_type": "Topic",
@@ -247,6 +316,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; followNow = 0; \r\nChoice, \"Sí, por favor, acompáñame al campamento Zainab.\" 5, \"No, deberías esperar aquí por ahora.\" 6"
@@ -255,7 +335,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "35796573207898805",
-    "prev_id": "13254119051640113484",
+    "prev_id": "13254119051640113484F",
     "next_id": "2382831711380321030",
     "data": {
       "dialogue_type": "Topic",
@@ -488,6 +568,75 @@
     "flags": "",
     "id": "354021163010821605",
     "prev_id": "6609142221955829827",
+    "next_id": "354021163010821605F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Está bien, entonces. Por ahora esperaré aquí. Cuando estés preparado, ven a buscarme y tú y yo podremos viajar juntos al campamento Zainab a conocer a mi nuevo prometido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 47
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 2\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "354021163010821605F",
+    "prev_id": "354021163010821605",
     "next_id": "1536914300137817921",
     "data": {
       "dialogue_type": "Topic",
@@ -537,6 +686,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 2\r\nGoodbye"
@@ -545,7 +705,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1536914300137817921",
-    "prev_id": "354021163010821605",
+    "prev_id": "354021163010821605F",
     "next_id": "2691292701868521581",
     "data": {
       "dialogue_type": "Topic",
@@ -604,6 +764,64 @@
     "flags": "",
     "id": "2691292701868521581",
     "prev_id": "1536914300137817921",
+    "next_id": "2691292701868521581F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falura llervu",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Listos para viajar juntos al campamento Zainab? No te preocupes si tenemos que cruzar el agua, pues soy una nadadora excelente. Pero procura protegerme de las bestias salvajes y de los bandidos, porque nunca aprendí las artes de la guerra. Sí sé algunos hechizos, pero son hechizos de esclava doméstica y seguramente de poco servirán si estamos en peligro. Bueno. ¿Nos vamos ya?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 47
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; \r\nChoice, \"Sí, por favor, acompáñame al campamento Zainab.\" 1, \"No, deberías esperar aquí por ahora.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2691292701868521581F",
+    "prev_id": "2691292701868521581",
     "next_id": "27780318791387024597",
     "data": {
       "dialogue_type": "Topic",
@@ -642,6 +860,17 @@
           "type": "Integer",
           "data": 47
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; \r\nChoice, \"Sí, por favor, acompáñame al campamento Zainab.\" 1, \"No, deberías esperar aquí por ahora.\" 2"
@@ -650,7 +879,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27780318791387024597",
-    "prev_id": "2691292701868521581",
+    "prev_id": "2691292701868521581F",
     "next_id": "1183240911993821101",
     "data": {
       "dialogue_type": "Topic",
@@ -1786,6 +2015,42 @@
     "flags": "",
     "id": "303056792971023918",
     "prev_id": "20471149702765414293",
+    "next_id": "303056792971023918F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "teres arothan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás preparado para guiarme de vuelta con Novor Drethan?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sígueme.\" 1 \"Espera aquí.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "303056792971023918F",
+    "prev_id": "303056792971023918",
     "next_id": "6456284481728923111",
     "data": {
       "dialogue_type": "Topic",
@@ -1802,14 +2067,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Estás preparado para guiarme de vuelta con Novor Drethan?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice \"Sígueme.\" 1 \"Espera aquí.\" 2"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "6456284481728923111",
-    "prev_id": "303056792971023918",
+    "prev_id": "303056792971023918F",
     "next_id": "9473587057001458",
     "data": {
       "dialogue_type": "Topic",

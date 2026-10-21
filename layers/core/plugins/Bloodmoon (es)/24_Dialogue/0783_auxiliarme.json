@@ -154,6 +154,53 @@
     "flags": "",
     "id": "189417678276932177",
     "prev_id": "899210157974514813",
+    "next_id": "189417678276932177F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sabia decisión, %PCRank. De vez en cuando te pediré algo especial; por ahora, ven a verme cuando estés listo para tu siguiente asignación.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_Choice 50\r\nSet ColonySide to 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "189417678276932177F",
+    "prev_id": "189417678276932177",
     "next_id": "8696238981778428905",
     "data": {
       "dialogue_type": "Topic",
@@ -181,6 +228,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal CO_Choice 50\r\nSet ColonySide to 2"
@@ -189,7 +247,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "8696238981778428905",
-    "prev_id": "189417678276932177",
+    "prev_id": "189417678276932177F",
     "next_id": "11370236041619629278",
     "data": {
       "dialogue_type": "Topic",
@@ -478,6 +536,42 @@
     "flags": "",
     "id": "1389513812134054898",
     "prev_id": "833656941511818233",
+    "next_id": "1389513812134054898F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ya puedo revelarte que la verdadera razón por la que acepté este puesto fue contrarrestar cualquier intriga que Carnius pueda tramar. Quiero que esta colonia prospere, %PCName, y creo que tú puedes ayudarme a lograrlo. Te daré tiempo para pensarlo. Avísame cuando estés listo para decidir.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_Choice 22"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1389513812134054898F",
+    "prev_id": "1389513812134054898",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -494,7 +588,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Ya puedo revelarte que la verdadera razón por la que acepté este puesto fue contrarrestar cualquier intriga que Carnius pueda tramar. Quiero que esta colonia prospere, %PCName, y creo que tú puedes ayudarme a lograrlo. Te daré tiempo para pensarlo. Avísame cuando estés listo para decidir.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal CO_Choice 22"
   }
 ]

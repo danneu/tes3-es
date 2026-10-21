@@ -140,7 +140,7 @@
     "flags": "",
     "id": "3183517687201253504",
     "prev_id": "1914988672101923",
-    "next_id": "2661814100341231315",
+    "next_id": "3183517687201253504F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -178,6 +178,75 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3183517687201253504F",
+    "prev_id": "3183517687201253504",
+    "next_id": "2661814100341231315",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "korst wind-eye",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Debes matar a Aesliip, mi amiga. Pero ten cuidado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Draugr",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -186,7 +255,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2661814100341231315",
-    "prev_id": "3183517687201253504",
+    "prev_id": "3183517687201253504F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

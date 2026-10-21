@@ -1162,7 +1162,7 @@
     "flags": "",
     "id": "940215053234113895",
     "prev_id": "312714628197793506F",
-    "next_id": "688666531463814199",
+    "next_id": "940215053234113895F",
     "data": {
       "dialogue_type": "Greeting",
       "disposition": 0,
@@ -1178,7 +1178,55 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estás en una mina de huevos, forastero, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "940215053234113895F",
+    "prev_id": "940215053234113895",
+    "next_id": "688666531463814199",
+    "data": {
+      "dialogue_type": "Greeting",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Male",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Miner",
+    "speaker_faction": "",
+    "speaker_cell": "Mina de Huevos Shulk",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás en una mina de huevos, @forastera#, así que ten cuidado. El explorador kwama y el guerrero kwama no atacan a los mineros, porque están acostumbrados a nuestro olor. Pero a los intrusos sí los atacan. Y tú hueles a intruso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {

@@ -46,6 +46,53 @@
     "flags": "",
     "id": "3073628996201182210",
     "prev_id": "1091824956254829141",
+    "next_id": "3073628996201182210F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urvel dulni",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah... si insistes. O sea, si estás completamente seguro...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "\"urvel dulni\"->AIFollow Player 0 0 0 0 0 0"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3073628996201182210F",
+    "prev_id": "3073628996201182210",
     "next_id": "5544426010557317",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +120,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "\"urvel dulni\"->AIFollow Player 0 0 0 0 0 0"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5544426010557317",
-    "prev_id": "3073628996201182210",
+    "prev_id": "3073628996201182210F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

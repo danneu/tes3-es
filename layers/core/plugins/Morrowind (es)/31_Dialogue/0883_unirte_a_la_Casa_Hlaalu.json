@@ -10,6 +10,53 @@
     "flags": "",
     "id": "1733911399141146687",
     "prev_id": "",
+    "next_id": "1733911399141146687F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo. Ahora eres miembro de la Casa Hlaalu. Cuando estés preparado, podemos discutir de negocios y de tu ascenso en la Casa Hlaalu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Hlaalu\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1733911399141146687F",
+    "prev_id": "1733911399141146687",
     "next_id": "19816109801401511688",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCJoinFaction \"Hlaalu\""
@@ -45,7 +103,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19816109801401511688",
-    "prev_id": "1733911399141146687",
+    "prev_id": "1733911399141146687F",
+    "next_id": "19816109801401511688F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás seguro? Recuerda que, una vez que te ates por juramento a la Casa Hlaalu, ninguna otra Gran Casa te aceptará como miembro. Quizá quieras conocer también nuestras reglas. Si de verdad quieres unirte a nuestra Casa, di que sí.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, me gustaría unirme.\" 1 \"No, no me interesa.\" 3 \"Dime las reglas de la Casa Hlaalu.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19816109801401511688F",
+    "prev_id": "19816109801401511688",
     "next_id": "4019180222525518104",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +178,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, me gustaría unirme.\" 1 \"No, no me interesa.\" 3 \"Dime las reglas de la Casa Hlaalu.\" 4"
@@ -81,7 +197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "4019180222525518104",
-    "prev_id": "19816109801401511688",
+    "prev_id": "19816109801401511688F",
     "next_id": "1189011105943620160",
     "data": {
       "dialogue_type": "Topic",
@@ -332,6 +448,64 @@
     "flags": "",
     "id": "1585629843039518751",
     "prev_id": "6525111911556514201",
+    "next_id": "1585629843039518751F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nileno dorvayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, eres un candidato digno y aceptamos a cualquiera que quiera unirse, incluso a forasteros. ¿Te interesa unirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí.\" 1 \"No, no me interesa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1585629843039518751F",
+    "prev_id": "1585629843039518751",
     "next_id": "21822175281023014429",
     "data": {
       "dialogue_type": "Topic",
@@ -370,6 +544,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí.\" 1 \"No, no me interesa.\" 3"
@@ -378,7 +563,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21822175281023014429",
-    "prev_id": "1585629843039518751",
+    "prev_id": "1585629843039518751F",
     "next_id": "967520225685214931",
     "data": {
       "dialogue_type": "Topic",

@@ -212,7 +212,7 @@
     "flags": "",
     "id": "81611562192022993",
     "prev_id": "1286030326442012058",
-    "next_id": "2042366591456526513",
+    "next_id": "81611562192022993F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -250,6 +250,75 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "81611562192022993F",
+    "prev_id": "81611562192022993",
+    "next_id": "2042366591456526513",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Haz lo que tengas que hacer, mi amiga. No estoy preocupada.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -258,7 +327,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2042366591456526513",
-    "prev_id": "81611562192022993",
+    "prev_id": "81611562192022993F",
     "next_id": "1547499959683199",
     "data": {
       "dialogue_type": "Topic",
@@ -331,7 +400,7 @@
     "flags": "",
     "id": "5454227492483029644",
     "prev_id": "1547499959683199",
-    "next_id": "1803467231505117599",
+    "next_id": "5454227492483029644F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -358,6 +427,64 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5454227492483029644F",
+    "prev_id": "5454227492483029644",
+    "next_id": "1803467231505117599",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Parece que te encargaste de esa situación. Todo esto me resulta muy extraño, mi amiga. Ten cuidado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "HelAss",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -366,8 +493,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1803467231505117599",
-    "prev_id": "5454227492483029644",
-    "next_id": "2907861252212316385",
+    "prev_id": "5454227492483029644F",
+    "next_id": "1803467231505117599F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -394,6 +521,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR_Assassins 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1803467231505117599F",
+    "prev_id": "1803467231505117599",
+    "next_id": "2907861252212316385",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Un complot contra Barenziah? ¡Eso es ridículo! No se me ocurre nadie que quiera hacerle daño. Ten cuidado con esto, amiga. El rey Helseth es desconfiado y disfruta poniendo a prueba la lealtad de sus nuevos amigos. No creo que dude en poner en peligro a su propia madre con tal de lograrlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "HelAss",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TR_Assassins 70"
@@ -402,7 +587,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2907861252212316385",
-    "prev_id": "1803467231505117599",
+    "prev_id": "1803467231505117599F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

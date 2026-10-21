@@ -364,6 +364,64 @@
     "flags": "",
     "id": "2621029332731424500",
     "prev_id": "32726281630522184",
+    "next_id": "2621029332731424500F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Aleri Aren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Que hizo qué? ¿Ivulen Irano te dijo que me hablaras de tus vínculos con los Hlaalu? ¿Y que NO se lo dijeras a Tienius Delitian? No tengo idea de a qué viene todo eso. ¿Estás seguro de que lo oíste bien? No es ninguna lumbrera... a veces se confunde. Yo no me preocuparía. Hablaré con Ivulen Irano más tarde, cuando pueda. Seguro que es solo un malentendido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TR07_Guard 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2621029332731424500F",
+    "prev_id": "2621029332731424500",
     "next_id": "3665130062224428262",
     "data": {
       "dialogue_type": "Topic",
@@ -402,6 +460,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TR07_Guard 15"
@@ -410,7 +479,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3665130062224428262",
-    "prev_id": "2621029332731424500",
+    "prev_id": "2621029332731424500F",
     "next_id": "2549432588255871806",
     "data": {
       "dialogue_type": "Topic",
@@ -1437,6 +1506,53 @@
     "flags": "",
     "id": "286632715512544765",
     "prev_id": "302042708118957078",
+    "next_id": "286632715512544765F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Evo Othreloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me da igual. Si Tienius Delitian cree que estás capacitado, por mí está bien. ¿Que si me gusta estar en la guardia? Soy nuevo y aún no me he formado una opinión. Pero conozco a Tienius Delitian y confío en él, y espero que me trate como es debido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TR07_Guard",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Pregunta acerca del rey Llethan.\" 1 \"Pregunta acerca del rey Helseth.\" 2 \"Menciona tus conexiones Hlaalu.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "286632715512544765F",
+    "prev_id": "286632715512544765",
     "next_id": "1686330112283175075",
     "data": {
       "dialogue_type": "Topic",
@@ -1464,6 +1580,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Pregunta acerca del rey Llethan.\" 1 \"Pregunta acerca del rey Helseth.\" 2 \"Menciona tus conexiones Hlaalu.\" 3"
@@ -1472,7 +1599,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1686330112283175075",
-    "prev_id": "286632715512544765",
+    "prev_id": "286632715512544765F",
     "next_id": "5973195642898611966",
     "data": {
       "dialogue_type": "Topic",

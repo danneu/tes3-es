@@ -433,6 +433,53 @@
     "flags": "",
     "id": "13951192251572825042",
     "prev_id": "1715321127151355464",
+    "next_id": "13951192251572825042F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "East Empire Company",
+    "sound_path": "",
+    "text": "¿Eliges aliarte con Falco y luego vienes a pedirme trabajo? No sabía que fueras TAN estúpido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ColonySide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "moddisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13951192251572825042F",
+    "prev_id": "13951192251572825042",
     "next_id": "2944226314306649596",
     "data": {
       "dialogue_type": "Topic",
@@ -460,6 +507,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "moddisposition -10"
@@ -468,7 +526,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2944226314306649596",
-    "prev_id": "13951192251572825042",
+    "prev_id": "13951192251572825042F",
     "next_id": "445120705245445162",
     "data": {
       "dialogue_type": "Topic",
@@ -6365,6 +6423,53 @@
     "flags": "",
     "id": "8119432397625495",
     "prev_id": "13831237732792713758",
+    "next_id": "8119432397625495F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No lo lograron? La verdad, %PCName, esto no dice mucho de tus habilidades. En fin, habrá que darte una pequeña lección, ¿no? Estás despedido.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 300
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCExpell \"East Empire Company\"\r\nJournal CO_1 310\r\nStartScript ColonyTimer\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "8119432397625495F",
+    "prev_id": "8119432397625495",
     "next_id": "503310216184731358",
     "data": {
       "dialogue_type": "Topic",
@@ -6392,6 +6497,17 @@
           "type": "Integer",
           "data": 300
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCExpell \"East Empire Company\"\r\nJournal CO_1 310\r\nStartScript ColonyTimer\r\nGoodbye"
@@ -6400,7 +6516,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "503310216184731358",
-    "prev_id": "8119432397625495",
+    "prev_id": "8119432397625495F",
     "next_id": "2785292093267711246",
     "data": {
       "dialogue_type": "Topic",
@@ -6592,6 +6708,53 @@
     "flags": "",
     "id": "272648332675610452",
     "prev_id": "69253106181128814",
+    "next_id": "272648332675610452F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Te crees listo para el trabajo, eh? Está bien. Ya llegaron nuestros primeros trabajadores y tienen que ir al yacimiento. Ninguno es muy hábil con la espada, así que quiero que los escoltes. Ellos conocen el camino; tú solo asegúrate de que lleguen a salvo. Una vez allí, habla con Falco Galenus. Te dará más instrucciones. Por ahora, ve a hablar con Gidar Verothan. Está abajo, en el muelle.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "CO_1",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal CO_1 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "272648332675610452F",
+    "prev_id": "272648332675610452",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -6618,6 +6781,17 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

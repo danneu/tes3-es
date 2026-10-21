@@ -117,7 +117,7 @@
     "flags": "",
     "id": "66412384717816339",
     "prev_id": "938314983150524849",
-    "next_id": "10300177263078510013",
+    "next_id": "66412384717816339F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -144,6 +144,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Telvanni\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "66412384717816339F",
+    "prev_id": "66412384717816339",
+    "next_id": "10300177263078510013",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres miembro de la Casa Telvanni. Bienvenida, %PCRank %PCName. Cuando estés preparado, háblame de tus recados y de tu ascenso en la Casa Telvanni.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCJoinFaction \"Telvanni\""
@@ -152,7 +210,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "10300177263078510013",
-    "prev_id": "66412384717816339",
+    "prev_id": "66412384717816339F",
+    "next_id": "10300177263078510013F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Estás seguro? Recuerda que, una vez que te unas, ya no podrás unirte a ninguna otra Gran Casa. ¿Quieres conocer nuestras reglas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, quiero unirme.\" 1 \"No, no me interesa.\" 3 \"Quiero conocer las reglas de la Casa Telvanni.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10300177263078510013F",
+    "prev_id": "10300177263078510013",
     "next_id": "30405255552619713673",
     "data": {
       "dialogue_type": "Topic",
@@ -180,6 +285,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, quiero unirme.\" 1 \"No, no me interesa.\" 3 \"Quiero conocer las reglas de la Casa Telvanni.\" 4"
@@ -188,7 +304,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30405255552619713673",
-    "prev_id": "10300177263078510013",
+    "prev_id": "10300177263078510013F",
     "next_id": "2798319645206439151",
     "data": {
       "dialogue_type": "Topic",
@@ -225,6 +341,53 @@
     "flags": "",
     "id": "2798319645206439151",
     "prev_id": "30405255552619713673",
+    "next_id": "2798319645206439151F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Confiamos en que todos los miembros de la Casa Telvanni usen su propio criterio. Si le robas a otro Telvanni y sobrevives, está claro que mereces lo que te llevaste. Asesinar a tus rivales con magia o a traición es la forma tradicional de resolver las disputas. Si ganas, está claro que tu argumento tiene más mérito. Te pueden expulsar, como en cualquier otra Gran Casa, pero a la mayoría de los Telvanni no les importará, y ni siquiera se enterarán. ¿Te atrae la idea?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, estoy ansioso por unirme.\" 1 \"No, no me interesa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2798319645206439151F",
+    "prev_id": "2798319645206439151",
     "next_id": "21226244741216515056",
     "data": {
       "dialogue_type": "Topic",
@@ -252,6 +415,17 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, estoy ansioso por unirme.\" 1 \"No, no me interesa.\" 3"
@@ -260,7 +434,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21226244741216515056",
-    "prev_id": "2798319645206439151",
+    "prev_id": "2798319645206439151F",
     "next_id": "10687175821385616052",
     "data": {
       "dialogue_type": "Topic",
@@ -309,6 +483,53 @@
     "flags": "",
     "id": "3227626127705516778",
     "prev_id": "10687175821385616052",
+    "next_id": "3227626127705516778F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me dijeron que te expulsaron. Pero eso tiene fácil arreglo. Reflexiona sobre tus fechorías y vuelve a hablar conmigo cuando estés preparado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCClearExpelled\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3227626127705516778F",
+    "prev_id": "3227626127705516778",
     "next_id": "89714850197875326",
     "data": {
       "dialogue_type": "Topic",
@@ -336,6 +557,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCClearExpelled\r\nGoodbye"
@@ -344,7 +576,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "89714850197875326",
-    "prev_id": "3227626127705516778",
+    "prev_id": "3227626127705516778F",
     "next_id": "1439712201918822713",
     "data": {
       "dialogue_type": "Topic",
@@ -417,6 +649,64 @@
     "flags": "",
     "id": "1824988641169625693",
     "prev_id": "1439712201918822713",
+    "next_id": "1824988641169625693F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Telvanni",
+    "speaker_cell": "Sadrith Mora, Casa del Consejo Telvanni",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, puede que seas un candidato digno. ¿Quieres unirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, quiero unirme.\" 2 \"No, no me interesa.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1824988641169625693F",
+    "prev_id": "1824988641169625693",
     "next_id": "21822175281023014429",
     "data": {
       "dialogue_type": "Topic",
@@ -455,6 +745,17 @@
           "type": "Integer",
           "data": 3
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, quiero unirme.\" 2 \"No, no me interesa.\" 3"
@@ -463,7 +764,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21822175281023014429",
-    "prev_id": "1824988641169625693",
+    "prev_id": "1824988641169625693F",
     "next_id": "2435311565480812037",
     "data": {
       "dialogue_type": "Topic",

@@ -129,6 +129,53 @@
     "flags": "",
     "id": "812889902870914474",
     "prev_id": "13761208141103731031",
+    "next_id": "812889902870914474F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "huleeya",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Solo soy un miembro de bajo rango. Pero aquí mendigos y plebeyos no sufren la guerra como en el Oeste, gracias a las tradiciones respetadas de Guerra entre Casas y la Morag Tong. Soy argoniano, y aun así me tratan con respeto. Si eres curioso, busca un ejemplar de \"El guante negro\". Pero, por favor... ¡no nos confundas con la Hermandad Oscura! La Hermandad Oscura es una perversión de las antiguas tradiciones dunmer. Han vendido su honor por dinero y no son más que un grupo de asesinos a sueldo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "812889902870914474F",
+    "prev_id": "812889902870914474",
     "next_id": "61998298165115129",
     "data": {
       "dialogue_type": "Topic",
@@ -156,6 +203,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -164,7 +222,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "61998298165115129",
-    "prev_id": "812889902870914474",
+    "prev_id": "812889902870914474F",
     "next_id": "20853211632188221626",
     "data": {
       "dialogue_type": "Topic",

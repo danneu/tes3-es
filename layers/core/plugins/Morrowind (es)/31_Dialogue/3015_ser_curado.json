@@ -57,7 +57,7 @@
     "flags": "",
     "id": "2372819063510717150",
     "prev_id": "1263919471067115275",
-    "next_id": "28743215411654416837",
+    "next_id": "2372819063510717150F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -95,6 +95,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2372819063510717150F",
+    "prev_id": "2372819063510717150",
+    "next_id": "28743215411654416837",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Compra pociones curativas a sanadores, apotecarios, alquimistas o mercaderes. Los encantadores venden pergaminos curativos. Lo mejor, claro, es aprender el hechizo y curarte tú misma, así tienes una fuente de curación inagotable, portátil y barata.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -103,8 +172,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28743215411654416837",
-    "prev_id": "2372819063510717150",
-    "next_id": "2818431015133959568",
+    "prev_id": "2372819063510717150F",
+    "next_id": "28743215411654416837F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -142,6 +211,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28743215411654416837F",
+    "prev_id": "28743215411654416837",
+    "next_id": "2818431015133959568",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo y el Culto Imperial tienen santuarios y altares. Paga por una bendición y podrás ser curada. Los miembros con rango se curan gratis; los demás pagan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -150,8 +288,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2818431015133959568",
-    "prev_id": "28743215411654416837",
-    "next_id": "3089380191631874",
+    "prev_id": "28743215411654416837F",
+    "next_id": "2818431015133959568F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -178,6 +316,64 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2818431015133959568F",
+    "prev_id": "2818431015133959568",
+    "next_id": "3089380191631874",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Pauper",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cura tus enfermedades en el Templo o en el Culto Imperial, o con un sanador, un apotecario o un encantador. O consigue un hechizo y cúrate tú misma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -186,7 +382,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3089380191631874",
-    "prev_id": "2818431015133959568",
+    "prev_id": "2818431015133959568F",
     "next_id": "60552938320472213",
     "data": {
       "dialogue_type": "Topic",
@@ -234,7 +430,7 @@
     "flags": "",
     "id": "60552938320472213",
     "prev_id": "3089380191631874",
-    "next_id": "12630492093013607",
+    "next_id": "60552938320472213F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -272,6 +468,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";commoner;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "60552938320472213F",
+    "prev_id": "60552938320472213",
+    "next_id": "12630492093013607",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Compra pociones curativas a sanadores, apotecarios, alquimistas o mercaderes. Los encantadores venden pergaminos curativos. Lo mejor, claro, es aprender el hechizo y curarte tú misma, así tienes una fuente de curación inagotable, portátil y barata.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";commoner;"
@@ -280,8 +545,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12630492093013607",
-    "prev_id": "60552938320472213",
-    "next_id": "57592161774926020",
+    "prev_id": "60552938320472213F",
+    "next_id": "12630492093013607F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -319,6 +584,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";commoner;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12630492093013607F",
+    "prev_id": "12630492093013607",
+    "next_id": "57592161774926020",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Templo y el Culto Imperial tienen santuarios y altares. Paga por una bendición y podrás ser curada. Los miembros con rango se curan gratis; los demás pagan.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Less",
+        "id": "Random100",
+        "value": {
+          "type": "Integer",
+          "data": 75
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";commoner;"
@@ -327,8 +661,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "57592161774926020",
-    "prev_id": "12630492093013607",
-    "next_id": "",
+    "prev_id": "12630492093013607F",
+    "next_id": "57592161774926020F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -354,6 +688,64 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";commoner;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "57592161774926020F",
+    "prev_id": "57592161774926020",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "Commoner",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Cura tus enfermedades en el Templo o en el Culto Imperial, o con un sanador, un apotecario o un encantador. O consigue un hechizo y cúrate tú misma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

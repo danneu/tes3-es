@@ -292,6 +292,86 @@
     "flags": "",
     "id": "28099256531717215469",
     "prev_id": "27361183731171819737",
+    "next_id": "28099256531717215469F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo. Vuelve cuando estés preparado y llevaré a cabo los procedimientos necesarios.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; CHOICE 2;"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28099256531717215469F",
+    "prev_id": "28099256531717215469",
     "next_id": "19483327353095112999",
     "data": {
       "dialogue_type": "Topic",
@@ -352,6 +432,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; CHOICE 2;"
@@ -360,7 +451,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "19483327353095112999",
-    "prev_id": "28099256531717215469",
+    "prev_id": "28099256531717215469F",
     "next_id": "146715092567610044",
     "data": {
       "dialogue_type": "Topic",
@@ -441,7 +532,7 @@
     "flags": "",
     "id": "146715092567610044",
     "prev_id": "19483327353095112999",
-    "next_id": "24014121971005721154",
+    "next_id": "146715092567610044F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -501,6 +592,97 @@
           "type": "Integer",
           "data": 230
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 230;\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "146715092567610044F",
+    "prev_id": "146715092567610044",
+    "next_id": "24014121971005721154",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estudiado el \"Libro de planos de Kagrenac\" y los \"Diarios de Kagrenac\". Sé lo que hay que hacer. Basta con armonizar el artefacto con tu sintonía personal de magicka. Ahora bien, el proceso es peligroso. Sin duda saldrás herida. Aun así, estoy seguro de que sobrevivirás al proceso. ¿Estás preparado para que active el Guardamano Espectral y lo armonice con tu sintonía de magicka?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 230
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 230;\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
@@ -509,7 +691,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24014121971005721154",
-    "prev_id": "146715092567610044",
+    "prev_id": "146715092567610044F",
     "next_id": "1302815713280699658",
     "data": {
       "dialogue_type": "Topic",
@@ -590,7 +772,7 @@
     "flags": "",
     "id": "1302815713280699658",
     "prev_id": "24014121971005721154",
-    "next_id": "1110225700824911657",
+    "next_id": "1302815713280699658F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -650,6 +832,97 @@
           "type": "Integer",
           "data": 220
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 220\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1302815713280699658F",
+    "prev_id": "1302815713280699658",
+    "next_id": "1110225700824911657",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estudiado el \"Libro de planos de Kagrenac\" y los \"Diarios de Kagrenac\". Sé lo que hay que hacer. Basta con armonizar el artefacto con tu sintonía personal de magicka. Ahora bien, el proceso es peligroso. Sin duda saldrás herida. No estoy seguro de que sobrevivas al proceso. Ahora no corres ningún riesgo, mientras armonizo el artefacto con tu magicka, pero cuando te pongas el Guardamano Espectral por primera vez deberías fortalecer tu salud todo lo posible. ¿Estás preparado para que active el Guardamano Espectral y lo armonice con tu sintonía de magicka?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 220
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 220\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
@@ -658,7 +931,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1110225700824911657",
-    "prev_id": "1302815713280699658",
+    "prev_id": "1302815713280699658F",
     "next_id": "31123226972147412041",
     "data": {
       "dialogue_type": "Topic",
@@ -739,7 +1012,7 @@
     "flags": "",
     "id": "31123226972147412041",
     "prev_id": "1110225700824911657",
-    "next_id": "112352034470979734",
+    "next_id": "31123226972147412041F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -799,6 +1072,97 @@
           "type": "Integer",
           "data": 220
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 200\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31123226972147412041F",
+    "prev_id": "31123226972147412041",
+    "next_id": "112352034470979734",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estudiado el \"Libro de planos de Kagrenac\" y los \"Diarios de Kagrenac\". Sé lo que hay que hacer. Hay que armonizar el artefacto con tu sintonía personal de magicka. Ahora bien, el proceso es peligroso. Sin duda saldrás herida. Puede que hasta mueras. Ahora no corres ningún riesgo, mientras armonizo el artefacto con tu magicka, pero cuando te pongas el Guardamano Espectral por primera vez DEBES fortalecer tu salud todo lo posible, para tener más posibilidades de sobrevivir. ¿Estás preparado para que active el Guardamano Espectral y lo armonice con tu sintonía de magicka?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 220
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health >= 200\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
@@ -807,7 +1171,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "112352034470979734",
-    "prev_id": "31123226972147412041",
+    "prev_id": "31123226972147412041F",
     "next_id": "1178226943322409071",
     "data": {
       "dialogue_type": "Topic",
@@ -888,6 +1252,86 @@
     "flags": "",
     "id": "1178226943322409071",
     "prev_id": "112352034470979734",
+    "next_id": "1178226943322409071F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "yagrum bagarn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He estudiado el \"Libro de planos de Kagrenac\" y los \"Diarios de Kagrenac\". Sé lo que hay que hacer. Basta con armonizar el artefacto con tu sintonía personal de magicka. Ahora bien, el proceso es peligroso y creo que ponerte el Guardamano Espectral te mataría. Ahora no corres ningún riesgo, mientras armonizo el artefacto con tu magicka, pero la primera vez que te lo pusieras quedarías malherido y probablemente morirías. ¿Estás preparado para que active el Guardamano Espectral y lo armonice con tu sintonía de magicka?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "CX_BackPath",
+        "value": {
+          "type": "Integer",
+          "data": 25
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "GreaterEqual",
+        "id": "localdaysPassed",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_wraithguard_no_equip",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcHealth",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 200
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health < 200\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1178226943322409071F",
+    "prev_id": "1178226943322409071",
     "next_id": "1372531018226522665",
     "data": {
       "dialogue_type": "Topic",
@@ -948,6 +1392,17 @@
           "type": "Integer",
           "data": 200
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Yagrum Bagarn; Journal CX_BackPath >= 25; dayspassed >= 1; item = misc_wraithguard_no_equip; PC Health < 200\r\nChoice \"Por favor, activa el Guardamano Espectral.\" 1 \"Ahora no. Me gustaría prepararme.\" 2"
@@ -956,7 +1411,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1372531018226522665",
-    "prev_id": "1178226943322409071",
+    "prev_id": "1178226943322409071F",
     "next_id": "1933917492483724592",
     "data": {
       "dialogue_type": "Topic",

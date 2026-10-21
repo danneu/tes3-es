@@ -437,6 +437,53 @@
     "flags": "",
     "id": "5346265441967722612",
     "prev_id": "25752132592427916829",
+    "next_id": "5346265441967722612F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "Dark Elf",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Caverna del Encarnado",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tú eres el Profetizado. Debes salvar al pueblo dunmer.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "NotLocal",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "NoLore",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5346265441967722612F",
+    "prev_id": "5346265441967722612",
     "next_id": "2383529902280815725",
     "data": {
       "dialogue_type": "Topic",
@@ -464,6 +511,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -472,7 +530,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2383529902280815725",
-    "prev_id": "5346265441967722612",
+    "prev_id": "5346265441967722612F",
     "next_id": "17339189141133213639",
     "data": {
       "dialogue_type": "Topic",

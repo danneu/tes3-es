@@ -46,6 +46,86 @@
     "flags": "",
     "id": "204186042278416672",
     "prev_id": "104481231387131116",
+    "next_id": "204186042278416672F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por la dulce Alma. Espero no toparme con otro mercader tan perspicaz como tú, o acabaré pagándote A TI por mis propias mercancías. Pero acepto tu oferta, y gracias por tu compra. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado, tienes que hablar con Falura Llervu, darle los regalos: las ropas exquisitas y el almizcle de insectos Telvanni, y explicarle que debe seguirte hasta el campamento Zainab para conocer a su futuro esposo, el ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 600
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 600; CHOICE 6; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 600\r\nadditem \"gold_001\" 600\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "204186042278416672F",
+    "prev_id": "204186042278416672",
     "next_id": "15517172812159024624",
     "data": {
       "dialogue_type": "Topic",
@@ -106,6 +186,17 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 600; CHOICE 6; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 600\r\nadditem \"gold_001\" 600\r\nJournal \"B3_ZainabBride\" 40"
@@ -114,7 +205,87 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "15517172812159024624",
-    "prev_id": "204186042278416672",
+    "prev_id": "204186042278416672F",
+    "next_id": "15517172812159024624F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sabes regatear. Pero me gusta que el cliente quede contento. Acepto tu oferta, y gracias por tu compra. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado, tienes que hablar con Falura Llervu y explicarle que debe seguirte hasta el campamento Zainab para conocer a su futuro esposo, el ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 800
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 800; CHOICE 5; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 800\r\nadditem \"gold_001\" 800\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "15517172812159024624F",
+    "prev_id": "15517172812159024624",
     "next_id": "2491289151521720320",
     "data": {
       "dialogue_type": "Topic",
@@ -175,6 +346,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 800; CHOICE 5; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 800\r\nadditem \"gold_001\" 800\r\nJournal \"B3_ZainabBride\" 40"
@@ -183,7 +365,87 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2491289151521720320",
-    "prev_id": "15517172812159024624",
+    "prev_id": "15517172812159024624F",
+    "next_id": "2491289151521720320F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Sí. Creo que es un precio justo. Gracias por tu compra, y vuelve pronto. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado, tienes que hablar con Falura Llervu, darle los regalos: las ropas exquisitas y el almizcle de insectos Telvanni, y explicarle que debe seguirte hasta el campamento Zainab para conocer a su futuro esposo, el ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1000
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1000; CHOICE 4; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 1000\r\nadditem \"gold_001\" 1000\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2491289151521720320F",
+    "prev_id": "2491289151521720320",
     "next_id": "13343197331608628177",
     "data": {
       "dialogue_type": "Topic",
@@ -244,6 +506,17 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1000; CHOICE 4; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\naddtopic \"Falura Llervu\"\r\nplayer->removeitem \"gold_001\" 1000\r\nadditem \"gold_001\" 1000\r\nJournal \"B3_ZainabBride\" 40"
@@ -252,7 +525,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13343197331608628177",
-    "prev_id": "2491289151521720320",
+    "prev_id": "2491289151521720320F",
     "next_id": "2649923720198211995",
     "data": {
       "dialogue_type": "Topic",
@@ -300,6 +573,86 @@
     "flags": "",
     "id": "2649923720198211995",
     "prev_id": "13343197331608628177",
+    "next_id": "2649923720198211995F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno... Como me caes bien, aceptaré 1100 draques. Gracias por tu compra, y vuelve pronto. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado, tienes que hablar con Falura Llervu, darle los regalos: las ropas exquisitas y el almizcle de insectos Telvanni, y explicarle que debe seguirte hasta el campamento Zainab para conocer a su futuro esposo, el ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1200
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; CHOICE 2; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\nplayer->removeitem \"gold_001\" 1100\r\nadditem \"gold_001\" 1100\r\naddtopic \"Falura Llervu\"\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2649923720198211995F",
+    "prev_id": "2649923720198211995",
     "next_id": "3109297432254624828",
     "data": {
       "dialogue_type": "Topic",
@@ -360,6 +713,17 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; CHOICE 2; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\nplayer->removeitem \"gold_001\" 1100\r\nadditem \"gold_001\" 1100\r\naddtopic \"Falura Llervu\"\r\nJournal \"B3_ZainabBride\" 40"
@@ -368,7 +732,87 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3109297432254624828",
-    "prev_id": "2649923720198211995",
+    "prev_id": "2649923720198211995F",
+    "next_id": "3109297432254624828F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "savile imayn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Gracias por tu compra, y vuelve pronto. Ahora, aquí tienes la llave de su jaula. Le he quitado las esposas de esclavo. Cuando estés preparado, tienes que hablar con Falura Llervu, darle los regalos: las ropas exquisitas y el almizcle de insectos Telvanni, y explicarle que debe seguirte hasta el campamento Zainab para conocer a su futuro esposo, el ashkhan Kaushad.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B3_ZainabBride",
+        "value": {
+          "type": "Integer",
+          "data": 35
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "potion_t_bug_musk_01",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 1200
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; CHOICE 2; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\nplayer->removeitem \"gold_001\" 1200\r\nadditem \"gold_001\" 1200\r\naddtopic \"Falura Llervu\"\r\nJournal \"B3_ZainabBride\" 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3109297432254624828F",
+    "prev_id": "3109297432254624828",
     "next_id": "2577918821384810419",
     "data": {
       "dialogue_type": "Topic",
@@ -429,6 +873,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 4,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "; Savile Imayn ; Journal \"B3_ZainabBride\" >= 35; item \"Potion_T_Bug_musk_01\" >= 1; item \"gold_0001\" >= 1200; CHOICE 2; \r\nplayer->AddItem \"Key_SavileCageKey\" 1\r\nplayer->removeitem \"gold_001\" 1200\r\nadditem \"gold_001\" 1200\r\naddtopic \"Falura Llervu\"\r\nJournal \"B3_ZainabBride\" 40"
@@ -437,7 +892,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2577918821384810419",
-    "prev_id": "3109297432254624828",
+    "prev_id": "3109297432254624828F",
     "next_id": "23488311441865222646",
     "data": {
       "dialogue_type": "Topic",

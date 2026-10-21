@@ -93,6 +93,53 @@
     "flags": "",
     "id": "740785271790219394",
     "prev_id": "1523516903912332373",
+    "next_id": "740785271790219394F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás muy seguro, ¿verdad? Está bien. De algún modo, creo que nos las arreglaremos sin ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "740785271790219394F",
+    "prev_id": "740785271790219394",
     "next_id": "12915203701319926014",
     "data": {
       "dialogue_type": "Topic",
@@ -120,6 +167,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -128,7 +186,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "12915203701319926014",
-    "prev_id": "740785271790219394",
+    "prev_id": "740785271790219394F",
     "next_id": "14368372710323162",
     "data": {
       "dialogue_type": "Topic",

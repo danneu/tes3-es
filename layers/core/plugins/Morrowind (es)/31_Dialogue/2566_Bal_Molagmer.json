@@ -1082,6 +1082,53 @@
     "flags": "",
     "id": "26301293161474010072",
     "prev_id": "153554965116619426",
+    "next_id": "26301293161474010072F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Hay una leyenda sobre los \"Hombres de piedra de fuego\", que trajeron la luz de la justicia a esta tierra. Aunque los de la Bal Molagmer eran ladrones, solo les robaban a los injustos y les daban a los necesitados. Desaparecieron a principios de la Tercera Era y nadie los ha vuelto a ver. Creo que ya es hora de que la Bal Molagmer regrese. Toma: la Bal Molagmer usaba estos guantes para acarrear sus piedras ardientes desde la Montaña Roja. Cuando estés preparado para reavivar los fuegos de la Bal Molagmer, ponte los guantes y vuelve a hablar conmigo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "TG_SS_Generosity1",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TG_SS_Generosity1 1\r\nPlayer->AddItem Common_Glove_R_BalMolagmer 1\r\nPlayer->AddItem Common_Glove_L_BalMolagmer 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26301293161474010072F",
+    "prev_id": "26301293161474010072",
     "next_id": "171812307104124617",
     "data": {
       "dialogue_type": "Topic",
@@ -1109,6 +1156,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TG_SS_Generosity1 1\r\nPlayer->AddItem Common_Glove_R_BalMolagmer 1\r\nPlayer->AddItem Common_Glove_L_BalMolagmer 1"
@@ -1117,7 +1175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "171812307104124617",
-    "prev_id": "26301293161474010072",
+    "prev_id": "26301293161474010072F",
     "next_id": "1888018521793830868",
     "data": {
       "dialogue_type": "Topic",

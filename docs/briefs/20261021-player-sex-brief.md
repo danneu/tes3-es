@@ -112,6 +112,17 @@ with it:
   A rank-like word the speaker uses to address her or to describe her
   ("hermano", "amigo del clan" as a form of address or a bond) is not a
   rank name: it follows her sex, as "@amiga del clan#" did in the pilot.
+  The editor's rulings from the run ps-p2 (STATUS A343) show the shapes:
+  - a rank before a feminine predicate drops its article: "Como ya eres
+    archimaestro de la Casa Redoran, serás la adalid";
+  - a rank and a feminine noun do not share one predicate: "consejero
+    como yo y amiga de Athyn Sarethi" becomes "Formas parte del consejo,
+    como yo, y eres amiga de Athyn Sarethi";
+  - two separate "eres" clauses are fine: "Eres consejero y eres nuestra
+    adalid".
+- A fixed insult noun whose feminine is a slur or another word: the noun
+  stays masculine, and only the words around it agree ("Eres un perro.
+  Te desprecio por extranjera"; ruling of ps-p2).
 - "miembro", which has one form for both sexes: "un miembro joven" stays
   as it is.
 - Placeholders (`%PCName`, `%PCRace`, `%PCRank` and the rest), markup,
@@ -119,7 +130,11 @@ with it:
 
 Voiced lines whose sound file has a Spanish clip never reach a batch: the
 clip says the male text, so their twins wait for a new clip (DECISIONS
-388(3)). A Voice twin in a batch plays the English audio and gets a
+388(3)). To check a line by hand, look its `sound_path` up in the
+layer's voice provenance (`layers/core/voice/provenance.json`): the key is the path with the `vo\`
+prefix stripped and `/` for `\` (`tools/voice/voice_stale.py#clip_key`),
+compared lowercased, since the keys keep the files' case. The scan's
+`clip` column does the same (`tools/checks/player_sex_scan.py#read_clips`). A Voice twin in a batch plays the English audio and gets a
 feminine subtitle like any other line.
 
 ## Natural wording
@@ -240,6 +255,19 @@ something deliberately stays masculine ("keeps "un forastero": a generic
 rule"), a word sense was hard, the male line has a defect you left in
 both halves, you appended a phrase-forms row, or the line should not be
 split ("unsplit: ...").
+
+Bethesda reused a few INFO ids in two topics, so a batch can hold two
+items with the same id, each with its own `meta.topic`. Such an output
+entry also carries `"meta": {"topic": "<the input's meta.topic>"}`:
+apply names the record by it and refuses the bare id. The verifier keeps
+it.
+
+The spell check knows the masculine of most words but not always the
+feminine. If `es_new` uses a correct feminine the check does not know,
+and its masculine is already in `layers/core/keep/spell-allow.txt`,
+add the feminine there beside it, in the file's shape (`grandota\t#
+feminine of grandote (player-sex twin)`, the row the run ps-p2 added),
+and say so in `note`. Never add a word for any other reason.
 
 Run `just batch-apply-dry core <chunk>.out.json` and make it pass.
 

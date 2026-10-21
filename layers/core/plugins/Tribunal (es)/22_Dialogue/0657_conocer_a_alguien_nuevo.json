@@ -934,6 +934,53 @@
     "flags": "",
     "id": "2761520154235717887",
     "prev_id": "106502126286256102",
+    "next_id": "2761520154235717887F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, está bien. Volveré al trabajo y tú vuelve cuando estés seguro de haber encontrado a uno bueno. ¡Ji, ji! Parece que te estoy mandando a ir de pesca; ¿verdad que soy una tonta?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2761520154235717887F",
+    "prev_id": "2761520154235717887",
     "next_id": "6324233052866530446",
     "data": {
       "dialogue_type": "Topic",
@@ -961,6 +1008,17 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -969,7 +1027,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "6324233052866530446",
-    "prev_id": "2761520154235717887",
+    "prev_id": "2761520154235717887F",
     "next_id": "14720144833263913324",
     "data": {
       "dialogue_type": "Topic",
@@ -1042,6 +1100,53 @@
     "flags": "",
     "id": "13853634718639940",
     "prev_id": "14720144833263913324",
+    "next_id": "13853634718639940F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dices Goval Ralen? Nunca he oído hablar de él. Ojalá sea encantador. Y un hombre de mundo... alguien interesante. Bueno, si estás seguro de que vale la pena, %PCName, confiaré en ti. Dile que me vea en el Guar Alado dentro de dos días.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 11
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MS_MatchMaker 80\r\nset MatchMakeGoval to 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "13853634718639940F",
+    "prev_id": "13853634718639940",
     "next_id": "32902883713427491",
     "data": {
       "dialogue_type": "Topic",
@@ -1069,6 +1174,17 @@
           "type": "Integer",
           "data": 11
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MS_MatchMaker 80\r\nset MatchMakeGoval to 3"
@@ -1077,7 +1193,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32902883713427491",
-    "prev_id": "13853634718639940",
+    "prev_id": "13853634718639940F",
     "next_id": "1016816776193641731",
     "data": {
       "dialogue_type": "Topic",
@@ -1186,6 +1302,42 @@
     "flags": "",
     "id": "2262490791080829381",
     "prev_id": "273599333127946504",
+    "next_id": "2262490791080829381F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Marena Gilnith",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, así es. Lo creas o no, no tenía intención de buscar trabajo aquí cuando llegué a Mournhold. Es una historia bastante lacrimosa; ¿estás seguro de que quieres oírla?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Por favor, adelante.\" 1 \"Ahora mismo no me interesa.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2262490791080829381F",
+    "prev_id": "2262490791080829381",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -1202,7 +1354,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Sí, así es. Lo creas o no, no tenía intención de buscar trabajo aquí cuando llegué a Mournhold. Es una historia bastante lacrimosa; ¿estás seguro de que quieres oírla?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Choice: \"Por favor, adelante.\" 1 \"Ahora mismo no me interesa.\" 2"
   }
 ]

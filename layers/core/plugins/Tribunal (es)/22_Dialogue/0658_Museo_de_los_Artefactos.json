@@ -46,6 +46,42 @@
     "flags": "",
     "id": "6202160021480926108",
     "prev_id": "1723296612060123211",
+    "next_id": "6202160021480926108F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Torasa Aram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El Museo se financia con fondos privados y busca reunir y exhibir muchos de los artefactos de esta parte del mundo. Si quieres vender algo que creas que al museo le pueda interesar, tráelo aquí y tasaremos su valor. Eso sí, quedas advertido: el robo es un asunto grave, y equivale a una sentencia de muerte para quien sea tan necio como para intentarlo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MS_Museum 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6202160021480926108F",
+    "prev_id": "6202160021480926108",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -62,7 +98,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "El Museo se financia con fondos privados y busca reunir y exhibir muchos de los artefactos de esta parte del mundo. Si quieres vender algo que creas que al museo le pueda interesar, tráelo aquí y tasaremos su valor. Eso sí, quedas advertido: el robo es un asunto grave, y equivale a una sentencia de muerte para quien sea tan necio como para intentarlo.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal MS_Museum 10"
   }
 ]

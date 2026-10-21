@@ -262,6 +262,53 @@
     "flags": "",
     "id": "1140817346183198607",
     "prev_id": "18068278061564118475",
+    "next_id": "1140817346183198607F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "duvianus platorius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Se llama Addhiranirr y es una khajiita. ¿Sabes dónde puedo encontrarla?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_V_VivecInformants",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice, \"Perdona. Estoy ocupado.\", 4, \"No\", 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1140817346183198607F",
+    "prev_id": "1140817346183198607",
     "next_id": "908622339478520563",
     "data": {
       "dialogue_type": "Topic",
@@ -289,6 +336,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice, \"Perdona. Estoy ocupado.\", 4, \"No\", 2"
@@ -297,7 +355,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "908622339478520563",
-    "prev_id": "1140817346183198607",
+    "prev_id": "1140817346183198607F",
     "next_id": "2349764632674531275",
     "data": {
       "dialogue_type": "Topic",

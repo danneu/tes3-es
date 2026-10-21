@@ -46,6 +46,53 @@
     "flags": "",
     "id": "2817927533913016814",
     "prev_id": "2439032532318968299",
+    "next_id": "2817927533913016814F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 6
+    },
+    "speaker_id": "ajira",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Sí, Ajira sabe que eres sabio y valiente, y que has encontrado el anillo del brujo.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_WarlocksRing",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2817927533913016814F",
+    "prev_id": "2817927533913016814",
     "next_id": "935410727927029042",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +120,17 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "935410727927029042",
-    "prev_id": "2817927533913016814",
+    "prev_id": "2817927533913016814F",
     "next_id": "16380316071683419112",
     "data": {
       "dialogue_type": "Topic",

@@ -70,7 +70,7 @@
     "flags": "",
     "id": "1249730581815419782",
     "prev_id": "1895417279972315126",
-    "next_id": "199854037234431735",
+    "next_id": "1249730581815419782F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -97,6 +97,64 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";Sul-Matuul; Journal \"A2-6_Incarnate\" >= 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1249730581815419782F",
+    "prev_id": "1249730581815419782",
+    "next_id": "199854037234431735",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sul-matuul",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "A los khanes de las Grandes Casas se les llama \"consejeros\". Los khanes de la Casa Hlaalu se reúnen en un lugar junto a un río, muy lejos de aquí. Al lugar lo llaman \"Balmora\", \"madera de piedra\" en nuestra lengua. Tienes que encontrar a esos consejeros y convencerlos de que te nombren adalid. No puedo decirte nada de esa gente. Tendrás que ir y averiguarlo por ti misma.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";Sul-Matuul; Journal \"A2-6_Incarnate\" >= 50"
@@ -105,7 +163,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "199854037234431735",
-    "prev_id": "1249730581815419782",
+    "prev_id": "1249730581815419782F",
     "next_id": "229821681742524901",
     "data": {
       "dialogue_type": "Topic",

@@ -176,6 +176,53 @@
     "flags": "",
     "id": "198642015546015508",
     "prev_id": "13771258712510221954",
+    "next_id": "198642015546015508F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Delvam Andarys está muerto. Le has hecho un gran servicio al Templo. Cuando estés preparado, tengo más tareas urgentes para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "delvam andarys",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_Mawia 100\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 20"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "198642015546015508F",
+    "prev_id": "198642015546015508",
     "next_id": "2825345461555910156",
     "data": {
       "dialogue_type": "Topic",
@@ -203,6 +250,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_Mawia 100\r\nModPCFacRep 5 \"Temple\"\r\nModDisposition 20"
@@ -211,7 +269,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2825345461555910156",
-    "prev_id": "198642015546015508",
+    "prev_id": "198642015546015508F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

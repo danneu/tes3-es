@@ -176,6 +176,64 @@
     "flags": "",
     "id": "1839729140436710481",
     "prev_id": "25126301662018720770",
+    "next_id": "1839729140436710481F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Dangor está muerto? ¿Estás seguro? Tristes noticias, sin duda. Parece que atacan al Imperio dondequiera que uno vaya.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "dangor",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_ElithPalSupply",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_ElithPalSupply 200"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1839729140436710481F",
+    "prev_id": "1839729140436710481",
     "next_id": "815312965344517174",
     "data": {
       "dialogue_type": "Topic",
@@ -214,6 +272,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal FG_ElithPalSupply 200"
@@ -222,7 +291,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "815312965344517174",
-    "prev_id": "1839729140436710481",
+    "prev_id": "1839729140436710481F",
     "next_id": "288922933456666301",
     "data": {
       "dialogue_type": "Topic",

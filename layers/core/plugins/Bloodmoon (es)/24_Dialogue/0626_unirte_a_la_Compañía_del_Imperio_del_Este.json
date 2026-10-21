@@ -46,6 +46,53 @@
     "flags": "",
     "id": "91997199268977134",
     "prev_id": "271602411361245827",
+    "next_id": "91997199268977134F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "De acuerdo, entonces. Desde ahora eres %NextPCRank de la Compañía del Imperio del Este, %PCName. Y que te quede claro desde ya: aquí el que manda soy yo; ven a verme cuando estés listo para una asignación o quieras un ascenso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCRaiseRank\r\nModDisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "91997199268977134F",
+    "prev_id": "91997199268977134",
     "next_id": "11303305901732027041",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +120,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCRaiseRank\r\nModDisposition 5"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "11303305901732027041",
-    "prev_id": "91997199268977134",
+    "prev_id": "91997199268977134F",
     "next_id": "20422236851316611313",
     "data": {
       "dialogue_type": "Topic",
@@ -154,6 +212,64 @@
     "flags": "",
     "id": "1230410500320671963",
     "prev_id": "20422236851316611313",
+    "next_id": "1230410500320671963F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Carnius Magius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tu interés es digno de elogio, y la mano de obra siempre nos hace falta, aunque no sea más que eso. Como en todos los asuntos, asegúrate de entender los requisitos antes de aceptar nada. Entonces, ¿estás dispuesto?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "RankRequirement",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 3
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"¡Sí, contrátame!\" 1 \"¿Cuáles son los requisitos?\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1230410500320671963F",
+    "prev_id": "1230410500320671963",
     "next_id": "1705745241981528167",
     "data": {
       "dialogue_type": "Topic",
@@ -192,6 +308,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"¡Sí, contrátame!\" 1 \"¿Cuáles son los requisitos?\" 2"
@@ -200,7 +327,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1705745241981528167",
-    "prev_id": "1230410500320671963",
+    "prev_id": "1230410500320671963F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

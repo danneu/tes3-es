@@ -104,6 +104,64 @@
     "flags": "",
     "id": "19612315831551812427",
     "prev_id": "600439262278919734",
+    "next_id": "19612315831551812427F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "bols indalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, es mi aprendiz, y el último aprendiz imperial que me obligan a aceptar, de eso puedes estar seguro. No hace ni pizca de trabajo: prefiere sentarse a limpiarse esas malditas uñas y a decirme que soy un zoquete de lo peor. Dudo que dure mucho más aquí para molestarme. La muerte parece atraerlo como un imán.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Local",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "change",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Less",
+        "id": "ilnori_faustus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19612315831551812427F",
+    "prev_id": "19612315831551812427",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -138,6 +196,17 @@
         "function": "DeadType",
         "comparison": "Less",
         "id": "ilnori_faustus",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
         "value": {
           "type": "Integer",
           "data": 1

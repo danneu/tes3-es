@@ -795,7 +795,7 @@
     "flags": "",
     "id": "23639281082304622292",
     "prev_id": "9654141542779126358",
-    "next_id": "27763163211212118790",
+    "next_id": "23639281082304622292F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -822,6 +822,64 @@
           "type": "Integer",
           "data": 31
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "23639281082304622292F",
+    "prev_id": "23639281082304622292",
+    "next_id": "27763163211212118790",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, mi amiga %PCName. Dices que quieres hacerme algunas preguntas. ¿Qué desearías saber sobre los ashlanders y el culto Nerevarine? ¿O quizás deseas saber más sobre mi vida como mercader?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 31
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -830,7 +888,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "27763163211212118790",
-    "prev_id": "23639281082304622292",
+    "prev_id": "23639281082304622292F",
     "next_id": "8973149151212329660",
     "data": {
       "dialogue_type": "Topic",
@@ -961,6 +1019,64 @@
     "flags": "",
     "id": "18391127743166232332",
     "prev_id": "2557799611354620779",
+    "next_id": "18391127743166232332F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hassour zainsubani",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Curiosa pregunta. Un regalo es una señal de cortesía entre extraños y de afecto entre amigos. Entre extraños, un regalo adecuado es una señal de que eres cauto, considerado y consciente de lo que el otro quiere y necesita. Esto es especialmente útil para mercaderes y viajeros. Entre amigos, es algo privado y sutil, con grandes riesgos, pues la prueba del regalo es lo bien que se ajusta a quien lo recibe.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A1_11_ZainsubaniInformant",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18391127743166232332F",
+    "prev_id": "18391127743166232332",
     "next_id": "3224919880373231894",
     "data": {
       "dialogue_type": "Topic",
@@ -999,6 +1115,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1007,7 +1134,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "3224919880373231894",
-    "prev_id": "18391127743166232332",
+    "prev_id": "18391127743166232332F",
     "next_id": "284891313219116585",
     "data": {
       "dialogue_type": "Topic",

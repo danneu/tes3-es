@@ -10,6 +10,53 @@
     "flags": "",
     "id": "440036312672719594",
     "prev_id": "",
+    "next_id": "440036312672719594F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nos hemos despreocupado demasiado de la amenaza de Dagoth Ur y la Montaña Roja. Durante eras hemos confiado en el Tribunal para contener el peligro. Pero el poder de Dagoth Ur crece mientras el del Tribunal mengua. Las guarniciones de la Legión que hay aquí no bastan para proteger nuestros asentamientos, y no hay esperanza de refuerzos. Nuestro pueblo siempre ha confiado en un líder carismático que una a las facciones enfrentadas contra un enemigo común. Tú eres ese líder. Ahora debemos confiar en ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B8_All_Hortator",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "440036312672719594F",
+    "prev_id": "440036312672719594",
     "next_id": "245241511606228428",
     "data": {
       "dialogue_type": "Topic",
@@ -37,6 +84,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -45,7 +103,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "245241511606228428",
-    "prev_id": "440036312672719594",
+    "prev_id": "440036312672719594F",
+    "next_id": "245241511606228428F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Vedam Dren",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nos hemos vuelto demasiado despreocupados ante la amenaza de Dagoth Ur y la Montaña Roja. Durante eras hemos confiado en el Tribunal para contener el peligro. Pero el poder de Dagoth Ur crece mientras el del Tribunal mengua. Las guarniciones de la Legión que hay aquí no bastan para proteger nuestros asentamientos, y no hay esperanza de que lleguen refuerzos. Nuestro pueblo siempre ha dependido de un líder carismático que una a las facciones enfrentadas contra un enemigo común. Quizá tú seas ese líder. Solo el tiempo lo dirá.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "A2_6_Incarnate",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "245241511606228428F",
+    "prev_id": "245241511606228428",
     "next_id": "2454723999293124932",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +178,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -81,7 +197,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2454723999293124932",
-    "prev_id": "245241511606228428",
+    "prev_id": "245241511606228428F",
     "next_id": "2009321524546510645",
     "data": {
       "dialogue_type": "Topic",

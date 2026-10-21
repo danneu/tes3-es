@@ -129,7 +129,7 @@
     "flags": "",
     "id": "1118229790656822287",
     "prev_id": "11153592941811631",
-    "next_id": "24238160622494210432",
+    "next_id": "1118229790656822287F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -156,6 +156,64 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_False\" 30\r\nAddTopic \"Belan hace los panfletos\""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1118229790656822287F",
+    "prev_id": "1118229790656822287",
+    "next_id": "24238160622494210432",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "domalen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Escucha, amiga, los tiempos vienen duros para mí y para los míos. Cuando Belan me ofreció oro por repartir esto de su parte, no lo pensé dos veces. Hay que llegar a fin de mes, ¿sabes? Belan hace los panfletos. Yo solo los reparto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"EB_False\" 30\r\nAddTopic \"Belan hace los panfletos\""
@@ -164,7 +222,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24238160622494210432",
-    "prev_id": "1118229790656822287",
+    "prev_id": "1118229790656822287F",
     "next_id": "2560811796220048067",
     "data": {
       "dialogue_type": "Topic",
@@ -309,6 +367,53 @@
     "flags": "",
     "id": "31379166163056415285",
     "prev_id": "24422142501754031782",
+    "next_id": "31379166163056415285F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "galuro belan",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿No? ¡Esto va a arruinarme! ¡Me destrozará la reputación! Espero que estés contento. Seguramente acabarás con mi negocio.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"EB_False\" 56\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31379166163056415285F",
+    "prev_id": "31379166163056415285",
     "next_id": "1371871181177229401",
     "data": {
       "dialogue_type": "Topic",
@@ -336,6 +441,17 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"EB_False\" 56\r\nGoodbye"
@@ -344,7 +460,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1371871181177229401",
-    "prev_id": "31379166163056415285",
+    "prev_id": "31379166163056415285F",
     "next_id": "1257214170202691606",
     "data": {
       "dialogue_type": "Topic",

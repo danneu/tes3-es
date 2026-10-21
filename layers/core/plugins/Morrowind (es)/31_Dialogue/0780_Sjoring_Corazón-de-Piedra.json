@@ -82,6 +82,64 @@
     "flags": "",
     "id": "239495628700830035",
     "prev_id": "1368823450872210624",
+    "next_id": "239495628700830035F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Sjoring ya está muerto? Me alegra oírlo, %PCName. Has salvado el Gremio de Luchadores de la corrupción de la Camonna Tong. Como prometí, te nombro nuevo maestro del Gremio. Felicidades, maestro %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sjoring hard-heart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_KillHardHeart 100\r\nPCRaiseRank\r\nPCRaiseRank\r\nModDisposition 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "239495628700830035F",
+    "prev_id": "239495628700830035",
     "next_id": "2601311142807014922",
     "data": {
       "dialogue_type": "Topic",
@@ -120,6 +178,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal FG_KillHardHeart 100\r\nPCRaiseRank\r\nPCRaiseRank\r\nModDisposition 25"
@@ -128,7 +197,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2601311142807014922",
-    "prev_id": "239495628700830035",
+    "prev_id": "239495628700830035F",
+    "next_id": "2601311142807014922F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 7
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Has salvado el Gremio de Luchadores de Sjoring Corazón-de-Piedra y de sus aliados en la Camonna Tong. Como prometí, te nombro nuevo maestro del Gremio. Felicidades, maestro %PCName.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_KillHardHeart",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sjoring hard-heart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_KillHardHeart 100\r\nPCRaiseRank\r\nPCRaiseRank\r\nModDisposition 25"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2601311142807014922F",
+    "prev_id": "2601311142807014922",
     "next_id": "2571320421097520523",
     "data": {
       "dialogue_type": "Topic",
@@ -167,6 +294,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal FG_KillHardHeart 100\r\nPCRaiseRank\r\nPCRaiseRank\r\nModDisposition 25"
@@ -175,7 +313,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2571320421097520523",
-    "prev_id": "2601311142807014922",
+    "prev_id": "2601311142807014922F",
     "next_id": "830160843218527715",
     "data": {
       "dialogue_type": "Topic",
@@ -389,6 +527,64 @@
     "flags": "",
     "id": "240612790302534091",
     "prev_id": "157232741256349268",
+    "next_id": "240612790302534091F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": 9
+    },
+    "speaker_id": "stacey",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Ya mataste también a Sjoring, %PCName? ¿Qué? ¿Y ahora eres el nuevo maestro del Gremio de Luchadores? ¡Qué suerte! Contigo al mando, seguro que ambos gremios prosperan. Ya que salvaste al Gremio de Ladrones aquí en Vvardenfell, creo que te mereces esto. Es la llave de esqueleto, la herramienta más perfecta que se haya creado para abrir cerraduras. La encontré cuando vivía en Hammerfell. Úsala con cabeza. Ahora tengo nuevos trabajos para ti.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameFaction",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "sjoring hard-heart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TG_KillHardHeart 100\r\nPlayer->AddItem Skeleton_key 1\r\nModPCFacRep 15 \"Thieves Guild\"\r\nModDisposition 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "240612790302534091F",
+    "prev_id": "240612790302534091",
     "next_id": "30204235622024525152",
     "data": {
       "dialogue_type": "Topic",
@@ -427,6 +623,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TG_KillHardHeart 100\r\nPlayer->AddItem Skeleton_key 1\r\nModPCFacRep 15 \"Thieves Guild\"\r\nModDisposition 15"
@@ -435,7 +642,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30204235622024525152",
-    "prev_id": "240612790302534091",
+    "prev_id": "240612790302534091F",
     "next_id": "140814791369423678",
     "data": {
       "dialogue_type": "Topic",

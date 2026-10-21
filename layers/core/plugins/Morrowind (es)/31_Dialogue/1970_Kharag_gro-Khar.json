@@ -104,6 +104,42 @@
     "flags": "",
     "id": "5135287642595727737",
     "prev_id": "30958179731638013255",
+    "next_id": "5135287642595727737F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "farvyn oreyn",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Quién? Ah, el orco. Pues no sé de qué me hablas... está bien, viajero. Es todo cierto. ¿Crees que es fácil llevar un apellido así? Todos esperan mucho de uno, ¿sabes? Eso sí, tiene sus ventajas: la adoración de todos, el estipendio imperial. Entonces, ¿por qué me buscabas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"DA_Malacath\" 50\r\nChoice \"Vengo bajo el mandato de Malacath para acabar con esta mentira.\" 1 \"No deseo molestarte más.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5135287642595727737F",
+    "prev_id": "5135287642595727737",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -120,7 +156,19 @@
     "player_faction": "",
     "sound_path": "",
     "text": "¿Quién? Ah, el orco. Pues no sé de qué me hablas... está bien, viajero. Es todo cierto. ¿Crees que es fácil llevar un apellido así? Todos esperan mucho de uno, ¿sabes? Eso sí, tiene sus ventajas: la adoración de todos, el estipendio imperial. Entonces, ¿por qué me buscabas?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal \"DA_Malacath\" 50\r\nChoice \"Vengo bajo el mandato de Malacath para acabar con esta mentira.\" 1 \"No deseo molestarte más.\" 2"
   }
 ]

@@ -94,6 +94,53 @@
     "flags": "",
     "id": "21331154091702424138",
     "prev_id": "658522588247723488",
+    "next_id": "21331154091702424138F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lo último que supe es que sigues expulsado del Gremio de Magos. Ten paciencia: aquí en Vvardenfell el Gremio no se apresura.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Global",
+        "function": "VariableCompare",
+        "comparison": "Equal",
+        "id": "ExpMagesGuild",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21331154091702424138F",
+    "prev_id": "21331154091702424138",
     "next_id": "2823453232721226765",
     "data": {
       "dialogue_type": "Topic",
@@ -121,6 +168,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -129,7 +187,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2823453232721226765",
-    "prev_id": "21331154091702424138",
+    "prev_id": "21331154091702424138F",
     "next_id": "869831062717723408",
     "data": {
       "dialogue_type": "Topic",
@@ -321,6 +379,42 @@
     "flags": "",
     "id": "20545279312171813479",
     "prev_id": "6333276543878090",
+    "next_id": "20545279312171813479F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 80,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "telura ulver",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, soy nigromante. ¿Y qué? ¿Eres tan tonto como para creer que puedes castigarme?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20545279312171813479F",
+    "prev_id": "20545279312171813479",
     "next_id": "2455129817137921511",
     "data": {
       "dialogue_type": "Topic",
@@ -337,14 +431,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Sí, soy nigromante. ¿Y qué? ¿Eres tan tonto como para creer que puedes castigarme?",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "2455129817137921511",
-    "prev_id": "20545279312171813479",
+    "prev_id": "20545279312171813479F",
     "next_id": "16663465355749005",
     "data": {
       "dialogue_type": "Topic",

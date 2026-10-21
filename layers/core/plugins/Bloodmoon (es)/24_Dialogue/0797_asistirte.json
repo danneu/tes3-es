@@ -82,6 +82,53 @@
     "flags": "",
     "id": "2591630579206528409",
     "prev_id": "8060462293325662",
+    "next_id": "2591630579206528409F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "gaea artoria",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí, el capitán dijo algo de unos contrabandistas. ¿Vamos a romper unas cuantas cabezas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Me gustaría que trabajaras conmigo.\" 3 \"No estoy seguro de con quién trabajaré.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2591630579206528409F",
+    "prev_id": "2591630579206528409",
     "next_id": "1928528572316672149",
     "data": {
       "dialogue_type": "Topic",
@@ -109,6 +156,17 @@
           "type": "Integer",
           "data": 30
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Me gustaría que trabajaras conmigo.\" 3 \"No estoy seguro de con quién trabajaré.\" 4"
@@ -117,7 +175,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1928528572316672149",
-    "prev_id": "2591630579206528409",
+    "prev_id": "2591630579206528409F",
     "next_id": "1148019762642926972",
     "data": {
       "dialogue_type": "Topic",
@@ -190,6 +248,53 @@
     "flags": "",
     "id": "267842343004024640",
     "prev_id": "1148019762642926972",
+    "next_id": "267842343004024640F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ah, sí, esa red de contrabando. El capitán Carius mencionó algo al respecto. Con gusto te ayudo. Reconozco que no soy el más diestro con la espada, pero creo que puedo guiarte en este embrollo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Me gustaría que trabajaras conmigo.\" 1 \"No estoy seguro de con quién trabajaré.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "267842343004024640F",
+    "prev_id": "267842343004024640",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -216,6 +321,17 @@
         "value": {
           "type": "Integer",
           "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

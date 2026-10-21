@@ -262,6 +262,53 @@
     "flags": "",
     "id": "1917828747684414781",
     "prev_id": "26176474093396680",
+    "next_id": "1917828747684414781F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "atronach_frost_ttmk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Excelente. Eres un adversario digno. Si no deseas sentir los escalofríos de Oblivion, puedes pasar.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal TT_MountKand 50\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1917828747684414781F",
+    "prev_id": "1917828747684414781",
     "next_id": "89052178301533136",
     "data": {
       "dialogue_type": "Topic",
@@ -289,6 +336,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal TT_MountKand 50\r\nGoodbye"
@@ -297,7 +355,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "89052178301533136",
-    "prev_id": "1917828747684414781",
+    "prev_id": "1917828747684414781F",
+    "next_id": "89052178301533136F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "atronach_frost_ttmk",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has fallado el segundo acertijo. No eres digno.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "89052178301533136F",
+    "prev_id": "89052178301533136",
     "next_id": "228982003130633988",
     "data": {
       "dialogue_type": "Topic",
@@ -325,6 +430,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -333,7 +449,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "228982003130633988",
-    "prev_id": "89052178301533136",
+    "prev_id": "89052178301533136F",
     "next_id": "1527592161796923660",
     "data": {
       "dialogue_type": "Topic",
@@ -685,6 +801,64 @@
     "flags": "",
     "id": "166582510415131520",
     "prev_id": "1812628789569222026",
+    "next_id": "166582510415131520F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vas mejor de lo que esperaba. Pero el siguiente acertijo es aún más difícil:\r\nTe di un puñetazo, no muy distinto de una bofetada\r\nCon martillos y clavos por todos lados\r\nDos tapas se abren cuando golpea...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcIntelligence",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Uh... ¿Un puñetazo? No lo entiendo.\" 10 \"No estoy preparado para esto.\" 12 \"Debe haber sido un gran golpe.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "166582510415131520F",
+    "prev_id": "166582510415131520",
     "next_id": "132463012281332331",
     "data": {
       "dialogue_type": "Topic",
@@ -723,6 +897,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Uh... ¿Un puñetazo? No lo entiendo.\" 10 \"No estoy preparado para esto.\" 12 \"Debe haber sido un gran golpe.\" 2"
@@ -731,7 +916,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "132463012281332331",
-    "prev_id": "166582510415131520",
+    "prev_id": "166582510415131520F",
+    "next_id": "132463012281332331F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vas mejor de lo que esperaba. Pero el siguiente acertijo es aún más difícil:\r\nTe di un puñetazo, no muy distinto de una bofetada\r\nCon martillos y clavos por todos lados\r\nDos tapas se abren cuando golpea...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_redbookofriddles",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Uh... ¿Un puñetazo? No lo entiendo.\" 10 \"No estoy preparado para esto.\" 12 \"Debe haber sido un gran golpe.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "132463012281332331F",
+    "prev_id": "132463012281332331",
     "next_id": "108282206184077261",
     "data": {
       "dialogue_type": "Topic",
@@ -770,6 +1013,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Uh... ¿Un puñetazo? No lo entiendo.\" 10 \"No estoy preparado para esto.\" 12 \"Debe haber sido un gran golpe.\" 2"
@@ -778,7 +1032,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "108282206184077261",
-    "prev_id": "132463012281332331",
+    "prev_id": "132463012281332331F",
+    "next_id": "108282206184077261F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vas mejor de lo que esperaba. Pero el siguiente acertijo es aún más difícil:\r\nTe di un puñetazo, no muy distinto de una bofetada\r\nCon martillos y clavos por todos lados\r\nDos tapas se abren cuando golpea...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Uh... ¿Un puñetazo? No lo entiendo.\" 10 \"No estoy preparado para esto.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "108282206184077261F",
+    "prev_id": "108282206184077261",
     "next_id": "2117739392514831372",
     "data": {
       "dialogue_type": "Topic",
@@ -806,6 +1107,17 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Uh... ¿Un puñetazo? No lo entiendo.\" 10 \"No estoy preparado para esto.\" 12"
@@ -814,7 +1126,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2117739392514831372",
-    "prev_id": "108282206184077261",
+    "prev_id": "108282206184077261F",
+    "next_id": "2117739392514831372F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Ahora, el siguiente acertijo:\r\nLos poetas conocen los corazones de los hombres y los mer\r\nPero las bestias no pueden conocer mi corazón, ya ves\r\nEste libro lo escribió un oso...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcIntelligence",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Uh... No lo sé.\" 10 \"No estoy preparado para esto.\" 12 \"Entonces no es un libro de poesía.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2117739392514831372F",
+    "prev_id": "2117739392514831372",
     "next_id": "2060116972638820972",
     "data": {
       "dialogue_type": "Topic",
@@ -853,6 +1223,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Uh... No lo sé.\" 10 \"No estoy preparado para esto.\" 12 \"Entonces no es un libro de poesía.\" 4"
@@ -861,7 +1242,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2060116972638820972",
-    "prev_id": "2117739392514831372",
+    "prev_id": "2117739392514831372F",
+    "next_id": "2060116972638820972F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Ahora, el siguiente acertijo:\r\nLos poetas conocen los corazones de los hombres y los mer\r\nPero las bestias no pueden conocer mi corazón, ya ves\r\nEste libro lo escribió un oso...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_redbookofriddles",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Uh... No lo sé.\" 10 \"No estoy preparado para esto.\" 12 \"Entonces no es un libro de poesía.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2060116972638820972F",
+    "prev_id": "2060116972638820972",
     "next_id": "21129323712343623609",
     "data": {
       "dialogue_type": "Topic",
@@ -900,6 +1339,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Uh... No lo sé.\" 10 \"No estoy preparado para esto.\" 12 \"Entonces no es un libro de poesía.\" 4"
@@ -908,7 +1358,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "21129323712343623609",
-    "prev_id": "2060116972638820972",
+    "prev_id": "2060116972638820972F",
+    "next_id": "21129323712343623609F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Muy bien. Ahora, el siguiente acertijo:\r\nLos poetas conocen los corazones de los hombres y los mer\r\nPero las bestias no pueden conocer mi corazón, ya ves\r\nEste libro lo escribió un oso...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 6
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Uh... No lo sé.\" 10 \"No estoy preparado para esto.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21129323712343623609F",
+    "prev_id": "21129323712343623609",
     "next_id": "31460327602816615939",
     "data": {
       "dialogue_type": "Topic",
@@ -936,6 +1433,17 @@
           "type": "Integer",
           "data": 6
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Uh... No lo sé.\" 10 \"No estoy preparado para esto.\" 12"
@@ -944,7 +1452,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "31460327602816615939",
-    "prev_id": "21129323712343623609",
+    "prev_id": "21129323712343623609F",
+    "next_id": "31460327602816615939F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tiene una cruz, un canto y una cara\r\nLo llamo como llamo a una serpiente\r\nNo tiene cuerpo y está muerto...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcIntelligence",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Eh... espera un minuto... déjame pensar...\" 10 \"No estoy preparado para esto.\" 12 \"Debe ser un draque.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31460327602816615939F",
+    "prev_id": "31460327602816615939",
     "next_id": "1019814796960127929",
     "data": {
       "dialogue_type": "Topic",
@@ -983,6 +1549,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Eh... espera un minuto... déjame pensar...\" 10 \"No estoy preparado para esto.\" 12 \"Debe ser un draque.\" 6"
@@ -991,7 +1568,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1019814796960127929",
-    "prev_id": "31460327602816615939",
+    "prev_id": "31460327602816615939F",
+    "next_id": "1019814796960127929F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tiene una cruz, un canto y una cara\r\nLo llamo como llamo a una serpiente\r\nNo tiene cuerpo y está muerto...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "bk_redbookofriddles",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Eh... espera un minuto... déjame pensar...\" 10 \"No estoy preparado para esto.\" 12 \"Debe ser un draque.\" 6"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1019814796960127929F",
+    "prev_id": "1019814796960127929",
     "next_id": "510734803467401",
     "data": {
       "dialogue_type": "Topic",
@@ -1030,6 +1665,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Eh... espera un minuto... déjame pensar...\" 10 \"No estoy preparado para esto.\" 12 \"Debe ser un draque.\" 6"
@@ -1038,7 +1684,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "510734803467401",
-    "prev_id": "1019814796960127929",
+    "prev_id": "1019814796960127929F",
+    "next_id": "510734803467401F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tiene una cruz, un canto y una cara\r\nLo llamo como llamo a una serpiente\r\nNo tiene cuerpo y está muerto...",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 8
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Eh... espera un minuto... déjame pensar...\" 10 \"No estoy preparado para esto.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "510734803467401F",
+    "prev_id": "510734803467401",
     "next_id": "16790281731304916137",
     "data": {
       "dialogue_type": "Topic",
@@ -1066,6 +1759,17 @@
           "type": "Integer",
           "data": 8
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Eh... espera un minuto... déjame pensar...\" 10 \"No estoy preparado para esto.\" 12"
@@ -1074,7 +1778,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "16790281731304916137",
-    "prev_id": "510734803467401",
+    "prev_id": "510734803467401F",
     "next_id": "2070365662331411716",
     "data": {
       "dialogue_type": "Topic",
@@ -1111,6 +1815,53 @@
     "flags": "",
     "id": "2070365662331411716",
     "prev_id": "16790281731304916137",
+    "next_id": "2070365662331411716F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve cuando estés preparado para afrontar mi reto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 12
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2070365662331411716F",
+    "prev_id": "2070365662331411716",
     "next_id": "2481418939719222348",
     "data": {
       "dialogue_type": "Topic",
@@ -1138,6 +1889,17 @@
           "type": "Integer",
           "data": 12
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -1146,7 +1908,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2481418939719222348",
-    "prev_id": "2070365662331411716",
+    "prev_id": "2070365662331411716F",
+    "next_id": "2481418939719222348F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "salyn sarethi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te plantearé un acertijo y debes responder con una rima. ¿Estás preparado?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_Courtesy",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Estoy preparado.\" 8 \"Todavía no estoy preparado.\" 12"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2481418939719222348F",
+    "prev_id": "2481418939719222348",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -1173,6 +1982,17 @@
         "value": {
           "type": "Integer",
           "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

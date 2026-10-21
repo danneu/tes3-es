@@ -165,7 +165,7 @@
     "flags": "",
     "id": "19620303641004023165",
     "prev_id": "264973265616113876",
-    "next_id": "",
+    "next_id": "19620303641004023165F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -191,6 +191,64 @@
         "value": {
           "type": "Integer",
           "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19620303641004023165F",
+    "prev_id": "19620303641004023165",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "saenus lusius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Interesante. Bueno, supongo que podrías dejarlo ir. Conozco a Spurius, y aunque no era el mejor soldado, tampoco era el peor. Y sé que tiene una familia que alimentar allá en su tierra. Aun así, le ha robado a la Legión, y sus delitos se castigan con la muerte. Me temo que la decisión es tuya, mi amiga. Decidas lo que decidas, te apoyaré.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "BM_Smugglers",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

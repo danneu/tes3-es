@@ -57,6 +57,64 @@
     "flags": "",
     "id": "20024771124631493",
     "prev_id": "114258073139804507",
+    "next_id": "20024771124631493F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "sanvyn llethri",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Basta! ¿Tú, que eres tan poderoso, tienes que reírte de mí? Si tan solo tuviera la fuerza para matarte... pero tú podrías matarme de un solo golpe. ¡Por eso tengo que ser vampiro! ¡Largo! ¡No te burles más de mí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcVampire",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 9
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -7\r\nModFight 5\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "20024771124631493F",
+    "prev_id": "20024771124631493",
     "next_id": "847686501806225829",
     "data": {
       "dialogue_type": "Topic",
@@ -95,6 +153,17 @@
           "type": "Integer",
           "data": 9
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -7\r\nModFight 5\r\nGoodbye"
@@ -103,7 +172,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "847686501806225829",
-    "prev_id": "20024771124631493",
+    "prev_id": "20024771124631493F",
     "next_id": "8243439107833085",
     "data": {
       "dialogue_type": "Topic",

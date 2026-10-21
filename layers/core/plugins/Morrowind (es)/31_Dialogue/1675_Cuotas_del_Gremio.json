@@ -189,7 +189,7 @@
     "flags": "",
     "id": "1575816178192723028",
     "prev_id": "243031030209198541",
-    "next_id": "32562187111284224375",
+    "next_id": "1575816178192723028F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -205,14 +205,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Dejé el Gremio de Magos y dediqué mi vida a estudiar las respuestas adaptativas de las variaciones cuaternarias en las corrientes de Oblivion. Si Ranis Athrys quiere tanto las cuotas, ¿por qué no las pagas tú mismo? Esas minucias financieras me tienen sin cuidado.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_PayDues 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1575816178192723028F",
+    "prev_id": "1575816178192723028",
+    "next_id": "32562187111284224375",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "manwe",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Dejé el Gremio de Magos y dediqué mi vida a estudiar las respuestas adaptativas de las variaciones cuaternarias en las corrientes de Oblivion. Si Ranis Athrys quiere tanto las cuotas, ¿por qué no las pagas tú misma? Esas minucias financieras me tienen sin cuidado.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": "Journal MG_PayDues 40"
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "32562187111284224375",
-    "prev_id": "1575816178192723028",
+    "prev_id": "1575816178192723028F",
     "next_id": "30482104332862610215",
     "data": {
       "dialogue_type": "Topic",

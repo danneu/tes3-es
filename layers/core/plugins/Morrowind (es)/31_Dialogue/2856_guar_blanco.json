@@ -93,6 +93,64 @@
     "flags": "",
     "id": "3188417923451722673",
     "prev_id": "309961482111576904",
+    "next_id": "3188417923451722673F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urshamusa rapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He visto tu viaje en una visión. Aunque no seguiste al guar blanco, parece que los dioses te llevaron adonde hacías falta. En mi visión te vi llegar hasta el cadáver de Ashamanu. Fue una sanadora hace muchos, muchos años. Entregó su propia vida para salvar la de otros. Se dice que la entregará una y otra vez, para que nuestro pueblo viva por su sacrificio. Has presenciado un milagro, hijo mío; ahora llevas contigo el amuleto de Ashamanu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 65
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "amulet of ashamanu (unique)",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "\"Ashamanu\"->Disable\r\n\"Guar_White_UNIQUE\"->Disable\r\nJournal \"MS_WhiteGuar\" 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3188417923451722673F",
+    "prev_id": "3188417923451722673",
     "next_id": "2840286572377417556",
     "data": {
       "dialogue_type": "Topic",
@@ -131,6 +189,17 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "\"Ashamanu\"->Disable\r\n\"Guar_White_UNIQUE\"->Disable\r\nJournal \"MS_WhiteGuar\" 70"
@@ -139,7 +208,65 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2840286572377417556",
-    "prev_id": "3188417923451722673",
+    "prev_id": "3188417923451722673F",
+    "next_id": "2840286572377417556F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urshamusa rapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "He visto tu viaje en una visión. Sé adónde te llevó el guar blanco y sé quién era ella. En mi visión te vi llegar hasta el cadáver de Ashamanu. Fue una sanadora hace muchos, muchos años. Entregó su propia vida para salvar la de otros. Se dice que la entregará una y otra vez, para que otros vivan por su sacrificio. Has presenciado un milagro, hijo mío; ahora llevas contigo el amuleto de Ashamanu.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "amulet of ashamanu (unique)",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "\"Ashamanu\"->Disable\r\n\"Guar_White_UNIQUE\"->Disable\r\nJournal \"MS_WhiteGuar\" 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2840286572377417556F",
+    "prev_id": "2840286572377417556",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -177,6 +304,17 @@
         "value": {
           "type": "Integer",
           "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

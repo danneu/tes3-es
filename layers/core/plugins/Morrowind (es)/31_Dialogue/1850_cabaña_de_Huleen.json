@@ -453,6 +453,53 @@
     "flags": "",
     "id": "2451239792254631410",
     "prev_id": "15522224682884427777",
+    "next_id": "2451239792254631410F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, quizá Tarandur pueda hacerlo. Se lo preguntaré la próxima vez que lo vea. No eres el único %PCRank que tenemos, ya sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2451239792254631410F",
+    "prev_id": "2451239792254631410",
     "next_id": "2902428456226768390",
     "data": {
       "dialogue_type": "Topic",
@@ -480,6 +527,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "ModDisposition -10"
@@ -488,7 +546,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2902428456226768390",
-    "prev_id": "2451239792254631410",
+    "prev_id": "2451239792254631410F",
+    "next_id": "2902428456226768390F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bueno, quizá Tarandur pueda hacerlo. Se lo preguntaré la próxima vez que lo vea. No eres el único %PCRank que tenemos, ya sabes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2902428456226768390F",
+    "prev_id": "2902428456226768390",
     "next_id": "22214212221743313870",
     "data": {
       "dialogue_type": "Topic",
@@ -516,6 +621,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -524,7 +640,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22214212221743313870",
-    "prev_id": "2902428456226768390",
+    "prev_id": "2902428456226768390F",
     "next_id": "2301027678187576723",
     "data": {
       "dialogue_type": "Topic",

@@ -140,7 +140,7 @@
     "flags": "",
     "id": "9171283732884432720",
     "prev_id": "273691502665574168",
-    "next_id": "1845925555276067852",
+    "next_id": "9171283732884432720F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -167,6 +167,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MV_RecoverWidowmaker\" 60\r\nSetFight 100\r\nAiWander 128 6 0 40 30 20 0 0 0 0 0 0\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9171283732884432720F",
+    "prev_id": "9171283732884432720",
+    "next_id": "1845925555276067852",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "botrir",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es un error, amiga. ¡Esa hacha va a ser mía, y si tengo que arrancarla de tus manos ensangrentadas y sin vida, que así sea!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal \"MV_RecoverWidowmaker\" 60\r\nSetFight 100\r\nAiWander 128 6 0 40 30 20 0 0 0 0 0 0\r\nStartCombat Player\r\nGoodbye"
@@ -175,8 +233,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1845925555276067852",
-    "prev_id": "9171283732884432720",
-    "next_id": "28648325852482428545",
+    "prev_id": "9171283732884432720F",
+    "next_id": "1845925555276067852F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -225,6 +283,86 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Aquí está tu hacha, Botrir.\" 1 \"He decidido quedármela.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1845925555276067852F",
+    "prev_id": "1845925555276067852",
+    "next_id": "28648325852482428545",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "botrir",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé por qué crees que puedes quitarme esa hacha, amiga, pero ahora tengo necesidad de ella.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "widowmaker_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "iveri llothri",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MV_RecoverWidowmaker",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Aquí está tu hacha, Botrir.\" 1 \"He decidido quedármela.\" 2"
@@ -233,8 +371,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "28648325852482428545",
-    "prev_id": "1845925555276067852",
-    "next_id": "26722117261119711575",
+    "prev_id": "1845925555276067852F",
+    "next_id": "28648325852482428545F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -272,6 +410,75 @@
           "type": "Integer",
           "data": 0
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Aquí está tu hacha, Botrir. Úsala sabiamente.\" 1 \"Ciertamente esta es un hacha apropiada para un guerrero. Ese guerrero soy yo.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28648325852482428545F",
+    "prev_id": "28648325852482428545",
+    "next_id": "26722117261119711575",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "botrir",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Por fin ya no está en manos de esa bruja. ¡Si me devuelves mi hacha, amiga, con gusto te enseñaré unas cuantas cosas que aprendí sobre la manera correcta de usarla!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "widowmaker_unique",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Greater",
+        "id": "iveri llothri",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Aquí está tu hacha, Botrir. Úsala sabiamente.\" 1 \"Ciertamente esta es un hacha apropiada para un guerrero. Ese guerrero soy yo.\" 2"
@@ -280,7 +487,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "26722117261119711575",
-    "prev_id": "28648325852482428545",
+    "prev_id": "28648325852482428545F",
     "next_id": "4813160631683428362",
     "data": {
       "dialogue_type": "Topic",

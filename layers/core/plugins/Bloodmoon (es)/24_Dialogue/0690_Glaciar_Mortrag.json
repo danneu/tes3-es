@@ -70,7 +70,7 @@
     "flags": "",
     "id": "3103327373108593503",
     "prev_id": "2355514625688325355",
-    "next_id": "171068387134518969",
+    "next_id": "3103327373108593503F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -97,6 +97,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3103327373108593503F",
+    "prev_id": "3103327373108593503",
+    "next_id": "171068387134518969",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "Poblado Skaal",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nos han llegado extrañas nuevas sobre el glaciar: que se derrumbó sobre sí mismo. Corren tiempos extraños, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -105,7 +163,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "171068387134518969",
-    "prev_id": "3103327373108593503",
+    "prev_id": "3103327373108593503F",
     "next_id": "2984120961788831732",
     "data": {
       "dialogue_type": "Topic",

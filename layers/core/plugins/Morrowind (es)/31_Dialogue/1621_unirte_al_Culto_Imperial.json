@@ -10,7 +10,7 @@
     "flags": "",
     "id": "635218764820424505",
     "prev_id": "",
-    "next_id": "24463198842591620919",
+    "next_id": "635218764820424505F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -59,6 +59,86 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Imperial cult\"\r\nJournal IC0_ImperialCult 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "635218764820424505F",
+    "prev_id": "635218764820424505",
+    "next_id": "24463198842591620919",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres %NextPCRank del Culto Imperial. Bienvenida a nuestra comunidad, %PCName, y que su bendición te llene de gozo. ¿Quieres que te hable de nuestros servicios? O, si puedes dedicarnos más tiempo y esfuerzo, ¿te gustaría ser sirviente seglar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Piernette",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC_guide",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCJoinFaction \"Imperial cult\"\r\nJournal IC0_ImperialCult 1"
@@ -67,8 +147,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24463198842591620919",
-    "prev_id": "635218764820424505",
-    "next_id": "2162127882539027671",
+    "prev_id": "635218764820424505F",
+    "next_id": "24463198842591620919F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -106,6 +186,75 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "PCJoinFaction \"Imperial cult\"\r\nJournal IC0_ImperialCult 1\r\nplayer->additem bk_formygodsandemperor 1\r\njournal IC_guide 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "24463198842591620919F",
+    "prev_id": "24463198842591620919",
+    "next_id": "2162127882539027671",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ygfa",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ahora eres %NextPCRank del Culto Imperial. Bienvenida a nuestra comunidad, %PCName, y que su bendición te llene de gozo. ¿Quieres que te hable de nuestros servicios? O, si puedes dedicarnos más tiempo y esfuerzo, ¿te gustaría ser sirviente seglar?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_Piernette",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "PCJoinFaction \"Imperial cult\"\r\nJournal IC0_ImperialCult 1\r\nplayer->additem bk_formygodsandemperor 1\r\njournal IC_guide 2"
@@ -114,7 +263,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2162127882539027671",
-    "prev_id": "24463198842591620919",
+    "prev_id": "24463198842591620919F",
     "next_id": "72131109139413990",
     "data": {
       "dialogue_type": "Topic",
@@ -267,6 +416,53 @@
     "flags": "",
     "id": "931645952895514436",
     "prev_id": "25257250481672719256",
+    "next_id": "931645952895514436F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestras reglas son simples. Está prohibido atacar a otra persona del Culto Imperial, y por supuesto, matar a otro miembro del culto. Está prohibido robar a otro miembro, tanto el robo flagrante como el carterismo encubierto. Está prohibido entrar sin permiso en la propiedad privada de otro miembro, entendiendo propiedad privada como lo que hay detrás de una puerta cerrada con llave. Quebranta cualquiera de estas reglas y serás expulsado del culto. Ahora, %PCName. ¿Deseas unirte?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 5
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, deseo unirme.\" 1 \"No, no en este momento.\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "931645952895514436F",
+    "prev_id": "931645952895514436",
     "next_id": "1171026857307445138",
     "data": {
       "dialogue_type": "Topic",
@@ -294,6 +490,17 @@
           "type": "Integer",
           "data": 5
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, deseo unirme.\" 1 \"No, no en este momento.\" 4"
@@ -302,7 +509,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1171026857307445138",
-    "prev_id": "931645952895514436",
+    "prev_id": "931645952895514436F",
     "next_id": "1351230495117214619",
     "data": {
       "dialogue_type": "Topic",
@@ -494,6 +701,53 @@
     "flags": "",
     "id": "2037310632894118071",
     "prev_id": "1068023481210125110",
+    "next_id": "2037310632894118071F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": 4,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "Imperial Cult",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Has sido expulsado del Culto Imperial. Si te arrepientes sinceramente de tus fechorías, te daremos una segunda oportunidad, solo una segunda oportunidad, para volver a ser un miembro de nuestra comunidad. ¿Deseas enmendar tus culpas?",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, por favor, perdóname.\" 3 \"No\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2037310632894118071F",
+    "prev_id": "2037310632894118071",
     "next_id": "2454416001137612162",
     "data": {
       "dialogue_type": "Topic",
@@ -521,6 +775,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, por favor, perdóname.\" 3 \"No\" 4"
@@ -529,7 +794,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2454416001137612162",
-    "prev_id": "2037310632894118071",
+    "prev_id": "2037310632894118071F",
     "next_id": "3075047641370210028",
     "data": {
       "dialogue_type": "Topic",

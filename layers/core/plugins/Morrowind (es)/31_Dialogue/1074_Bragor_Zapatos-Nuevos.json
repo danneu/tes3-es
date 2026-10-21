@@ -357,6 +357,53 @@
     "flags": "",
     "id": "32385785175393228",
     "prev_id": "363422560210256272",
+    "next_id": "32385785175393228F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shadbak gra-burbug",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Te voy a dar una lección, ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "32385785175393228F",
+    "prev_id": "32385785175393228",
     "next_id": "1181719587167217623",
     "data": {
       "dialogue_type": "Topic",
@@ -384,6 +431,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -392,7 +450,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1181719587167217623",
-    "prev_id": "32385785175393228",
+    "prev_id": "32385785175393228F",
     "next_id": "585915009134598991",
     "data": {
       "dialogue_type": "Topic",
@@ -430,6 +488,64 @@
     "flags": "",
     "id": "585915009134598991",
     "prev_id": "1181719587167217623",
+    "next_id": "585915009134598991F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "shadbak gra-burbug",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿De dónde sacaste ese artefacto dwemer? Seguro que se lo robaste a Mebestian. ¡Ladrón!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "misc_dwrv_artifact50",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TG_BrotherBragor",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, lo robé.\" 2 \"¿Cómo sabías que Mebestian tenía uno?\" 4"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "585915009134598991F",
+    "prev_id": "585915009134598991",
     "next_id": "453524494177151622",
     "data": {
       "dialogue_type": "Topic",
@@ -468,6 +584,17 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí, lo robé.\" 2 \"¿Cómo sabías que Mebestian tenía uno?\" 4"
@@ -476,7 +603,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "453524494177151622",
-    "prev_id": "585915009134598991",
+    "prev_id": "585915009134598991F",
     "next_id": "501210613186015295",
     "data": {
       "dialogue_type": "Topic",

@@ -46,7 +46,7 @@
     "flags": "",
     "id": "28245179692295632266",
     "prev_id": "31122277131102810500",
-    "next_id": "1621310167315356102",
+    "next_id": "28245179692295632266F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -84,6 +84,75 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "SetFight 100\r\nStartCombat Player\r\nJournal BM_WildHunt 44"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "28245179692295632266F",
+    "prev_id": "28245179692295632266",
+    "next_id": "1621310167315356102",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡No puedo creerlo! ¡Estos demonios te han nublado la mente! Lamento tener que luchar contra ti, %PCName; te tenía por amiga. Si así tiene que ser, te deseo una muerte honorable.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "SetFight 100\r\nStartCombat Player\r\nJournal BM_WildHunt 44"
@@ -92,7 +161,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1621310167315356102",
-    "prev_id": "28245179692295632266",
+    "prev_id": "28245179692295632266F",
     "next_id": "21602289591919815617",
     "data": {
       "dialogue_type": "Topic",
@@ -140,7 +209,7 @@
     "flags": "",
     "id": "21602289591919815617",
     "prev_id": "1621310167315356102",
-    "next_id": "",
+    "next_id": "21602289591919815617F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -166,6 +235,64 @@
         "value": {
           "type": "Integer",
           "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Vayamos juntos.\" 1 \"Solo uno de los dos puede sobrevivir. Seré yo.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21602289591919815617F",
+    "prev_id": "21602289591919815617",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "falx carius2",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eso es lo que me dijo el demonio. Debemos abrirnos paso a la fuerza por este laberinto, donde cazan los hombres lobo que el demonio llama sus Sabuesos. Estoy débil, mi amiga, y llevo aquí demasiado tiempo. Quizá juntos podamos buscar nuestro camino hasta un lugar seguro. Tenemos que encontrar la llave que abre la puerta del centro del laberinto.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "BM_WildHunt",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

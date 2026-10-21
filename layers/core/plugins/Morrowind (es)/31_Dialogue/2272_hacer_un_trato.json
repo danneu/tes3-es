@@ -10,7 +10,7 @@
     "flags": "",
     "id": "2631229267581115376",
     "prev_id": "",
-    "next_id": "13701219872279110392",
+    "next_id": "2631229267581115376F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -37,6 +37,64 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Goodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2631229267581115376F",
+    "prev_id": "2631229267581115376",
+    "next_id": "13701219872279110392",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "pemenie",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nuestro trato terminó, amiga. Ya me has robado hasta la camisa al llevarte mis preciadas botas. ¡Largo de aquí!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Greater",
+        "id": "MV_TraderAbandoned",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Goodbye"
@@ -45,7 +103,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "13701219872279110392",
-    "prev_id": "2631229267581115376",
+    "prev_id": "2631229267581115376F",
     "next_id": "10590112982161412214",
     "data": {
       "dialogue_type": "Topic",

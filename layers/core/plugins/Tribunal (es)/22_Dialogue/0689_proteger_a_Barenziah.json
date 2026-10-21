@@ -46,6 +46,53 @@
     "flags": "",
     "id": "467425028862731765",
     "prev_id": "18639286102511825700",
+    "next_id": "467425028862731765F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "King Hlaalu Helseth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Lograste mantener a raya a los asesinos. Interesante. Quizás la amenaza no era tan grave como parecía. Lo tendremos en cuenta. Toma esto como muestra de nuestro aprecio. Nos impresionan los esfuerzos que has hecho hasta ahora. Cuando estés listo, ven a hablar conmigo para saber más sobre lo que significa estar al servicio de tu rey.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->AddItem \"Helseth's Collar\" 1\r\nJournal TR_Assassins 100"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "467425028862731765F",
+    "prev_id": "467425028862731765",
     "next_id": "32152301212691826536",
     "data": {
       "dialogue_type": "Topic",
@@ -73,6 +120,17 @@
           "type": "Integer",
           "data": 90
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->AddItem \"Helseth's Collar\" 1\r\nJournal TR_Assassins 100"
@@ -81,7 +139,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "32152301212691826536",
-    "prev_id": "467425028862731765",
+    "prev_id": "467425028862731765F",
     "next_id": "1653215253471010588",
     "data": {
       "dialogue_type": "Topic",
@@ -154,7 +212,7 @@
     "flags": "",
     "id": "295103558260197260",
     "prev_id": "1653215253471010588",
-    "next_id": "767031538762426847",
+    "next_id": "295103558260197260F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -181,6 +239,64 @@
           "type": "Integer",
           "data": 80
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "295103558260197260F",
+    "prev_id": "295103558260197260",
+    "next_id": "767031538762426847",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "plitinius mero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Protegerla? ¡Ja! Mis simpatías están con los asesinos, amiga. La Dama no está precisamente indefensa, como ya muchos han comprobado por las malas. Aun así, es extraño que alguien quisiera intentarlo. ¿Por qué matarla? Su hijo vive al fondo del pasillo, y es quien reina. No hay quien entienda las maquinaciones de lunáticos o políticos.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -189,8 +305,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "767031538762426847",
-    "prev_id": "295103558260197260",
-    "next_id": "",
+    "prev_id": "295103558260197260F",
+    "next_id": "767031538762426847F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -216,6 +332,64 @@
         "value": {
           "type": "Integer",
           "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "767031538762426847F",
+    "prev_id": "767031538762426847",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "barenziah",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Mi hijo te envió a protegerme? ¡Ja! Por favor, amiga... No es mi intención faltarte al respeto. No me río de ti, ni de los sentimientos, en apariencia nobles, que muestra mi hijo. Solo me parece extraño que alguien quiera mandarme matar. Y mi hijo sabe tan bien como cualquiera que sé cuidarme sola. Aun así, haz lo que te ordenó. Es el rey, y más vale darle gusto. Cuídate, mi amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "TR_Assassins",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

@@ -46,7 +46,7 @@
     "flags": "",
     "id": "145351405091549046",
     "prev_id": "1967873241836522519",
-    "next_id": "",
+    "next_id": "145351405091549046F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -94,6 +94,86 @@
         "value": {
           "type": "Integer",
           "data": 80
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal \"MS_WhiteGuar\" 80\r\nPlayer->RemoveItem \"amulet of ashamanu (unique)\" 1\r\nAddItem \"amulet of ashamanu (unique)\" 1\r\nRemoveItem \"shield of the undaunted\" 1\r\nPlayer->AddItem \"shield of the undaunted\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "145351405091549046F",
+    "prev_id": "145351405091549046",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "urshamusa rapli",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias, hijo mío. Este amuleto será la salvación de mi pueblo. Toma esto a cambio. Es un escudo de leyenda entre los míos, el escudo del intrépido. Úsalo y sentirás que la fuerza vuelve a tus miembros cansados. Buen viaje, amiga.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 60
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "Greater",
+        "id": "amulet of ashamanu (unique)",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "MS_WhiteGuar",
+        "value": {
+          "type": "Integer",
+          "data": 80
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

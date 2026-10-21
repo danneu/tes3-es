@@ -403,6 +403,53 @@
     "flags": "",
     "id": "2661226277210198435",
     "prev_id": "600813811158917007",
+    "next_id": "2661226277210198435F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sin duda, un herrero nos vendría bien. ¿Estás seguro de que es ahí donde debemos invertir? Una vez empezada la construcción, no podrás darte el lujo de cambiar de opinión.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Sí.\" 4 \"No, espera.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2661226277210198435F",
+    "prev_id": "2661226277210198435",
     "next_id": "30673219271583813703",
     "data": {
       "dialogue_type": "Topic",
@@ -430,6 +477,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Sí.\" 4 \"No, espera.\" 3"
@@ -438,7 +496,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "30673219271583813703",
-    "prev_id": "2661226277210198435",
+    "prev_id": "2661226277210198435F",
+    "next_id": "30673219271583813703F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Falco Galenus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Un comerciante, ¿eh? Bueno, construirlo sí podemos, aunque llevará su tiempo. ¿Estás completamente seguro de que es eso lo que debemos construir? Una vez que invirtamos el dinero, ya no habrá cambio de planes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice: \"Sí.\" 5 \"No, espera.\" 3"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "30673219271583813703F",
+    "prev_id": "30673219271583813703",
     "next_id": "1151726169189992555",
     "data": {
       "dialogue_type": "Topic",
@@ -466,6 +571,17 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice: \"Sí.\" 5 \"No, espera.\" 3"
@@ -474,7 +590,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1151726169189992555",
-    "prev_id": "30673219271583813703",
+    "prev_id": "30673219271583813703F",
     "next_id": "567616271313310750",
     "data": {
       "dialogue_type": "Topic",

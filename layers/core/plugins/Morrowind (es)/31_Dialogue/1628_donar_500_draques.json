@@ -220,6 +220,75 @@
     "flags": "",
     "id": "3165523743834030874",
     "prev_id": "1393132009206505543",
+    "next_id": "3165523743834030874F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "cunius pelelius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un necio por hacer caso de rumores vanos, y más necio aún por venir a echármelos en cara. Déjame, ser.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 7
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "journal IC13_rich 15\r\nmodDisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3165523743834030874F",
+    "prev_id": "3165523743834030874",
     "next_id": "574864501164710019",
     "data": {
       "dialogue_type": "Topic",
@@ -269,6 +338,17 @@
           "type": "Integer",
           "data": 7
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "journal IC13_rich 15\r\nmodDisposition -10\r\ngoodbye"
@@ -277,7 +357,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "574864501164710019",
-    "prev_id": "3165523743834030874",
+    "prev_id": "3165523743834030874F",
     "next_id": "323017355327213468",
     "data": {
       "dialogue_type": "Topic",
@@ -673,6 +753,75 @@
     "flags": "",
     "id": "429326505275521989",
     "prev_id": "301521725910747345",
+    "next_id": "429326505275521989F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "cunius pelelius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Eres un necio por hacer caso de rumores vanos, y más necio aún por venir a echármelos en cara. Déjame, ser.",
+    "filters": [
+      {
+        "index": 1,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Less",
+        "id": "IC14_Ponius",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IC13_rich",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 4
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "journal IC13_rich 15\r\nmodDisposition -10\r\ngoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "429326505275521989F",
+    "prev_id": "429326505275521989",
     "next_id": "24001541486741632",
     "data": {
       "dialogue_type": "Topic",
@@ -722,6 +871,17 @@
           "type": "Integer",
           "data": 4
         }
+      },
+      {
+        "index": 3,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "journal IC13_rich 15\r\nmodDisposition -10\r\ngoodbye"
@@ -730,7 +890,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "24001541486741632",
-    "prev_id": "429326505275521989",
+    "prev_id": "429326505275521989F",
     "next_id": "123230411848513637",
     "data": {
       "dialogue_type": "Topic",

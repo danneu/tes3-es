@@ -237,6 +237,53 @@
     "flags": "",
     "id": "2861326008142821974",
     "prev_id": "2997320526937610949",
+    "next_id": "2861326008142821974F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Bien. Puedes usar cualquier táctica que tengas a tu alcance. Preferiría que le perdonaras la vida, pero no te lo exijo. Cuando estés preparado, habla con mi campeón, Garding el Osado. Luego reúnete con él en el Coliseo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal HH_BeroSupport 50"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2861326008142821974F",
+    "prev_id": "2861326008142821974",
     "next_id": "18291421547496585",
     "data": {
       "dialogue_type": "Topic",
@@ -264,6 +311,17 @@
           "type": "Integer",
           "data": 1
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal HH_BeroSupport 50"
@@ -272,7 +330,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18291421547496585",
-    "prev_id": "2861326008142821974",
+    "prev_id": "2861326008142821974F",
     "next_id": "124521385026209050",
     "data": {
       "dialogue_type": "Topic",
@@ -309,6 +367,64 @@
     "flags": "",
     "id": "124521385026209050",
     "prev_id": "18291421547496585",
+    "next_id": "124521385026209050F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te he apoyado como adalid, pero dar mi respaldo en el Consejo Hlaalu es otra cosa. Si voy a correr el riesgo de respaldarte, tengo que saber que eres tan fuerte como listo. Te ofreceré mi respaldo si vences a mi campeón, Garding el Osado. ¿Estás dispuesto?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_BeroSupport",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "B6_BeroHort",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí.\" 1 \"No, aún no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "124521385026209050F",
+    "prev_id": "124521385026209050",
     "next_id": "5625214941255225342",
     "data": {
       "dialogue_type": "Topic",
@@ -347,6 +463,17 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Choice \"Sí.\" 1 \"No, aún no.\" 2"
@@ -355,7 +482,54 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "5625214941255225342",
-    "prev_id": "124521385026209050",
+    "prev_id": "124521385026209050F",
+    "next_id": "5625214941255225342F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dram bero",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me impresiona que hayas dado con mi feudo. Si voy a correr el riesgo de respaldarte, tengo que saber que eres tan fuerte como listo. Te ofreceré mi respaldo si vences a mi campeón, Garding el Osado. ¿Estás dispuesto?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_BeroSupport",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí.\" 1 \"No, aún no.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5625214941255225342F",
+    "prev_id": "5625214941255225342",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -382,6 +556,17 @@
         "value": {
           "type": "Integer",
           "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
         }
       }
     ],

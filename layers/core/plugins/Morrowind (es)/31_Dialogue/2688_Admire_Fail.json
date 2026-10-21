@@ -814,6 +814,42 @@
     "flags": "",
     "id": "7919237012811128987",
     "prev_id": "1297225818208555010",
+    "next_id": "7919237012811128987F",
+    "data": {
+      "dialogue_type": "Persuasion",
+      "disposition": 75,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te crees muy listo, %PCName, pero sé lo que pretendes.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "7919237012811128987F",
+    "prev_id": "7919237012811128987",
     "next_id": "13160131402806314158",
     "data": {
       "dialogue_type": "Persuasion",
@@ -830,14 +866,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Te crees muy listo, %PCName, pero sé lo que pretendes.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "13160131402806314158",
-    "prev_id": "7919237012811128987",
+    "prev_id": "7919237012811128987F",
     "next_id": "11602313041701624062",
     "data": {
       "dialogue_type": "Persuasion",

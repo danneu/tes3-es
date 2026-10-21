@@ -34,6 +34,42 @@
     "flags": "",
     "id": "260082419260835278",
     "prev_id": "578023130111175594",
+    "next_id": "260082419260835278F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Sabrina Vitellia",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Estás parado en medio de todos los servicios que ofrece la Roca del Cuervo. Si necesitas algo más, mejor prueba en el Fuerte Frostmoth.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "260082419260835278F",
+    "prev_id": "260082419260835278",
     "next_id": "1118095162879527450",
     "data": {
       "dialogue_type": "Topic",
@@ -50,14 +86,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Estás parado en medio de todos los servicios que ofrece la Roca del Cuervo. Si necesitas algo más, mejor prueba en el Fuerte Frostmoth.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "1118095162879527450",
-    "prev_id": "260082419260835278",
+    "prev_id": "260082419260835278F",
     "next_id": "31532180821262430303",
     "data": {
       "dialogue_type": "Topic",
@@ -668,7 +716,7 @@
     "flags": "",
     "id": "526957252821723442",
     "prev_id": "1279715572561512591",
-    "next_id": "273781749280633471",
+    "next_id": "526957252821723442F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -684,14 +732,62 @@
     "player_faction": "",
     "sound_path": "",
     "text": "Aquí en Thirsk el aguamiel lo vendo yo, amigo. ¡Bebe y alégrate!",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "526957252821723442F",
+    "prev_id": "526957252821723442",
+    "next_id": "273781749280633471",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "ulfrun",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Aquí en Thirsk el aguamiel lo vendo yo, amiga. ¡Bebe y alégrate!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "273781749280633471",
-    "prev_id": "526957252821723442",
+    "prev_id": "526957252821723442F",
     "next_id": "31770401944373119",
     "data": {
       "dialogue_type": "Topic",

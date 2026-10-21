@@ -46,7 +46,7 @@
     "flags": "",
     "id": "5184237901321513008",
     "prev_id": "124541148218820313",
-    "next_id": "25678167392892913449",
+    "next_id": "5184237901321513008F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -73,6 +73,64 @@
           "type": "Integer",
           "data": 2
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "journal \"MV_3_Charming\" 90\r\nModDisposition -30\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5184237901321513008F",
+    "prev_id": "5184237901321513008",
+    "next_id": "25678167392892913449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nels llendo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Me temo que tomas una decisión imprudente, mi amiga. Pero que así sea... aunque me molesta mancharme la ropa con tu sangre. No importa. Así es la vida de Nels Llendo.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "journal \"MV_3_Charming\" 90\r\nModDisposition -30\r\nSetFight 100\r\nStartCombat Player\r\nGoodbye"
@@ -81,8 +139,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "25678167392892913449",
-    "prev_id": "5184237901321513008",
-    "next_id": "2151217716230119273",
+    "prev_id": "5184237901321513008F",
+    "next_id": "25678167392892913449F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -120,6 +178,75 @@
           "type": "Integer",
           "data": 50
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "journal \"MV_3_Charming\" 100\r\nadditem \"Gold_001\" 50\r\nplayer->removeitem \"Gold_001\" 50\r\nModDisposition 30\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "25678167392892913449F",
+    "prev_id": "25678167392892913449",
+    "next_id": "2151217716230119273",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "nels llendo",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Una elección excelente, mi amiga. Como te dije, Nels Llendo puede ser muy buen amigo. Si alguna vez vas a Pelagiad, casi siempre me encuentras en la Taberna A Medio Camino. Pásate a saludar, seguro que puedo servirte de algo. Ahora debo irme. ¡Que tengas buen día!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Item",
+        "function": "ItemType",
+        "comparison": "GreaterEqual",
+        "id": "Gold_001",
+        "value": {
+          "type": "Integer",
+          "data": 50
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "journal \"MV_3_Charming\" 100\r\nadditem \"Gold_001\" 50\r\nplayer->removeitem \"Gold_001\" 50\r\nModDisposition 30\r\nGoodbye"
@@ -128,7 +255,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2151217716230119273",
-    "prev_id": "25678167392892913449",
+    "prev_id": "25678167392892913449F",
     "next_id": "3104511809334630768",
     "data": {
       "dialogue_type": "Topic",

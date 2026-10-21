@@ -297,7 +297,7 @@
     "flags": "",
     "id": "630726895399225402",
     "prev_id": "784113912128543820",
-    "next_id": "2994726567212753712",
+    "next_id": "630726895399225402F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -324,6 +324,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "630726895399225402F",
+    "prev_id": "630726895399225402",
+    "next_id": "2994726567212753712",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No era Lirielle Stoine quien debía el dinero, sino su hermano Ranus Stoine. Ranus murió asesinado y no creo que Lirielle tenga 2000 septims. Tendrás que encontrar el oro que tenía Ranus Stoine o pagar los 2000 septims tú misma.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_DebtStoine",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -332,7 +390,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2994726567212753712",
-    "prev_id": "630726895399225402",
+    "prev_id": "630726895399225402F",
     "next_id": "10927266601152921413",
     "data": {
       "dialogue_type": "Topic",
@@ -416,7 +474,7 @@
     "flags": "",
     "id": "6780164372886024634",
     "prev_id": "10927266601152921413",
-    "next_id": "101357008325855117",
+    "next_id": "6780164372886024634F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -443,6 +501,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_DeseleDebt 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "6780164372886024634F",
+    "prev_id": "6780164372886024634",
+    "next_id": "101357008325855117",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "persius mercius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Puedes cobrarle a ella la deuda monetaria o pagarla tú misma. Manos Othreleth trabaja para Orvas Dren, así que sospecho que quizá no sea un contrato legítimo del Gremio de Luchadores.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_DeseleDebt",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal FG_DeseleDebt 30"
@@ -451,7 +567,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "101357008325855117",
-    "prev_id": "6780164372886024634",
+    "prev_id": "6780164372886024634F",
     "next_id": "71754111306213991",
     "data": {
       "dialogue_type": "Topic",

@@ -428,7 +428,7 @@
     "flags": "",
     "id": "21975375058242792",
     "prev_id": "96141035739312294",
-    "next_id": "18019162552198323873",
+    "next_id": "21975375058242792F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -455,6 +455,64 @@
           "type": "Integer",
           "data": 70
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21975375058242792F",
+    "prev_id": "21975375058242792",
+    "next_id": "18019162552198323873",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Toma el oro que te acabo de dar y págale tú misma a Odral Helvi. Tenme al tanto de lo que haga y te daré una gratificación.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_RentCollector",
+        "value": {
+          "type": "Integer",
+          "data": 70
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -463,8 +521,8 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "18019162552198323873",
-    "prev_id": "21975375058242792",
-    "next_id": "2444711313042219631",
+    "prev_id": "21975375058242792F",
+    "next_id": "18019162552198323873F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -491,6 +549,64 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Player->AddItem Gold_001 500\r\nJournal HH_RentCollector 70"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18019162552198323873F",
+    "prev_id": "18019162552198323873",
+    "next_id": "2444711313042219631",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "crassius curio",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Unos cuantos draques no son nada para alguien tan de mundo como tú y yo, bomboncito. Puede que a los granjeros no les sobren ni cinco draques, mucho menos cincuenta, y sospecho que lo que Odral quiere es verlos muertos. Ten, toma estos 500 draques por tenerme al tanto, y paga tú misma la renta. No arriesgues tu suculenta piel buscando a los granjeros.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "HH_RentCollector",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Player->AddItem Gold_001 500\r\nJournal HH_RentCollector 70"
@@ -499,7 +615,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2444711313042219631",
-    "prev_id": "18019162552198323873",
+    "prev_id": "18019162552198323873F",
     "next_id": "1953226065573929510",
     "data": {
       "dialogue_type": "Topic",

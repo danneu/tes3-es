@@ -525,7 +525,7 @@
     "flags": "",
     "id": "164524821272239103",
     "prev_id": "14425139661450619504",
-    "next_id": "2462225274809610844",
+    "next_id": "164524821272239103F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -563,6 +563,75 @@
           "type": "Integer",
           "data": 10
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal MG_Potion 50\r\nPlayer->AddItem P_Detect_Creatures_S 1\r\nModDisposition 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "164524821272239103F",
+    "prev_id": "164524821272239103",
+    "next_id": "2462225274809610844",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Sí, claro, amiga. Llévale esta poción a Edwinna, junto con mis disculpas. Vuelve a hablar conmigo la próxima vez que estés por aquí. Puede que tenga algunas tareas para ti, %PCRank.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "SameRace",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_Potion",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": "Journal MG_Potion 50\r\nPlayer->AddItem P_Detect_Creatures_S 1\r\nModDisposition 5"
@@ -571,7 +640,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2462225274809610844",
-    "prev_id": "164524821272239103",
+    "prev_id": "164524821272239103F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",

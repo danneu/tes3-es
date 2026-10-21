@@ -82,6 +82,42 @@
     "flags": "",
     "id": "1614997331565011211",
     "prev_id": "10284194742932819990",
+    "next_id": "1614997331565011211F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 40,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "dranas sarathram",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "No sé bien qué información buscas, viajero.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1614997331565011211F",
+    "prev_id": "1614997331565011211",
     "next_id": "16950167191823511122",
     "data": {
       "dialogue_type": "Topic",
@@ -98,14 +134,26 @@
     "player_faction": "",
     "sound_path": "",
     "text": "No sé bien qué información buscas, viajero.",
-    "filters": [],
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "16950167191823511122",
-    "prev_id": "1614997331565011211",
+    "prev_id": "1614997331565011211F",
     "next_id": "31904194671831219285",
     "data": {
       "dialogue_type": "Topic",
