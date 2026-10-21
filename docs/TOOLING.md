@@ -2763,3 +2763,43 @@ banning double spaces.
 Consequences: l10n files sit in `tools/layout.py#UNCHECKED`, so a commit
 that stages only l10n skips this gate and `glyphs` in the hook; `just
 check` still runs both.
+
+## 380. `typography` gains numbers, gold, months, lord, placeholders and markup (2026-10-20)
+
+Context: the second release sweep of 2026-10-20 (STATUS A289-A296) took
+the written rules TOOLING 376 left unchecked. It found a dropped "3000 de
+oro" in a Tribunal choice, "draques" for septims in three lines, two house
+ranks written "Lord", and a Blades rank capitalized in prose. Placeholders
+and book tags were checked only when a batch was applied, so a direct edit
+could drop "%PCName" or a "<BR>" unseen (DECISIONS 86).
+
+Decision: `tools/checks/typography.py` gains six rules, with exceptions in
+the same `typography-keep.tsv`. (1) numbers: a thousands point or comma,
+five or more digits with no grouping, or four digits split by a space
+(DECISIONS 217); tags are blanked first, and a year has four digits or
+fewer. (2) gold: a digit sum written "monedas/piezas de oro" (DECISIONS
+60); a sum in words passes. (3) months: a month name in other capitals
+than the sMonth GameSettings, only where the field's English names a month
+or there is no English, since "lucero del alba" is also a weapon
+(DECISIONS 143). (4) lord: a capital "Lord"/"Lady" mid-sentence after an
+article, before a bare Great House name, or in a "Lord-" compound
+(DECISIONS 46, 298, 319, 343); a possessive ("mi Lord Dagoth") and the
+bynames of `LORD_BYNAMES` pass. (5) placeholders: each field's "%" tokens
+match its English in kind and count, ignoring case, as OpenMW matches them
+(`components/interpreter/defines.cpp`, references/openmw f4bec41); l10n is
+left to `just l10n`. (6) markup: <BR>, <P>, <DIV>, <FONT>, <IMG> and their
+closing tags match the English by kind and count. The English of a reused
+DialogueInfo id (DECISIONS 45) is now taken per topic from the aligned
+table, which also corrects the `spaces` rule. `tools/edit/batch.py`
+imports the placeholder and markup patterns, so a batch apply counts the
+same tags and reads placeholders without case.
+
+Rejected: (1) Gating the English-to-Spanish amount pairing; good Spanish
+drops units ("otras 5000 de recompensa"). (2) A lower-case "lord" before a
+name as an error; house ranks and "mi lord Molag Bal" are lower case by
+rule. (3) Gating line breaks; 25 books and GameSettings rewrap on purpose.
+(4) A gate for faction ranks in prose; about 30 keep rows for 3 findings.
+
+Consequences: `LORD_BYNAMES` copies two proper-noun rows by hand and must
+follow that table. The ten "%faction" Service Refusal lines are keep rows
+(DECISIONS 347(3)).
