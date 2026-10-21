@@ -178,6 +178,14 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
+- **In-game look at 0.0.4** (DECISIONS 377; owner, deferred 2026-10-20).
+  The owner checks the longest names (38 characters) where OpenMW clips
+  with no ellipsis: the repair and recharge dialogs, the quick-key magic
+  selection and the magic menu (e.g. `steel warhammer of smiting`,
+  `shockbite battle axe`, `absorb spell points [ranged]`, `fortify blunt
+  weapons skill`), plus the l10n labels "Compartir con el compañero"
+  (Share) and "Precio por tu cabeza" (sBounty). A clipped name is
+  shortened by the rungs of DECISIONS 377.
 - **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
   lines that gender the player: a female DialogueInfo with the PcSex filter
   right before each masculine line, a pair list, and a lint so one half of a
