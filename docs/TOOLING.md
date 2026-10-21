@@ -3239,3 +3239,57 @@ with `text` alone: 73 entries respell a word for the synthesis
 Consequences: a text edit to a voiced line fails until the clip is
 regenerated or a keep row says why. The 8 rows wait for the owner:
 regenerate each clip or restore its text.
+
+## 400. `just check` runs independent checks side by side (2026-10-21)
+
+Context: `just check core` ran the unit tests and 25 checks one after
+another: about 135 CPU seconds and 158 to 213 seconds of wall time on a
+10-core machine, most of it one core busy and nine idle. The checks share
+only a few files. A run with an `open()` audit hook in every Python child
+(`sys.addaudithook`, a perf-study `sitecustomize`) listed each check's
+reads and writes: `align` writes the English dumps under tmp/en and the
+aligned table and its coverage rows; 14 checks read them; every check
+that writes a file writes its own report under tmp/<layer>; no check
+reads another check's report, `build`'s output or the built ini. The
+trace also found a unit test of `twin_drift.main` writing the real
+tmp/core/twin-drift-literals.tsv.
+
+Decision: (1) `tools/checks/runner.py#execute` runs its jobs through
+`runner.py#Pool`: `align` and the unit tests first, beside them the
+checks of `runner.py#BESIDE_ALIGN` (they read nothing `align` writes),
+and every other check once `align` has ended (`runner.py#jobs_for`). A
+check outside the set waits for `align` by default, so a new check is
+safe without a decision. (2) At most `runner.py#workers` jobs run at once:
+one per core, and no more than half the physical memory holds at
+`runner.py#PEAK_BYTES` each (single checks peak at 1 to 2.4 GB RSS). (3)
+The receipt keeps its shape: every row is written up front in
+`commands_for` order and filled as its job ends; only the main thread
+writes the receipt; the tree, the fingerprint, the ratchet and the
+changed inputs are taken before the first job starts and after the last
+one ends. (4) Each job runs in its own process group; on any interruption
+`runner.py#Pool.stop` starts no more jobs and ends every live one with
+its children (SIGTERM, then SIGKILL) before the receipt is saved as
+interrupted. (5) The twin-drift tests pass `--out-literals` into their
+temporary directory. (6) tests/test_checks.py pins the set: a module of a
+`BESIDE_ALIGN` check that names the layout's aligned or English helpers
+fails.
+
+Rejected: (1) Running every check after `align` and nothing beside it:
+simpler, but `variety`, `glyphs`, `spell` and `build` would sit idle
+behind it for about 10 seconds. (2) Deriving the order from a declared
+read set per check: more to keep true than one set of exceptions with a
+safe default. (3) A cap by cores alone: eight checks at their peak would
+need about 16 GB on top of whatever else the machine runs. (4) Longest
+check first, from the last receipt's timings: the receipt records no
+timings, and `commands_for` order already starts `lint`, the longest
+dependent check, first.
+
+Consequences: `just check core` takes about 51 seconds of wall time, down
+from 158, with the machine's load average above 30 from other jobs both
+times; CPU rose from 135 to 151 seconds, the cost of sharing the cores. Every check's metrics, the ratchet rows and every log are
+byte-identical to the sequential run. The console prints "Checking X..."
+as each job starts and its result as it ends, so the lines interleave. A
+check that comes to read the dumps or the aligned table must leave
+`BESIDE_ALIGN`; the source test catches only a direct use of the layout
+helpers. A unit test that writes the real tmp/ now races a check; the
+open() trace is the way to find one.
