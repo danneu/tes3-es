@@ -229,6 +229,12 @@ class PairGateTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in index.files[str(self.file)][1:]],
                          ["10", "10F", "20", "20F"])
 
+    def test_allow_protected_is_refused_outside_split(self) -> None:
+        for command in ("check", "sync", "draft", "unsplit"):
+            with self.subTest(command=command), self.assertRaises(SystemExit), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                player_sex.main([command, "--allow-protected", "20"])
+
 
 class UnsplitTests(unittest.TestCase):
     """`unsplit` is the inverse of `split`: the male line comes back byte for byte."""

@@ -1049,6 +1049,8 @@ def main(argv: list[str] | None = None) -> int:
         ids += read_ids(args.ids_file)
         if not ids:
             parser.error(f"{args.ids_file} names no id")
+    if args.allow_protected and args.command != "split":
+        parser.error("--allow-protected is for split")
     layout = tree()
     layer = layout.layer(args.layer).id
     table = read_table(str(layout.place(layer, "player-sex-pairs")))
@@ -1093,8 +1095,6 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if len(args.args) != 1:
         parser.error("split needs <in.tsv>")
-    if args.allow_protected and args.command != "split":
-        parser.error("--allow-protected is for split")
     from tools.checks import variety
     protected = variety.read_skip(variety.protected_lists(layer))
     try:

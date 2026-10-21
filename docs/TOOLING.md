@@ -3687,3 +3687,62 @@ folder would fall outside its layer.
 Consequences: `align` takes 5.60 CPU-s, down from 6.14 (STATUS A359),
 with every metric, ratchet row, log and report byte-identical. The wall
 time of the whole set moves with machine load more than with this.
+
+## 412. A female twin carries its male line's keep rows; Trebonius in engine order (2026-10-21, extends 389 and 409)
+
+Context: the owner ruled on 2026-10-21 that a player-sex female twin
+`<id>F` carries the exemptions of its male line, and approved one script
+edit of a keep-listed record: `player_sex split` of 14148643117627102,
+Dagoth Gares's sermon in "Dagoth Ur" (DECISIONS 388). The ps-p3 prep split
+that line and undid it, because its twin failed `variety` on
+"compartisteis", which the male line's `variety-keep.txt` row excuses
+(STATUS A344). Every reader of the record lists matched the twin's
+`DialogueInfo:<id>F` key exactly, so no twin could inherit a row. And
+nothing stopped the split: `player_sex split` read no record list, though
+no script may edit a record they name. Separately, `split` refuses
+2047130459593218715 in "Trebonius" because our file holds
+145448221388318435, whose prev_id it is, before it (TOOLING 409). The
+owner approved moving 145448221388318435 after its prev_id, to the order
+the engine already gives it (references/openmw f4bec414,
+`components/esm3/infoorder.hpp#InfoOrder::insertInfo`), if the merged
+order stays the same and esm-reverts reports no drift.
+
+Decision: (1) `tools/tree/align.py#listed_key` returns the row of a record
+list that covers a lower-cased `Type:id` key: the key itself, or, for a
+`DialogueInfo` key that ends in the twin suffix, its male line's row. A
+twin's own row is found first. `variety` (skip and keep; the twin's hits
+mark its male row used, so the row is not stale while either half needs
+it), `spell`, `spell-batch`, `batch-extract`, `prose-report`,
+`sentence_case` and `just replace` ask it instead of testing set
+membership. (2) `player_sex split` refuses a male line that the layer's
+`variety-keep` or `spell-nofix` list names, unless `--allow-protected <id>`
+names it. An allowed id that no row of the TSV splits as a protected line
+is refused before anything changes, so a stale permission cannot sit in a
+command, and the flag on any other command is an error. (3) In `3031_Trebonius.json`, 145448221388318435 now follows
+2047130459593218715, and the two next_ids follow the new file order, as
+the English master has them. The prev_ids do not change.
+
+Rejected: (1) Adding `<id>F` rows to the lists: every split of a listed line
+would need a hand edit of a file only the owner changes, and a missed row
+fails `variety` as A344 saw. (2) A set subclass whose `in` knows twins: set
+operations return a plain set and would drop the rule without a sound.
+(3) Letting `split` edit a protected line freely: the rule that no script
+edits such a record would hold everywhere but here. A blanket
+`--allow-protected` with no id: the owner approves one record at a time.
+(4) For Trebonius, keeping the file order and the stale next_ids: `split`
+stays blocked, and the next_ids already disagreed with the prev_ids.
+TOOLING 409 rejected moving the follower as part of a split, since
+`unsplit` could then not give the file back byte for byte. This move is a
+fix of its own, made before any split, so that reason no longer applies.
+
+Consequences: no twin of a listed line exists yet, so every count is
+unchanged (variety: 97 records skipped, 14 stale, 57 kept). The merged
+order of "Trebonius" by esm-reverts' `merged_topics` is identical before
+and after the move, and `split --dry-run` of 2047130459593218715 passes.
+In memory, splitting it and the sermon (with `--allow-protected
+14148643117627102`) gives `player-sex` 0 problems, `variety` 0 hits with
+98 records skipped, and esm-reverts 0 drift. Because `batch-extract` skips
+the twin of a listed line, no writer sees the sermon's twin, so its final
+text goes in the split TSV ("si eres digna"; "un amigo fiel" is Dagoth Ur
+and stays). Each reader does one more set lookup per twin record.
+`unsplit` reads no list: it gives a split line back as it was.
