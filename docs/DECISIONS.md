@@ -6407,3 +6407,31 @@ fallback only where a split is impossible.
 
 Consequences: the brief's "keep el Nerevarine until ruled" note gives way
 to (1). Journals, which cannot be split, keep "el Nerevarine".
+
+## 393. Rulings from the player-sex run ps-p1 (2026-10-21, extends 388)
+
+Context: the first workflow run of the split (STATUS A339, 196 lines)
+raised calls the brief `docs/briefs/20261021-player-sex-brief.md` does not
+settle; the editor decided them under 390(5).
+
+Decision: (1) A bait line that the player is meant to take for herself
+("Hey! Good-looking... No, chump, not you", Voice Idle, five records) puts
+the bait in her sex too: "¡Oye! Guapa... No, boba, tú no". The gag works
+only if she turns around. (2) A question about "an outlander" that
+challenges the player's own claim is about her: Kaushad's "¿cómo puede una
+@forastera# ser la Nerevarine?" (1856071151271028892F, after the line's
+"La @forastera# que afirma cumplir las profecías"). (3) A bark aimed at
+the player that does not name Nerevar follows her sex, Dagoth Ur's
+included ("Estúpida"). (4) Where a feminine word would agree with a rank
+name kept masculine under 390(6) ("una de los %PCRanks"), the clause is
+reworded so nothing agrees across the rank ("Eres de los %PCRanks más
+prometedores").
+
+Rejected: (1) "Guapo" under the third-person rule: the English "not you"
+marks the bait as aimed elsewhere only after the fact, and "Guapo... boba"
+leaves a female player nothing to mistake. (2) The masculine generic in
+(2): "el Nerevarine" beside "La forastera" in one line clashes, as 390
+rejected (1). (3) "una de los": it mixes genders in one phrase.
+
+Consequences: 234912026478963047F still reads "una de los %PCRanks" and is
+fixed in the next run.
