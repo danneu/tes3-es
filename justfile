@@ -111,6 +111,12 @@ voice-progress layer="": _need-mw-data
 voice-stale layer="" *args:
     python3 -m tools.voice.voice_stale --layer "{{layer}}" {{args}}
 
+# Delete Spanish clips with their provenance entries, by line id or clip
+# path: the fix for a voice-text mismatch (DECISIONS 399, TOOLING 402).
+# `just voice-drop [layer] [--dry-run] <info-id|clip>...`
+voice-drop layer="" *targets:
+    python3 -m tools.voice.clips drop --layer "{{layer}}" {{targets}}
+
 # Local UI for generating and promoting Spanish voice files (ElevenLabs).
 voice-ui layer="":
     python3 -m tools.voice.ui.server {{layer}}
