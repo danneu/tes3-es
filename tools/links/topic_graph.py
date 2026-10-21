@@ -16,7 +16,10 @@ apps/openmw/mwdialogue/keywordsearch.cpp:39-99
 `KeywordSearch::highlightKeywords`; the ids seeded into the search are the
 Topic dialogue ids, apps/openmw/mwgui/dialogue.cpp:634). That walk is
 mirrored by `protect.trie_matches` + `protect.resolve_overlaps` (TOOLING
-142), which this check reuses the way `link_marks.py` does.
+142), which this check reuses the way `link_marks.py` does. An explicit
+link `@form#` is a link to the topic the layer's phrase-forms table maps
+its form to, and the walk runs only on the text between such links
+(`protect.hyperlinks`, `Side.matches`; DECISIONS 388(2)).
 
 This is a diagnostic, run by `just topic-graph`. Neither the check set nor
 `just lint` runs it: `linkmap check` (tools/links/linkmap.py) is the link gate,
@@ -94,6 +97,7 @@ from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
 from tools.tree import protect  # noqa: E402
+from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
 
@@ -142,6 +146,9 @@ class Side:
         self.responses: dict[str, list[Speaker]] = {}  # lower -> filters
         self._trie: protect.Trie | None = None
         self._compatible: dict[tuple[str, tuple[str, ...]], bool] = {}
+        # shown form -> topic id for the `@form#` explicit links
+        # (tools/links/phrase_forms.py); the English side has none.
+        self.forms: dict[str, str] = {}
 
     def add_topic(self, tid: str) -> None:
         self.names.setdefault(tid.lower(), tid)
@@ -157,6 +164,11 @@ class Side:
             self._trie = protect.build_trie(self.names)
         return self._trie
 
+    def matches(self, text: str) -> list[protect.Match]:
+        """Every link the engine makes in `text`, explicit links included
+        (`protect.hyperlinks`)."""
+        return protect.hyperlinks(text, self.trie(), self.forms)
+
     def link_sets(self, text: str, who: Speaker) -> tuple[set[str], set[str]]:
         """(whole-word links, all engine links) for one speaker's line.
 
@@ -167,7 +179,7 @@ class Side:
         """
         if not text:
             return set(), set()
-        found = protect.resolve_overlaps(protect.trie_matches(text, self.trie()))
+        found = self.matches(text)
         signature = tuple(who[field] for field in topic_collisions.SPEAKER_FIELDS)
         all_hits: set[str] = set()
         for _beg, _end, phrase in found:
@@ -254,6 +266,7 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
     omits signatures that direct registry pairing does not consume.
     """
     side = Side()
+    side.forms = phrase_forms.forms_for_dirs(src_dirs)
     lines: list[Line] = []
     es_topics: list[align.Topic] = []
     dead: set[int] = set()

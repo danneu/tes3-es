@@ -121,6 +121,21 @@ class StubEmissionTests(RenameTopicTest):
         self.assertNotIn('wrote DELETED stub', out)
 
 
+class PhraseFormsTests(RenameTopicTest):
+    def test_a_phrase_form_follows_its_topic(self) -> None:
+        forms = self.tree.root / 'phrase-forms.tsv'
+        forms.write_text('# phrase\ttopic\tnote\nmi plana\tplan\tn\notra\totro\tn\n',
+                         encoding='utf-8')
+        self.tree.en_master('Morrowind', [dial('plan', deleted=True)])
+        self.tree.es_file('0002_plan.json', [dial('plan')])
+        with patch('tools.edit.rename_topic.PHRASE_FORMS', str(forms)):
+            code, out = self.run_main('plan', 'mi plan', str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code)
+        self.assertIn('phrase-forms.tsv rows updated: 1', out)
+        self.assertEqual(forms.read_text(encoding='utf-8'),
+                         '# phrase\ttopic\tnote\nmi plana\tmi plan\tn\notra\totro\tn\n')
+
+
 class StubNoopTests(RenameTopicTest):
     def test_no_new_stub_when_one_already_exists(self) -> None:
         self.tree.en_master('Morrowind', [dial('plan')])

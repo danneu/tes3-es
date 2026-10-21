@@ -39,6 +39,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.layout import tree
+from tools.tree import markers
 
 EXEMPT: frozenset[str] = frozenset(' \t\r\n')
 FONT_TAG = re.compile(r'<font\b[^>]*>', re.IGNORECASE)
@@ -96,6 +97,10 @@ def texts(layer: str) -> Iterator[tuple[str, str]]:
         data = json.loads(path.read_text(encoding='utf-8'))
         for record in data if isinstance(data, list) else [data]:
             name = record_name(record, path, root)
+            if isinstance(record, dict) and record.get('type') == 'DialogueInfo' \
+                    and isinstance(record.get('text'), str):
+                # The marks of an explicit link `@form#` are never drawn.
+                record = dict(record, text=markers.shown(record['text']))
             for text in strings(record):
                 yield name, default_face(text)
     if layout.has(layer, 'l10n'):

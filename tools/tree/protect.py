@@ -22,10 +22,11 @@ Used by batch.py (the topic-link check in `apply`, the `protect` list in
 `extract`) and by ctx.py; both build `protect` through `Vocabulary.guarded`.
 """
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 import re
 
 from tools.checks import variety  # noqa: E402
+from tools.tree import markers
 
 # Dialogue kinds whose id the engine looks for in running text.
 LINKED_TYPES = {"Topic"}
@@ -149,6 +150,34 @@ def resolve_overlaps(matches: Iterable[Match]) -> list[Match]:
     return out
 
 
+def hyperlinks(text: str, trie: Trie,
+               forms: Mapping[str, str] | None = None) -> list[Match]:
+    """Every link the engine makes in `text`, explicit and plain, in order.
+
+    Mirrors `KeywordSearch::parseHyperText` (openmw f4bec414,
+    apps/openmw/mwdialogue/keywordsearch.cpp): each `@form#` marker is a
+    link to `markers.topic_of(form, forms)` spanning both marks, and the
+    keyword walk with its overlap resolution runs on each stretch of plain
+    text between markers alone. With no marker this is
+    `resolve_overlaps(trie_matches(text, trie))`.
+    """
+    if "@" not in text:
+        return resolve_overlaps(trie_matches(text, trie))
+    out: list[Match] = []
+    for offset, plain in markers.segments(text):
+        out.extend((beg + offset, end + offset, phrase) for beg, end, phrase
+                   in resolve_overlaps(trie_matches(plain, trie)))
+    out.extend((beg, end, markers.topic_of(form, forms or {}))
+               for beg, end, form in markers.explicit(text))
+    out.sort(key=lambda m: m[0])
+    return out
+
+
+def is_explicit(text: str, match: Match) -> bool:
+    """Whether `match` (from `hyperlinks`) is an `@form#` marker."""
+    return text.startswith("@", match[0]) and text[match[1] - 1:match[1]] == "#"
+
+
 def whole_word_only(text: str, matches: Iterable[Match]) -> list[Match]:
     """The matches that end the word they start, not a prefix of a longer one.
 
@@ -175,6 +204,9 @@ class Vocabulary:
     def __init__(self):
         self.topics = {}   # lowercased -> as written
         self.cells = {}
+        # The layer's phrase forms (shown form -> topic id) that `@form#`
+        # markers resolve through; tools/links/phrase_forms.py#forms.
+        self.forms: dict[str, str] = {}
         self._rx = None
         self._trie = None
 
@@ -270,7 +302,7 @@ class Vocabulary:
         """
         if not text:
             return set()
-        found = resolve_overlaps(trie_matches(text, self.topic_trie()))
+        found = hyperlinks(text, self.topic_trie(), self.forms)
         if whole_word:
             found = whole_word_only(text, found)
         return {phrase for _, _, phrase in found}

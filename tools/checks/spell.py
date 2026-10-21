@@ -54,6 +54,7 @@ import unicodedata
 
 from tools.layout import Tree
 from tools.tree import align  # noqa: E402
+from tools.tree import markers
 # The literal reader lives in tools/tree/literals.py, where the alignment's
 # coverage can import it; these names stay importable from here.
 from tools.tree.literals import (  # noqa: F401
@@ -81,7 +82,10 @@ def record_texts(rec):
     t = rec.get("type")
     if "DELETED" in str(rec.get("flags", "")):
         return
-    yield from align.texts(rec)
+    for field, text in align.texts(rec):
+        # A dialogue line shows an explicit link `@form#` as its form
+        # (tools/tree/markers.py); the checks read what the player reads.
+        yield field, markers.shown(text) if t == "DialogueInfo" else text
     if t == "Cell" and rec.get("name"):
         yield "name", rec["name"]
     elif t == "Dialogue" and rec.get("dialogue_type") in TOPIC_TYPES:

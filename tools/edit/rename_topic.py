@@ -90,6 +90,7 @@ from tools.tree import split
 from tools.links import topics
 
 from tools.links import linkmap  # noqa: E402
+from tools.links import phrase_forms
 
 # Word characters for the purposes of a topic id: letters (including accented
 # ones), digits and the apostrophe that Morrowind ids use.
@@ -386,6 +387,10 @@ def update_registry(old: str, new: str, masters: set[str], path: str,
 # layer's); a test points it elsewhere.
 LINKMAP: str | None = None
 
+# The phrase-forms table this script keeps in step (default: the layer's);
+# a test points it elsewhere.
+PHRASE_FORMS: str | None = None
+
 # The manifest kinds whose `topic` column is a Spanish topic id.
 SPANISH_KINDS = (linkmap.LINK, linkmap.ACCIDENT)
 
@@ -498,6 +503,10 @@ def main(argv: list[str]) -> None:
             linkmap.write_map(manifest_path, manifest)
         print(f"  links.tsv rows {'to update' if dry_run else 'updated'}: "
               f"{manifest_rows}")
+        forms_rows = phrase_forms.renamed(
+            PHRASE_FORMS or str(layout.place(layer, "phrase-forms")), old, new, dry_run)
+        print(f"  phrase-forms.tsv rows {'to update' if dry_run else 'updated'}: "
+              f"{forms_rows}")
 
     for master in sorted(masters):
         if case_only:

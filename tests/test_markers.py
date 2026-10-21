@@ -1,0 +1,71 @@
+"""Explicit links `@form#` as each text tool reads them (DECISIONS 388(2))."""
+import unittest
+
+from tools.checks import spell
+from tools.edit import batch
+from tools.links import link_marks
+from tools.tree import protect
+
+FORMS = {"forastera": "forastero", "Forastera": "forastero"}
+
+
+class HyperlinkTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.trie = protect.build_trie(["forastero", "sanador", "mi amigo"])
+
+    def topics(self, text: str) -> list[str]:
+        return [t for _b, _e, t in protect.hyperlinks(text, self.trie, FORMS)]
+
+    def test_a_marker_links_its_mapped_topic(self) -> None:
+        self.assertEqual(self.topics("Bienvenida, @forastera#."), ["forastero"])
+        self.assertEqual(self.topics("@Forastera#, hola."), ["forastero"])
+
+    def test_no_plain_match_runs_inside_or_across_a_marker(self) -> None:
+        # Stripping the marks first would link "sanador" inside "sanadora".
+        self.assertEqual(self.topics("@sanadora# y mi amigo"), ["sanadora", "mi amigo"])
+        self.assertEqual(self.topics("mi @amigo#"), ["amigo"])
+
+    def test_a_stretch_after_a_marker_starts_a_word(self) -> None:
+        self.assertEqual(self.topics("@forastera#sanador"), ["forastero", "sanador"])
+
+    def test_without_markers_it_is_the_keyword_walk(self) -> None:
+        text = "El sanador y el forastero."
+        self.assertEqual(protect.hyperlinks(text, self.trie),
+                         protect.resolve_overlaps(protect.trie_matches(text, self.trie)))
+
+    def test_a_vocabulary_resolves_through_its_forms(self) -> None:
+        vocab = protect.Vocabulary()
+        vocab.add({"type": "Dialogue", "id": "forastero", "dialogue_type": "Topic"})
+        vocab.forms = dict(FORMS)
+        self.assertEqual(vocab.topics_in("Hola, @forastera#."), {"forastero"})
+
+    def test_an_inverted_mark_never_hides_an_explicit_link(self) -> None:
+        self.assertEqual(link_marks.lost_links("¡@Forastera#!", self.trie), [])
+        self.assertEqual(link_marks.lost_links("¡Forastero!", self.trie), ["forastero"])
+
+
+class ShownTextTest(unittest.TestCase):
+    def test_spelling_reads_the_shown_form(self) -> None:
+        rec = {"type": "DialogueInfo", "id": "1F", "text": "Hola, @forastera#.",
+               "script_text": ""}
+        self.assertEqual(list(spell.record_texts(rec)), [("text", "Hola, forastera.")])
+
+
+class BatchApplyTest(unittest.TestCase):
+    def check(self, iid: str, kind: str) -> list[str]:
+        item = {"type": "DialogueInfo", "id": iid, "field": "text",
+                "es_new": "Bienvenida, @forastera#.", "note": "keeps",
+                "meta": {"dialogue_type": kind}}
+        rec = {"type": "DialogueInfo", "id": iid, "data": {"dialogue_type": kind}}
+        fails, _warns, _noop = batch.check_item(item, "Bienvenida, forastera.",
+                                                protect.Vocabulary(), [], rec)
+        return [f for f in fails if "explicit link" in f]
+
+    def test_a_marker_is_refused_outside_a_female_twins_spoken_line(self) -> None:
+        self.assertEqual(self.check("10F", "Greeting"), [])
+        self.assertEqual(len(self.check("10", "Greeting")), 1)
+        self.assertEqual(len(self.check("10F", "Voice")), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

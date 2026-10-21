@@ -69,7 +69,9 @@ Finding = dict[str, str]
 
 def links(text: str, trie: protect.Trie, whole_word: bool = False) -> set[str]:
     """The lowercased topic ids the engine links in `text`."""
-    found = protect.resolve_overlaps(protect.trie_matches(text, trie))
+    # An explicit link `@form#` needs no separator before it, so a mark
+    # never hides one; the walk runs on the plain text between them.
+    found = protect.hyperlinks(text, trie)
     if whole_word:
         found = protect.whole_word_only(text, found)
     return {phrase for _, _, phrase in found}

@@ -47,7 +47,11 @@ Usage:
         rewrite is there to take that link away (TOOLING 168, 325). "twins" lists
         the other DialogueInfo entries whose English is the very same, with
         their current Spanish, so the same line does not drift apart in two
-        places; both are empty lists when there is nothing to say.
+        places; both are empty lists when there is nothing to say. A half of
+        a line split by player sex carries "pair" ({"half", "other_id",
+        "other_es"}, DECISIONS 388): the other half must follow an edit,
+        or the `player-sex` gate fails. `apply` refuses an explicit link
+        `@form#` new to any text but a female twin's spoken line.
 
         A DialogueInfo item also carries "context": what `tools/edit/ctx.py`
         shows about the line beyond the fields above, computed by its
@@ -155,6 +159,7 @@ from typing import Any, TypeAlias, TypedDict
 
 from tools.tree import align  # noqa: E402
 from tools.edit import ctx  # noqa: E402
+from tools.tree import markers
 from tools.tree import protect  # noqa: E402
 from tools.checks import spell  # noqa: E402
 from tools.checks import typography  # noqa: E402
@@ -301,7 +306,8 @@ def scan_texts(rtype, field, text):
     """
     if is_script(rtype, field):
         return spell.script_literals(text)
-    return [text]
+    # A dialogue line shows an explicit link `@form#` as its form.
+    return [markers.shown(text) if rtype == "DialogueInfo" else text]
 
 
 # --- aligned.tsv ----------------------------------------------------------
@@ -613,6 +619,12 @@ def extract(args: argparse.Namespace) -> int:
                     manifest, str(rec.get("id", rid)), str(topics[key][0] or "")))
             if unprotect:
                 item["unprotect"] = unprotect
+            if rtype == "DialogueInfo":
+                # The other half of a player-sex split: an edit to one
+                # half alone fails the `player-sex` gate (DECISIONS 388).
+                pair = tree.pair_of(str(rec.get("id", rid)), topics[key][0])
+                if pair is not None:
+                    item["pair"] = pair
             if args.context and rtype == "DialogueInfo":
                 if ctx_rows is None:
                     rows, digest = ctx.read_snapshot(args.aligned)
@@ -739,6 +751,15 @@ def check_item(item, es, vocab, lexicon, rec=None):
     field = item.get("field", "")
     if base_field(field) in ID_FIELDS:
         fails.append("field 'id' is an engine identifier: use rename_topic.py")
+
+    # An explicit link `@form#` belongs only in the text of a female twin's
+    # spoken line (DECISIONS 388(2)); anywhere else the player sees the marks.
+    if markers.has_marker(es_new) and not markers.has_marker(es):
+        dialogue_kind = link_kind(item, rec)[0]
+        if not (item.get("type") == "DialogueInfo" and base_field(field) == "text"
+                and dialogue_kind in markers.MARKED_KINDS
+                and str(item.get("id", "")).endswith(align.TWIN_SUFFIX)):
+            fails.append("an explicit link @...# outside a female twin's spoken line")
 
     old = typography.placeholders(es)
     new = typography.placeholders(es_new)

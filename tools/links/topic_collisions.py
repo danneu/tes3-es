@@ -448,7 +448,10 @@ def declared(manifest: Any, iid: str, topic: str, sibling: str, t_es: str,
 def word_at(text: str, beg: int, end: int) -> str:
     """The lowercased word a match sits in: the match, run on to the end of
     the word it ends in ("vas", "guardias"). links.tsv keys an
-    accident row by it (`linkmap.word_at` is this function)."""
+    accident row by it (`linkmap.word_at` is this function). An explicit
+    link `@form#` sits in its shown form."""
+    if text.startswith("@", beg) and text[end - 1:end] == "#":
+        return text[beg + 1:end - 1].lower()
     stop = end
     while stop < len(text) and text[stop].isalnum():
         stop += 1
@@ -493,8 +496,10 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         sibling = copy_of if iid.lower() in copies else ""
         # The engine model: a separator required before a match, nothing
         # required after it, longest match wins on overlap.
-        matches = protect.resolve_overlaps(protect.trie_matches(es, topic_trie))
+        matches = protect.hyperlinks(es, topic_trie)
         for beg, end, key in matches:
+            if protect.is_explicit(es, (beg, end, key)):
+                continue  # deliberate by construction: phrase-forms.tsv maps it
             hit = cands.get(key)
             if hit is None:
                 continue

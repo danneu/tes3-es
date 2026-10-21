@@ -46,6 +46,7 @@ from typing import TYPE_CHECKING
 from tools.layout import tree as layout_tree  # noqa: E402
 from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
+from tools.tree import markers  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
 from tools.links import topic_graph  # noqa: E402
@@ -267,8 +268,7 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
     out: dict[str, set[str]] = {}
     if not linked:
         return out
-    found = protect.resolve_overlaps(protect.trie_matches(line.text, spanish.trie()))
-    for beg, end, phrase in found:
+    for beg, end, phrase in spanish.matches(line.text):
         if phrase in linked:
             out.setdefault(phrase, set()).add(word_at(line.text, beg, end))
     return out
@@ -377,11 +377,18 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
         return "not a live Spanish topic id"
     if line.dialogue_type == "Topic" and topic == line.topic.lower():
         return "the line is a response of this topic (self-echo)"
-    raw = protect.trie_matches(line.text, spanish.trie())
+    explicit = [form for _b, _e, form in markers.explicit(line.text)]
+    raw = [m for offset, plain in markers.segments(line.text)
+           for m in ((b + offset, e + offset, t)
+                     for b, e, t in protect.trie_matches(plain, spanish.trie()))]
+    if any(markers.topic_of(form, spanish.forms) == topic for form in explicit):
+        return "the speaker has no response on this topic"
     mine = [m for m in raw if m[2] == topic]
     if not mine:
-        return "the keyword walk does not find it in the text"
-    kept = protect.resolve_overlaps(raw)
+        return "the keyword walk does not find it in the text" + (
+            "; an explicit link names it only through phrase-forms.tsv"
+            if explicit else "")
+    kept = spanish.matches(line.text)
     if not any(m[2] == topic for m in kept):
         beg, end, _ = mine[0]
         over = [m[2] for m in kept if m[0] < end and m[1] > beg]

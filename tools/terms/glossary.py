@@ -33,6 +33,7 @@ import unicodedata
 
 from tools.checks.name_width import NameWidths
 from tools.layout import Tree
+from tools.tree import markers
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
 
@@ -416,7 +417,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
 
     for row in rows:
         original = unescape(row["en"])
-        english, spanish = fold(original), fold(unescape(row["es"]))
+        # An explicit link `@form#` reads as its form (tools/tree/markers.py).
+        english, spanish = fold(original), fold(markers.shown(unescape(row["es"])))
         ambiguous_forms = ambiguities[row["scope"]]
         scope = compiled[row["scope"]]
         matches = english_matches(scope, english)

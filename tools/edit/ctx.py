@@ -69,12 +69,14 @@ import sys
 from typing import Any, NamedTuple, Protocol, TypedDict
 
 from tools.tree import align  # noqa: E402
+from tools.tree import markers
 from tools.tree import protect  # noqa: E402
 from tools.tree.aligned import parse_aligned  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 from tools.links import linkmap  # noqa: E402
+from tools.links import phrase_forms
 from tools.repo import ROOT  # noqa: E402
 
 HERE = str(ROOT)
@@ -269,6 +271,22 @@ class Src:
             else:
                 out.append(None)
         return out
+
+
+    def pair_of(self, rid: str, topic: str | None) -> dict[str, str] | None:
+        """The other half of a line split by player sex (DECISIONS 388), or
+        None: {"half": "male" or "female" (this line's), "other_id",
+        "other_es"}. A writer edits both halves together, or the
+        `player-sex` gate fails (tools/checks/player_sex.py)."""
+        for i in self.by_id.get(rid.lower(), []):
+            if topic and str(self.infos[i]["topic"] or "").lower() != topic.lower():
+                continue
+            before, after = self.neighbours(i)
+            if after is not None and after["id"] == align.twin_id(rid):
+                return {"half": "male", "other_id": after["id"], "other_es": after["text"]}
+            if before is not None and align.twin_id(before["id"]) == rid:
+                return {"half": "female", "other_id": before["id"], "other_es": before["text"]}
+        return None
 
 
 class Links:
@@ -482,6 +500,19 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
             dialogue_sections(rec, rid, topic, english,
                               rows, src, args, copies[0][0])
 
+    if dialogue:
+        pair = src.pair_of(rid, topic)
+        if pair is not None:
+            print(f"player-sex pair: this is the {pair['half']} half; the other is "
+                  f"{pair['other_id']}")
+            print(f"  es: {body(pair['other_es'], args.full, dialogue)}")
+        explicit = markers.explicit(str(rec.get("text") or ""))
+        if explicit:
+            forms = phrase_forms.forms_for_dirs(args.links.src_dirs)
+            print("explicit links:")
+            for _beg, _end, form in explicit:
+                print(f"  @{form}# -> {markers.topic_of(form, forms)}"
+                      + ("" if form in forms else "  (no phrase-forms row)"))
     spoken = linkmap.is_spoken(rtype, (rec.get("data") or {}).get("dialogue_type"))
     if spoken:
         show_links(args.links, rid, topic or "")

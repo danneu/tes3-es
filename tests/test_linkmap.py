@@ -12,6 +12,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from collections.abc import Callable, Sequence
 
 from tools.links import linkmap as L  # noqa: E402
@@ -337,6 +338,15 @@ class CheckTest(Fixture):
         self.assertEqual(self.check(), [])
         self.rewrite("g1F", "Nada, señora.")
         self.assertEqual(self.check(), [("unreachable", "g1F", "contrabando", "")])
+
+    def test_an_explicit_link_carries_the_topic_through_the_phrase_forms(self) -> None:
+        self.player_split("El contrabando, señora, ya vas viendo.")
+        self.seed()
+        self.rewrite("g1F", "El @trapicheo#, señora, ya vas viendo.")
+        self.assertEqual(self.check(), [("unreachable", "g1F", "contrabando", "")])
+        with patch("tools.links.phrase_forms.forms_for_dirs",
+                   lambda dirs: {"trapicheo": "contrabando"}):
+            self.assertEqual(self.check(), [])
 
     def test_a_line_not_aligned_as_a_copy_needs_its_own_rows(self) -> None:
         self.split("id")
