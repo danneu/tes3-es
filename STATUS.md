@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A317 | DECISIONS 385(8): the cell "Plantación Gro-Bagrat" becomes "Plantación gro-Bagrat", the orc particle in lower case as the Npc writes it, so the two prose lines that already say so match it. `rename_cell.py` refuses a case-only rename (it compares names as the engine does, without case), so the three references were edited directly: the Cell name, its path grid and the one door destination in cell 3,-8; the file moves to its new name. | 3 | 3 | 0 | 0 | this commit |
 | A316 | DECISIONS 385(5), one place, one name: the topic "mina de huevos Inanius" becomes "Mina de Huevos Inanius", the cell label, by a case-only `rename_topic.py` (topics.tsv and 3 links.tsv rows follow), and its nine lines take the label's capitals. | 10 | 10 | 0 | 0 | this commit |
 | A315 | DECISIONS 385(6): "sacerdotes disidentes" stays lower case beside a lower-case head noun (the 39 lower-case spans need no edit; no mixed-case span exists), and the three proper-noun rows "Sacerdotes Disidentes"/"Sacerdote Disidente" now say they protect only the faction name. "planta subterránea", line by line against the English: every line naming one canton's underworks already has the label's capitals ("la Planta Subterránea del Cuartel Extranjero", "del Cantón de San Olms", and the Foreign Quarter rumor lines); Danar Uvelas's "allá abajo, en la Planta Subterránea" names no canton and goes lower case; the lines that name a place only by "near St. Olms" or "of Vivec" stay generic. | 4 | 4 | 0 | 0 | this commit |
 | A314 | DECISIONS 385(7), capitals for a unique named thing: the two martial schools read "el Arroz Salado y el Caramillo Dorado" in all eight "artes marciales" lines (undoing A307's lower case), and "Tío Crassius", Curio's byname for himself, takes its capital in the six lines that wrote "tío Crassius". | 14 | 14 | 0 | 0 | this commit |
@@ -335,13 +336,6 @@ earlier owner call go to the owner.
 
 ### From the release scans (2026-10-21)
 
-Case calls from `tmp/scans/case.md` D that no rule settles (run A308):
-
-- **"Plantación Gro-Bagrat"** (D12): the cell against two lines that
-  write the orc particle lower case. Recommended: rename the cell to
-  "Plantación gro-Bagrat" with `rename_cell.py`, as the Npc writes
-  "gro-Bagrat".
-
 - **Sanguine wisdom rings** (DECISIONS 377(1), 377(2); `tmp/scans/consistency.md`
   row 10). "Anillo transcendente sanguíneo" and "Anillo transfigurante
   sanguíneo" dropped "de saber" for the old 31 cap, while the other six
@@ -371,6 +365,7 @@ Case calls from `tmp/scans/case.md` D that no rule settles (run A308):
 
 ### Resolved
 
+- 2026-10-21, "Plantación gro-Bagrat" (case scan D12; DECISIONS 385(8), A317): the cell takes the orc particle in lower case, as the Npc and two lines write it.
 - 2026-10-21, "Mina de Huevos Inanius" (case scan D6; DECISIONS 385(5), A316): the topic and its nine lines take the cell label by a case-only rename.
 - 2026-10-21, "planta subterránea" (case scan D4; DECISIONS 385(6), A315): the topic stays; a line naming one canton's underworks takes its label, a generic one stays lower case.
 - 2026-10-21, "Tío Crassius" (case scan D8; DECISIONS 385(7), A314): his self-chosen byname keeps its capital in every line.
