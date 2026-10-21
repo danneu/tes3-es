@@ -295,6 +295,78 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(twin["twin_of"], "n/m/Hlo_1.mp3")
 
 
+class UnsplitTest(unittest.TestCase):
+    """`player_sex unsplit` deletes the twin, so its own clip has no line to
+    play it; it goes as `clips drop` deletes a clip (TOOLING 402)."""
+
+    @staticmethod
+    def row(male_id: str) -> player_sex.PairRow:
+        return player_sex.PairRow("p", male_id, "", "", "", "accepted", "")
+
+    def undo(self, fixture: Fixture, rows: list[str], ids: list[str],
+             dry_run: bool = False) -> list[player_sex.ClipLeft]:
+        table = player_sex.Table(str(fixture.plugin.parent / "pairs.tsv"),
+                                 list(player_sex.HEAD), [self.row(i) for i in rows])
+        index = player_sex.index_dirs([fixture.plugin])
+        paths, undone = player_sex.unsplit(table, index, ids)
+        if not dry_run:
+            for path in paths:
+                player_sex.write_json(path, index.files[path])
+        return player_sex.drop_twin_clips(undone, index, fixture.audio, fixture.store,
+                                          fixture.cache, dry_run)
+
+    def test_unsplit_drops_the_twins_own_clip_and_its_entry(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), pair(OWN))
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera, forastero!")
+            candidate = store.uuid7()
+            fixture.clip("n/m/Hlo_1F.mp3", "¡Fuera, forastera!", candidate)
+            left = self.undo(fixture, ["1"], ["1F"])
+            self.assertEqual([(c.key, c.users) for c in left], [("n/m/Hlo_1F.mp3", [])])
+            dropped = left[0].dropped
+            assert dropped is not None
+            self.assertTrue(dropped.entry and dropped.candidate)
+            self.assertFalse((fixture.audio / "n/m/Hlo_1F.mp3").exists())
+            self.assertEqual(list(fixture.store.provenance()), ["n/m/Hlo_1.mp3"])
+            self.assertEqual(fixture.store.candidate_ids("n/m/Hlo_1F.mp3"), [])
+            # The male line keeps its clip and is the only line left.
+            self.assertTrue((fixture.audio / "n/m/Hlo_1.mp3").is_file())
+            self.assertEqual([r["id"] for r in fixture.records()[1:]], ["1"])
+
+    def test_a_dry_run_unsplit_keeps_the_clip(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), pair(OWN))
+            fixture.clip("n/m/Hlo_1F.mp3", "¡Fuera, forastera!")
+            left = self.undo(fixture, ["1"], ["1"], dry_run=True)
+            self.assertIsNotNone(left[0].dropped)
+            self.assertTrue((fixture.audio / "n/m/Hlo_1F.mp3").is_file())
+            self.assertIn("n/m/Hlo_1F.mp3", fixture.store.provenance())
+
+    def test_a_twin_on_the_male_clip_leaves_nothing_to_drop(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), pair(MALE))
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera, forastero!")
+            left = self.undo(fixture, ["1"], ["1"])
+            self.assertEqual([(c.key, c.dropped) for c in left], [("n/m/Hlo_1F.mp3", None)])
+            self.assertTrue((fixture.audio / "n/m/Hlo_1.mp3").is_file())
+
+    def test_a_clip_another_twin_still_plays_stays(self) -> None:
+        # Two male lines on one recording share one twin clip (the five
+        # twins of n/f/bIdl_NF007): undoing one pair must not silence the other.
+        records = [{"type": "Dialogue", "id": "Hello", "dialogue_type": "Voice"},
+                   info("1", "¡Fuera, forastero!", "", 0, nxt="1F"),
+                   info("1F", "¡Fuera, forastera!", "1", 1, sound=OWN, nxt="2"),
+                   info("2", "¡Fuera, forastero!", "1F", 0, nxt="2F"),
+                   info("2F", "¡Fuera, forastera!", "2", 1, sound=OWN)]
+        with tempfile.TemporaryDirectory() as temporary:
+            fixture = Fixture(Path(temporary), records)
+            fixture.clip("n/m/Hlo_1F.mp3", "¡Fuera, forastera!")
+            left = self.undo(fixture, ["1", "2"], ["1"])
+            self.assertEqual([(c.key, c.dropped, c.users) for c in left],
+                             [("n/m/Hlo_1F.mp3", None, ["2F"])])
+            self.assertTrue((fixture.audio / "n/m/Hlo_1F.mp3").is_file())
+
+
 class ProgressTest(unittest.TestCase):
     def test_a_twin_clip_is_no_unmatched_file(self) -> None:
         english = {"n/m/hlo_1.mp3"}

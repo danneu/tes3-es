@@ -50,9 +50,9 @@ def no_speech_paths(provenance: Path | None) -> set[str]:
     }
 
 
-def progress_block(image: str) -> str:
-    """Render the generated Markdown block."""
-    return f'{START}\n![Voice acting progress]({image})\n{END}'
+def progress_line(image: str) -> str:
+    """Render the generated Markdown that stands between the markers."""
+    return f"![Voice acting progress]({image})"
 
 
 def progress_svg(ported: int, total: int) -> str:
@@ -68,14 +68,33 @@ def progress_svg(ported: int, total: int) -> str:
 """
 
 
-def update_readme(readme: Path, block: str) -> bool:
-    """Replace the marked block and report whether it changed."""
-    text = readme.read_text(encoding="utf-8")
+def splice(text: str, line: str) -> str:
+    """`text` with what stands between the markers replaced by `line`. The
+    whitespace around the old content stays as it was, blank lines included,
+    so a README a Markdown formatter spaced out is left byte-identical when
+    the numbers have not moved. Between empty markers `line` gets a line of
+    its own."""
     start = text.find(START)
     end = text.find(END)
     if start < 0 or end < start:
-        raise ValueError(f"voice progress markers are missing or out of order in {readme}")
-    updated = text[:start] + block + text[end + len(END):]
+        raise ValueError("voice progress markers are missing or out of order")
+    inner = text[start + len(START):end]
+    body = inner.strip()
+    if body:
+        lead = inner[:inner.find(body)]
+        trail = inner[inner.find(body) + len(body):]
+    else:
+        lead, trail = "\n", "\n"
+    return text[:start + len(START)] + lead + line + trail + text[end:]
+
+
+def update_readme(readme: Path, line: str) -> bool:
+    """Replace the content of the marked block and report whether it changed."""
+    text = readme.read_text(encoding="utf-8")
+    try:
+        updated = splice(text, line)
+    except ValueError as error:
+        raise ValueError(f"{error} in {readme}") from None
     if updated == text:
         return False
     readme.write_text(updated, encoding="utf-8")
@@ -118,7 +137,7 @@ def main() -> None:
     if svg_changed:
         args.svg.write_text(svg, encoding="utf-8")
     image = Path(os.path.relpath(args.svg.resolve(), args.readme.resolve().parent)).as_posix()
-    changed = update_readme(args.readme, progress_block(image))
+    changed = update_readme(args.readme, progress_line(image))
     changed = changed or svg_changed
     state = "updated" if changed else "already current"
     print(f"voice progress: {ported}/{len(english)} ({state})")

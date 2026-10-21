@@ -76,7 +76,11 @@ points the lines that followed the twin back at the male line, and deletes
 the row.
 The male line comes back as it was before `split`. It prints the explicit
 link forms the deleted twin carried; `python3 -m tools.links.phrase_forms
-check` then names the rows no other line uses.
+check` then names the rows no other line uses. A voiced twin's own clip
+(the male clip path plus "F", align.twin_sound_path) has no line left to
+play it, so `unsplit` deletes it as `python3 -m tools.voice.clips drop`
+does, provenance entry included, and says so; a clip another twin still
+plays stays, and the output names that twin.
 
 Both take the ids as arguments or from `--ids-file` (one id per line; blank
 lines and "#" comments are skipped).
@@ -110,10 +114,14 @@ from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from tools.layout import tree
 from tools.tree import align, keeps, markers
+
+if TYPE_CHECKING:
+    from tools.voice import clips
+    from tools.voice.ui import audio, store
 
 Record = dict[str, Any]
 
@@ -751,6 +759,58 @@ class Undone:
     row: PairRow
     topic: str
     forms: list[str]
+    clip: str = ""
+
+
+def sound_key(sound: str) -> str:
+    """The clip key of a sound path, as tools/voice/voice_stale.py#clip_key
+    gives it (not imported: the gate stays off the voice modules)."""
+    parts = sound.replace("\\", "/").split("/")
+    return "/".join(parts[1:] if parts[0].lower() == "vo" else parts)
+
+
+def twin_clip(male: Record) -> str:
+    """The clip key of the path a voiced twin of `male` plays once it has
+    its own clip (align.twin_sound_path); "" for an unvoiced line."""
+    sound = str(male.get("sound_path") or "")
+    return sound_key(align.twin_sound_path(sound)) if sound else ""
+
+
+@dataclass(frozen=True)
+class ClipLeft:
+    """A twin clip `unsplit` left without its pair: deleted (`dropped`, None
+    when no file or entry stood there), or kept for the lines that still
+    play it (`users`)."""
+    key: str
+    dropped: clips.Dropped | None
+    users: list[str]
+
+
+def clip_users(index: Index, key: str) -> list[str]:
+    """The ids of the live lines of `index` whose sound path is clip `key`,
+    case folded as the engine finds files."""
+    want = key.casefold()
+    return [str(place.rec.get("id") or "") for places in index.infos.values()
+            for place in places
+            if sound_key(str(place.rec.get("sound_path") or "")).casefold() == want]
+
+
+def drop_twin_clips(undone: list[Undone], index: Index, audio_root: Path,
+                    voices: store.Store, cache: audio.AudioCache | None = None,
+                    dry_run: bool = False) -> list[ClipLeft]:
+    """Delete the own clips of the twins `undone` removed, by
+    tools/voice/clips.py#drop, unless a line of `index` (as `unsplit` left
+    it) still plays one."""
+    from tools.voice import clips
+    out: list[ClipLeft] = []
+    for key in dict.fromkeys(pair.clip for pair in undone if pair.clip):
+        users = clip_users(index, key)
+        if users:
+            out.append(ClipLeft(key, None, users))
+            continue
+        done = clips.drop(key, [], audio_root, voices, cache, dry_run)
+        out.append(ClipLeft(key, done if done.file is not None or done.entry else None, []))
+    return out
 
 
 def row_for(table: Table, spec: str) -> PairRow:
@@ -810,7 +870,7 @@ def unsplit(table: Table, index: Index, ids: list[str]) -> tuple[list[str], list
         twin = unsplit_pair(index, male)
         table.rows.remove(row)
         forms = [form for _beg, _end, form in markers.explicit(str(twin.get("text") or ""))]
-        undone.append(Undone(row, male.topic, forms))
+        undone.append(Undone(row, male.topic, forms, twin_clip(male.rec)))
         if male.path not in changed_files:
             changed_files.append(male.path)
     return changed_files, undone
@@ -841,6 +901,33 @@ def read_ids(path: str) -> list[str]:
             if body:
                 ids.append(body)
     return ids
+
+
+def report_twin_clips(undone: list[Undone], index: Index, layer: str, dry_run: bool) -> None:
+    """Drop the layer's twin clips `unsplit` orphaned (drop_twin_clips) and
+    say what happened to each."""
+    if not any(pair.clip for pair in undone):
+        return
+    from tools.voice.ui import audio, store
+    layout = tree()
+    work = layout.tmp(layer)
+    voices = store.Store(work, layout.place(layer, "voices"),
+                         layout.place(layer, "voice-provenance"))
+    cache = audio.AudioCache(work / "voice-audio-cache.json")
+    verb = "would drop" if dry_run else "dropped"
+    for left in drop_twin_clips(undone, index, layout.place(layer, "audio"), voices, cache,
+                                dry_run):
+        if left.users:
+            print(f"player-sex: kept twin clip {left.key}, still played by "
+                  + ", ".join(left.users))
+        elif left.dropped is not None:
+            done = left.dropped
+            print(f"player-sex: {verb} twin clip {done.key}"
+                  + ("" if done.file else " (no file)")
+                  + ("" if done.entry else " (no provenance)")
+                  + (", its promoted candidate" if done.candidate else ""))
+    if not dry_run:
+        cache.save()
 
 
 def run_sync(table: Table, index: Index, ids: list[str], dry_run: bool) -> int:
@@ -911,6 +998,7 @@ def main(argv: list[str] | None = None) -> int:
             write_table(table)
         print(f"player-sex: {len(undone)} pairs undone, {len(changed_files)} files"
               + (" would change" if args.dry_run else " changed"))
+        report_twin_clips(undone, index, layer, args.dry_run)
         return 0
     if len(args.args) != 1:
         parser.error("split needs <in.tsv>")
