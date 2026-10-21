@@ -47467,6 +47467,99 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "moon-sugar.item",
+      "english": {
+        "canonical": "moon sugar",
+        "aliases": [
+          "Moon Sugar",
+          "Moonsugar",
+          "moonsugar"
+        ],
+        "inflections": [],
+        "sense": "The narcotic ingredient (Ingredient ingred_moon_sugar_01, topic \"moon sugar\"). Written \"azúcar lunar\" in lower case in all prose and topic ids; the item name \"Azúcar lunar\" capitalizes only its first letter, as a recipe list does (DECISIONS 296)."
+      },
+      "spanish": {
+        "preferred": "azúcar lunar",
+        "inflections": [
+          "Azúcar lunar"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Moon Sugar",
+          "moon sugar",
+          "Moonsugar",
+          "moonsugar"
+        ],
+        "forward_spanish_forms": [
+          "azúcar lunar",
+          "Azúcar lunar"
+        ]
+      },
+      "rationale": "The narcotic ingredient (Ingredient ingred_moon_sugar_01, topic \"moon sugar\"). Written \"azúcar lunar\" in lower case in all prose and topic ids; the item name \"Azúcar lunar\" capitalizes only its first letter, as a recipe list does (DECISIONS 296).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Azúcar Lunar",
+          "reason": "title case reads as a proper name; the project lower-cases it in prose and in topic ids such as \"investigación del azúcar lunar\"."
+        }
+      ],
+      "decision_refs": [
+        296
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "skooma.item",
+      "english": {
+        "canonical": "skooma",
+        "aliases": [
+          "Skooma"
+        ],
+        "inflections": [],
+        "sense": "The narcotic of Morrowind (topic \"skooma\", Skooma pipe, cure skooma addict). Kept as the English coinage, lower case in prose, since it is an invented drug name with no Spanish equivalent."
+      },
+      "spanish": {
+        "preferred": "skooma",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Skooma",
+          "skooma"
+        ],
+        "forward_spanish_forms": [
+          "skooma",
+          "Skooma"
+        ]
+      },
+      "rationale": "The narcotic of Morrowind (topic \"skooma\", Skooma pipe, cure skooma addict). Kept as the English coinage, lower case in prose, since it is an invented drug name with no Spanish equivalent.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        157
+      ],
+      "historical_decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
