@@ -80,6 +80,7 @@ and exits non-zero when N or M is not zero.
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import os
 import sys
@@ -225,6 +226,16 @@ def pair_cells(en: World, es: World) -> tuple[list[Pair], dict[str, str]]:
     return pairs, unpaired
 
 
+def starting(names: list[str], prefix: str) -> range:
+    """The positions of the sorted `names` that start with `prefix`: every
+    such name sorts at or after the prefix, and they sort together."""
+    first = bisect.bisect_left(names, prefix)
+    last = first
+    while last < len(names) and names[last].startswith(prefix):
+        last += 1
+    return range(first, last)
+
+
 class Cover:
     """The cells a value covers, as lower-cased Spanish names."""
 
@@ -240,12 +251,18 @@ class Cover:
             self.all.add(name.lower())
             if es.mapped(grid):
                 self.map.add(name.lower())
+        # Sorted by name, so the names a prefix covers are one run (`starting`).
+        self.by_english = sorted(pairs, key=lambda p: p.english)
+        self.english_names = [p.english for p in self.by_english]
+        self.sorted_all = sorted(self.all)
+        self.sorted_map = sorted(self.map)
 
     def english(self, value: Value) -> Cells:
         """The Spanish names of the English cells `value` covers."""
         low = value[1].lower()
-        return frozenset(p.spanish for p in self.pairs
-                         if p.english.startswith(low) and (p.mapped or not value[0]))
+        return frozenset(self.by_english[n].spanish
+                         for n in starting(self.english_names, low)
+                         if self.by_english[n].mapped or not value[0])
 
     def lost(self, value: Value) -> list[str]:
         """The English interiors `value` covers that pair with no Spanish cell."""
@@ -255,7 +272,8 @@ class Cover:
     def runtime(self, value: Value) -> Cells:
         """The Spanish cells `value` covers at runtime."""
         low = value[1].lower()
-        return frozenset(s for s in (self.map if value[0] else self.all) if s.startswith(low))
+        names = self.sorted_map if value[0] else self.sorted_all
+        return frozenset(names[n] for n in starting(names, low))
 
     def shown(self, cells: Iterable[str]) -> list[str]:
         return sorted(self.shown_as.get(c, c) for c in cells)

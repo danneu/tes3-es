@@ -535,5 +535,42 @@ class CellParityTest(unittest.TestCase):
             self.assertIn("  english 'Ald Velothi' is spanish 'Gnaar Mok'", out)
             self.assertIn('cell-parity: 1 problems', out)
 
+
+class PrefixIndexTest(unittest.TestCase):
+    """Cover's sorted prefix runs give what a scan of every name gives."""
+
+    names = ['', 'a', 'ab', 'abc', 'abd', 'b', 'balmora', 'balmora, casa', 'balmorb',
+             'caldera', 'ébano', 'zz', 'á']
+
+    def test_starting_is_every_name_with_the_prefix(self) -> None:
+        names = sorted(self.names)
+        for prefix in ['', 'a', 'ab', 'abc', 'abz', 'b', 'balmora', 'balmora,', 'c', 'é',
+                       'á', 'zzz', 'y']:
+            with self.subTest(prefix=prefix):
+                self.assertEqual([names[n] for n in cell_parity.starting(names, prefix)],
+                                 [name for name in names if name.startswith(prefix)])
+
+    def test_cover_lookups_match_a_full_scan(self) -> None:
+        pairs = [cell_parity.Pair(e, s, m) for e, s, m in (
+            ('balmora', 'balmora', True), ('balmora, casa', 'balmora, la casa', False),
+            ('balmorb', 'otra', False), ('caldera', 'caldera', True), ('ébano', 'ébano', False))]
+        cover = cell_parity.Cover.__new__(cell_parity.Cover)
+        cover.pairs = pairs
+        cover.all = {'balmora', 'balmora, la casa', 'caldera', 'otra', 'ébano'}
+        cover.map = {'balmora', 'caldera'}
+        cover.by_english = sorted(pairs, key=lambda p: p.english)
+        cover.english_names = [p.english for p in cover.by_english]
+        cover.sorted_all, cover.sorted_map = sorted(cover.all), sorted(cover.map)
+        for value in [(False, 'Balmora'), (True, 'Balmora'), (False, ''), (True, ''),
+                      (False, 'É'), (False, 'Gnisis')]:
+            with self.subTest(value=value):
+                low = value[1].lower()
+                self.assertEqual(cover.english(value), frozenset(
+                    p.spanish for p in pairs if p.english.startswith(low)
+                    and (p.mapped or not value[0])))
+                self.assertEqual(cover.runtime(value), frozenset(
+                    s for s in (cover.map if value[0] else cover.all) if s.startswith(low)))
+
+
 if __name__ == '__main__':
     unittest.main()
