@@ -51,6 +51,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A284 | Keep-list book names restored by hand under DECISIONS 377 (the family A281 held): "La auténtica Barenziah, vol. N" (5), "Un baile en el fuego, capítulo N" (7), "36 lecciones de Vivec, sermón N" (37), "La historia de Aevar Piedracantor", "El libro del amanecer y el anochecer", "Homilías de la Bendita Almalexia". The 42 term rows' preferred and forward Spanish forms follow; their old rationales are left for a later pass. | 52 | 52 | 0 | 0 | this commit |
 | A283 | Names follow-up (DECISIONS 377): where a key's full form passes 38, it now drops only the article, not the first "de la" (A281's rung): "Llave de celda del complejo Hlaalu/Redoran/Telvanni" (the compound cell keys in one shape), "Llave de celda de prisión de Buckmoth/Hawkmoth", "Llave de cárcel de esclavos de Tel Vos", "Llave de caja fuerte dwemer de Mudan", "Llave de prisión del fuerte Pelagiad", "Llave de almacén de la Taberna de Varo", "Llave de esclavo de la plantación Dren". The tables that quoted old names follow (case-exceptions, proper-nouns, a links.tsv note); the unused "adam" spell-allow row goes; 53 term rationales that argued for a short form cite 377. | 10 | 10 | 0 | 0 | this commit |
 | A282 | Name shape gate (DECISIONS 377): `just lint` counts as name issues a name over 38 characters, a faction rank over 31 and a one-letter abbreviation the English name lacks ("H.", "F."; "G. Lyngas" passes), beside the "d" for "de" rule (`tools/terms/glossary.py#analyze`); `glossary.py fix` refuses past the same limits; typecheck's comments follow the new cap. Unit tests added. Needs a TOOLING entry and DIGEST line. | 0 | 0 | 0 | 0 | this commit |
 | A281 | Names to the 38-character cap (DECISIONS 377): 363 name fields in the three plugins undo an abbreviation or a dropped word the old 31 cap forced ("Hab."/"hab." -> "Habilidad"/"habilidad" in the skill spells, "Perg." and "Pergamino:" -> "Pergamino de", "Guant."/"Hombr." -> "Guantelete"/"Hombrera", the potion grades "aseq."/"excl."/"calid.", "Poción de" back on the fire/frost shield, invisibility and night-eye families, the "vol." series regain their comma, keys and amulets regain "de"); the snow bear/wolf side labels take "izq."/"der." with "de"; defects fixed: "Hacha. batalla", "secrt", "H.", "F.", "Bend. sant.", "tachón", "imp.de", the Smiting warhammer, trailing spaces, Griss "el Amarillo", "Dravasa Andrethi's", the two " -- " book names ("...", their typography-keep rows go), the compound cell keys in one shape. 130 term rows follow (old forms rejected, 377 cited, 6 stale names-only rules removed), the `_note` lines that said "do not expand" are rewritten, the Biography of Barenziah title lines take the comma. Keep-list records (Real Barenziah, "Un baile en el fuego", the 36 sermons, Aevar, Dawn and Dusk, Homilies) are held, whole family, for a hand edit. | 363 | 363 | 0 | 0 | this commit |
@@ -170,19 +171,6 @@ destructive steps, rows of the two protected lists and reversals of an
 earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
-
-- **Keep-list names under DECISIONS 377** (owner, by hand; STATUS A281).
-  Book names in `spell-nofix.txt` or `variety-keep.txt` that the 38 cap
-  would restore, held whole family so no series is split: the five Real
-  Barenziah volumes "La auténtica Barenziah vol. N" -> "La auténtica
-  Barenziah, vol. N" (1 and 4 are listed; 2, 3 and 5 wait with them); the
-  seven "Un baile en el fuego, cap. N" -> "..., capítulo N" (Acrobatics2 and
-  Athletics2 listed); the 37 "36 lecciones de Vivec sermón N" -> "36
-  lecciones de Vivec, sermón N"; bk_BM_Aevar "Historia de Aevar
-  Piedracantor" -> "La historia de Aevar Piedracantor"; bk_BookDawnAndDusk
-  "Libro del amanecer y anochecer" -> "El libro del amanecer y el
-  anochecer"; bk_HomiliesOfBlessedAlmalexia "Homilías de Bendita Almalexia"
-  -> "Homilías de la Bendita Almalexia". Their term rows change with them.
 
 - **Player-sex split** (DECISIONS 243; owner, then orchestrator). Split the
   lines that gender the player: a female DialogueInfo with the PcSex filter
@@ -319,6 +307,14 @@ earlier owner call go to the owner.
 
 ### Resolved
 
+- 2026-10-20, keep-list book names under DECISIONS 377 (A284): the five
+  Real Barenziah volumes take the comma, the seven "Un baile en el fuego"
+  chapters say "capítulo", the 37 Vivec sermons take the comma, and Aevar,
+  Dawn and Dusk and the Homilies regain their article, all by hand edit
+  (Edit, one record at a time). Their term rows follow. Open: the term
+  rationales of the sermons still argue for the abbreviated "sermón" form,
+  and the Real Barenziah body title lines keep "vol." without the comma
+  (the Homilies title line follows its name, as the lint gate requires).
 - 2026-10-20, "¿" and "¡" do not show in game (TOOLING 374): the release
   makes the project's own TrueType font, TES3ES Cards (OpenMW's
   MysticCards renamed, with "ª" and "º" added), the default font, and
