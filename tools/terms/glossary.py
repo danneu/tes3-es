@@ -22,7 +22,7 @@ stale policy: a rule that excuses no finding is printed and fails the check.
 
 import argparse
 import collections
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import asdict, dataclass, field
 import json
 from pathlib import Path
@@ -61,10 +61,25 @@ ExceptionKey = tuple[str, str, str, str, str, str, str]
 RuleKey = tuple[str, str, str, str]
 
 
+class _NonspacingMarks(dict[int, str | None]):
+    """A str.translate table that drops every nonspacing mark (category Mn)
+    and keeps any other character, filled one code point at a time as text
+    meets it."""
+
+    def __missing__(self, point: int) -> str | None:
+        char = chr(point)
+        kept = None if unicodedata.category(char) == "Mn" else char
+        self[point] = kept
+        return kept
+
+
+_DROP_MARKS = _NonspacingMarks()
+
+
 def fold(text: str) -> str:
-    """The legacy matching fold, intentionally not the identifier fold."""
-    return "".join(char for char in unicodedata.normalize("NFD", text.lower())
-                   if unicodedata.category(char) != "Mn")
+    """The legacy matching fold, intentionally not the identifier fold:
+    lower case, canonical decomposition, nonspacing marks dropped."""
+    return unicodedata.normalize("NFD", text.lower()).translate(_DROP_MARKS)
 
 
 def unescape(text: str) -> str:
@@ -126,7 +141,8 @@ def load_widths(layout: Tree, rows: list[AlignedRow]) -> NameWidths | None:
     if not layers:
         return None
     layer = max(layers, key=lambda name: len(layout.ancestry(name)))
-    cited = {Path(source).resolve() for row in rows for source in row["en_sources"]}
+    cited = {Path(source).resolve()
+             for source in {source for row in rows for source in row["en_sources"]}}
     english = [path for master in layout.masters(layer)
                if (path := layout.english(master)).resolve() in cited]
     spanish = [path for item in layout.ancestry(layer)
@@ -157,8 +173,25 @@ def key_for_exception(exception: ExceptionRule) -> ExceptionKey:
                          exception["field"], exception["topic"])
 
 
-def validate_provenance(store: Store, row: AlignedRow) -> None:
-    """Validate ownership and lineage before trusting a field's scope."""
+def resolver() -> Callable[[str | Path], Path]:
+    """`Path.resolve` remembered per path for one pass over the rows: the
+    rows cite a few hundred files and directories tens of thousands of times."""
+    seen: dict[str, Path] = {}
+
+    def resolve(path: str | Path) -> Path:
+        key = str(path)
+        if key not in seen:
+            seen[key] = Path(path).resolve()
+        return seen[key]
+    return resolve
+
+
+def validate_provenance(store: Store, row: AlignedRow,
+                        resolve: Callable[[str | Path], Path] | None = None) -> None:
+    """Validate ownership and lineage before trusting a field's scope.
+
+    `resolve` resolves a path (default `Path.resolve`, uncached)."""
+    resolve = resolve or (lambda path: Path(path).resolve())
     lineage = store.lineage(row["layer"])
     if row["scope"] not in lineage:
         raise ValueError(f"scope {row['scope']!r} is not an ancestor of layer {row['layer']!r}")
@@ -168,15 +201,15 @@ def validate_provenance(store: Store, row: AlignedRow) -> None:
         raise ValueError(f"missing source provenance for mixed-layer input ({row['layer']!r})")
     layout = store.layout
     for source in row["es_sources"]:
-        path = Path(source).resolve()
+        path = resolve(source)
         owners = {layer.id for layer in layout.ordered()
-                  if any(path.is_relative_to(d.resolve()) for d in layout.plugin_dirs(layer.id))}
+                  if any(path.is_relative_to(resolve(d)) for d in layout.plugin_dirs(layer.id))}
         if owners != {row["layer"]}:
             raise ValueError(f"Spanish source {source!r} has ambiguous or wrong layer ownership")
     for source in row["en_sources"]:
-        path = Path(source).resolve()
+        path = resolve(source)
         owners = {layer.id for layer in layout.ordered()
-                  if any(path == layout.english(m).resolve() for m in layer.masters)}
+                  if any(path == resolve(layout.english(m)) for m in layer.masters)}
         if len(owners) != 1 or not owners.issubset(lineage):
             raise ValueError(f"English source {source!r} has ambiguous or wrong layer ownership")
 
@@ -348,7 +381,9 @@ def english_matches(scope: CompiledScope, english: str) -> dict[int, set[str]]:
     matched: dict[int, set[str]] = collections.defaultdict(set)
     for word in set(WORD.findall(english)) | {""}:
         for position, form, pattern in scope.by_first_word.get(word, ()):
-            if pattern.search(english):
+            # The pattern matches the folded form as a whole word, so a text
+            # without the form as a substring cannot match.
+            if form in english and pattern.search(english):
                 matched[position].add(form)
     return matched
 
@@ -361,12 +396,13 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
     without it every name is held to its character limit.
     """
     rows = list(rows)
+    resolve = resolver()
     checked_provenance: set[tuple[str, str, bool, bool, tuple[str, ...], tuple[str, ...]]] = set()
     for row in rows:
         provenance = (row["layer"], row["scope"], row["type"] == "DialogueInfo", bool(row["topic"]),
                       tuple(row["en_sources"]), tuple(row["es_sources"]))
         if provenance not in checked_provenance:
-            validate_provenance(store, row)
+            validate_provenance(store, row, resolve)
             checked_provenance.add(provenance)
     scopes = {row["scope"] for row in rows} | {"core"}
     compiled = {scope: compile_scope(store, scope) for scope in sorted(scopes)}

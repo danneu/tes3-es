@@ -580,5 +580,45 @@ class TermsCheckerTest(unittest.TestCase):
         self.assertEqual(path.read_bytes(), original)
 
 
+class FoldAndMatchTest(unittest.TestCase):
+    """The fast fold and match keep the plain definitions' results."""
+
+    @staticmethod
+    def plain_fold(text: str) -> str:
+        import unicodedata
+        return "".join(char for char in unicodedata.normalize("NFD", text.lower())
+                       if unicodedata.category(char) != "Mn")
+
+    def test_fold_drops_exactly_the_nonspacing_marks(self) -> None:
+        samples = ["Señor Nerevarine", "¿Qué AÑO? ¡Ü!", "Ægis ǅ ﬁ İstanbul",
+                   "ȩ́ a⃝ ःx ཱི", "plain ascii", "",
+                   "".join(chr(n) for n in range(0x250, 0x400))]
+        for text in samples:
+            with self.subTest(text=text):
+                self.assertEqual(glossary.fold(text), self.plain_fold(text))
+                self.assertEqual(glossary.fold(text), self.plain_fold(text))  # cached
+
+    def test_a_match_needs_the_form_as_a_whole_word(self) -> None:
+        pattern = glossary.word_re("Ash")
+        scope = glossary.CompiledScope([], {"ash": [(0, "ash", pattern)]}, [])
+        for text, found in (("the ash storm", {0: {"ash"}}), ("ashlander", {}),
+                            ("no match", {}), ("cash, ash", {0: {"ash"}})):
+            with self.subTest(text=text):
+                self.assertEqual(dict(glossary.english_matches(scope, text)), found)
+
+    def test_the_resolver_remembers_each_path(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "target"
+            target.mkdir()
+            link = Path(tmp) / "link"
+            link.symlink_to(target)
+            resolve = glossary.resolver()
+            self.assertEqual(resolve(str(link)), target.resolve())
+            link.unlink()
+            # Remembered for the pass: the rows are read once.
+            self.assertEqual(resolve(link), target.resolve())
+            self.assertEqual(glossary.resolver()(link), link.resolve())
+
+
 if __name__ == "__main__":
     unittest.main()
