@@ -2868,3 +2868,32 @@ DECISIONS 339. Records whose Spanish id has no English record (about 300,
 regenerated or Spanish-only info ids) or whose literal count differs go
 unchecked; pairing them would need align to export the English id it
 matched.
+
+## 387. The name lint measures pixels in the shipped font (2026-10-21)
+
+Context: DECISIONS 386 replaces the 38-character name cap with the pixel
+width of the narrowest clipping list a record can appear in. A character
+count cannot tell "iiii" from "MMMM", and the lint had no font data.
+
+Decision: `tools/checks/name_width.py` sums each name's glyph advances from
+a committed table, `layers/core/tables/font-widths.txt`, and compares the
+sum, rounded up, with the record's budget. `tools/build/font_widths.py`
+generates the table from the shipped TTF the way MyGUI draws it (FreeType's
+default load, no kerning, at the GUI font size); the table records the
+TTF's sha256, and the check stops with an error if the font changed. The
+budget follows the record: its type, whether a weapon has a condition, and
+its enchantment's cast type. `glossary.py` reports a name over budget as
+`name-shape.width` and refuses one in `fix`. Faction ranks keep their
+31-character test; other names have no limit.
+
+Rejected: (1) Measuring at check time with fontTools or FreeType: the
+dev shell would need FreeType for every lint, and fontTools reads the
+unhinted advances, which run about 2 to 4 % narrower than the autohinted
+ones MyGUI draws. (2) A per-type character cap tuned to
+the pixel budgets: it still misjudges narrow and wide letters.
+
+Consequences: a font change needs the table regenerated with freetype-py,
+which the dev shell lacks, so the regeneration test skips there; the table
+test runs everywhere. Budgets assume GUI scale 1.0 and the default font
+size; the measurement's margin is about 8 px, which the in-game look
+checks.
