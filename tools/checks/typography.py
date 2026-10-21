@@ -50,6 +50,15 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              starts (DECISIONS 46, 319, 343). The bynames of the
              proper-noun table ("el Lord Loco", "el Lord y el Mago") pass;
              a possessive keeps the title ("mi Lord Dagoth").
+  placeholders  the placeholder tokens ("%PCName", "%s", "%.0f") differ
+             from the English of the field in kind or count, case aside
+             (DECISIONS 86: a dropped placeholder is restored, never
+             forced). Text with no English (l10n, whose ICU placeholders
+             `just l10n` checks) is not compared.
+  markup     the book tags (<BR>, <P>, <DIV ...>, <FONT ...>, <IMG ...> and
+             their closing tags) differ from the English of the field in
+             count of a kind. Line breaks are not counted: books and
+             GameSettings rewrap lines on purpose.
 
 The English pairing comes from the layer's aligned table (`just align`) and,
 for script literals, from the English masters' scripts by literal index.
@@ -66,18 +75,21 @@ import csv
 import json
 import re
 import sys
+from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from tools.checks import spell
+from tools.links import topics
 from tools.layout import tree
 from tools.tree import keeps
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
-                          'magicka', 'honorific', 'numbers', 'gold', 'months', 'lord')
+                          'magicka', 'honorific', 'numbers', 'gold', 'months', 'lord',
+                          'placeholders', 'markup')
 
 
 @dataclass(frozen=True)
@@ -214,6 +226,34 @@ LORD = re.compile(r'\b(?:el|la|los|las|al|del|un|una)\s+(?:nuev[oa]\s+)?(?:Lord|
                   r'|\b(?:Lord|Lady)-[a-záéíóúñ]')
 
 
+# The engine's tokens, shared with the batch apply (tools/edit/batch.py): a
+# placeholder is "%" and a name or a printf format ("%PCName", "%s",
+# "%.0f"); OpenMW matches the name without case (components/interpreter/
+# defines.cpp, f4bec41), so tokens compare in lower case. The book tags are
+# counted by kind, a tag's attributes aside.
+TOKEN = re.compile(r'%[-+#0]*\d*(?:\.\d+)?[A-Za-z]+')
+MARKUP: dict[str, re.Pattern[str]] = {
+    '<BR>': re.compile(r'<BR\s*/?>', re.IGNORECASE),
+    '<P>': re.compile(r'<P\b[^>]*>', re.IGNORECASE),
+    '</P>': re.compile(r'</P\s*>', re.IGNORECASE),
+    '<DIV>': re.compile(r'<DIV\b[^>]*>', re.IGNORECASE),
+    '</DIV>': re.compile(r'</DIV\s*>', re.IGNORECASE),
+    '<FONT>': re.compile(r'<FONT\b[^>]*>', re.IGNORECASE),
+    '</FONT>': re.compile(r'</FONT\s*>', re.IGNORECASE),
+    '<IMG>': re.compile(r'<IMG\b[^>]*>', re.IGNORECASE),
+}
+
+
+def placeholders(text: str) -> Counter[str]:
+    """The text's placeholder tokens, lower case, with their counts."""
+    return Counter(token.lower() for token in TOKEN.findall(text))
+
+
+def markup(text: str, patterns: dict[str, re.Pattern[str]] = MARKUP) -> dict[str, int]:
+    """How many tags of each kind the text holds."""
+    return {kind: len(rx.findall(text)) for kind, rx in patterns.items()}
+
+
 def untagged(text: str) -> str:
     """The text with every tag blanked, offsets kept (colour codes are no numbers)."""
     return TAG.sub(lambda m: ' ' * len(m.group(0)), text)
@@ -260,6 +300,20 @@ def problems_of(text: Text) -> list[Problem]:
     lords = LORD_BYNAMES.sub(lambda m: ' ' * len(m.group(0)), bare)
     for at in mid_sentence(LORD, lords):
         add('lord', at)
+    if text.en:
+        old, new = placeholders(text.en), placeholders(text.es)
+        if old != new:
+            lost = ' '.join(sorted((old - new).elements()))
+            added = ' '.join(sorted((new - old).elements()))
+            found.append(Problem('placeholders', text.record, text.field,
+                                 (f'lost {lost}' if lost else '')
+                                 + ('; ' if lost and added else '')
+                                 + (f'added {added}' if added else '')))
+        en_tags, es_tags = markup(text.en), markup(text.es)
+        changed = [f'{kind} {en_tags[kind]}->{es_tags[kind]}' for kind in MARKUP
+                   if en_tags[kind] != es_tags[kind]]
+        if changed:
+            found.append(Problem('markup', text.record, text.field, ', '.join(changed)))
     return found
 
 
@@ -271,30 +325,56 @@ def unescape(value: str) -> str:
                   value)
 
 
-def english_fields(aligned: Path) -> dict[tuple[str, str, str], str]:
-    """(type, id, field) -> English text, from the aligned table."""
-    out: dict[tuple[str, str, str], str] = {}
+def english_fields(aligned: Path) -> dict[tuple[str, str, str, str], str]:
+    """(type, id, field, topic) -> English text, from the aligned table.
+
+    A DialogueInfo id can recur under another topic (DECISIONS 45), so a line
+    is keyed by its Spanish topic too, the table's `topic` column; the key
+    with an empty topic is the fallback for a table without one."""
+    out: dict[tuple[str, str, str, str], str] = {}
     if not aligned.is_file():
         return out
     csv.field_size_limit(sys.maxsize)
     with aligned.open(encoding='utf-8', newline='') as stream:
         for row in csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE):
             if row.get('en'):
-                out[(row['type'], row['id'].lower(), row['field'])] = unescape(row['en'])
+                key = (row['type'], row['id'].lower(), row['field'])
+                en = unescape(row['en'])
+                out[(*key, (row.get('topic') or '').lower())] = en
+                out.setdefault((*key, ''), en)
     return out
 
 
-def english_literals(masters: list[Path]) -> dict[tuple[str, str], list[str]]:
-    """(type, id) -> the player-visible literals of an English script."""
-    out: dict[tuple[str, str], list[str]] = {}
+def english_literals(masters: list[Path]) -> dict[tuple[str, str, str], list[str]]:
+    """(type, id, English topic) -> the player-visible literals of an English
+    script; a Script, and the fallback of a DialogueInfo, has the topic ""."""
+    out: dict[tuple[str, str, str], list[str]] = {}
     for path in masters:
         if not path.is_file():
             continue
+        topic = ''
         for rec in json.loads(path.read_text(encoding='utf-8')):
             kind = rec.get('type')
+            if kind == 'Dialogue':
+                topic = str(rec.get('id', '')).lower()
             field = 'text' if kind == 'Script' else 'script_text' if kind == 'DialogueInfo' else ''
             if field and isinstance(rec.get(field), str):
-                out[(kind, str(rec['id']).lower())] = spell.script_literals(rec[field])
+                found = spell.script_literals(rec[field])
+                rid = str(rec['id']).lower()
+                if kind == 'DialogueInfo':
+                    out[(kind, rid, topic)] = found
+                out.setdefault((kind, rid, ''), found)
+    return out
+
+
+def english_topics(registry: Path) -> dict[str, str]:
+    """Spanish topic id -> English topic id, lower case, from the layer's
+    topics.tsv; a topic it does not name kept its English id."""
+    out: dict[str, str] = {}
+    if registry.is_file():
+        for row in topics.read_registry(registry).rows:
+            if row.topic_en and row.topic_es:
+                out[row.topic_es.lower()] = row.topic_en.lower()
     return out
 
 
@@ -307,16 +387,21 @@ def texts(layer: str) -> Iterator[Text]:
     layout = tree()
     english = english_fields(layout.aligned(layer))
     literals = english_literals([layout.english(m) for m in layout.masters(layer)])
+    to_english = english_topics(layout.place(layer, 'topics'))
     files: list[Path] = []
     for directory in layout.plugin_dirs(layer):
         files += sorted(directory.rglob('*.json'))
     if layout.has(layer, 'ini-source'):
         files.append(layout.path(layer, 'ini-source'))
     for path in files:
+        topic = ''
         for rec in json_records(path):
             kind = str(rec.get('type'))
+            if kind == 'Dialogue':
+                topic = str(rec.get('id', '')).lower()
             record = spell.location(rec)
             rid = record.split(':', 1)[1].lower()
+            here = topic if kind == 'DialogueInfo' else ''
             index: dict[str, int] = {}
             for field, value in spell.record_texts(rec):
                 if not isinstance(value, str):
@@ -324,11 +409,13 @@ def texts(layer: str) -> Iterator[Text]:
                 en: str | None
                 if field.endswith(':script'):
                     number = index[field] = index.get(field, -1) + 1
-                    found = literals.get((kind, rid))
+                    found = literals.get((kind, rid, to_english.get(here, here)),
+                                         literals.get((kind, rid, '')))
                     en = found[number] if found is not None and number < len(found) else None
                     field = f'{field}[{number}]'
                 else:
-                    en = english.get((kind, rid, field))
+                    en = english.get((kind, rid, field, here),
+                                     english.get((kind, rid, field, '')))
                 yield Text(record, field, value, en)
     if layout.has(layer, 'l10n'):
         root = layout.path(layer, 'l10n')

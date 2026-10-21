@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A292 | Placeholders and book markup at commit time (DECISIONS 86): `typography` gains `placeholders` (the "%" tokens of each field match its English in kind and count, case aside, as OpenMW reads them) and `markup` (<BR>, <P>, <DIV>, <FONT>, <IMG> and closing tags, by kind). `tools/edit/batch.py` now takes its token and tag patterns from the gate, so the apply also counts <P> and </DIV>. `typography` pairs a reused DialogueInfo id (DECISIONS 45) with the English of its own topic, script literals through topics.tsv; before, both copies took one English. Every tag already matches; the ten Service Refusal "Solo para miembros del/de la %faction" lines add a placeholder the English lacks and take keep rows (faction-filtered, DECISIONS 347(3)); owner call below. Line breaks are not gated: 25 books and GameSettings rewrap on purpose. Needs a TOOLING line. | 0 | 0 | 0 | 0 | this commit |
 | A291 | Release sweep, rank names in prose (DECISIONS 46, 72): every faction rank name read mid-sentence against the faction records; the one rank left capitalized was the Blades' "Operativo" in the topic "ascendido a Operativo" and its three lines. The topic becomes "ascendido a operativo" by a case-only `rename_topic.py` (topics.tsv and 3 links.tsv rows follow; sentence case, DECISIONS 185(1)) and the lines say "ascendido a operativo". The other capitals are bynames, constellations or organizations ("el Campeón", "el signo del Ladrón", "la Guardia", "Padre de la Montaña") and stay. No gate: those capitals are right and would need about 30 keep rows. | 4 | 4 | 0 | 0 | this commit |
 | A290 | Release sweep, months and Lord/Lady (DECISIONS 143; DIGEST "Names", DECISIONS 46, 298, 319, 343): every month name already has the sMonth capitals. Four "Lord" spellings the logs lower: the house ranks "la nueva lord Hlaalu" (1542414802601017586, as its sibling "la lord Hlaalu Raynasa Rethan") and "un lord Redoran" (3041930018228309485), and "lord-mago" in two lines (15667164162493410640, 1066620337269786260; 298(4) lowers "lord-hechicero", and 98124658712627730 already says "el lord-mago"). "Si el lord Molag Bal" (24767148812529226840) stays: the English writes "the lord Molag Bal", a common noun as in the settled "mi lord Molag Bal". `typography` gains `months` and `lord`. Needs a TOOLING line. | 4 | 4 | 0 | 0 | this commit |
 | A289 | Release sweep, numbers and gold (DECISIONS 60, 151, 217): no numeral breaks the grouping rule and no digit sum says "monedas/piezas de oro" but the kept Valvius note. Fixed on the way: the TR09 Choice (two Tribunal twins) had dropped "3000 de oro" and said "Fundación" for the "Fondo de Viudas y Huérfanos" formula, and its last option "amenazar de muerte" for "threatening your aged parents"; three lines said "draques" for English "septims" ("500 septims", "1000 septims", "sillas de 1500 septims"). `typography` gains the rules `numbers` and `gold`; one keep row (bk_notetovalvius, DECISIONS 153(4)). Needs a TOOLING line. | 6 | 6 | 0 | 0 | this commit |
@@ -181,6 +182,13 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
+- **"%faction" in Service Refusal** (DECISIONS 86, 347(3); owner,
+  A292). Ten faction-filtered lines render "Faction members only,
+  %PCRace." as "Solo para miembros del/de la %faction, %PCRace.", a
+  placeholder the English lacks; they pass `typography` by keep rows.
+  Recommended: keep them, since the filter guarantees the faction and the
+  article agrees; rejected: "Solo para miembros de la facción, %PCRace."
+  If the owner rejects them, the rows go stale once the lines change.
 - **In-game look at 0.0.4** (DECISIONS 377; owner, deferred 2026-10-20).
   The owner checks the longest names (38 characters) where OpenMW clips
   with no ellipsis: the repair and recharge dialogs, the quick-key magic

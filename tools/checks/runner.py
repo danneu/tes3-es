@@ -62,11 +62,11 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # Every character the default font draws is in the shipped font's
         # cmap and .omwfont Codes (tools/checks/glyphs.py, TOOLING 374).
         'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],
-        # Inverted marks, double spaces, invisible characters, curly quotes,
-        # "--", mid-sentence "Magicka", capitalized honorifics, number
-        # grouping and digit gold sums (tools/checks/typography.py#RULES
-        # lists them all); exceptions in the layer's
-        # typography-keep file. Reads the aligned table `align` wrote.
+        # The written form of the text: marks, spaces, quotes, capitals the
+        # logs lower, numbers, and the placeholders and book tags the
+        # English has (tools/checks/typography.py#RULES lists them all);
+        # exceptions in the layer's typography-keep file. Reads the aligned
+        # table `align` wrote.
         'typography': ['python3', '-m', 'tools.checks.typography', '--layer', layer],
         # The declared hyperlink manifest (docs: docs/links.md, TOOLING
         # 301): every link of every spoken line declared, and every topic the

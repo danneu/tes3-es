@@ -107,8 +107,9 @@ Usage:
 
           * es_new is a non-empty string (an item equal to the current text
             is reported as a no-op, not a failure);
-          * the %Placeholders in es_new are the same multiset as in es;
-          * the <BR>, <DIV>, <FONT>, </FONT> and <IMG> tags and the \\r\\n
+          * the %Placeholders in es_new are the same multiset as in es,
+            case aside (tools/checks/typography.py#placeholders);
+          * the book tags of tools/checks/typography.py#MARKUP and the \\r\\n
             breaks are as many as in es (a difference of one or two is a
             warning, more is a failure);
           * for a spoken line, its links agree with links.tsv after the
@@ -156,19 +157,18 @@ from tools.tree import align  # noqa: E402
 from tools.edit import ctx  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.checks import spell  # noqa: E402
+from tools.checks import typography  # noqa: E402
 from tools.checks import variety  # noqa: E402
 from tools.tree.aligned import read_aligned as aligned_rows  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 from tools.links import linkmap  # noqa: E402
 
-PLACEHOLDER_RE = re.compile(r"%[A-Za-z]+")
+# The placeholder tokens and book tags are the `typography` gate's
+# (tools/checks/typography.py#TOKEN, #MARKUP), so the apply and the commit
+# check agree; the apply also counts line breaks, with slack.
 MARKUP = {
-    "<BR>": re.compile(r"<BR\s*/?>", re.I),
-    "<DIV>": re.compile(r"<DIV\b[^>]*>", re.I),
-    "<FONT>": re.compile(r"<FONT\b[^>]*>", re.I),
-    "</FONT>": re.compile(r"</FONT\s*>", re.I),
-    "<IMG>": re.compile(r"<IMG\b[^>]*>", re.I),
+    **typography.MARKUP,
     "\\r\\n": re.compile(r"\r\n|\\r\\n"),
 }
 MARKUP_SLACK = 2  # tag-count difference still reported as a warning
@@ -708,7 +708,7 @@ def has_hits(rtype, field, text, lexicon):
 
 
 def counts(text, patterns):
-    return {k: len(rx.findall(text)) for k, rx in patterns.items()}
+    return typography.markup(text, patterns)
 
 
 def link_kind(item: Mapping[str, Any],
@@ -740,8 +740,8 @@ def check_item(item, es, vocab, lexicon, rec=None):
     if base_field(field) in ID_FIELDS:
         fails.append("field 'id' is an engine identifier: use rename_topic.py")
 
-    old = collections.Counter(PLACEHOLDER_RE.findall(es))
-    new = collections.Counter(PLACEHOLDER_RE.findall(es_new))
+    old = typography.placeholders(es)
+    new = typography.placeholders(es_new)
     if old != new:
         lost = sorted((old - new).elements())
         gained = sorted((new - old).elements())

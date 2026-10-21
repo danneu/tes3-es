@@ -128,6 +128,23 @@ class MarkupTest(unittest.TestCase):
                                'Sirve al Lord Loco y a la Madre, el Lord y el Mago; mi Lord Dagoth; '
                                'la reencarnación de Lord Indoril Nerevar.'), [])
 
+    def test_placeholders_match_the_english(self) -> None:
+        # DECISIONS 86; the engine reads the name without case.
+        self.assertEqual(rules('Hola.', 'Hi, %PCName.'), ['placeholders'])
+        self.assertEqual(rules('Hola, %PCName, %PCRank.', 'Hi, %PCName.'), ['placeholders'])
+        self.assertEqual(rules('Hola, %PCName.', 'Hi, %Pcname.'), [])
+        self.assertEqual(rules('Donas %.0f de oro.', 'Donate %.0f gold?'), [])
+        self.assertEqual(rules('Donas %d de oro.', 'Donate %.0f gold?'), ['placeholders'])
+        self.assertEqual(rules('Hola, %PCName.', None), [])
+        self.assertEqual(rules('El 50% de nada.', '50% of nothing.'), [])
+
+    def test_book_tags_match_the_english(self) -> None:
+        en = '<DIV ALIGN="CENTER"><FONT SIZE="3">Title<BR>\r\n<IMG SRC="x.tga"><P>Body</FONT>'
+        self.assertEqual(rules('<DIV ALIGN="LEFT"><FONT SIZE="3">Título<BR>'
+                               '<IMG SRC="x.tga"><P>Cuerpo</FONT>', en), [])
+        self.assertEqual(rules('<DIV ALIGN="CENTER"><FONT SIZE="3">Título<BR>\r\n'
+                               '<P>Cuerpo</FONT>', en), ['markup'])
+
     def test_honorifics_at_a_start_or_signature_keep_the_capital(self) -> None:
         self.assertEqual(rules('Serjo Athyn Sarethi me pidió algo. Sera Synnolian también.'), [])
         self.assertEqual(rules('—Kena Warfel Tomasin —respondió Yakin.'), [])
@@ -165,6 +182,22 @@ class LayerTest(unittest.TestCase):
             {'type': 'Book', 'id': 'c', 'name': 'C', 'text': 'Fin.  Luego.'}]))
         left, _ = self.run_check()
         self.assertEqual(left, ["typography: spaces Book:c text: 'Fin.  Luego.'"])
+
+    def test_a_reused_info_id_pairs_with_the_english_of_its_own_topic(self) -> None:
+        # DECISIONS 45: one INFO id under two topics; each copy pairs with
+        # its own topic's English, so neither reports a placeholder change.
+        write(self.tree.aligned('core'),
+              'type\tid\tfield\ten\tes\tmatch\ttopic\n'
+              'DialogueInfo\ti\ttext\tHi, %PCName.\tHola, %PCName.\tid\tuno\n'
+              'DialogueInfo\ti\ttext\tBye.\tAdiós.\tid\tdos\n')
+        write(self.plugin / '01_Dialogue' / '0001_uno.json', json.dumps([
+            {'type': 'Dialogue', 'id': 'uno'},
+            {'type': 'DialogueInfo', 'id': 'i', 'text': 'Hola, %PCName.'}]))
+        write(self.plugin / '01_Dialogue' / '0002_dos.json', json.dumps([
+            {'type': 'Dialogue', 'id': 'dos'},
+            {'type': 'DialogueInfo', 'id': 'i', 'text': 'Adiós, %pcname.'}]))
+        left, _ = self.run_check()
+        self.assertEqual(left, ['typography: placeholders DialogueInfo:i text: added %pcname'])
 
     def test_l10n_values_are_read_strictly(self) -> None:
         write(self.tree.place('core', 'l10n') / 'OMWEngine' / 'es.yaml',
