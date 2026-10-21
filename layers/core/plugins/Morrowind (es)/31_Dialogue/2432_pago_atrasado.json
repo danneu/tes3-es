@@ -459,7 +459,7 @@
     "sound_path": "",
     "text": "Sí, tengo uno que otro pago atrasado con los comerciantes locales. Pero me temo que ahora mismo no puedo saldar mis deudas. Verás, en este momento ando un poco corto de dinero. Sin embargo, tengo entre manos algunos proyectos muy prometedores y estoy seguro de que pronto podré pagar.",
     "filters": [],
-    "script_text": ";Ienas Sarandas;  Disposition >= 60 \r\nChoice \"Le escuchas compasivamente y le das un consejo amistoso.\" 5 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+    "script_text": ";Ienas Sarandas;  Disposition >= 60 \r\nChoice \"Lo escuchas compasivamente y le das un consejo amistoso.\" 5 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
   },
   {
     "type": "DialogueInfo",
@@ -495,7 +495,7 @@
         }
       }
     ],
-    "script_text": ";Ienas Sarandas;  PC Speechcraft >= 50; \r\nChoice \"Le escuchas compasivamente y le das un consejo amistoso.\" 5 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+    "script_text": ";Ienas Sarandas;  PC Speechcraft >= 50; \r\nChoice \"Lo escuchas compasivamente y le das un consejo amistoso.\" 5 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
   },
   {
     "type": "DialogueInfo",
@@ -531,7 +531,7 @@
         }
       }
     ],
-    "script_text": ";Ienas Sarandas;  item = bk_SaryonisSermons; \r\nChoice \"Le lees una cita de 'Sermones de Saryoni' y le escuchas compasivamente.\" 4 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+    "script_text": ";Ienas Sarandas;  item = bk_SaryonisSermons; \r\nChoice \"Le lees una cita de 'Sermones de Saryoni' y lo escuchas compasivamente.\" 4 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
   },
   {
     "type": "DialogueInfo",
@@ -567,7 +567,7 @@
         }
       }
     ],
-    "script_text": ";Ienas Sarandas;  item = Potion_Comberry_Brandy_01; \r\nChoice \"Le ofreces un trago de brandy y le escuchas compasivamente.\" 3 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+    "script_text": ";Ienas Sarandas;  item = Potion_Comberry_Brandy_01; \r\nChoice \"Le ofreces un trago de brandy y lo escuchas compasivamente.\" 3 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
   },
   {
     "type": "DialogueInfo",
@@ -603,7 +603,7 @@
         }
       }
     ],
-    "script_text": ";Ienas Sarandas;  item = Potion_Cyro_Brandy_01; \r\nChoice \"Le ofreces un trago de brandy y le escuchas compasivamente.\" 2 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
+    "script_text": ";Ienas Sarandas;  item = Potion_Cyro_Brandy_01; \r\nChoice \"Le ofreces un trago de brandy y lo escuchas compasivamente.\" 2 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6 \"No tomas acciones inmediatas.\" 10"
   },
   {
     "type": "DialogueInfo",
@@ -639,7 +639,7 @@
         }
       }
     ],
-    "script_text": ";Ienas Sarandas;  item = Potion_Cyro_Whiskey_01; \r\nChoice \"Le ofreces un trago de whisky y le escuchas compasivamente.\" 1 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6; \"No tomas acciones inmediatas.\" 10"
+    "script_text": ";Ienas Sarandas;  item = Potion_Cyro_Whiskey_01; \r\nChoice \"Le ofreces un trago de whisky y lo escuchas compasivamente.\" 1 \"Amenazas con llevarte las mercancías del comerciante por la fuerza.\" 6; \"No tomas acciones inmediatas.\" 10"
   },
   {
     "type": "DialogueInfo",
