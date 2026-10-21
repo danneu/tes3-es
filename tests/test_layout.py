@@ -32,6 +32,23 @@ class LayoutTest(unittest.TestCase):
                                   plugins=[('Mi expansión', 'Expansion')]),
                          Declared('core', masters=['Base'], plugins=[('base-es', 'Base')]))
 
+    def test_resolved_matches_path_resolve(self) -> None:
+        tree = self.two_layers()
+        real = self.root / 'real'
+        (real / 'sub').mkdir(parents=True)
+        (real / 'sub' / 'file.json').write_text('{}')
+        (self.root / 'linkdir').symlink_to(real)
+        (real / 'linkfile.json').symlink_to(real / 'sub' / 'file.json')
+        paths = [real / 'sub' / 'file.json', self.root / 'linkdir' / 'sub' / 'file.json',
+                 real / 'linkfile.json', real / 'sub' / '..' / 'linkfile.json',
+                 real / 'missing.json', self.root / 'linkdir' / 'missing.json',
+                 real / 'sub' / '.', real, Path('relative.json')]
+        for path in paths:
+            for form in (path, str(path)):
+                with self.subTest(path=form):
+                    self.assertEqual(tree.resolved(form), Path(form).resolve())
+                    self.assertEqual(tree.resolved(form), Path(form).resolve())
+
     def test_a_child_loads_after_its_parent_and_sees_its_masters(self) -> None:
         tree = self.two_layers()
         self.assertEqual([layer.id for layer in tree.ordered()], ['core', 'child'])

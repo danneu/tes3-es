@@ -19,6 +19,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from functools import cache
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import sys
@@ -209,6 +210,7 @@ class Tree:
         self.root = root
         self._plugin_owners: dict[Path, tuple[str, Plugin]] | None = None
         self._english_masters: dict[Path, str] | None = None
+        self._resolved_dirs: dict[str, Path] = {}
         base = root / LAYERS_DIR
         declarations = sorted(base.glob(f'*/{DECLARATION}')) if base.is_dir() else []
         if not declarations:
@@ -328,11 +330,25 @@ class Tree:
                 directory.resolve(): (layer.id, plugin)
                 for layer in self.ordered()
                 for directory, plugin in zip(self.plugin_dirs(layer.id), layer.plugins)}
-        target = Path(path).resolve()
+        target = self.resolved(path)
         for candidate in (target, *target.parents):
             if candidate in self._plugin_owners:
                 return self._plugin_owners[candidate]
         raise LayoutError(f'{path} is in no declared plugin directory')
+
+    def resolved(self, path: str | Path) -> Path:
+        """`Path(path).resolve()`, with each directory's resolution kept for
+        the life of the Tree, as the plugin directories' are: the plugin
+        files of one directory then cost one `lstat` each, not one per
+        component of their path."""
+        absolute = os.path.abspath(path)
+        head, name = os.path.split(absolute)
+        if (name in ('', '.', '..') or '..' in PurePosixPath(os.fspath(path)).parts
+                or os.path.islink(absolute)):
+            return Path(path).resolve()
+        if head not in self._resolved_dirs:
+            self._resolved_dirs[head] = Path(head).resolve()
+        return self._resolved_dirs[head] / name
 
     def plugin_master(self, path: str | Path) -> str:
         """The declared master of the plugin directory that holds `path`."""
@@ -353,7 +369,7 @@ class Tree:
         if self._english_masters is None:
             self._english_masters = {self.english(name).resolve(): name
                                      for name in self.masters_everywhere()}
-        target = Path(path).resolve()
+        target = self.resolved(path)
         if target not in self._english_masters:
             raise LayoutError(f'{path} is not the English dump of a declared master')
         return self._english_masters[target]
