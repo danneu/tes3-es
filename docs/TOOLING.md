@@ -3566,3 +3566,81 @@ README.md, and a promote that moves them changes only the image line and
 the SVG. An "unsplit:" pair of a run leaves no orphan clip or provenance
 entry, so `voice-progress` and the voice UI do not count a clip no line
 uses.
+
+## 409. The player-sex tools close the gaps of the run ps-p4 (2026-10-21, extends 394, 395, 396 and 404)
+
+Context: preparing and finishing the run ps-p4 (STATUS A358, A360) took
+five hand fixes that a tool should have made or refused. (1) `player_sex
+split` repointed the prev_id of 21 accepted male lines onto a new twin, as
+TOOLING 395 requires, but left their rows' male hashes stale, so the gate
+called each "the male line changed alone" though only its place moved;
+they were synced by hand. (2) `split` made a pair of 2047130459593218715
+in "Trebonius", whose follower 145448221388318435 our file holds before it.
+OpenMW reads a plugin's infos in file order (references/openmw f4bec414,
+`components/esm3/loaddial.cpp#Dialogue::readInfo`) and places each after
+its prev_id, or last in the topic when it has not read that id yet
+(`components/esm3/infoorder.hpp#InfoOrder::insertInfo`). Once its prev_id
+named the twin, 145448221388318435 came before the twin and moved to the
+end of the topic. Only esm-reverts saw it (`.prev_id(order)`). (3) A
+report row names a bare id, so `batch-extract` took both topics of
+1582818284250414443, including the twin ps-p3 had accepted in "Marsus
+Tullius". (4) The scan wrote no text row for 30831231841368617250, whose
+only hit was its Choice label, though its text says "gran amigo", which no
+hit rule takes. (5) `spell-batch` refused the whole run, "batch target
+must be DialogueInfo.text or Book.text", because the batches held Choice
+script items, and `just run finish` printed one line and went on, so the
+run's spelling went unchecked.
+
+Decision: (1) `split` records the new male hash of a row whose male line it
+moves after the twin, but only when the recorded hash was current before
+the move (`tools/checks/player_sex.py#current_rows`), so a row stale for an
+unsynced edit stays stale and the gate still reports it. Draft rows are
+covered too, a draft made earlier in the same `split` call included.
+`unsplit` does the same for the lines it points back at the male line. (2)
+`split` refuses a male line when a line whose prev_id is that male line
+sits before it in the file (`player_sex.py#placed_before`), and the
+`player-sex` gate's `order` flags a line that names a twin as its prev_id
+but sits before the twin. A refused `split` exits 1 with "nothing
+changed", as `unsplit` does, and writes nothing. (3) `batch-extract` reads
+a DialogueInfo id written `<id>@<topic>` in a report row or an `--ids`
+line as that topic's line only; a bare id still names every topic, and a
+row naming a topic that holds no such line is reported missing. It skips a
+female twin whose pair the layer's `player-sex-pairs` table (`--pairs`)
+holds accepted when every report row of its item has the scan's category
+(`player_sex.py#REPORT_CATEGORY`), and prints the count; a row of any
+other pass still takes the twin. The scan's `--report` writes
+`<id>F@<topic>` for an INFO id reused in two topics. (4) For a line whose
+only hits are Choice labels, the scan's report adds a text row per
+`player-sex-words` row its text drafts ("word:amigo"), through
+`player_sex.draft` (`tools/checks/player_sex_scan.py#report_rows`). The
+candidate list and its count do not change. (5) `spell-batch` takes a
+DialogueInfo `script_text` item and checks its shown strings, as `spell`
+does (`tools/tree/literals.py#script_literals`), with the item's own field
+in its identity, so a twin's text and script items are two targets.
+`tools/runs/run_loop.py#spell_report` raises when spell-batch exits with
+neither 0 nor 1 or prints no report; `finish` then says so on stderr,
+exits 1, and with `--apply` applies nothing.
+
+Rejected: (1) Recomputing every led line's hash: it would hide an unsynced
+edit to that male line. (2) For (2), keeping the follower's prev_id on the
+male line: the engine would order it right, but the file's prev/next chain
+would disagree with the pair, which TOOLING 395 Rejected (3) ruled out.
+Moving the follower after the twin in our file: it changes a record's
+place for a split, and `unsplit` could no longer give the file back byte
+for byte. (3) Skipping every accepted twin in `batch-extract`: a later
+variety or prose pass edits accepted twins. Dropping the bare id: other
+reports name records by bare id, and a bare id of a one-topic line is
+exact. (4) Adding "gran amigo" to the vocatives: new hits would add lines
+to the candidate list and move its ratchet row, and the words table
+already knows the word. A text row for every Choice-only line: an item
+with nothing to change. (5) Skipping script items in spell-batch: the
+Choice labels are what the player-sex writers change.
+
+Consequences: 2047130459593218715 stays held out; it is the only line of
+the scan's 643 the new rule blocks. By the engine model, untested, placing
+145448221388318435 after it in our file would free it. A run's prep no longer syncs moved neighbours or
+drops accepted twins by hand, and a Choice-only line's twin text reaches
+the writer when the words table knows its word. The ps-p4 verified files
+spell-check in full: 394 items, 0 unknown words. `player-sex` and
+`player-sex-scan` cost what they did (1.00 -> 0.91 and 3.07 -> 3.12 CPU-s,
+medians of three, the same output).
