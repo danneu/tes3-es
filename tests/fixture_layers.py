@@ -8,6 +8,7 @@ fixtures with it.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import os
 from pathlib import Path
 
 from tools import layout
@@ -42,3 +43,15 @@ def write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding='utf-8')
     return path
+
+
+def isolated_git_env() -> dict[str, str]:
+    """The environment for git in a throwaway repository: no GIT_* variable
+    (a pre-commit hook exports GIT_INDEX_FILE and GIT_DIR, which would point
+    a test's `git init` or `git add` at the real repository) and no global
+    or system config."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1',
+               GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t',
+               GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
+    return env

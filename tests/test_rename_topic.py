@@ -12,6 +12,7 @@ from typing import Any
 import unittest
 from unittest.mock import patch
 
+from fixture_layers import isolated_git_env
 from tools import layout
 from tools.edit import rename_topic  # noqa: E402
 from tools.links import linkmap  # noqa: E402  (rename_topic puts linkmap/ on the path)
@@ -255,9 +256,8 @@ class LinkmapTests(RenameTopicTest):
 
 
 def git(root: Path, *args: str) -> str:
-    return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t',
-                           *args], cwd=root, check=True, capture_output=True,
-                          text=True).stdout
+    return subprocess.run(['git', *args], cwd=root, env=isolated_git_env(), check=True,
+                          capture_output=True, text=True).stdout
 
 
 class CaseOnlyTests(RenameTopicTest):
@@ -268,8 +268,7 @@ class CaseOnlyTests(RenameTopicTest):
         # Run inside a pre-commit hook, git exports GIT_INDEX_FILE (and
         # sometimes GIT_DIR) to its children: the temporary repository, and
         # rename_topic's own git calls, would then write the outer index.
-        env = patch.dict(os.environ, {k: v for k, v in os.environ.items()
-                                      if not k.startswith('GIT_')}, clear=True)
+        env = patch.dict(os.environ, isolated_git_env(), clear=True)
         env.start()
         self.addCleanup(env.stop)
         # The old id is also the live English id: the case-only rename must

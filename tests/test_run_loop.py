@@ -8,7 +8,9 @@ from pathlib import Path
 import tempfile
 from typing import Any
 import unittest
+from unittest.mock import patch
 
+from fixture_layers import isolated_git_env
 from tools.layout import tree
 from tools.runs import run_loop as rl
 
@@ -50,6 +52,12 @@ class RunLoopTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
+        # `track` and run_loop's own `git ls-files` run git in the temporary
+        # root: never through a hook's GIT_DIR or GIT_INDEX_FILE, nor the
+        # user's config.
+        env = patch.dict(os.environ, isolated_git_env(), clear=True)
+        env.start()
+        self.addCleanup(env.stop)
         for d in ('tmp/batches', 'tmp/runs', 'journals'):
             (self.root / d).mkdir(parents=True)
         self.runner = FakeRunner()

@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -77,6 +78,32 @@ class PreCommitHook(unittest.TestCase):
         self.assertEqual(done.returncode, 0)
         self.assertIn('SKIP_CHECKS=1', done.stdout)
         self.assertNotIn('runner --staged', done.stdout)
+
+
+class HookEnvironmentTests(unittest.TestCase):
+    def test_tests_that_run_git_never_reach_the_hooks_repository(self) -> None:
+        # Intent: the unit tests that run git in a throwaway repository
+        # leave the repository a hook's GIT_DIR and GIT_INDEX_FILE name
+        # untouched. Why: run inside a hook, test_run_loop's `git init` and
+        # `git add` staged its fixture files in the real index and left
+        # core.bare=true in the shared config. Scenario: those tests run
+        # with both variables pointing at a sentinel repository.
+        with tempfile.TemporaryDirectory() as temp:
+            outer = Path(temp) / 'outer'
+            git(outer.parent, 'init', '-q', str(outer))
+            config = (outer / '.git' / 'config').read_bytes()
+            env = clean_env(GIT_DIR=str(outer / '.git'),
+                            GIT_INDEX_FILE=str(outer / '.git' / 'index'),
+                            PYTHONPATH=str(ROOT))
+            done = subprocess.run(
+                [sys.executable, '-m', 'unittest',
+                 'test_run_loop.RunLoopTests.test_prepare_writes_workflow_args_with_run_block',
+                 'test_run_loop.RunLoopTests.test_prepare_refuses_an_untracked_brief',
+                 'test_rename_topic.CaseOnlyTests.test_git_records_the_new_spelling'],
+                cwd=ROOT / 'tests', env=env, capture_output=True, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual((outer / '.git' / 'config').read_bytes(), config)
+            self.assertFalse((outer / '.git' / 'index').exists())
 
 
 if __name__ == '__main__':

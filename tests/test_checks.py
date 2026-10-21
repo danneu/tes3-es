@@ -13,7 +13,7 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
-from fixture_layers import Declared, build, write
+from fixture_layers import Declared, build, isolated_git_env, write
 from tools import layout
 from tools.repo import ROOT
 from tools.checks import runner as checks
@@ -423,16 +423,6 @@ class ChecksTests(unittest.TestCase):
         result = subprocess.run(build, cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertNotIn('build: second', result.stdout)
-
-
-def isolated_git_env() -> dict[str, str]:
-    """The environment for a throwaway repository: no GIT_* variable of a
-    hook running these tests, and no global or system config."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
-    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1',
-               GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t',
-               GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t')
-    return env
 
 
 class CommitGateTests(unittest.TestCase):
