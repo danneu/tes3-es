@@ -354,6 +354,18 @@ class CellParityTest(unittest.TestCase):
         pairs, unpaired = cell_parity.pair_cells(en, es)
         self.assertEqual(sorted(unpaired), ['Cave A', 'Cave B'])
         self.assertNotIn('cueva', {p.spanish for p in pairs})
+        # An English cell that shares as much with two renamed cells, each
+        # through a different reference, pairs with neither; a renamed cell
+        # sharing nothing does not count.
+        en, es = cell_parity.World(), cell_parity.World()
+        en.load([interior('Cave', ['x', 'y'])])
+        es.load([interior('Cave', ['x', 'y']), interior('Cave', deleted=True),
+                 interior('Cueva 1', ['x']),
+                 interior('Cueva 2', ['w', 'y']), interior('Otra', ['z'])])
+        pairs, unpaired = cell_parity.pair_cells(en, es)
+        self.assertEqual(unpaired, {'Cave': "it shares as many references with 'Cueva 2' "
+                                            "as with 'Cueva 1'"})
+        self.assertEqual(pairs, [])
 
     def renamed(self, cell: str, registry: str) -> tuple[int, str]:
         """English "roots" info 10 is filtered on "Raven Rock, Mine"; the

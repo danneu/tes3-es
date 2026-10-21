@@ -179,14 +179,24 @@ def pair_cells(en: World, es: World) -> tuple[list[Pair], dict[str, str]]:
                               en.mapped(grid)))
     new = {low: es.refs.get(low, Counter()) for low in es.interiors
            if low not in en.interiors}
+    # Reference -> the renamed Spanish cells that hold it. Only a candidate
+    # sharing a reference scores above zero, and a zero score never pairs
+    # nor ties a positive one, so scoring just these gives the same result
+    # as scoring every candidate.
+    holders: dict[RefKey, set[str]] = {}
+    for cand, theirs in new.items():
+        for ref, n in theirs.items():
+            if n > 0:
+                holders.setdefault(ref, set()).add(cand)
     best: dict[str, tuple[int, str]] = {}   # English lower -> (score, Spanish lower)
     for low, name in sorted(en.interiors.items()):
         if low in es.interiors:
             pairs.append(Pair(low, low, False))
             continue
         mine = en.refs.get(low, Counter())
-        scored = sorted(((sum((mine & theirs).values()), cand)
-                         for cand, theirs in new.items()), reverse=True)
+        cands = {cand for ref, n in mine.items() if n > 0 for cand in holders.get(ref, ())}
+        scored = sorted(((sum((mine & new[cand]).values()), cand) for cand in cands),
+                        reverse=True)
         if not scored or scored[0][0] == 0:
             unpaired[name] = "no renamed Spanish cell shares a reference with it"
         elif len(scored) > 1 and scored[1][0] == scored[0][0]:
