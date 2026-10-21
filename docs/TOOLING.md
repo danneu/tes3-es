@@ -3489,3 +3489,31 @@ memory (esm-reverts 13.3 -> 10.9 CPU-s, twins 8.1 -> 4.8, topics 10.7 ->
 8.2). A full run took 126-129 CPU-s against 154-158 (STATUS A355). Every
 metric, ratchet row, log and report under `tmp/core` was byte-identical
 to a run with the collector.
+
+## 406. The English dumps are parsed once per content (2026-10-21)
+
+Context: `align` writes the three English dumps (183, 20 and 14 MB), and
+about a dozen checks, `align` included, parsed them again, each for about
+a second with the collector off (TOOLING 405); loading the same values
+from marshal takes 0.3 s. The dumps are byte-identical from one `just
+align` to the next.
+
+Decision: the dump readers call `tools/tree/english.py#load`, which
+returns what `json.load` returns. It hashes the dump's bytes and keeps
+the parse as a marshal file in a `.parsed` folder beside the dump, named
+by that digest plus the Python and marshal versions. A hit loads the
+marshal; a miss parses and writes the entry atomically, and the folder
+keeps only the newest few (`english.py#KEEP`). A damaged entry is parsed
+again, and every call returns a fresh object. `align.read_json` and the
+plugin files are unchanged.
+
+Rejected: (1) A path, size and mtime key: it is not the content, so it
+can serve a stale parse. (2) Routing every JSON read through it above a
+size: implicit, and it writes caches for any large JSON a test reads. (3)
+Caching the plugin files: reading them costs more than parsing. (4) One
+cache shared by all checkouts: an entry beside its dump goes with it.
+
+Consequences: the dump readers took 53.0 CPU-s against 62.4 (STATUS
+A356), with every metric, ratchet row, log and report byte-identical. A
+new check that reads an English dump calls `english.load`, not
+`json.load`.
