@@ -6248,3 +6248,38 @@ Rejected: (1) "culto imperial" by majority; the majority came from drift,
 not a ruling, and it would split the faction from "Legión Imperial". (2)
 "cloacas" with the cells renamed; the cells are the fixed reference
 (DECISIONS 108).
+
+## 385. The scan fixes' own rulings (2026-10-21)
+
+Context: the fix batches of the release scans (STATUS A302-A313) applied
+DECISIONS 384 and the rules in force, and made choices no entry recorded.
+The case scan also left calls the editor settles here.
+
+Decision: (1) Morag Tong writs are "la ejecución honorable de" in prose,
+as the writ books and 64 lines already said; the fronted adjective was the
+calque. The book names "Mandato honorable de ejecución" (DECISIONS 157)
+stay. (2) Ahnassi's "share a care" is "compartir una preocupación"
+(384(4)). (3) Cells follow 384(3): "Hlormaren, Alcantarillado",
+"Falasmaryon, Alcantarillado", "Viejo Mournhold: Alcantarillado
+Olvidado". (4) A shop cell of a female keeper takes the feminine trade
+word (DECISIONS 333): ten cells and their banners ("Ropera", "Herrera",
+"Apotecaria", "Camisera"). A banner that matches no cell keeps its form.
+(5) One place, one name, the cell label's: "Poblado Skaal", "Glaciar
+Mortrag", "Mina de Huevos Inanius" (the topic and its lines take the label
+by a case-only rename). (6) Lower case where the English is a description
+or a binomial: "Dioses vivientes", "Hypha facia", "sacerdotes disidentes"
+beside a lower-case head noun (DECISIONS 49(5); the proper-noun row is
+narrowed to the faction name), "la guerra del Primer Consejo" (356(6)).
+"planta subterránea" stays the topic; a line naming one canton's
+underworks takes its label. (7) Capitals for a unique named thing: "Tío
+Crassius", the byname he uses for himself; the two martial schools "el
+Arroz Salado" and "el Caramillo Dorado". (8) The orc particle is lower
+case in a name: the cell "Plantación gro-Bagrat", as the Npc writes it.
+(9) Spelling the RAE prefers in a compound: "cazarrecompensas",
+"autocontrolarme", "cazaesclavos" (the topic renamed). (10) "u" for "o"
+before a word that begins with an "o" sound, and "e" for "y" before an
+"i" sound, by pronunciation, not spelling.
+
+Rejected: (1) "honorable ejecución" by the journal majority; it copies the
+English order. (2) Lower-case "Caramillo dorado" to match one stray
+"Arroz salado"; both name one school each.
