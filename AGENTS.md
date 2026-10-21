@@ -96,3 +96,9 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   whose tree no passing `just check` receipt verified: finish the edits,
   run `just check`, then stage everything and commit. Never commit part of
   the working tree.
+- Tooling is our only real verification. When you meet an error a tool
+  could catch, add or sharpen the check; fixing only the records leaves it
+  open. Keep tools fast: a slow check slows every cycle, so speed up what
+  you touch and measure before and after. Usual rules apply: tests,
+  `just check`, a TOOLING entry (or a draft). If you can't edit tools,
+  report the gap.
