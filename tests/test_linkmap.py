@@ -490,7 +490,9 @@ class LearnableTest(Fixture):
         if hasattr(self, "es_scripts"):
             with open(scripts, "w", encoding="utf-8") as f:
                 json.dump(self.es_scripts, f, ensure_ascii=False)
-        result = L.learnable(tree, [self.en_path], [self.plugin],
+        en_files = list(L.align.json_files([self.en_path]))
+        es_files = list(L.align.json_files(L.topic_graph.spanish_dialogue_files([self.plugin])))
+        result = L.learnable(tree, en_files, es_files, [self.plugin],
                              L.Manifest(L.read_map(self.map)))
         return {("dead:" if r.status == "dead-addtopic" else "") + r.topic_en: r.status
                 for r in result}

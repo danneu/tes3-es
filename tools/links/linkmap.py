@@ -48,12 +48,14 @@ from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
 from tools.tree import protect  # noqa: E402
+from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
 from tools.links import topic_graph  # noqa: E402
 
 if TYPE_CHECKING:
     from tools.links.topics import Registry
 
+Record = topic_graph.Record
 
 
 def default_map(layer: str | None = None) -> str:
@@ -298,9 +300,24 @@ def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
 
 def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
               registry: "Registry | None") -> Tree:
+    """`load_files_tree` over the dumps at `en_paths` and the Dialogue files
+    of `src_dirs`, each read once as it is scanned."""
+    return load_files_tree(aligned, src_dirs, en_paths, align.json_files(en_paths),
+                           align.json_files(topic_graph.spanish_dialogue_files(src_dirs)),
+                           registry)
+
+
+def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
+                    en_files: Iterable[list[Record]], es_files: Iterable[list[Record]],
+                    registry: "Registry | None") -> Tree:
+    """The link model from loaded records: the English masters' (one list per
+    dump at `en_paths`) and the Spanish Dialogue files' (one list per
+    `topic_graph.spanish_dialogue_files` path of `src_dirs`, whose layer's
+    phrase forms it reads)."""
     structural = registry is None
-    english, en_topics, in_topic = topic_graph.scan_english(en_paths, structural)
-    spanish, lines, es_topics, dead = topic_graph.scan_spanish(src_dirs, structural)
+    english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
+    spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
+        es_files, phrase_forms.forms_for_dirs(src_dirs), structural)
     en_of = topic_collisions.english_ids(
         en_paths, es_topics, dead=dead, aligned=aligned, report=False,
         registry=registry, en_snapshot=(en_topics, in_topic))
@@ -838,14 +855,14 @@ def addtopic_args(script: str) -> list[str]:
     return out
 
 
-def dialogue_scripts(paths: list[str]) -> tuple[
+def dialogue_scripts(files: Iterable[list[Record]]) -> tuple[
         dict[tuple[str, str], list[str]], set[tuple[str, str]], set[str]]:
     """({(topic, info id) lower: AddTopic args} of live infos, every (topic,
     info id) the files carry deleted or not, the topics they delete)."""
     live: dict[tuple[str, str], list[str]] = {}
     carried: set[tuple[str, str]] = set()
     deleted: set[str] = set()
-    for records in align.json_files(paths):
+    for records in files:
         current = ""
         dead = False
         for rec in records:
@@ -866,10 +883,10 @@ def dialogue_scripts(paths: list[str]) -> tuple[
     return live, carried, deleted
 
 
-def script_records(paths: list[str]) -> dict[str, list[str]]:
+def script_records(files: Iterable[list[Record]]) -> dict[str, list[str]]:
     """{Script id (lower): AddTopic args} over the files' live Script records."""
     out: dict[str, list[str]] = {}
-    for records in align.json_files(paths):
+    for records in files:
         for rec in records:
             if rec.get("type") == "Script" and not align.deleted(rec):
                 out[str(rec.get("id") or "").lower()] = addtopic_args(
@@ -877,9 +894,9 @@ def script_records(paths: list[str]) -> dict[str, list[str]]:
     return out
 
 
-def english_lines(en_paths: list[str]) -> Iterator[topic_graph.Line]:
+def english_lines(en_files: Iterable[list[Record]]) -> Iterator[topic_graph.Line]:
     """Every spoken English line, as topic_graph.Line."""
-    for records in align.json_files(en_paths):
+    for records in en_files:
         current: str | None = None
         kind = ""
         for rec in records:
@@ -932,8 +949,8 @@ def script_files(src_dirs: list[str]) -> list[str]:
     return sorted(p for d in src_dirs for p in glob.glob(os.path.join(d, "*_Script.json")))
 
 
-def learnable(tree: Tree, en_paths: list[str], src_dirs: list[str],
-              manifest: Manifest) -> list[Learn]:
+def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Record]],
+              src_dirs: list[str], manifest: Manifest) -> list[Learn]:
     """Per English topic the English makes learnable, the Spanish answer.
 
     English learn paths: an English spoken line whose engine walk links the
@@ -945,7 +962,7 @@ def learnable(tree: Tree, en_paths: list[str], src_dirs: list[str],
     """
     english, spanish = tree.english, tree.spanish
     en_lines: dict[str, int] = {}
-    for line in english_lines(en_paths):
+    for line in english_lines(en_files):
         _w, linked = english.link_sets(line.text, line.who)
         if line.dialogue_type == "Topic":
             linked.discard(line.topic.lower())
@@ -962,11 +979,10 @@ def learnable(tree: Tree, en_paths: list[str], src_dirs: list[str],
             if topic in declared:
                 es_declared[topic] = es_declared.get(topic, 0) + 1
 
-    en_info, _en_carried, _en_deleted = dialogue_scripts(en_paths)
-    es_info, es_carried, es_deleted = dialogue_scripts(
-        topic_graph.spanish_dialogue_files(src_dirs))
-    en_scripts = script_records(en_paths)
-    es_scripts = script_records(script_files(src_dirs))
+    en_info, _en_carried, _en_deleted = dialogue_scripts(en_files)
+    es_info, es_carried, es_deleted = dialogue_scripts(es_files)
+    en_scripts = script_records(en_files)
+    es_scripts = script_records(align.json_files(script_files(src_dirs)))
 
     def count(into: dict[str, int], names: Iterable[str]) -> None:
         for name in names:
@@ -1069,8 +1085,11 @@ def main(argv: list[str]) -> int:
 
     out = args.out or os.path.join(reports, "learnable.tsv")
     manifest = Manifest(read_map(args.map))
-    tree = load_tree(args.aligned, src, args.en, registry)
-    result = learnable(tree, args.en, src, manifest)
+    # Read once: the tree and the learn paths walk the same records.
+    en_files = list(align.json_files(args.en))
+    es_files = list(align.json_files(topic_graph.spanish_dialogue_files(src)))
+    tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry)
+    result = learnable(tree, en_files, es_files, src, manifest)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write("\t".join(LEARN_COLUMNS) + "\n")

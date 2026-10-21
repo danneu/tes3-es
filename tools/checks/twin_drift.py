@@ -110,6 +110,7 @@ import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
@@ -118,6 +119,10 @@ from tools.tree.aligned import read_aligned  # noqa: E402
 from tools.tree.literals import script_literals  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
+
+# The plugin directories' files, read once by main (align.src_files order):
+# one list of records per file, never mutated by the readers below.
+Files = list[list[dict[str, Any]]]
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
 SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
 KINDS: tuple[str, ...] = ("speaker", "topic", "literal")
@@ -287,10 +292,10 @@ def deliberate(en: str, variants: dict[str, list[str]], voice: bool,
     return all(agree(i, j) for i in range(len(texts)) for j in range(i + 1, len(texts)))
 
 
-def speakers(src_dirs: list[str]) -> dict[str, str]:
+def speakers(files: Files) -> dict[str, str]:
     """DialogueInfo id (lower) -> speaker id (lower); later plugins win."""
     out: dict[str, str] = {}
-    for records in align.src_files(src_dirs):
+    for records in files:
         for rec in records:
             if rec.get("type") == "DialogueInfo" and not align.deleted(rec):
                 out[str(rec.get("id") or "").lower()] = \
@@ -298,11 +303,11 @@ def speakers(src_dirs: list[str]) -> dict[str, str]:
     return out
 
 
-def factions(src_dirs: list[str]) -> dict[str, str]:
+def factions(files: Files) -> dict[str, str]:
     """DialogueInfo id (lower) -> speaker_faction filter (lower); later
     plugins win."""
     out: dict[str, str] = {}
-    for records in align.src_files(src_dirs):
+    for records in files:
         for rec in records:
             if rec.get("type") == "DialogueInfo" and not align.deleted(rec):
                 out[str(rec.get("id") or "").lower()] = \
@@ -310,11 +315,11 @@ def factions(src_dirs: list[str]) -> dict[str, str]:
     return out
 
 
-def sexes(src_dirs: list[str]) -> dict[str, str]:
+def sexes(files: Files) -> dict[str, str]:
     """DialogueInfo id (lower) -> speaker_sex filter (lower: any, male or
     female); later plugins win."""
     out: dict[str, str] = {}
-    for records in align.src_files(src_dirs):
+    for records in files:
         for rec in records:
             if rec.get("type") == "DialogueInfo" and not align.deleted(rec):
                 out[str(rec.get("id") or "").lower()] = \
@@ -322,10 +327,10 @@ def sexes(src_dirs: list[str]) -> dict[str, str]:
     return out
 
 
-def voice_topics(src_dirs: list[str]) -> set[str]:
+def voice_topics(files: Files) -> set[str]:
     """Lower-cased ids of the Dialogue records of type Voice."""
     out: set[str] = set()
-    for records in align.src_files(src_dirs):
+    for records in files:
         for rec in records:
             if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Voice":
                 out.add(str(rec.get("id") or "").lower())
@@ -421,7 +426,7 @@ def speakerless_groups(aligned: str, who: dict[str, str],
     return drifting(*collect(aligned, who, voices or set(), True), faction, sex, words)
 
 
-def literal_pairs(masters: list[Path], registry: Path, src_dirs: list[str]
+def literal_pairs(masters: list[Path], registry: Path, files: Files
                   ) -> list[tuple[str, str, str]]:
     """(English literal, Spanish literal, "Type:id") for every player-visible
     literal (MessageBox, Choice, Say; tools/tree/literals.py) of a live
@@ -436,7 +441,7 @@ def literal_pairs(masters: list[Path], registry: Path, src_dirs: list[str]
     english = typography.english_literals(masters)
     to_english = typography.english_topics(registry)
     out: list[tuple[str, str, str]] = []
-    for records in align.src_files(src_dirs):
+    for records in files:
         topic = ""
         for rec in records:
             kind = rec.get("type")
@@ -550,15 +555,16 @@ def main(argv: list[str]) -> int:
     keep = read_keep(args.keep)
     words = read_sex_words(args.sex_words)
     used: set[keeps.Key] = set()
-    who, voices, faction = speakers(args.src), voice_topics(args.src), factions(args.src)
-    sex = sexes(args.src)
+    files: Files = list(align.src_files(args.src))
+    who, voices, faction = speakers(files), voice_topics(files), factions(files)
+    sex = sexes(files)
     found, kept = excuse(groups(args.aligned, who, voices, faction, sex, words), "speaker",
                          keep, used)
     said, voiced = speakerless_groups(args.aligned, who, voices, faction, sex, words)
     said, kept_said = excuse(said, "topic", keep, used)
     voiced, kept_voiced = excuse(voiced, "topic", keep, used)
     pairs = literal_pairs([layout.english(m) for m in layout.masters(layer)],
-                          layout.place(layer, "topics"), args.src)
+                          layout.place(layer, "topics"), files)
     literals = [(ANY_SPEAKER, en, variants) for _w, en, variants in literal_groups(pairs)]
     literals, kept_literals = excuse(literals, "literal", keep, used)
     write(args.out, "speaker\ten\tvariants\tids", [shown(g) for g in found])

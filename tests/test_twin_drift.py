@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.checks import twin_drift  # noqa: E402
+from tools.tree import align  # noqa: E402
 
 HEADER = "type\tid\tfield\ten\tes\tmatch\ttopic\tlayer\tscope\ten_sources\tes_sources\n"
 
@@ -161,7 +162,7 @@ class SpeakerlessTests(unittest.TestCase):
             with open(os.path.join(plugin, "31_Dialogue", "0001_r.json"), "w",
                       encoding="utf-8") as f:
                 json.dump(records, f)
-            faction = twin_drift.factions([plugin])
+            faction = twin_drift.factions(list(align.src_files([plugin])))
         self.assertEqual(faction, {"1": "mages guild", "2": "imperial legion",
                                    "3": "imperial legion", "4": ""})
         said, _ = self.found(rows, faction)
@@ -323,7 +324,7 @@ class SexCopyTests(unittest.TestCase):
             with open(os.path.join(plugin, "31_Dialogue", "0001_r.json"), "w",
                       encoding="utf-8") as f:
                 json.dump(records, f)
-            self.assertEqual(twin_drift.sexes([plugin]),
+            self.assertEqual(twin_drift.sexes(list(align.src_files([plugin]))),
                              {"1": "male", "2": "female", "3": "any"})
 
 
@@ -480,7 +481,8 @@ class LiteralTests(unittest.TestCase):
             os.mkdir(plugins)
             with open(os.path.join(plugins, "records.json"), "w", encoding="utf-8") as f:
                 json.dump(spanish, f)
-            return twin_drift.literal_pairs([Path(master)], Path(tmp) / "none.tsv", [plugins])
+            return twin_drift.literal_pairs([Path(master)], Path(tmp) / "none.tsv",
+                                            list(align.src_files([plugins])))
 
     def test_literals_pair_by_position_and_a_say_path_is_not_text(self) -> None:
         en = 'MessageBox "Pick one" "Yes" "No"\r\nSay "Vo\\a.wav" "Hello"'

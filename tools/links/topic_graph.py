@@ -93,6 +93,7 @@ Exit code is 0; the counts are the report.
 import argparse
 import os
 import sys
+from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
@@ -202,7 +203,14 @@ class Side:
 
 def scan_english(en_paths: list[str], structural: bool = True) -> tuple[
         Side, list[align.Topic], dict[tuple[int, str], dict[str, str]]]:
-    """Link data plus the topic snapshot used by topic pairing.
+    """`scan_english_files` over the English master dumps at `en_paths`."""
+    return scan_english_files(align.json_files(en_paths), structural)
+
+
+def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True) -> tuple[
+        Side, list[align.Topic], dict[tuple[int, str], dict[str, str]]]:
+    """Link data plus the topic snapshot used by topic pairing, from the
+    English masters' records (one list per dump).
 
     Building both views in one pass avoids parsing the large English master
     dumps again inside `topic_collisions.english_ids`. `structural=False`
@@ -211,7 +219,7 @@ def scan_english(en_paths: list[str], structural: bool = True) -> tuple[
     side = Side()
     topics: list[align.Topic] = []
     in_topic: dict[tuple[int, str], dict[str, str]] = {}
-    for records in align.json_files(en_paths):
+    for records in en_files:
         current: str | None = None
         kind: str | None = None
         sig: align.Topic | None = None
@@ -259,18 +267,29 @@ def spanish_dialogue_files(src_dirs: list[str]) -> list[str]:
 
 def scan_spanish(src_dirs: list[str], structural: bool = True
                  ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
-    """(Spanish side, spoken lines, topics in align.scan's shape, deleted).
+    """`scan_spanish_files` over the split Dialogue files of `src_dirs` and
+    their layer's phrase forms."""
+    return scan_spanish_files(align.json_files(spanish_dialogue_files(src_dirs)),
+                              phrase_forms.forms_for_dirs(src_dirs), structural)
+
+
+def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
+                       structural: bool = True
+                       ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
+    """(Spanish side, spoken lines, topics in align.scan's shape, deleted),
+    from the records of `spanish_dialogue_files` (one list per file) and the
+    explicit-link forms (`phrase_forms.forms_for_dirs`).
 
     Only split Dialogue directories are read; other record groups cannot
     contribute topics, lines, responses or rename stubs. `structural=False`
     omits signatures that direct registry pairing does not consume.
     """
     side = Side()
-    side.forms = phrase_forms.forms_for_dirs(src_dirs)
+    side.forms = forms
     lines: list[Line] = []
     es_topics: list[align.Topic] = []
     dead: set[int] = set()
-    for records in align.json_files(spanish_dialogue_files(src_dirs)):
+    for records in es_files:
         current: str | None = None
         kind: str | None = None
         sig: align.Topic | None = None

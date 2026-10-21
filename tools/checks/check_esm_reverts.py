@@ -107,6 +107,10 @@ def show(value: Any) -> str:
 
 
 def same(a: Any, b: Any) -> bool:
+    # Every rule below only loosens ==, so equal values are the same without
+    # the walk; most compared records are untouched copies of the master.
+    if a == b:
+        return True
     if isinstance(a, bool) or isinstance(b, bool):
         return a == b
     if isinstance(a, (int, float)) and isinstance(b, (int, float)):
@@ -417,28 +421,64 @@ def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str
 class Order:
     """OpenMW's info order (components/esm3/infoorder.hpp#InfoOrder::insertInfo)."""
 
+    # A doubly linked list keyed by info id, as the engine keeps it (an id ->
+    # list iterator map), so an insert finds its id and its prev_id without
+    # scanning the topic.
+
     def __init__(self) -> None:
-        self.items: list[Record] = []
+        self.info: dict[str, Record] = {}
+        self.before: dict[str, str | None] = {}
+        self.after: dict[str, str | None] = {}
+        self.head: str | None = None
+        self.tail: str | None = None
         self.dead: set[str] = set()
+
+    def _unlink(self, iid: str) -> None:
+        p, n = self.before.pop(iid), self.after.pop(iid)
+        if p is None:
+            self.head = n
+        else:
+            self.after[p] = n
+        if n is None:
+            self.tail = p
+        else:
+            self.before[n] = p
+        del self.info[iid]
+
+    def _link(self, iid: str, info: Record, at: str | None) -> None:
+        """Place info after `at`, or first when `at` is None."""
+        n = self.head if at is None else self.after[at]
+        self.before[iid], self.after[iid] = at, n
+        if at is None:
+            self.head = iid
+        else:
+            self.after[at] = iid
+        if n is None:
+            self.tail = iid
+        else:
+            self.before[n] = iid
+        self.info[iid] = info
 
     def insert(self, info: Record) -> None:
         iid, prev = info["id"], info.get("prev_id") or ""
-        at = next((n for n, it in enumerate(self.items) if it["id"] == iid), -1)
-        if at >= 0 and (self.items[at].get("prev_id") or "") == prev:
-            self.items[at] = info
+        cur = self.info.get(iid)
+        if cur is not None and (cur.get("prev_id") or "") == prev:
+            self.info[iid] = info
         else:
-            if at >= 0:
-                self.items.pop(at)
-            if not prev:
-                pos = 0
-            else:
-                p = next((n for n, it in enumerate(self.items) if it["id"] == prev), -1)
-                pos = p + 1 if p >= 0 else len(self.items)
-            self.items.insert(pos, info)
+            if cur is not None:
+                self._unlink(iid)
+            # First without a prev_id, after a known prev_id, else last.
+            self._link(iid, info, None if not prev else prev if prev in self.info else self.tail)
         (self.dead.add if is_deleted(info) else self.dead.discard)(iid)
 
     def final(self) -> list[Record]:
-        return [i for i in self.items if i["id"] not in self.dead]
+        out: list[Record] = []
+        at = self.head
+        while at is not None:
+            if at not in self.dead:
+                out.append(self.info[at])
+            at = self.after[at]
+        return out
 
 
 def merged_topics(layers: Iterable[Layer]) -> tuple[dict[str, list[Record]], dict[str, Record]]:
@@ -706,14 +746,18 @@ def load_plugin(root: str) -> Layer:
     return Layer(os.path.basename(os.path.normpath(root)) + ".esp", masters, recs, paths)
 
 
-def refit_pairs(dumps: list[tuple[str, str]], plugins: list[Layer], roots: list[str],
+def refit_pairs(masters: list[Layer], plugins: list[Layer], roots: list[str],
                 registry: str) -> dict[int, tuple[str, str, str]]:
+    """The re-created Spanish infos paired by cell_parity.refit_keys, over the
+    records already loaded (the masters' headers left out change nothing:
+    refit_keys reads only dialogue)."""
     from tools.checks import cell_parity  # noqa: E402
     from tools.layout import tree  # noqa: E402
     from tools.links import topics  # noqa: E402
-    masters = {m + ".json": cell_parity.load_json(path) for m, path in dumps}
+    names = [layer.name.removesuffix(".esm") for layer in masters]
+    dumps = {m + ".json": layer.records for m, layer in zip(names, masters)}
     corpus: dict[str, list[Record]] = {}
-    file_master: dict[str, str] = {m + ".json": m for m, _path in dumps}
+    file_master: dict[str, str] = {m + ".json": m for m in names}
     for layer, root in zip(plugins, roots):
         by_path: dict[str, list[Record]] = collections.defaultdict(list)
         for path, rec in zip(layer.paths, layer.records):
@@ -722,7 +766,7 @@ def refit_pairs(dumps: list[tuple[str, str]], plugins: list[Layer], roots: list[
         for path, recs in by_path.items():
             corpus[path] = recs
             file_master[path] = tree().plugin_master(root)
-    return cell_parity.refit_keys(masters, corpus, topics.read_registry(registry), file_master)
+    return cell_parity.refit_keys(dumps, corpus, topics.read_registry(registry), file_master)
 
 
 def registry_map(path: str) -> dict[str, set[str]]:
@@ -760,7 +804,7 @@ def main(argv: list[str]) -> int:
     registry = str(layout.place(layer, "topics"))
     masters = load_masters(dumps)
     plugins = [load_plugin(r) for r in roots]
-    findings = check(masters, plugins, refit_pairs(dumps, plugins, roots, registry),
+    findings = check(masters, plugins, refit_pairs(masters, plugins, roots, registry),
                      registry_map(registry))
     kept = keeps.read(keep, KEEP_COLUMNS, wildcard=("field",))
     used: set[keeps.Key] = set()

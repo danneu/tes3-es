@@ -289,5 +289,25 @@ class DialogueTests(unittest.TestCase):
         self.assertEqual(run_dialogue(en, es, {'futuros incentivos': {'future rewards'}}), [])
 
 
+class OrderTests(unittest.TestCase):
+    def test_infos_take_the_engines_order(self) -> None:
+        def at(iid: str, prev: str = '', deleted: bool = False, tag: str = '') -> Record:
+            return {'id': iid, 'prev_id': prev, 'tag': tag,
+                    **({'deleted': True} if deleted else {})}
+        order = drift.Order()
+        order.insert(at('b'))                   # first
+        order.insert(at('a'))                   # no prev_id: goes first
+        order.insert(at('c', 'b'))              # after its prev
+        order.insert(at('d', 'gone'))           # unknown prev: last
+        self.assertEqual([i['id'] for i in order.final()], ['a', 'b', 'c', 'd'])
+        order.insert(at('c', 'b', tag='new'))   # same prev: replaced in place
+        order.insert(at('a', 'd'))              # new prev: moved after it
+        order.insert(at('b', deleted=True))     # deleted: kept for order, hidden
+        self.assertEqual([(i['id'], i['tag']) for i in order.final()],
+                         [('c', 'new'), ('d', ''), ('a', '')])
+        order.insert(at('e', 'b'))              # a deleted info still anchors
+        self.assertEqual([i['id'] for i in order.final()], ['e', 'c', 'd', 'a'])
+
+
 if __name__ == '__main__':
     unittest.main()

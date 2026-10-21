@@ -53,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A333 | Check-set speed, same output: `esm-reverts` skips the tolerant walk for equal values and keeps the dialogue order as a linked list (16.7/16.1 -> 10.1/10.6 CPU-s); it, `linkmap-learnable` (9.8/9.8 -> 5.1/5.9) and `twins` (9.1/9.3 -> 5.4/4.8) read each input once instead of two to five times. Reports byte-identical. | 0 | 0 | 0 | 0 | this commit |
 | A332 | Check-set speed: `cell-parity` scores only the renamed Spanish interiors that share a reference with an English interior (an inverted index in `tools/checks/cell_parity.py#pair_cells`), 28.3/30.2 -> 8.2/8.3 CPU-s, same pairs on the real tree. | 0 | 0 | 0 | 0 | this commit |
 | A331 | Hook fix: the pre-commit hook runs the unit tests without the GIT_* variables git sets for it (`tools/checks/runner.py#unit_tests`). `tests/test_run_loop.py` runs `git add` in a throwaway repository and, through the inherited GIT_INDEX_FILE, staged its fixture paths in this repository's index. | 0 | 0 | 0 | 0 | this commit |
 | A330 | Player-sex brief, lessons of the pilot (A329): the orchestrator seeds phrase-forms rows for both cases of every lost-link topic of a run, not only the forms the draft wrote; a writer checks that a form has no row before appending one, since a phrase twice breaks every dry-run; "la Nerevarine" waits for an owner ruling, so twins keep "el Nerevarine" until then. `player-sex-words.tsv` drafts "amigo del clan" as `@amiga del clan#`. | 0 | 0 | 0 | 0 | this commit |
