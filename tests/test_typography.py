@@ -96,6 +96,20 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('habla con serjo Avon Oran, y con kena Gafrisi.'), [])
         self.assertEqual(rules('saluda a sera Synnolian. Sera es otra palabra aquí: la Sera.'), [])
 
+    def test_numbers(self) -> None:
+        # DECISIONS 217: four digits bare, five or more grouped by a plain space.
+        self.assertEqual(rules('Pagó 1.000 septims, luego 2,500 y al final 30000 de oro.'),
+                         ['numbers'] * 3)
+        self.assertEqual(rules('Cuesta 1 000 de oro.'), ['numbers'])
+        self.assertEqual(rules('Cuesta 1000 de oro, 30 000 de oro o 1 000 000; el año 2920, '
+                               'la era 3E 427, 3.5 kilos.'), [])
+        self.assertEqual(rules('<FONT COLOR="000000" SIZE="3">Texto'), [])
+
+    def test_gold(self) -> None:
+        # DECISIONS 60, 151: a digit sum of gold is "N de oro".
+        self.assertEqual(rules('Te doy 500 monedas de oro y 20 piezas de oro.'), ['gold'] * 2)
+        self.assertEqual(rules('Te doy 500 de oro; cincuenta monedas de oro.'), [])
+
     def test_honorifics_at_a_start_or_signature_keep_the_capital(self) -> None:
         self.assertEqual(rules('Serjo Athyn Sarethi me pidió algo. Sera Synnolian también.'), [])
         self.assertEqual(rules('—Kena Warfel Tomasin —respondió Yakin.'), [])

@@ -32,6 +32,13 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              before a name (DECISIONS 299, 378, 379: titles of address are
              lower case; a bare "Sera" may be another word). A line start, so a
              signature, keeps the capital.
+  numbers    a numeral outside the tags written "1.000" or "1,000", five or
+             more digits with no grouping, or four digits split by a space
+             (DECISIONS 217: up to four digits bare, five or more in groups
+             of three with a plain space).
+  gold       a digit sum of "monedas de oro" or "piezas de oro": a sum of
+             gold is "N de oro" (DECISIONS 60, 151); a sum written in words
+             is narrative and passes.
 
 The English pairing comes from the layer's aligned table (`just align`) and,
 for script literals, from the English masters' scripts by literal index.
@@ -59,7 +66,7 @@ from tools.tree import keeps
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
-                          'magicka', 'honorific')
+                          'magicka', 'honorific', 'numbers', 'gold')
 
 
 @dataclass(frozen=True)
@@ -172,6 +179,18 @@ MAGICKA = re.compile(r'\bMagicka\b')
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
+# A numeral standing alone (no letter, digit, point or comma touching it):
+# thousands marked by a point or comma, five or more ungrouped digits, or
+# four digits split by a space ("1 000", but not the grouped "1 000 000").
+NUMBERS = re.compile(r'(?<![\w.,])(?:\d{1,3}(?:[.,]\d{3})+|\d{5,}|\d \d{3}(?! \d))(?![\w]|[.,]\d)')
+GOLD = re.compile(r'(?<![\w.,])\d[\d ]*\s(?:monedas|piezas) de oro\b', re.IGNORECASE)
+
+
+def untagged(text: str) -> str:
+    """The text with every tag blanked, offsets kept (colour codes are no numbers)."""
+    return TAG.sub(lambda m: ' ' * len(m.group(0)), text)
+
+
 def sentence_start(text: str, at: int) -> bool:
     return STARTS.search(text[:at]) is not None
 
@@ -201,6 +220,11 @@ def problems_of(text: Text) -> list[Problem]:
         add('magicka', at)
     for at in mid_sentence(HONORIFIC, text.es):
         add('honorific', at)
+    bare = untagged(text.es)
+    for m in NUMBERS.finditer(bare):
+        add('numbers', m.start())
+    for m in GOLD.finditer(bare):
+        add('gold', m.start())
     return found
 
 
