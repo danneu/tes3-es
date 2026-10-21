@@ -3,11 +3,13 @@
 Usage: python3 -m tools.checks.runner [--layer ID] [--out DIR | --status DIR |
        --ratchet [RECEIPT]] [--staged]
 
-`just check [layer]` runs it; `--staged` is the pre-commit hook's mode, which
-selects the checks the staged paths can affect and runs the unit tests when
-code or tests are staged (plan/261020-0900/I4). Every path comes from
-tools/layout.py: the commands, the receipt basis, the receipts under the
-layer's tmp folder, the ratchet file and the classification of a staged path.
+`just check [layer]` runs it: the unit tests, then every check, into a
+receipt that records the tree it verified and the outside inputs it read.
+`--staged` is the pre-commit hook's mode and runs nothing: it passes only
+when the working tree equals the index and a saved passing receipt verified
+exactly the index's tree under the same outside inputs (`commit_gate`).
+Every layer path comes from tools/layout.py: the commands, the receipt
+basis, the receipts under the layer's tmp folder and the ratchet file.
 
 Some of the counts a run records cannot be zero yet: the `variety` rows
 that no longer excuse a hit, the `topics` heuristic warnings, the live
@@ -20,7 +22,6 @@ improvement is a visible diff. `--ratchet` writes the last run's values back
 into the file, keeping the notes.
 """
 import argparse
-import copy
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import fcntl
@@ -29,16 +30,17 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
-from collections.abc import Callable
+import tempfile
+from collections.abc import Iterable, Iterator
 from typing import Any, TypeAlias
 
-from tools.layout import UNCHECKED as UNCHECKED_PARTS, Tree, tree
+from tools.layout import LAYERS_DIR, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOLING 181
 
 JsonObject: TypeAlias = dict[str, Any]
-BlobReader: TypeAlias = Callable[[str, str], bytes | None]
 
 
 def commands_for(layer: str) -> dict[str, list[str]]:
@@ -110,172 +112,180 @@ def commands_for(layer: str) -> dict[str, list[str]]:
     }
 
 
-STRUCTURAL_CHECKS: tuple[str, ...] = ('topics', 'dupes', 'esm-reverts', 'cell-stubs',
-                                       'linkmap', 'linkmap-learnable', 'digest')
-LINKMAP_CHECKS: tuple[str, ...] = ('linkmap', 'linkmap-learnable')
-# The checks a commit that stages only docs runs: a log runs both, any
-# other live doc only the doc-path gate.
-LOG_CHECKS: tuple[str, ...] = ('digest', 'doc-paths')
-DOC_CHECKS: tuple[str, ...] = ('doc-paths',)
 # The doc names (tools/layout.py) the digest gate reads.
 DIGEST_DOCS: tuple[str, ...] = ('decisions', 'tooling', 'digest')
-# Code: any change can change what every check reports, and runs the tests.
-CODE_PREFIXES: tuple[str, ...] = ('tools/', 'scripts/', 'tests/')
-# Inside a plugin directory, the record files tes3conv's split writes.
-DIALOGUE_PATH = re.compile(r'^\d+_Dialogue/.*\.json$')
-SCRIPT_PATH = re.compile(r'^\d+_Script\.json$')
-TYPE_PATH = re.compile(r'^\d+_[^/]+\.json$')
-CELL_PATH = re.compile(r'^\d+_Cell/.*\.json$')
-HEADER_PATH = re.compile(r'^00_Header\.json$')
+# Where a check can read a repository file: an untracked file here is part of
+# what a run verifies, so it enters the verified tree and the commit gate
+# refuses it. A static superset of `basis` (tests/test_checks.py pins that).
+INPUT_DIRS: tuple[str, ...] = (f'{LAYERS_DIR}/', 'tools/', 'scripts/', 'tests/', 'docs/', 'nix/',
+                               '.githooks/')
+INPUT_FILES: tuple[str, ...] = ('justfile', 'flake.nix', 'flake.lock')
+# The executables the checks run, by the name the commands use.
+TOOLS: tuple[str, ...] = ('python3', 'just', 'nix', 'tes3conv', 'hunspell')
 
 
-def git_blob(root: Path, side: str, path: str) -> bytes | None:
-    """Read one path from HEAD or the index; a missing blob returns None."""
-    revision = f':{path}' if side == 'index' else f'HEAD:{path}'
-    result = subprocess.run(['git', 'show', revision], cwd=root,
-                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    return result.stdout if result.returncode == 0 else None
+def is_input(path: str) -> bool:
+    """Whether a repository-relative path is one a check may read."""
+    return (path.startswith(INPUT_DIRS) or path in INPUT_FILES
+            or ('/' not in path and path.endswith('.md')))
 
 
-def staged_paths(root: Path) -> list[str]:
-    """The paths in the index relative to HEAD (every path on a first commit)."""
-    head = subprocess.run(['git', 'rev-parse', '--verify', '-q', 'HEAD'], cwd=root,
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    against = [] if head.returncode == 0 else [subprocess.run(
-        ['git', 'hash-object', '-t', 'tree', '/dev/null'], cwd=root,
-        stdout=subprocess.PIPE, text=True, check=True).stdout.strip()]
-    result = subprocess.run(['git', 'diff', '--cached', '--name-only', '-z', *against],
-                            cwd=root, stdout=subprocess.PIPE, check=True)
-    return [p.decode('utf-8') for p in result.stdout.split(b'\0') if p]
+def without_git_env() -> dict[str, str]:
+    """The environment minus the GIT_* variables git sets for a hook: a
+    child that runs git elsewhere (a test's throwaway repository, the
+    OpenMW reference checkout) must not reach this repository's index or
+    config through them."""
+    return {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
 
 
-def json_value(blob: bytes | None) -> Any | None:
-    """Decode a JSON blob, returning None when it is absent or malformed."""
-    if blob is None:
-        return None
+def git(root: Path, *args: str, env: dict[str, str] | None = None,
+        stdin: bytes | None = None) -> bytes:
+    return subprocess.run(['git', *args], cwd=root, env=env, input=stdin,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
+
+
+def nul_paths(out: bytes) -> list[str]:
+    return [p.decode('utf-8') for p in out.split(b'\0') if p]
+
+
+def unstaged(root: Path) -> list[str]:
+    """Tracked paths whose working-tree content differs from the index."""
+    return nul_paths(git(root, 'diff', '--name-only', '-z'))
+
+
+def untracked_inputs(root: Path) -> list[str]:
+    """Untracked, unignored files a check may read."""
+    return [p for p in nul_paths(git(root, 'ls-files', '--others', '--exclude-standard', '-z'))
+            if is_input(p)]
+
+
+def index_tree(root: Path) -> str:
+    """The tree a commit now would record (git honours GIT_INDEX_FILE)."""
+    return git(root, 'write-tree').decode().strip()
+
+
+def worktree_tree(root: Path) -> str | None:
+    """The tree of the working tree as the checks read it: the index with
+    every tracked change and every untracked input added, built in a copy
+    of the index. Staging all of that makes the index this tree. None
+    outside a git checkout."""
     try:
-        return json.loads(blob)
-    except (UnicodeDecodeError, json.JSONDecodeError):
+        index = os.environ.get('GIT_INDEX_FILE') or git(
+            root, 'rev-parse', '--git-path', 'index').decode().strip()
+        with tempfile.TemporaryDirectory() as scratch:
+            copy = Path(scratch) / 'index'
+            if (root / index).is_file():
+                shutil.copyfile(root / index, copy)
+            env = dict(os.environ, GIT_INDEX_FILE=str(copy), GIT_LITERAL_PATHSPECS='1')
+            git(root, 'add', '-u', env=env)
+            extra = untracked_inputs(root)
+            if extra:
+                git(root, 'add', '--pathspec-from-file=-', '--pathspec-file-nul', env=env,
+                    stdin=b'\0'.join(p.encode('utf-8') for p in extra))
+            return git(root, 'write-tree', env=env).decode().strip()
+    except (OSError, subprocess.CalledProcessError):
         return None
 
 
-def dialogue_shape(blob: bytes | None, check: str) -> Any | None:
-    """Dialogue JSON with only changes irrelevant to `check` erased."""
-    value = json_value(blob)
-    if not isinstance(value, list):
-        return None
-    shaped = copy.deepcopy(value)
-    for record in shaped:
-        if not isinstance(record, dict) or record.get('type') != 'DialogueInfo':
-            continue
-        if 'text' not in record:
-            continue
-        if check == 'topics':
-            record['text'] = ('prose',)
-        elif check == 'dupes':
-            text_value = str(record.get('text') or '').strip()
-            sound_value = str(record.get('sound_path') or '').strip()
-            record['text'] = ('speaks', bool(text_value or sound_value))
-    return shaped
+def file_sha(path: Path) -> str:
+    with path.open('rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
-def kind(layout: Tree, path: str) -> str:
-    """What a staged path is to the checks: 'code', 'data' (a part a check
-    reads, or a layer declaration), 'log' (a doc the digest gate reads),
-    'doc' (any other Markdown file, which the doc-path gate reads) or
-    'none'."""
-    if path == 'justfile' or path.startswith(CODE_PREFIXES):
-        return 'code'
-    if any(path == layout.doc(name).relative_to(layout.root).as_posix()
-           for name in DIGEST_DOCS):
-        return 'log'
-    owner = layout.owner(path)
-    if owner is not None and owner[1] not in UNCHECKED_PARTS:
-        return 'data'
-    if path.endswith('.md'):
-        return 'doc'
-    return 'none'
+def fingerprint(layout: Tree) -> JsonObject:
+    """What a run reads from outside the repository: the English masters
+    under MW_DATA, the executables the commands resolve, the Python and
+    just versions and the pinned OpenMW reference checkout. A receipt
+    vouches for a commit only while this is unchanged."""
+    def output(command: list[str], cwd: Path) -> str | None:
+        try:
+            return subprocess.run(command, cwd=cwd, env=without_git_env(), text=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            return None
+    data = os.environ.get('MW_DATA', '')
+    masters: dict[str, str | None] = {}
+    if data:
+        for master in layout.masters_everywhere():
+            path = Path(data) / f'{master}.esm'
+            masters[master] = file_sha(path) if path.is_file() else None
+    found = {name: shutil.which(name) for name in TOOLS}
+    openmw = layout.root / 'references' / 'openmw'
+    return {'mw_data': os.path.realpath(data) if data else None, 'masters': masters,
+            'tools': {name: os.path.realpath(path) if path else None
+                      for name, path in found.items()},
+            'python': output(['python3', '--version'], layout.root),
+            'just': output(['just', '--version'], layout.root),
+            'openmw': output(['git', 'rev-parse', 'HEAD'], openmw) if openmw.is_dir() else None}
 
 
-def plugin_file(owner: tuple[str, str, str] | None) -> str:
-    """The path inside its plugin directory of a plugin file, else ""."""
-    if owner is None or owner[1] != 'plugins' or '/' not in owner[2]:
-        return ''
-    return owner[2].split('/', 1)[1]
+def gate(receipts: Iterable[tuple[Path, JsonObject]], tree_now: str, outside: JsonObject,
+         changed: list[str], untracked: list[str]) -> tuple[Path | None, list[str]]:
+    """The commit gate's decision: (the receipt directory that vouches for
+    the commit, or None with the reasons it is refused).
 
-
-def affects_structure(check: str, paths: list[str], read_blob: BlobReader,
-                      layout: Tree) -> bool:
-    """Whether staged paths can change the invariant guarded by `check`."""
-    for path in paths:
-        what = kind(layout, path)
-        if what == 'code':
-            return True
-        if what == 'log':
-            if check == 'digest':
-                return True
-            continue
-        owner = layout.owner(path)
-        if owner is None:
-            continue
-        part, inside = owner[1], plugin_file(owner)
-        # A layer declaration chooses the masters and plugins every check reads.
-        if part == 'declaration':
-            return True
-        if part == 'topics' or (check == 'topics' and part == 'ratchet'):
-            return True
-        if check == 'dupes' and part == 'dupes-keep':
-            return True
-        # Any dialogue text can gain or lose a link, and a script's AddTopic
-        # teaches a topic, so the manifest checks run on every such change.
-        # The phrase forms say which topic an explicit link opens.
-        if check in LINKMAP_CHECKS and (part in ('links', 'phrase-forms')
-                                        or DIALOGUE_PATH.match(inside)
-                                        or SCRIPT_PATH.match(inside)):
-            return True
-        # Every non-text value is compared with the masters (TOOLING 212 as
-        # amended): records, cells, the keep file, and dialogue whose shape
-        # outside the text changed.
-        if check == 'esm-reverts' and (part == 'esm-drift-keep' or CELL_PATH.match(inside)
-                                       or (TYPE_PATH.match(inside)
-                                           and not DIALOGUE_PATH.match(inside))):
-            return True
-        if check == 'cell-stubs' and (CELL_PATH.match(inside) or HEADER_PATH.match(inside)):
-            return True
-        if check in ('topics', 'dupes', 'esm-reverts') and DIALOGUE_PATH.match(inside):
-            shape = 'topics' if check == 'esm-reverts' else check
-            before = dialogue_shape(read_blob('head', path), shape)
-            after = dialogue_shape(read_blob('index', path), shape)
-            if before is None or after is None or before != after:
-                return True
-    return False
-
-
-def select(layout: Tree, layer: str, paths: list[str], read_blob: BlobReader
-           ) -> tuple[dict[str, list[str]], JsonObject, bool]:
-    """(commands, selection, run the unit tests) for staged paths.
-
-    The one place that decides what a commit runs (plan/261020-0900/I4):
-    code or data runs every check (structural checks only when the paths
-    can affect them) and code or tests run the unit tests; a commit that
-    stages only docs runs the doc-path gate, and the digest gate too when
-    a log is among them; anything else runs nothing.
+    A commit passes only when every condition holds: the working tree
+    equals the index (`changed`, tracked paths that differ) with no
+    untracked check input (`untracked`), and a passing full run, unit
+    tests included, verified exactly `tree_now` under the outside inputs
+    `outside`. `receipts` come newest first; the first that matches wins.
     """
-    kinds = {kind(layout, path) for path in paths}
-    every = commands_for(layer)
-    if kinds & {'code', 'data'}:
-        skipped = [name for name in STRUCTURAL_CHECKS
-                   if not affects_structure(name, paths, read_blob, layout)]
-    elif 'log' in kinds:
-        skipped = [name for name in every if name not in LOG_CHECKS]
-    elif 'doc' in kinds:
-        skipped = [name for name in every if name not in DOC_CHECKS]
+    reasons: list[str] = []
+    if changed:
+        reasons.append('the working tree differs from the index in ' + ', '.join(changed))
+    if untracked:
+        reasons.append('untracked files sit under the check inputs: ' + ', '.join(untracked))
+    newest: JsonObject | None = None
+    for directory, receipt in receipts:
+        if not (receipt.get('selection', {}).get('mode') == 'full'
+                and receipt.get('status') == 'passed' and receipt.get('passed') is True
+                and receipt.get('unit_tests', {}).get('passed') is True):
+            continue
+        newest = newest or receipt
+        if receipt.get('tree') == tree_now and receipt.get('fingerprint') == outside:
+            return (None if reasons else directory), reasons
+    if newest is None:
+        reasons.append('no passing full `just check` receipt')
     else:
-        skipped = list(every)
-    commands = {name: command for name, command in every.items() if name not in skipped}
-    selection: JsonObject = {'mode': 'staged', 'paths': paths,
-                             'checks': list(commands), 'skipped': skipped}
-    return commands, selection, 'code' in kinds
+        if newest.get('tree') != tree_now:
+            reasons.append('the newest passing receipt verified another tree '
+                           f"({newest.get('tree')}, the index is {tree_now})")
+        before = newest.get('fingerprint') or {}
+        moved = sorted(k for k in before.keys() | outside.keys() if before.get(k) != outside.get(k))
+        if moved:
+            reasons.append('outside inputs changed since the newest passing receipt: '
+                           + ', '.join(moved))
+    return None, reasons
+
+
+def full_receipts(layout: Tree, layer: str) -> Iterator[tuple[Path, JsonObject]]:
+    """The layer's saved receipts, newest first (directory names are UTC
+    timestamps); an unreadable one is skipped."""
+    base = receipts(layout, layer)
+    for directory in sorted((p for p in base.glob('*') if p.is_dir()), reverse=True):
+        try:
+            yield directory, json.loads((directory / 'receipt.json').read_text())
+        except (OSError, ValueError):
+            continue
+
+
+def commit_gate(layout: Tree, layer: str) -> list[str]:
+    """Why the staged commit is refused; empty when a saved receipt vouches
+    for it: the pre-commit hook's whole job."""
+    root = layout.root
+    tree_now = index_tree(root)
+    outside = fingerprint(layout)
+    directory, reasons = gate(full_receipts(layout, layer), tree_now, outside,
+                              unstaged(root), untracked_inputs(root))
+    if directory is None:
+        return reasons
+    status = inspect(layout, directory)
+    if not status['passed']:
+        return [f'the matching receipt {directory} no longer stands: '
+                f"stale inputs {status['stale_inputs']}, changed logs {status['changed_logs']}"]
+    print(f"Checks: {directory / 'receipt.json'} verified tree {tree_now}")
+    return []
 
 
 def sha(path: Path) -> str:
@@ -284,11 +294,13 @@ def sha(path: Path) -> str:
 
 def basis(layout: Tree, layer: str) -> dict[str, str]:
     """Every file a run of the layer's checks depends on, hashed: the layer's
-    inputs as the layout lists them, the code, and the docs the digest gate
-    reads. A receipt whose basis changed is stale."""
+    inputs as the layout lists them, the code and the unit tests a full run
+    runs, and the docs the digest gate reads. A receipt whose basis changed
+    is stale."""
     root = layout.root
     paths: set[Path] = set(layout.inputs(layer))
-    for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('scripts', '*.sh')]:
+    for directory, pattern in [('tools', '*.py'), ('tools', '*.sh'), ('scripts', '*.sh'),
+                               ('tests', '*.py')]:
         paths.update((root / directory).rglob(pattern))
     paths.update(root.glob('flake.*'))
     paths.add(root / 'justfile')
@@ -601,21 +613,53 @@ def newest(layout: Tree, layer: str) -> Path:
     return max(directories, key=lambda p: (p / 'receipt.json').stat().st_mtime)
 
 
+UNIT_TESTS: list[str] = [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests']
+
+
+def run_unit_tests(root: Path, out: Path, command: list[str]) -> JsonObject:
+    """The unit tests, logged beside the checks, without git's hook
+    variables (`without_git_env`)."""
+    print('Checking the unit tests...', flush=True)
+    stdout_path, stderr_path = out / 'unit-tests.stdout.log', out / 'unit-tests.stderr.log'
+    row: JsonObject = {'command': command, 'exit_code': None, 'passed': False}
+    try:
+        with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
+            row['exit_code'] = subprocess.run(command, cwd=root, env=without_git_env(),
+                                              stdout=stdout, stderr=stderr).returncode
+        row['passed'] = row['exit_code'] == 0
+    except OSError as error:
+        row['error'] = str(error)
+    row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
+    print(f"unit tests: {'passed' if row['passed'] else 'failed'}", flush=True)
+    return row
+
+
 def execute(layout: Tree, layer: str, out: Path,
             commands: dict[str, list[str]] | None = None,
-            selection: JsonObject | None = None) -> JsonObject:
-    """New directory only. Failures retain logs; an interrupted receipt never passes."""
+            tests: list[str] | None = None) -> JsonObject:
+    """New directory only. Failures retain logs; an interrupted receipt never passes.
+
+    `tests` is the unit-test command a full run (`main`) passes; the receipt
+    then vouches for the tests too. The receipt records the tree it verified
+    (`worktree_tree`, only when the working tree did not move during the
+    run) and the outside inputs (`fingerprint`), which the commit gate
+    compares."""
     root = layout.root
     active = commands if commands is not None else commands_for(layer)
-    selected = selection or {'mode': 'full', 'checks': list(active), 'skipped': []}
     out.mkdir(parents=True, exist_ok=False)
     receipt: JsonObject = {'version': 1, 'root': str(root), 'layer': layer,
                'status': 'running',
                'started': datetime.now(timezone.utc).isoformat(),
-               'basis': basis(layout, layer), 'selection': selected,
-               'checks': [], 'passed': False}
+               'basis': basis(layout, layer),
+               'selection': {'mode': 'full', 'checks': list(active), 'skipped': []},
+               'tree': None, 'fingerprint': None, 'checks': [], 'passed': False}
     save(out / 'receipt.json', receipt)
     try:
+        tree_before = worktree_tree(root)
+        receipt['fingerprint'] = fingerprint(layout)
+        if tests is not None:
+            receipt['unit_tests'] = run_unit_tests(root, out, tests)
+            save(out / 'receipt.json', receipt)
         for name, command in active.items():
             row: JsonObject = {'name': name, 'command': command, 'status': 'running',
                    'exit_code': None, 'passed': False}
@@ -641,8 +685,7 @@ def execute(layout: Tree, layer: str, out: Path,
             save(out / 'receipt.json', receipt)
             print(f"{name}: {row['status']} {row.get('metrics', row.get('error', ''))}", flush=True)
         try:
-            only = set(active) if selected['mode'] == 'staged' else None
-            receipt['ratchet'] = ratchet(layout.place(layer, 'ratchet'), receipt, only=only)
+            receipt['ratchet'] = ratchet(layout.place(layer, 'ratchet'), receipt)
         except (OSError, ValueError) as error:
             receipt['ratchet'] = {'rows': [], 'problems': [f'ratchet: {error}'],
                                   'passed': False}
@@ -652,8 +695,11 @@ def execute(layout: Tree, layer: str, out: Path,
         receipt['changed_inputs'] = sorted(p for p in receipt['basis'].keys() | after.keys()
                                           if receipt['basis'].get(p) != after.get(p))
         receipt['passed'] = (all(r['passed'] for r in receipt['checks'])
+                             and receipt.get('unit_tests', {'passed': True})['passed']
                              and receipt['ratchet']['passed']
                              and not receipt['changed_inputs'])
+        if tree_before is not None and worktree_tree(root) == tree_before:
+            receipt['tree'] = tree_before
         receipt['status'] = 'passed' if receipt['passed'] else 'failed'
     except BaseException:
         receipt['status'] = 'interrupted'
@@ -700,18 +746,6 @@ def inspect(layout: Tree, out: Path,
             'changed_logs': damaged, 'checks': checks}
 
 
-def unit_tests(root: Path) -> int:
-    """The unit tests, as the hook runs them before the checks.
-
-    Without the GIT_* variables git sets for a hook: a test that runs git in
-    a throwaway repository would otherwise write to this repository's index
-    through GIT_INDEX_FILE."""
-    print('Checks: python3 -m unittest discover -s tests', flush=True)
-    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
-    return subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests'],
-                          cwd=root, env=env).returncode
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -723,8 +757,8 @@ def main(argv: list[str] | None = None) -> int:
                          help="write the values of a receipt (default: the layer's "
                          "last run) into the layer's ratchet file")
     parser.add_argument('--staged', action='store_true',
-                        help='run only what the staged paths can affect, and the '
-                        'unit tests when code or tests are staged')
+                        help='run no check: pass only when a saved full receipt '
+                        'verified exactly the staged tree (the pre-commit hook)')
     args = parser.parse_args(argv)
     try:
         layout = tree()
@@ -745,23 +779,19 @@ def main(argv: list[str] | None = None) -> int:
             for line in changed:
                 print(f'  {line}')
             result = {'passed': True}
+        elif args.staged:
+            if args.out:
+                raise ValueError('--staged cannot be combined with --out')
+            refused = commit_gate(layout, layer)
+            for reason in refused:
+                print(f'checks: {reason}', file=sys.stderr)
+            if refused:
+                print(f'checks: commit refused; stage everything to commit, run '
+                      f'`just check {layer}`, then commit', file=sys.stderr)
+            result = {'passed': not refused}
         else:
             directory = args.out or receipts(layout, layer) / datetime.now(
                 timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
-            commands: dict[str, list[str]] = commands_for(layer)
-            selection: JsonObject | None = None
-            if args.staged:
-                reader: BlobReader = lambda side, path: git_blob(layout.root, side, path)
-                commands, selection, tests = select(
-                    layout, layer, staged_paths(layout.root), reader)
-                if tests and unit_tests(layout.root) != 0:
-                    print('checks: the unit tests failed', file=sys.stderr)
-                    return 1
-                if not commands:
-                    print('Checks: nothing the checks read is staged; skipping the check set')
-                    return 0
-                if selection['skipped']:
-                    print('Checks: staged content skips ' + ', '.join(selection['skipped']))
             lock_path = layout.tmp(layer) / 'checks.lock'
             lock_path.parent.mkdir(parents=True, exist_ok=True)
             with lock_path.open('a') as lock:
@@ -769,7 +799,8 @@ def main(argv: list[str] | None = None) -> int:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise ValueError('another checks runner is active')
-                result = execute(layout, layer, directory.resolve(), commands, selection)
+                result = execute(layout, layer, directory.resolve(), commands_for(layer),
+                                 UNIT_TESTS)
             print(f"Checks {result['status']}; receipt: {directory / 'receipt.json'}")
             if result.get('changed_inputs'):
                 print('Inputs changed during checks: ' + ', '.join(result['changed_inputs']))

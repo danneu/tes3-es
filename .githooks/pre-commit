@@ -1,17 +1,15 @@
 #!/bin/sh
-# Run what the staged change can affect before a commit.
+# Refuse a commit that no passing `just check` receipt verified.
 #
 # Install: git config core.hooksPath .githooks   (or `just hooks`)
 #
-# The check runner decides everything (plan/261020-0900/I4): it classifies
-# each staged path through tools/layout.py, runs the unit tests when code or
-# tests are staged, the checks the paths can affect, only the doc checks for
-# a commit of logs alone, and nothing for a commit no check reads. The hook
-# keeps no path list of its own, so the two cannot disagree.
-#
-# The runner reads the staged tree against HEAD, so `git commit --amend` of
-# a docs-only change is a docs-only commit here too. If `nix` is missing, the
-# spell check fails, and that failure is the hook's failure.
+# The hook runs no check. The check runner's staged mode
+# (tools/checks/runner.py#commit_gate) passes only when the working tree
+# equals the index, no untracked file sits under the check inputs, and the
+# newest matching full receipt verified exactly the index's tree under the
+# same outside inputs (the MW_DATA masters, the tools, the OpenMW
+# reference). Otherwise it names what differs: stage everything to commit,
+# run `just check`, then commit.
 # `SKIP_CHECKS=1 git commit` bypasses the hook with a warning.
 set -eu
 
