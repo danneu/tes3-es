@@ -3015,3 +3015,56 @@ Greeting 607, Voice 562, Persuasion 5), 366 of them with a possible lost
 link. It has no `--skip`; a screened-out line is removed from the tmp
 files by hand, and an unwanted pair is removed by hand (the brief's step
 9).
+
+## 394. The player-sex tools learn from the pilot run (2026-10-21, extends 389 and 392)
+
+Context: the first workflow run of the split, ps-p1 (STATUS A338, A339),
+undid 7 of its 196 pairs by a hand script. Four were scan hits whose only
+gendered word was a faction rank name, kept under DECISIONS 390(6)
+("cuando seas consejero"). One was a line vanilla already gives to one
+player sex through a `SameSex` filter and a fixed speaker. Two were nouns
+of one gender after an article ("Eres un peligro", "Eres el único
+caso"). The orchestrator also passed ids to `sync` on the command line,
+and an id naming no row was ignored without a word.
+
+Decision: (1) `tools/checks/player_sex_scan.py#predicate` drops a
+copula or first-person hit with no article whose word starts a whole rank
+name, read from the Faction records of the layer's ancestry
+(`tools/checks/player_sex_scan.py#read_ranks`). A vocative and a predicate with an article still hit:
+"eres el archimago" needs the rewording of DECISIONS 393(4). (2) After an
+article, a noun of `tools/checks/player_sex_scan.py#FIXED_NOUNS`, or a
+word right before one, does not hit. The list takes STOP's nouns, the
+article-led nouns the 2026-10-21 scan showed, and a few more chosen on
+grammar alone (ejemplo, estorbo, fracaso, milagro, regalo, tesoro,
+insulto, desastre). (3) `tools/checks/player_sex_scan.py#fixed_player_sex`
+reads a `SameSex` filter with the
+speaker's sex (the speaker_sex condition, or the speaker NPC's FEMALE
+flag). A line it gives to a male player is left out; one it gives to a
+female player is left out and listed, to be fixed in place. (4)
+`tools/checks/player_sex.py#unsplit` is the inverse of
+`tools/checks/player_sex.py#split`: it
+deletes the twin, drops the male line's last slot through
+`tools/tree/align.py#unsplit`, mends the chain and deletes the row. It
+takes a male id or its twin's, refuses the whole list on any bad id, and
+prints the explicit link forms the deleted twin carried. (5) `sync` and
+`unsplit` take `--ids-file`; `sync` refuses an id no row names. (6)
+`tools/runs/run_loop.py#finish` counts the chunks and the "unsplit:"
+notes in its draft row and writes those ids to
+`tmp/runs/<name>.unsplit.txt`. (7) `tools/edit/batch.py#twins_of` shows a
+twin by its stored id, so a female twin reads "<M>F", not "<M>f".
+
+Rejected: (1) Dropping every hit whose word is a rank name: "Sí, señor",
+"¡Viajero!" and ", hermano." are ranks too, and they address the player.
+(2) A feminine-form test through the spelling dictionary: it needs
+hunspell inside the scan, and "casa", "libra" and "ría" are words. (3)
+Keeping a rank-only line when another word of `player-sex-words.tsv` sits
+in it: of the 16 rank-only lines, it kept one true line and one generic
+"ningún forastero". (4) Skipping the female-only `SameSex` lines without
+a list: their masculine words are real errors.
+
+Consequences: the full scan lists 1792 lines, down from 1842 on the same
+tree. The rank rule also drops lines that gender the player through a word
+the heuristic misses ("Eres consejero como yo y amigo de Athyn Sarethi",
+302023902120415873), so the screening keeps the recall gap of T58. Every
+current pair round-trips: `unsplit` of all 199 gives each file its
+records from before its split.
