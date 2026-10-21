@@ -83,7 +83,7 @@ only". `just digest` fails when an entry has no cite here.
 - Numbers: up to four digits take no separator ("1000 septims"); five or more are grouped in threes with a plain space ("30 000 de oro"), never U+00A0, point or comma. Years, era dates, ids, colour codes and script code are never changed. (D76, D77, D217)
 - Player gender: a word that addresses or describes the player is masculine by default in every record type. When a line is rewritten anyway, prefer wording that leaves the player unmarked if it reads as naturally and keeps every topic id; no pass seeks such lines out. Earlier neutral wordings stand (the opening crew, the ini strings, books addressed to the player). (D74, D75, D77, D135, D139, D143, D243, D262, D265)
 - A gender the English does not mark is not added ("el alma sabia"); an English capital on a common noun is not copied ("las artes de la necromancia", "nuestro arte"). (D295, D306)
-- "muthsera", "serjo", "kena" and "sera" are lower case as vocatives and before a name mid-sentence ("serjo Salyn Sarethi"); a signature line or a sentence start keeps the capital; the `typography` gate enforces it. (D299, D303, D378)
+- "muthsera", "serjo", "kena", "sera" and "sedura" are lower case as vocatives and before a name mid-sentence ("serjo Salyn Sarethi"); a signature line or a sentence start keeps the capital; the `typography` gate enforces it. (D299, D303, D378, D379)
 
 ## Names
 

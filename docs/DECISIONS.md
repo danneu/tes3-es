@@ -6206,3 +6206,17 @@ into two cases by position and copies the English title case.
 
 Consequences: the lines are changed (STATUS, the honorifics run); a
 capital change does not touch the recorded voice.
+
+## 379. "sedura" follows 378 (2026-10-20, extends 378)
+
+Context: DECISIONS 378 lowered "serjo", "kena", "muthsera" and "sera"
+before a name. Applying it left "sedura", the Telvanni honorific, with the
+split 378 removed: lower case alone ("—No, sedura") but a capital before
+a name ("Sedura Iachilla Xyr", "Sedura kena Telvanni Hordalf Xyr").
+
+Decision (owner 2026-10-20): "sedura" is lower case before a name too; a
+sentence start and a signature line keep the capital. The `typography`
+gate's honorific rule covers it.
+
+Rejected: keeping the capital before a name. One word would again take
+two cases by position.
