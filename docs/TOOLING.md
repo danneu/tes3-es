@@ -3463,3 +3463,29 @@ writer a label links, which it does not.
 
 Consequences: a writer feminizes a Choice label without `unprotect`, and
 the verifier sees the English labels and the male labels to compare.
+
+## 405. The checks run without the cyclic collector (2026-10-21)
+
+Context: after `align`, the check set (TOOLING 400) is bound by the total
+CPU of a dozen checks sharing the cores. Each loads the English dumps and
+most plugin files into one large heap and exits, and Python's cyclic
+collector walks that heap again every few thousand new containers.
+
+Decision: the runner gives every check job `TES3ES_NO_GC=1`
+(`tools/checks/runner.py#NO_GC`), and `tools/__init__.py` turns the
+collector off when it is set. Every check is a module of `tools`, so one
+place covers them all, whether the runner or a `just` recipe starts it.
+The unit tests and every use outside the runner (the voice UI server,
+standalone recipes) keep the collector.
+
+Rejected: (1) `gc.disable()` in each check's entry point: two dozen edits
+that a new check must repeat. (2) Turning it off for every `tools`
+import: the voice UI and the unit tests live long. (3) A larger first
+threshold alone: it saved less. (4) `gc.freeze()` after loading: the cost
+is during the load.
+
+Consequences: whole checks use 15-40% less CPU at about the same peak
+memory (esm-reverts 13.3 -> 10.9 CPU-s, twins 8.1 -> 4.8, topics 10.7 ->
+8.2). A full run took 126-129 CPU-s against 154-158 (STATUS A355). Every
+metric, ratchet row, log and report under `tmp/core` was byte-identical
+to a run with the collector.
