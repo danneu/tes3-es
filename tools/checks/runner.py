@@ -68,6 +68,10 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # exceptions in the layer's typography-keep file. Reads the aligned
         # table `align` wrote.
         'typography': ['python3', '-m', 'tools.checks.typography', '--layer', layer],
+        # The engine UI strings against OpenMW's pinned English l10n: key
+        # parity and order, YAML, ICU placeholders (tools/checks/
+        # l10n_check.py, TOOLING 146). Errors gate; warnings are recorded.
+        'l10n': ['python3', '-m', 'tools.checks.l10n_check', '--layer', layer],
         # The declared hyperlink manifest (docs: docs/links.md, TOOLING
         # 301): every link of every spoken line declared, and every topic the
         # English makes learnable still learnable in Spanish. It is the link
@@ -445,6 +449,19 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     if name == 'glyphs':
         count = one_count(r'^glyphs: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
+    if name == 'l10n':
+        text = stdout + '\n' + stderr
+        if re.search(r'^l10n: (?:layer \S+ has no l10n assets|no es\.yaml files found), '
+                     r'nothing to check$', text, re.MULTILINE):
+            return {'errors': 0, 'warnings': 0}, True
+        found = re.findall(r'^l10n: (\d+) errors, (\d+) warnings in \d+ file\(s\)$',
+                           text, re.MULTILINE)
+        if len(found) != 1:
+            raise ValueError('missing or ambiguous l10n summary')
+        errors, warnings = (int(n) for n in found[0])
+        # Warnings (a value equal to the English, a GameSetting mismatch) are
+        # often deliberate (TOOLING 146): recorded, not required.
+        return {'errors': errors, 'warnings': warnings}, errors == 0
     if name in ('align', 'build'):
         return {}, True  # just uses bash -euo pipefail; every recipe command must succeed.
     patterns = {

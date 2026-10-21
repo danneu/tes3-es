@@ -327,6 +327,28 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual(checks.metrics('typography', failing, ''),
                          ({'problems': 0, 'stale': 1}, False))
 
+    def test_l10n_is_a_gate_in_the_check_set(self) -> None:
+        self.assertEqual(checks.commands_for('core')['l10n'],
+                         ['python3', '-m', 'tools.checks.l10n_check', '--layer', 'core'])
+        self.assertEqual(checks.metrics('l10n', 'l10n: 0 errors, 12 warnings in 8 file(s)\n', ''),
+                         ({'errors': 0, 'warnings': 12}, True))
+        failing = 'a.yaml: k: missing: x\nl10n: 1 errors, 0 warnings in 8 file(s)\n'
+        self.assertEqual(checks.metrics('l10n', failing, ''), ({'errors': 1, 'warnings': 0}, False))
+        self.assertEqual(checks.metrics('l10n', 'l10n: layer pfp has no l10n assets, '
+                                                'nothing to check\n', ''),
+                         ({'errors': 0, 'warnings': 0}, True))
+
+    def test_a_staged_l10n_file_runs_the_checks_that_read_it(self) -> None:
+        # The l10n YAML is read by `l10n`, `typography` and `glyphs`: staging
+        # it alone runs them, and a receipt goes stale when it changes.
+        l10n = self.tree.place('core', 'l10n') / 'OMWEngine' / 'es.yaml'
+        write(l10n, 'Confirm: "Sí"\n')
+        selected, _skipped, tests = self.select(self.rel(l10n))
+        for name in ('l10n', 'typography', 'glyphs'):
+            self.assertIn(name, selected)
+        self.assertFalse(tests)
+        self.assertIn(self.rel(l10n), checks.basis(self.tree, 'core'))
+
     def test_digest_inputs_are_in_the_receipt_basis(self) -> None:
         digest = self.tree.doc('digest')
         write(digest, '- (D1)\n')

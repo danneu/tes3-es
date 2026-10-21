@@ -104,10 +104,15 @@ DOCS: dict[str, str] = {
 
 # Parts no check reads: the assets, the voice records and the player notes
 # ship or document the layer; the term index and the frozen ledger are
-# generated or historical.
+# generated or historical. The l10n files are an asset the checks do read
+# (`l10n`, `typography`, `glyphs`), so they are not here.
 UNCHECKED: frozenset[str] = frozenset({
-    'assets', 'ini-built', 'audio', 'l10n', 'voices', 'voice-provenance',
+    'assets', 'ini-built', 'audio', 'voices', 'voice-provenance',
     'voice-progress', 'leeme', 'term-index', 'term-ledger', 'migration-report'})
+
+# The files of a directory part the checks read: the plugin and ini JSON and
+# the l10n YAML.
+CHECKED_SUFFIXES: tuple[str, ...] = ('.json', '.yaml')
 
 
 def is_directory(part: str) -> bool:
@@ -375,7 +380,8 @@ class Tree:
 
     def inputs(self, name: str | None = None) -> list[Path]:
         """Every existing file the layer's checks read along its ancestry:
-        the declarations, the plugin and ini JSON and every data part."""
+        the declarations, the plugin and ini JSON, the l10n YAML and every
+        data part."""
         found: set[Path] = set()
         for layer in self.ancestry(name):
             found.add(layer.home / DECLARATION)
@@ -384,7 +390,8 @@ class Tree:
                     continue
                 place = self.place(layer.id, part)
                 if place.is_dir():
-                    found.update(p for p in place.rglob('*.json') if p.is_file())
+                    found.update(p for p in place.rglob('*')
+                                 if p.is_file() and p.suffix in CHECKED_SUFFIXES)
                 elif place.is_file():
                     found.add(place)
         return sorted(found)
