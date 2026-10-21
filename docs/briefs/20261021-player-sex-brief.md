@@ -86,8 +86,12 @@ with it:
 - "sir" and "brother" to a woman are "señora" and "hermana" (DECISIONS
   243(3), 388(6)), even when the English says "sir";
 - the prophecy titles, where the line calls the player by them: "la
-  Encarnada", "la Elegida" (DECISIONS 388(4)). A title that does not
-  change form takes the feminine article: "podrías ser la Nerevarine".
+  Encarnada", "la Elegida" (DECISIONS 388(4)).
+- Pending an owner ruling: "el Nerevarine" for a female player. The pilot
+  (STATUS A329) wrote "podrías ser la Nerevarine", extending 388(4) to the
+  title that does not change form. Until the owner rules, keep "el
+  Nerevarine" in the twin and say "keeps el Nerevarine: pending ruling"
+  in `note`.
 
 ## What not to touch
 
@@ -197,13 +201,16 @@ links and teaches "forastero" exactly as the male line does (DECISIONS
 - Every shown form needs a row in `layers/core/tables/phrase-forms.tsv`
   (phrase, topic, note), or the dry-run fails with "unreachable ... an
   explicit link names it only through phrase-forms.tsv". The orchestrator
-  adds the rows for every form the draft wrote before the run. If you need
-  a form that has no row (a new capital, a phrase the draft did not make),
-  append exactly one row for it with a single shell append (`printf
-  '%s\t%s\t%s\n' '<form>' '<topic id>' '<why>' >> layers/core/tables/phrase-forms.tsv`),
-  never edit or remove another row, and say so in `note` ("phrase-form:
-  Forastera -> forastero"). The topic is the Spanish topic id as `links`
-  writes it. Unused rows are removed after the run.
+  adds the rows before the run, so you should rarely need one. If you need
+  a form that has no row (a phrase nobody foresaw), first check that no
+  other writer added it meanwhile (`rg -n '^<form>\t'
+  layers/core/tables/phrase-forms.tsv`); a phrase twice in the table
+  breaks every dry-run. Only if nothing matches, append exactly one row
+  with a single shell append (`printf '%s\t%s\t%s\n' '<form>' '<topic id>'
+  '<why>' >> layers/core/tables/phrase-forms.tsv`), never edit or remove
+  another row, and say so in `note` ("phrase-form: Forastera ->
+  forastero"). The topic is the Spanish topic id as `links` writes it.
+  Unused rows are removed after the run.
 
 ## Choice labels
 
@@ -273,8 +280,13 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
 3. Make the twins with the draft:
    `python3 -m tools.checks.player_sex draft tmp/core/ps/<run>.tsv tmp/core/ps/<run>.draft.tsv`,
    then `python3 -m tools.checks.player_sex split tmp/core/ps/<run>.draft.tsv`.
-4. `python3 -m tools.links.phrase_forms check` lists each `unmapped` form
-   the draft wrote. Add a row for each to `layers/core/tables/phrase-forms.tsv`.
+4. Seed `layers/core/tables/phrase-forms.tsv`: a row for each `unmapped`
+   form `python3 -m tools.links.phrase_forms check` lists (the forms the
+   draft wrote), and a row for the lower-case and the capitalized feminine
+   form of each topic in the run's `lost_links` column, which the draft
+   may not have written. A dry-run refuses every twin item of a line whose
+   marker has no row, even an item that changed another word, so the
+   rows must exist before the writers start.
 5. `just align` again (the twins take their male lines' English), then
    `just batch-extract tmp/core/ps/<run>.report.tsv tmp/batches/ps-<run>.json --layer core --chunk 40`.
 6. Write `tmp/runs/ps-<run>.args.json` by hand: `chunks` (the chunk
