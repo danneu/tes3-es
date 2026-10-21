@@ -86,6 +86,7 @@ PARTS: dict[str, Part] = {
     'prose-plan': Part('tables/prose-plan.tsv'),
     'book-sections': Part('tables/book-sections.tsv'),
     'font-coverage': Part('tables/font-coverage.txt'),
+    'font-widths': Part('tables/font-widths.txt'),
 }
 
 # The docs a tool reads or writes, relative to the repository root, and the

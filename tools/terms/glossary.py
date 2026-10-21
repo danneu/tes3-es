@@ -31,14 +31,16 @@ import sys
 from typing import Any
 import unicodedata
 
+from tools.checks.name_width import NameWidths
+from tools.layout import Tree
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
-# A display name may run to 38 characters, the width of OpenMW's fixed
-# 330 px dialogs; a faction rank name stays at 31, because the file format
-# gives it a fixed 32-byte field (DECISIONS 377).
-NAME_LIMIT = 38
+# A name that OpenMW shows in a list that clips it must fit that list's
+# width in the release font (`tools/checks/name_width.py`); any other display
+# name has no length limit. A faction rank name stays at 31 characters,
+# because the file format gives it a fixed 32-byte field (DECISIONS 386).
 RANK_LIMIT = 31
 # A lone "d" standing for "de" in a name: the length rule shortens a name by
 # dropping a preposition or article, never by eliding "de" (DECISIONS 25,
@@ -46,6 +48,7 @@ RANK_LIMIT = 31
 ELIDED_DE = re.compile(r"(?<![\w'’])d(?![\w'’])")
 ELIDED_DE_ID = "name-shape.elided-de"
 NAME_LENGTH_ID = "name-shape.length"
+NAME_WIDTH_ID = "name-shape.width"
 # A one-letter abbreviation ("H.", "F.") is never a way to shorten a name
 # (DECISIONS 377(5)); an initial the English name also writes ("G. Lyngas")
 # is a person's initial, not an abbreviation.
@@ -75,9 +78,63 @@ def is_name(field_name: str) -> bool:
     return field_name == "name" or field_name.startswith("rank_names")
 
 
-def name_limit(field_name: str) -> int:
-    """The most characters a name field may hold (DECISIONS 377)."""
-    return RANK_LIMIT if field_name.startswith("rank_names") else NAME_LIMIT
+@dataclass(frozen=True)
+class Overflow:
+    """A name past its limit: which rule, what it measures, what it may."""
+    term_id: str
+    found: str
+    expected: str
+    rationale: str
+
+
+def name_overflow(row: AlignedRow, name: str,
+                  widths: NameWidths | None) -> Overflow | None:
+    """How `name`, the value of the row's name field, passes its limit, if it does.
+
+    A name in a clipping list is measured in pixels (none without `widths`,
+    a tree that ships no font); a faction rank in characters; any other
+    name has no limit (DECISIONS 386).
+    """
+    budget = (widths.budget(row["type"], row["id"])
+              if widths is not None and row["field"] == "name" else None)
+    if widths is not None and budget is not None:
+        pixels = widths.font.width(name)
+        if pixels <= budget.pixels:
+            return None
+        return Overflow(
+            NAME_WIDTH_ID, f"{pixels} px", f"<= {budget.pixels} px",
+            f"The {budget.label} list gives a name {budget.pixels} px in the "
+            "release font and clips a wider one; it is shortened by the rungs "
+            "of DECISIONS 377 (DECISIONS 386).")
+    if not row["field"].startswith("rank_names") or len(name) <= RANK_LIMIT:
+        return None
+    return Overflow(
+        NAME_LENGTH_ID, str(len(name)), f"<= {RANK_LIMIT}",
+        f"A faction rank name runs to {RANK_LIMIT} characters, the file "
+        "format's fixed field (DECISIONS 386).")
+
+
+def load_widths(layout: Tree, rows: list[AlignedRow]) -> NameWidths | None:
+    """The release font and the records behind the rows, in load order.
+
+    Records come from the English dumps the rows cite and every top-level
+    plugin file of the deepest row layer's ancestry, so an enchantment no
+    Spanish plugin overrides is still found. A stale font table is an error.
+    """
+    layers = {row["layer"] for row in rows}
+    if not layers:
+        return None
+    layer = max(layers, key=lambda name: len(layout.ancestry(name)))
+    cited = {Path(source).resolve() for row in rows for source in row["en_sources"]}
+    english = [path for master in layout.masters(layer)
+               if (path := layout.english(master)).resolve() in cited]
+    spanish = [path for item in layout.ancestry(layer)
+               for directory in layout.plugin_dirs(item.id)
+               for path in sorted(directory.glob("*.json"))]
+    widths = NameWidths.load(layout, english, spanish, layer)
+    if widths is not None and widths.problems:
+        raise ValueError("; ".join(widths.problems))
+    return widths
 
 
 def one_letter_abbreviations(english: str, spanish: str) -> list[str]:
@@ -295,8 +352,13 @@ def english_matches(scope: CompiledScope, english: str) -> dict[int, set[str]]:
     return matched
 
 
-def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
-    """Pure check result, including allowances and unresolved enforcement."""
+def analyze(store: Store, rows: Iterable[AlignedRow],
+            widths: NameWidths | None = None) -> CheckReport:
+    """Pure check result, including allowances and unresolved enforcement.
+
+    `widths` measures the names that reach a clipping list (`load_widths`);
+    without it every name is held to its character limit.
+    """
     rows = list(rows)
     checked_provenance: set[tuple[str, str, bool, bool, tuple[str, ...], tuple[str, ...]]] = set()
     for row in rows:
@@ -413,14 +475,11 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
         if row["type"] in ID_NAMED:
             # A cell name is an identifier too (DECISIONS 377 leaves it alone).
             continue
-        limit = name_limit(row["field"])
-        if len(row["es"]) > limit:
+        overflow = name_overflow(row, row["es"], widths)
+        if overflow is not None:
             report.findings.append(Diagnostic(
-                "divergence", "shape", NAME_LENGTH_ID, str(len(row["es"])),
-                f"<= {limit}", row, "",
-                f"A name runs to {NAME_LIMIT} characters and a faction rank to "
-                f"{RANK_LIMIT}; a longer one is shortened by the rungs of "
-                "DECISIONS 377.", [377]))
+                "divergence", "shape", overflow.term_id, overflow.found,
+                overflow.expected, row, "", overflow.rationale, [377, 386]))
         for abbreviation in one_letter_abbreviations(unescape(row["en"]), spanish):
             report.findings.append(Diagnostic(
                 "divergence", "shape", ONE_LETTER_ID, abbreviation, "the full word",
@@ -434,7 +493,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow]) -> CheckReport:
 def check(aligned: str, explain: bool = False,
           machine: bool = False) -> CheckReport:
     store = Store.load()
-    report = analyze(store, read_aligned(aligned))
+    rows = list(read_aligned(aligned))
+    report = analyze(store, rows, load_widths(store.layout, rows))
     if machine:
         print(json.dumps(asdict(report), ensure_ascii=False, indent=2))
     else:
@@ -466,6 +526,7 @@ def check(aligned: str, explain: bool = False,
                                  if item.direction == "shape")
     print(f'check: {shapes[ELIDED_DE_ID]} names with "d" for "de", '
           f"{shapes[NAME_LENGTH_ID]} over the length limit, "
+          f"{shapes[NAME_WIDTH_ID]} wider than their list, "
           f"{shapes[ONE_LETTER_ID]} with a one-letter abbreviation", file=sys.stderr)
     return report
 
@@ -552,7 +613,8 @@ def fix(aligned: str, src_dirs: list[str], dry: bool = False,
         protected_paths: Iterable[Path] | None = None) -> None:
     store = Store.load()
     rows = list(read_aligned(aligned))
-    report = analyze(store, rows)
+    widths = load_widths(store.layout, rows)
+    report = analyze(store, rows, widths)
     names = require_unique(row for row in rows if row["field"] == "name")
     if any(item.status == "non-enforcement" and item.row["field"] == "name"
            for item in report.findings):
@@ -585,10 +647,11 @@ def fix(aligned: str, src_dirs: list[str], dry: bool = False,
             unresolved += 1
             print(f"fix: {row['type']}:{row['id']}: no approved rule", file=sys.stderr)
             continue
-        if len(want) > name_limit(row["field"]):
+        overflow = name_overflow(row, want, widths)
+        if overflow is not None:
             too_long += 1
-            print(f"fix: {row['type']}:{row['id']}: {len(want)} characters, "
-                  f"over {name_limit(row['field'])}", file=sys.stderr)
+            print(f"fix: {row['type']}:{row['id']}: {overflow.found}, "
+                  f"over {overflow.expected.removeprefix('<= ')}", file=sys.stderr)
             continue
         if not row["es_sources"]:
             raise ValueError("fix: missing exact Spanish source provenance; regenerate alignment")

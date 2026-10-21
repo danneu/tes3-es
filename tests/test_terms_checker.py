@@ -9,6 +9,7 @@ from typing import Any
 import unittest
 
 from tools import layout
+from tools.checks.name_width import MAGIC_SELECTION, FontWidths, NameWidths
 from tools.tree.aligned import AlignedRow
 from tools.terms import glossary
 from tools.terms.term_store import Collection, ExceptionRule, Store, Term
@@ -147,13 +148,12 @@ class TermsCheckerTest(unittest.TestCase):
                 self.assertEqual([hit.term_id for hit in report.findings],
                                  [glossary.ELIDED_DE_ID] * issues)
 
-    def test_a_name_fits_38_characters_and_a_rank_31(self) -> None:
-        # DECISIONS 377: names run to 38 characters; faction ranks keep 31,
-        # the file format's fixed field. Prose and cell names are free.
+    def test_a_rank_fits_31_characters_and_another_name_is_free(self) -> None:
+        # DECISIONS 386: faction ranks keep 31, the file format's fixed
+        # field; a name no clipping list shows has no limit.
         self.collection("core", [])
         for spanish, kind, field, issues in (
-                ("x" * 38, "MiscItem", "name", 0),
-                ("x" * 39, "MiscItem", "name", 1),
+                ("x" * 60, "MiscItem", "name", 0),
                 ("x" * 31, "Faction", "rank_names[3]", 0),
                 ("x" * 32, "Faction", "rank_names[3]", 1),
                 ("x" * 39, "MiscItem", "text", 0),
@@ -164,6 +164,35 @@ class TermsCheckerTest(unittest.TestCase):
                 self.assertEqual([hit.term_id for hit in report.findings],
                                  [glossary.NAME_LENGTH_ID] * issues)
                 self.assertEqual(report.count("divergence", "shape"), issues)
+
+    def test_a_name_in_a_clipping_list_fits_its_pixels(self) -> None:
+        # A name a list clips is measured in the release font; any other
+        # name is free and a rank keeps 31 (DECISIONS 386).
+        self.collection("core", [])
+        records: list[dict[str, Any]] = [
+            {"type": "Spell", "id": "fire", "data": {"spell_type": "Spell"}},
+            {"type": "Spell", "id": "skin", "data": {"spell_type": "Ability"}},
+            {"type": "Armor", "id": "helm", "enchanting": "", "data": {}},
+        ]
+        widths = NameWidths.from_records(
+            FontWidths({ord("x"): 64, ord("w"): 640}, 16, 16, 0), records)
+        budget = MAGIC_SELECTION.pixels
+        for spanish, kind, identifier, field, issue in (
+                ("x" * budget, "Spell", "fire", "name", None),
+                ("x" * (budget + 1), "Spell", "fire", "name", glossary.NAME_WIDTH_ID),
+                ("w" * 28, "Spell", "fire", "name", glossary.NAME_WIDTH_ID),
+                ("w" * 27, "Armor", "helm", "name", None),
+                ("w" * 28, "Armor", "helm", "name", glossary.NAME_WIDTH_ID),
+                ("w" * 38, "Spell", "skin", "name", None),
+                ("x" * 60, "Spell", "skin", "name", None),
+                ("x" * 60, "MiscItem", "key", "name", None),
+                ("x" * 32, "Faction", "guild", "rank_names[0]", glossary.NAME_LENGTH_ID),
+                ("x" * 200, "Cell", "Balmora", "name", None)):
+            with self.subTest(kind=kind, identifier=identifier, length=len(spanish)):
+                row = self.row("Key", spanish, kind=kind, identifier=identifier, field=field)
+                report = glossary.analyze(Store.load(self.tree()), [row], widths)
+                self.assertEqual([hit.term_id for hit in report.findings],
+                                 [issue] if issue else [])
 
     def test_a_name_never_shortens_a_word_to_one_letter(self) -> None:
         # DECISIONS 377(5): "H." and "F." are not abbreviations a name may
@@ -502,7 +531,7 @@ class TermsCheckerTest(unittest.TestCase):
             self.fix()
         self.assertEqual(first.read_bytes(), original)
 
-    def test_fix_only_approved_mappings_and_never_protected_identifiers_or_long_names(self) -> None:
+    def test_fix_only_approved_mappings_and_never_protected_identifiers(self) -> None:
         ring = term()
         ring["replacements"] = [{"old": "Aro", "new": "Anillo", "reason": "Approved name correction.", "decision_refs": [18]}]
         ring["retired_replacements"] = [{"old": "Viejo", "new": "Anillo", "reason": "Superseded.", "decision_refs": [18]}]
@@ -520,8 +549,11 @@ class TermsCheckerTest(unittest.TestCase):
         self.fix(protected=protected)
         names = {record["id"]: record["name"] for record in json.loads(path.read_text())}
         self.assertEqual(names["active"], "Anillo azul")
-        self.assertEqual({key: value for key, value in names.items() if key != "active"},
-                         {record["id"]: record["name"] for record in records if record["id"] != "active"})
+        # A name no clipping list shows has no length limit (DECISIONS 386).
+        self.assertEqual(names["long"], "Anillo " + "x" * 33)
+        fixed = {"active", "long"}
+        self.assertEqual({key: value for key, value in names.items() if key not in fixed},
+                         {record["id"]: record["name"] for record in records if record["id"] not in fixed})
 
     def test_conflicting_active_mappings_fail_before_writes(self) -> None:
         ring, blue = term(), term("blue", "Blue", "Azul")
