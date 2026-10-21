@@ -1,0 +1,662 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Acechador corprus",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1583215132808827011",
+    "prev_id": "",
+    "next_id": "26214235543102118774",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por deshacerte de él.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 89
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26214235543102118774",
+    "prev_id": "1583215132808827011",
+    "next_id": "981914691260014297",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Muchísimas gracias.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "981914691260014297",
+    "prev_id": "26214235543102118774",
+    "next_id": "301395833361712497",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Sí. Muchísimas gracias.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 89
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "301395833361712497",
+    "prev_id": "981914691260014297",
+    "next_id": "10697437137811817",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¿Todavía no has terminado? ¿No dijiste que lo matarías por mí?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "corprus_stalker_fgcs",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -2\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "10697437137811817",
+    "prev_id": "301395833361712497",
+    "next_id": "5150284632787228956",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "¡Excelente! ¡Ve por él! ¡Pero ten cuidado!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Journal FG_CorprusStalker 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5150284632787228956",
+    "prev_id": "10697437137811817",
+    "next_id": "3267798452975215272",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Entonces vete ya. ¡No es seguro estar aquí con esa cosa suelta!",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "ModDisposition -2\r\nGoodbye"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3267798452975215272",
+    "prev_id": "5150284632787228956",
+    "next_id": "21544562309526795",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por deshacerte de ese Acechador corprus, %PCName. Se nota que tienes mucha habilidad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 30
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "corprus_stalker_fgcs",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_CorprusStalker 90\r\nModDisposition 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "21544562309526795",
+    "prev_id": "3267798452975215272",
+    "next_id": "9144905415397421",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Gracias por deshacerte de ese Acechador corprus, %PCName. Se nota que tienes mucha habilidad.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "corprus_stalker_fgcs",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_CorprusStalker 89\r\nModDisposition 40"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "9144905415397421",
+    "prev_id": "21544562309526795",
+    "next_id": "425214413154137902",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Logramos atraparlo en el piso de arriba, pero nadie quiere arriesgarse a contraer una enfermedad por acercarse a él. Normalmente el maestro Aryon se ocuparía de él, pero últimamente ha estado muy ocupado. Apúrate, por favor. ¡Está destrozando mi tienda!",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 10
+        }
+      }
+    ],
+    "script_text": "Journal FG_CorprusStalker 30"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "425214413154137902",
+    "prev_id": "9144905415397421",
+    "next_id": "19927665081193853",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "berwen",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Logramos atraparlo en el piso de arriba, pero nadie quiere arriesgarse a contraer una enfermedad por acercarse a él. Normalmente el maestro Aryon se ocuparía de él, pero últimamente ha estado muy ocupado. ¿Quieres decir que estás preparado para el reto?",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": "Choice \"Sí, lo estoy.\" 1, \"No, lo siento.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "19927665081193853",
+    "prev_id": "425214413154137902",
+    "next_id": "153364783038426293",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Te han expulsado del Gremio de Luchadores. Hasta que logres expiar tus culpas, no puedo hablarte de este contrato.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "PcExpelled",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "153364783038426293",
+    "prev_id": "19927665081193853",
+    "next_id": "1548825772284502192",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Me encargaré de pasarte más trabajos como ese.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1548825772284502192",
+    "prev_id": "153364783038426293",
+    "next_id": "26737280952461529716",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "¿Ya mataste a ese Acechador corprus? Buen trabajo, %PCRank. Aquí tienes tus 500 septims.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "Equal",
+        "id": "FG_CorprusStalker",
+        "value": {
+          "type": "Integer",
+          "data": 90
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "corprus_stalker_fgcs",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_CorprusStalker 100\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 10\r\nPlayer->AddItem Gold_001 500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "26737280952461529716",
+    "prev_id": "1548825772284502192",
+    "next_id": "31540265352542315899",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Oí que mataste al acechador corprus en Tel Mora. Buen trabajo, %PCRank. Aquí tienes tus 500 septims.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "Equal",
+        "id": "corprus_stalker_fgcs",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal FG_CorprusStalker 100\r\nModPCFacRep 5 \"Fighters Guild\"\r\nModDisposition 10\r\nPlayer->AddItem Gold_001 500"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "31540265352542315899",
+    "prev_id": "26737280952461529716",
+    "next_id": "18480295381881715920",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "hrundi",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Fighters Guild",
+    "sound_path": "",
+    "text": "Ve a Tel Mora. Lo último que supe es que el Acechador corprus estaba atrapado en la tienda de Berwen la mercader.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "FG_DissaplaMine",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": "Journal FG_CorprusStalker 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "18480295381881715920",
+    "prev_id": "31540265352542315899",
+    "next_id": "5377160332666728834",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "vala catraso",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El acechador corprus es una víctima deforme y trastornada de la enfermedad de corprus. Agresivo y peligroso, también transmite la enfermedad de corprus, una enfermedad mortal que afecta profundamente la mente y el cuerpo de su víctima.",
+    "filters": [],
+    "script_text": ";priest"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "5377160332666728834",
+    "prev_id": "18480295381881715920",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "smokey morth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El acechador corprus es una víctima deforme y trastornada de la enfermedad de corprus. Agresivo y peligroso, también transmite la enfermedad de corprus, una enfermedad mortal que afecta profundamente la mente y el cuerpo de su víctima.",
+    "filters": [],
+    "script_text": ";sorcerer"
+  }
+]

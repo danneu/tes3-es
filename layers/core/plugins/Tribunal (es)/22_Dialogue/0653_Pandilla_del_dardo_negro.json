@@ -1,0 +1,410 @@
+[
+  {
+    "type": "Dialogue",
+    "flags": "",
+    "id": "Pandilla del dardo negro",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "12278792180232595",
+    "prev_id": "",
+    "next_id": "1475110762571518233",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes mi agradecimiento, y el de la familia de Variner, y el de su espíritu, y el de todas las víctimas de la Pandilla del dardo negro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BlackDart",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1475110762571518233",
+    "prev_id": "12278792180232595",
+    "next_id": "11378171513153723369",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Están... ¿muertos? ¿Los mataste? ¿Acabaste con la Pandilla del dardo negro? Es... un milagro. Toma, por favor. Quédatelo. Me lo dio Variner; era de su familia. Estoy segura de que todos querrían que lo tuvieras tú. Tienes mi agradecimiento, y el de la familia de Variner, y el de su espíritu, y el de todas las víctimas de la Pandilla del dardo negro.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Black Dart Adren",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Black Dart Gilur",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 3,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Black Dart Malar",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Dead",
+        "function": "DeadType",
+        "comparison": "GreaterEqual",
+        "id": "Black Dart Urvyn",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": "Journal MS_BlackDart 100\r\nplayer->additem \"Variner's Ring\" 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "11378171513153723369",
+    "prev_id": "1475110762571518233",
+    "next_id": "247081767021123582",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Si al menos pudiera ver el fantasma de Variner y hablar con él... quizá eso le daría descanso. Pero yo no puedo bajar más. Es demasiado peligroso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BlackDart",
+        "value": {
+          "type": "Integer",
+          "data": 15
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "247081767021123582",
+    "prev_id": "11378171513153723369",
+    "next_id": "3001130975112225427",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Ten cuidado. La Pandilla del dardo negro es sumamente peligrosa. Pero si ves el fantasma de Variner, habla con él. Quizá puedas traerme su mensaje.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MS_BlackDart",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3001130975112225427",
+    "prev_id": "247081767021123582",
+    "next_id": "322764474248458027",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Tienes razón, seguro. No sé por qué bajo hasta aquí. Si al menos pudiera ver el fantasma de Variner y hablar con él... tal vez así podría descansar. Pero no puedo seguir bajando. Es demasiado peligroso.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 2
+        }
+      }
+    ],
+    "script_text": "Journal MS_BlackDart 15"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "322764474248458027",
+    "prev_id": "3001130975112225427",
+    "next_id": "755519553307871615",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira detenidamente.] No estoy segura. Nunca había visto a nadie como tú... Pero no sé si estás a la altura de la Pandilla del dardo negro. Visten como pobres mendigos, pero lanzan dardos envenenados; con uno basta para matarte. Si te los topas, más te vale llevar muchas pociones de curar veneno y de disipar. Y si ves el fantasma de Variner, habla con él. Quizá puedas traerme su mensaje.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 40
+        }
+      }
+    ],
+    "script_text": "Journal MS_BlackDart 10"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "755519553307871615",
+    "prev_id": "322764474248458027",
+    "next_id": "53603216194417627",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira detenidamente.] No lo sé. No creo que tengas la menor posibilidad contra la Pandilla del dardo negro. Visten como pobres mendigos, pero lanzan dardos envenenados; con uno basta para matarte. Si los ves, corre. Pero si ves el fantasma de Variner, habla con él. Quizá puedas traerme su mensaje.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "GreaterEqual",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal MS_BlackDart 5"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "53603216194417627",
+    "prev_id": "755519553307871615",
+    "next_id": "291684120589211435",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "[Te mira detenidamente.] No tienes nada que hacer contra ellos en un combate. Visten como pobres mendigos, pero lanzan dardos envenenados; con uno basta para matarte. Si los ves, corre. Pero si ves el fantasma de Variner, habla con él. Quizá puedas traerme su mensaje.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Function",
+        "function": "Choice",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      },
+      {
+        "index": 1,
+        "filter_type": "Function",
+        "function": "PcLevel",
+        "comparison": "Less",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 20
+        }
+      }
+    ],
+    "script_text": "Journal MS_BlackDart 1"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "291684120589211435",
+    "prev_id": "53603216194417627",
+    "next_id": "29895186242293012595",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Narisa Adus",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Nos tendieron una emboscada a mi amado y a mí en las alcantarillas del Templo. Variner los contuvo mientras yo huía. Cuando volteé a mirar, Variner ya estaba en el suelo. Yo seguí corriendo. Ahora el fantasma de Variner viene a mí por las noches y me ruega que vaya con él, que lo rescate. Dice que tiene un mensaje para mí... pero no puedo bajar allí. No puedo enfrentarme a la Pandilla del dardo negro. Variner era un gran guerrero, pero con un solo dardo murió en cuestión de segundos. A mí me matarían, seguro.",
+    "filters": [],
+    "script_text": "Choice \"Lo lamento. ¿Puedo ayudarte en algo?\" 1 \"Variner está muerto. No hay nada que puedas hacer.\" 2"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "29895186242293012595",
+    "prev_id": "291684120589211435",
+    "next_id": "",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "Calvus Horatius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Son mortíferos. Parecen mendigos inofensivos y se la pasan en las alcantarillas, esperando para emboscar a algún aventurero descuidado que sale a duras penas de las ruinas cargado de botín. Usan dardos: venenos mortales, encantamientos, qué sé yo; nunca oí hablar de nada tan perverso. Si ves a uno, más vale que corras, y rápido, y que lleves pociones de curar veneno y de disipar.",
+    "filters": [],
+    "script_text": ""
+  }
+]
