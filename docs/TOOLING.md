@@ -3388,3 +3388,47 @@ Consequences: the 7 clips of DECISIONS 399 are gone and their keep rows
 empty. A voiced twin waits in the voice UI next to its male line until the
 owner voices it; twins whose texts differ on one male file must agree
 before they can share a clip.
+
+## 403. The player-sex scan finds "solo" and the player's title; the gate holds %PCRace (2026-10-21)
+
+Context: the writers of the run ps-p3 (STATUS A348) found lines the
+player-sex scan had not flagged: the Champion of Clutter title, said of
+the player in the third person as often as to her ("es impropio del
+campeón de los cacharros"), and "solo" for "alone" agreeing with her
+("sabes cuidarte solo"). The scan's T58 rules look for a copula, a
+vocative or "tú mismo", and see neither shape. DECISIONS 398(1) rules that
+nothing agrees across %PCRace, and its Consequences note that no check
+flags that shape. The `draft` of those twins also left "hijo mío" as it
+was, though the scan flags it: the words table had no row, and nothing told
+the writer.
+
+Decision: `tools/checks/player_sex_scan.py#hits_2p` gains two rules.
+`solo` takes "solo(s)" closing a clause after an infinitive with an
+enclitic "te", or after a second-person modal and an infinitive
+(`SOLO_RE`); "solo" for "only" never closes a clause, and a third person's
+"cuidarse solos" or the speaker's "déjame solo" do not match.
+`title` takes a title the game gives the player wherever it occurs
+(`PLAYER_TITLES`), but not after "propio", where the giver keeps it. Both
+run only on lines that hold "solo" or a title, so the scan costs what it
+did. The `player-sex` gate (`tools/checks/player_sex.py#race_agreement`)
+reports `race` for a female twin that puts an article or determiner right
+before %PCRace, or a word in -o/-a(s) right before or after it that is not
+a preposition, adverb or pronoun. `draft` names in its rules column each
+scan hit its proposal still holds (`player_sex.py#left_hits`), and the
+words table gains "hijo mío" and "campeón de los cacharros". The scan's
+lost links count only the -o words a row changes
+(`player_sex_scan.py#changed_words`): the title row keeps "los", which
+would otherwise mark every line linking a topic with "los" in it.
+
+Rejected: (1) "campeón" as a vocative or after any article: the corpus is
+full of other champions ("el campeón de la Casa"), so it would flood the
+scan. (2) "solo" before any punctuation: the speaker is alone as often as
+the player ("estoy completamente solo."). (3) The %PCRace rule in the
+scan: the unsplit male lines may keep "un %PCRace" until their run comes
+(398's Consequences); the gate holds the twins, which exist to avoid it.
+(4) A bare "hijo" row: "tu hijo" is someone's son.
+
+Consequences: the scan's count rose with the new rules, and its ratchet
+row with it; the Champion of Clutter lines and the "solo" lines join the
+next split run. A twin with "una %PCRace" or "%PCRace lista" fails the
+gate.
