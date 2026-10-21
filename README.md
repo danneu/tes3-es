@@ -176,7 +176,9 @@ committed. Nothing in the workflow writes `layers/core/plugins/`.
 ### Checks and exception files
 
 `just check` runs the check set (`tools/checks/runner.py#commands_for`).
-The pre-commit hook runs the subset the staged paths can affect;
+The pre-commit hook runs no check: it accepts a commit only when a passing
+`just check` receipt verified exactly the staged tree under the same MW_DATA
+masters and tools (stage everything, run `just check`, then commit);
 `SKIP_CHECKS=1 git commit` bypasses it and says so. Without `nix` on PATH the
 spell check fails.
 

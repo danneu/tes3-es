@@ -92,5 +92,7 @@ with `tools/edit/rename_cell.py`. No script edits a record in
   only; prefer the project's own coinage over a plain dictionary word.
 - Before a commit, `just check` passes (the set is
   `tools/checks/runner.py#commands_for`, plus the ratchet). `just hooks`
-  installs the pre-commit hook, which runs the staged subset and skips the
-  structural topic checks only for changes that cannot affect them.
+  installs the pre-commit hook, which runs no check and refuses any commit
+  whose tree no passing `just check` receipt verified: finish the edits,
+  run `just check`, then stage everything and commit. Never commit part of
+  the working tree.

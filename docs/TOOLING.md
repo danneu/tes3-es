@@ -2951,3 +2951,45 @@ Consequences: the check set gains `player-sex` and `phrase-forms`. No line
 is split yet, and both tables are empty. The real `.top` name, with
 parentheses ("Morrowind (es).top"), is unproven in game until the first
 split ships. A player without the `.top` sees marked words as plain text.
+
+## 391. The pre-commit hook accepts a commit only on a matching receipt (2026-10-21, supersedes the staged selection)
+
+Context: an edit, `just check`, commit loop cost about 280 CPU seconds,
+and about 125 of them were the hook running checks again on content
+`just check` had just verified (STATUS A331-A337 measured it). The hook
+was also wrong: it chose checks from the staged paths, but every check read
+the working tree, so a partly staged commit was judged on content it did
+not contain. Running inside the hook, the unit tests inherited git's hook
+variables, and a test's `git init` set `core.bare` on the real repository.
+
+Decision (owner 2026-10-21): (1) The hook runs no check.
+`tools/checks/runner.py#commit_gate` passes only when the working tree
+equals the index, no untracked file sits under a check input, and a
+passing full receipt holds the index's tree and the current outside-input
+fingerprint, with its basis and logs unchanged. It never falls back to
+running checks; it refuses with "run just check core, then commit". (2)
+`just check` runs the unit tests and every check, and records the tree a
+full `git add` would produce (taken only if the working tree did not move
+during the run) and the fingerprint: the MW_DATA path and its masters'
+sha256, the resolved python3, just, nix, tes3conv and hunspell, their
+versions, and the `references/openmw` HEAD. (3) The tests run git with
+every `GIT_*` variable removed and an isolated config
+(`tests/fixture_layers.py#isolated_git_env`). (4) `spell` skips `nix
+develop` when the shell's hunspell and dictionary are the store paths the
+flake pins (`tools/checks/spell_env.py`). (5) Same reports for less work:
+an inverted index in `cell_parity.py#pair_cells`, and single loads in
+esm-reverts, linkmap-learnable and twins.
+
+Rejected: (1) Removing the hook outright: nothing would tie a commit to a
+check. (2) A hook that runs a selected subset again: it repeats the work,
+and its selection read the index while the checks read the working tree.
+(3) Recording a tree only when the working tree equals the index: the usual
+order, check then stage, would be refused every time. (4) A shared process
+holding the English corpus: checks that mutate records or key on
+`id(record)` would interfere, and a long-lived process can serve stale code.
+
+Consequences: the loop costs about 125 to 145 CPU seconds; the hook about
+1. Every commit, docs only included, needs a full `just check` of exactly
+that tree, and MW_DATA set at commit time. `kind()` and the staged
+selection are gone. A message-only amend passes, since the tree is
+unchanged. `just clean` deletes the receipts.

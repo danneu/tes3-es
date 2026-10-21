@@ -370,7 +370,7 @@ run-checks *args:
 run *args:
     python3 -m tools.runs.run_loop "$@"
 
-# Install the repository's git hooks (.githooks/pre-commit runs the check set)
+# Install the repository's git hooks (.githooks/pre-commit accepts a commit only on a matching `just check` receipt)
 hooks:
     git config core.hooksPath .githooks
 
