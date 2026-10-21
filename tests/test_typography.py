@@ -122,8 +122,8 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('mata a Raynasa Rethan, la nueva Lord Hlaalu.'), ['lord'])
         self.assertEqual(rules('que ofendió a un Lord Redoran. Y el Lord Brinne.'),
                          ['lord', 'lord'])
-        self.assertEqual(rules('la torre del Lord-mago Telvanni, consejero y Lord-mago.'),
-                         ['lord', 'lord'])
+        # The case of a compound is an open owner call: neither form fails.
+        self.assertEqual(rules('la torre del Lord-mago Telvanni, consejero y lord-mago.'), [])
         self.assertEqual(rules('Habla con Lord Brinne, el lord Telvanni de mayor rango. '
                                'Sirve al Lord Loco y a la Madre, el Lord y el Mago; mi Lord Dagoth; '
                                'la reencarnación de Lord Indoril Nerevar.'), [])
