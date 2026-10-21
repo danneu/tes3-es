@@ -263,6 +263,42 @@ class DialogueTests(unittest.TestCase):
               info('2', '1F'), topic('b'), other]
         self.assertEqual(run_dialogue(en, es), [])
 
+    def test_a_twin_inherits_its_male_lines_journal_excuse(self) -> None:
+        # Regression (ps-p3 prep): vanilla's 1882929519273112565 writes the
+        # undefined index mv_slavemule 40; the male line was excused through
+        # its English partner, but its twin had none and was flagged.
+        entry = info('j10', data=dict(info('x')['data'], dialogue_type='Journal', disposition=10))
+        script = 'Journal "MV_SlaveMule" 40'
+        en = [topic('MV_SlaveMule', 'Journal'), entry, topic('t'), info('1', script_text=script)]
+        es = [topic('MV_SlaveMule', 'Journal'), entry, topic('t'),
+              info('1', filters=[self.pc(0)], next_id='1F', script_text=script),
+              info('1F', '1', filters=[self.pc(1)], text='Hola, forastera.', script_text=script)]
+        self.assertEqual(run_dialogue(en, es), [])
+
+    def test_a_split_male_line_keeps_its_own_topics_partner(self) -> None:
+        # Regression (ps-p3 prep): 19449303251641231983 sits in two Sanguine
+        # topics with different item filters. Its PcSex slot made both English
+        # lines differ by one filter, the tie went to the other topic, and its
+        # item filter read as drift.
+        def item(name: str) -> Record:
+            return {'index': 0, 'filter_type': 'Item', 'function': 'ItemType',
+                    'comparison': 'GreaterEqual', 'id': name, 'value': {'type': 'Integer', 'data': 1}}
+        belt, glove = [item('belt')], [item('glove')]
+        en = [topic('a'), info('1', filters=belt), topic('b'), info('1', filters=glove)]
+        split = [dict(glove[0]), dict(self.pc(0), index=1)]
+        es = [topic('a'), info('1', filters=belt), topic('b'),
+              info('1', filters=split, next_id='1F'),
+              info('1F', '1', filters=[glove[0], dict(self.pc(1), index=1)], text='Hola, forastera.')]
+        self.assertEqual(run_dialogue(en, es), [])
+
+    def test_the_partner_is_the_line_with_the_fewest_differences_across_topics(self) -> None:
+        # TOOLING 395: Bethesda shipped 389879302635925829 under "pilgrimage"
+        # and the typo "pligrimage"; the Spanish line pairs with whichever
+        # English line it matches, not with its own topic's.
+        en = [topic('pilgrimage'), info('1', speaker_id='a'), topic('pligrimage'), info('1', speaker_id='b')]
+        es = [topic('pilgrimage'), info('1', speaker_id='b')]
+        self.assertEqual(run_dialogue(en, es), [])
+
     def test_a_line_a_later_plugin_moves_between_the_halves_is_flagged(self) -> None:
         en = [topic('t'), info('1'), info('2', '1')]
         es = [topic('t'), info('1', filters=[self.pc(0)], next_id='1F'),

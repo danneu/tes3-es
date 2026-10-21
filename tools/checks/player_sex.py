@@ -3,8 +3,8 @@
 
 Usage:
     python3 -m tools.checks.player_sex check [--layer <id>]
-    python3 -m tools.checks.player_sex sync  [--layer <id>] [<male_id>...] [--ids-file <path>]
-    python3 -m tools.checks.player_sex unsplit [--layer <id>] [<id>...] [--ids-file <path>]
+    python3 -m tools.checks.player_sex sync  [--layer <id>] [<id>...] [--ids-file <path>] [--dry-run]
+    python3 -m tools.checks.player_sex unsplit [--layer <id>] [<id>...] [--ids-file <path>] [--dry-run]
     python3 -m tools.checks.player_sex draft [--layer <id>] <in.tsv> <out.tsv>
     python3 -m tools.checks.player_sex split [--layer <id>] <in.tsv> [--dry-run]
 
@@ -21,8 +21,10 @@ The layer's `player-sex-pairs` table (tools/layout.py) lists every pair:
 plugin (the plugin directory), male_id, dialogue (the topic, only for an
 INFO id Bethesda reused in two topics; empty otherwise, so a topic rename
 leaves the row alone), male and female (the hashes each half was accepted
-with, `male_hash`, `female_hash`), note. Its own reader: the dialogue column
-may be empty.
+with, `male_hash`, `female_hash`), state, note. Its own reader: the dialogue
+column may be empty. The state is `draft` from `split` until `sync` accepts
+the pair, then `accepted`: a run commits its draft twins before the writers
+review them, and many drafts still say what the male line says.
 
 `check` is the gate. It reports, one line each:
   missing     a row whose male line is not in its plugin, or is in two
@@ -40,6 +42,10 @@ may be empty.
   changed     a half's text, script, filters or place changed since the
               pair was last accepted; the message names the half that moved,
               so an edit to M that F did not follow is caught;
+  identical   an accepted pair whose twin says what its male line says
+              (text and result script, `identical`), unless the note starts
+              "identical:" and says why; or a note that starts so on a pair
+              that differs. A draft is exempt until its sync;
   unlisted    a female twin (an id ending in "F") no row names;
   duplicate   two rows for one line.
 Summary:
@@ -47,14 +53,18 @@ Summary:
 Exit 1 on any problem.
 
 `sync` accepts the pairs as they stand: it rewrites the hashes of every row
-(or of the rows of the male ids given) whose pair has no problem but
-`changed`, and refuses the others and any id given that names no row.
+(or of the rows the ids given name) whose pair has no problem but `changed`,
+marks it accepted, and refuses the others and any id given that names no
+row. `--dry-run` reports the same and writes nothing.
 
 The chain is the prev_id links, not the order of the file, and a prev_id may
 name a line of another plugin; `split` and `unsplit` change only the links
 of the male line's own topic file (make_pair).
 
-`unsplit` undoes the pairs of the ids given (a male id, or its twin's): it
+An id given to `sync` or `unsplit` is a male id or its twin's, and may name
+its topic as `<id>@<topic>`, for an INFO id two rows name (`select`).
+
+`unsplit` undoes the pairs of the ids given: it
 deletes the twin, drops the male line's last `PcSex` slot (align.unsplit),
 points the lines that followed the twin back at the male line, and deletes
 the row.
@@ -75,7 +85,7 @@ draft. The draft is for a writer to correct; nothing applies it but `split`.
 `split` reads plugin, male_id, dialogue, text (the reviewed female text,
 escaped as aligned.tsv escapes it) and an optional note, makes each pair in
 the plugins (the male filter, the twin, the chain) and adds its table row
-with fresh hashes.
+with fresh hashes, as a draft.
 """
 
 from __future__ import annotations
@@ -98,7 +108,12 @@ from tools.tree import align, keeps, markers
 
 Record = dict[str, Any]
 
-COLUMNS: tuple[str, ...] = ("plugin", "male_id", "dialogue", "male", "female", "note")
+COLUMNS: tuple[str, ...] = ("plugin", "male_id", "dialogue", "male", "female", "state", "note")
+DRAFT, ACCEPTED = "draft", "accepted"
+STATES: tuple[str, ...] = (DRAFT, ACCEPTED)
+# A note that starts so excuses an accepted twin that says what its male line
+# says; the rest of the note says why.
+IDENTICAL_NOTE = "identical:"
 WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
 # The dialogue kinds a line may be split in: the window's spoken kinds and
 # the Voice barks (DECISIONS 388(1), (3)). A journal stage is the first info
@@ -118,6 +133,7 @@ class PairRow:
     dialogue: str
     male: str
     female: str
+    state: str
     note: str
     line: int = 0
 
@@ -128,7 +144,8 @@ class PairRow:
         return f"{self.plugin} {self.male_id}" + (f"@{self.dialogue}" if self.dialogue else "")
 
     def fields(self) -> list[str]:
-        return [self.plugin, self.male_id, self.dialogue, self.male, self.female, self.note]
+        return [self.plugin, self.male_id, self.dialogue, self.male, self.female, self.state,
+                self.note]
 
 
 @dataclass
@@ -145,6 +162,9 @@ HEAD = [
     "# male_id + \"F\"; dialogue: the topic, only for an INFO id reused in two",
     "# topics; male, female: the hashes each half was accepted with (`sync`).",
     "# A half that changes fails the gate until the other follows and `sync` runs.",
+    "# state: draft from `split` until `sync` accepts the pair, then accepted. An",
+    "# accepted twin may not say what its male line says, unless the note starts",
+    "# \"identical:\" and says why.",
     "# " + "\t".join(COLUMNS),
 ]
 
@@ -172,6 +192,8 @@ def read_table(path: str) -> Table:
             for name, value in zip(COLUMNS, parts):
                 if not value and name != "dialogue":
                     raise ValueError(f"{path}:{number}: {name} is required")
+            if parts[COLUMNS.index("state")] not in STATES:
+                raise ValueError(f"{path}:{number}: state must be one of " + ", ".join(STATES))
             rows.append(PairRow(*parts, line=number))
     if not header:
         raise ValueError(f"{path}: no `# " + "<TAB>".join(COLUMNS) + "` header line")
@@ -408,6 +430,28 @@ def changed(row: PairRow, male: Located) -> str:
     return ""
 
 
+def identical(male: Record, twin: Record) -> bool:
+    """Whether a twin says what its male line says: the same shown text and
+    the same result script. A twin split only for a Choice label differs in
+    its script."""
+    return (markers.shown(str(male.get("text") or "")) == markers.shown(str(twin.get("text") or ""))
+            and (male.get("script_text") or "") == (twin.get("script_text") or ""))
+
+
+def sameness(row: PairRow, male: Located) -> str:
+    """Why an accepted pair breaks the identical rule, or ""."""
+    twin = male.after()
+    assert twin is not None
+    excused = row.note.lower().startswith(IDENTICAL_NOTE)
+    same = identical(male.rec, twin)
+    if same and not excused:
+        return ("the twin says what the male line says; make it follow her sex, "
+                f"or start the note with \"{IDENTICAL_NOTE}\" and say why")
+    if excused and not same:
+        return f"the note starts \"{IDENTICAL_NOTE}\" but the halves differ; drop the excuse"
+    return ""
+
+
 def check(table: Table, index: Index) -> list[Problem]:
     problems: list[Problem] = []
     listed: set[tuple[str, str]] = set()
@@ -429,6 +473,9 @@ def check(table: Table, index: Index) -> list[Problem]:
             moved = changed(row, male)
             if moved:
                 problems.append(Problem("changed", f"{row.where()} {row.shown()}", moved))
+            same = sameness(row, male) if row.state == ACCEPTED else ""
+            if same:
+                problems.append(Problem("identical", f"{row.where()} {row.shown()}", same))
     for (plugin, iid), places in sorted(index.infos.items()):
         if not iid.endswith(align.TWIN_SUFFIX.lower()):
             continue
@@ -443,14 +490,34 @@ def check(table: Table, index: Index) -> list[Problem]:
     return problems
 
 
-def sync(table: Table, index: Index, only: set[str]) -> list[Problem]:
-    """Accept the pairs as they stand; the problems that refused a row."""
+def select(table: Table, spec: str) -> list[PairRow]:
+    """The rows an id names: a male id or its twin's, optionally followed by
+    `@<topic>`, which keeps the rows whose dialogue column names that topic
+    (the column is filled exactly for an INFO id reused in two topics)."""
+    iid, _at, topic = spec.partition("@")
+    want = iid.strip().lower()
+    rows = [r for r in table.rows if r.male_id.lower() == want]
+    suffix = align.TWIN_SUFFIX.lower()
+    if not rows and want.endswith(suffix):
+        rows = [r for r in table.rows if r.male_id.lower() == want[:-len(suffix)]]
+    if topic.strip():
+        rows = [r for r in rows if r.dialogue.lower() == topic.strip().lower()]
+    return rows
+
+
+def sync(table: Table, index: Index, specs: Iterable[str]) -> list[Problem]:
+    """Accept the pairs as they stand (every row, or the rows `specs` name,
+    see `select`), marking them accepted; the problems that refused a row."""
     refused: list[Problem] = []
-    named = {row.male_id.lower() for row in table.rows}
-    refused.extend(Problem("missing", iid, "no row names this male id")
-                   for iid in sorted(only - named))
+    named = sorted(set(specs))
+    chosen: set[int] = set()
+    for spec in named:
+        rows = select(table, spec)
+        if not rows:
+            refused.append(Problem("missing", spec, "no row names this id"))
+        chosen.update(id(row) for row in rows)
     for row in table.rows:
-        if only and row.male_id.lower() not in only:
+        if named and id(row) not in chosen:
             continue
         male, why = resolve(row, index)
         if male is None:
@@ -461,9 +528,14 @@ def sync(table: Table, index: Index, only: set[str]) -> list[Problem]:
             refused.extend(Problem(kind, f"{row.where()} {row.shown()}", detail)
                            for kind, detail in broken)
             continue
+        same = sameness(row, male)
+        if same:
+            refused.append(Problem("identical", f"{row.where()} {row.shown()}", same))
+            continue
         twin = male.after()
         assert twin is not None
         row.male, row.female = male_hash(male.rec, male.topic), female_hash(twin)
+        row.state = ACCEPTED
     return refused
 
 
@@ -602,7 +674,8 @@ def split(table: Table, index: Index, rows: list[list[str]]) -> list[str]:
                 if place.path == male.path and place.pos > male.pos:
                     place.pos += 1
         table.rows.append(PairRow(plugin, str(male.rec["id"]), dialogue,
-                                  male_hash(male.rec, male.topic), female_hash(twin), note))
+                                  male_hash(male.rec, male.topic), female_hash(twin), DRAFT,
+                                  note))
         if male.path not in changed_files:
             changed_files.append(male.path)
     return changed_files
@@ -619,16 +692,12 @@ class Undone:
     forms: list[str]
 
 
-def row_for(table: Table, iid: str) -> PairRow:
-    """The one row a male id, or its twin's id, names."""
-    want = iid.lower()
-    rows = [r for r in table.rows if r.male_id.lower() == want]
-    suffix = align.TWIN_SUFFIX.lower()
-    if not rows and want.endswith(suffix):
-        rows = [r for r in table.rows if r.male_id.lower() == want[:-len(suffix)]]
+def row_for(table: Table, spec: str) -> PairRow:
+    """The one row an id names (`select`)."""
+    rows = select(table, spec)
     if len(rows) != 1:
-        raise ValueError(f"{iid}: {len(rows)} rows name it" + ("" if rows else
-                         " (not split, or already undone)"))
+        raise ValueError(f"{spec}: {len(rows)} rows name it" + (
+            "; name its topic as <id>@<topic>" if rows else " (not split, or already undone)"))
     return rows[0]
 
 
@@ -713,12 +782,25 @@ def read_ids(path: str) -> list[str]:
     return ids
 
 
+def run_sync(table: Table, index: Index, ids: list[str], dry_run: bool) -> int:
+    """The `sync` command: accept, report, and write the table unless
+    `dry_run`; the exit status."""
+    refused = sync(table, index, ids)
+    for problem in refused:
+        print(problem.line())
+    if not dry_run:
+        write_table(table)
+    print(f"player-sex: {'would sync' if dry_run else 'synced'}, {len(refused)} refused")
+    return 1 if refused else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("command", choices=("check", "sync", "draft", "split", "unsplit"))
     parser.add_argument("args", nargs="*")
     parser.add_argument("--layer", default="", help="the layer (default: the root layer)")
-    parser.add_argument("--dry-run", action="store_true", help="split, unsplit: change nothing")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="sync, split, unsplit: report, change nothing")
     parser.add_argument("--ids-file", help="sync, unsplit: also the ids of this file")
     args = parser.parse_args(argv)
     ids = list(args.args)
@@ -739,12 +821,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"player-sex: {len(problems)} problems, {len(table.rows)} pairs")
         return 1 if problems else 0
     if args.command == "sync":
-        refused = sync(table, index, {a.lower() for a in ids})
-        for problem in refused:
-            print(problem.line())
-        write_table(table)
-        print(f"player-sex: synced, {len(refused)} refused")
-        return 1 if refused else 0
+        return run_sync(table, index, ids, args.dry_run)
     if args.command == "draft":
         if len(args.args) != 2:
             parser.error("draft needs <in.tsv> <out.tsv>")

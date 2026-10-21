@@ -341,10 +341,15 @@ prepares a run by hand. A run is one or more topics; split topic by topic.
    `player-sex` gate reports every edited twin as changed.
 9. Undo the "unsplit:" pairs:
    `python3 -m tools.checks.player_sex unsplit --ids-file tmp/runs/ps-<run>.unsplit.txt`
-   (it takes a male id or its twin's). It deletes each twin, the male
-   line's PcSex slot and the table row, and mends the prev/next chain.
+   (it takes a male id or its twin's, and `<id>@<topic>` for an INFO id
+   two rows name). It deletes each twin, the male line's PcSex slot and
+   the table row, and mends the prev/next chain.
    Then accept the rest: `python3 -m tools.checks.player_sex sync
    --ids-file <the run's male ids, minus the undone ones>`; an id that
-   names no row is refused. Remove the phrase-forms rows `phrase_forms
+   names no row is refused. `split` marks each row `draft` and `sync`
+   marks it `accepted`; it refuses a twin that still says what its male
+   line says (text and result script) unless the row's note starts
+   "identical:" and says why, and the gate holds every accepted pair to
+   that rule. `--dry-run` reports without writing. Remove the phrase-forms rows `phrase_forms
    check` reports unused. Then `just check core`, a STATUS run row, and
    one commit.

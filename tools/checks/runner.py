@@ -101,6 +101,13 @@ def commands_for(layer: str) -> dict[str, list[str]]:
         # right filters, and neither half changed since the pair was
         # accepted (tools/checks/player_sex.py, DECISIONS 388).
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
+        # The lines still to split by player sex (tools/checks/player_sex_scan.py,
+        # TOOLING 392); the count is ratcheted, so it may only fall.
+        'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
+        # Every voiced line says the text its Spanish clip was recorded from,
+        # a female twin included (tools/checks/voice_text.py, DECISIONS
+        # 388(3)); exceptions in the layer's voice-text-keep file.
+        'voice-text': ['python3', '-m', 'tools.checks.voice_text', '--layer', layer],
         # Every `@form#` explicit link sits in a female twin's spoken line and
         # has a phrase-forms row naming a live topic; no row goes unused
         # (tools/links/phrase_forms.py, DECISIONS 388(2)).
@@ -399,7 +406,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('cell-refs summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
-    if name in ('cell-parity', 'typography', 'phrase-forms'):
+    if name in ('cell-parity', 'typography', 'phrase-forms', 'voice-text'):
         found = re.search(rf'^{name}: (\d+) problems, (\d+) stale \(\d+ kept\)$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
@@ -489,6 +496,12 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
             raise ValueError('player-sex summary line not found')
         problems, pairs = int(found.group(1)), int(found.group(2))
         return {'problems': problems, 'pairs': pairs}, problems == 0
+    if name == 'player-sex-scan':
+        # Not a gate: the candidates are work to do. The ratchet holds the
+        # count, so a change that adds one fails and a split run lowers it.
+        count = one_count(r'^player-sex-scan: (\d+) candidates in \d+ topics -> .+$',
+                          stdout + '\n' + stderr)
+        return {'candidates': count}, True
     if name == 'glyphs':
         count = one_count(r'^glyphs: (\d+) problems$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0

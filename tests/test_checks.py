@@ -307,6 +307,21 @@ class ChecksTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checks.metrics('player-sex', 'player-sex: done', '')
 
+    def test_voice_text_is_a_gate_in_the_check_set(self) -> None:
+        self.assertEqual(checks.commands_for('core')['voice-text'],
+                         ['python3', '-m', 'tools.checks.voice_text', '--layer', 'core'])
+        self.assertEqual(checks.metrics('voice-text', 'voice-text: 0 problems, 0 stale (8 kept)\n', ''),
+                         ({'problems': 0, 'stale': 0}, True))
+        self.assertFalse(checks.metrics('voice-text', 'voice-text: 1 problems, 0 stale (8 kept)', '')[1])
+
+    def test_the_scan_count_is_recorded_for_the_ratchet_not_gated(self) -> None:
+        self.assertIn('player-sex-scan', checks.commands_for('core'))
+        out = ('player-sex-scan: 1017 candidates in 163 topics -> tmp/core/c.tsv\n'
+               '  by kind: Voice 492\n')
+        self.assertEqual(checks.metrics('player-sex-scan', out, ''), ({'candidates': 1017}, True))
+        with self.assertRaises(ValueError):
+            checks.metrics('player-sex-scan', 'player-sex-scan: done', '')
+
     def test_typography_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['typography'],
                          ['python3', '-m', 'tools.checks.typography', '--layer', 'core'])

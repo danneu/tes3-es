@@ -778,14 +778,17 @@ def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
         prior_acc = {(r.topic.lower(), r.word.lower()): r for r in prior
                      if r.kind == ACCIDENT}
         prior_en = {r.topic.lower(): r for r in prior if r.kind in EN_KINDS}
-        sibling_keys: set[tuple[str, str, str, str]] = set()
+        # The sibling's rows that reach this line: unkeyed ones, or those of
+        # its topic when the sibling's id is reused and the copy's is not.
+        sibling_keys: set[tuple[str, str, str]] = set()
         if view.sibling:
-            sibling_keys = {(k[0], k[2], k[3], k[4]) for k in out
-                            if k[1] == view.sibling.lower()}
+            sibling_keys = {(k[0], k[3], k[4]) for k in out
+                            if k[1] == view.sibling.lower()
+                            and k[2] in ("", line.topic.lower())}
 
         def emit(kind: str, topic: str, word: str, note: str) -> None:
             side = "en" if kind in EN_KINDS else "es"
-            if (side, view.dialogue.lower(), topic.lower(), word.lower()) in sibling_keys:
+            if (side, topic.lower(), word.lower()) in sibling_keys:
                 return
             put(Row(kind, line.id, view.dialogue, topic, word, note))
 

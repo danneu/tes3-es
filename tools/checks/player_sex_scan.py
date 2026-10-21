@@ -359,6 +359,8 @@ def read_english(masters: list[Path]) -> English:
     paired: set[tuple[str, str]] = set()
     for topic, recs in by_topic.items():
         female = {conditions(r, True) for r in recs if tests_pc_sex(r)}
+        if not female:
+            continue  # no PcSex line, no pair: most topics
         for r in recs:
             if tests_pc_sex(r) or conditions(r, False) in female:
                 paired.add((topic, str(r.get('id'))))
@@ -494,11 +496,13 @@ def scan(layer: str, topics: set[str]) -> tuple[list[Candidate], Counter[str], l
                 continue
             text = str(rec.get('text') or '')
             labels = choices(str(rec.get('script_text') or ''))
-            hits = hits_2p(text, ranks)
-            choice_hits = [h + ' [choice]' for h in hits_1p(' | '.join(labels), ranks)]
-            if not hits and not choice_hits and not (hits_2p(text)
-                                                     or hits_1p(' | '.join(labels))):
+            # The rank names only drop hits, so a line with no hit without
+            # them has none with them: most lines are settled by one pass.
+            raw_2p, raw_1p = hits_2p(text), hits_1p(' | '.join(labels))
+            if not raw_2p and not raw_1p:
                 continue
+            hits = hits_2p(text, ranks) if raw_2p else []
+            choice_hits = [h + ' [choice]' for h in hits_1p(' | '.join(labels), ranks)]
             iid = str(rec.get('id') or '')
             if tests_pc_sex(rec):
                 skipped['already tests PcSex'] += 1

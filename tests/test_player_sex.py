@@ -1,5 +1,7 @@
 """The player-sex pair gate: a split passes, and each planted defect fails it."""
+import contextlib
 import copy
+import io
 import json
 import tempfile
 import unittest
@@ -144,7 +146,7 @@ class PairGateTests(unittest.TestCase):
         self.assertEqual(self.kinds(), ["unlisted"])
 
     def test_a_row_without_its_line_fails(self) -> None:
-        self.table.rows.append(player_sex.PairRow(PLUGIN, "99", "", "x", "y", "n"))
+        self.table.rows.append(player_sex.PairRow(PLUGIN, "99", "", "x", "y", "accepted", "n"))
         self.assertEqual(self.kinds(), ["missing"])
 
     def test_a_journal_line_cannot_be_split(self) -> None:
@@ -158,6 +160,54 @@ class PairGateTests(unittest.TestCase):
         again = player_sex.read_table(self.table.path)
         self.assertEqual([r.fields() for r in again.rows], [r.fields() for r in self.table.rows])
         self.assertEqual(again.rows[0].dialogue, "")
+
+    def test_split_makes_a_draft_and_sync_accepts_it(self) -> None:
+        self.assertEqual(self.table.rows[0].state, "draft")
+        self.assertEqual(player_sex.sync(self.table, self.index(), set()), [])
+        self.assertEqual(self.table.rows[0].state, "accepted")
+
+    def test_an_identical_draft_passes_until_its_sync(self) -> None:
+        # Intent: a run commits draft twins that still say what the male line
+        # says (ps-p3 had 256); the gate holds them only once accepted.
+        self.edit("10F", text="Bienvenido, forastero.")
+        player_sex.sync(self.table, self.index(), set())  # refused: stays a draft
+        self.assertEqual(self.table.rows[0].state, "draft")
+        refused = player_sex.sync(self.table, self.index(), {"10"})
+        self.assertEqual([p.kind for p in refused], ["identical"])
+        self.assertEqual(self.kinds(), ["changed"])
+
+    def test_an_accepted_identical_twin_fails_unless_the_note_says_why(self) -> None:
+        self.edit("10F", text="Bienvenido, forastero.")
+        row = self.table.rows[0]
+        row.state = "accepted"
+        self.assertIn("identical", self.kinds())
+        row.note = "identical: the line names no one"
+        self.assertNotIn("identical", self.kinds())
+        self.assertEqual(player_sex.sync(self.table, self.index(), set()), [])
+        self.assertEqual(self.problems(), [])
+
+    def test_a_choice_label_alone_makes_the_halves_differ(self) -> None:
+        self.edit("10F", text="Bienvenido, forastero.", script_text='Choice "Sí, soy digna." 1')
+        self.assertEqual(player_sex.sync(self.table, self.index(), set()), [])
+
+    def test_an_identical_note_on_halves_that_differ_is_stale(self) -> None:
+        row = self.table.rows[0]
+        row.note = "identical: once"
+        refused = player_sex.sync(self.table, self.index(), set())
+        self.assertEqual([p.kind for p in refused], ["identical"])
+        row.state = "accepted"
+        self.assertIn("identical", self.kinds())
+
+    def test_a_dry_run_sync_writes_nothing(self) -> None:
+        # Regression (ps-p3 prep): `sync --dry-run` wrote the table anyway.
+        player_sex.write_table(self.table)
+        before = Path(self.table.path).read_bytes()
+        table = player_sex.read_table(self.table.path)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(player_sex.run_sync(table, self.index(), [], dry_run=True), 0)
+            self.assertEqual(Path(self.table.path).read_bytes(), before)
+            self.assertEqual(player_sex.run_sync(table, self.index(), [], dry_run=False), 0)
+        self.assertIn("\taccepted\t", Path(self.table.path).read_text(encoding="utf-8"))
 
     def test_split_refuses_a_line_already_split(self) -> None:
         with self.assertRaises(ValueError):
@@ -236,6 +286,25 @@ class UnsplitTests(unittest.TestCase):
     def test_sync_reports_an_id_no_row_names(self) -> None:
         refused = player_sex.sync(self.table, self.index(), {"10", "99"})
         self.assertEqual([(p.kind, p.where) for p in refused], [("missing", "99")])
+
+    def test_an_id_two_rows_name_takes_its_topic(self) -> None:
+        # Regression (ps-p3 prep): `unsplit` refused 19449303251641231983,
+        # an INFO id Bethesda reused in two topics, and gave no way to choose.
+        other = self.root / PLUGIN / "31_Dialogue" / "0002_Greeting_2.json"
+        other.write_text(json.dumps([
+            {"type": "Dialogue", "flags": "", "id": "Greeting 2", "dialogue_type": "Greeting"},
+            info("10", "Hola, forastero.")], ensure_ascii=False), encoding="utf-8")
+        self.table.rows[0].dialogue = "Greeting 1"
+        index = self.index()
+        self.save(index, player_sex.split(self.table, index,
+                                          [[PLUGIN, "10", "Greeting 2", "Hola, forastera."]]))
+        with self.assertRaisesRegex(ValueError, "2 rows name it; name its topic"):
+            player_sex.unsplit(self.table, self.index(), ["10"])
+        undone = self.undo("10F@greeting 2")
+        self.assertEqual([(u.row.male_id, u.topic) for u in undone], [("10", "Greeting 2")])
+        self.assertEqual([(r.male_id, r.dialogue) for r in self.table.rows],
+                         [("10", "Greeting 1"), ("20", "")])
+        self.assertEqual(player_sex.check(self.table, self.index()), [])
 
     def test_an_ids_file_skips_comments_and_blanks(self) -> None:
         path = self.root / "ids.txt"

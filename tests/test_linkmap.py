@@ -348,6 +348,18 @@ class CheckTest(Fixture):
                    lambda dirs: {"trapicheo": "contrabando"}):
             self.assertEqual(self.check(), [])
 
+    def test_a_twin_of_a_reused_id_takes_only_its_own_topics_rows(self) -> None:
+        # Intent: a twin is held to every link of its male line, through a
+        # plain word or a marker, and only to the rows of its own topic when
+        # Bethesda reused the INFO id elsewhere (19449303251641231983).
+        self.player_split("El contrabando, señora, ya vas viendo.")
+        self.greeting("g1", "Vas is near.", "Vas está cerca.", name="Greeting 2")
+        self.assertEqual({(r.dialogue, r.topic) for r in self.seed() if r.kind == "link"},
+                         {("Greeting 1", "contrabando"), ("Greeting 2", "Vas")})
+        self.assertEqual(self.check(), [])
+        self.rewrite("g1F", "Nada, señora.")
+        self.assertEqual(self.check(), [("unreachable", "g1F", "contrabando", "")])
+
     def test_a_line_not_aligned_as_a_copy_needs_its_own_rows(self) -> None:
         self.split("id")
         self.assertEqual({r.id for r in self.seed()}, {"g1", "g1f"})

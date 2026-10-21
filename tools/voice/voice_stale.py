@@ -27,6 +27,19 @@ def clip_key(sound_path: str) -> str:
     return "/".join(parts)
 
 
+def recorded_texts(provenance: dict[str, dict[str, object]]) -> dict[str, tuple[str, str]]:
+    """Lowercased clip key -> (the record text the clip stands for, the text
+    it was synthesized from), for the clips that store one. The two differ
+    where the synthesis text respells a word ("doon-mer" for "dunmer"), so a
+    record is compared with `source_text` when the entry has it. Shared with
+    the voice-text gate (tools/checks/voice_text.py)."""
+    return {
+        key.lower(): (str(entry.get("source_text", entry["text"])), str(entry["text"]))
+        for key, entry in provenance.items()
+        if "text" in entry
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("provenance", type=Path, nargs="?",
@@ -44,11 +57,7 @@ def main() -> int:
 
     with args.provenance.open(encoding="utf-8") as stream:
         provenance: dict[str, dict[str, object]] = json.load(stream)
-    by_key: dict[str, tuple[str, str]] = {
-        key.lower(): (str(entry.get("source_text", entry["text"])), str(entry["text"]))
-        for key, entry in provenance.items()
-        if "text" in entry
-    }
+    by_key = recorded_texts(provenance)
 
     stale: list[tuple[str, str, str, str]] = []
     seen: set[str] = set()

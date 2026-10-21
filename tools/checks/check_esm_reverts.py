@@ -24,8 +24,10 @@ What is compared:
              and position; cell data against the last master (an
              interior's data.grid is not read by the engine); a clone's
              path grid against the English cell's;
-  dialogue   each info against the master info of the same id (or the one
-             cell_parity.refit_keys pairs a re-created info with): speakers,
+  dialogue   each info against the master info of the same id with the
+             fewest differences, across topics (or the one
+             cell_parity.refit_keys pairs a re-created info with; a female
+             twin takes its male line's, whose PcSex slot is excused): speakers,
              data, sound path, filters other than Cell/NotCell, script logic
              (the arguments of ShowMap, AddTopic and Choice are text), and
              quest_state on Topic infos; the merged order of each topic
@@ -637,11 +639,17 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
         if es_dials[topic].get("dialogue_type") == "Journal":
             for info in infos:
                 journal_index[topic].add(int(info.get("data", {}).get("disposition", 0)))
-    # pairing of every plugin info
+    # pairing of every plugin info. A split male line is paired with its
+    # `PcSex 0` slot excused, so the slot cannot tip the choice between two
+    # topics that reuse its id; its female twin takes the same partner, and
+    # with it the male line's excuses (a journal index the English writes).
     partner: dict[int, tuple[str, Record]] = {}
+    twins: set[int] = set()
     for layer in plugins:
         topic = ""
-        for rec in layer.records:
+        before: Record | None = None
+        for n, rec in enumerate(layer.records):
+            prev, before = before, (rec if rec.get("type") == "DialogueInfo" else None)
             if rec.get("type") == "Dialogue":
                 topic = str(rec["id"]).lower()
                 if not is_deleted(rec):
@@ -653,13 +661,20 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                 continue
             if rec.get("type") != "DialogueInfo" or is_deleted(rec):
                 continue
+            if prev is not None and align.player_sex_copy_of(rec, prev) is not None:
+                twins.add(id(rec))
+                if id(prev) in partner:
+                    partner[id(rec)] = partner[id(prev)]
+                continue
+            following = layer.records[n + 1] if n + 1 < len(layer.records) else None
+            split = align.is_split_male(rec, following)
             cands = by_info_id.get(rec["id"], [])
             if not cands and id(rec) in refit:
                 _t, en_topic, en_id = refit[id(rec)]
                 cands = [(t, i) for t, i in by_info_id.get(en_id, []) if t == en_topic] or \
                         [(en_topic, i) for i in [x for _t, x in by_info_id.get(en_id, [])]]
             if cands:
-                partner[id(rec)] = min(cands, key=lambda c: len(info_diff(rec, c[1], True)))
+                partner[id(rec)] = min(cands, key=lambda c: len(info_diff(rec, c[1], True, split)))
     # field comparison, with Female copies and their originals; every key is
     # (topic, id), since an INFO id is unique only inside its topic
     copy_ids: set[Key] = set()
@@ -677,7 +692,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
             following = layer.records[n + 1] if n + 1 < len(layer.records) else None
             if align.is_split_male(rec, following):
                 player_split.add((topic, rec["id"]))
-            if id(rec) not in partner:
+            if id(rec) not in partner or id(rec) in twins:
                 orig = copy_of(rec, by_id.get(topic, {}))
                 if orig is not None:
                     if align.player_sex_copy_of(rec, orig) is None:
