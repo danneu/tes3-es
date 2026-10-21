@@ -10,8 +10,10 @@ same commit as the work. Plain ASCII except Spanish text.
 
 Every numbered pass in ROADMAP.md is closed, and so is the engine UI track
 (`layers/core/assets/l10n`, DECISIONS 145, 147, 148; TOOLING 146).
-Release 0.0.3 is built (`tes3-es-0.0.3.zip`), a private build for testers.
-It adds the project's own font (TOOLING 374); 0.0.2 renamed the plugins to
+Release 0.0.4 is built (`tes3-es-0.0.4.zip`), a private build for testers.
+It restores names to the 38-character cap (DECISIONS 377) and lowers
+honorifics before a name (DECISIONS 378, 379); 0.0.3 added the project's
+own font (TOOLING 374); 0.0.2 renamed the plugins to
 `Morrowind (es).esp` and so on (TOOLING 370).
 
 Settled on 2026-10-20: the targeted review of the never-reviewed text
@@ -51,6 +53,7 @@ why.
 
 | run | scope | units | accepted | corrected | disputed | commit |
 |---|---|---|---|---|---|---|
+| A288 | Version 0.0.4: a tester build with the 38-character names (A281-A284) and the honorifics (A285-A287), for an in-game look at long names in the repair, quick-key magic and magic menus. The honorific gate change of A285 and A287 needs no TOOLING line: DECISIONS 378(3) and 379 record it, and DIGEST's honorific line names the gate. | 0 | 0 | 0 | 0 | this commit |
 | A287 | "sedura" lower case before a name mid-sentence (DECISIONS 379): bk_playscript, bookskill_destruction1 ("sedura kena Telvanni Hordalf Xyr", "a sedura Iachilla Xyr"), bookskill_restoration3 ("sedura Indoril Pavflek Mamoona", twice) and the playScript literal; the raya opening "—Sedura, antes" keeps the capital. The `typography` honorific rule covers "Sedura"; tests follow. Needs a TOOLING line for the rule change. | 4 | 4 | 0 | 0 | this commit |
 | A286 | Loose ends of A281-A284: denegorScript's MessageBox takes "Hession:" for the English "Hession --" speaker label; the five Real Barenziah title lines repeat the name with its comma, "La auténtica Barenziah, vol. N" (DECISIONS 161, by Edit); the 36 sermon term rows' rationale and rejected reasons drop the old abbreviation argument and cite DECISIONS 377. | 6 | 6 | 0 | 0 | this commit |
 | A285 | Honorifics lower case before a name mid-sentence (DECISIONS 378): 11 books, the playScript literal and 11 dialogue lines ("habla con serjo Avon Oran", "kena Gafrisi", "saluda a sera Synnolian", the bylines "por serjo Athyn Sarethi" and "por el serjo Hlaalu Dram Bero", the salutation "Muy estimado serjo Salyn Sarethi:"); sentence starts, raya openings and the Npc name keep the capital. The stacked title "Sedura kena Telvanni Hordalf Xyr" lowers only "kena": "sedura" is outside 378 and still capital before a name, an owner question. The `typography` honorific rule now also fails a capital serjo/kena/muthsera mid-sentence before a name, and "Sera" before a name; tests follow. Needs a TOOLING line for the rule change. | 23 | 23 | 0 | 0 | this commit |
