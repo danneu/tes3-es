@@ -99,6 +99,15 @@ class ReviewTests(unittest.TestCase):
         self.assertIn('coverage: stale coverage-keep.tsv:2 '
                       'es Book bk_one * no longer true', errors)
 
+    def test_a_script_row_excuses_a_dead_script_and_goes_stale_without_it(self) -> None:
+        keep = 'en\tScript\tweatherScript\t*\tattached to nothing\n'
+        code, errors = self.run_check(gap('en', 'Script', 'weatherscript', 'text'), keep)
+        self.assertEqual(code, 0)
+        self.assertIn('coverage: 0 en-only, 0 es-only, 0 stale (1 kept)', errors)
+        code, errors = self.run_check("", keep)
+        self.assertEqual(code, 1)
+        self.assertIn('coverage: 0 en-only, 0 es-only, 1 stale (0 kept)', errors)
+
     def test_the_report_truncates_the_text(self) -> None:
         self.run_check(gap('en', 'Book', 'bk_one', 'text', text='x' * 200))
         self.assertEqual(self.report()[0]['text'], 'x' * coverage.TEXT_WIDTH)
@@ -181,6 +190,50 @@ class SidecarTests(unittest.TestCase):
         rows = self.align(
             [{'type': 'Book', 'id': 'gone', 'flags': 'DELETED', 'name': 'Gone'}],
             [{'type': 'Book', 'id': 'ido', 'flags': 'DELETED', 'name': 'Ido'}])
+        self.assertEqual(rows, [])
+
+    @staticmethod
+    def script(sid: str, body: str, flags: str = '') -> dict[str, Any]:
+        return {'type': 'Script', 'id': sid, 'flags': flags,
+                'text': f'Begin {sid}\r\n{body}\r\nEnd {sid}\r\n'}
+
+    def test_a_script_that_shows_text_needs_a_spanish_copy(self) -> None:
+        english = [self.script('DoorScript', 'if ( OnActivate == 1 )\r\n'
+                               '\tMessageBox "It is locked." "Ok"\r\nendif'),
+                   self.script('SayScript', 'Say "Vo\\a.wav" "Hello there."')]
+        rows = self.align(english, [])
+        self.assertEqual([(r['side'], r['type'], r['id'], r['field'], r['text'])
+                          for r in rows],
+                         [('en', 'Script', 'doorscript', 'text', 'It is locked. | Ok'),
+                          ('en', 'Script', 'sayscript', 'text', 'Hello there.')])
+        self.assertEqual(rows[0]['source'], str(self.master.resolve()))
+
+    def test_a_spanish_copy_of_the_script_pairs_it(self) -> None:
+        body = 'MessageBox "It is locked."'
+        rows = self.align([self.script('DoorScript', body)],
+                          [self.script('doorscript', 'MessageBox "Está cerrada."')])
+        self.assertEqual(rows, [])
+
+    def test_a_deleted_spanish_copy_does_not_pair_it(self) -> None:
+        body = 'MessageBox "It is locked."'
+        rows = self.align([self.script('DoorScript', body)],
+                          [self.script('DoorScript', body, 'DELETED')])
+        self.assertEqual([(r['side'], r['id']) for r in rows], [('en', 'doorscript')])
+
+    def test_a_script_that_shows_no_text_is_not_a_gap(self) -> None:
+        rows = self.align(
+            [self.script('Quiet', 'set x to 1\r\nPlaySound "LockedDoor"'),
+             self.script('Commented', ';MessageBox "RETURNING FOR JOURNAL < 80"'),
+             self.script('PathOnly', 'Player->Say "Vo\\b.wav"'),
+             self.script('Blank', 'MessageBox ""'),
+             self.script('Gone', 'MessageBox "Old text"', 'DELETED')],
+            [])
+        self.assertEqual(rows, [])
+
+    def test_a_later_master_copy_decides(self) -> None:
+        """The load order keeps the last copy: a later DELETED one is gone."""
+        rows = self.align([self.script('Twice', 'MessageBox "First"'),
+                           self.script('Twice', 'MessageBox "Second"', 'DELETED')], [])
         self.assertEqual(rows, [])
 
     def dialogue(self, es_id: str, stub: list[dict[str, Any]]

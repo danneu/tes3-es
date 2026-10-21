@@ -77,6 +77,21 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "ColonyRugTrap",
+    "header": {
+      "num_shorts": 1,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 157,
+      "variables_length": 7
+    },
+    "variables": "KLUv/QBYWQAABwAAAGRvb25jZQA=",
+    "bytecode": "KLUv/QBYdQQAQokhJnCLOvz/f66q4hAi28bn3m9Cm9L8gfSMlWSd5wRCATDtHbWmblIGzPz48eMHzyw3O/DMArq1Ca2MdyZrZ3MSUHZ2CxRJ6+Wva75afaty0OZjCdBSa5OYw0k0Wm3ZxCbkiQzwMT4aUH8NO+kxfrn/HDsJcUWAnQS/eKJqTE3k0IU69LDbXUsBAN8xxw==",
+    "text": "Begin ColonyRugTrap\r\n\r\n;controls triggering of trapped rug for quest CO_9\r\n\r\n\r\n\r\nshort doonce\r\n\r\n\r\n\r\n\r\nif ( GetJournalIndex \"CO_9\" > 10 )\r\n\tif ( GetJournalIndex \"CO_9\" < 50 )\r\n\t\tif ( doonce == 0 )\r\n\t\t\tif ( GetStandingPC == 1 )\r\n\t\t\t\tcast, \"colony_rug\", Player\r\n\t\t\t\tMessageBox \"¡Has activado una trampa!\"\r\n\t\t\t\tset \"Constans Atrius\".rugtrap to 1\r\n\t\t\t\tset doonce  to 1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nEnd ColonyRugTrap\t"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "ColonySeler",
     "header": {
       "num_shorts": 5,
@@ -212,6 +227,21 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "IngmarFollow",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 1,
+      "bytecode_length": 387,
+      "variables_length": 37
+    },
+    "variables": "KLUv/QBYSQEAJQAAAG5vbG9yZQBmb2xsb3dOb3cAZGlzdGFuY2VDaGVjawB0aW1lcgA=",
+    "bytecode": "KLUv/QBYHQkARtE+NWCL0gGVoSAIODMIgiAIJkj/a2NXLwv6IM9aZp/tFJ4x2u3RHSNaW9LM9XoOd0gCN6t5LUkyLQAvADIA2KutOlsWjvkn8eWncImJlcvLa1bauIiPpuGFDjXmCezLzwbYpTz8/LOvXWMEJM5VDz1PsRAOBWbAWmSr8svXokMqX34xHvMa4rIqQcouPnUzZTUE6WHH/GQ38gIn0oNH49l4aEcSmcRL+X10f9Urv/hqH52tGBcG7Gs1EJdZdKOMBhrRjgNnAyF+edVQWbZfKrUUmIFdHm7MQ2wD+GEMGzei27V6YKKoa1WbOP1EOYqbKOo0swWWilICFqNm8wkNAFm7panxGrzIZmvZfqH9UYrKwcwb816gZt5G+1KQAy7ysKgy",
+    "text": "begin IngmarFollow\r\n\r\nshort nolore\r\nshort followNow\r\nshort distanceCheck\r\nfloat timer\r\n\r\nif ( MenuMode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_Ingmar <= 20 )\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_Ingmar >= 40 )\r\n\treturn\r\nendif\r\n\r\n \r\n\r\nendif\r\n\r\nif ( GetCurrentAiPackage == 3 )\r\n\t;if follow is the current package, set followNow and continue...\r\n\tset followNow to 1\r\n\tSetHello 0\r\n\r\n\tif ( GetDeadCount \"draugr_valbrandr\" > 0 )\r\n\t\tSet followNow to 0\r\n\t\t \r\n\tendif\r\n\r\n\tif ( timer < 2 )\r\n\t\tset timer to ( timer + GetSecondsPassed)\r\n\t\treturn\r\n\tendif\r\n\r\n\tif ( GetDistance Player < NPCVoiceDistance )\r\n\t\tif ( GetDistance Player < 500 )\r\n\t\t\tset distanceCheck to 0\r\n\t\tendif\r\n\t\tset timer to 0\r\n\t\treturn\r\n\tendif\r\n\r\n\tif ( distanceCheck == 0 )\r\n\t\tSay \"Vo\\N\\M\\Flw_NM001.mp3\" \"¿Sabes adónde vas?\"\r\n\t\tset distanceCheck to 1\r\n\tendif\r\n\r\nelse\r\n\t;if follow is NOT the current package, make sure followNow is zero\r\n\tSet followNow to 0\r\nendif\r\n\r\n\r\n\r\nif ( OnDeath = 1 )\r\n\tJournal \"BM_Ingmar\" 35\r\n\t\t \r\nendif\r\nEnd\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "IngmarTeleport",
     "header": {
       "num_shorts": 0,
@@ -223,6 +253,21 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYVQQA5AeTAAAABgEDJyBYEhEgYxtTb2xzdGhlaW0sIFZhbGJyYW5kciBCYXJyb3cgPT0gMAUQAADywgAA4kMAAGzDAAAAAB1Ta2FhbCBWaWxsYWdlLCBJbmdtYXIncyBIb3VzZfkQAAAARAAIABQAFAACHBAOVGVsZXBvcnQJAQkBAQEDAFUNBPAyM2AG",
     "text": "Begin IngmarTeleport\r\n \r\nif ( GetPCCell \"Solstheim, Túmulo Valbrandr\" == 0 )\r\n\t\tPositionCell, -121, 452, -236, 0, \"Poblado Skaal, Casa de Ingmar\"\r\n\t\tAiWander 512 0 0 40 20 20 0 0 0 0 0 0\r\n\t\tStopScript IngmarTeleport\r\n\tendif\r\nendif\r\n\r\nEnd IngmarTeleport\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "Lycanthropycure",
+    "header": {
+      "num_shorts": 5,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 992,
+      "variables_length": 45
+    },
+    "variables": "KLUv/QBYiQEALQAAAGRvbmUAT25QQ0VxdWlwAFBDU2tpcEVxdWlwAG9uZ3JvdW5kAG1xc3RhdHVzAA==",
+    "bytecode": "KLUv/QBYjQ0AxhhWPGBpkw4SBIMMd4IgCIIgCCVsn5DLfsKRd2iS+yIAnljhlKuiyh/flzQGXbczpyyBpbNm8/5+nEWWqLUtZUcARwBCABkRO7CbmCHSdMvll4VRVNKT2VCYAAWYG6S3hSpD0oNDHCPC64qQEGJYbCjMQ/V3QXMDzBE7XiC9raMyNN1i+XK9axztOjAEy3kL1TsHR4+A5s6BI8nBISRsKEwEwQNHk4Jz5Pw07YxEBYCJRx71TnrbR2VI+uVNsZhlTNq5LBgzuYk1Mv8yaH6AOaKdQRkRQ55k2p1UKgubFM+oU67Ofs0Jk1MobMvz2rMT+x09U+N1QvuqkDrFZnYK7cqCcI6cGc68lJNGi3fnegWbHpvZa0TM0tu2ytCTbKt3zXJ5godj9yTT23KzPtOKIFEhYIIhBp8+NTiEoY2NHfAs7Fa6Uix+qq4WbBlvdVd4a8DOsXnxysVSeBsgIECCoxz1AS9QaE0A9AWllDBcgqWg/RrQCbjBJjqktN1le4MSHFQotYaEMQqB58gcbYcTEHXBlktx929TeNechxonB11e0AxQDqlHLpzIA0IJRxpwFA==",
+    "text": "Begin Lycanthropycure\r\n\r\nshort done\r\nshort OnPCEquip\r\nshort PCSkipEquip\r\nshort onground\r\nshort mqstatus\r\n\r\nif ( done == 1 )\r\n\tSet PCSkipEquip to 0\r\n\treturn\r\nendif\r\n\r\nif ( GetJournalIndex BM_SkaalAttack < 30 )\r\n\tset mqstatus to 0\r\nelseif ( GetJournalIndex BM_WildHunt >= 100 )\r\n\tset mqstatus to 0\r\nelse\r\n\tset mqstatus to 1\r\nendif\r\n\r\nif ( player->GetItemCount sc_lycanthropycure > 0 )\r\n\tset onground to 0\r\nendif\r\n\r\nif ( onground == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( PCWerewolf != 1 )\r\n\treturn\r\nendif\r\n\r\n\r\nset PCSkipEquip to 1\r\n\r\n\r\nif ( GetJournalIndex BM_Lycanthropycure < 20 )\r\n\tif ( onactivate == 1 )\r\n\t\tif ( mqstatus == 1 )\r\n\t\t\tMessageBox \"Al leer el pergamino del fin del lobo, la voz de tu amo resuena en tu oído: 'Todavía no, sabueso mío.'\"\r\n\t\t\tset onground to 1\r\n\t\t\tactivate\r\n\t\telse\r\n\t\t\tMessageBox \"Lees el pergamino del fin del lobo. Te has librado de la maldición del hombre lobo.\"\r\n\t\t\tJournal \"BM_Lycanthropycure\" 20\r\n\t\t\tSet PCWerewolf to -1 \r\n\t\t\tSet PCKnownWerewolf to 0\r\n\t\t\tset done to 1\r\n\t\t\tactivate\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_Lycanthropycure >= 20 )\r\n\tif ( OnPCEquip == 1 )\r\n\t\tset done to 1\r\n\t\tactivate\r\n\tendif\r\nendif\r\n\r\n\r\nif ( GetJournalIndex BM_Lycanthropycure < 20 )\r\n\tif ( OnPCEquip == 1 )\r\n\t\tif ( mqstatus == 1 )\r\n\t\t\tMessageBox \"Al leer el pergamino del fin del lobo, la voz de tu amo resuena en tu oído: 'Todavía no, sabueso mío.'\"\r\n\t\t\tactivate\r\n\t\t\tset OnPCEquip to 0\r\n\t\telse\r\n\t\t\tMessageBox \"Lees el pergamino del fin del lobo. Te has librado de la maldición del hombre lobo.\"\r\n\t\t\tJournal \"BM_Lycanthropycure\" 20\r\n\t\t\tSet PCWerewolf to -1 \r\n\t\t\tSet PCKnownWerewolf to 0\r\n\t\t\tset done to 1\r\n\t\t\tactivate\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nEnd Lycanthropycure\r\n"
   },
   {
     "type": "Script",
@@ -253,6 +298,36 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYVQQAtAeZAAAABgEEGSBYzRAgZA1CTV9NaXNzaW9uYXJ5IDwgNjAMAQZtaXJpc2EGAQIIIFiMECA+IAUQAEBjRABAskQAAJrCAAC0QxNTb2xzdGhlaW0sIFNvbHZqb3Jk+RAAAABEAAgAFAAUAAIJAQkBHBAOTVRlbGVwb3J0AQEEAGwQDuCluFwKt7kH",
     "text": "Begin MirisaTeleport\r\n\r\nif ( GetJournalIndex \"BM_Missionary\" < 60 )\r\n\tif ( \"mirisa\"->GetHealth > 0 )\r\n\t\t\"mirisa\"->PositionCell, 909, 1426, -77, 360, \"Solstheim, Solvjord\"\r\n\t\tAiWander 512 0 0 40 20 20 0 0 0 0 0 0\r\n\t\tStopScript MirisaTeleport\r\n\tendif\r\nendif\r\n\r\n\r\nEnd MirisaTeleport\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "SovngardeBook",
+    "header": {
+      "num_shorts": 3,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 265,
+      "variables_length": 27
+    },
+    "variables": "KLUv/QBY+QAAGwAAAGRvbmUAT25QQ0VxdWlwAFBDU2tpcEVxdWlwAA==",
+    "bytecode": "KLUv/QBYfQQAgocbJKApHf//gVVVVZ2Rl2qyof2COhbz+SFs4Tmbm2e2x8DehOyUAnYLgdBxqBEtmq0Lw6riUx0Gi5nT2QLuqo5e01RCkzTB81TMGsMf4lEESgnpAUHJYSgcAPQ2ec4sM+d0obmqEr3c33sdn8qsdQYLADSG1K5QFsYFQEGuMMBVFO0lBaUdbYwhtNLdkgc=",
+    "text": "Begin SovngardeBook\r\n\r\nshort done\r\nshort OnPCEquip\r\nshort PCSkipEquip\r\n\r\nif ( done == 1 )\r\n\tset PCSkipEquip to 0\r\n\treturn\r\nendif\r\nset PCSkipEquip to 1\r\n\r\nif ( GetJournalIndex BM_BrodirGrove >= 20 )\r\n\tif ( onactivate == 1 )\r\n\t\tJournal \"BM_BrodirGrove\" 30\r\n\t\tset done to 1\r\n\t\tactivate\r\n\tendif\r\nendif\r\n\r\nif ( GetJournalIndex BM_BrodirGrove < 20 )\r\n\tif ( OnPCEquip == 1 )\r\n\t\tset done to 1\r\n\t\tactivate\r\n\tendif\r\nendif\r\n\r\n\r\nif ( GetJournalIndex BM_BrodirGrove >= 20 )\r\n\tif ( OnPCEquip == 1 )\r\n\t\tMessageBox \"Lees el libro.\"\r\n\t\tJournal \"BM_BrodirGrove\" 30\r\n\t\tset done to 1\r\n\t\tactivate\r\n\tendif\r\nendif\r\n\r\n\r\nend SovngardeBook\r\n\r\n\r\n"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ThirskRepair",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 422,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYzQUAQoomLHAnzgH5r6oqAgAAgUSDyW/9Wkkf9nZhkZEuA8lXxkB3KPQcBREiHJ3CL0kC3f1aUypl87GV8jP9VXNVn63qDZT6goXwK1HF1lU4tm8AsMVLeZhAf92uX4xvjnZLwKWTILIsW5g3zCXjaNcPYglz0QjEpopegznhy0oHsw5MBgJFIxBbYrx0fi8tiGh95iOQiA4foDeOdq21QwoAk3YIesOZf9IcJIKLAVCAolMKdFAhQa3ehAI=",
+    "text": "Begin ThirskRepair\r\n \r\nif ( GetJournalIndex \"BM_MeadHall\" >= 110 )\t\r\n\tEnable\r\n\t\"Ex_De_Thirsk_Plank\"->Enable\r\n\t\"Ex_De_Thirsk_Plank_b\"->Enable\r\nendif\r\n\r\nif ( GetJournalIndex \"BM_MeadHall\" = 40 )\t\r\n\tEnable\r\n\t\"Ex_De_Thirsk_Plank\"->Enable\r\n\t\"Ex_De_Thirsk_Plank_b\"->Enable\r\nendif\r\n\r\nif ( GetJournalIndex \"BM_MeadHall\" < 40 )\t\r\n\tDisable\r\n\t\"Ex_De_Thirsk_Plank\"->Disable\r\n\t\"Ex_De_Thirsk_Plank_b\"->Disable\r\nendif\r\n\r\nif ( GetJournalIndex \"BM_MeadHall\" >= 70 )\t\r\n\tif ( GetJournalIndex \"BM_MeadHall\" < 110 )\t\t\r\n\t\tDisable\r\n\t\t\"Ex_De_Thirsk_Plank\"->Disable\r\n\t\t\"Ex_De_Thirsk_Plank_b\"->Disable\r\n\tendif\r\nendif\t\r\n\r\nif ( OnActivate == 1 )\r\n\tMessageBox \"Thirsk está cerrado. No puedes entrar por ahora.\"  \r\nendif\r\n\r\nEnd ThirskRepair\r\n\r\n"
   },
   {
     "type": "Script",
@@ -437,6 +512,21 @@
   {
     "type": "Script",
     "flags": "",
+    "id": "karstaagdoor1Script",
+    "header": {
+      "num_shorts": 0,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 234,
+      "variables_length": 0
+    },
+    "variables": "KLUv/QBYIQAAAAAAAA==",
+    "bytecode": "KLUv/QBYXQUAUkolK5A36f/Xd9r//49kCSF5GyJ3aJZ8kn93wqoWwcYEYjGjyvXM02XoPmtMuQOqyg54ao4SZUo55Hbcc9+BLK1c6e6SnUd+cz5IbvS4CM/gE4z86Z4v7OkIPt/Td/hyezro+wgogKZUD22hSGjOVJfcycFoKeKxnIkc0tG9Sk+WlIGASaLgTaF5w6BrOcO8MZozpksptRAGAE4coAs+spAN9GVauBPgVkUB",
+    "text": "Begin karstaagdoor1Script\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( GetJournalIndex BM_FrostGiant2 >= 10 )\r\n\t\tif ( Player->IsWerewolf == 1 )\r\n\t\t\tActivate\r\n\t\telse\r\n\t\t\tMessageBox \"El señor de este castillo solo ha dado permiso para entrar a un hombre lobo.\"\r\n\t\tendif\r\n\telse\r\n\t\tMessageBox \"El señor de este castillo no te ha dado permiso para entrar.\"\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd karstaagdoor1Script"
+  },
+  {
+    "type": "Script",
+    "flags": "",
     "id": "karstaagdoor2Script",
     "header": {
       "num_shorts": 0,
@@ -568,6 +658,21 @@
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYGQIAPwAAAAYBAQkgWBgQID09IDEAECgARXN0YSBwdWVydGEgaGEgc2lkbyBzZWxsYWRhIG3hZ2ljYW1lbnRlLgAACQEBAQ==",
     "text": "Begin ringdoorScript\r\n\r\nif ( OnActivate == 1 )\r\n\tMessageBox \"Esta puerta ha sido sellada mágicamente.\"\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd ringdoorScript"
+  },
+  {
+    "type": "Script",
+    "flags": "",
+    "id": "ringviewScript",
+    "header": {
+      "num_shorts": 4,
+      "num_longs": 0,
+      "num_floats": 0,
+      "bytecode_length": 742,
+      "variables_length": 33
+    },
+    "variables": "KLUv/QBYKQEAIQAAAGJ1dHRvbgBtZXNzYWdlT24AcmVzZXQAT25QY0VxdWlwAA==",
+    "bytecode": "KLUv/QBYNQsA1lJDNGBFnAPAawwkAAAAAACAtenJalho20n3y7biNlN6ojubx+8BVBGSYoj7gDIUIsKOtWWzMqU2ADUAMQAPN66/bqhfPwggxveIhKAb+qgfDBDj+4NnlyYxVbVyqZg4JocXFh/ohqJHIg4FWPwxGmJ2AwKZym4UoxWnLkvxeAyx0cpxmznd1Mo12/Gp0uzmtHKs5RpM1VTYAHJ0x43bT/zn4BnRHTNuB/6ckzg3wwKLP9y3n3fXn787drcfptakpisi4sfynZozu9iccLB8bNKJg+W7RTNrEXHd/fpRh+miDwilQTLMSmXXYpmLJQlAKAtS4bNL02CTSglSdi5rUYxiPvreVAnht4slQQgl9g0nIOCiEZs7ODCqcYqB7X85k1luYY4R4cpUiyBf6wx3YciiZTFjblpKGb7MqD2f8AeTs0lezfwjKCTumP/GtHY34ciF0yobo4qlIRdMkyLQ65aeQKPuAQ==",
+    "text": "Begin ringviewScript\r\n\r\nshort button\r\nshort messageOn\r\nshort reset\r\nshort OnPcEquip\r\n\r\nif ( GetDisabled == 0 )\r\n\tif ( GetJournalIndex BM_WildHunt < 100 )\r\n\t\tDisable\r\n\tendif\r\nelseif ( GetDisabled == 1 )\r\n\tif ( GetJournalIndex BM_WildHunt >= 100 )\r\n\t\tEnable\r\n\tendif\r\nendif\r\n\r\nif ( OnPCEquip == 0 )\r\n\tset reset to 0\r\nendif\r\n\r\nif ( reset == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnPCEquip == 1 )\r\n\tif ( reset == 0 )\r\n\t\tSet OnPCEquip to 0\r\n\t\tMessageBox \"¿Qué video quieres ver?\" \"Hombre lobo, versión larga\"\"Tótem 1\"\"Tótem 2\"\"Caza del oso 1\"\"Caza del oso 2\"\"Karstaag 1\"\"Karstaag 2\"\"Caza Salvaje\"\"Final\"\r\n\t\tset messageOn to 1\r\n\tendif\r\nendif\r\n\r\nif ( messageOn == 1)\r\n\r\n\tset button to GetButtonPressed\r\n\r\n\tif ( button >= 0 )\r\n\t\tset messageOn to 0\r\n\tendif\r\n\r\n\tif ( button == 0 )\r\n\t\tPlayBink \"bm_werewolf1.bik\" 1\r\n\t\tset reset to 1\t\t\t\t\t\r\n\t;elseif ( button == 1 )\r\n\t\t;PlayBink \"bm_werewolf2.bik\" 1\r\n\t\t;set reset to 1\t\r\n\telseif ( button == 1 )\r\n\t\tPlayBink \"bm_ceremony1.bik\" 1\r\n\t\tset reset to 1\t\r\n\telseif ( button == 2 )\r\n\t\tPlayBink \"bm_ceremony2.bik\" 1\r\n\t\tset reset to 1\t\r\n\telseif ( button == 3 )\r\n\t\tPlayBink \"bm_bearhunt1.bik\" 1\r\n\t\tset reset to 1\t\r\n\telseif ( button == 4 )\r\n\t\tPlayBink \"bm_bearhunt2.bik\" 1\r\n\t\tset reset to 1\t\r\n\telseif ( button == 5 )\r\n\t\tPlayBink \"bm_frostgiant1.bik\" 1\r\n\t\tset reset to 1\t\r\n\telseif ( button == 6 )\r\n\t\tPlayBink \"bm_frostgiant2.bik\" 1\r\n\t\tset reset to 1\t\r\n\telseif ( button == 7 )\r\n\t\tPlayBink \"bm_wereend.bik\" 1\r\n\t\tset reset to 1\t\r\n\telseif ( button == 8 )\r\n\t\tPlayBink \"bm_endgame.bik\" 1\r\n\t\tset reset to 1\t\r\n\tendif\r\nendif\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nEnd ringviewScript"
   },
   {
     "type": "Script",

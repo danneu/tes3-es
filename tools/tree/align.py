@@ -69,6 +69,8 @@ the other remainder: the table only ever holds pairs, so a live English
 field the Spanish never translates and a live Spanish field with no English
 original are both invisible in it. Both are collected here while the records
 are in memory; `tools/checks/coverage.py` gates on them. See `Coverage`.
+An English Script that shows the player text is one more live field there,
+though it is never a row of the table (`script_coverage`).
 """
 
 from __future__ import annotations
@@ -85,6 +87,7 @@ from typing import TYPE_CHECKING, TypedDict, Any
 
 from tools.tree.aligned import AlignedRow
 from tools.tree.atomic import atomic_text
+from tools.tree.literals import script_literals
 
 if TYPE_CHECKING:
     from tools.layout import Tree
@@ -937,6 +940,38 @@ def reused_rows(en, en_in, es_in, es_topics, paired, fallback):
     return out
 
 
+def last_scripts(files: list[SourceFile]) -> dict[str, tuple[dict[str, Any], str]]:
+    """Script id (lower) -> (the record the load order keeps, its source)."""
+    out: dict[str, tuple[dict[str, Any], str]] = {}
+    for source, items in files:
+        for rec in items:
+            if rec.get("type") == "Script" and rec.get("id"):
+                out[str(rec["id"]).lower()] = (rec, source)
+    return out
+
+
+def script_coverage(coverage: Coverage, en_files: list[SourceFile],
+                    es_files: list[SourceFile], layer: str) -> None:
+    """Add the Scripts to `coverage`: an English Script that shows the player
+    text (a MessageBox, Choice or Say literal, tools/tree/literals.py) is a
+    live field `text`, paired by any live Spanish Script of the same id.
+
+    A Script is not in FIELDS, so none of this reaches the aligned table: the
+    literals are only what the gap row shows. The pairing is by record, not
+    by literal; whether each literal reads as Spanish is the spell and
+    typography checks' business."""
+    for sid, (rec, source) in last_scripts(en_files).items():
+        if deleted(rec):
+            continue
+        shown = script_literals(str(rec.get("text") or ""))
+        if any(s.strip() for s in shown):
+            coverage.saw_english(("Script", sid, ""), "text", " | ".join(shown),
+                                 layer, source)
+    for sid, (rec, _source) in last_scripts(es_files).items():
+        if not deleted(rec):
+            coverage.used_english(("Script", sid, ""), "text")
+
+
 def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFile],
                 parent_fields: FieldView, coverage: Coverage | None = None, *,
                 master: Callable[[str], str], registry: Registry
@@ -981,6 +1016,7 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
         for identity, (values, source) in en_effective.items():
             for field, text in values.items():
                 coverage.saw_english(identity, field, text, layer, source)
+        script_coverage(coverage, en_files, es_files, layer)
 
     rows: dict[tuple[str, ...], AlignedRow] = {}
     for identity, source, ti, rec in copies:

@@ -17,8 +17,14 @@ gate. Nothing here parses the plugins again.
 
 What "live" means is what the alignment means by it, and nothing more:
 
-  * only the types and fields in `align.FIELDS` -- the translatable text of a
-    record. Ids, numbers, scripts and every other field are not text;
+  * the types and fields in `align.FIELDS` -- the translatable text of a
+    record. Ids, numbers and every other field are not text;
+  * and one more field, `Script text`, for an English Script whose source
+    shows the player text (a MessageBox, Choice or Say literal,
+    tools/tree/literals.py). It is paired when a Spanish plugin carries a
+    Script of that id at all; the gap row shows its literals. A dead or
+    debug script (attached to nothing, or to an object no master places)
+    takes a keep row that says so;
   * a DELETED record is not there, and neither is one of a DELETED topic;
   * an empty or blank field is not a gap on either side;
   * Cell names and Dialogue topic ids are the record's identity rather than

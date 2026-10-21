@@ -54,19 +54,14 @@ import unicodedata
 
 from tools.layout import Tree
 from tools.tree import align  # noqa: E402
+# The literal reader lives in tools/tree/literals.py, where the alignment's
+# coverage can import it; these names stay importable from here.
+from tools.tree.literals import (  # noqa: F401
+    SAY_HEAD_RE, SCRIPT_LINE_RE, STRING_RE, line_literals, script_literals,
+    sub_script_literals)
 
 TAG_RE = re.compile(r"<[^>]*>")
 PLACEHOLDER_RE = re.compile(r"%\w+")
-# Player-visible string literals in scripts: MessageBox, Choice and Say
-# lines, each optionally called on a target ("Player->Say ...").
-SCRIPT_LINE_RE = re.compile(
-    r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?(?:MessageBox|Choice|Say)\b[^\n]*',
-    re.I | re.M)
-# The head of a Say line, up to and including the call name: `Say` takes
-# `"sound file" "subtitle"`, so its FIRST string is a path, not text.
-SAY_HEAD_RE = re.compile(
-    r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?Say\b', re.I)
-STRING_RE = re.compile(r'"([^"]*)"')
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 APOSTROPHE_RE = re.compile(r"['’]")
 TOPIC_TYPES = {"Topic", "Greeting", "Persuasion"}
@@ -79,44 +74,6 @@ def fold(s):
 def strip_accents(s):
     s = unicodedata.normalize("NFD", s)
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
-
-
-def line_literals(line):
-    """The player-visible string literals of one script line, in order.
-
-    On a Say line the first string is the sound file it plays and only the
-    second is the subtitle shown to the player, so the path is dropped. The
-    optional `Target->` prefix may itself be a quoted id, so the strings are
-    read from after the call name.
-    """
-    m = SAY_HEAD_RE.match(line)
-    if m:
-        return STRING_RE.findall(line[m.end():])[1:]
-    return STRING_RE.findall(line)
-
-
-def script_literals(text):
-    """The player-visible string literals of a script, in order."""
-    out = []
-    for line in SCRIPT_LINE_RE.findall(text):
-        out.extend(line_literals(line))
-    return out
-
-
-def sub_script_literals(text, fn):
-    """Rewrite every player-visible string literal of a script through `fn`."""
-    def one_line(match):
-        line = match.group(0)
-        m = SAY_HEAD_RE.match(line)
-        head, rest = (line[:m.end()], line[m.end():]) if m else ("", line)
-        if m:
-            path = STRING_RE.search(rest)  # the sound file stays as it is
-            if path:
-                head, rest = head + rest[:path.end()], rest[path.end():]
-        return head + STRING_RE.sub(
-            lambda s: '"' + fn(s.group(1)) + '"', rest)
-
-    return SCRIPT_LINE_RE.sub(one_line, text)
 
 
 def record_texts(rec):
